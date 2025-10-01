@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             disabledToggles.Clear();
             CooldownBarManager.Instance.RemoveAllChildren();
 
-            if (!ModLoader.HasMod("FargowiltasMusic"))
+            if (ClientConfig.Instance.MusicModNotification && !ModLoader.TryGetMod("FargowiltasMusic", out Mod _))
             {
                 if (Player.whoAmI == Main.myPlayer)
                     InGameNotificationsTracker.AddNotification(new NoMusicNotification());

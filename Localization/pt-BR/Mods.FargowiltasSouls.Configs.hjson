@@ -70,6 +70,11 @@ ClientConfig: {
 		Label: Modo de Fotosensitividade
 		Tooltip: ""
 	}
+
+	WikiNotification: {
+		// Label: Wiki Notification
+		// Tooltip: When enabled, a chat notification for the wiki is sent on entering the world
+	}
 }
 
 SoulConfig: {

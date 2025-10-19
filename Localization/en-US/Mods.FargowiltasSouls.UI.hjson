@@ -109,3 +109,13 @@ Categories: {
 	Magic: Magic
 	Summon: Summoner
 }
+
+DeviQuestBoard: {
+	Title: Quest Board
+	InfoBlank: Select a Quest!
+	TaskButton: Tasks
+	RewardButton: Rewards
+	SubmitButton: Submit
+	TasksHeader: Current Tasks
+	RewardsHeader: Completion Rewards
+}

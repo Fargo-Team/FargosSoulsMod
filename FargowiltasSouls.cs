@@ -25,6 +25,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -64,6 +65,8 @@ namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod
     {
+        internal static DeviQuestTracker questTracker;
+
         public static Mod MutantMod;
         public static Mod BOBW;
         public static Mod CalamityMod;
@@ -194,6 +197,8 @@ namespace FargowiltasSouls
             ToggleLoader.Load();
             FargoUIManager.LoadUI();
             AdvisorCategoryManager.SetupCategories();
+
+            questTracker = new DeviQuestTracker();
 
             if (Main.netMode != NetmodeID.Server)
             {
@@ -705,6 +710,9 @@ namespace FargowiltasSouls
             WakeUpMutant,
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
+
+            RequestDeviQuestReward
+            ClearNPCBuffFromClient,
             GoblinDodgeRoll,
             SyncLocalMousePosition,
             RequestShadowChestRemoval,
@@ -1089,6 +1097,17 @@ namespace FargowiltasSouls
                                 Player player = Main.player[mouser];
                                 player.FargoSouls().LocalMousePosition = mousePos;
                             }
+                        }
+                        break;
+                    case PacketID.RequestDeviQuestReward:
+                        if (Main.netMode == NetmodeID.Server)
+                        {
+                            Player player = Main.player[reader.ReadByte()];
+                            string key = reader.ReadString();
+                            DeviQuest? quest = DeviQuestRegistry.GetQuest(key);
+                            if (quest == null)
+                                break;
+                            quest.GiveQuestRewards(player);
                         }
                         break;
 

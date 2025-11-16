@@ -148,7 +148,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
                 SpilledDrink(player);
                 SoundEngine.PlaySound(SoundID.Item3 with { Pitch = drinkPitch }, player.Center);
             }
-            Main.NewText($"Count: {count}");
         }
 
         public override bool PreDraw(ref Color lightColor)

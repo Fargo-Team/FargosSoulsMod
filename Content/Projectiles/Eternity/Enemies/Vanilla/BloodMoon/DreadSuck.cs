@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                     n.checkDead();
                     n.active = false;
                 }
-                else if (Projectile.timeLeft >= 30)
+                if (Projectile.timeLeft >= 30)
                 {
                     float angleDif = MathHelper.ToDegrees(FargoSoulsUtil.RotationDifference(Projectile.rotation.ToRotationVector2(), Projectile.AngleTo(n.Center).ToRotationVector2()));
                     if ((angleDif < 45 && angleDif > -45) || n.Distance(mouthpos) <= 16 * 10 || n.Eternity().BeingSuckedByDread)
@@ -62,6 +62,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                         n.Eternity().BeingSuckedByDread = true;
                     }
                 }
+                else if (n.type == NPCID.BloodSquid)
+                    n.ai[2] = 1; //tells it to fly away as to not linger if failed to get sucked
             }
 
             //i can also suck in anticoag clots
@@ -73,6 +75,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                     if ((angleDif < 45 && angleDif > -45) || p.Distance(mouthpos) <= 16 * 10)
                         p.velocity = -p.AngleFrom(Projectile.Center).ToRotationVector2() * 30f;
                 }
+
+                if (p.type == ModContent.ProjectileType<BloodTrail>())
+                    p.timeLeft = 0; //cause these are kinda annoying to linger on
             }
 
             //and you.

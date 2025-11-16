@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -10,6 +9,7 @@ using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -29,16 +29,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
         {
-            if (npc.ai[0] == -2 && npc.ai[2] < 50) return false;
+            if (npc.ai[0] < 0 && npc.ai[2] < 50) return false;
             return base.CanHitPlayer(npc, target, ref CooldownSlot);
         }
 
-        public float rotspeed;
+        public float RotationSpeed = 0.1f; //set to 0 to disable direction/rotation changing
+        public float TargetPoint;
+        public float spinspeed;
         public bool OutofSpin;
         public int BatCount;
         public float stalltime;
-        static Dictionary<int, Vector2> StoredVel = [];
-        public int ShotCount;
         public override bool SafePreAI(NPC npc)
         {
             if (!npc.HasValidTarget)
@@ -48,32 +48,40 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             Lighting.AddLight(npc.Center, TorchID.Crimson);
             //Main.NewText($"{npc.ai[0]}, {npc.ai[1]}, {npc.ai[2]}, {npc.ai[3]}");
 
-            if (npc.ai[0] == -2 || npc.ai[0] == -3) //vanilla rotation
+            if (npc.ai[0] == -2 || npc.ai[0] == 2 || (npc.ai[0] == 1 && npc.ai[1] > 90) || npc.ai[0] == 3) //basic vanilla functions
             {
-                float num15 = npc.Center.DirectionTo(target.Center).ToRotation() - 0.47123894f * npc.spriteDirection;
+                TargetPoint = npc.Center.DirectionTo(target.Center).ToRotation() - 0.47123894f * npc.spriteDirection;
                 if (npc.spriteDirection == -1)
-                    num15 += (float)Math.PI;
-                if (npc.ai[2] < 110)
+                    TargetPoint += MathHelper.Pi;
+                if (RotationSpeed != 0)
                 {
-                    npc.direction = (npc.Center.X < target.Center.X) ? 1 : (-1);
+                    npc.direction = npc.Center.X < target.Center.X ? 1 : -1;
                     if (npc.spriteDirection != npc.direction)
                     {
                         npc.spriteDirection = npc.direction;
                         npc.rotation = 0f - npc.rotation;
-                        num15 = 0f - num15;
+                        TargetPoint = 0f - TargetPoint;
                     }
-                    npc.rotation = npc.rotation.AngleTowards(num15, 0.1f);
+                    npc.rotation = npc.rotation.AngleTowards(TargetPoint, RotationSpeed);
+                }
+
+                if (Main.rand.NextBool(4)) //passive vanilla dust
+                {
+                    Dust b = Dust.NewDustDirect(npc.position + new Vector2(5f), npc.width - 10, npc.height - 10, DustID.Blood, Alpha: 120, Scale: 1f + Main.rand.NextFloat() * 0.4f);
+                    b.velocity *= 0.5f;
+                    if (b.velocity.Y < 0f) b.velocity.Y *= -1f;
+                    b.velocity += npc.velocity * 0.3f;
                 }
             }
-            BloodNautilus_GetMouthPositionAndRotation(npc, out var mPos, out var mDir);
+            BloodNautilus_GetMouthPositionAndRotation(npc, out var mPos, out var mDir); //copy pasted vanilla function used for most purposes
             switch ((int)npc.ai[0])
             {
                 case -1: //vanilla spawn animation
                     if (npc.ai[2] >= 0)
                     {
-                        npc.ai[0] = -2; //straight to suckin
+                        npc.ai[0] = -2;
                         npc.ai[2] = 0;
-                        npc.velocity.Y = -20;
+                        npc.velocity.Y = -15;
                     }
                     break;
 
@@ -87,24 +95,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     {
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 1350);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 1500);
-                        SoundEngine.PlaySound(SoundID.Zombie93 with { Volume = 3f, Pitch = 0.5f }, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Zombie93 with {Pitch = 0.5f}, npc.Center);
                     }
                     if (npc.ai[2] >= 110)
                     {
+                        RotationSpeed = 0f;
                         if (npc.ai[2] == 110 && FargoSoulsUtil.HostCheck)
                         {
                             int proj = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<DreadSuck>(), 0, 0, -1, npc.whoAmI, 50, 100);
                             NetMessage.SendData(MessageID.SyncProjectile, number: proj);
                         }
 
-                        npc.rotation += rotspeed;
-                        if (npc.ai[2] > 250 && rotspeed > 0 && npc.rotation > 0) rotspeed -= 0.001f;
-                        else if (rotspeed < 0.05f) rotspeed += 0.001f;
+                        npc.rotation += spinspeed;
+                        if (npc.ai[2] > 250 && spinspeed > 0 && npc.rotation > 0) spinspeed -= 0.001f;
+                        else if (spinspeed < 0.05f) spinspeed += 0.001f;
 
                         if (npc.ai[2] >= 300)
                         {
                             npc.ai[0] = npc.ai[1] = npc.ai[2] = npc.ai[3] = 0;
-                            rotspeed = 0f;
+                            spinspeed = 0f;
+                            RotationSpeed = 0.1f;
+                            npc.TargetClosest();
                         }
                     }
                     return false;
@@ -118,15 +129,26 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
                     if (OutofSpin) npc.velocity *= 0.9f;
                     if (npc.ai[1] == 20) OutofSpin = false;
+
+                    if (npc.ai[1] == 60 && NPC.CountNPCS(NPCID.BloodSquid) > 0)
+                    {
+                        npc.ai[0] = -2;
+                        npc.ai[1] = 0f;
+                        npc.ai[2] = 80;
+                        npc.netUpdate = true;
+                        npc.TargetClosest();
+                        npc.ai[2] = npc.direction;
+                        RotationSpeed = 0.1f;
+                    }
                     break;
 
                 case 1: //spinning around player
                     if (npc.ai[1] <= 90)
                     {
                         //stall slightly for more reaction time
-                        if (npc.ai[1] == 85 && stalltime < 10)
+                        if (npc.ai[1] == 85 && stalltime < 40)
                         {
-                            npc.ai[1] -= 4;
+                            npc.ai[1] = 84;
                             stalltime++;
                         }
 
@@ -136,12 +158,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             BatCount++;
                             SoundEngine.PlaySound(SoundID.Item78, mPos);
                             Vector2 vel = 10 * Vector2.UnitX.RotatedBy(mDir - MathHelper.TwoPi);
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), mPos, vel, ModContent.ProjectileType<BloodSpinShot>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, BatCount, -1);
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), mPos, vel, ModContent.ProjectileType<DreadBat>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, BatCount, -1);
                         }
 
-                        BreatheIn(mPos, mDir);
+                        BreatheIn(npc, mPos, mDir);
+                        if (npc.ai[1] >= 89) RotationSpeed = 0;
                     }
-                    else //returning false here
+                    else
                     {
                         //vanilla spin, modified to be larger radius
                         npc.ai[1]++;
@@ -172,126 +195,125 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             npc.netUpdate = true;
                             npc.TargetClosest();
                             npc.ai[2] = npc.direction;
+                            RotationSpeed = 0.1f;
                         }
 
                         return false;
                     }
                     break;
 
-                case 2: //blood shotgun, replaces vanilla blood spit
-                    if (npc.ai[1] < 90 || (npc.ai[1] - 90) % 30 >= 10)
+                case 2: //positioned blood shotgun, replaces vanilla blood spit
+                    npc.position += npc.netOffset;
+                    npc.ai[1] += npc.ai[1] < 160 ? 1f : 0.5f;
+                    npc.velocity *= npc.Center.Distance(target.Center) < 16 * 6 ? 0.7f : 0.95f;
+                    if (npc.ai[1] == 1 && !Main.dedServ)
                     {
-                        npc.direction = (npc.Center.X < target.Center.X) ? 1 : (-1);
-                        if (npc.spriteDirection != npc.direction)
-                        {
-                            npc.spriteDirection = npc.direction;
-                            npc.rotation = 0f - npc.rotation;
-                        }
+                        SoundEngine.PlaySound(SoundID.Zombie94 with {Pitch = 0.5f}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Item170, npc.Center);
                     }
-                    float num12 = npc.Center.DirectionTo(target.Center).ToRotation() - 0.47123894f * (float)npc.spriteDirection;
-                    if (npc.spriteDirection == -1)
-                        num12 += (float)Math.PI;
-                    if (npc.spriteDirection != npc.direction)
-                        num12 = 0f - num12;
-
-                    if (npc.ai[1] < 90)
+                    if (npc.ai[1] < 160) //accelerating
                     {
-                        npc.position += npc.netOffset;
-                        npc.velocity *= 0.95f;
-                        npc.rotation = npc.rotation.AngleLerp(num12, 0.2f);
-                        BreatheIn(mPos, mDir);
-                        npc.ai[1]++;
-                        npc.position -= npc.netOffset;
-                    }
-                    else if (npc.ai[1] < 180)
-                    {
-                        npc.position += npc.netOffset;
-                        npc.velocity *= 0.95f;
-                        if (npc.HasValidTarget && !OutofSpin && npc.Center.Distance(target.Center) > 320 && (npc.ai[1] - 90) % 30 >= 10)
-                            npc.velocity += (coag ? 1f : 0.5f) * npc.SafeDirectionTo(Main.player[npc.target].Center);
-
-                        if ((npc.ai[1] - 90) % 30 >= 10) 
-                            npc.rotation = npc.rotation.AngleLerp(num12, 0.8f);
-
-                        if ((npc.ai[1] - 90) % 30 == 0)
+                        BreatheIn(npc, mPos, mDir, Main.rand.NextFloat(1.3f, 1.9f));
+                        if (npc.HasValidTarget)
                         {
-                            ShotCount = Main.rand.Next(5, 11);
-                            for (int k = 0; k < ShotCount; k++)
-                            {
-                                StoredVel[k] = mDir.ToRotationVector2() * 10f + Main.rand.NextVector2Square(-6f, 6f);
-                                int p = Projectile.NewProjectile(npc.GetSource_FromThis(), mPos - mDir.ToRotationVector2() * 5f, Vector2.Zero, ModContent.ProjectileType<BloomLine>(), 0, 0, Main.myPlayer, 8, npc.whoAmI, StoredVel[k].ToRotation());
-                            }
+                            float distance = Math.Clamp(npc.Center.Distance(target.Center), 160, 1600) / 1600;
+                            float speed = MathHelper.Lerp(0, 2.5f, distance) * (coag ? 1.3f : 1);
+                            npc.velocity += speed * npc.SafeDirectionTo(Main.player[npc.target].Center);
                         }
-                        if ((npc.ai[1] - 90) % 30 == 10)
+                        if (npc.Center.Distance(target.Center) < 16*16 && npc.ai[1] >= 60)
+                            npc.ai[1] = 160;
+                    }
+                    if (npc.ai[1] >= 160) //preparing to fire
+                    {
+                        RotationSpeed = 0f;
+                        if (npc.ai[1] == 170 || npc.ai[1] == 175 && FargoSoulsUtil.HostCheck)
                         {
                             npc.velocity += mDir.ToRotationVector2() * -8f;
-                            if (FargoSoulsUtil.HostCheck)
+                            if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item36 with { Pitch = 0.5f }, mPos);
+                            for (int k = 0; k < Main.rand.Next(15, 21); k++)
                             {
-                                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item36 with {Volume = 3f}, mPos);
-                                for (int k = 0; k < ShotCount; k++)
+                                Vector2 vel = mDir.ToRotationVector2() * 10f + Main.rand.NextVector2Square(-6f, 6f);
+                                int p = Projectile.NewProjectile(npc.GetSource_FromThis(), mPos - mDir.ToRotationVector2() * 5f, vel, ProjectileID.BloodNautilusShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                                if (p.IsWithinBounds(Main.maxProjectiles))
                                 {
-                                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), mPos - mDir.ToRotationVector2() * 5f, StoredVel[k], ProjectileID.BloodNautilusShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                    if (p.IsWithinBounds(Main.maxProjectiles))
-                                    {
-                                        Main.projectile[p].localAI[0] = 1; //no spawn sound
-                                        Main.projectile[p].ai[0] = -9000; //no gravity
-                                        Main.projectile[p].extraUpdates = 1; //speed up
-                                        for (int i = 0; i < 8; i++) //projectile dust bc removing sound kills these too
-                                        {
-                                            Dust obj13 = Main.dust[Dust.NewDust(Main.projectile[p].position, Main.projectile[p].width, Main.projectile[p].height, DustID.Blood, Alpha: 100, Scale: 0.9f)];
-                                            obj13.velocity = (Main.rand.NextFloatDirection() * (float)Math.PI).ToRotationVector2() * 2f + Main.projectile[p].velocity.SafeNormalize(Vector2.Zero) * 2f;
-                                            obj13.fadeIn = 1.1f;
-                                            obj13.position = Main.projectile[p].Center;
-                                        }
-                                    }
+                                    Main.projectile[p].ai[0] = -30; //grav takes longer to kick in
+                                    Main.projectile[p].extraUpdates = 2;
+                                    Main.projectile[p].timeLeft = Main.rand.Next(120, 181); //bc this has no tile collision and lasts too long
                                 }
                             }
-                            for (int j = 0; j < 20; j++)
-                            {
-                                Dust dust5 = Dust.NewDustDirect(mPos + mDir.ToRotationVector2() * 60f - new Vector2(15f), 30, 30, DustID.Blood, 0f, 0f, 0, Color.Transparent, 1.5f);
-                                dust5.velocity = dust5.position.DirectionFrom(mPos + Main.rand.NextVector2Circular(5f, 5f)) * dust5.velocity.Length();
-                                dust5.position -= mDir.ToRotationVector2() * 60f;
-                                dust5 = Dust.NewDustDirect(mPos + mDir.ToRotationVector2() * 100f - new Vector2(20f), 40, 40, DustID.Blood, 0f, 0f, 100, Color.Transparent, 1.5f);
-                                dust5.velocity = dust5.position.DirectionFrom(mPos + Main.rand.NextVector2Circular(10f, 10f)) * (dust5.velocity.Length() + 5f);
-                                dust5.position -= mDir.ToRotationVector2() * 100f;
-                            }
                         }
-                        npc.position -= npc.netOffset;
                     }
+                    npc.position -= npc.netOffset;
 
-                    npc.ai[1] += (npc.ai[1] < 90) ? 1f : 0.5f;
-                    if (npc.ai[1] >= 180)
+                    if (npc.ai[1] >= 200)
                     {
-                        npc.ai[0] = 0;
-                        npc.ai[1] = 0;
+                        npc.ai[0] = npc.ai[1] = 0;
                         npc.ai[2] = npc.direction;
+                        RotationSpeed = 0.1f;
                         npc.netUpdate = true;
                         npc.TargetClosest();
                     }
-
                     return false;
 
                 case 3: //glowing, spawning blood squids, ends at ai1=180
                     {
-                        if (npc.ai[1] >= 179)
+                        npc.ai[1]++;
+                        RotationSpeed = 0f;
+                        npc.direction = (npc.Center.X < target.Center.X) ? 1 : -1;
+
+                        npc.spriteDirection = npc.direction;
+                        if (npc.ai[1] < 180)
                         {
-                            npc.ai[0] = -2;
-                            npc.ai[1] = npc.ai[3] = 0;
-                            npc.ai[2] = 80;
+                            npc.position += npc.netOffset;
+                            float num10 = MathHelper.Clamp(1f - npc.ai[1] / 180 * 1.5f, 0f, 1f);
+                            npc.velocity = Vector2.Lerp(value2: new Vector2(0f, num10 * -1.5f), value1: npc.velocity, amount: 0.03f);
+                            npc.velocity = Vector2.Zero;
+                            npc.rotation = npc.rotation.AngleLerp(0, 0.02f);
+
+                            if (Main.rand.NextBool(3))
+                            {
+                                Dust eyedust = Dust.NewDustDirect(npc.Center - new Vector2(6f), 12, 12, DustID.Blood, Alpha: 60, Scale: 1.4f);
+                                eyedust.position += new Vector2(npc.spriteDirection * 12, 12f);
+                                eyedust.velocity *= 0.1f;
+                            }
+
+                            npc.position -= npc.netOffset;
+                        }
+
+                        //spawn portals in even spread, rather than at random spots and failing in tiles
+                        if (npc.ai[1] <= 30f && npc.ai[1] % 10 == 0 && NPC.CountNPCS(NPCID.BloodSquid) < 3)
+                        {
+                            Vector2 pos = npc.Center - 200 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 3 * npc.ai[1]/10f);
+                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), pos, Vector2.Zero, ProjectileID.BloodNautilusTears, 0, 0f, Main.myPlayer);
+                            if (p.IsWithinBounds(Main.maxProjectiles))
+                                Main.projectile[p].extraUpdates = 1;
+                        }
+
+                        //freeze while squids are doing they thing
+                        if (npc.ai[1] == 90 && stalltime < 180)
+                        {
+                            npc.ai[1] = 90;
+                            stalltime++;
+                        }
+
+                        if (npc.ai[1] >= 180)
+                        {
+                            npc.ai[0] = 0;
+                            npc.ai[1] = npc.ai[3] = stalltime = 0;
+                            npc.netUpdate = true;
+                            npc.TargetClosest();
                         }
                     }
-                    break;
+                    return false;
 
                 default:
                     break;
             }
 
-            BloodNautilus_GetMouthPositionAndRotation(npc, out var mouthpos, out var mouthdir);
-
-            //suck in and kill enemies that get near mouth regardless of vaccuum state
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != npc.type && (n.lifeMax <= npc.lifeMax || n.type == NPCID.BloodEelHead)))
+            //eat enemies near mouth regardless of vaccuum state
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != npc.type && n.type != NPCID.BloodSquid && (n.lifeMax <= npc.lifeMax || n.type == NPCID.BloodEelHead)))
             {
-                if (mouthpos.Distance(n.Center) < npc.width / 2)
+                if (mPos.Distance(n.Center) < npc.width / 2)
                 {
                     npc.AddBuff(ModContent.BuffType<BloodDrinkerBuff>(), 360);
                     CombatText.NewText(n.Hitbox, Color.Red, n.life);
@@ -319,12 +341,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             return base.PreKill(npc);
         }
 
-        public void BreatheIn(Vector2 mPos, float mDir)
+        public void BreatheIn(NPC npc, Vector2 mPos, float mDir, float intensity = 1)
         {
             float randRot = Main.rand.NextFloat(-MathHelper.PiOver4, MathHelper.PiOver4);
-            Color color = Color.Lerp(Color.GhostWhite, Color.DarkRed, Main.rand.NextFloat(0.6f, 0.8f));
+            Color color = Color.Lerp(Color.GhostWhite, Color.DarkRed, Main.rand.NextFloat(0.2f, 1f));
             Vector2 rot = Vector2.UnitX.RotatedBy(mDir + randRot - MathHelper.TwoPi);
-            new ExpandingBloomParticle(mPos + Main.rand.NextFloat(60, 100) * rot, -3 * rot, color, Vector2.One, Vector2.One * 0.1f, 30).Spawn();
+            new ExpandingBloomParticle(mPos + npc.velocity + Main.rand.NextFloat(60, 100) * rot * intensity, -3 * rot * intensity, color, Vector2.One * intensity, Vector2.One * 0.1f * intensity, 30).Spawn();
         }
         public static void BloodNautilus_GetMouthPositionAndRotation(NPC npc, out Vector2 mouthPosition, out float mouthDirection)
         {
@@ -337,28 +359,152 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         }
     }
 
+
+
     public class BloodSquid : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BloodSquid);
 
-        public override void SetDefaults(NPC npc)
+        public int Timer;
+        public float HoverYrng;
+        public float HoverXrng;
+        public float SpeedRng;
+        public bool BloodBeaming;
+        public bool BeamedOnce;
+        public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            base.SetDefaults(npc);
-
-            //npc.knockBackResist += 0.1f;
+            if (NPC.CountNPCS(NPCID.BloodNautilus) > 0)
+            {
+                npc.lifeMax /= 3;
+                npc.life = npc.lifeMax;
+            }
+            HoverYrng = Main.rand.NextFloat(200, 400);
+            HoverXrng = Main.rand.NextFloat(-200, 200);
+            SpeedRng = Main.rand.NextFloat(0.8f, 1.3f);
+            npc.noTileCollide = true;
         }
+        public override bool SafePreAI(NPC npc)
+        {
+            if (npc.alpha == 255)
+            {
+                npc.spriteDirection = npc.direction;
+                npc.velocity.Y = -6f;
+                for (int i = 0; i < 35; i++)
+                {
+                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Blood);
+                    dust.velocity *= 1f;
+                    dust.scale = 1f + Main.rand.NextFloat() * 0.5f;
+                    dust.fadeIn = 1.5f + Main.rand.NextFloat() * 0.5f;
+                    dust.velocity += npc.velocity * 0.5f;
+                }
+            }
+            npc.alpha -= 15;
+            if (npc.alpha < 0) npc.alpha = 0;
+            if (npc.alpha != 0)
+            {
+                for (int j = 0; j < 2; j++)
+                {
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Blood, Scale: 1f + Main.rand.NextFloat() * 0.5f);
+                    d.fadeIn = 1.5f + Main.rand.NextFloat() * 0.5f;
+                    d.velocity += npc.velocity * 0.3f;
+                }
+            }
 
+            Player target = Main.player[npc.target];
+            DelegateMethods.v3_1 = new Vector3(0.5f, 0f, 0);
+            Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
+            Timer++;
+            if (Main.dayTime || npc.ai[2] == 1)
+            {
+                npc.velocity.Y -= 1f;
+                npc.EncourageDespawn(10);
+                if (npc.HasPlayerTarget)
+                    npc.rotation = npc.rotation.AngleTowards(npc.Center.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.5f);
+                return false;
+            }
+
+            if (!BloodBeaming) //hover to relative top of player
+            {
+                npc.TargetClosest();
+                Vector2 aimpos = new(target.Center.X + HoverXrng, target.Center.Y - HoverYrng + Math.Abs(Timer % 120 - 60));
+                if (npc.HasPlayerTarget)
+                {
+                    npc.SimpleFlyMovement(aimpos - npc.Center, 0.33f * SpeedRng);
+                    npc.rotation = npc.rotation.AngleTowards(npc.Center.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.5f);
+                }
+                npc.velocity.X *= 0.97f;
+                npc.velocity.Y *= 0.95f;
+
+                if (Math.Abs(npc.Center.X - target.Center.X) < 1600)
+                {
+                    if (Math.Abs(npc.Center.X - aimpos.X) < 80)
+                        npc.ai[1]++;
+                    if (npc.ai[1] >= 30 || Timer >= 160 && !(BeamedOnce && NPC.CountNPCS(NPCID.BloodNautilus) > 0))
+                    {
+                        BloodBeaming = true;
+                        Timer = 0;
+                        npc.ai[1] = 0;
+                        npc.velocity = Vector2.Zero;
+                    }
+                }
+            }
+            else
+            {
+                npc.rotation = npc.rotation.AngleTowards(0, 0.05f);
+                if (Timer < 90) //charging
+                {
+                    npc.TargetClosest();
+                    npc.velocity *= 0.95f;
+                    if (Math.Abs(npc.velocity.X) < Math.Abs(8 * SpeedRng * npc.direction))
+                        npc.velocity.X -= 0.1f * SpeedRng * npc.direction;
+                    else npc.velocity.X = 8 * SpeedRng * -npc.direction;
+                    if (Timer == 10 && !Main.dedServ)
+                        SoundEngine.PlaySound(SoundID.Item170, npc.Center);
+                    if (Timer % 2 == 0)
+                    {
+                        float randRot = Main.rand.NextFloat(-MathHelper.TwoPi, MathHelper.TwoPi);
+                        Color color = Color.Crimson;
+                        Vector2 rot = Vector2.UnitX.RotatedBy(randRot);
+                        new ExpandingBloomParticle(npc.Center + Main.rand.NextFloat(30, 50) * rot, -2 * rot + npc.velocity, color, Vector2.One, Vector2.One * 0.1f, 30).Spawn();
+                    }
+                }
+                else //blood shot horizontal sweep
+                {
+                    npc.velocity *= 0.95f;
+                    if (Timer == 90) npc.TargetClosest();
+                    if (Timer >= 100)
+                    {
+                        float spd = 12 * SpeedRng;
+                        if (Math.Abs(npc.velocity.X) < Math.Abs(spd * npc.direction))
+                            npc.velocity.X += 0.8f * SpeedRng * npc.direction;
+                        else npc.velocity.X = spd * npc.direction;
+
+                        if (Timer % 15 == 0 && FargoSoulsUtil.HostCheck)
+                        {
+                            Vector2 vel = new(Main.rand.NextFloat(-1f, 1f) + npc.velocity.X / 6, Main.rand.NextFloat(8, 10));
+                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + npc.velocity, vel, ProjectileID.BloodNautilusShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                            if (p.IsWithinBounds(Main.maxProjectiles))
+                                Main.projectile[p].tileCollide = true;
+                        }
+                    }
+                    if (Timer >= 180)
+                    {
+                        BloodBeaming = false;
+                        BeamedOnce = true;
+                        Timer = 0;
+                    }
+                }
+            }
+            return false;
+        }
         public override void AI(NPC npc)
         {
             base.AI(npc);
 
-            //FargoSoulsUtil.PrintAI(npc);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 1200);
         }
     }

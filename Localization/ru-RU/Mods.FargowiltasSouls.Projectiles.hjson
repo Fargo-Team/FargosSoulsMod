@@ -899,7 +899,6 @@ DD2CrystalAura.DisplayName: Аура кристалла
 DD2CrystalDeathray.DisplayName: Луч смерти кристалла
 FlyingDragonHostile.DisplayName: Летающий дракон
 PhantasmalBoltEoC.DisplayName: Фантазматический выстрел
-// BloodSpinShot.DisplayName: Blood Spin Shot
 BloodThornWarning.DisplayName: Предупреждение
 // DreadSuck.DisplayName: Dread Suck
 EelChum.DisplayName: Наживка
@@ -908,3 +907,4 @@ EelDrippler.DisplayName: Стекатель
 LacBeetleCloud.DisplayName: Хитиновое облако
 JavelinSpark.DisplayName: Искра
 // BetsyDD2Shield.DisplayName: Etherian Shield
+// DreadBat.DisplayName: Dread Bat

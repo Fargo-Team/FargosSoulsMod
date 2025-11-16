@@ -469,12 +469,7 @@ namespace FargowiltasSouls.Core.Globals
                             }
                         }
                         else //night
-                        {
-                            if (Main.bloodMoon && normalSpawn)
-                            {
-                                pool[NPCID.ChatteringTeethBomb] = .1f;
-                            }
-                                
+                        {                                
                             if (normalSpawn)
                             {
                                 if (noBiome)

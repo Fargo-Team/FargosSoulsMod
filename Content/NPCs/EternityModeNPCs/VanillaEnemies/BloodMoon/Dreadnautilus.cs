@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -12,6 +13,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon
 {
@@ -38,7 +40,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public float spinspeed;
         public bool OutofSpin;
         public int BatCount;
-        public float stalltime;
+        public int stalltime;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write(OutofSpin);
+            binaryWriter.Write(BatCount);
+            binaryWriter.Write(stalltime);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            OutofSpin = binaryReader.ReadBoolean();
+            BatCount = binaryReader.ReadInt32();
+            stalltime = binaryReader.ReadInt32();
+        }
+
         public override bool SafePreAI(NPC npc)
         {
             if (!npc.HasValidTarget)
@@ -190,8 +205,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         if (npc.ai[1] >= 360) //originally 270
                         {
                             OutofSpin = true;
-                            BatCount = 0;
-                            stalltime = npc.ai[0] = npc.ai[1] = 0f;
+                            BatCount = stalltime = 0;
+                            npc.ai[0] = npc.ai[1] = 0f;
                             npc.netUpdate = true;
                             npc.TargetClosest();
                             npc.ai[2] = npc.direction;
@@ -331,14 +346,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
-        }
-
-        public override bool PreKill(NPC npc)
-        {
-            return base.PreKill(npc);
         }
 
         public void BreatheIn(NPC npc, Vector2 mPos, float mDir, float intensity = 1)
@@ -352,7 +360,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         {
             float num = npc.rotation + 0.47123894f * (float)npc.spriteDirection;
             if (npc.spriteDirection == -1)
-                num += (float)Math.PI;
+                num += MathHelper.Pi;
 
             mouthDirection = num;
             mouthPosition = npc.Center + mouthDirection.ToRotationVector2() * 50f;
@@ -369,8 +377,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public float HoverYrng;
         public float HoverXrng;
         public float SpeedRng;
-        public bool BloodBeaming;
-        public bool BeamedOnce;
+        public bool Sweeping;
+        public bool SweepedOnce;
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
             if (NPC.CountNPCS(NPCID.BloodNautilus) > 0)
@@ -383,6 +391,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             SpeedRng = Main.rand.NextFloat(0.8f, 1.3f);
             npc.noTileCollide = true;
         }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write(Timer);
+            binaryWriter.Write(Sweeping);
+            binaryWriter.Write(SweepedOnce);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            Timer = binaryReader.ReadInt32();
+            Sweeping = binaryReader.ReadBoolean();
+            SweepedOnce = binaryReader.ReadBoolean();
+        }
+
         public override bool SafePreAI(NPC npc)
         {
             if (npc.alpha == 255)
@@ -413,20 +434,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             Player target = Main.player[npc.target];
             DelegateMethods.v3_1 = new Vector3(0.5f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
-            Timer++;
             if (Main.dayTime || npc.ai[2] == 1)
             {
-                npc.velocity.Y -= 1f;
+                npc.velocity.Y -= 0.5f;
                 npc.EncourageDespawn(10);
                 if (npc.HasPlayerTarget)
                     npc.rotation = npc.rotation.AngleTowards(npc.Center.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.5f);
                 return false;
             }
+            else Timer++;
 
-            if (!BloodBeaming) //hover to relative top of player
+            Vector2 aimpos = new(target.Center.X + HoverXrng, target.Center.Y - HoverYrng + Math.Abs(Timer % 120 - 60));
+            if (!Sweeping) //hover to relative top of player
             {
                 npc.TargetClosest();
-                Vector2 aimpos = new(target.Center.X + HoverXrng, target.Center.Y - HoverYrng + Math.Abs(Timer % 120 - 60));
                 if (npc.HasPlayerTarget)
                 {
                     npc.SimpleFlyMovement(aimpos - npc.Center, 0.33f * SpeedRng);
@@ -439,9 +460,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 {
                     if (Math.Abs(npc.Center.X - aimpos.X) < 80)
                         npc.ai[1]++;
-                    if (npc.ai[1] >= 30 || Timer >= 160 && !(BeamedOnce && NPC.CountNPCS(NPCID.BloodNautilus) > 0))
+                    if (npc.ai[1] >= 30 || Timer >= 160 && !(SweepedOnce && NPC.CountNPCS(NPCID.BloodNautilus) > 0))
                     {
-                        BloodBeaming = true;
+                        Sweeping = true;
                         Timer = 0;
                         npc.ai[1] = 0;
                         npc.velocity = Vector2.Zero;
@@ -455,17 +476,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 {
                     npc.TargetClosest();
                     npc.velocity *= 0.95f;
+
                     if (Math.Abs(npc.velocity.X) < Math.Abs(8 * SpeedRng * npc.direction))
                         npc.velocity.X -= 0.1f * SpeedRng * npc.direction;
-                    else npc.velocity.X = 8 * SpeedRng * -npc.direction;
+                    if (npc.HasPlayerTarget)
+                    {
+                        int ydir = Math.Sign(npc.Center.Y - aimpos.Y);
+                        if (Math.Abs(npc.velocity.Y) < Math.Abs(4 * SpeedRng * ydir))
+                            npc.velocity.Y -= 0.3f * SpeedRng * ydir;
+                    }
+
                     if (Timer == 10 && !Main.dedServ)
                         SoundEngine.PlaySound(SoundID.Item170, npc.Center);
                     if (Timer % 2 == 0)
                     {
                         float randRot = Main.rand.NextFloat(-MathHelper.TwoPi, MathHelper.TwoPi);
-                        Color color = Color.Crimson;
                         Vector2 rot = Vector2.UnitX.RotatedBy(randRot);
-                        new ExpandingBloomParticle(npc.Center + Main.rand.NextFloat(30, 50) * rot, -2 * rot + npc.velocity, color, Vector2.One, Vector2.One * 0.1f, 30).Spawn();
+                        new ExpandingBloomParticle(npc.Center + Main.rand.NextFloat(30, 50) * rot, -2 * rot + npc.velocity, Color.Crimson, Vector2.One, Vector2.One * 0.1f, 30).Spawn();
                     }
                 }
                 else //blood shot horizontal sweep
@@ -474,13 +501,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     if (Timer == 90) npc.TargetClosest();
                     if (Timer >= 100)
                     {
-                        float spd = 12 * SpeedRng;
-                        if (Math.Abs(npc.velocity.X) < Math.Abs(spd * npc.direction))
+                        if (Math.Abs(npc.velocity.X) < Math.Abs(12 * SpeedRng * npc.direction))
                             npc.velocity.X += 0.8f * SpeedRng * npc.direction;
-                        else npc.velocity.X = spd * npc.direction;
+                        if (npc.HasPlayerTarget)
+                        {
+                            int ydir = Math.Sign(npc.Center.Y - aimpos.Y);
+                            if (Math.Abs(npc.Center.Y - aimpos.Y) > 80)
+                            {
+                                if (Math.Abs(npc.velocity.Y) < Math.Abs(8 * SpeedRng * ydir))
+                                    npc.velocity.Y -= 0.3f * SpeedRng * ydir;
+                            }
+                        }
 
                         if (Timer % 15 == 0 && FargoSoulsUtil.HostCheck)
                         {
+                            npc.velocity.Y -= 2;
                             Vector2 vel = new(Main.rand.NextFloat(-1f, 1f) + npc.velocity.X / 6, Main.rand.NextFloat(8, 10));
                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + npc.velocity, vel, ProjectileID.BloodNautilusShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                             if (p.IsWithinBounds(Main.maxProjectiles))
@@ -489,18 +524,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
                     if (Timer >= 180)
                     {
-                        BloodBeaming = false;
-                        BeamedOnce = true;
+                        Sweeping = false;
+                        SweepedOnce = true;
                         Timer = 0;
                     }
                 }
             }
             return false;
-        }
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

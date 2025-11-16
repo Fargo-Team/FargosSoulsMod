@@ -469,22 +469,27 @@ namespace FargowiltasSouls.Core.Globals
                             }
                         }
                         else //night
-                        {                                
+                        {
+                            if (Main.bloodMoon && normalSpawn && wallHackerSpawn)
+                            {
+                                pool[NPCID.BloodSquid] = .03f;
+                            }
+                                
                             if (normalSpawn)
                             {
                                 if (noBiome)
                                 {
-                                    pool[worldEvil ? NPCID.CrimsonBunny : NPCID.CorruptBunny] = .1f;
+                                    pool[worldEvil ? NPCID.CrimsonBunny : NPCID.CorruptBunny] = .02f;
                                 }
 
                                 if (snow)
                                 {
-                                    pool[worldEvil ? NPCID.CrimsonPenguin : NPCID.CorruptPenguin] = .1f;
+                                    pool[worldEvil ? NPCID.CrimsonPenguin : NPCID.CorruptPenguin] = .04f;
                                 }
 
                                 if (ocean || Main.raining)
                                 {
-                                    pool[worldEvil ? NPCID.CrimsonGoldfish : NPCID.CorruptGoldfish] = .1f;
+                                    pool[worldEvil ? NPCID.CrimsonGoldfish : NPCID.CorruptGoldfish] = .04f;
                                 }
 
                                 if (Main.moonPhase == 0) //full moon

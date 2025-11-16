@@ -880,7 +880,7 @@ TimFireball.DisplayName: Огненный шар
 TimHatSummon.DisplayName: Волшебная шляпа Тима
 BloodTrail.DisplayName: Кровавый след
 MermanAnchor.DisplayName: Якорь тритона
-// MoonChaliceCup.DisplayName: Moon Chalice Cup
+MoonChaliceCup.DisplayName: Лунная чаша
 // MutantFancyMovementTell.DisplayName: Mutant Fancy Movement Tell
 TrojanSnowPile.DisplayName: Сугроб
 ChloroBomb.DisplayName: Хлорофитовая бомба
@@ -906,5 +906,5 @@ EelChumBucket.DisplayName: Ведро наживки
 EelDrippler.DisplayName: Стекатель
 LacBeetleCloud.DisplayName: Хитиновое облако
 JavelinSpark.DisplayName: Искра
-// BetsyDD2Shield.DisplayName: Etherian Shield
+BetsyDD2Shield.DisplayName: Этерианский щит
 // DreadBat.DisplayName: Dread Bat

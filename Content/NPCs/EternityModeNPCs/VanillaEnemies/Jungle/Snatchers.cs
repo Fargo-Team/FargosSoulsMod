@@ -113,12 +113,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             VineSide = binaryReader.ReadInt32();
             OriginPoint = binaryReader.ReadVector2();
         }
-
+        public override void SetStaticDefaults()
+        {
+            NPCID.Sets.CantTakeLunchMoney[NPCID.Snatcher] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.ManEater] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.AngryTrapper] = true;
+            base.SetStaticDefaults();
+        }
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
 
             npc.damage = (int)(2.0 / 3.0 * npc.damage);
+            
         }
 
         public override void OnFirstTick(NPC npc)

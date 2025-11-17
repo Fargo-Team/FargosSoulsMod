@@ -470,7 +470,7 @@ namespace FargowiltasSouls.Core.Globals
                         }
                         else //night
                         {
-                            if (Main.bloodMoon && normalSpawn && wallHackerSpawn)
+                            if (Main.bloodMoon && normalSpawn && wallHackerSpawn && NPC.CountNPCS(NPCID.BloodSquid) < 1)
                             {
                                 pool[NPCID.BloodSquid] = .03f;
                             }

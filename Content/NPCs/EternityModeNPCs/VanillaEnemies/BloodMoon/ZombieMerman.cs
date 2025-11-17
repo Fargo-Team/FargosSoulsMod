@@ -1,10 +1,7 @@
-using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -181,7 +178,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         if (ShortHopAerialTimer >= 30)
                         {
                             npc.velocity.Y += -6;
-                            npc.velocity.X += 6 * npc.spriteDirection;
+                            npc.velocity.X += 6 * npc.spriteDirection * (npc.FargoSouls().BloodDrinker ? (int)1.5f : 1);
                             ShortHopping = true;
                             ShortHopAerialTimer = 0;
                             npc.ai[0] = 2;
@@ -217,8 +214,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             {
                                 for (int i = 0; i <= 3; i++)
                                 {
+                                    float ai1 = Main.rand.NextFloat(0.5f, 1f) * (npc.FargoSouls().BloodDrinker ? (int)1.5f : 1);
                                     Vector2 vel = 16f * j * Vector2.UnitX.RotatedBy(MathHelper.PiOver4 / 3 * i * -j);
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.SharpTears, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0f, Main.rand.NextFloat(0.5f, 1f));
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.SharpTears, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0f, ai1);
                                 }
                             }
                         }

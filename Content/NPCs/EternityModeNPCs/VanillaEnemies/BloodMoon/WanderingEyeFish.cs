@@ -82,19 +82,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 }
                 if (TeleDashTimer >= 390)
                 {
+                    float coag = npc.FargoSouls().BloodDrinker ? (int)1.5f : 1;
                     if (DashCount == 0 && Pos1 != Vector2.Zero)
                     {
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos1, npc.velocity, 1f, 2f);
+                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos1, npc.velocity, 1f * coag, 2f * coag);
                         if (npc.Center.Distance(Pos1) <= 16) SpawnScythes(npc);
                     }
                     if (DashCount == 1 && Pos2 != Vector2.Zero)
                     {
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos2, npc.velocity, 1f, 2f);
+                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos2, npc.velocity, 1f * coag, 2f * coag);
                         if (npc.Distance(Pos2) <= 16) SpawnScythes(npc);
                     }
                     if (DashCount == 2 && Pos3 != Vector2.Zero)
                     {
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos3, npc.velocity, 1f, 2f);
+                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Pos3, npc.velocity, 1f * coag, 2f * coag);
                         if (npc.Distance(Pos3) <= 16) SpawnScythes(npc);
                     }
                     npc.rotation = npc.velocity.ToRotation() * npc.spriteDirection;

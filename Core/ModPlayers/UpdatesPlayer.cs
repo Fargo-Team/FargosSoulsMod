@@ -524,8 +524,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);
 
-            if (Anticoagulation)
-                DamageOverTime(4, true);
+            //if (Anticoagulation)
+                //DamageOverTime(4, true);
 
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);

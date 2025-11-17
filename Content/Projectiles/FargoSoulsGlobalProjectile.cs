@@ -34,6 +34,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -1361,6 +1362,18 @@ namespace FargowiltasSouls.Content.Projectiles
                     Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, vel, ModContent.ProjectileType<FrostShardFriendly>(), projectile.damage, 2f, projectile.owner);
                 }
                 projectile.Kill();
+            }
+
+            NPC sourceNPC = projectile.GetSourceNPC();
+            if (sourceNPC is not null && sourceNPC.FargoSouls().BloodDrinker && projectile.damage > 0 && projectile.hostile)
+            {
+                Vector2 randompos = projectile.position + new Vector2(Main.rand.Next(0, projectile.width), Main.rand.Next(0, projectile.height));
+                Vector2 vel = Main.rand.NextVector2Circular(2, 2);
+                vel.Y -= projectile.height / 10;
+                Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
+                if (Main.rand.NextBool(8)) 
+                    new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                Lighting.AddLight(projectile.Center, TorchID.Crimson);
             }
         }
         public override bool? Colliding(Projectile projectile, Rectangle projHitbox, Rectangle targetHitbox)

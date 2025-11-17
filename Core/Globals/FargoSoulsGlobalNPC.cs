@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
@@ -29,11 +34,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
@@ -640,13 +640,23 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (BloodDrinker)
+            if (BloodDrinker && !Main.gamePaused)
             {
-                if (!Main.rand.NextBool(3))
+                /*if (!Main.rand.NextBool(2))
                 {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.LifeDrain, npc.velocity.X * 0.2f, npc.velocity.Y * 0.2f, 0, Color.White, 2.5f);
+                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
                     Main.dust[d].noGravity = true;
-                }
+                    Main.dust[d].velocity *= 0.5f;
+                    Main.dust[d].velocity.Y -= npc.height / 10;
+                    Main.dust[d].fadeIn = 2f;
+                }*/
+                Vector2 randompos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
+                Vector2 vel = Main.rand.NextVector2Circular(2, 2);
+                vel.Y -= npc.height / 10;
+                Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
+                if (Main.rand.NextBool()) 
+                    new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                Lighting.AddLight(npc.position, TorchID.Crimson);
             }
 
             if (PungentGazeTime > 0)

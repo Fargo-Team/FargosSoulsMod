@@ -1324,7 +1324,8 @@ namespace FargowiltasSouls.Core.Globals
             if (!WorldSavingSystem.EternityMode)
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
-            if (BeetleTimer > 0)
+            //disabled until i can fix this
+            /*if (BeetleTimer > 0 && !npc.IsABestiaryIconDummy)
             {
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
@@ -1332,7 +1333,7 @@ namespace FargowiltasSouls.Core.Globals
                 int type = BeetleUtilAura ? ItemID.VioletDye : BeetleOffenseAura ? ItemID.RedDye : ItemID.CyanDye;
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(type);
                 shader.Apply(npc, new Terraria.DataStructures.DrawData?());
-            }
+            }*/
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

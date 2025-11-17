@@ -199,33 +199,37 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override void AI(NPC npc)
         {
-            npc.TargetClosest(); // fix weird thing where it just runs away for no reason?
+            if (!Main.dayTime)
+                npc.TargetClosest(); // fix weird thing where it just runs away for no reason?
             Player target = Main.player[npc.target];
             npc.GravityMultiplier *= 1;
 
             if (npc.FargoSouls().BloodDrinker && npc.ai[0] == 0)
                 npc.ai[1]--;
 
-            if (!Collision.CanHitLine(npc.Center, 0, 0, target.Center, 0, 0))
-            { // force vanilla attack because dude is stuck in a wall and this game sucks
-                if (AttackTimer++ >= 120 && npc.ai[0] == 0 && npc.velocity.Y == 0)
-                {
-                    npc.ai[0] = 1;
-                    npc.ai[1] = 60;
-                    AttackTimer = 0;
+            if (!Main.dayTime)
+            {
+                if (!Collision.CanHitLine(npc.Center, 0, 0, target.Center, 0, 0))
+                { // force vanilla attack because dude is stuck in a wall and this game sucks
+                    if (AttackTimer++ >= 120 && npc.ai[0] == 0 && npc.velocity.Y == 0)
+                    {
+                        npc.ai[0] = 1;
+                        npc.ai[1] = 60;
+                        AttackTimer = 0;
+                    }
                 }
-            }
-            else if (Math.Abs(target.Center.X - npc.Center.X) >= 16 * 30 && Math.Abs(target.Center.Y - npc.Center.Y) <= 16 * 20 && VanillaAttackCycles < 2)
-            { // force charge if rungodding
-                if (AttackTimer++ >= 240 && npc.ai[0] == 0)
-                {
-                    State = 2;
-                    VanillaAttackCycles = 0;
-                    AttackTimer = 0;
-                    Frame = 2;
+                else if (Math.Abs(target.Center.X - npc.Center.X) >= 16 * 30 && Math.Abs(target.Center.Y - npc.Center.Y) <= 16 * 20 && VanillaAttackCycles < 2)
+                { // force charge if rungodding
+                    if (AttackTimer++ >= 240 && npc.ai[0] == 0)
+                    {
+                        State = 2;
+                        VanillaAttackCycles = 0;
+                        AttackTimer = 0;
+                        Frame = 2;
+                    }
                 }
+                else AttackTimer = 0;
             }
-            else AttackTimer = 0;
 
             if (npc.ai[0] != 0 && npc.ai[1] == 60)
                 VanillaAttackCycles++;

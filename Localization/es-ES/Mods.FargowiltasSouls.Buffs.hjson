@@ -170,7 +170,7 @@ AbomRebirthBuff: {
 
 AnticoagulationBuff: {
 	// DisplayName: Anticoagulation
-	// Description: Losing life, shed blood when hurt, enemies will drink it and grow stronger
+	// Description: You shed blood when hurt that empowers enemies
 }
 
 AntisocialBuff: {

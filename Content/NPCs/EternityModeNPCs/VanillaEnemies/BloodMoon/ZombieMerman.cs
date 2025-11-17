@@ -168,7 +168,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         }
                     }
                     JumpTimer = 0;
-                    JumpTimer++;
+                    if (!Main.dayTime)
+                        JumpTimer++;
                     return false;
                 }
                 else
@@ -193,7 +194,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
                 }
 
-                if (npc.HasValidTarget && npc.velocity.Y == 0)
+                if (npc.HasValidTarget && npc.velocity.Y == 0 && !Main.dayTime)
                 {
                     JumpTimer++;
                     int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();

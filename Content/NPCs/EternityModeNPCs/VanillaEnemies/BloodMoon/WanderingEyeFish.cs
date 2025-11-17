@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override bool SafePreAI(NPC npc)
         {
-            if (npc.HasPlayerTarget && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
+            if (npc.HasPlayerTarget && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0) && !Main.dayTime)
                 TeleDashTimer++;
             Player player = Main.player[npc.target];
             DelegateMethods.v3_1 = new Vector3(0.8f, 0f, 0);

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -27,7 +26,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.AI(npc);
             //EModeGlobalNPC.Aura(npc, 100, BuffID.Cursed, false, 20);
-            npc.dontTakeDamage = false;
             Player target = Main.player[npc.target];
             if (Math.Abs(npc.Center.X - target.Center.X) <= 16*40 && Math.Abs(npc.Center.Y - target.Center.Y) <= 16*10)
             {

@@ -117,8 +117,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 case 1: //chains
                     {
-                        Main.NewText(hasPlayedLoop);
-                        Main.NewText(looptimer);
                         ++looptimer;
                         if (looptimer >= 90 && !hasPlayedLoop)
                         {

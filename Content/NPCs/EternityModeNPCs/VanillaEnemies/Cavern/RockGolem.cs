@@ -1,10 +1,11 @@
+using System;
+using System.IO;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -17,6 +18,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public int JumpTimer;
         public int Frame;
+        public int MiniBoulderCount;
         public bool Jumped;
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -37,7 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.SetDefaults(npc);
 
-            JumpTimer = 300 + Main.rand.Next(60);
+            JumpTimer = Main.rand.Next(60);
         }
 
         public override bool SafePreAI(NPC npc)
@@ -48,6 +50,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (Main.GameUpdateCount % 49 == 0)
                     CombatText.NewText(npc.Hitbox, Color.Gray, "z");
                 return false;
+            }
+
+            //throw mini boulder instead of rock for 1/3 rocks
+            if (npc.ai[2] == 83 && MiniBoulderCount++ % 3 == 0 && FargoSoulsUtil.HostCheck && !Main.player[npc.target].Hitbox.Intersects(npc.Hitbox) && Collision.CanHit(Main.player[npc.target], npc))
+            {
+                Vector2 vector5 = npc.DirectionTo(Main.player[npc.target].Center) * 8;
+                if (vector5.HasNaNs())
+                    vector5 = new Vector2(npc.direction * 8, 0f);
+                Vector2 vel = (vector5 + Utils.RandomVector2(Main.rand, -0.8f, 0.8f)).SafeNormalize(Vector2.Zero) * 8;
+                vel.Y -= 4;
+                int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.MiniBoulder, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.7f), 1f, Main.myPlayer);
+                npc.ai[2] = 84;
             }
 
             const float gravity = 0.4f;
@@ -119,6 +133,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     npc.noTileCollide = Collision.SolidCollision(npc.position, npc.width, npc.height);
                     return false;
                 }
+                if (JumpTimer < 0)
+                {
+                    Frame = 14;
+                    npc.velocity = Vector2.Zero;
+                    JumpTimer++;
+                    return false;
+                }
             }
 
             if (npc.HasValidTarget && (Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0)
@@ -130,8 +151,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if (npc.velocity.Y == 0f && Jumped)
             {
                 Jumped = false;
-                if (FargoSoulsUtil.HostCheck && Main.hardMode)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.DD2OgreStomp, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                JumpTimer = -60;
+                SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, npc.Center);
+                for (int i = 0; i < 3; i++)
+                    Collision.HitTiles(npc.position, npc.velocity, npc.width, npc.height);
+                Point scanAreaStart = npc.TopLeft.ToTileCoordinates();
+                Point scanAreaEnd = npc.BottomRight.ToTileCoordinates();
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, new(0, -1), ProjectileID.DD2OgreStomp, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                    if (p.IsWithinBounds(Main.maxProjectiles))
+                    {
+                        Main.projectile[p].CreateImpactExplosion(2, npc.Center, ref scanAreaStart, ref scanAreaEnd, npc.width, out bool causedShockwaves);
+                        Main.projectile[p].CreateImpactExplosion2_FlailTileCollision(npc.Center, false, npc.velocity);
+                        Main.projectile[p].timeLeft = Main.hardMode ? 20 : 0;
+                    }
+                }
             }
 
             return result;
@@ -139,9 +174,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (Jumped) npc.frame.Y = Frame * frameHeight;
+            if (Jumped || JumpTimer < 0) npc.frame.Y = Frame * frameHeight;
         }
 
+        public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
+        {
+            if (projectile.type == ProjectileID.MiniBoulder) return false;
+            return base.CanBeHitByProjectile(npc, projectile);
+        }
         public override void OnKill(NPC npc)
         {
             if (FargoSoulsUtil.HostCheck)

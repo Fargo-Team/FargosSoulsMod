@@ -1,9 +1,9 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -15,8 +15,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelArms : TrojanSquirrelLimb
     {
-        public LoopedSoundInstance? Loop;
         int looptimer;
+        public bool hasPlayedLoop;
         public int ArmsAnimationType;
         public int ArmsAnimationAngle = 1;
         public int AltArmAnimationType = -1;
@@ -36,6 +36,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.height = baseHeight = 64;
         }
 
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(looptimer);
+            writer.Write(hasPlayedLoop);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            looptimer = reader.ReadInt32();
+            hasPlayedLoop = reader.ReadBoolean();
+        }
+
         public override void AI()
         {
             //return;
@@ -44,16 +56,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (body == null)
                 return;
 
+            if (!hasPlayedLoop && looptimer > 0 && NPC.ai[0] != 1)
+                looptimer = 0;
+
             NPC.velocity = Vector2.Zero;
             NPC.target = body.target;
             NPC.direction = NPC.spriteDirection = body.direction;
             NPC.Center = body.Bottom + new Vector2(18f * NPC.direction, -105f) * body.scale;
-            
-            if (NPC.ai[0] != 1 && Loop?.HasLoopSoundBeenStarted == true)
-            {
-                looptimer = 0;
-                Loop?.Stop();
-            }
 
             AltArmAnimationType = -1;
 
@@ -108,20 +117,23 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 case 1: //chains
                     {
-                        if (++looptimer >= 90)
-                        {   
-                            
-                            Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.2f }, () =>
+                        ++looptimer;
+                        if (looptimer >= 90 && !hasPlayedLoop)
+                        {
+                            hasPlayedLoop = true;
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.2f, IsLooped = true}, NPC.Center, delegate (ActiveSound s)
                             {
-                                return NPC == null || !NPC.active || NPC.ai[0] != 1;
+                                s.Position = NPC.Center;
+                                s.Volume = Main.gamePaused ? 0 : 0.2f;
+                                if (Main.gameMenu || !NPC.active || NPC.ai[0] != 1)
+                                {
+                                    hasPlayedLoop = false;
+                                    return false;
+                                }
+                                    
+                                return true;
                             });
 
-                            Loop?.Update(NPC.Center);
-
-                            if (Loop?.HasBeenStopped == true && Loop?.HasLoopSoundBeenStarted == true)
-                            {
-                                Loop?.Restart();
-                            }
                         }
 
                         int start = 90;
@@ -288,7 +300,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 Vector2 pos = GetShootPos();
 
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball, pos);
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball with { Volume = 0.5f}, pos);
 
                                 float ratio = (NPC.ai[1] - start) / (end - start);
 
@@ -451,7 +463,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (NPC.life <= 0)
             {
-                Loop?.Stop();
                 for (int i = 8; i <= 9; i++)
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);

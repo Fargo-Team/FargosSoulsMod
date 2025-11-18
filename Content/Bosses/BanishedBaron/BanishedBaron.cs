@@ -20,6 +20,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -38,7 +39,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     public class BanishedBaron : ModNPC
     {
         Player player => Main.player[NPC.target];
-        public LoopedSoundInstance ThrusterLoop;
 
         #region Variables
         public enum StateEnum //ALL states
@@ -89,6 +89,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public int Trail = 0;
 
         bool DidWhirlpool = false;
+
+        bool startedThrusterLoop = false;
 
         public int Frame = 0;
         public int Phase = 1;
@@ -189,6 +191,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             writer.WriteVector2(LockVector2);
             writer.Write(LastState);
             writer.Write(DidWhirlpool);
+            writer.Write(startedThrusterLoop);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -200,6 +203,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             LockVector2 = reader.ReadVector2();
             LastState = reader.ReadInt32();
             DidWhirlpool = reader.ReadBoolean();
+            startedThrusterLoop = reader.ReadBoolean();
         }
         #endregion
         #region Overrides
@@ -499,22 +503,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             return base.PreAI();
         }
         public override void AI()
-        {   
-
-            if (Phase == 2)
+        {
+            //Main.NewText(NPC.velocity.Length() / 15);
+            if (Phase == 2 && !startedThrusterLoop)
             {
-                ThrusterLoop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.BaronThrusterLoop with { PauseBehavior = PauseBehavior.StopWhenGamePaused }, () =>
+                startedThrusterLoop = true;
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronThrusterLoop with { Volume = 0.8f, IsLooped = true}, NPC.Center, delegate (ActiveSound s)
                 {
-                    return !NPC.active || State == (int)StateEnum.DeathAnimation;
-                });
+                    s.Position = NPC.Center;
+                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                    s.Pitch = 1 + (NPC.velocity.Length() / 20);
+                    if (!NPC.active || State == (int)StateEnum.DeathAnimation)
+                        return false;
 
-                ThrusterLoop?.Update(NPC.Center, sound =>
-                {
-                    sound.Volume = 0.8f;
+                    return true;
                 });
             }
-
-
 
 
 

@@ -1,7 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.IO;
@@ -19,12 +18,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         private int syncTimer;
         private Vector2 mousePos;
-        public LoopedSoundInstance Loop;
 
         public override void OnSpawn(IEntitySource source)
         {
+            Player player = Main.player[Projectile.owner];
             SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f}, Projectile.Center);
-            
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true}, player.Center, delegate (ActiveSound s)
+            {
+                s.Volume = Main.gamePaused ? 0 : 0.6f;
+                s.Position = player.Center;
+                if (Main.gameMenu || player.dead || !player.active || !Projectile.active)
+                    return false;
+
+                return true;
+            });
+
             base.OnSpawn(source);
         }
 
@@ -77,19 +85,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
-
-            Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.DiffractorLoop, () =>
-            {
-                return !Projectile.active;
-            });
-
-            Loop.Update(Projectile.Center, sound =>
-            {
-                sound.Volume = 0.6f;
-            });
-
-
-
 
 
             if (player.dead || !player.active)

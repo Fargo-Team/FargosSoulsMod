@@ -730,5 +730,12 @@ ExpixiveBuff: {
 
 QuicksandBuff: {
 	DisplayName: Зыбучие пески
-	// Description: Mods.FargowiltasSouls.Buffs.QuicksandBuff.Description
+	// Description: You are sinking
+}
+
+RunicRitualBuff: {
+	// DisplayName: Runic Ritual
+	// Description: You are charging mana
+	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
+	// FailureText: Not enough mana
 }

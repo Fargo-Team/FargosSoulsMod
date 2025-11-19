@@ -1034,18 +1034,18 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 	/* VanityTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		[i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		[i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		[i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		[i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		''' */
 	/* RuminateTooltip:
 		'''
@@ -1056,10 +1056,10 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 }
@@ -1075,10 +1075,10 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 	/* RuminateTooltip:
@@ -1090,10 +1090,10 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 }
@@ -1368,14 +1368,13 @@ MutantEye: {
 		''' */
 }
 
-MysticSkull: {
+RunicCandle: {
 	// DisplayName: Runic Candle
 	/* Tooltip:
 		'''
-		Works from inventory or vanity slots
-		Right click to disable
-		Grants immunity to Suffocation
-		Automatically use mana potions when needed
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		    Grants immunity to Suffocation
+		    Automatically use mana potions when needed
 		'It burns with ephemeral soulflame'
 		''' */
 	/* VanityTooltip:
@@ -1385,14 +1384,19 @@ MysticSkull: {
 		''' */
 }
 
-MysticSkullInactive: {
+RunicCandleInactive: {
 	// DisplayName: Runic Candle (Inactive)
 	/* Tooltip:
 		'''
-		Currently inactive, Right click to activate
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		    Grants immunity to Suffocation
+		    Automatically use mana potions when needed
+		'It burns with ephemeral soulflame'
+		''' */
+	/* VanityTooltip:
+		'''
 		Grants immunity to Suffocation
 		Automatically use mana potions when needed
-		'It burns with ephemeral soulflame'
 		''' */
 }
 

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 GetItemTuple(ModContent.ItemType<FrigidGrasp>()),
                 GetItemTuple(ModContent.ItemType<ChaliceofTheMoon>()),
                 GetItemTuple(ModContent.ItemType<HeartoftheMasochist>()),
-                GetItemTuple(ModContent.ItemType<MysticSkull>()),
+                GetItemTuple(ModContent.ItemType<RunicCandle>()),
                 GetItemTuple(ModContent.ItemType<NymphsPerfume>()),
                 GetItemTuple(ModContent.ItemType<SandsofTime>()),
                 GetItemTuple(ModContent.ItemType<SaucerControlConsole>()),

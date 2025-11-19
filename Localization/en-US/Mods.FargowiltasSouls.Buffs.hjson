@@ -724,11 +724,18 @@ VortexStealthCDBuff: {
 }
 
 ExpixiveBuff: {
-	DisplayName: Expixive Buff
+	DisplayName: Expixive
 	Description: The lesser fairies will fight to the end for you
 }
 
 QuicksandBuff: {
-	DisplayName: Quicksand Buff
-	Description: Mods.FargowiltasSouls.Buffs.QuicksandBuff.Description
+	DisplayName: Quicksand
+	Description: You are sinking
+}
+
+RunicRitualBuff: {
+	DisplayName: Runic Ritual
+	Description: You are charging mana
+	ProgressiveDescription: Your next weapon hit will deal {0}x damage
+	FailureText: Not enough mana
 }

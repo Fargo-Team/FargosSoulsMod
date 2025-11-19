@@ -209,3 +209,8 @@ DCUEffect: {
 	DisplayName: Буросодержащий модуль
 	Tooltip: "[i:2768] Призывает улучшенный ездовой бур"
 }
+
+RunicCandleEffect: {
+	// DisplayName: Runic Ritual
+	// Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+}

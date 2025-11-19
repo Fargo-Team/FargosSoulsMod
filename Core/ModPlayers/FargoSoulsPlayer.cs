@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
-        
+
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
         public bool Toggler_ExtraAttacksDisabled = false;
@@ -119,9 +119,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int ToggleRebuildCooldown = 0;
         public int EmodeToggleCooldown = 0;
         public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
-        public bool ImmuneToDamage => 
+        public bool ImmuneToDamage =>
             BetsyDashing ||
-            GoldShell || 
+            GoldShell ||
             SpectreGhostTime > 0;
 
         public bool IsStillHoldingInSameDirectionAsMovement
@@ -309,6 +309,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 NekomiHitCD--;
             if (NekomiAttackReadyTimer > 0)
                 NekomiAttackReadyTimer--;
+            if (!Player.HasBuff<RunicRitualBuff>())
+            {
+                RunicRitualManaGoal = 0;
+                RunicRitualManaStored = 0;
+                RunicRitualTime = 0;
+            }
 
             BrainMinion = false;
             EaterMinion = false;
@@ -615,6 +621,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             NekomiMeter = 0;
             NekomiTimer = 0;
             NekomiAttackReadyTimer = 0;
+            RunicRitualManaGoal = 0;
+            RunicRitualManaStored = 0;
+            RunicRitualTime = 0;
 
             CirnoGrazeCounter = 0;
 
@@ -781,7 +790,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     AdamantiteEffect.CalcAdamantiteAttackSpeed(Player, item);
                 }
-                
+
                 float originalAttackSpeed = AttackSpeed;
                 float originalUseTime = useTime / AttackSpeed;
                 if (UseTimeDebt > 1f)
@@ -1061,7 +1070,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Vector2 spawnpos = windleft ? Player.Right + new Vector2(5, 0) : Player.Left + new Vector2(-5, 0);
                     Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
-                    float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi*2 + Main.rand.NextFloatDirection() * 0.51f;
+                    float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
                     Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
                     p.Velocity.X += Main.windSpeedCurrent * 10;
                     p.Spawn();
@@ -1081,7 +1090,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     int heal = Player.GetHealLife(potion); //GetHealMultiplier(potion.healLife);
                     float threshold = ClientConfig.Instance.RainbowHealThreshold / 100f;
                     if (Player.statLife < Player.statLifeMax2 * threshold && //heal when low
-                        //Player.statLife < Player.statLifeMax2 - heal && //only heal when full benefit (no wasted overheal)
+                                                                             //Player.statLife < Player.statLifeMax2 - heal && //only heal when full benefit (no wasted overheal)
                         Main.npc.Any(n => n.active && n.damage > 0 && !n.friendly //only heal when danger nearby (not after respawn in safety)
                             && Player.Distance(n.Center) < 1200 && (n.noTileCollide || Collision.CanHitLine(Player.Center, 0, 0, n.Center, 0, 0))))
                     {
@@ -1173,7 +1182,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     damageSource = DeathByLocalization("Infested");
 
                 //if (Anticoagulation)
-                    //damageSource = DeathByLocalization("Anticoagulation");
+                //damageSource = DeathByLocalization("Anticoagulation");
 
                 if (Rotting)
                     damageSource = DeathByLocalization("Rotting");
@@ -1202,17 +1211,17 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!retVal)
             {
                 //if (!Main.dedServ)
-                    //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/Revive"), Player.Center);
+                //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/Revive"), Player.Center);
 
                 if (Player.whoAmI == Main.myPlayer && MutantSetBonusItem != null)
                     Projectile.NewProjectile(Player.GetSource_Accessory(MutantSetBonusItem), Player.Center, -Vector2.UnitY, ModContent.ProjectileType<GiantDeathray>(), (int)(7000 * Player.ActualClassDamage(DamageClass.Magic)), 10f, Player.whoAmI);
             }
 
-            
+
             if (Main.myPlayer == Player.whoAmI && WorldSavingSystem.EternityMode && retVal)
             {
                 if (Player.statLife <= 0)
-                {      
+                {
                     if (LumUtils.AnyBosses())
                     {
                         ModContent.GetInstance<FiftyDeathToEternityBossAchievement>().IntCondition.Value++;
@@ -1289,8 +1298,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-        
-        
+
+
 
         public override void OnExtraJumpStarted(ExtraJump jump, ref bool playSound)
         {
@@ -1558,13 +1567,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Player.HasEffect<HallowEffect>())
             {
-                
+
                 if (FargowiltasSouls.DrawingTooltips)
                 {
                     float mult = Player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
                     healValue = (int)(healValue * mult);
                 }
-                    
+
                 else
                     healValue = 0;
             }

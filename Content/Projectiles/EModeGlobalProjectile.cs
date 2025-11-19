@@ -752,7 +752,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         int target = 0;
                         if (projectile.ai[1] == 0f)
                         {
-                            for (int npc = 0; npc < 200; npc++)
+                            for (int npc = 0; npc < Main.maxNPCs; npc++)
                             {
                                 NPC nPC = Main.npc[npc];
                                 if (nPC.CanBeChasedBy(projectile))

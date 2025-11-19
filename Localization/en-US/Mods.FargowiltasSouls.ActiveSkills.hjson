@@ -209,3 +209,8 @@ DCUEffect: {
 	DisplayName: Drill Containment Unit
 	Tooltip: "[i:2768] Summons an improved Drill mount"
 }
+
+RunicCandleEffect: {
+	DisplayName: Runic Ritual
+	Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+}

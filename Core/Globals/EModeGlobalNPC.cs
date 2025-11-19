@@ -1332,6 +1332,7 @@ namespace FargowiltasSouls.Core.Globals
                 int type = BeetleUtilAura ? ItemID.VioletDye : BeetleOffenseAura ? ItemID.RedDye : ItemID.CyanDye;
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(type);
                 shader.Apply(npc, new Terraria.DataStructures.DrawData?());
+
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }

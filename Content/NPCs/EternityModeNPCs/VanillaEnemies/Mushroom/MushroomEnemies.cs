@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
         {
             base.OnKill(npc);
 
-            if (FargoSoulsUtil.HostCheck && Main.hardMode && Main.rand.NextBool())
+            /*if (FargoSoulsUtil.HostCheck && Main.hardMode && Main.rand.NextBool())
             {
                 if (NPC.CountNPCS(NPCID.FungiSpore) < 24)
                 {
@@ -39,14 +39,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                     FargoSoulsUtil.NewNPCEasy(npc.GetSource_Death(), npc.Center, NPCID.SporeBat,
                         velocity: 0.5f * new Vector2(Main.rand.NextFloat(-5, 5), Main.rand.NextFloat(-5, 5)));
                 }
-            }
+            }*/
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Poisoned, 300);
+            //target.AddBuff(BuffID.Poisoned, 300);
         }
 
     }

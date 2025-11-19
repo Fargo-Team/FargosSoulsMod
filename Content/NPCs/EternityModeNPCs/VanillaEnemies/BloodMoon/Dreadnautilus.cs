@@ -89,6 +89,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 }
             }
             BloodNautilus_GetMouthPositionAndRotation(npc, out var mPos, out var mDir); //copy pasted vanilla function used for most purposes
+
+            //eat enemies near mouth regardless of vaccuum state
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != npc.type && n.type != NPCID.BloodSquid && (n.lifeMax <= npc.lifeMax || n.type == NPCID.BloodEelHead)))
+            {
+                if (mPos.Distance(n.Center) < npc.width / 2)
+                {
+                    npc.AddBuff(ModContent.BuffType<BloodDrinkerBuff>(), 360);
+                    CombatText.NewText(n.Hitbox, Color.Red, n.life);
+
+                    n.velocity = Vector2.Zero; //dont sent gores flying
+                    n.life = 0;
+                    n.HitEffect();
+                    n.checkDead();
+                    n.active = false;
+                }
+            }
+
             switch ((int)npc.ai[0])
             {
                 case -1: //vanilla spawn animation
@@ -325,22 +342,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     break;
             }
 
-            //eat enemies near mouth regardless of vaccuum state
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.type != npc.type && n.type != NPCID.BloodSquid && (n.lifeMax <= npc.lifeMax || n.type == NPCID.BloodEelHead)))
-            {
-                if (mPos.Distance(n.Center) < npc.width / 2)
-                {
-                    npc.AddBuff(ModContent.BuffType<BloodDrinkerBuff>(), 360);
-                    CombatText.NewText(n.Hitbox, Color.Red, n.life);
-
-                    n.velocity = Vector2.Zero; //dont sent gores flying
-                    n.life = 0;
-                    n.HitEffect();
-                    n.checkDead();
-                    n.active = false;
-                }
-            }
-
             return base.SafePreAI(npc);
         }
 
@@ -432,6 +433,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             }
 
             Player target = Main.player[npc.target];
+            float speedmult = SpeedRng * (npc.FargoSouls().BloodDrinker ? 1.6f : 1);
             DelegateMethods.v3_1 = new Vector3(0.5f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
             if (Main.dayTime || npc.ai[2] == 1)
@@ -450,7 +452,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 npc.TargetClosest();
                 if (npc.HasPlayerTarget)
                 {
-                    npc.SimpleFlyMovement(aimpos - npc.Center, 0.33f * SpeedRng);
+                    npc.SimpleFlyMovement(aimpos - npc.Center, 0.33f * speedmult);
                     npc.rotation = npc.rotation.AngleTowards(npc.Center.DirectionTo(target.Center).ToRotation() - MathHelper.PiOver2, 0.5f);
                 }
                 npc.velocity.X *= 0.97f;
@@ -477,13 +479,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     npc.TargetClosest();
                     npc.velocity *= 0.95f;
 
-                    if (Math.Abs(npc.velocity.X) < Math.Abs(8 * SpeedRng * npc.direction))
-                        npc.velocity.X -= 0.1f * SpeedRng * npc.direction;
+                    if (Math.Abs(npc.velocity.X) < Math.Abs(8 * speedmult * npc.direction))
+                        npc.velocity.X -= 0.1f * speedmult * npc.direction;
                     if (npc.HasPlayerTarget)
                     {
                         int ydir = Math.Sign(npc.Center.Y - aimpos.Y);
-                        if (Math.Abs(npc.velocity.Y) < Math.Abs(4 * SpeedRng * ydir))
-                            npc.velocity.Y -= 0.3f * SpeedRng * ydir;
+                        if (Math.Abs(npc.velocity.Y) < Math.Abs(4 * speedmult * ydir))
+                            npc.velocity.Y -= 0.3f * speedmult * ydir;
                     }
 
                     if (Timer == 10 && !Main.dedServ)
@@ -501,15 +503,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     if (Timer == 90) npc.TargetClosest();
                     if (Timer >= 100)
                     {
-                        if (Math.Abs(npc.velocity.X) < Math.Abs(12 * SpeedRng * npc.direction))
-                            npc.velocity.X += 0.8f * SpeedRng * npc.direction;
+                        if (Math.Abs(npc.velocity.X) < Math.Abs(12 * speedmult * npc.direction))
+                            npc.velocity.X += 0.8f * speedmult * npc.direction;
                         if (npc.HasPlayerTarget)
                         {
                             int ydir = Math.Sign(npc.Center.Y - aimpos.Y);
                             if (Math.Abs(npc.Center.Y - aimpos.Y) > 80)
                             {
-                                if (Math.Abs(npc.velocity.Y) < Math.Abs(8 * SpeedRng * ydir))
-                                    npc.velocity.Y -= 0.3f * SpeedRng * ydir;
+                                if (Math.Abs(npc.velocity.Y) < Math.Abs(8 * speedmult * ydir))
+                                    npc.velocity.Y -= 0.3f * speedmult * ydir;
                             }
                         }
 

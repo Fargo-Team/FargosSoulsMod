@@ -3,14 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -63,6 +61,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             Player target = Main.player[npc.target];
             DelegateMethods.v3_1 = new Vector3(0.8f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
+            float coag = npc.FargoSouls().BloodDrinker ? 1.5f : 1;
             if (npc.wet)
             {
                 State = 0;
@@ -137,7 +136,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             }
             if (State == 2)
             {
-                AttackTimer++;
+                AttackTimer += (int)coag;
                 bool charging = AttackTimer >= 150;
                 if (AttackTimer % 8 == 0) Frame++;
                 if (Frame >= (AttackTimer >= 180 ? 14 : 8)) Frame = AttackTimer >= 180 ? 10 : 2;
@@ -159,7 +158,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 if (charging)
                 {
                     npc.TargetClosest(false);
-                    npc.velocity.X += npc.direction * 0.5f;
+                    npc.velocity.X += npc.direction * 0.5f * coag;
                     if (Math.Abs(npc.velocity.X) > 25)
                         npc.velocity.X = 25 * npc.direction;
 
@@ -200,30 +199,37 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override void AI(NPC npc)
         {
-            npc.TargetClosest(); // fix weird thing where it just runs away for no reason?
+            if (!Main.dayTime)
+                npc.TargetClosest(); // fix weird thing where it just runs away for no reason?
             Player target = Main.player[npc.target];
             npc.GravityMultiplier *= 1;
 
-            if (!Collision.CanHitLine(npc.Center, 0, 0, target.Center, 0, 0))
-            { // force vanilla attack because dude is stuck in a wall and this game sucks
-                if (AttackTimer++ >= 120 && npc.ai[0] == 0 && npc.velocity.Y == 0)
-                {
-                    npc.ai[0] = 1;
-                    npc.ai[1] = 60;
-                    AttackTimer = 0;
+            if (npc.FargoSouls().BloodDrinker && npc.ai[0] == 0)
+                npc.ai[1]--;
+
+            if (!Main.dayTime)
+            {
+                if (!Collision.CanHitLine(npc.Center, 0, 0, target.Center, 0, 0))
+                { // force vanilla attack because dude is stuck in a wall and this game sucks
+                    if (AttackTimer++ >= 120 && npc.ai[0] == 0 && npc.velocity.Y == 0)
+                    {
+                        npc.ai[0] = 1;
+                        npc.ai[1] = 60;
+                        AttackTimer = 0;
+                    }
                 }
-            }
-            else if (Math.Abs(target.Center.X - npc.Center.X) >= 16 * 30 && Math.Abs(target.Center.Y - npc.Center.Y) <= 16 * 20 && VanillaAttackCycles < 2)
-            { // force charge if rungodding
-                if (AttackTimer++ >= 240 && npc.ai[0] == 0)
-                {
-                    State = 2;
-                    VanillaAttackCycles = 0;
-                    AttackTimer = 0;
-                    Frame = 2;
+                else if (Math.Abs(target.Center.X - npc.Center.X) >= 16 * 30 && Math.Abs(target.Center.Y - npc.Center.Y) <= 16 * 20 && VanillaAttackCycles < 2)
+                { // force charge if rungodding
+                    if (AttackTimer++ >= 240 && npc.ai[0] == 0)
+                    {
+                        State = 2;
+                        VanillaAttackCycles = 0;
+                        AttackTimer = 0;
+                        Frame = 2;
+                    }
                 }
+                else AttackTimer = 0;
             }
-            else AttackTimer = 0;
 
             if (npc.ai[0] != 0 && npc.ai[1] == 60)
                 VanillaAttackCycles++;

@@ -897,10 +897,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (drawInfo.shadow == 0f)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].scale += 1f;
+                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
+                    Main.dust[d].noGravity = true;
+                    Main.dust[d].velocity *= 0.5f;
+                    Main.dust[d].velocity.Y -= 5;
+                    Main.dust[d].fadeIn = 2f;
                 }
+                Lighting.AddLight(Player.position, TorchID.Crimson);
+                fullBright = true;
             }
 
             if (Hexed)
@@ -1168,8 +1172,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Infested)
                     damageSource = DeathByLocalization("Infested");
 
-                if (Anticoagulation)
-                    damageSource = DeathByLocalization("Anticoagulation");
+                //if (Anticoagulation)
+                    //damageSource = DeathByLocalization("Anticoagulation");
 
                 if (Rotting)
                     damageSource = DeathByLocalization("Rotting");

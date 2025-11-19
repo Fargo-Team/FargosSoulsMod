@@ -105,8 +105,8 @@ namespace FargowiltasSouls.Content.UI
             AvailablePanel.BackgroundColor = new Color(73, 94, 171) * 0.9f;
 
             CloseButton = new UICloseButton();
-            CloseButton.Left.Set(-18, 1f);
-            CloseButton.Top.Set(-2, 0);
+            CloseButton.Left.Set(-30, 1f);
+            CloseButton.Top.Set(8, 0);
             CloseButton.OnLeftClick += CloseButton_OnLeftClick;
 
             var keybindsTexture = Main.Assets.Request<Texture2D>("Images/UI/Settings_Inputs", (AssetRequestMode)1);

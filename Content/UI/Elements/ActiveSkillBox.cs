@@ -78,8 +78,8 @@ namespace FargowiltasSouls.Content.UI.Elements
                 Utils.DrawBorderString(spriteBatch, $"[i:{item}]", itemPos + scaleOffset, color, scale);
                 if (!Main.LocalPlayer.AccessoryEffects().Equipped(effect))
                 {
-                    Texture2D cross = FargoMutantAssets.UI.Toggler.Cross.Value;
-                    Main.spriteBatch.Draw(cross, itemPos + new Vector2(-3, -12), null, Color.Red * 0.8f, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    Texture2D cross = FargoAssets.UI.BigCross.Value;
+                    Main.spriteBatch.Draw(cross, itemPos + new Vector2(-10, -10), null, Color.White * 0.8f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
                 }
             }
             if (hovering)

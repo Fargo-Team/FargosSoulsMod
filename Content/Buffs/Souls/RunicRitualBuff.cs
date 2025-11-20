@@ -64,6 +64,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 if (player.CheckMana((int)Math.Ceiling(subtract / (enemyCount ?? 1)), pay: true, blockQuickMana: true)) // Works with mana cost reduction
                 {
                     stored += subtract;
+                    player.manaRegenDelay = (int)player.maxRegenDelay;
                 }
                 else
                 {

@@ -3476,6 +3476,7 @@ Extra: {
 	MagicSummonHybrid: magic and summon damage
 	MeleeSummonHybrid: melee and summon damage
 	SpaceBreathImmunity: Grants immunity to suffocation in space on Eternity Mode
+	ConsumeBossSummon: Non-consumable until boss is defeated
 }
 
 GravityTestItem: {

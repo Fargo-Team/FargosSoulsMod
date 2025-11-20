@@ -3517,6 +3517,7 @@ Extra: {
 	MagicSummonHybrid: ед. магического и призывательного урона
 	MeleeSummonHybrid: ед. ближнего и призывательного урона
 	SpaceBreathImmunity: Даёт иммунитет к удушью в космосе в режиме Вечность
+	// ConsumeBossSummon: Non-consumable until boss is defeated
 }
 
 GravityTestItem: {

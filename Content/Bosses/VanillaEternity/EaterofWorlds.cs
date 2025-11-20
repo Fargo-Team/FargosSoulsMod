@@ -177,6 +177,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             target.AddBuff(ModContent.BuffType<RottingBuff>(), 60 * 3);
         }
 
+        public override void OnKill(NPC npc)
+        {
+            base.OnKill(npc);
+
+            if (npc.boss)
+                WorldSavingSystem.DownedEater = true;
+        }
         public override void LoadSprites(NPC npc, bool recolor)
         {
             base.LoadSprites(npc, recolor);

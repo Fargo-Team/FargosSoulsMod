@@ -202,7 +202,7 @@ SoulLanternEffect: {
 
 TimsInspectEffect: {
 	DisplayName: Нюх на зелья
-	Tooltip: Даёт ауру, показывающую, какие зелья выпадают из врагов.
+	Tooltip: Даёт ауру, показывающую, какие зелья выпадают из врагов
 }
 
 DCUEffect: {
@@ -211,6 +211,6 @@ DCUEffect: {
 }
 
 RunicCandleEffect: {
-	// DisplayName: Runic Ritual
-	// Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+	DisplayName: Рунический ритуал
+	Tooltip: Собирает вашу ману и ману из ближайших врагов, чтобы усилить вашу следующую атаку
 }

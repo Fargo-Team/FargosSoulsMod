@@ -26,6 +26,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int NekomiAttackReadyTimer;
         public const int SuperAttackMaxWindow = 30;
 
+        public int RunicRitualManaGoal;
+        public int RunicRitualManaStored;
+        public int RunicRitualTime;
+
         public bool SupersonicDodge;
 
         //        //minions

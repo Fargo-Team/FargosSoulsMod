@@ -1046,9 +1046,9 @@ BionomicCluster: {
 		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
 		[i:FargowiltasSouls/TribalCharm]手动点击攻击时，增加30%非召唤伤害
 		[c/00FFFF:当该饰品放在背包中或时装栏时，下列效果也会生效（右键点击以禁用）：]
-		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/MysticSkull]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
+		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
 		    [i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
-		    [i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/MysticSkull]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
+		    [i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/RunicCandle]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
 		    [i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
 		    [i:FargowiltasSouls/OrdinaryCarrot]右键可改变视野范围
 		    [i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复正常重力作用
@@ -1056,9 +1056,9 @@ BionomicCluster: {
 		'''
 	VanityTooltip:
 		'''
-		免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/MysticSkull]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
+		免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/RunicCandle]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
 		[i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
-		[i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/MysticSkull]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
+		[i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/RunicCandle]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
 		[i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
 		[i:FargowiltasSouls/OrdinaryCarrot]右键可改变视野范围
 		'''
@@ -1085,18 +1085,18 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 	/* VanityTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		[i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		[i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		[i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		[i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		''' */
 	/* RuminateTooltip:
 		'''
@@ -1107,10 +1107,10 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 }
@@ -1126,10 +1126,10 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 	/* RuminateTooltip:
@@ -1141,10 +1141,10 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop orbs on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
-		    Grants immunity to [i:FargowiltasSouls/MysticSkull] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
+		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/MysticSkull] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
 		'It pulses with vitality'
 		''' */
 }
@@ -1444,7 +1444,7 @@ MutantEye: {
 		'''
 }
 
-MysticSkull: {
+RunicCandle: {
 	DisplayName: 神秘头骨
 	Tooltip:
 		'''
@@ -1463,7 +1463,7 @@ MysticSkull: {
 		'''
 }
 
-MysticSkullInactive: {
+RunicCandleInactive: {
 	DisplayName: 神秘头骨（未启用）
 	Tooltip:
 		'''
@@ -1472,6 +1472,12 @@ MysticSkullInactive: {
 		需要时自动使用魔力药水
 		扩大魔力星的拾取范围
 		“被打败敌人的喃喃自语的脑袋”
+		'''
+	VanityTooltip:
+		'''
+		免疫窒息减益
+		需要时自动使用魔力药水
+		扩大魔力星的拾取范围
 		'''
 }
 
@@ -1909,7 +1915,7 @@ MasochistSoul: {
 		获得[i:FargowiltasSouls/SlimyShield]快速下落，[i:FargowiltasSouls/ReinforcedPlating]击退免疫，[i:FargowiltasSouls/PureHeart]免疫生物群落减益，[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果（在背包和时装栏中也可生效），免疫几乎所有永恒模式减益
 		[i:FargowiltasSouls/PrecisionSeal]按下“精确模式”键禁用冲刺和二段跳
 		[i:FargowiltasSouls/PrecisionSeal]减少伤害判定框大小，[i:FargowiltasSouls/NecromanticBrew]增加冲刺距离，[i:FargowiltasSouls/PungentEyeball]使光标附近敌人受到最多1.15倍伤害
-		[i:FargowiltasSouls/SecurityWallet]降低50%重铸价格，获得[i:FargowiltasSouls/OrdinaryCarrot]夜视，提高[i:FargowiltasSouls/NymphsPerfume]重生生命值，缩短[i:FargowiltasSouls/SandsofTime]重生时间, 根据需要使用[i:FargowiltasSouls/ConcentratedRainbowMatter]治疗药水和[i:FargowiltasSouls/MysticSkull]魔力药水
+		[i:FargowiltasSouls/SecurityWallet]降低50%重铸价格，获得[i:FargowiltasSouls/OrdinaryCarrot]夜视，提高[i:FargowiltasSouls/NymphsPerfume]重生生命值，缩短[i:FargowiltasSouls/SandsofTime]重生时间, 根据需要使用[i:FargowiltasSouls/ConcentratedRainbowMatter]治疗药水和[i:FargowiltasSouls/RunicCandle]魔力药水
 		[i:FargowiltasSouls/SqueakyToy]受击有5%概率发出吱吱声并只受到1点伤害，[i:FargowiltasSouls/NecromanticBrew]冲刺时会反弹伤害
 		[i:FargowiltasSouls/NymphsPerfume]你的攻击会产生爱心并造成一系列永恒模式减益
 		[c/BC5252:将你的所有附属仆从效果和召唤栏转化为+1%伤害（可切换）]
@@ -3999,8 +4005,6 @@ TerrysChocolateOrange: {
 	/* Tooltip:
 		'''
 		{$CommonItemTooltip.MajorStats}
-		'Favored by the man with the red hat'
-		Increases life regeneration
-		10 minute duration
+		'Favored by great enthusiasts'
 		''' */
 }

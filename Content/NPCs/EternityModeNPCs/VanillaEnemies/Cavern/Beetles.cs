@@ -1,16 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
-using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Humanizer;
-using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -31,8 +29,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public int LacCloudTimer;
         public bool MovingToTarget;
 
-        public override void OnFirstTick(NPC npc)
+        public override void SetDefaults(NPC npc)
         {
+            base.SetDefaults(npc);
             npc.defense = npc.defDefense = 5; // originally 10
             npc.knockBackResist = npc.FargoSouls().defKnockBackResist = 0.5f; // originally 0?
             npc.height = 32;
@@ -68,30 +67,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 }
             }
 
-            MovingToTarget = false;
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.type != npc.type))
+            NPC friend = FindHoverTarget(npc, AuraSize);
+            if (friend.Alive())
             {
-                //choose an enemy to follow, separate search so break works
-                if (Collision.CanHitLine(npc.position, npc.width, npc.height, n.position, n.width, n.height))
+                Vector2 pos = friend.Top + new Vector2(-32 * friend.direction, -24);
+                if (npc.Center.Distance(pos) > 2 && npc.Center.Distance(pos) < 16 * 100)
                 {
-                    Vector2 pos = n.Top + new Vector2(-32 * n.direction, -24);
-                    if (npc.Center.Distance(pos) > 2 && npc.Center.Distance(pos) < 16*100)
-                    {
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, 0.1f, 0.5f);
-                        if (npc.Center.Distance(pos) < 16*2) npc.direction = npc.spriteDirection = n.direction;
-                        MovingToTarget = true;
-                        TimeWithoutFriend = 0;
-                        break;
-                    }
+                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, 0.1f, 0.5f);
+                    if (npc.Center.Distance(pos) < 16 * 2) npc.direction = npc.spriteDirection = friend.direction;
+                    MovingToTarget = true;
+                    TimeWithoutFriend = 0;
+                    npc.netUpdate = true;
                 }
             }
+            else MovingToTarget = false;
 
             if (!MovingToTarget)
             {
                 TimeWithoutFriend++;
                 if (TimeWithoutFriend >= 30) //going rogue
                 {
-                    npc.TargetClosest();
+                    npc.TargetClosest(false);
                     if (npc.HasValidTarget)
                     {
                         npc.SimpleFlyMovement(Main.player[npc.target].Center - npc.Center, 0.05f);
@@ -99,6 +95,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         npc.direction = npc.spriteDirection = Math.Sign(npc.HorizontalDirectionTo(Main.player[npc.target].Center));
                     }
                     if (npc.type == NPCID.LacBeetle) LacCloudTimer++;
+                    npc.netUpdate = true;
                 }
                 else npc.velocity *= 0.98f;
             }
@@ -115,9 +112,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             return false;
         }
 
-        public override void AI(NPC npc)
+        public static NPC FindHoverTarget(NPC npc, int aurasize)
         {
-            base.AI(npc);
+            NPC closestNpc = null;
+            void FindClosest(IEnumerable<NPC> npcs)
+            {
+                float range = aurasize;
+                foreach (NPC n in npcs)
+                {
+                    if (n.CanBeChasedBy() && n.type != npc.type && n.Distance(npc.Center) < range && Collision.CanHitLine(npc.Center, 0, 0, n.Center, 0, 0))
+                    {
+                        range = n.Distance(npc.Center);
+                        closestNpc = n;
+                    }
+                }
+            }
+            if (closestNpc == null)
+                FindClosest(Main.npc);
+            return closestNpc;
         }
 
         public override bool? CanFallThroughPlatforms(NPC npc) => true;

@@ -98,9 +98,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 }
                 if (State == 4)
                 {
-                    Vector2 acceleration = Vector2.Normalize(npc.velocity).RotatedBy(-Math.PI / 2) * 16f * 16f / 150;
-                    npc.velocity = Vector2.Normalize(npc.velocity) * 16 + acceleration;
-                    AttackTimer++;
+                    float spd = npc.FargoSouls().BloodDrinker ? 20 : 16;
+                    Vector2 acceleration = Vector2.Normalize(npc.velocity).RotatedBy(-Math.PI / 2) * spd * spd / 150;
+                    npc.velocity = Vector2.Normalize(npc.velocity) * spd + acceleration;
+                    AttackTimer += npc.FargoSouls().BloodDrinker ? (int)1.5f : 1;
 
                     float randRot = Main.rand.NextFloat(MathHelper.Pi, MathHelper.TwoPi);
                     new ExpandingBloomParticle(npc.Center + npc.velocity + 50 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), -3 * Vector2.UnitX.RotatedBy(npc.rotation + randRot + MathHelper.TwoPi), Color.Red, Vector2.One, Vector2.One * 0.1f, 20).Spawn();
@@ -150,10 +151,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         }
         private void Movement(NPC npc, Vector2 target)
         {
-            float speedmult = MathHelper.Lerp(1, 3, (float)AttackTimer / 120f); //speeds up if travelling to destination for too long bc rungod :(
-            float accel = 0.8f * speedmult;
-            float decel = 1.3f * speedmult;
-            float resistance = npc.velocity.Length() * accel / (40 * speedmult);
+            //speeds up if travelling to destination for too long bc rungod :(
+            float speedmult = MathHelper.Lerp(1, 3, (float)AttackTimer / 120f);
+            float coagmult = npc.FargoSouls().BloodDrinker ? 1.5f : 1; 
+            float accel = 0.8f * speedmult * coagmult;
+            float decel = 1.3f * speedmult * coagmult;
+            float resistance = npc.velocity.Length() * accel / (40 * speedmult * coagmult);
             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, target, npc.velocity, accel - resistance, decel + resistance);
         }
     }
@@ -170,6 +173,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             base.AI(npc);
             DelegateMethods.v3_1 = new Vector3(0.8f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
+
+            if (npc.FargoSouls().BloodDrinker && npc.type != NPCID.BloodEelHead) //transfer anticoag to head
+            {
+                Main.npc[npc.realLife].AddBuff(ModContent.BuffType<BloodDrinkerBuff>(), 360);
+                npc.DelBuff(npc.FindBuffIndex(ModContent.BuffType<BloodDrinkerBuff>()));
+            }
         }
 
         //pierce resist

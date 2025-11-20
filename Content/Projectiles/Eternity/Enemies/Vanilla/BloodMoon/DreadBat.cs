@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Linq;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
-using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -14,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon
 {
-    public class BloodSpinShot : ModProjectile
+    public class DreadBat : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BatOfLight);
 
@@ -45,13 +42,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                     Projectile.frame = 0;
             }
 
-            Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
             NPC owner = Main.npc[(int)Projectile.ai[0]];
             if (owner == null || !owner.active || owner.ai[0] != 1)
             {
                 Projectile.Kill();
                 return;
             }
+
+            if (owner.ai[1] > 90)
+                Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+            else if (owner.HasPlayerTarget)
+                Projectile.spriteDirection = Math.Sign(-Projectile.HorizontalDirectionTo(owner.Center));
 
             Dreadnautilus.BloodNautilus_GetMouthPositionAndRotation(owner, out var mouthpos, out var mouthdir);
             Player target = Main.player[owner.target];
@@ -60,19 +61,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                 float hoverdist = 80 * (5 - OrderNumber);
 
                 //semicircle in front of shell
-                Vector2 hoverpos = (owner.Center - mouthdir.ToRotationVector2() * 50f) + 120 * Vector2.UnitX.RotatedBy(mouthdir).RotatedBy(Math.PI / 6 * (OrderNumber) + MathHelper.PiOver2);
+                Vector2 hoverpos = owner.Center - mouthdir.ToRotationVector2() * 50f + 120 * Vector2.UnitX.RotatedBy(mouthdir).RotatedBy(Math.PI / 6 * OrderNumber + MathHelper.PiOver2);
                 //following behind it
                 Vector2 hoverpos2 = mouthpos + hoverdist * Vector2.UnitX.RotatedBy(mouthdir - MathHelper.TwoPi);
 
                 float accel = 2f;
                 float decel = 3f;
-                float resistance = Projectile.velocity.Length() * accel / (35f);
-                if (Projectile.Distance(hoverpos2) > 16) 
+                float resistance = Projectile.velocity.Length() * accel / 35f;
+                if (Projectile.Distance(hoverpos2) > 32)
                     Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, owner.ai[1] <= 90 ? hoverpos : hoverpos2, Projectile.velocity, accel - resistance, decel + resistance);
+
 
                 if (owner.ai[1] > 119 && (owner.ai[1] - 120) / OrderNumber == 30)
                 {
-                    Projectile.velocity = -(Projectile.DirectionTo(target.Center) * 5f);
+                    Projectile.velocity = -(Projectile.DirectionTo(target.Center) * 5f) + (Projectile.velocity * 0.05f);
                     State = 0;
                     Projectile.timeLeft = 120;
                 }
@@ -81,19 +83,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             {
                 if (State++ >= 15)
                 {
-                    if (State <= 60)
+                    if (State <= 45)
                         Projectile.velocity += Projectile.DirectionTo(target.Center);
-                    if (Projectile.Distance(target.Center) < 16 * 6)
-                        Projectile.velocity += Projectile.DirectionTo(target.Center) * 0.5f;
-                }
-            }
-            else if (State == -2)
-            {
-                if (State-- <= -15)
-                {
-                    if (State >= -60)
-                        Projectile.velocity += Projectile.DirectionTo(target.Center);
-                    if (Projectile.Distance(target.Center) < 16 * 6)
+                    if (Projectile.Distance(target.Center) < 160)
                         Projectile.velocity += Projectile.DirectionTo(target.Center) * 0.5f;
                 }
             }
@@ -109,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
         public override void OnKill(int timeLeft)
         {
             if (!Main.dedServ)
-                SoundEngine.PlaySound(SoundID.NPCDeath4 with { Volume = 0.8f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath6 with { Volume = 0.8f, Pitch = 0.5f}, Projectile.Center);
             FargoSoulsUtil.DustRing(Projectile.Center, 5, DustID.Firework_Red, 4);
         }
 

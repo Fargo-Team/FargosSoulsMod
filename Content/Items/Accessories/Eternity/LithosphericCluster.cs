@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             SecurityWallet.PassiveEffects(player, item);
             WyvernFeather.PassiveEffects(player, item);
-            MysticSkull.PassiveEffects(player);
+            RunicCandle.PassiveEffects(player);
             //WretchedPouch.PassiveEffects(player, item);
             //SkullCharm.PassiveEffects(player, item);
             //DreadShell.PassiveEffects(player, item);
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<LithosphericEffect>(item);
             //SecurityWallet.ActiveEffects(player, item);
             WyvernFeather.ActiveEffects(player, item);
-            //MysticSkull.ActiveEffects(player, item);
+            //RunicCandle.ActiveEffects(player, item);
             WretchedPouch.ActiveEffects(player, item);
             CrystalSkull.ActiveEffects(player, item, false);
             DreadShell.ActiveEffects(player, item);
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             .AddIngredient<DreadShell>()
             .AddIngredient<WretchedPouch>()
             .AddIngredient<WyvernFeather>()
-            .AddIngredient<MysticSkull>()
+            .AddIngredient<RunicCandle>()
             .AddIngredient<SecurityWallet>()
             .AddIngredient(ItemID.SpectreBar, 10)
             .AddIngredient(ItemID.SoulofNight, 15)

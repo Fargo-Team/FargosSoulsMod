@@ -133,12 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                target.AddBuff(BuffID.Bleeding, 180);
-            }
-
-            target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
+            target.AddBuff(BuffID.Bleeding, 180);
         }
     }
 }

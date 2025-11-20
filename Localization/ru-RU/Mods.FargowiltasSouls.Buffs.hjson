@@ -170,7 +170,7 @@ AbomRebirthBuff: {
 
 AnticoagulationBuff: {
 	DisplayName: Несвёртываемость
-	Description: Вы теряете здоровье. При получении урона проливаете кровь, которую враги могут выпить, чтобы стать сильнее
+	Description: При получении урона проливаете кровь, которая усиляет врагов
 }
 
 AntisocialBuff: {
@@ -730,5 +730,12 @@ ExpixiveBuff: {
 
 QuicksandBuff: {
 	DisplayName: Зыбучие пески
-	// Description: Mods.FargowiltasSouls.Buffs.QuicksandBuff.Description
+	Description: Вы тонете
+}
+
+RunicRitualBuff: {
+	DisplayName: Рунический ритуал
+	Description: Вы заряжаете ману
+	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
+	FailureText: Недостаточно маны
 }

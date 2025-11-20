@@ -159,6 +159,9 @@ namespace FargowiltasSouls.Assets.Textures
 
             public static Asset<Texture2D> EnchantSlotIcon => ModContent.Request<Texture2D>(Filepath + "UI/EnchantSlotIcon", AssetRequestMode.ImmediateLoad);
 
+            public static Asset<Texture2D> BigCross => ModContent.Request<Texture2D>(Filepath + "UI/BigCross", AssetRequestMode.ImmediateLoad);
+
+
             public class ActiveSkillMenu
             {
                 public static LazyAsset<Texture2D> ActiveSkillMenuButton => LazyAsset<Texture2D>.Request(Filepath + "UI/ActiveSkillMenuButton");

@@ -280,9 +280,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public void Dashes()
         {
-            DefaultRotation(rotLerp: 0.2f);
 
-            int dashTime = WorldSavingSystem.MasochistModeReal ? 48 : 60;
+            int dashTime = WorldSavingSystem.MasochistModeReal ? 52 : 60;
             int dashes = WorldSavingSystem.MasochistModeReal ? 4 : 3;
             float endTime = dashTime * dashes - 2;
 
@@ -290,7 +289,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 int counter = (int)(Timer / dashTime);
                 counter = (int)MathHelper.Clamp(counter, 0, 2);
-                NPC.velocity = Forward * (13 + 6 * counter);
+                NPC.velocity = Forward * (11 + 4f * counter);
+                NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
             }
             else
             {
@@ -305,7 +305,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Main.dust[index].velocity = -NPC.velocity / 2;
                     }
                 }
-                NPC.velocity *= 0.975f;
+                else
+                {
+                    DefaultRotation(rotLerp: 0.22f);
+                    Movement(Target.Center + Target.DirectionTo(NPC.Center) * 240, maxSpeed: 30, speedMultiplier: 0.18f);
+                }
+                NPC.velocity *= 0.984f;
             }
 
             if (++Timer > endTime)
@@ -336,7 +341,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Vector2 offset = Target.DirectionTo(NPC.Center) * distance;
             offset = offset.RotatedBy(MathF.Tau * 0.05f * AI3);
             pos += offset;
-            float speed = 0.2f;
+            float speed = 0.32f;
             Movement(pos, maxSpeed: 32, speedMultiplier: speed);
 
             int freq = WorldSavingSystem.MasochistModeReal ? 52 : 65;
@@ -388,10 +393,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 offset = offset.RotateTowards(-Vector2.UnitY.ToRotation(), 0.09f);
                 pos += offset;
                 float speed = 1.3f;
+                float maxSpeed = 35;
 
-                Movement(pos, maxSpeed: 35, speedMultiplier: speed);
+                if (NPC.Center.Y < Target.Center.Y && Math.Abs(NPC.Center.X - Target.Center.X) < distance)
+                {
+                    speed = 0.28f;
+                    maxSpeed = 28;
+                }
+                    
 
-                float rotationSpeed = MathHelper.Lerp(0, 0.8f, Timer / transitionTime);
+                Movement(pos, maxSpeed: maxSpeed, speedMultiplier: speed);
+
+                float rotationSpeed = MathHelper.Lerp(0, 0.57f, Timer / transitionTime);
                 int phaser = 45;
                 if (WorldSavingSystem.MasochistModeReal)
                     phaser = 30;
@@ -426,8 +439,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         counter = (int)MathHelper.Clamp(counter, 0, 2);
                         NPC.velocity = NPC.DirectionTo(Target.Center) * (16 + 5 * counter);
                         SoundEngine.PlaySound(SoundID.ForceRoar);
+                        NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
                     }
-                    DefaultRotation(rotLerp: 0.2f);
                     NPC.velocity *= 0.98f;
                     if ((Timer - transitionTime) % dashTime < 25)
                     {
@@ -440,10 +453,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Main.dust[index].velocity = -NPC.velocity / 2;
                         }
                     }
+                    else
+                    {
+                        DefaultRotation(rotLerp: 0.22f);
+                        Movement(Target.Center + Target.DirectionTo(NPC.Center) * 240, maxSpeed: 30, speedMultiplier: 0.18f);
+                    }
                 }
                 else
                 {
-                    NPC.velocity *= 0.96f;
+                    DefaultRotation(rotLerp: 0.22f);
+                    Movement(Target.Center + Target.DirectionTo(NPC.Center) * 300, maxSpeed: 30, speedMultiplier: 0.32f);
                     if (Timer > endlagStart + endlag)
                     {
                         ServantAttackCounter--;
@@ -462,7 +481,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int extraStartup = 15;
             int extraEndlag = 32;
             int finalDashTime = dashTime + extraStartup + extraEndlag;
-            DefaultRotation(rotLerp: 0.2f);
 
             int distance = 500;
             if (AI3 == 0)
@@ -481,13 +499,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 offset = Target.HorizontalDirectionTo(NPC.Center) * Vector2.UnitX * distance;
                     float speed = 2f;
                     Movement(pos + offset, maxSpeed: 32, speedMultiplier: speed);
+
+                    DefaultRotation(rotLerp: 0.22f);
                 }
                 else if (subTimer == dashStart)
                 {
                     NPC.velocity = Forward * 18;
+                    NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched);
 
-                    if (NPC.CountNPCS(NPCID.ServantofCthulhu) < 4 && FargoSoulsUtil.HostCheck)
+                    if (NPC.CountNPCS(NPCID.ServantofCthulhu) < 2 && FargoSoulsUtil.HostCheck)
                     {
                         int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, NPCID.ServantofCthulhu);
                         if (n != Main.maxNPCs)
@@ -517,6 +538,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Main.dust[index].velocity = -NPC.velocity / 2;
                     }
                 }
+                else
+                {
+                    DefaultRotation(rotLerp: 0.22f);
+                }
 
                 if (subTimer > dashTime - 5 && Math.Abs(FargoSoulsUtil.RotationDifference(NPC.velocity, NPC.DirectionTo(Target.Center))) < MathHelper.PiOver2)
                 {
@@ -534,10 +559,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 offset = -Vector2.UnitY * distance;
                     float speed = 3f;
                     Movement(pos + offset, maxSpeed: 36, speedMultiplier: speed);
+                    DefaultRotation(rotLerp: 0.3f);
                 }
                 else if (subTimer == dashStart + extraStartup)
                 {
                     NPC.velocity = Forward * 18;
+                    NPC.rotation = NPC.velocity.ToRotation() - MathHelper.PiOver2;
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched);
 
                     for (int i = -1; i <= 1; i += 2)
@@ -571,8 +598,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Main.dust[index].noGravity = true;
                             Main.dust[index].velocity = -NPC.velocity / 2;
                         }
+                        NPC.velocity *= 0.99f;
                     }
-                    NPC.velocity *= 0.99f;
+                    else
+                    {
+                        DefaultRotation(rotLerp: 0.22f);
+                        Movement(Target.Center + Target.DirectionTo(NPC.Center) * 360, maxSpeed: 30, speedMultiplier: 0.32f);
+
+                    }
                 }
                 if (subTimer > finalDashTime - extraEndlag)
                     NPC.velocity *= 0.96f;
@@ -840,7 +873,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
-                int threshold = 180;
+                int threshold = 150;
                 if (Timer < threshold / 3)
                     NPC.velocity *= 0.98f;
                 else
@@ -1396,11 +1429,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                target.AddBuff(BuffID.Bleeding, 180);
-            }
 
             target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
         }

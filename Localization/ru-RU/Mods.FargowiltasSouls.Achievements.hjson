@@ -1,74 +1,74 @@
 AeolusBootsAchievement: {
-	// FriendlyName: Boots of Terraria
-	// Description: Obtain the Aeolus Boots, the zenith of all footwear.
+	FriendlyName: Ботинки Террарии
+	Description: Заполучите ботинки Эола, апогей всей обуви.
 }
 
 LifelightAchievement: {
-	// FriendlyName: Heaven Piercer
-	// Description: Defeat Lifelight, the Hallow's shiniest treasure hoarder.
+	FriendlyName: Пронзатель небес
+	Description: Одержите победу над Жизнесветом, ярчайшим скопидомом освящения.
 }
 
 CursedCoffinAchievement: {
-	// FriendlyName: Tomb Raider
-	// Description: Defeat the Cursed Coffin, the restless collection of countless souls.
+	FriendlyName: Расхититель гробниц
+	Description: Одержите победу над Скверным Саркофагом, скоплением бесчисленного множества неупокоенных душ.
 }
 
 EnchantmentAchievement: {
-	// FriendlyName: Enchanted
-	// Description: Obtain an Enchantment, a powerful embodiment of an armor set's true potential.
+	FriendlyName: Чародей
+	Description: Заполучите любое зачарование, могущественное воплощение потенциала брони.
 }
 
 ForceAchievement: {
-	// FriendlyName: Forceful
-	// Description: Obtain a Force, an enhanced conglomeration of Enchantments.
+	FriendlyName: Артефактор
+	Description: Заполучите любой артефакт, усовершествованное сборище зачарований.
 }
 
 SoulAchievement: {
-	// FriendlyName: Spiritual
-	// Description: Obtain a Soul, the culmination of a skill set for those most adept.
+	FriendlyName: Духовидец
+	Description: Заполучите любую душу, кульминацию мастерства самых искушённых.
 }
 
 ChampionsAchievement: {
-	// FriendlyName: Underdog Upset
-	// Description: Defeat Eridanus, and the mighty champions who stand beneath him.
+	FriendlyName: Потрясение проигравшего
+	Description: Одержите победу над Эриданусом и могучими чемпионами, уступающими ему.
 }
 
 FirstEternityBossAchievement: {
-	// FriendlyName: Long Road Ahead
-	// Description: Defeat your first boss on Eternity Mode.
+	FriendlyName: Дорога долгая легка
+	Description: Одержите победу над своим первым боссом в режиме Вечность.
 }
 
 PenetratorAchievement: {
-	// FriendlyName: New Boss In Town
-	// Description: Obtain the Penetrator, a weapon forged of creation and destruction.
+	FriendlyName: Босс в здании
+	Description: Заполучите Проникатель, орудие, выкованное из разрушения и сотворения.
 }
 
 SparklingLoveAchievement: {
-	// FriendlyName: With All Your Love
-	// Description: Obtain the Sparkling Love, a weapon forged of adoration and heartbreak.
+	FriendlyName: Со всей любовью
+	Description: Заполучите Сверкающую любовь, орудие, выкованное из обожания и разочарования.
 }
 
 StyxGazerAchievement: {
-	// FriendlyName: Laevateinn
-	// Description: Obtain the Styx Gazer, a weapon forged of fear and trickery.
+	FriendlyName: Лэватейнн
+	Description: Заполучите Созерцатель Стикс, орудие, выкованное из страха и обмана.
 }
 
 SwarmWeaponAchievement: {
-	// FriendlyName: Test Your Might..
-	// Description: Using one of the potent energizers, craft yourself a most powerful weapon to add to your arsenal.
+	FriendlyName: Проверка на прочность...
+	Description: Используя один из мощных генераторов, добавьте в свой арсенал могущественное оружие.
 }
 
 PerfectParryAchievement: {
-	// FriendlyName: Dodging Is Optional
-	// Description: Perfectly time your parry using Silver Enchant or similar and reap the benefits!
+	FriendlyName: Уклонения для слабаков
+	Description: Идеально подгадайте момент для парирования, используя зачарование серебра или похожие, и воспользуйтесь преимуществом!
 }
 
 SuperAttackAchievement: {
-	// FriendlyName: 632146P
-	// Description: Unleash a powerful attack whilst wearing the Nekomi or Styx armor sets.
+	FriendlyName: 632146P
+	Description: Совершите мощную атаку, используя комплекты брони Некоми или Стикс.
 }
 
 FiftyDeathToEternityBossAchievement: {
-	// FriendlyName: Capability Conundrum
-	// Description: Die fifty times to Eternity Mode bosses.
+	FriendlyName: Конфликт компетентности
+	Description: Умрите 50 раз, сражаясь с боссами режима Вечность.
 }

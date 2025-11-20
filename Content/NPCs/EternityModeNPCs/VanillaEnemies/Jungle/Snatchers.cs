@@ -1,6 +1,8 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Mushroom;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -29,7 +31,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
             NPCID.Snatcher,
             NPCID.ManEater,
-            NPCID.AngryTrapper
+            NPCID.AngryTrapper,
+            NPCID.FungiBulb,
+            NPCID.GiantFungiBulb,
+            NPCID.Clinger
         );
 
         public int BiteTimer;
@@ -71,7 +76,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             Idle,
             Snapping,
             BigSnapping,
-            Grabbing
+            Grabbing,
+            Flaming,
+            Shrooming
         }
         public enum EatingStates
         {
@@ -113,22 +120,34 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             VineSide = binaryReader.ReadInt32();
             OriginPoint = binaryReader.ReadVector2();
         }
-
+        public override void SetStaticDefaults()
+        {
+            NPCID.Sets.CantTakeLunchMoney[NPCID.Snatcher] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.ManEater] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.AngryTrapper] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.Clinger] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.FungiBulb] = true;
+            NPCID.Sets.CantTakeLunchMoney[NPCID.GiantFungiBulb] = true;
+            base.SetStaticDefaults();
+        }
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
 
             npc.damage = (int)(2.0 / 3.0 * npc.damage);
+            npc.behindTiles = false;
         }
-
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
             npc.Center += new Vector2(0, 8);
+            if (npc.type == NPCID.GiantFungiBulb) npc.Center += new Vector2(0, 6);
+            if (npc.type == NPCID.Clinger) npc.Center -= new Vector2(0, 8);
             IdleVinePointsReal = (Vector2[])IdleVinePoints.Clone();
             OriginPoint = npc.Center;
-            if (npc.type == NPCID.Snatcher) sizeFactor = 5;
-            if (npc.type == NPCID.AngryTrapper) sizeFactor = 15;
+            if (npc.type == NPCID.Snatcher || npc.type == NPCID.FungiBulb) sizeFactor = 8;
+            if (npc.type == NPCID.AngryTrapper || npc.type == NPCID.Clinger || npc.type == NPCID.GiantFungiBulb) sizeFactor = 15;
+     
             for (int i = 0; i < IdleVinePointsReal.Length; i++)
             {
                 IdleVinePointsReal[i] *= sizeFactor;
@@ -137,7 +156,36 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             npc.buffImmune[BuffID.Poisoned] = true;
             npc.buffImmune[BuffID.Venom] = true;
         }
-
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (npc.type == NPCID.FungiBulb)
+            {
+                npc.frameCounter++;
+                if (npc.frameCounter >= 15)
+                {
+                    npc.frame.Y += 128/4;
+                    if (npc.frame.Y >= 128)
+                    {
+                        npc.frame.Y = 0; 
+                    }
+                    npc.frameCounter = 0;
+                }
+            }
+            if (npc.type == NPCID.GiantFungiBulb)
+            {
+                npc.frameCounter++;
+                if (npc.frameCounter >= 15)
+                {
+                    npc.frame.Y += 92 / 2;
+                    if (npc.frame.Y >= 92)
+                    {
+                        npc.frame.Y = 0;
+                    }
+                    npc.frameCounter = 0;
+                }
+            }
+            base.FindFrame(npc, frameHeight);
+        }
         public override bool SafePreAI(NPC npc)
         {
             if (!npc.HasValidTarget)
@@ -148,7 +196,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             switch (EatingState)
             {
                 case EatingStates.None:
-                    if (BittenPlayer == -1)
+                    if (BittenPlayer == -1 && (npc.type == NPCID.Snatcher || npc.type == NPCID.ManEater || npc.type == NPCID.AngryTrapper))
                         SearchForFood(npc);
                     eating = false;
                     break;
@@ -167,11 +215,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             
             if (VineSide == 1 && VineSideSwitcherTimer < 1)
             {
-                VineSideSwitcherTimer += 0.05f;
+                VineSideSwitcherTimer = MathHelper.Lerp(VineSideSwitcherTimer, 1, 0.03f);
             }
             if (VineSide == -1 && VineSideSwitcherTimer > 0)
             {
-                VineSideSwitcherTimer -= 0.05f;
+                VineSideSwitcherTimer = MathHelper.Lerp(VineSideSwitcherTimer, 0, 0.03f);
             }
             if (npc.HasValidTarget)
             {
@@ -191,6 +239,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             npc.ai[0] = npc.Center.X/16;
             npc.ai[1] = npc.Center.Y / 16;
+            
             if (eating)
             {
                 return false;
@@ -215,6 +264,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 case AttackStates.Grabbing:
                     Grabbing(npc);
                     break;
+                case AttackStates.Flaming:
+                    Flaming(npc);
+                    break;
+                case AttackStates.Shrooming:
+                    Shrooming(npc);
+                    break;
 
             }
             if (BiteTimer < 0)
@@ -225,11 +280,84 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             return false;
         }
         #region attacking Methods
+        private void Shrooming(NPC npc)
+        {
+            AttackTimer++;
+            if (AttackTimer % 30 == 0)
+            {
+                if (FargoSoulsUtil.HostCheck)
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.rotation.ToRotationVector2() * 13, ModContent.ProjectileType<MushroomSpore>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+                npc.velocity -= npc.rotation.ToRotationVector2() * 3;
+                SoundEngine.PlaySound(SoundID.NPCHit1, npc.Center);
+            }
+            if ((AttackTimer >= 30 && npc.type == NPCID.FungiBulb) || (AttackTimer >= 90 && npc.type == NPCID.GiantFungiBulb))
+            {
+                AttackTimer = 0;
+                AttackState = AttackStates.Idle;
+            }
+            IdleMovement(npc);
+
+        }
+        private void Flaming(NPC npc)
+        {
+            AttackTimer++;
+            if (AttackTimer == 40)
+            {
+                for (int i = 0; i < 15; i++)
+                {
+                    Dust.NewDustDirect(npc.Center, 0, 0, DustID.CursedTorch).velocity = npc.rotation.ToRotationVector2().RotatedByRandom(MathHelper.ToRadians(20)) * Main.rand.NextFloat(1,2);
+                }
+                SoundEngine.PlaySound(SoundID.NPCHit2, npc.Center);
+            }
+            if (AttackTimer < 30)
+            {
+                float x = AttackTimer / 30f;
+                JawOpenness = MathHelper.Lerp(0, 0.8f, MathF.Sin((x * MathF.PI) / 2));
+            }
+            else if (AttackTimer < 40)
+            {
+                float x = (AttackTimer-30) / 10f;
+                JawOpenness = MathHelper.Lerp(0.8f, -0.1f, MathF.Sin((x * MathF.PI) / 2));
+            }else if (AttackTimer < 70)
+            {
+                float x = (AttackTimer-40) / 30f;
+                JawOpenness = MathHelper.Lerp(-0.1f, 0.8f, MathF.Sin((x * MathF.PI) / 2));
+            }
+            if (AttackTimer > 70)
+            {
+                JawOpenness = MathHelper.Lerp(0.8f, 0.9f, MathF.Sin(AttackTimer/5f));
+                SoundEngine.PlaySound(SoundID.Item34 with { SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, npc.Center);
+                if (AttackTimer % 5 == 0 && FargoSoulsUtil.HostCheck) 
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + npc.rotation.ToRotationVector2()*70, npc.rotation.ToRotationVector2()*3, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+            }
+            if (AttackTimer >= 140 || !npc.HasValidTarget)
+            {
+                AttackTimer = 0;
+                AttackState = AttackStates.Idle;
+                return;
+            }
+            Vector2 targetpos = IdleVinePointsReal[IdleVinePointsReal.Length - 1];
+            if (npc.HasValidTarget)
+            {
+                Player target = Main.player[npc.target];
+                targetpos += targetpos.DirectionTo(target.Center) * 10;
+
+                    npc.rotation = Utils.AngleLerp(npc.rotation, npc.AngleTo(target.Center), AttackTimer > 70 ? 0.02f : 0.08f);
+                
+                Vector2 newtargetpos = target.Center + target.DirectionTo(targetpos) * 200;
+                if (newtargetpos.Distance(OriginPoint) > 30 * sizeFactor)
+                {
+                    newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 30 * sizeFactor;
+                }
+                targetpos = newtargetpos;
+            }
+            npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos) / 20, 0.01f);
+        }
         private void Grabbing(NPC npc)
         {
             AttackTimer++;
             npc.velocity = Vector2.Lerp(npc.velocity, new Vector2(0, -2), 0.03f);
-            npc.rotation = new Vector2(0, -1).ToRotation() + MathF.PI;
+            npc.rotation = new Vector2(0, -1).ToRotation();
             if (AttackTimer < 30)
             {
                 float x = AttackTimer / 30f;
@@ -284,7 +412,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             AttackTimer++;
             if (AttackTimer < 60)
             {
-                npc.rotation = npc.AngleTo(target.Center) - MathF.PI;
+                npc.rotation = npc.AngleTo(target.Center);
                 JawOpenness = MathHelper.Lerp(0.1f, 0.8f, AttackTimer / 60f);
             }
             if (AttackTimer == 60)
@@ -315,7 +443,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             AttackTimer++;
             if (AttackTimer < 30)
             {
-                npc.rotation = npc.AngleTo(target.Center) + MathHelper.Pi;
+                npc.rotation = npc.AngleTo(target.Center);
                 JawOpenness = MathHelper.Lerp(0, 0.8f, AttackTimer / 30f);
             }
             if (AttackTimer == 30)
@@ -325,7 +453,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             if (AttackTimer > 40 && AttackTimer <= 60)
             {
                 float x = (AttackTimer - 40) / 20f;
-                //Main.NewText(x);
                 JawOpenness = MathHelper.Lerp(0.8f, -0.1f, x*x*x);
                 npc.velocity *= 0.95f;
             }    
@@ -336,27 +463,46 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 AttackTimer = 0;
             }
         }
-        private void Idle(NPC npc)
+        private void IdleMovement(NPC npc)
         {
             Vector2 targetpos = IdleVinePointsReal[IdleVinePointsReal.Length - 1];
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
-                targetpos += targetpos.DirectionTo(target.Center) * 10;
-                if (npc.Distance(targetpos) < 200)
+                targetpos += targetpos.DirectionTo(target.Center) * 30;
+                if (npc.Distance(targetpos) < 30 * sizeFactor)
                 {
-                    npc.rotation =  Utils.AngleLerp(npc.rotation, npc.AngleTo(target.Center) + MathHelper.Pi, 0.08f);
+                    npc.rotation = Utils.AngleLerp(npc.rotation, npc.AngleTo(target.Center), 0.08f);
+                }
+                if (npc.type == NPCID.Clinger)
+                {
+                    Vector2 newtargetpos = target.Center + target.DirectionTo(targetpos) * 200;
+                    if (newtargetpos.Distance(OriginPoint) > 30 * sizeFactor)
+                    {
+                        newtargetpos = targetpos + targetpos.DirectionTo(newtargetpos) * 30 * sizeFactor;
+                    }
+                    targetpos = newtargetpos;
                 }
             }
+            int attempts = 20;
+            while (Collision.SolidCollision(targetpos, 3, 3) && npc.type != NPCID.Clinger && attempts > 0)
+            {
+                targetpos.Y += 16;
+            }
+            npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos) / 20, 0.05f);
+        }
+        private void Idle(NPC npc)
+        {
+            IdleMovement(npc);
             float targetopenness = MathHelper.Lerp(0.05f, 0.1f, MathF.Sin(AttackTimer / 10f));
             JawOpenness = MathHelper.Lerp(JawOpenness, targetopenness, 0.08f);
-            npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetpos) * npc.Distance(targetpos)/20, 0.05f);
-            
             AttackTimer++;
             if (AttackTimer >= 150)
             {
                 
                 AttackState = Main.rand.NextBool(3) ? AttackStates.BigSnapping  : AttackStates.Snapping;
+                if (npc.type == NPCID.Clinger) AttackState = AttackStates.Flaming;
+                if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb) AttackState = AttackStates.Shrooming;
                 AttackTimer = 0;
                 NetSync(npc);
             }
@@ -365,7 +511,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         {
             npc.velocity = Vector2.Zero;
             JawOpenness = 0.8f;
-            npc.rotation = MathHelper.PiOver2;
+            npc.rotation = -MathHelper.PiOver2;
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
@@ -381,14 +527,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             int timeToComplete = 30;
             int point = (int)MathHelper.Lerp(1, IdleVinePointsReal.Length - 1, (float)AttackTimer / timeToComplete);
             npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(IdleVinePointsReal[point]) * sizeFactor, 0.2f);
-            npc.rotation = npc.velocity.ToRotation() + MathF.PI;
+            npc.rotation = npc.velocity.ToRotation();
             float x = (float)AttackTimer / timeToComplete;
             JawOpenness = MathHelper.Lerp(0.8f, 0.1f, x );
             if (AttackTimer >= timeToComplete)
             {
                 AttackTimer = 0;
                 AttackState = AttackStates.BigSnapping;
+                if (npc.type == NPCID.Clinger) AttackState = AttackStates.Flaming;
+                
                 AttackTimer = 55;
+                if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb)
+                {
+                    AttackTimer = 20;
+                    AttackState = AttackStates.Shrooming;
+                }
             }
         }
         #endregion
@@ -534,7 +687,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> vine = npc.type == NPCID.AngryTrapper ? TextureAssets.Chain14 : npc.type == NPCID.Snatcher ? TextureAssets.Chain5 : TextureAssets.Chain4;
-            LazyAsset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle", "Snatchers");
+            Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle", "Snatchers").Asset;
             Rectangle JawLeft = new();
             Vector2 OriginLeft = new();
             Rectangle JawRight = new();
@@ -545,6 +698,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
             if (npc.type == NPCID.Snatcher)
             {
+                vine = TextureAssets.Chain5;
                 JawLeft = new Rectangle(0, 60, 42, 18);
                 OriginLeft = new Vector2(36, 0);
                 JawRight = new Rectangle(0, 40, 42, 18);
@@ -554,6 +708,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             else if (npc.type == NPCID.ManEater)
             {
+                vine = TextureAssets.Chain4;
                 JawLeft = new Rectangle(0, 20, 42, 18);
                 OriginLeft = new Vector2(36, 0);
                 JawRight = new Rectangle(0, 0, 42, 18);
@@ -563,12 +718,32 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             else if (npc.type == NPCID.AngryTrapper)
             {
+                vine = TextureAssets.Chain14;
                 JawLeft = new Rectangle(0, 106, 54, 24);
                 OriginLeft = new Vector2(42, 2);
                 JawRight = new Rectangle(0, 80, 54, 24);
                 OriginRight = new Vector2(42, 20);
             }
-
+            else if (npc.type == NPCID.Clinger)
+            {
+                vine = TextureAssets.Chain11;
+                JawLeft = new Rectangle(0, 150, 24, 16);
+                JawRight = new Rectangle(0, 132, 24, 16);
+                OriginLeft = new Vector2(21, 8);
+                OriginRight = new Vector2(21, 7);
+                Eye = new Rectangle(26, 132, 22, 34);
+                OriginEye = new Vector2(4, 16);
+                bush = new Rectangle(56, 132, 30, 32);
+            }else if (npc.type == NPCID.FungiBulb)
+            {
+                vine = TextureAssets.Chain24;
+                bush = new Rectangle(56, 94, 30, 14);
+            }
+            else if (npc.type == NPCID.GiantFungiBulb)
+            {
+                vine = TextureAssets.Chain25;
+                bush = new Rectangle(56, 94, 30, 14);
+            }
             if (EatingState == EatingStates.Digesting || EatingState == EatingStates.Vomiting)
             {
                 int frame = 1;
@@ -581,7 +756,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
             if (IdleVinePointsReal != null)
             {
-                Vector2[] drawPoints = (Vector2[])IdleVinePointsReal.Clone();
+                Vector2[] drawPoints = [..(Vector2[])IdleVinePointsReal.Clone(), npc.Center];
                 float lerpFactor = Math.Clamp(npc.Distance(OriginPoint) / (sizeFactor * 30f), 0, 1);
 
                 for (int i = 0; i < IdleVinePointsReal.Length; i++)
@@ -594,16 +769,36 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                         drawPoints[i] = npc.Center;
                     }
                 }
-
-                for (int i = 0; i < drawPoints.Length; i++)
+                int vinepartcounter = 0;
+                
+                for (int i = drawPoints.Length-1; i >= 0; i--)
                 {
-                    Vector2 nextPoint = npc.Center;
-                    if (i < drawPoints.Length - 1) nextPoint = drawPoints[i + 1];
-                    for (int k = 0; k < drawPoints[i].Distance(nextPoint); k += vine.Height() / 3)
+                    
+                    Vector2 nextPoint = OriginPoint;
+                    if (i > 0) nextPoint = drawPoints[i - 1];
+                    int disections = 3;
+                    int framecounter = 0;
+                    int sectionSize = vine.Height() / disections;
+                    float scale = 1;
+                    if (npc.type == NPCID.Clinger)
                     {
-                        Rectangle vource = new Rectangle(0, vine.Height() / 3 * (k / 8 % 3), vine.Width(), vine.Height() / 3);
-                        spriteBatch.Draw(vine.Value, drawPoints[i] + drawPoints[i].DirectionTo(nextPoint) * k - Main.screenPosition, vource, drawColor, drawPoints[i].AngleTo(nextPoint) + MathHelper.PiOver2, vource.Size() / 2, 1, SpriteEffects.None, 1);
+                        scale = 0.8f;
+                        sectionSize =(int)(sectionSize * 0.8f);
                     }
+                    for (int k = 0; k < drawPoints[i].Distance(nextPoint); k += sectionSize)
+                    {
+                        if (npc.type == NPCID.Clinger)
+                        {
+                            if ((framecounter / 8 % disections) == 2)
+                            {
+                                k -= 2;
+                            }
+                        }
+                        framecounter += vine.Height() / disections;
+                        Rectangle vource = new Rectangle(0, vine.Height() / disections * (framecounter / 8 % disections), vine.Width(), vine.Height() / disections);
+                        spriteBatch.Draw(vine.Value, drawPoints[i] + drawPoints[i].DirectionTo(nextPoint) * k - Main.screenPosition, vource, drawColor, drawPoints[i].AngleTo(nextPoint) - MathHelper.PiOver2, vource.Size() / 2, scale, SpriteEffects.None, 1);
+                    }
+                    //vinepartcounter += (int)drawPoints[i].Distance(nextPoint);
                 }
             }
             
@@ -612,15 +807,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             }
+            if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb)
+            {
+                npc.rotation += MathHelper.PiOver2;
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+            }
             if (npc.type != NPCID.AngryTrapper)
             {
-                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(6, 0).RotatedBy(npc.rotation + Math.PI), Eye, drawColor, npc.rotation, OriginEye, 1, SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(-8, 0).RotatedBy(npc.rotation + Math.PI), Eye, drawColor, npc.rotation + MathHelper.Pi, OriginEye, 1, SpriteEffects.None, 1);
             }
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, JawLeft, drawColor, npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness), OriginLeft, 1, SpriteEffects.None, 1);
-            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition, JawRight, drawColor, npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness), OriginRight, 1, SpriteEffects.None, 1);
+            Vector2 jawOffset = Vector2.Zero;
+            if (npc.type == NPCID.Clinger) jawOffset = new Vector2(-10, 10);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawLeft, drawColor, npc.rotation - MathHelper.Lerp(0, MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginLeft, 1, SpriteEffects.None, 1);
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(jawOffset.X, -jawOffset.Y).RotatedBy(npc.rotation + MathHelper.Pi), JawRight, drawColor, npc.rotation - MathHelper.Lerp(0, -MathHelper.PiOver2, JawOpenness) + MathHelper.Pi, OriginRight, 1, SpriteEffects.None, 1);
 
             return false;
             
+        }
+        //fungi bulbs need a rotation offset
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb)
+            {
+                npc.rotation -= MathHelper.PiOver2;
+            }
+            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {

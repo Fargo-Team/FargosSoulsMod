@@ -38,9 +38,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
             {
                 if (Projectile.velocity.Length() < 2)
                 {
-                    foreach (NPC n in Main.npc.Where(n => n.active && !n.friendly && n.lifeMax > 5 && !n.immortal && n.damage > 0))
+                    foreach (NPC n in Main.npc.Where(n => n.active && !n.friendly && n.Hostile() && !n.immortal && n.damage > 0))
                     {
-                        if (Projectile.Colliding(Projectile.Hitbox, n.Hitbox))
+                        if (Projectile.Colliding(Projectile.Hitbox, n.Hitbox) && !NPCID.Sets.ImmuneToAllBuffs[n.type] && !NPCID.Sets.ImmuneToRegularBuffs[n.type])
                         {
                             n.AddBuff(ModContent.BuffType<BloodDrinkerBuff>(), 360);
                             Projectile.ai[1] = 1;
@@ -103,9 +103,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
             int max = Projectile.ai[1] == 1 ? 20 : 10;
             for (int i = 0; i < max; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood);
-                Main.dust[d].velocity *= Projectile.ai[1] == 1 ? 2.5f : 1.5f;
-                Main.dust[d].scale += Projectile.ai[1] == 1 ? 1.5f : 0.5f;
+                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.LifeDrain);
+                dust.scale = 1f + Main.rand.NextFloat() * 0.5f;
+                dust.fadeIn = 1;
+                dust.velocity *= 4;
+                dust.velocity.Y -= Main.rand.NextFloat(3, 8);
+                dust.noGravity = true;
             }
         }
 

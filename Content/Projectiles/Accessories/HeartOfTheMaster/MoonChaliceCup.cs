@@ -87,6 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             if (!player.Alive())
             {
                 Projectile.Kill();
+                count = 0;
                 return;
             }
 

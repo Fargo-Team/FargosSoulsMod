@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                             Main.dust[dust].customData = player;
                             Main.dust[dust].velocity = (player.Center - Main.dust[dust].position) / 8f;
                         }
-                        if (enemyCount => 10)
+                        if (enemyCount >= 10)
                             break;
                     }
                 }

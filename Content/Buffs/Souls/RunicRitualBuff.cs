@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 {// eases this down for consecutive enemies
                     enemyCount *= (enemyCount + 3) / (enemyCount * 4);
                 }
-                int subtract = modPlayer.RunicRitualManaGoal / 60;
+                int subtract = (int)Math.Ceiling(modPlayer.RunicRitualManaGoal / 60d);
                 if (player.CheckMana((int)Math.Ceiling(subtract / (enemyCount ?? 1)), pay: true, blockQuickMana: true)) // Works with mana cost reduction
                 {
                     stored += subtract;

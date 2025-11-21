@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -24,6 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.RainbowSlime);
 
         public bool SpawnedByOtherSlime;
+        public bool MasoSlime;
         public int State;
         public int ThirdJumpCount;
         public float AttackCounter;
@@ -64,11 +66,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 AttackCounter = 31;
                 Counter = 90;
             }
+
+            if (MasoSlime)
+            {
+                npc.lifeMax *= 2;
+                npc.life = npc.lifeMax;
+                npc.scale *= 1.5f;
+                npc.width = (int)(npc.width * 1.5f);
+                npc.height = (int)(npc.height * 1.5f);
+                npc.knockBackResist /= 2f;
+            }
         }
 
         public override bool SafePreAI(NPC npc)
         {
-            if (!SpawnedByOtherSlime)
+            if (!SpawnedByOtherSlime || MasoSlime)
             {
                 if (npc.GetLifePercent() <= 0.2f && npc.velocity.Y == 0)
                 {
@@ -214,7 +226,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 }
             }
 
-            if (!SpawnedByOtherSlime)
+            if (!SpawnedByOtherSlime || MasoSlime)
             {
                 npc.active = false;
                 if (npc.DeathSound != null)
@@ -229,6 +241,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         {
                             NPC slime = Main.npc[slimeIndex];
                             slime.GetGlobalNPC<RainbowSlime>().SpawnedByOtherSlime = true;
+                            if (!MasoSlime && WorldSavingSystem.MasochistModeReal)
+                                slime.GetGlobalNPC<RainbowSlime>().MasoSlime = true;
                             slime.GetGlobalNPC<RainbowSlime>().ThirdJumpCount = i + 1;
                             slime.velocity = new Vector2(5 * i, -14);
                             slime.dontTakeDamage = true;

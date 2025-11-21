@@ -54,16 +54,19 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                             Main.dust[dust].customData = player;
                             Main.dust[dust].velocity = (player.Center - Main.dust[dust].position) / 8f;
                         }
+                        if (enemyCount >= 10)
+                            break;
                     }
                 }
                 if (enemyCount != null)
                 {// eases this down for consecutive enemies
-                    enemyCount *= (enemyCount + 3) / (enemyCount * 4);
+                    enemyCount *= (enemyCount + 4) / (enemyCount * 5);
                 }
-                int subtract = modPlayer.RunicRitualManaGoal / 60;
+                int subtract = (int)Math.Ceiling(modPlayer.RunicRitualManaGoal / 60d);
                 if (player.CheckMana((int)Math.Ceiling(subtract / (enemyCount ?? 1)), pay: true, blockQuickMana: true)) // Works with mana cost reduction
                 {
                     stored += subtract;
+                    player.manaRegenDelay = (int)player.maxRegenDelay;
                 }
                 else
                 {

@@ -292,17 +292,22 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             Projectile? sourceProj = null;
 
-            if (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false))
+            if (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere)
             {
                 if (FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source))
+                {
                     ItemSource = true;
+                }
 
                 FargoSoulsUtil.GetOrigin(projectile, source, out sourceProj); // define SourceItemType and/or sourceProj here
 
                 if (sourceProj is not null)
                 {
-                    if (sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || DoesNotAffectHuntressType.Contains(sourceProj.type)))
-                        ItemSource = true; // reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
+                    if (sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere))
+                    {
+                        ItemSource = true;
+                        ;
+                    } // reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
 
                     if (sourceProj.FargoSouls().TikiTagged)
                     { //projs shot by tiki-buffed projs will also inherit the tiki buff
@@ -317,7 +322,9 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.FargoSouls().Homing ??= projectile.IsHoming(player, source);
                 }
                 if (source is not EntitySource_ItemUse_WithAmmo && source is EntitySource_ItemUse && ContentSamples.ItemsByType[SourceItemType].IsWeaponWithDamageClass())
+                {
                     IsOnHitSource = true;
+                }
                 if (modPlayer.Jammed && Main.rand.NextBool(3) && ItemSource && !projectile.hostile && projectile.damage > 0 && !projectile.trap && !projectile.npcProj && projectile.CountsAsClass(DamageClass.Ranged))
                 {
                     for (int i = 0; i < 3; i++)
@@ -933,7 +940,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                     }
                     break;
-                    
+
                 case ProjectileID.PiercingStarlight:
                     if (TungstenScale != 1)
                     {
@@ -1226,7 +1233,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (ProjectileID.Sets.IsAWhip[projectile.type] && projectile.owner == Main.myPlayer
                 && Main.player[projectile.owner].HasEffect<TikiEffect>())
             {
-                foreach (Projectile p in Main.projectile.Where(p => p.active && (p.friendly || FargoSoulsUtil.IsSummonDamage(p, true, false)) 
+                foreach (Projectile p in Main.projectile.Where(p => p.active && (p.friendly || FargoSoulsUtil.IsSummonDamage(p, true, false))
                     && !p.hostile && p.owner == Main.myPlayer
                     && !ProjectileID.Sets.IsAWhip[p.type]
                     && projectile.Colliding(projectile.Hitbox, p.Hitbox)))
@@ -1371,7 +1378,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 Vector2 vel = Main.rand.NextVector2Circular(2, 2);
                 vel.Y -= projectile.height / 10;
                 Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
-                if (Main.rand.NextBool(8)) 
+                if (Main.rand.NextBool(8))
                     new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
                 Lighting.AddLight(projectile.Center, TorchID.Crimson);
             }
@@ -1550,7 +1557,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 target.AddBuff(BuffID.Frostburn2, 360);
 
                 FargoSoulsGlobalNPC globalNPC = target.FargoSouls();
-               
+
                 int debuff = ModContent.BuffType<FrozenBuff>();
                 int duration = target.HasBuff(debuff) ? 5 : 15;
 
@@ -1644,7 +1651,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     modPlayer.HuntressStage -= decrement;
                     modPlayer.HuntressMissCD = 30;
                 }
-                
+
                 if (projectile.TypeAlive(ProjectileID.LastPrismLaser) && player == Main.LocalPlayer && projectile.owner == Main.myPlayer && timeLeft == 0)
                 { // the above check makes it just slightly less taxing to check unrelated projectiles each time something dies due to the below check, despite having dupes
                     foreach (Projectile LastPrismHeldProj in Main.projectile.Where(p => p.TypeAlive(ProjectileID.LastPrism) && p.owner == Main.myPlayer))

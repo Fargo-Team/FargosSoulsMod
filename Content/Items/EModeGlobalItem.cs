@@ -129,6 +129,14 @@ namespace FargowiltasSouls.Content.Items
                         tooltip.Text = tooltip.Text.Replace("12%", "15%");
                 }
             }
+
+            if (BossSummonConsumable.TryGetValue(item.type, out Func<bool> condition) && !condition())
+            {
+                if (tooltips.TryFindTooltipLine("Consumable", out TooltipLine line))
+                {
+                    line.Text = $"[s:FargowiltasSouls/BossIcon] [c/{FargowiltasSouls.EModeColor().Hex3()}:{Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ConsumeBossSummon")}]";
+                }
+            }
         }
         public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier damage, ref float knockback)
         {
@@ -234,35 +242,47 @@ namespace FargowiltasSouls.Content.Items
             base.GetHealMana(item, player, quickHeal, ref healValue);
         }
         */
+
+        public static void SetupBossConsumables()
+        {
+            BossSummonConsumable = new()
+            {
+                { ModContent.ItemType<SquirrelCoatofArms>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel] },
+                { ItemID.SlimeCrown, () => NPC.downedSlimeKing },
+                { ItemID.SuspiciousLookingEye, () => NPC.downedBoss1 },
+                { ModContent.ItemType<CoffinSummon>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
+                { ItemID.WormFood, () => WorldSavingSystem.DownedEater },
+                { ItemID.BloodySpine, () =>WorldSavingSystem.DownedBrain },
+                { ItemID.Abeemination, () => NPC.downedQueenBee },
+                { ItemID.DeerThing, () => NPC.downedDeerclops },
+                { ModContent.ItemType<SuspiciousSkull>(), () => NPC.downedBoss3 },
+                { ModContent.ItemType<DevisCurse>(), () => WorldSavingSystem.DownedDevi },
+                { ModContent.ItemType<FleshyDoll>(), () => Main.hardMode },
+                { ItemID.QueenSlimeCrystal, () => NPC.downedQueenSlime },
+                { ModContent.ItemType<MechLure>(), () => WorldSavingSystem.DownedBoss[(int) WorldSavingSystem.Downed.BanishedBaron] },
+                { ItemID.MechanicalWorm, () => NPC.downedMechBoss1 },
+                { ItemID.MechanicalEye, () => NPC.downedMechBoss2 },
+                { ItemID.MechanicalSkull, () => NPC.downedMechBoss3 },
+                { ModContent.ItemType<CrystallineEffigy>(), () => WorldSavingSystem.DownedBoss[(int) WorldSavingSystem.Downed.Lifelight] },
+                { ModContent.ItemType<PlanterasFruit>(), () => NPC.downedPlantBoss },
+                { ModContent.ItemType<LihzahrdPowerCell2>(), () => NPC.downedGolemBoss },
+                { ModContent.ItemType<BetsyEgg>(), () => WorldSavingSystem.DownedBetsy },
+                { ModContent.ItemType<TruffleWorm2>(), () => NPC.downedFishron },
+                { ModContent.ItemType<PrismaticPrimrose>(), () => NPC.downedEmpressOfLight },
+                { ModContent.ItemType<CultistSummon>(), () => NPC.downedAncientCultist },
+                { ItemID.CelestialSigil, () => NPC.downedMoonlord },
+                { ModContent.ItemType<AbomsCurse>(), () => WorldSavingSystem.downedAbom },
+                { ModContent.ItemType<MutantsCurse>(), () => WorldSavingSystem.downedMutant },
+                // gfb
+                { ItemID.MechdusaSummon, () => NPC.downedMechBoss1 || NPC.downedMechBoss2 || NPC.downedMechBoss3 }
+            };
+        }
+
+        public static Dictionary<int, Func<bool>> BossSummonConsumable = [];
+
         public override bool ConsumeItem(Item item, Player player)
         {
-            if ((item.type == ModContent.ItemType<SquirrelCoatofArms>() && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel]) ||
-                (item.type == ItemID.SuspiciousLookingEye && !NPC.downedBoss1) ||
-                (item.type == ItemID.SlimeCrown && !NPC.downedSlimeKing) ||
-                (item.type == ItemID.WormFood && !NPC.downedBoss2)||
-                (item.type == ItemID.BloodySpine && !NPC.downedBoss2)||
-                (item.type == ItemID.Abeemination && !NPC.downedQueenBee)||
-                (item.type == ModContent.ItemType<CoffinSummon>() && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin])||
-                (item.type == ItemID.DeerThing && !NPC.downedDeerclops)||
-                (item.type == ModContent.ItemType<SuspiciousSkull>() && !NPC.downedBoss3)||
-                (item.type == ModContent.ItemType<DevisCurse>() && !WorldSavingSystem.DownedDevi)||
-                (item.type == ModContent.ItemType<FleshyDoll>() && !Main.hardMode)||
-                (item.type == ItemID.QueenSlimeCrystal && !NPC.downedQueenSlime)||
-                (item.type == ModContent.ItemType<MechLure>() && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron])||
-                (item.type == ItemID.MechanicalWorm && !NPC.downedMechBoss1)||
-                (item.type == ItemID.MechanicalEye && !NPC.downedMechBoss2)||
-                (item.type == ItemID.MechanicalSkull && !NPC.downedMechBoss3)||
-                (item.type == ModContent.ItemType<CrystallineEffigy>() && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight])||
-                (item.type == ModContent.ItemType<PlanterasFruit>() && !NPC.downedPlantBoss)||
-                (item.type == ModContent.ItemType<LihzahrdPowerCell2>() && !NPC.downedGolemBoss)||
-                (item.type == ModContent.ItemType<TruffleWorm2>() && !NPC.downedFishron)||
-                (item.type == ModContent.ItemType<PrismaticPrimrose>() && !NPC.downedEmpressOfLight)||
-                (item.type == ModContent.ItemType<CultistSummon>() && !NPC.downedAncientCultist)||
-                (item.type == ItemID.CelestialSigil && !NPC.downedMoonlord)||
-                (item.type == ModContent.ItemType<BetsyEgg>() && !WorldSavingSystem.DownedBetsy)||
-                (item.type == ModContent.ItemType<AbomsCurse>() && !WorldSavingSystem.DownedAbom)||
-                (item.type == ModContent.ItemType<MutantsCurse>() && !WorldSavingSystem.DownedMutant)||
-                (item.type == ItemID.MechdusaSummon && !NPC.downedMechBoss1 && !NPC.downedMechBoss2 && !NPC.downedMechBoss3))
+            if (BossSummonConsumable.TryGetValue(item.type, out Func<bool> condition) && !condition())
             {
                 return false;
             }

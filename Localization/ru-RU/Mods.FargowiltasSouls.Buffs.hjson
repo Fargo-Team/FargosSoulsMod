@@ -730,12 +730,12 @@ ExpixiveBuff: {
 
 QuicksandBuff: {
 	DisplayName: Зыбучие пески
-	// Description: You are sinking
+	Description: Вы тонете
 }
 
 RunicRitualBuff: {
-	// DisplayName: Runic Ritual
-	// Description: You are charging mana
-	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
-	// FailureText: Not enough mana
+	DisplayName: Рунический ритуал
+	Description: Вы заряжаете ману
+	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
+	FailureText: Недостаточно маны
 }

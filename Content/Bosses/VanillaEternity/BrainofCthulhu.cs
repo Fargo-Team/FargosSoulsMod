@@ -511,6 +511,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.ModifyIncomingHit(npc, ref modifiers);
         }
 
+        public override void OnKill(NPC npc)
+        {
+            base.OnKill(npc);
+
+            WorldSavingSystem.DownedBrain = true;
+        }
+
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             return;

@@ -3,6 +3,9 @@ global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
 using Fargowiltas;
+using Fargowiltas.Content.Items.Summons.Abom;
+using Fargowiltas.Content.Items.Summons.Mutant;
+using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using Fargowiltas.Content.Items.Tiles;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.Projectiles;
@@ -21,6 +24,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.Accessories;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
@@ -407,6 +411,9 @@ namespace FargowiltasSouls
         {
             try
             {
+                // have to do in post setup or it won't work
+                EModeGlobalItem.SetupBossConsumables();
+
                 //CalamityCompatibility = new CalamityCompatibility(this).TryLoad() as CalamityCompatibility;
                 //ThoriumCompatibility = new ThoriumCompatibility(this).TryLoad() as ThoriumCompatibility;
                 //SoACompatibility = new SoACompatibility(this).TryLoad() as SoACompatibility;

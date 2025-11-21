@@ -37,6 +37,8 @@ namespace FargowiltasSouls.Core.Systems
 
         private static bool swarmActive;
         private static bool downedBetsy;
+        private static bool downedBrain;
+        private static bool downedEater;
         private static bool shouldBeEternityMode;
         private static bool masochistModeReal;
         private static bool canPlayMaso = true;
@@ -96,6 +98,10 @@ namespace FargowiltasSouls.Core.Systems
 
         public static bool DownedBetsy { get => downedBetsy; set => downedBetsy = value; }
 
+        public static bool DownedBrain { get => downedBrain; set => downedBrain = value; }
+
+        public static bool DownedEater { get => downedEater; set => downedEater = value; }
+
         public static bool SwarmActive { get => swarmActive; set => swarmActive = value; }
         
         public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value;}
@@ -112,6 +118,8 @@ namespace FargowiltasSouls.Core.Systems
         {
             SwarmActive = false;
             DownedBetsy = false;
+            DownedBrain = false;
+            DownedEater = false;
 
             ShouldBeEternityMode = false;
             EternityMode = false;
@@ -153,6 +161,12 @@ namespace FargowiltasSouls.Core.Systems
             List<string> downed = [];
             if (DownedBetsy)
                 downed.Add("betsy");
+
+            if (DownedBrain)
+                downed.Add("brain");
+
+            if (DownedEater)
+                downed.Add("eater");
 
             if (ShouldBeEternityMode)
                 downed.Add("shouldBeEternityMode");
@@ -228,6 +242,8 @@ namespace FargowiltasSouls.Core.Systems
         {
             IList<string> downed = tag.GetList<string>("downed");
             DownedBetsy = downed.Contains("betsy");
+            DownedBrain = downed.Contains("brain");
+            DownedEater = downed.Contains("eater");
             ShouldBeEternityMode = downed.Contains("shouldBeEternityMode");
             EternityMode = downed.Contains("eternity") || downed.Contains("masochist");
             EternityVanillaBehaviour = true;

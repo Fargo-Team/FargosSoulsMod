@@ -1,10 +1,6 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Common.Utilities;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.IO;
@@ -64,8 +60,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
             if (JawRot <= 0)
                 JawRot = 0;
 
-
-            ++AttackTimer;
+            if (npc.HasPlayerTarget && Collision.CanHit(npc, Main.player[npc.target]))
+                ++AttackTimer;
 
             if (AttackTimer >= 360)
             {

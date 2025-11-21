@@ -1,6 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
@@ -59,17 +62,57 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<AncientShadowEnchant>();
+        public override void PostUpdateEquips(Player player)
+        {
+            if (!player.HasEffectEnchant<AncientShadowBolt>())
+                return;
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.AncientShadowCounter < 0)
+            {
+                float increment = 1f / 8;
+                modPlayer.AncientShadowCounter += increment;
+                if (-modPlayer.AncientShadowCounter % 1 < increment)
+                {
+                    float mult = 1f;
+                    int damage = BaseDamage(player);
+                    damage = (int)(damage * mult);
+
+                    int side = (int)(-modPlayer.AncientShadowCounter % 2);
+                    if (side == 0)
+                        side = -1;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(Main.MouseWorld) * 20, ModContent.ProjectileType<ShadowBolt>(),
+                            damage, 0, player.whoAmI, ai1: side);
+
+                        SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                    }
+                }
+
+                if (modPlayer.AncientShadowCounter >= 0)
+                {
+                    modPlayer.AncientShadowCounter = 0;
+                }
+            }
+        }
         public override void PostUpdateMiscEffects(Player player)
         {
-            if (player.FargoSouls().AncientShadowCD > 0)
-                player.FargoSouls().AncientShadowCD--;
+            if (!player.HasEffectEnchant<AncientShadowBolt>())
+                return;
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
+                modPlayer.AncientShadowCD--;
+
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
+                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: player.HasEffect<AncientShadowBolt>);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (hitInfo.Crit)
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (hitInfo.Crit && modPlayer.AncientShadowCounter >= 0)
             {
                 AshadowProc(player, target);
-                FargoSoulsPlayer modPlayer = player.FargoSouls();
                 // stack effect
                 modPlayer.AncientShadowCounter++;
             }
@@ -82,26 +125,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.AncientShadowCD <= 0)
             {
-                int cdLength = 60 * 4;
-
-                int damage = BaseDamage(player);
+                int cdLength = 60 * 10;
 
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
-                float mult = 1f + 6f * DamageFormula(modPlayer.AncientShadowCounter / 80f);
-                damage = (int)(damage * mult);
+                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 80f);
 
-                for (int i = 0; i < 2; i++)
-                {
-                    int side = i == 0 ? 1 : -1;
-                    Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<ShadowBolt>(),
-                        damage, 0, player.whoAmI, ai1: side);
-                }
+                if (mult < 4)
+                    return;
 
-                SoundEngine.PlaySound(SoundID.Item103, player.Center);
-
+                modPlayer.AncientShadowCounter = -mult;
 
                 modPlayer.AncientShadowCD = cdLength;
-                modPlayer.AncientShadowCounter = 0;
             }
         }
     }

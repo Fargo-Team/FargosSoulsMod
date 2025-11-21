@@ -38,8 +38,8 @@ AncientShadowEnchant: {
 	DisplayName: Ancient Shadow Enchantment
 	Tooltip:
 		'''
-		Your critical strikes unleash a powerful shadowbolt helix
-		Every critical strike increases the power of the next shadowbolt helix
+		Your critical strikes unleash a burst of shadowbolts
+		While on cooldown, repeated critical strikes increases the amount of shadowbolts in the next burst
 		4 second cooldown 
 		'But what if it could get darker than dark?'
 		'''

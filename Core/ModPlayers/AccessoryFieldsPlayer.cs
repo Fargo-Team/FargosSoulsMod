@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float AuraSizeBonus;
         public int TerrariaSoulProcCD;
         public int AncientShadowCD;
-        public int AncientShadowCounter;
+        public float AncientShadowCounter;
 
         public int TimeSinceHurt;
 

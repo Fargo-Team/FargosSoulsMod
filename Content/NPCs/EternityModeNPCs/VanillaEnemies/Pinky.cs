@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         npc.velocity.Y = 0;
                         npc.velocity.X *= 0.1f;
                         npc.noGravity = true;
-                        SaveDir = npc.Center.X - Main.player[npc.target].Center.X;
+                        SaveDir = npc.HorizontalDirectionTo(Main.player[npc.target].Center);
                     }
                     else //falling
                     {
@@ -65,7 +65,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         {
                             //position body onto player
                             float vel = Math.Clamp(MathHelper.Lerp(0f, 8f, Math.Abs(npc.Center.X - Main.player[npc.target].Center.X)) / 80f, 0f, 8f);
-                            npc.velocity.X = vel * Math.Sign(-SaveDir);
+                            if (SaveDir == Math.Sign(npc.Center.X - Main.player[npc.target].Center.X))
+                                vel = 0;
+                            npc.velocity.X = vel * SaveDir;
                         }
                         npc.rotation = npc.velocity.ToRotation() - MathHelper.PiOver2;
                         int p = Dust.NewDust(npc.position, npc.width, npc.height, DustID.t_Slime, Alpha: 100, newColor: npc.color);
@@ -118,7 +120,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                     Main.dust[p].velocity *= 0.3f;
                     if (npc.velocity.Y <= 0)
                         npc.GravityMultiplier *= 0.5f; //jump even higher
-                    else if (npc.HasPlayerTarget && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
+                    else if (npc.HasPlayerTarget && Collision.CanHit(npc, Main.player[npc.target]))
                     {
                         if (Math.Abs(npc.Center.X - Main.player[npc.target].Center.X) < 300 && npc.Center.Y < Main.player[npc.target].Center.Y)
                             State = 2;

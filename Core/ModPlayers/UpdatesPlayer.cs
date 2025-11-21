@@ -519,7 +519,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (FlamesoftheUniverse)
-                DamageOverTime(79, true);
+                DamageOverTime(50, true);
 
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);
@@ -542,7 +542,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Shadowflame) regen += 16;
                 if (Daybroken) regen += 30;
-                if (FlamesoftheUniverse) regen += 79;
+                if (FlamesoftheUniverse) regen += 50;
 
                 if (regen > 0)
                 {

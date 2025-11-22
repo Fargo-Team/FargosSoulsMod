@@ -59,11 +59,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             if (Projectile.ai[1] <= 0)
             {
-                WhipExplosion(target);
                 Projectile.ai[1] = 1;
                 Player player = Main.player[Projectile.owner];
                 if (player.Alive() && player.FargoSouls() is FargoSoulsPlayer modPlayer && modPlayer.EgyptianFlailCD <= 0)
                 {
+                    WhipExplosion(target);
                     modPlayer.EgyptianFlailCD = EgyptianFlail.maxCooldown;
                     if (player.whoAmI == Main.myPlayer)
                         CooldownBarManager.Activate("NekhakhaCooldown", FargoAssets.GetTexture2D("Content/Items/Weapons/Challengers", "EgyptianFlail").Value, Color.DarkMagenta, 
@@ -94,10 +94,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public void WhipExplosion(NPC target)
         {
+            SoundEngine.PlaySound(SoundID.Item103, target.Center);
+            int dam = Projectile.damage * 3;
+            Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<NekhakhaExplosion>(), dam, 4f, Projectile.owner);
+
+            /*
+
             Vector2 vel = Main.rand.NextVector2Unit();
             vel *= 3f;
 
-            SoundEngine.PlaySound(SoundID.Item103, target.Center);
+
 
             int dam = Projectile.damage * 3;
 
@@ -118,6 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             for (int i = 0; i < max; i++) {
                 ShootTentacle(vel.RotatedBy(rotationOffset * i), rotationOffset, 30, 50);
             }
+            */
         }
     }
 }

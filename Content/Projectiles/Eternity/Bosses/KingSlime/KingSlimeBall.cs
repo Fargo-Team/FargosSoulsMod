@@ -73,7 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
-            Main.NewText(Projectile.alpha);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

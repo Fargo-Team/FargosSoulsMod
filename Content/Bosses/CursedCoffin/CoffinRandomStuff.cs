@@ -1,10 +1,11 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using System;
 using Microsoft.Xna.Framework;
-using System;
-using Terraria.ID;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
@@ -67,6 +68,54 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity.Y += Gravity(ObjectType);
             Projectile.tileCollide = Projectile.Center.Y > StartHeight;
             Projectile.frame = (int)ObjectType;
+        }
+        public override void OnKill(int timeLeft)
+        {
+            switch (ObjectType)
+            {
+                case 5:
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = -1; i < 2; i++)
+                        {
+                            if (Main.rand.NextBool(2))
+                            {
+                                int p = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new(1.5f * i, -2), 52 + i);
+                                if (p.IsWithinBounds(Main.maxGore))
+                                    Main.gore[p].timeLeft = 1;
+                            }
+                            int c = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CopperCoin, Scale: 0.8f);
+                            if (c.IsWithinBounds(Main.maxDust))
+                                Main.dust[c].velocity /= 2;
+                        }
+                    }
+                    break;
+                case 6:
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = 0; i < 5; i++)
+                            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Scale: 0.8f);
+                    }
+                    break;
+                default:
+                    int type = DustID.GemSapphire;
+                    switch (ObjectType)
+                    {
+                        case 1: type = DustID.GemAmber; break;
+                        case 2: type = DustID.GemAmethyst; break;
+                        case 3: type = DustID.GemEmerald; break;
+                        case 4: type = DustID.GemRuby; break;
+                    }
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = 0; i < 5; i++)
+                            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, Scale: 0.8f);
+                    }
+                    break;
+            }
         }
         public override bool PreDraw(ref Color lightColor)
         {

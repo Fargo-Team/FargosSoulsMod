@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -1788,7 +1789,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (projectile.type == ProjectileID.DeerclopsIceSpike)
             {
-                target.longInvince = true;
+                //target.longInvince = true;
             }
         }
 
@@ -1938,6 +1939,13 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TimberChampion>())
                         target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
+                    if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TrojanSquirrel>())
+                        FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
+                    break;
+
+                case ProjectileID.CursedFlameHostile:
+                    if (sourceNPC is NPC && sourceNPC.type == NPCID.EaterofWorldsHead)
+                        target.AddBuff(BuffID.CursedInferno, 60);
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
@@ -1946,7 +1954,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     goto case ProjectileID.DeerclopsIceSpike;
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
-                    target.AddBuff(BuffID.Frostburn, 90);
+                    target.AddBuff(BuffID.Frostburn, 150);
                     //target.AddBuff(BuffID.BrokenArmor, 90);
                     if (WorldSavingSystem.MasochistModeReal)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
@@ -2150,7 +2158,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.GreekFire1:
                 case ProjectileID.GreekFire2:
                 case ProjectileID.GreekFire3:
-                    target.AddBuff(BuffID.OnFire, 300);
+                    FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
                     break;
 
                 case ProjectileID.VortexAcid:
@@ -2361,7 +2369,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.JungleSpike:
                     //target.AddBuff(BuffID.Slimed, 120);
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
                     break;
 
                 default:

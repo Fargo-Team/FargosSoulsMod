@@ -56,7 +56,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //player.AddEffect<DebuffInstallKeyEffect>(Item);
 
             //queen stinger
-            player.buffImmune[ModContent.BuffType<InfestedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
             player.npcTypeNoAggro[210] = true;
             player.npcTypeNoAggro[211] = true;

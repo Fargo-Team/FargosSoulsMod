@@ -484,9 +484,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             GodEater = false;
             FlamesoftheUniverse = false;
             IvyVenom = false;
+            Neurotoxin = false;
             Asocial = false;
             Defenseless = false;
-            Infested = false;
             Rotting = false;
             SqueakyToy = false;
             Atrophied = false;
@@ -936,19 +936,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 fullBright = true;
             }
 
-            if (Infested)
-            {
-                if (Main.rand.NextBool(4) && drawInfo.shadow == 0f)
-                {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.JungleSpore, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, InfestedDust);
-                    Main.dust[dust].noGravity = true;
-                    //Main.dust[dust].velocity *= 1.8f;
-                    // Main.dust[dust].velocity.Y -= 0.5f;
-                    drawInfo.DustCache.Add(dust);
-                }
-                fullBright = true;
-            }
-
             if (CurrentLifeReduction > 0)
             {
                 if (Main.rand.NextBool() && drawInfo.shadow == 0f)
@@ -1178,9 +1165,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             //killed by damage over time
             if (damage == 10.0 && hitDirection == 0 && damageSource.SourceOtherIndex == 8)
             {
-                if (Infested)
-                    damageSource = DeathByLocalization("Infested");
-
                 //if (Anticoagulation)
                 //damageSource = DeathByLocalization("Anticoagulation");
 
@@ -1188,6 +1172,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     damageSource = DeathByLocalization("Rotting");
 
                 if (IvyVenom)
+                    damageSource = PlayerDeathReason.ByOther(9);
+
+                if (Neurotoxin)
                     damageSource = PlayerDeathReason.ByOther(9);
 
                 if (Shadowflame)
@@ -1395,27 +1382,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (!Main.dedServ)
                 SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = volume }, center);
-        }
-
-        private int InfestedExtraDot()
-        {
-            int buffIndex = Player.FindBuffIndex(ModContent.BuffType<InfestedBuff>());
-            if (buffIndex == -1)
-            {
-                buffIndex = Player.FindBuffIndex(ModContent.BuffType<NeurotoxinBuff>());
-                if (buffIndex == -1)
-                    return 0;
-            }
-
-            int timeLeft = Player.buffTime[buffIndex];
-            float baseVal = (float)(MaxInfestTime - timeLeft) / 90; //change the denominator to adjust max power of DOT
-            int modifier = (int)(baseVal * baseVal + 4);
-
-            InfestedDust = baseVal / 10 + 1f;
-            if (InfestedDust > 5f)
-                InfestedDust = 5f;
-
-            return modifier * 2;
         }
 
         //        public override void CatchFish(Item fishingRod, Item bait, int power, int liquidType, int poolSize, int worldLayer, int questFish, ref int caughtType, ref bool junk)

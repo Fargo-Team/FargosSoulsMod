@@ -363,6 +363,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Smite;
         public bool Anticoagulation;
         public bool IvyVenom;
+        public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT
         public bool FlamesoftheUniverse;    //activates various vanilla debuffs
         public int StatLifePrevious = -1;   //used for mutantNibble
@@ -371,10 +372,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool HidePetToggle0 = true;
         public bool HidePetToggle1 = true;
         public bool Defenseless;            //-30 defense, no damage reduction, cross necklace and knockback prevention effects disabled
-        public bool Infested;               //weak DOT that grows exponentially stronger
-        public int MaxInfestTime;
-        public bool FirstInfection = true;
-        public float InfestedDust;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises
         public bool Atrophied;              //melee speed and damage reduced. maybe Player cannot fire melee projectiles?

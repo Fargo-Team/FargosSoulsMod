@@ -16,14 +16,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         {
             base.AI(npc);
 
-            EModeGlobalNPC.Aura(npc, 250, ModContent.BuffType<InfestedBuff>(), false, 188);
+            //EModeGlobalNPC.Aura(npc, 250, ModContent.BuffType<InfestedBuff>(), false, 188);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
             if (WorldSavingSystem.MasochistModeReal)
                 target.FargoSouls().AddBuffNoStack(BuffID.Stoned, 60);
         }

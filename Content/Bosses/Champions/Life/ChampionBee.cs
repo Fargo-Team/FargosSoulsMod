@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             target.AddBuff(BuffID.BrokenArmor, 300);
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
+                target.AddBuff(BuffID.Poisoned, 300);
                 target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 300);
             }
         }

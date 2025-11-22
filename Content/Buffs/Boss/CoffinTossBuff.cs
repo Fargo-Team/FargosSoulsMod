@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
 
             if (Collision.SolidCollision(player.position + player.velocity, player.width, player.height))
             {
-                int damage = 35;
+                int damage = Main.masterMode ? 75 : Main.expertMode ? 50 : 25;
                 LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.CoffinToss");
                 player.Hurt(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(player.name)), damage, 0, false, false, 0, false);
                 player.DelBuff(buffIndex);

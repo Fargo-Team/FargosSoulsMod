@@ -60,8 +60,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Poisoned, 300);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
         }
 
         public override bool PreDraw(ref Color lightColor)

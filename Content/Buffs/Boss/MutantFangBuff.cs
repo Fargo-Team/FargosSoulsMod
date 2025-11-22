@@ -25,12 +25,6 @@ namespace FargowiltasSouls.Content.Buffs.Boss
             player.electrified = true;
             fargoPlayer.OceanicMaul = true;
             fargoPlayer.CurseoftheMoon = true;
-            if (fargoPlayer.FirstInfection)
-            {
-                fargoPlayer.MaxInfestTime = player.buffTime[buffIndex];
-                fargoPlayer.FirstInfection = false;
-            }
-            fargoPlayer.Infested = true;
             fargoPlayer.Rotting = true;
             fargoPlayer.noDodge = true;
             fargoPlayer.MutantPresence = true;

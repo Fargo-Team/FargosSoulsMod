@@ -246,11 +246,6 @@ HexedBuff: {
 	Description: Your attacks heal enemies
 }
 
-InfestedBuff: {
-	DisplayName: Infested
-	Description: This can only get worse
-}
-
 IvyVenomBuff: {
 	DisplayName: Ivy Venom
 	Description: Losing life, will become Neurotoxin at 20 seconds

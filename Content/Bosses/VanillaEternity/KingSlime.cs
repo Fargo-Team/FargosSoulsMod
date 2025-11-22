@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 Vector2 vel = new(j * 6f * xS, -11);
                                 Vector2 rand = Main.rand.NextFloat(-2, 2) * Vector2.UnitX + Main.rand.NextFloat(-1, 1) * Vector2.UnitY;
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Vector2.UnitX * j * Main.rand.NextFloat(0.7f, 1.3f) * NPC.width * NPC.scale / 4, vel + rand,
-                                    ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                                    ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
                             }
                         }
                     }
@@ -544,7 +544,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 dir = -Vector2.UnitY.RotatedBy(MathHelper.PiOver2 * 0.6f * i / halfBlobs);
                     dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.07f);
 
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
                 }
             }
         }

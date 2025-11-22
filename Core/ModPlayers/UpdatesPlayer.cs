@@ -60,9 +60,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             IsStandingStill = Math.Abs(Player.velocity.X) < 0.05 && Math.Abs(Player.velocity.Y) < 0.05;
 
-            if (!Infested && !FirstInfection)
-                FirstInfection = true;
-
 
             if (Unstable && Player.whoAmI == Main.myPlayer)
             {
@@ -503,9 +500,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.lifeRegenCount -= 70;
             }
 
-            if (Infested)
-                DamageOverTime(InfestedExtraDot());
-
             if (Rotting)
                 DamageOverTime(2);
 
@@ -523,6 +517,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);
+
+            if (Neurotoxin)
+                DamageOverTime(200, true);
 
             //if (Anticoagulation)
                 //DamageOverTime(4, true);

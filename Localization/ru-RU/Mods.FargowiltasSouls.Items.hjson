@@ -1007,7 +1007,7 @@ BetsysHeart: {
 	DisplayName: Сердце Бетси
 	Tooltip:
 		'''
-		Даёт иммунитет к дебаффам «Тормоз», «Усохшее оружие», «Усохшие доспехи»
+		Даёт иммунитет к дебаффам «Тормоз», «Усохшее оружие» и «Усохшие доспехи»
 		«Слабая прожарка с хрустящей корочкой»
 		'''
 }
@@ -1519,7 +1519,7 @@ QueenStinger: {
 	DisplayName: Жало королевы
 	Tooltip:
 		'''
-		Даёт иммунитет к дебаффам «Заражение» и «Рой»
+		Даёт иммунитет к дебаффу «Рой»
 		Бафф «Мёд» увеличивает ваше пробивание брони на 7
 		Пчёлы и слабые враги типа «шершень» становятся дружелюбными
 		«Вырвано прямо из побеждённого врага»
@@ -1662,7 +1662,7 @@ SupremeDeathbringerFairy: {
 		'''
 	RuminateTooltip:
 		'''
-		Даёт иммунитет к дебаффам [i:FargowiltasSouls/SlimyShield] «Слизень», [i:FargowiltasSouls/AgitatingLens] «Свирепость», [i:FargowiltasSouls/QueenStinger] «Заражение», «Рой», [i:FargowiltasSouls/Deerclawps] «Замедление», «Заморозка» и [i:FargowiltasSouls/NecromanticBrew] «Вялость»
+		Даёт иммунитет к дебаффам [i:FargowiltasSouls/SlimyShield] «Слизень», [i:FargowiltasSouls/AgitatingLens] «Свирепость», [i:FargowiltasSouls/QueenStinger] «Рой», [i:FargowiltasSouls/Deerclawps] «Замедление», «Заморозка» и [i:FargowiltasSouls/NecromanticBrew] «Вялость»
 		Значительно увеличивает скорость [i:FargowiltasSouls/NecromanticBrew] рывков и [i:FargowiltasSouls/SlimyShield] падения, удерживайте вниз, чтобы падать через платформы
 		[i:FargowiltasSouls/SlimyShield] [i:FargowiltasSouls/AgitatingLens] Во время движения за вами остаётся след из кровавой слизи
 		[i:FargowiltasSouls/Deerclawps] Во время рывка уменьшает получаемый урон на 20%, а также за вами остаётся след из кровавых шипов

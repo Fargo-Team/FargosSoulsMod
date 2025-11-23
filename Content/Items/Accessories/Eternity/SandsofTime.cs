@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             float scaleIfNotSelected = 1f;
             float scaleIfSelected = 1.15f;
 
-            var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTime").Value;
+            var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTimeMapIcon").Value;
             if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
             {
                 if (!MouseOver)

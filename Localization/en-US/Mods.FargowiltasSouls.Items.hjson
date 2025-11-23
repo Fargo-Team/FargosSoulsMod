@@ -507,7 +507,7 @@ ShadewoodEnchant: {
 		'''
 		You are surrounded by an aura of blood
 		Having enemies in the aura siphons blood power from them
-		With full blood power, hitting enemies consumes it to cause a splatter of blood
+		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
 		'''
 }

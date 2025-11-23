@@ -220,6 +220,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     BossAliveLastFrame = true;
                     TinCrit = TinEffect.TinFloor(Player);
                     EbonwoodCharge = 0;
+                    ShadewoodCharge = 0;
                     HuntressStage = 0;
                     NekomiMeter = 0;
 

@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     rot = projectile.oldVelocity.ToRotation().ToRotationVector2(); //oldvelocity used to compensate for projs that change vel on hit
 
                 float dmg = GetScaledDamage(player, baseDamage);
-                Projectile.NewProjectile(player.GetSource_EffectItem<ShadewoodEffect>(), target.Center, rot, ModContent.ProjectileType<SuperBloodCut>(), (int)dmg, 0f, Main.myPlayer, target.whoAmI);
+                Projectile.NewProjectile(player.GetSource_EffectItem<ShadewoodEffect>(), target.Center, rot, ModContent.ProjectileType<SuperBloodCut>(), (int)dmg, 0f, Main.myPlayer, target.whoAmI, forceEffect ? 1 : 0);
 
                 if (forceEffect)
                 {

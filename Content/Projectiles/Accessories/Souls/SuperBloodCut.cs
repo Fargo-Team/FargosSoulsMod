@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 {
                     Main.projectile[p].rotation = Projectile.rotation;
                     Main.projectile[p].scale *= 1.5f;
-                    Main.projectile[p].extraUpdates = 0;
                     Main.projectile[p].timeLeft = 10;
                 }
             }
@@ -47,11 +46,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadewood_Tree);
                 Main.dust[d].scale = 1.5f;
                 Main.dust[d].velocity = Main.rand.NextFloat(1f, 5f) * Vector2.UnitX.RotatedBy(Projectile.rotation).RotatedByRandom(MathHelper.PiOver2);
+                Main.dust[d].velocity.Y -= 1f;
             }
         }
 
         public override void AI()
         {
+            bool wiz = Projectile.ai[1] == 1;
             NPC npc = Main.npc[(int)Projectile.ai[0]];
             if (npc == null || !npc.active)
                 Projectile.Kill();
@@ -61,9 +62,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             for (int i = 0; i < 2; i++)
             {
-                int type = i == 1 ? DustID.Blood : ModContent.DustType<ShadewoodDust>();
+                int type = i == 1 ? wiz ? DustID.Ichor : DustID.Blood : ModContent.DustType<ShadewoodDust>();
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type);
-                Main.dust[d].scale = 2f;
+                Main.dust[d].scale = type == DustID.Ichor ? 1.5f : 2f;
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = Main.rand.NextFloat(10f, 18f) * Vector2.UnitX.RotatedBy(Projectile.rotation).RotatedByRandom(MathHelper.Pi / 12);
             }
@@ -78,11 +79,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 int max = 9;
                 for (int i = 0; i < max; i++)
                 {
+                    int type = (Projectile.ai[1] == 1 && i % 2 == 0) ? ProjectileID.GoldenShowerFriendly : ProjectileID.BloodArrow;
                     Vector2 vel = Projectile.rotation.ToRotationVector2().RotatedBy(MathHelper.PiOver2 * -0.15f + MathHelper.PiOver2 * 0.6f * (i - max / 2) / max);
                     vel.Y -= 0.2f;
                     vel *= Main.rand.NextFloat(5, 8);
                     Vector2 center = Main.npc[(int)Projectile.ai[0]].Alive() ? Main.rand.NextVector2FromRectangle(Main.npc[(int)Projectile.ai[0]].Hitbox) : Projectile.Center;
-                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), center, vel, ProjectileID.BloodArrow, Projectile.damage, 0f, Main.myPlayer);
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), center, vel, type, Projectile.damage, 0f, Main.myPlayer);
                     if (p.IsWithinBounds(Main.maxProjectiles))
                     {
                         Main.projectile[p].penetrate = 4;
@@ -90,7 +92,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Main.projectile[p].idStaticNPCHitCooldown = 120;
                         Main.projectile[p].extraUpdates = 2;
                         Main.projectile[p].DamageType = DamageClass.Melee;
-                        Main.projectile[p].ai[0] = 100;
                     }
                 }
             }

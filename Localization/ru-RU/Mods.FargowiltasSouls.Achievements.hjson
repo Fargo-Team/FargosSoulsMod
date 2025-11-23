@@ -30,7 +30,7 @@ SoulAchievement: {
 
 ChampionsAchievement: {
 	FriendlyName: Потрясение проигравшего
-	Description: Одержите победу над Эриданусом и могучими чемпионами, уступающими ему.
+	Description: Одержите победу над Эриданом и могучими чемпионами, уступающими ему.
 }
 
 FirstEternityBossAchievement: {

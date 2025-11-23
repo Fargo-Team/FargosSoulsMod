@@ -380,10 +380,10 @@ DestroyerTail2.DisplayName: Хвост уничтожителя
 EaterBody.DisplayName: Тело пожирателя
 EaterHead.DisplayName: Голова пожирателя
 EaterTail.DisplayName: Хвост пожирателя
-EridanusBullet.DisplayName: Пуля Эридануса
+EridanusBullet.DisplayName: Пуля Эридана
 EridanusDeathray.DisplayName: Космический разлом
-EridanusFist.DisplayName: Кулак Эридануса
-EridanusMinion.DisplayName: Эриданус
+EridanusFist.DisplayName: Кулак Эридана
+EridanusMinion.DisplayName: Эридан
 EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
@@ -908,7 +908,7 @@ LacBeetleCloud.DisplayName: Хитиновое облако
 JavelinSpark.DisplayName: Искра
 BetsyDD2Shield.DisplayName: Этерианский щит
 // DreadBat.DisplayName: Dread Bat
-// CursedFlameThrower.DisplayName: Cursed Flame Thrower
-// MushroomSpore.DisplayName: Mushroom Spore
-// NekhakhaExplosion.DisplayName: Nekhakha Explosion
+CursedFlameThrower.DisplayName: Проклятое пламя
+MushroomSpore.DisplayName: Грибная спора
+NekhakhaExplosion.DisplayName: Взрыв
 // SuperBloodCut.DisplayName: Super Blood Cut

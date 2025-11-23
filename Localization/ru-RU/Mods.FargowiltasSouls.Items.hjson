@@ -2002,7 +2002,7 @@ FargoBullet: {
 }
 
 EridanusBattleplate: {
-	DisplayName: Боевой доспех Эридануса
+	DisplayName: Боевой доспех Эридана
 	Tooltip:
 		'''
 		Увеличивает урон на 5%
@@ -2012,7 +2012,7 @@ EridanusBattleplate: {
 }
 
 EridanusHat: {
-	DisplayName: Шляпа Эридануса
+	DisplayName: Шляпа Эридана
 	Tooltip:
 		'''
 		Увеличивает урон на 10%
@@ -2024,7 +2024,7 @@ EridanusHat: {
 }
 
 EridanusLegwear: {
-	DisplayName: Поножи Эридануса
+	DisplayName: Поножи Эридана
 	Tooltip:
 		'''
 		Увеличивают урон на 5%
@@ -2146,7 +2146,7 @@ AbomBag: {
 }
 
 CosmosBag: {
-	DisplayName: Мешок с сокровищами (Эриданус)
+	DisplayName: Мешок с сокровищами (Эридан)
 	Tooltip: Нажмите ПКМ, чтобы открыть
 }
 
@@ -2268,7 +2268,7 @@ DeviatingEnergy: {
 }
 
 Eridanium: {
-	DisplayName: Эриданиум
+	DisplayName: Эриданий
 	Tooltip: Осколок космической силы
 }
 
@@ -2488,7 +2488,7 @@ EarthChampionRelic: {
 }
 
 EridanusRelic: {
-	DisplayName: Реликвия Эридануса
+	DisplayName: Реликвия Эридана
 	Tooltip: ""
 }
 
@@ -2548,7 +2548,7 @@ DeviTrophy: {
 }
 
 EridanusTrophy: {
-	DisplayName: Трофей Эридануса
+	DisplayName: Трофей Эридана
 	Tooltip: ""
 }
 
@@ -3734,7 +3734,7 @@ CoffinMusicBox: {
 }
 
 EridanusMusicBox: {
-	DisplayName: Музыкальная шкатулка (Эриданус)
+	DisplayName: Музыкальная шкатулка (Эридан)
 	Tooltip: Проигрывает «Platinum Star» от Yuri O
 }
 

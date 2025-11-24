@@ -934,17 +934,6 @@ TimberForce: {
 		[i:5520] Ataques podem invocar uma estrela quando eles atingem algo
 		'Extremamente rígido'
 		'''
-	/* RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] You have an aura of Corruption and Bleeding
-		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant] Fire snowballs and acorns on enemies in this aura on hit
-		[i:FargowiltasSouls/RichMahoganyEnchant] All grappling hooks shoot, pull, and retract 2x as fast
-		[i:FargowiltasSouls/PearlwoodEnchant] Your attacks occasionally spawn mana stars on-hit
-		[i:FargowiltasSouls/PearlwoodEnchant] Retreiving pickups empowers you, making your crits reroll favorably for 5 seconds
-		[i:FargowiltasSouls/WoodEnchant] Bestiary and banner entries complete faster
-		[i:FargowiltasSouls/WoodEnchant] You gain a shop discount based on bestiary completion (works in inventory and vanity)
-		'Extremely rigid'
-		''' */
 }
 
 WillForce: {

@@ -63,6 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<AncientShadowEnchant>();
+        public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())

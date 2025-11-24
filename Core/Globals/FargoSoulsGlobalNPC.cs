@@ -118,6 +118,7 @@ namespace FargowiltasSouls.Core.Globals
         public int PungentGazeTime;
         public int PureGazeTime;
         public bool SinisterIconFullFight;
+        public float TimberArmorPen;
 
         public int GrazeCD;
 
@@ -297,6 +298,11 @@ namespace FargowiltasSouls.Core.Globals
                 int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Snow, npc.velocity.X, npc.velocity.Y, 100, default, 1f);
                 Main.dust[dustId].noGravity = true;
             }
+
+            if (TimberArmorPen > 0)
+                TimberArmorPen -= 1f / 220;
+            else
+                TimberArmorPen = 0;
 
             SuffocationTimer += Suffocation ? 1 : -3;
             if (SuffocationTimer < 0)
@@ -1326,9 +1332,6 @@ namespace FargowiltasSouls.Core.Globals
 
             if (target.type == ModContent.NPCType<CreeperGutted>())
                 modifiers.FinalDamage /= 20;
-
-            if (BrokenArmor)
-                modifiers.ArmorPenetration += 10;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
@@ -1362,6 +1365,12 @@ namespace FargowiltasSouls.Core.Globals
                 modifiers.FlatBonusDamage += (int) (mult * modPlayer.EbonwoodCharge / divisor);
             }
 
+            if (TimberArmorPen > 0)
+                modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
+            Main.NewText(TimberArmorPen);
+
+            if (BrokenArmor)
+                modifiers.ArmorPenetration += 10;
             if (OceanicMaul)
                 modifiers.ArmorPenetration += 10;
             if (CurseoftheMoon)

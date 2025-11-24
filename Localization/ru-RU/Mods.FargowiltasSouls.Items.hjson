@@ -920,17 +920,6 @@ TimberForce: {
 		[i:FargowiltasSouls/RichMahoganyEnchant][i:FargowiltasSouls/WoodEnchant] Даёт баффы для крюков-кошек, бестиария, баннеров и магазинов
 		«Чрезвычайно суровый»
 		'''
-	RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/EbonwoodEnchant] [i:FargowiltasSouls/ShadewoodEnchant] Даёт вокруг вас ауру «Порчи» и «Кровотечения»
-		[i:FargowiltasSouls/BorealWoodEnchant] [i:FargowiltasSouls/PalmWoodEnchant] Запускает снежки и жёлуди во врагов внутри ауры при попадании
-		[i:FargowiltasSouls/RichMahoganyEnchant] Все крюки вылетают, притягивают и возвращаются в 2 раза быстрее
-		[i:FargowiltasSouls/PearlwoodEnchant] Ваши атаки периодически создают звёзды маны при попадании
-		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого пикапа усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд
-		[i:FargowiltasSouls/WoodEnchant] Записи в бестиарии и счётчик для знамений заполняются быстрее
-		[i:FargowiltasSouls/WoodEnchant] Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах для украшений)
-		«Чрезвычайно суровый»
-		'''
 }
 
 WillForce: {

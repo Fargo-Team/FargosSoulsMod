@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             // Ninja
             player.AddEffect<NinjaEffect>(Item);
             // Ashadow
-            player.AddEffect<AncientShadowBolt>(Item);
+            //player.AddEffect<AncientShadowBolt>(Item);
             //player.AddEffect<ShadowBalls>(Item);
             // CrystalAssassin-Shinobi
             player.AddEffect<CrystalDiagonalDash>(Item);
@@ -105,6 +105,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeathForce>();
+        public override bool ExtraAttackEffect => true;
         public static int BaseDamage(Player player) => (int)(200 * player.ActualClassDamage(DamageClass.Generic));
         public override void PostUpdateEquips(Player player)
         {

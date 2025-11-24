@@ -10,11 +10,13 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
@@ -42,10 +44,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             SetActive(player);
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             player.AddEffect<ShadowForceEffect>(Item);
+            player.AddEffect<ShadowForceTendrilEffect>(Item);
             // Ninja
             player.AddEffect<NinjaEffect>(Item);
             // Ashadow
-            player.AddEffect<ShadowBalls>(Item);
+            player.AddEffect<AncientShadowBolt>(Item);
+            //player.AddEffect<ShadowBalls>(Item);
             // CrystalAssassin-Shinobi
             player.AddEffect<CrystalDiagonalDash>(Item);
             player.AddEffect<MonkDashEffect>(Item);
@@ -56,7 +60,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             // Dartist
             modPlayer.ApprenticeEnchantActive = true;
             modPlayer.DarkArtistEnchantActive = true;
-            player.AddEffect<ApprenticeSupport>(Item);
+            if (!player.AddEffect<ApprenticeSupport>(Item) && player.HasEffect<ShadowForceTendrilEffect>())
+                modPlayer.AncientShadowCounter += 3f / 60;
 
             // Necro
             player.AddEffect<NecroEffect>(Item);
@@ -71,10 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ShinobiEnchant.AddEffects(player, Item);
                 //smoke bomb nonsense
                 CrystalAssassinEnchant.AddEffects(player, Item);
-
             }
-
-
         }
 
         public override void AddRecipes()
@@ -85,11 +87,85 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
             recipe.Register();
         }
+
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+            return ShadowForceTendrilEffect.BaseDamage(Main.LocalPlayer);
+        }
     }
     public class ShadowForceEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
         //public override int ToggleItemType => ModContent.ItemType<ShadowForce>();
+    }
+    public class ShadowForceTendrilEffect : AccessoryEffect
+    {
+        public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
+        public override int ToggleItemType => ModContent.ItemType<DeathForce>();
+        public static int BaseDamage(Player player) => (int)(200 * player.ActualClassDamage(DamageClass.Generic));
+        public override void PostUpdateEquips(Player player)
+        {
+
+        }
+        public override void PostUpdateMiscEffects(Player player)
+        {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
+                modPlayer.AncientShadowCD--;
+
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
+                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: player.HasEffect<ShadowForceTendrilEffect>);
+        }
+        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+        {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (hitInfo.Crit && hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
+            {
+                // stack effect
+                if (modPlayer.AncientShadowCounter >= 4)
+                    modPlayer.AncientShadowCounter++;
+                else modPlayer.AncientShadowCounter = 4;
+
+                AshadowProc(player, target);
+            }
+        }
+        public static void AshadowProc(Player player, NPC target)
+        {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.AncientShadowCD <= 0)
+            {
+                static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
+                float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
+                if (mult < 4)
+                    return;
+
+                modPlayer.AncientShadowTarget = target;
+                modPlayer.AncientShadowCD = 60 * 10;
+
+                int damage = BaseDamage(player);
+                Vector2 baseDir = player.DirectionTo(target.Center);
+
+                SoundEngine.PlaySound(SoundID.Item103, player.Center);
+
+                for (int i = 0; i < mult; i++)
+                {
+                    int side = i % 2 == 1 ? 1 : -1;
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                        dir *= Main.rand.NextFloat(0.8f, 1.2f);
+                        Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
+                            damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
+
+                    }
+                }
+            }
+        }
     }
     public class ShadowForceDashEffect : AccessoryEffect
     {
@@ -102,7 +178,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 farg.IFrameDashTimer--;
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("DeathForceIframeCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShinobiEnchant").Value, new(147, 91, 24),
-                    () => 1 - farg.IFrameDashTimer / 250f, activeFunction: () => player.HasEffect<ShadowForceDashEffect>());
+                    () => 1 - farg.IFrameDashTimer / 250f, activeFunction: player.HasEffect<ShadowForceDashEffect>);
             if (farg.IFrameDashTimer == 1 && player.HasEffect<MonkDashEffect>())
             {
                 SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Pitch = -0.5f });
@@ -202,20 +278,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai2: 10);
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                     NetMessage.SendData(MessageID.SyncProjectile, number: proj);
-
-                if (player.HasEffect<ShadowBalls>())
-                {
-                    int numBalls = 5;
-                    int dmg = 400;
-
-                    int damage = FargoSoulsUtil.HighestDamageTypeScaling(player, dmg);
-                    Projectile[] balls = FargoSoulsUtil.XWay(numBalls, player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, ModContent.ProjectileType<ShadowBall>(), 6, damage, 0);
-
-                    foreach (Projectile ball in balls)
-                    {
-                        ball.originalDamage = damage;
-                    }
-                }
             }
         }
     }

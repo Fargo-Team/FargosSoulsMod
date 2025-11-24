@@ -72,7 +72,7 @@ DarkArtistMinion: Flameburst Minion
 ApprenticeSupport: Apprentice Effect
 NecroEffect: Necro Graves
 ShadowBalls: Shadow Orbs
-AncientShadowDarkness: Ancient Shadow Darkness
+AncientShadowBolt: Ancient Shadow Bolts
 MonkDashEffect: Monk Dash
 ShinobiDashEffect: Shinobi Monk Dash Upgrade
 ShinobiThroughWalls: Shinobi Through Walls
@@ -80,6 +80,7 @@ SpookyEffect: Spooky Scythes
 NinjaEffect: Ninja Speed
 CrystalAssassinDash: Crystal Assassin Dash
 CrystalDiagonalDash: Diagonal Dash
+ShadowForceTendrilEffect: Shadow Tendrils
 ShadowForceDashEffect: Shadow Dash
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Fossil Bones On Hit

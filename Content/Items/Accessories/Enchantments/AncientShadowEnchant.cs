@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -62,10 +63,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<AncientShadowEnchant>();
-        public static NPC? ProccedTarget;
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffectEnchant<AncientShadowBolt>())
+            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.AncientShadowCounter < 0)
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         side = -1;
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Vector2 aim = (ProccedTarget.Alive() && ProccedTarget.Hostile()) ? ProccedTarget.Center : Main.MouseWorld;
+                        Vector2 aim = (modPlayer.AncientShadowTarget != null && modPlayer.AncientShadowTarget.Alive() && modPlayer.AncientShadowTarget.Hostile()) ? modPlayer.AncientShadowTarget.Center : Main.MouseWorld;
                         Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * 20, ModContent.ProjectileType<ShadowBolt>(),
                             damage, 0, player.whoAmI, ai1: side);
 
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void PostUpdateMiscEffects(Player player)
         {
-            if (!player.HasEffectEnchant<AncientShadowBolt>())
+            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
@@ -111,6 +111,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
+            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
+                return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (hitInfo.Crit && hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
             {
@@ -125,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => (int)((player.ForceEffect<AncientShadowBolt>() ? 105 : 20) * player.ActualClassDamage(DamageClass.Magic));
         public static void AshadowProc(Player player, NPC target)
         {
-            if (!player.HasEffectEnchant<AncientShadowBolt>())
+            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.AncientShadowCD <= 0)
@@ -135,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (mult < 4)
                     return;
 
-                ProccedTarget = target;
+                modPlayer.AncientShadowTarget = target;
                 modPlayer.AncientShadowCounter = -mult;
                 modPlayer.AncientShadowCD = 60 * 10;
             }

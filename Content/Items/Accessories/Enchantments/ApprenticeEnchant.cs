@@ -1,6 +1,7 @@
 ﻿//using FargowiltasSouls.Content.Items.Accessories.Forces;
 //using FargowiltasSouls.Content.Projectiles;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -95,6 +96,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     return; // if cooldown still not up, return early
             }
 
+            bool usedItem = false;
+
             if (player.controlUseItem)
             {
 
@@ -154,6 +157,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             FargoSoulsPlayer.ApprenticeSupportItem = item2; // capture the item being used as Apprentice Support
                             shootMethod.Invoke(player, [player.whoAmI, item2, damage]); // all the OnSpawn stuff already runs here
                             FargoSoulsPlayer.ApprenticeSupportItem = null; // clear just in case, as the captured item should have already marked each possible projectile as Support
+                            usedItem = true;
 
                             player.itemTime = itemtime;
                             player.itemTimeMax = itemtimemax;
@@ -211,6 +215,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                         }
                     }
+                }
+            }
+
+            if (!usedItem)
+            {
+                if (player.HasEffect<ShadowForceTendrilEffect>())
+                {
+                    player.FargoSouls().AncientShadowCounter += 3f / 60;
                 }
             }
         }

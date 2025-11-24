@@ -72,7 +72,7 @@ DarkArtistMinion: Огнемётный миньон
 ApprenticeSupport: Оружие поддержки
 NecroEffect: Могилы
 ShadowBalls: Теневые сферы
-AncientShadowDarkness: Тьма
+// AncientShadowBolt: Ancient Shadow Bolts
 MonkDashEffect: Рывок монаха
 ShinobiDashEffect: Улучшенный рывок синоби
 ShinobiThroughWalls: Рывок через стены
@@ -80,6 +80,7 @@ SpookyEffect: Коса смертельной охоты
 NinjaEffect: Скорость и криты
 CrystalAssassinDash: Рывок
 CrystalDiagonalDash: Диагональный рывок
+// ShadowForceTendrilEffect: Shadow Tendrils
 ShadowForceDashEffect: Теневой рывок
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Кости при ударе

@@ -72,7 +72,7 @@ DarkArtistMinion: 暗黑艺术家 爆炸烈焰召唤物
 ApprenticeSupport: 学徒 相关效果
 NecroEffect: 死灵 骨堆
 ShadowBalls: 暗影 暗影珠
-AncientShadowDarkness: 远古暗影 黑暗减益
+// AncientShadowBolt: Ancient Shadow Bolts
 MonkDashEffect: 武僧 武僧冲刺
 ShinobiDashEffect: 渗透忍者 武僧冲刺升级
 ShinobiThroughWalls: 渗透忍者 穿墙冲刺
@@ -80,6 +80,7 @@ SpookyEffect: 阴森 镰刀攻击
 NinjaEffect: 忍者 弹幕速度
 CrystalAssassinDash: 水晶刺客冲刺
 CrystalDiagonalDash: 水晶刺客斜向冲刺
+// ShadowForceTendrilEffect: Shadow Tendrils
 ShadowForceDashEffect: 暗影 冲刺
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: 化石 受击释放骨头

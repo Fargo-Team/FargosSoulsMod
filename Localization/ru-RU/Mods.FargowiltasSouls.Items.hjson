@@ -882,18 +882,6 @@ DeathForce: {
 		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку
 		«Темнее, темнее, ещё темнее»
 		'''
-	RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/CrystalAssassinEnchant] Даёт теневой рывок, который обнуляет вашу вертикальную скорость и можно направить по диагонали
-		[i:FargowiltasSouls/ShinobiEnchant] Каждые 4 секунды, ваш рывок укрывает вас во тьму, делая вас неуязвимым во время рывка
-		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье и накладывает на врагов «Помеченный смертью»
-		[i:FargowiltasSouls/AncientShadowEnchant] Рывки испускают снаряды теневого пламени вокруг вас
-		[i:FargowiltasSouls/NinjaEnchant] Увеличивает шанс крит. удара снарядов в зависимости от их скорости
-		[i:FargowiltasSouls/NinjaEnchant] Увеличивает скорость снарядов пока вы двигаетесь медленно
-		[i:FargowiltasSouls/NecroEnchant] Из павших врагов могут выпадать костяные кучи
-		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку
-		«Темнее, темнее, ещё темнее»
-		'''
 }
 
 SpiritForce: {

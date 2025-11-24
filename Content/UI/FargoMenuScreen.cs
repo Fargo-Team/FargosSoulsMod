@@ -13,11 +13,9 @@ namespace FargowiltasSouls.Content.UI
     public class FargoMenuScreen : ModMenu
     {
         bool forgor = false;
-        public override Asset<Texture2D> Logo => forgor ?
-            FargoAssets.UI.MainMenu.ForgorMenuLogo :
-            FargoAssets.UI.MainMenu.MenuLogo;
+        public override Asset<Texture2D> Logo => FargoAssets.UI.MainMenu.MenuLogo;  //forgor ? FargoAssets.UI.MainMenu.ForgorMenuLogo : FargoAssets.UI.MainMenu.MenuLogo;
 
-        private Asset<Texture2D> LogoGlow => forgor? FargoAssets.UI.MainMenu.ForgorMenuLogoGlow : FargoAssets.UI.MainMenu.MenuLogoGlow;
+        private Asset<Texture2D> LogoGlow => FargoAssets.UI.MainMenu.MenuLogoGlow; // forgor ? FargoAssets.UI.MainMenu.ForgorMenuLogoGlow : FargoAssets.UI.MainMenu.MenuLogoGlow;
 
         //public override Asset<Texture2D> SunTexture => ModContent.Request<Texture2D>($"");
 
@@ -33,7 +31,7 @@ namespace FargowiltasSouls.Content.UI
         public override void OnSelected()
         {
             ((MainMenuBackgroundStyle)MenuBackgroundStyle).fadeIn = 0;
-            forgor = Main.rand.NextBool(100);
+            //forgor = Main.rand.NextBool(100);
             //SoundEngine.PlaySound(SoundID.Roar);
         }
 

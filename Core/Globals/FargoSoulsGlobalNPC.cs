@@ -1367,7 +1367,6 @@ namespace FargowiltasSouls.Core.Globals
 
             if (TimberArmorPen > 0)
                 modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
-            Main.NewText(TimberArmorPen);
 
             if (BrokenArmor)
                 modifiers.ArmorPenetration += 10;

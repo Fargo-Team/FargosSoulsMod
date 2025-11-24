@@ -1,11 +1,13 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
@@ -35,6 +37,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<PalmwoodEffect>(Item);
+            player.IncrementCooldownTowards<PalmwoodEffect>(-1, 0);
         }
 
         public override void AddRecipes()
@@ -63,6 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<PalmWoodEnchant>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffectEnchant<PalmwoodEffect>();
+        public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<PalmWoodEnchant>() ? 140 : 18;
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             if (player.HasEffect<TimberEffect>())
@@ -85,43 +89,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
-            if (!stunned)
-                ActivatePalmwoodSentry(player);
-        }
-        public static int BaseDamage(Player player)
-        {
-            int dmg = player.FargoSouls().ForceEffect<PalmWoodEnchant>() ? 140 : 18;
-            return dmg;
-        }
-        public static void ActivatePalmwoodSentry(Player player)
-        {
-            if (player.HasEffect<PalmwoodEffect>() && player.HasEffectEnchant<PalmwoodEffect>())
+            if (!stunned && player.whoAmI == Main.myPlayer)
             {
-                if (player.whoAmI == Main.myPlayer)
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<PalmTreeSentry>()] <= 0)
+                    player.SetCooldown<PalmwoodEffect>(0);
+
+                if (player.GetCooldown<PalmwoodEffect>() <= 0)
                 {
-                    FargoSoulsPlayer modPlayer = player.FargoSouls();
-                    bool forceEffect = modPlayer.ForceEffect<PalmWoodEnchant>();
+                    if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item1, player.Center);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, 10 * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), 0, 0, player.whoAmI);
+                    player.SetCooldown<PalmwoodEffect>(LumUtils.SecondsToFrames(10));
 
-                    Vector2 mouse = Main.MouseWorld;
-
-                    int maxSpawn = 1;
-
-                    if (player.ownedProjectileCounts[ModContent.ProjectileType<PalmTreeSentry>()] > maxSpawn - 1)
-                    {
-                        for (int i = 0; i < Main.maxProjectiles; i++)
-                        {
-                            Projectile proj = Main.projectile[i];
-
-                            if (proj.active && proj.type == ModContent.ProjectileType<PalmTreeSentry>() && proj.owner == player.whoAmI)
-                            {
-                                proj.Kill();
-                                break;
-                            }
-                        }
-                    }
-
-                    Vector2 offset = forceEffect ? (-40 * Vector2.UnitX) + (-120 * Vector2.UnitY) : (-41 * Vector2.UnitY);
-                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_Misc(""), mouse + offset, Vector2.Zero, ModContent.ProjectileType<PalmTreeSentry>(), BaseDamage(player), 0f, player.whoAmI, ai1: -30);
+                    CooldownBarManager.Activate("PalmTreeCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalmWoodEnchant").Value, new(183, 141, 86),
+                    () => 1f - (float)player.GetCooldown<PalmwoodEffect>() / LumUtils.SecondsToFrames(10), activeFunction: () => player.HasEffect<PalmwoodEffect>());
                 }
             }
         }

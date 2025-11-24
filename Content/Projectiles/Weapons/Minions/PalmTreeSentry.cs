@@ -1,11 +1,13 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Humanizer;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
@@ -17,12 +19,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 80;
+            Projectile.width = 16;
             Projectile.height = 82;
             Projectile.aiStyle = -1;
             Projectile.tileCollide = true;
@@ -30,19 +33,37 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.penetrate = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
-            Projectile.timeLeft = 7200;
+            Projectile.timeLeft = 36000;
+            Projectile.hide = true;
         }
 
-        public override bool? CanDamage()
+        public float Scale;
+        public override void OnSpawn(IEntitySource source)
         {
-            return false;
+            //we do this in onspawn too so it doesnt draw weird for 1 frame 
+            Projectile.scale = Main.player[Projectile.owner].FargoSouls().ForceEffect<PalmWoodEnchant>() ? 2 : 1;
+            Projectile.height = 82 * (int)Projectile.scale;
+            Projectile.width = 16 * (int)Projectile.scale;
+            Scale = Projectile.scale;
+
+            int force = (Main.player[Projectile.owner].ForceEffect<PalmwoodEffect>()) ? 2 : 1;
+            //vanilla tree spawning effects
+            for (int i = 0; i > -3 * force; i--)
+            {
+                for (int l = -force; l < force; l++)
+                {
+                    Vector2 pos = Projectile.Center + new Vector2(8f, 8f) + new Vector2(16f * l, i * 16) - new Vector2(5f, 7f);
+                    int leaf = Gore.NewGore(Projectile.GetSource_FromThis(), pos, Utils.RandomVector2(Main.rand, 0f - 10f, 10f), GoreID.TreeLeaf_Palm, 0.7f + Main.rand.NextFloat() * 0.6f);
+                    if (leaf.IsWithinBounds(Main.maxGore))
+                        Main.gore[leaf].timeLeft /= 2;
+                }
+            }
         }
 
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-
 
             if (!(player.Alive() && player.HasEffect<PalmwoodEffect>() && !player.HasEffect<TimberEffect>()))
             {
@@ -54,53 +75,41 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             //BIG palm sentry!
             Projectile.scale = forceEffect ? 2 : 1;
             Projectile.height = 82 * (int)Projectile.scale;
-            Projectile.width = 80 * (int)Projectile.scale;
-            //Projectile.height = forcePalm ? 110 : 82; //stupid fucking idiot dumbass hatred way of making palm not clip into death
+            Projectile.width = 16 * (int)Projectile.scale;
+            if (Scale != Projectile.scale)
+            {
+                Vector2 offset = new(-40, -82);
+                Projectile.position += offset * (Scale > Projectile.scale ? -1 : 1);
+                Scale = Projectile.scale;
+            }
 
             Projectile.velocity.Y = Projectile.velocity.Y + 0.2f;
             if (Projectile.velocity.Y > 16f)
-            {
                 Projectile.velocity.Y = 16f;
-            }
 
-            Projectile.ai[1] += 1f;
-
+            Projectile.ai[1]++;
             int attackRate = forceEffect ? 30 : 45;
 
             if (Projectile.ai[1] >= attackRate)
             {
-                float num = 2000f;
-                int npcIndex = -1;
-                for (int i = 0; i < 200; i++)
+                int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 420, true);
+                if (target != -1)
                 {
-                    float dist = Vector2.Distance(Projectile.Center, Main.npc[i].Center);
-
-                    if (dist < num && dist < 420 && Main.npc[i].CanBeChasedBy(Projectile, false))
+                    NPC n = Main.npc[target];
+                    if (n.Alive() && n.Hostile())
                     {
-                        npcIndex = i;
-                        num = dist;
+                        Vector2 offset = -Vector2.UnitY * 55 * MathHelper.Clamp(Projectile.Distance(n.Center) / 420, 0, 1);
+                        Vector2 velocity = Vector2.Normalize(n.Center + offset - Projectile.Center) * 16;
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), 2, Projectile.owner);
                     }
+                    Projectile.ai[1] = 0f;
                 }
+            }
 
-                if (npcIndex != -1)
-                {
-                    NPC target = Main.npc[npcIndex];
-
-                    if (Collision.CanHit(Projectile.position, Projectile.width, Projectile.height, target.position, target.width, target.height))
-                    {
-                        Vector2 offset = -Vector2.UnitY * 55 * MathHelper.Clamp(Projectile.Distance(target.Center) / 420, 0, 1);
-                        Vector2 velocity = Vector2.Normalize(target.Center + offset - Projectile.Center) * 16;
-
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), Projectile.damage, 2, Projectile.owner);
-                    }
-                }
-                Projectile.ai[1] = 0f;
-
-                //kill if too far away
-                if (Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center) > 2000)
-                {
-                    Projectile.Kill();
-                }
+            //kill if too far away
+            if (Vector2.Distance(Main.player[Projectile.owner].Center, Projectile.Center) > 2000)
+            {
+                Projectile.Kill();
             }
         }
 
@@ -110,16 +119,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             return true;
         }
 
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            behindNPCsAndTiles.Add(index);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
-            Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value,
-                Projectile.Center - Main.screenPosition,
+            Vector2 pos = new(Projectile.Center.X, Projectile.Center.Y + (2 * Projectile.scale));
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
+            /*Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value,
+                pos - Main.screenPosition,
                 null,
                 lightColor,
                 Projectile.rotation,
                 TextureAssets.Projectile[Type].Size() / 2, // this is the only reason why
                 Projectile.scale,
-                SpriteEffects.None);
+                SpriteEffects.None);*/
             return false;
         }
 
@@ -128,6 +144,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.position += Projectile.velocity;
             Projectile.velocity = Vector2.Zero;
             return false;
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            base.OnKill(timeLeft);
         }
     }
 }

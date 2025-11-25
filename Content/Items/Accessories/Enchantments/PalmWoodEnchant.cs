@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!stunned && player.whoAmI == Main.myPlayer)
             {
-                if (player.ownedProjectileCounts[ModContent.ProjectileType<PalmTreeSentry>()] <= 0)
+                if (player.ownedProjectileCounts[ModContent.ProjectileType<PalmTreeSentry>()] <= 0 && player.ownedProjectileCounts[ModContent.ProjectileType<PalmwoodAcorn>()] <= 0)
                     player.SetCooldown<PalmwoodEffect>(0);
 
                 if (player.GetCooldown<PalmwoodEffect>() <= 0)

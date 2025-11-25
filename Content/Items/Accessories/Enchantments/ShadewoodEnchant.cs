@@ -62,11 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damageClass = DamageClass.Melee;
             tooltipColor = null;
 
-            if (scaling < (player.ForceEffect<ShadewoodEffect>() ? 60 : 30))
-            {
-                scaling = null;
-                return (player.ForceEffect<ShadewoodEffect>() ? 60 : 30);
-            }
+
             scaling = (int)ShadewoodEffect.GetScaledDamage(player, (float)scaling);
             return 150;
         }

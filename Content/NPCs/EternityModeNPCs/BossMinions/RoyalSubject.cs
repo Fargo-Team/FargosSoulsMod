@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.height = 40;
             NPC.aiStyle = 43;
             AIType = NPCID.QueenBee;
-            NPC.damage = 30;
+            NPC.damage = 35;
             NPC.defense = 8;
             NPC.lifeMax = 440;
             NPC.HitSound = SoundID.NPCHit1;
@@ -101,6 +101,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             target.AddBuff(BuffID.Poisoned, Main.rand.Next(60, 180));
             //target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
+        }
+
+        public override bool CanBeHitByNPC(NPC attacker)
+        {
+            if (attacker.type == NPCID.Bee || attacker.type == NPCID.BeeSmall)
+                return false;
+            return base.CanBeHitByNPC(attacker);
         }
 
         public override bool CheckDead()

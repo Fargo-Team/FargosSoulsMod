@@ -609,11 +609,16 @@ namespace FargowiltasSouls
                 return;
             orig(self, tileId, x, y);
         }
-        public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC nPC)
+        public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC npc)
         {
-            if (WorldSavingSystem.EternityMode && nPC.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
-                return;
-            orig(self, nPC);
+            if (WorldSavingSystem.EternityMode)
+            {
+                if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
+                    return;
+                if (npc.type is NPCID.QueenBee or NPCID.Bee && NPC.AnyNPCs(NPCID.QueenBee))
+                    return;
+            }
+            orig(self, npc);
         }
         public double IgnorePlayerImmunityCooldowns(On_Player.orig_Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float orig, Player self, PlayerDeathReason damageSource, int Damage, int hitDirection, out Player.HurtInfo info, bool pvp, bool quiet, int cooldownCounter, bool dodgeable, float armorPenetration, float scalingArmorPenetration, float knockback)
         {
@@ -696,6 +701,8 @@ namespace FargowiltasSouls
                     return; // Remove annoying Frozen debuff from EMode+ Deer spikes
                 if (self.type == ProjectileID.CursedFlameHostile && self.GetSourceNPC()?.type == NPCID.EaterofWorldsHead)
                     return; // reduced duration in globalnpc
+                if (self.type == ProjectileID.QueenBeeStinger && self.GetSourceNPC()?.type == NPCID.QueenBee)
+                    return; // changing to consistent 5s
             }
             orig(self, playerIndex);
         }

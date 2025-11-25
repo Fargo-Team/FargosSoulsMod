@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         {
             canHitLocalPlayer = false;
 
-            target.AddBuff(BuffID.Poisoned, 300);
+            target.AddBuff(BuffID.Poisoned, 120);
             //target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
         }
 

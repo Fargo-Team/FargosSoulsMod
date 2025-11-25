@@ -60,8 +60,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             Player player = Main.LocalPlayer;
             scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType)) / 2;
-            if (scaling < 30)
-                scaling = 30;
+            if (scaling < 20)
+                scaling = 20;
 
             int falloffMin = 200;
             if (scaling > falloffMin)

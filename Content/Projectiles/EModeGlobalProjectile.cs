@@ -1948,6 +1948,11 @@ namespace FargowiltasSouls.Content.Projectiles
                         target.AddBuff(BuffID.CursedInferno, 60);
                     break;
 
+                case ProjectileID.QueenBeeStinger:
+                    if (sourceNPC is NPC && sourceNPC.type == NPCID.QueenBee)
+                        target.AddBuff(BuffID.Poisoned, Main.rand.Next(120, 181)); //4-6 after expert mult
+                    break;
+
                 case ProjectileID.InsanityShadowHostile:
                     if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
                         Deerclops.SpawnFreezeHands(projectile, target);
@@ -2021,11 +2026,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
                     }
-                    break;
-
-                case ProjectileID.Stinger:
-                case ProjectileID.QueenBeeStinger:
-                    //target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 300);
                     break;
 
                 case ProjectileID.Skull:

@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -62,10 +63,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (PlayerCanHaveBuff(player))
             {
                 var modPlayer = player.FargoSouls();
-                if (modPlayer.NinjaCounter < 5)
-                    modPlayer.NinjaCounter += 5f / 60;
-                else
-                    modPlayer.NinjaCounter = 5;
+                if (player.HasEffectEnchant<NinjaEffect>())
+                {
+                    if (modPlayer.NinjaCounter < 5)
+                        modPlayer.NinjaCounter += 5f / 60;
+                    else
+                        modPlayer.NinjaCounter = 5;
+                }
+                
+                if (player.HasEffect<ShadowForceTendrilEffect>())
+                {
+                    modPlayer.AncientShadowCounter += 3f / 60;
+                }
+                
             }
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("NinjaEnchantStealth", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NinjaEnchant").Value, Color.LightGray,
@@ -73,6 +83,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
+            if (!player.HasEffectEnchant<NinjaEffect>())
+                return;
             var modPlayer = player.FargoSouls();
             if (modPlayer.NinjaCounter >= 1 && modPlayer.NinjaDecrementCD <= 0)
             {
@@ -82,6 +94,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
+            if (!player.HasEffectEnchant<NinjaEffect>())
+                return;
             var modPlayer = player.FargoSouls();
             if (proj.FargoSouls().IsAHeldProj && modPlayer.NinjaCounter >= 1 && modPlayer.NinjaDecrementCD <= 0)
             {

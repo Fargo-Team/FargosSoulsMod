@@ -180,6 +180,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     heal = 20;
                 player.FargoSouls().HealPlayer(heal);
                 CanHit = 2;
+
+                player.FargoSouls().AncientShadowCounter += 5f;
             }
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), player.HasEffect<ShadowForceDashEffect>() ? 60 * 5 : 60 * 6);
         }

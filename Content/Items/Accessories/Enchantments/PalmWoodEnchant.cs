@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (player.GetCooldown<PalmwoodEffect>() <= 0)
                 {
                     if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item1, player.Center);
-                    Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, 10 * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), 0, 0, player.whoAmI);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, 10 * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), BaseDamage(player), 3, player.whoAmI);
                     player.SetCooldown<PalmwoodEffect>(LumUtils.SecondsToFrames(10));
 
                     CooldownBarManager.Activate("PalmTreeCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalmWoodEnchant").Value, new(183, 141, 86),

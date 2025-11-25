@@ -23,11 +23,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.penetrate = -1;
             Projectile.friendly = true;
             Projectile.timeLeft = 180;
+            Projectile.DamageType = DamageClass.Summon;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
             Projectile.aiStyle = ProjAIStyleID.ThrownProjectile;
         }
 
         public override void AI()
         {
+            if (Projectile.ai[0] < 10)
+                Projectile.ai[0] = 10;
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
         }
 
@@ -36,6 +41,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             //go through platforms briefly on spawn so you can plant something below the platform ur on
             fallThrough = Projectile.timeLeft >= 175;
             return true;
+        }
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (oldVelocity.X != Projectile.velocity.X || oldVelocity.Y < 0) //if hitting wall from side or bottom
+            {
+                Projectile.velocity.X = -Projectile.oldVelocity.X / 3;
+                if (Projectile.velocity.Y != oldVelocity.Y)
+                    Projectile.velocity.Y = -oldVelocity.Y / 2;
+                return false;
+            }
+            return base.OnTileCollide(oldVelocity);
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (Projectile.numHits < 1)
+            {
+                Projectile.velocity.X = -Projectile.oldVelocity.X / 3;
+                Projectile.velocity.Y = -Projectile.oldVelocity.Y;
+                Projectile.ai[0] = 20; //start gravity
+            }
         }
 
         public override void OnKill(int timeLeft)

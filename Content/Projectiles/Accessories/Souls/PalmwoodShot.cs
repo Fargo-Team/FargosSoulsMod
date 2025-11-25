@@ -15,6 +15,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class PalmwoodShot : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.SentryShot[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 24;

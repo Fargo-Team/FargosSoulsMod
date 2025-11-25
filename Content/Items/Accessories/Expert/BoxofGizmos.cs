@@ -22,65 +22,30 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
 
-        static (int, string) GetItemTuple(int itemType) => (itemType, ModContent.GetModItem(itemType).Name);
+        private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;
 
-        // only put modded items in this
-        public static (int, string)[] GetStorableItems()
-        {
-            return new (int, string)[]
+        public bool IsItemGizmoStorable(Item item) {
+            if (item.favorited || (!FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
+                return false;
+
+            foreach (Item i in storedItems)
             {
-                GetItemTuple(ModContent.ItemType<IronEnchant>()),
-                GetItemTuple(ModContent.ItemType<RainEnchant>()),
-                GetItemTuple(ModContent.ItemType<WoodEnchant>()),
-                GetItemTuple(ModContent.ItemType<TerraForce>()),
-                GetItemTuple(ModContent.ItemType<TimberForce>()),
-                GetItemTuple(ModContent.ItemType<LifeForce>()),
-                GetItemTuple(ModContent.ItemType<NatureForce>()),
-                GetItemTuple(ModContent.ItemType<BionomicCluster>()),
-                GetItemTuple(ModContent.ItemType<LithosphericCluster>()),
-                GetItemTuple(ModContent.ItemType<FrigidGrasp>()),
-                GetItemTuple(ModContent.ItemType<ChaliceofTheMoon>()),
-                GetItemTuple(ModContent.ItemType<HeartoftheMasochist>()),
-                GetItemTuple(ModContent.ItemType<RunicCandle>()),
-                GetItemTuple(ModContent.ItemType<NymphsPerfume>()),
-                GetItemTuple(ModContent.ItemType<SandsofTime>()),
-                GetItemTuple(ModContent.ItemType<SaucerControlConsole>()),
-                GetItemTuple(ModContent.ItemType<SecurityWallet>()),
-                GetItemTuple(ModContent.ItemType<WyvernFeather>()),
-                GetItemTuple(ModContent.ItemType<MasochistSoul>()),
-                GetItemTuple(ModContent.ItemType<SquirrelCharm>()),
-                GetItemTuple(ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type),
-            };
+                if (i.type == item.type)
+                    return false;
+            }
+            return true;
         }
 
         public List<Item> storedItems = new List<Item>();
 
         public override void SaveData(TagCompound tag)
         {
-            foreach (Item storedItem in storedItems)
-            {
-                List<int> data = new List<int>();
-                data.Add(storedItem.stack);
-                data.Add(storedItem.prefix);
-                tag.Add(storedItem.ModItem.Name, data);
-            }
+            tag[nameof(storedItems)] = storedItems;
         }
 
         public override void LoadData(TagCompound tag)
         {
-            foreach ((int itemType, string itemName) in GetStorableItems())
-            {
-                if (tag.ContainsKey(itemName))
-                {
-                    var data = tag.GetList<int>(itemName);
-                    if (data.Count < 2)
-                        continue;
-                    int stack = data[0];
-                    int prefix = data[1];
-                    Item item = new Item(itemType, stack, prefix);
-                    storedItems.Add(item);
-                }
-            }
+            storedItems = tag.Get<List<Item>>(nameof(storedItems));
         }
 
         public override void SetDefaults()
@@ -105,17 +70,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
         void BoxItems(Player player)
         {
-            var storableItems = GetStorableItems();
             foreach (Item item in player.inventory)
             {
-                foreach ((int itemType, string itemName) in storableItems)
+                if (IsItemGizmoStorable(item))
                 {
-                    if (itemType == item.type && !item.favorited && !storedItems.Any(storedItem => storedItem.type == item.type))
-                    {
-                        storedItems.Add(item.Clone());
-                        item.TurnToAir(true);
-                        break;
-                    }
+                    storedItems.Add(item.Clone());
+                    item.TurnToAir(true);
                 }
             }
         }
@@ -160,7 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
                 foreach (Item storedItem in storedItems)
                 {
-                    TooltipLine storedItemLine = new(Mod, $"tooltip{storedItem.ModItem.Name}", $"    {storedItem.Name}");
+                    TooltipLine storedItemLine = storedItem.ModItem == null ? new(Mod, $"tooltipTerraria:{storedItem.type}", $"[i:{storedItem.type}] {storedItem.Name}") : new(Mod, $"tooltip{storedItem.ModItem.Name}", $"[i:{storedItem.type}] {storedItem.Name}");
                     tooltips.Add(storedItemLine);
                 }
             }
@@ -172,6 +132,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             {
                 if (storedItem.ModItem != null)
                     storedItem.ModItem.UpdateInventory(player);
+                else
+                {
+                    player.RefreshInfoAccsFromItemType(storedItem);
+                    player.RefreshMechanicalAccsFromItemType(storedItem.type);
+                }
             }
         }
 
@@ -188,14 +153,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             base.ModifyTooltips(item, tooltips);
 
-            foreach ((int itemType, string itemName) in BoxofGizmos.GetStorableItems())
+            if (FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type])
             {
-                if (itemType == item.type)
-                {
-                    TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
-                    tooltips.Add(line);
-                    break;
-                }
+                TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
+                tooltips.Add(line);
             }
         }
     }

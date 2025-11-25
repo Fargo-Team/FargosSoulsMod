@@ -1,5 +1,5 @@
-DisableAllAttackEffects: Отключить все эффекты с доп. атаками
-DisableAllMinionEffects: Отключить все эффекты с прислужниками
+DisableAllAttackEffects: Отключить доп. атаки
+DisableAllMinionEffects: Отключить миньонов
 DisableAllExtraJumpEffects: Крылья отключают прыжки
 DisabledByToggle: Выключено переключателем «{0}»
 DisabledByPresence: Выключено «Присутствием Мутанта»
@@ -12,7 +12,8 @@ ShadewoodEffect: Аура кровотечения
 PalmwoodEffect: Часовой-пальма
 PearlwoodStarEffect: Самонаводящиеся звёзды
 PearlwoodManaEffect: Звёзды маны
-PearlwoodRainbowEffect: Радужный хвост жемчужной древесины
+PearlwoodRainbowEffect: Радужный хвост
+LeafStormEffect: Шторм из листьев
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: Скорость и разброс
 CobaltEffect: Усиленные прыжки
@@ -20,7 +21,7 @@ AncientCobaltEffect: Взрывной прыжок
 AncientCobaltFallEffect: Ускоренное падение
 MythrilEffect: Скорость оружий
 OrichalcumEffect: Орихалковое отравление
-PalladiumHealing: Ускоренное лечение
+PalladiumHealing: Кража здоровья
 PalladiumEffect: Палладиевые сферы
 TitaniumEffect: Титановые осколки
 TerraHeader: "{$Mods.FargowiltasSouls.Items.TerraForce.DisplayName}"
@@ -30,20 +31,20 @@ IronEffect: Магнит для предметов
 LeadPoisonEffect: Свинцовое отравление
 SilverEffect: Парирование
 TinEffect: Увеличивающиеся криты
-TungstenEffect: Увеличение оружия
+TungstenEffect: Увеличение оружий
 TungstenShockwaveEffect: Ударная волна
 ObsidianProcEffect: Лавовые взрывы
 AshWoodFireballs: Огненные шары
 WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: Дождь из копий
-GladiatorBanner: Знамя
-GoldEffect: Золотая счастливая монета
+GladiatorBanner: Знамя и аура
+GoldEffect: Счастливая монета
 GoldToPiggy: Золото в свинью-копилку
-HuntressEffect: Улучшения при попадании
-RedRidingEffect: Дождь стрел
+HuntressEffect: Усиления при попадании
+RedRidingEffect: Дождь из стрел
 ValhallaDashEffect: Ездовой рывок
 SquireMountJump: Ездовой прыжок
-SquireMountSpeed: Скорость езд. питомцев
+SquireMountSpeed: Скорость передвижения
 LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: Цветы
 BeetleEffect: Жуки
@@ -72,7 +73,7 @@ DarkArtistMinion: Огнемётный миньон
 ApprenticeSupport: Оружие поддержки
 NecroEffect: Могилы
 ShadowBalls: Теневые сферы
-// AncientShadowBolt: Ancient Shadow Bolts
+AncientShadowBolt: Теневые выстрелы
 MonkDashEffect: Рывок монаха
 ShinobiDashEffect: Улучшенный рывок синоби
 ShinobiThroughWalls: Рывок через стены
@@ -80,13 +81,13 @@ SpookyEffect: Коса смертельной охоты
 NinjaEffect: Скорость и криты
 CrystalAssassinDash: Рывок
 CrystalDiagonalDash: Диагональный рывок
-// ShadowForceTendrilEffect: Shadow Tendrils
+ShadowForceTendrilEffect: Теневые усики
 ShadowForceDashEffect: Теневой рывок
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Кости при ударе
-HallowEffect: Лечебные зелья
+HallowEffect: Постепенное лечение
 AncientHallowMinion: Отражающая Террапризма
-SpectreOnHitEffect: Духи при ударе
+SpectreOnHitEffect: Духи при уроне
 ForbiddenEffect: Запретный шторм
 TikiEffect: Хлысты
 CosmoHeader: "{$Mods.FargowiltasSouls.Items.CosmoForce.DisplayName}"
@@ -114,7 +115,7 @@ AbomWandCrit: Призрачный Отвратт
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 SlimyShieldEffect: Слизневые шары
 PlatformFallthroughEffect: Падение через платформы
-SlimeFallEffect: Увеличенная скорость падения
+SlimeFallEffect: Увелич. скорость падения
 AgitatingLensEffect: Косы при рывках
 AgitatingLensInstall: Установка свирепости
 SkeleMinionEffect: Прислужники-руки
@@ -129,7 +130,7 @@ PungentMinion: Прислужник кусок плоти
 WretchedPouchEffect: Теневое пламя несчастья
 DreadShellEffect: Парирование панциря ужаса
 WyvernBalls: Светлые сферы полёта
-StabilizedGravity: Стабилизированная гравитация
+StabilizedGravity: Стабилизацмя гравитации
 DubiousHeader: "{$Mods.FargowiltasSouls.Items.DubiousCircuitry.DisplayName}"
 FusedLensInstall: Установка близнецов
 RemoteControlDR: Подзарядка при уроне

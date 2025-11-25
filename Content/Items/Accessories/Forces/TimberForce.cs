@@ -24,6 +24,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<PalmWoodEnchant>(),
                 ModContent.ItemType<PearlwoodEnchant>()
             ];
+
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)

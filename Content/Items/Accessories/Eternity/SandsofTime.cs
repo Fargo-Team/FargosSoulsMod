@@ -2,6 +2,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Assets;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -25,6 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void SetStaticDefaults()
         {
             Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -70,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             int dustAmt = (int)(10 * progress);
             if (modPlayer.SandsOfTimeChannel >= maxTime)
             {
-                player.FargoSouls().SandsOfTimePosition = player.Center;
+                player.FargoSouls().SandsOfTimePosition = player.position;
                 SoundEngine.PlaySound(SoundID.Item4, player.Center);
                 modPlayer.SandsOfTimeChannel = -120;
                 vel = 8f;
@@ -137,6 +139,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 {
                     Main.mouseLeftRelease = false;
                     Main.mapFullscreen = false;
+
+                    if (NPC.AnyDanger())
+                    {
+                        SoundEngine.PlaySound(SoundID.MenuTick);
+                        return;
+                    }
 
                     Vector2 tpPos = player.FargoSouls().SandsOfTimePosition;
 

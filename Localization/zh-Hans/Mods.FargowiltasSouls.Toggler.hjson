@@ -13,6 +13,7 @@ PalmwoodEffect: 棕榈木 召唤物
 PearlwoodStarEffect: 珍珠木 星星
 PearlwoodManaEffect: 珍珠木 魔力星掉落
 PearlwoodRainbowEffect: 珍珠木 彩虹轨迹
+// LeafStormEffect: Leaf Storm
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: 精金 攻击速度和散射
 CobaltEffect: 钴蓝 跳跃增强

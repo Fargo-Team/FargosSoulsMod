@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 for (int i = 0; i < Main.maxNPCs; i++) // also do visuals for these
                 {
                     NPC nPC = Main.npc[i];
-                    if (nPC.active && !nPC.friendly && nPC.Hostile() && !NPCID.Sets.ActsLikeTownNPC[nPC.type] && !NPCID.Sets.CountsAsCritter[nPC.type] && FargoSoulsUtil.Distance(player.Hitbox, nPC.Hitbox, false) < Radius)
+                    if (nPC.active && !nPC.friendly && nPC.Hostile() && !nPC.SpawnedFromStatue && !NPCID.Sets.ActsLikeTownNPC[nPC.type] && !NPCID.Sets.CountsAsCritter[nPC.type] && FargoSoulsUtil.Distance(player.Hitbox, nPC.Hitbox, false) < Radius)
                     {
                         enemyCount ??= 0;
                         enemyCount++;

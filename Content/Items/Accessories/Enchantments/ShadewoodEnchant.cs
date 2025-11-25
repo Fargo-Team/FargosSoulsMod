@@ -57,11 +57,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             Player player = Main.LocalPlayer;
             scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType));
-            if (scaling < 0)
-                scaling = 0;
             damageClass = DamageClass.Melee;
             tooltipColor = null;
-
 
             scaling = (int)ShadewoodEffect.GetScaledDamage(player, (float)scaling);
             return 150;

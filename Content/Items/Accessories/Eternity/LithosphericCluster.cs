@@ -29,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true; //intentionally not set for inactive version
             Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

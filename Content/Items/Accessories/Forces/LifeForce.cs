@@ -23,6 +23,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<BeetleEnchant>()
             ];
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200);
+
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
         public override void UpdateInventory(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
         public override void UpdateVanity(Player player) => player.AddEffect<CactusPassiveEffect>(Item);

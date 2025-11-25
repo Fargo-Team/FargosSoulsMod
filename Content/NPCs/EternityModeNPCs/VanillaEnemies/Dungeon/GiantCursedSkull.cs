@@ -75,7 +75,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     npc.ai[1] = 0;
                     
                 }
-                npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetPos) * npc.Distance(targetPos) / 20, 0.03f);
+                float speed = Math.Min(npc.Distance(targetPos) / 20, 10);
+                npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(targetPos) * speed, 0.03f);
                 npc.rotation = npc.AngleTo(target.Center);
             }
             if (npc.ai[2] > 0)

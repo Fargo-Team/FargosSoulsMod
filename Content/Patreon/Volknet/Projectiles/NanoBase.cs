@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             Player owner = Main.player[Projectile.owner];
 
-            if (owner.channel && owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI))
+            if (owner.channel && owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && owner.ownedProjectileCounts[ModContent.ProjectileType<NanoProbe>()] > 0)
             {
                 bool Allset = true;
                 foreach (Projectile proj in Main.projectile)
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (AllSet(owner))
                         {
-                            if (!NPCUtils.AnyProj(ModContent.ProjectileType<NanoBlade>(), owner.whoAmI))
+                            if (owner.ownedProjectileCounts[ModContent.ProjectileType<NanoBlade>()] == 0)
                             {
                                 const float damageMultiplier = 1.5f;
                                 Projectile.NewProjectile(owner.GetSource_ItemUse(owner.HeldItem), owner.Center, Vector2.Zero, ModContent.ProjectileType<NanoBlade>(), 0, Projectile.knockBack, owner.whoAmI, 0f, damageMultiplier);
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                     return false;
                                 }
                                 owner.manaRegenDelay = 10;
-                                if (!NPCUtils.AnyProj(ModContent.ProjectileType<PlasmaDeathRay>(), owner.whoAmI))
+                                if (owner.ownedProjectileCounts[ModContent.ProjectileType<PlasmaDeathRay>()] == 0)
                                 {
                                     Vector2 FirePos = owner.Center + Vector2.Normalize(Main.MouseWorld - owner.Center) * 130;
                                     float num1 = 0.33f;
@@ -288,7 +288,8 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         public static bool AllSet(Player owner)
         {
             bool channel = owner.channel;
-            bool anyp = NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI);
+            bool anyp = owner.ownedProjectileCounts[ModContent.ProjectileType<NanoProbe>()] > 0;
+            //bool anyp = NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI);
             bool Allset = true;
             foreach (Projectile proj in Main.projectile)
             {

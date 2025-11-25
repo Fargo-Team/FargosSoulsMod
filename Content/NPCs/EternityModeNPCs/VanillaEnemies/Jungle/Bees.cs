@@ -74,7 +74,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
+            if (!NPC.AnyNPCs(NPCID.QueenBee))
+                target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

@@ -299,7 +299,7 @@ LeadEnchant: {
 	DisplayName: Lead Enchantment
 	Tooltip:
 		'''
-		You take 30% less from damage over time
+		You take 40% less from damage over time
 		Attacks inflict enemies with Lead Poisoning
 		Lead Poisoning deals damage over time and spreads to nearby enemies
 		'Not recommended for eating'
@@ -869,6 +869,7 @@ DeathForce: {
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones, which empowers your shadow tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers your shadow tendrils over time
 		[i:FargowiltasSouls/DarkArtistEnchant] While attacking, fire your next closest weapon's projectiles as support. If you have none, instead further empower your shadow tendrils
+		'Dark, Darker, Yet Darker'
 		'''
 }
 
@@ -890,7 +891,7 @@ TerraForce: {
 		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] Critical strikes sometimes fire a lightning bolt that explodes on hit and inflicts a stronger Lead Poisoning
 		[i:FargowiltasSouls/SilverEnchant] Parry negates up to 200 damage
 		[i:FargowiltasSouls/TinEnchant] Successful parries instantly increase critical strike chance by 25%, resetting when you take damage
-		[i:FargowiltasSouls/LeadEnchant] You take 50% less damage over time from debuffs
+		[i:FargowiltasSouls/LeadEnchant] You take 60% less damage over time from debuffs
 		[i:FargowiltasSouls/TungstenEnchant] Increases melee weapon size by 50% and whip range by 20%
 		[i:FargowiltasSouls/IronEnchant] Your reforges always grant a great prefix for +50% cost, increases item grab range (works in inventory and vanity)
 		'The land lends its strength'

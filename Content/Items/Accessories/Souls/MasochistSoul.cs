@@ -36,6 +36,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

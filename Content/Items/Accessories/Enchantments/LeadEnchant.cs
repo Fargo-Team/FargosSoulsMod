@@ -54,9 +54,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static void ProcessLeadEffectLifeRegen(Player player)
         {
-            float debuffresistance = 0.7f;
+            float debuffresistance = 0.6f;
             if (player.FargoSouls().ForceEffect<LeadEnchant>())
-                debuffresistance = 0.5f;
+                debuffresistance = 0.4f;
             if (player.HasEffect<LeadEffect>())
                 player.lifeRegen = (int)(player.lifeRegen * debuffresistance);
         }

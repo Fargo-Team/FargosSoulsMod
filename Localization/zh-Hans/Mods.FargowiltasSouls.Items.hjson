@@ -894,6 +894,7 @@ DeathForce: {
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones, which empowers your shadow tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Moving slowly empowers your shadow tendrils over time
 		[i:FargowiltasSouls/DarkArtistEnchant] While attacking, fire your next closest weapon's projectiles as support. If you have none, instead further empower your shadow tendrils
+		'Dark, Darker, Yet Darker'
 		''' */
 }
 

@@ -13,6 +13,7 @@ PalmwoodEffect: Palmwood Sentry
 PearlwoodStarEffect: Pearlwood Stars
 PearlwoodManaEffect: Pearlwood Mana Pickups
 PearlwoodRainbowEffect: Pearlwood Rainbow Trail
+LeafStormEffect: Leaf Storm
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: Adamantite Speed and Spread
 CobaltEffect: Cobalt Boosted Jumps

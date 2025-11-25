@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class ObsidianEnchant : BaseEnchant
     {
-        internal const int LavaWetTime = 60 * 10;
+        internal const int LavaWetTime = 60 * 15;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

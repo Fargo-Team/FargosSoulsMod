@@ -4,6 +4,7 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader.IO;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 {
@@ -32,12 +33,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             if (npc.dontTakeDamage && npc.life < npc.lifeMax)
             {
-                npc.TargetClosest();
+                NPCUtils.TargetClosestOldOnesInvasion(npc);
                 Counter++;
-                npc.position.X += 1.5f * npc.velocity.X;
+                npc.position.X += 1.2f * npc.velocity.X;
                 if (Counter > 40)
                     Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, Scale: 4f);
-                if (Counter > 120)
+                if (Counter > 90)
                 {
                     npc.ai[1] = 2;
                     npc.HitEffect();

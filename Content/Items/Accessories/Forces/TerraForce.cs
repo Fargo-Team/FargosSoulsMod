@@ -33,6 +33,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 5, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void UpdateInventory(Player player)

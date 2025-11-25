@@ -304,13 +304,12 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (sourceProj is not null)
                 {
                     if (sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere))
-                    {
+                    {// reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
                         ItemSource = true;
-                        ;
-                    } // reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
+                    }
 
                     if (sourceProj.FargoSouls().TikiTagged)
-                    { //projs shot by tiki-buffed projs will also inherit the tiki buff
+                    {// projs shot by tiki-buffed projs will also inherit the tiki buff
                         TikiTagged = true;
                         TikiTimer += 180;
                         sourceProj.FargoSouls().TikiTagged = false;
@@ -518,7 +517,8 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
             }
             if (projectile is not null && projectile.owner.IsWithinBounds(Main.maxPlayers) && projectile.friendly && !projectile.appliesImmunityTimeOnSingleHits &&
-               (projectile.penetrate > 1 || projectile.penetrate == -1) && (projectile.usesLocalNPCImmunity || projectile.usesIDStaticNPCImmunity))
+               (projectile.penetrate > 1 || projectile.penetrate == -1) &&
+               ((projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown != -2) || (projectile.usesIDStaticNPCImmunity && projectile.idStaticNPCHitCooldown != -1)))
             {
                 noInteractionWithNPCImmunityFrames = true;
             }
@@ -1529,7 +1529,9 @@ namespace FargowiltasSouls.Content.Projectiles
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (noInteractionWithNPCImmunityFrames)
+            {
                 target.immune[projectile.owner] = tempIframe;
+            }
 
             if (projectile.type == ProjectileID.SharpTears && !projectile.usesLocalNPCImmunity && projectile.usesIDStaticNPCImmunity && projectile.idStaticNPCHitCooldown == 60 && noInteractionWithNPCImmunityFrames)
             {

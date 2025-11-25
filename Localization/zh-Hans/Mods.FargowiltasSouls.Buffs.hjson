@@ -246,11 +246,6 @@ HexedBuff: {
 	Description: 你的攻击会治愈敌人
 }
 
-InfestedBuff: {
-	DisplayName: 感染
-	Description: 这只会变得更糟
-}
-
 IvyVenomBuff: {
 	DisplayName: 常春藤毒素
 	Description: 流失生命, 持续时间超过20秒时变为神经毒素

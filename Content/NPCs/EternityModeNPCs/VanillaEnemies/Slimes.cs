@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
@@ -24,7 +23,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.BabySlime,
             NPCID.BlackSlime,
             NPCID.CorruptSlime,
-            NPCID.DungeonSlime,
             NPCID.DungeonSlime,
             NPCID.GoldenSlime,
             NPCID.GreenSlime,
@@ -50,7 +48,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         );
 
         public int Counter;
-
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
@@ -105,13 +102,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         public override void AI(NPC npc)
         {
             base.AI(npc);
-
-            if (npc.type == NPCID.BlueSlime && npc.netID == NPCID.Pinky)
-            {
-                //always be bouncing
-                npc.ai[0] = -2000;
-            }
-
             if (npc.type == NPCID.UmbrellaSlime)
             {
                 if (npc.wet)
@@ -129,7 +119,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Slimed, 60);
+            int duration = 60;
+            if (npc.netID == NPCID.Pinky)
+                duration = 180;
+            target.AddBuff(BuffID.Slimed, duration);
         }
 
         public override void OnKill(NPC npc)
@@ -167,6 +160,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         break;
                 }
             }
+        }
+
+        public override bool? CanFallThroughPlatforms(NPC npc)
+        {
+            if (Main.player[npc.target].Bottom.Y > npc.Bottom.Y + 10) return true;
+            return base.CanFallThroughPlatforms(npc);
         }
     }
 }

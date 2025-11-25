@@ -117,13 +117,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     //target.SimpleStrikeNPC(Projectile.damage / 2, 0, noPlayerInteraction: true);
                     // target.StrikeNPC(damage / 2, 0, 0, true); //normal damage but looks like a crit ech
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, Vector2.Zero, ModContent.ProjectileType<SmallStingHitbox>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
                     p.Kill();
                     SoundEngine.PlaySound(SoundID.Item27 with { Pitch = -0.4f }, Projectile.Center);
                     break;
                 }
             }
-
+            target.AddBuff(BuffID.Poisoned, 300);
             Projectile.ai[0] = 1;
             Projectile.ai[1] = target.whoAmI;
             Projectile.velocity = (Main.npc[target.whoAmI].Center - Projectile.Center) * 1f; //distance it sticks out

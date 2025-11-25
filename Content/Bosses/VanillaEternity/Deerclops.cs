@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
+            npc.damage = (int)(npc.damage * 1.2f);
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.1, MidpointRounding.ToEven);
         }
 
@@ -304,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     Vector2 spawnposition = Main.player[npc.target].Center + dir.SafeNormalize(-Vector2.UnitY) * distance;
                                     float angle = -dir.ToRotation();
                                     Vector2 spawnvelocity = Vector2.Zero; // angle.ToRotationVector2() * velocity;
-                                    Projectile.NewProjectile(npc.GetSource_FromAI(), spawnposition, spawnvelocity, ModContent.ProjectileType<DeerclopsDarknessHand>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1f), 0f, Main.myPlayer, ai2: 1);
+                                    Projectile.NewProjectile(npc.GetSource_FromAI(), spawnposition, spawnvelocity, ModContent.ProjectileType<DeerclopsDarknessHand>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: 1);
                                 }
                                 if (npc.ai[1] == firstVolleyTime) // first volley
                                 {

@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -99,7 +100,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (Main.LocalPlayer.Alive() && Main.LocalPlayer.Hitbox.Intersects(Projectile.Hitbox) && player.HasEffect<NecroEffect>())
             {
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0, -12), ModContent.ProjectileType<DungeonGuardianNecro>(), (int)Projectile.ai[0], 1, Projectile.owner);
+                if (player.HasEffect<ShadowForceTendrilEffect>())
+                    player.FargoSouls().AncientShadowCounter += 1f;
+
+                if (player.HasEffectEnchant<NecroEffect>())
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0, -12), ModContent.ProjectileType<DungeonGuardianNecro>(), (int)Projectile.ai[0], 1, Projectile.owner);
 
                 SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, Projectile.Center);
 

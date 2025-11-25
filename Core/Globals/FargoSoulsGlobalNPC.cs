@@ -79,9 +79,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool HellFireMarked;
         // public bool Corrupted;
         // public bool CorruptedForce;
-        public bool Infested;
-        public int MaxInfestTime;
-        public float InfestedDust;
         public bool Electrified;
         public bool Slimed;
         public bool Cursed;
@@ -121,6 +118,7 @@ namespace FargowiltasSouls.Core.Globals
         public int PungentGazeTime;
         public int PureGazeTime;
         public bool SinisterIconFullFight;
+        public float TimberArmorPen;
 
         public int GrazeCD;
 
@@ -157,7 +155,6 @@ namespace FargowiltasSouls.Core.Globals
             // CorruptedForce = false;
             OriPoison = false;
             EarthPoison = false;
-            Infested = false;
             Electrified = false;
             Cursed = false;
             CurseoftheMoon = false;
@@ -301,6 +298,11 @@ namespace FargowiltasSouls.Core.Globals
                 int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Snow, npc.velocity.X, npc.velocity.Y, 100, default, 1f);
                 Main.dust[dustId].noGravity = true;
             }
+
+            if (TimberArmorPen > 0)
+                TimberArmorPen -= 1f / 220;
+            else
+                TimberArmorPen = 0;
 
             SuffocationTimer += Suffocation ? 1 : -3;
             if (SuffocationTimer < 0)
@@ -488,25 +490,6 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 }
             }
-
-            //            /*if (Infested)
-            //            {
-            //                if (Main.rand.Next(4) < 3)
-            //                {
-            //                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, 44, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, Color.LimeGreen, InfestedDust);
-            //                    Main.dust[dust].noGravity = true;
-            //                    Main.dust[dust].velocity *= 1.8f;
-            //                    Dust expr_1CCF_cp_0 = Main.dust[dust];
-            //                    expr_1CCF_cp_0.velocity.Y = expr_1CCF_cp_0.velocity.Y - 0.5f;
-            //                    if (Main.rand.NextBool(4))
-            //                    {
-            //                        Main.dust[dust].noGravity = false;
-            //                        Main.dust[dust].scale *= 0.5f;
-            //                    }
-            //                }
-
-            //                Lighting.AddLight((int)(npc.position.X / 16f), (int)(npc.position.Y / 16f + 1f), 1f, 0.3f, 0.1f);
-            //            }*/
 
             if (Suffocation)
                 drawColor = Colors.RarityPurple;
@@ -862,21 +845,6 @@ namespace FargowiltasSouls.Core.Globals
                     damage = EarthDamage / 8;
             }
 
-            if (Infested)
-            {
-                if (npc.lifeRegen > 0)
-                    npc.lifeRegen = 0;
-
-                npc.lifeRegen -= InfestedExtraDot(npc);
-
-                if (damage < 8)
-                    damage = 8;
-            }
-            else
-            {
-                MaxInfestTime = 0;
-            }
-
             if (Electrified)
             {
                 if (npc.lifeRegen > 0)
@@ -1018,24 +986,6 @@ namespace FargowiltasSouls.Core.Globals
                 multiplier -= (multiplier - 1) / 2;
 
             return multiplier;
-        }
-        private int InfestedExtraDot(NPC npc)
-        {
-            int buffIndex = npc.FindBuffIndex(ModContent.BuffType<InfestedBuff>());
-            if (buffIndex == -1)
-                return 0;
-
-            int timeLeft = npc.buffTime[buffIndex];
-            if (MaxInfestTime <= 0)
-                MaxInfestTime = timeLeft;
-            float baseVal = (MaxInfestTime - timeLeft) / 20f; //change the denominator to adjust max power of DOT
-            int dmg = (int)(baseVal * baseVal + 8);
-
-            InfestedDust = baseVal / 15 + .5f;
-            if (InfestedDust > 5f)
-                InfestedDust = 5f;
-
-            return dmg;
         }
 
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
@@ -1382,9 +1332,6 @@ namespace FargowiltasSouls.Core.Globals
 
             if (target.type == ModContent.NPCType<CreeperGutted>())
                 modifiers.FinalDamage /= 20;
-
-            if (BrokenArmor)
-                modifiers.ArmorPenetration += 10;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
@@ -1418,6 +1365,11 @@ namespace FargowiltasSouls.Core.Globals
                 modifiers.FlatBonusDamage += (int) (mult * modPlayer.EbonwoodCharge / divisor);
             }
 
+            if (TimberArmorPen > 0)
+                modifiers.FlatBonusDamage += (int)(TimberArmorPen * 20);
+
+            if (BrokenArmor)
+                modifiers.ArmorPenetration += 10;
             if (OceanicMaul)
                 modifiers.ArmorPenetration += 10;
             if (CurseoftheMoon)

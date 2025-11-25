@@ -1,14 +1,16 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
@@ -57,12 +59,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType));
             if (scaling < 0)
                 scaling = 0;
-
-            scaling = (int)ShadewoodEffect.GetScaledDamage(player, (float)scaling);
-
             damageClass = DamageClass.Melee;
             tooltipColor = null;
-            return 100;
+
+            if (scaling < (player.ForceEffect<ShadewoodEffect>() ? 60 : 30))
+            {
+                scaling = null;
+                return (player.ForceEffect<ShadewoodEffect>() ? 60 : 30);
+            }
+            scaling = (int)ShadewoodEffect.GetScaledDamage(player, (float)scaling);
+            return 150;
         }
     }
     public class ShadewoodEffect : AccessoryEffect
@@ -71,6 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<ShadewoodEnchant>();
         public static int Range(Player player, bool forceEffect) => (int)((forceEffect ? 400f : 200f) * (1f + player.FargoSouls().AuraSizeBonus));
         public static int MaxCharge = 180;
+        public static bool MadeSound;
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -79,35 +86,49 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
             bool forceEffect = modPlayer.ForceEffect<ShadewoodEnchant>();
             int dist = Range(player, forceEffect);
-            bool found = false;
+            float count = 1;
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 NPC npc = Main.npc[i];
-                if (npc.active && !npc.friendly && npc.lifeMax > 5 && !npc.dontTakeDamage)
+                if (npc.Alive() && npc.Hostile())
                 {
                     Vector2 npcComparePoint = FargoSoulsUtil.ClosestPointInHitbox(npc, player.Center);
-                    if (player.Distance(npcComparePoint) < dist && (forceEffect || Collision.CanHitLine(player.Center, 0, 0, npcComparePoint, 0, 0)))
+                    if (modPlayer.ShadewoodCharge >= 0 && player.Distance(npcComparePoint) < dist && (forceEffect || Collision.CanHitLine(player.Center, 0, 0, npcComparePoint, 0, 0)))
                     {
-                        if (!found)
+                        count++;
+                        if (count < 10)
                         {
-                            found = true;
-                            modPlayer.ShadewoodCharge += 1;
-                        }
-                        else
-                            modPlayer.ShadewoodCharge += 0.1f;
-                        if (Main.rand.NextBool(3))
-                        {
-                            int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Blood);
-                            Main.dust[d].velocity = Main.dust[d].position.DirectionTo(player.Center) * 4f;
+                            modPlayer.ShadewoodCharge += 2f / (count);
+                            if (Main.rand.NextBool(count) && modPlayer.ShadewoodCharge < MaxCharge)
+                            {
+                                int d = Dust.NewDust(npc.position, npc.width, npc.height, ModContent.DustType<ShadewoodDust>(), Scale: 1.5f);
+                                Main.dust[d].customData = player;
+                            }
                         }
                     }
-                        
                 }
             }
-            if (!found)
-                modPlayer.ShadewoodCharge -= 0.1f;
+
+            if (modPlayer.ShadewoodCharge < 0) //this is for a short cd period while the blood gut is out
+                modPlayer.ShadewoodCharge++;
             if (modPlayer.ShadewoodCharge >= MaxCharge)
+            {
                 modPlayer.ShadewoodCharge = MaxCharge;
+                if (!MadeSound && !Main.dedServ)
+                {
+                    SoundEngine.PlaySound(SoundID.Zombie25, player.Center);
+                    MadeSound = true;
+                }
+                if (Main.rand.NextBool(2))
+                {
+                    int d = Dust.NewDust(player.position, player.width, player.height, ModContent.DustType<ShadewoodDust>(), Scale: 1f);
+                    Main.dust[d].noGravity = true;
+                    Main.dust[d].velocity *= 0.5f;
+                    Main.dust[d].velocity.Y -= 5;
+                }
+            }
+            else MadeSound = false;
+
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShadewoodEnchant").Value, Color.DarkRed,
                     () => (int)(Main.LocalPlayer.FargoSouls().ShadewoodCharge) / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
@@ -124,13 +145,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static float GetScaledDamage(Player player, float sourceDamage)
         {
             bool force = player.ForceEffect<ShadewoodEffect>();
+            float dmg = sourceDamage * 1.5f;
             float softcapMult = force ? 2.5f : 1f;
-
-            if (sourceDamage > 50f * softcapMult)
-                sourceDamage = ((100f * softcapMult) + sourceDamage) / 3f;
-
-            sourceDamage += player.ForceEffect<ShadewoodEffect>() ? 45 : 15;
-            return sourceDamage;
+            if (dmg > 50f * softcapMult)
+                dmg = ((100f * softcapMult) + dmg) / 3f;
+            if (dmg < (force ? 60 : 30))
+                dmg = force ? 60 : 30;
+            return dmg;
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -142,19 +163,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             bool forceEffect = modPlayer.ForceEffect<ShadewoodEnchant>();
             if (modPlayer.ShadewoodCharge >= MaxCharge && (projectile == null || projectile.type != ModContent.ProjectileType<SuperBlood>()) && player.whoAmI == Main.myPlayer)
             {
-                modPlayer.ShadewoodCharge = 0;
+                modPlayer.ShadewoodCharge = -60;
 
-                float explosionDamage = GetScaledDamage(player, baseDamage);
-                float dirX = player.HorizontalDirectionTo(target.Center);
-                float max = 9;
-                for (int i = 0; i < max; i++)
-                {
-                    Vector2 vel = player.DirectionTo(target.Center).RotatedBy(MathHelper.PiOver2 * -0.15f * dirX + MathHelper.PiOver2 * 0.6f * (i - max / 2) / max).RotatedByRandom(MathHelper.PiOver2 * 0.05f);
-                    vel *= Main.rand.NextFloat(4, 6);
-                    vel *= 2;
-                    Vector2 center = Main.rand.NextVector2FromRectangle(target.Hitbox);
-                    Projectile.NewProjectile(player.GetSource_Misc(""), center, vel, ModContent.ProjectileType<SuperBlood>(), (int)explosionDamage, 0f, Main.myPlayer);
-                }
+                Vector2 rot = player.DirectionTo(target.Center);
+                if (projectile != null && projectile.oldVelocity.Length() > 0)
+                    rot = projectile.oldVelocity.ToRotation().ToRotationVector2(); //oldvelocity used to compensate for projs that change vel on hit
+
+                float dmg = GetScaledDamage(player, baseDamage);
+                Projectile.NewProjectile(player.GetSource_EffectItem<ShadewoodEffect>(), target.Center, rot, ModContent.ProjectileType<SuperBloodCut>(), (int)dmg, 0f, Main.myPlayer, target.whoAmI, forceEffect ? 1 : 0);
 
                 if (forceEffect)
                 {

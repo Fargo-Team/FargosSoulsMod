@@ -38,8 +38,8 @@ AncientShadowEnchant: {
 	DisplayName: Зачарование древней тени
 	Tooltip:
 		'''
-		Ваши критические удары выпускают теневые спирали
-		Каждый критический удар увеличивает силу следующей спирали
+		Ваши критические удары выпускают шквал из теневых выстрелов
+		Пока шквал перезаряжается, каждый крит. удар увеличивает количество выстрелов в следующем шквале
 		Перезарядка 4 секунды
 		«Но что, если стало бы темнее абсолютной тьмы?»
 		'''
@@ -514,7 +514,8 @@ ShadewoodEnchant: {
 		'''
 		Вы окружены кровавой аурой
 		Пока в ауре находятся враги, из них высасывается кровавая сила
-		Накопив полную силу, удары по врагам заставляют их выплёскивать наносящую урон кровь
+		Накопив полную силу, удары по врагам создают сквозные раны,
+		из которых позже выплёскивается наносящая урон кровь
 		«На удивление чистое»
 		'''
 }
@@ -874,23 +875,13 @@ DeathForce: {
 	DisplayName: Артефакт Смерти
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/CrystalAssassinEnchant][i:FargowiltasSouls/ShinobiEnchant][i:FargowiltasSouls/AncientShadowEnchant] Даёт усиленный неуязвимый теневой рывок, который можно направить по диагонали, с длинной перезарядкой
-		[i:FargowiltasSouls/SpookyEnchant] Рывки во врагов лечат вас и накладывают на них «Помеченный смертью»
-		[i:FargowiltasSouls/NinjaEnchant] Увеличивает шанс крит. удара снарядов в зависимости от их скорости, ещё больше пока не двигаетесь
-		[i:FargowiltasSouls/NecroEnchant] Из павших врагов могут выпадать костяные кучи
-		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку
-		«Темнее, темнее, ещё темнее»
-		'''
-	RuminateTooltip:
-		'''
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant] Ваши атаки сопровождаются теневыми усиками, которые усиливаются повторяющимися крит. ударами (перезарядка 10 секунд)
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Даёт теневой рывок, который обнуляет вашу вертикальную скорость и можно направить по диагонали
 		[i:FargowiltasSouls/ShinobiEnchant] Каждые 4 секунды, ваш рывок укрывает вас во тьму, делая вас неуязвимым во время рывка
-		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье и накладывает на врагов «Помеченный смертью»
-		[i:FargowiltasSouls/AncientShadowEnchant] Рывки испускают снаряды теневого пламени вокруг вас
-		[i:FargowiltasSouls/NinjaEnchant] Увеличивает шанс крит. удара снарядов в зависимости от их скорости
-		[i:FargowiltasSouls/NinjaEnchant] Увеличивает скорость снарядов пока вы двигаетесь медленно
-		[i:FargowiltasSouls/NecroEnchant] Из павших врагов могут выпадать костяные кучи
-		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку
+		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье, накладывает на врагов «Помеченный смертью» и усиляет теневые усики
+		[i:FargowiltasSouls/NecroEnchant] Из павших врагов могут выпадать костяные кучи, усиливающие теневые усики при подборе
+		[i:FargowiltasSouls/NinjaEnchant] Пока вы двигаетесь медленно, вы также усиливаете усики
+		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку. Если оружия нет, усиливает усики
 		«Темнее, темнее, ещё темнее»
 		'''
 }
@@ -925,19 +916,10 @@ TimberForce: {
 	DisplayName: Артефакт Леса
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant][i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant] Даёт вокруг вас ауру, накладывающую дебаффы на врагов и атакующую их
 		[i:FargowiltasSouls/PearlwoodEnchant] Ваши атаки периодически создают звёзды маны при попадании
-		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого пикапа усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд
-		[i:FargowiltasSouls/RichMahoganyEnchant][i:FargowiltasSouls/WoodEnchant] Даёт баффы для крюков-кошек, бестиария, баннеров и магазинов
-		«Чрезвычайно суровый»
-		'''
-	RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/EbonwoodEnchant] [i:FargowiltasSouls/ShadewoodEnchant] Даёт вокруг вас ауру «Порчи» и «Кровотечения»
-		[i:FargowiltasSouls/BorealWoodEnchant] [i:FargowiltasSouls/PalmWoodEnchant] Запускает снежки и жёлуди во врагов внутри ауры при попадании
+		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого предмета подбора усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд
+		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] Пока вы усилены, ваши атаки сопровождаются штормом из листьев, обрезающих защиту врагов
 		[i:FargowiltasSouls/RichMahoganyEnchant] Все крюки вылетают, притягивают и возвращаются в 2 раза быстрее
-		[i:FargowiltasSouls/PearlwoodEnchant] Ваши атаки периодически создают звёзды маны при попадании
-		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого пикапа усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд
 		[i:FargowiltasSouls/WoodEnchant] Записи в бестиарии и счётчик для знамений заполняются быстрее
 		[i:FargowiltasSouls/WoodEnchant] Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах для украшений)
 		«Чрезвычайно суровый»
@@ -1007,7 +989,7 @@ BetsysHeart: {
 	DisplayName: Сердце Бетси
 	Tooltip:
 		'''
-		Даёт иммунитет к дебаффам «Тормоз», «Усохшее оружие», «Усохшие доспехи»
+		Даёт иммунитет к дебаффам «Тормоз», «Усохшее оружие» и «Усохшие доспехи»
 		«Слабая прожарка с хрустящей корочкой»
 		'''
 }
@@ -1519,7 +1501,7 @@ QueenStinger: {
 	DisplayName: Жало королевы
 	Tooltip:
 		'''
-		Даёт иммунитет к дебаффам «Заражение» и «Рой»
+		Даёт иммунитет к дебаффу «Рой»
 		Бафф «Мёд» увеличивает ваше пробивание брони на 7
 		Пчёлы и слабые враги типа «шершень» становятся дружелюбными
 		«Вырвано прямо из побеждённого врага»
@@ -1662,7 +1644,7 @@ SupremeDeathbringerFairy: {
 		'''
 	RuminateTooltip:
 		'''
-		Даёт иммунитет к дебаффам [i:FargowiltasSouls/SlimyShield] «Слизень», [i:FargowiltasSouls/AgitatingLens] «Свирепость», [i:FargowiltasSouls/QueenStinger] «Заражение», «Рой», [i:FargowiltasSouls/Deerclawps] «Замедление», «Заморозка» и [i:FargowiltasSouls/NecromanticBrew] «Вялость»
+		Даёт иммунитет к дебаффам [i:FargowiltasSouls/SlimyShield] «Слизень», [i:FargowiltasSouls/AgitatingLens] «Свирепость», [i:FargowiltasSouls/QueenStinger] «Рой», [i:FargowiltasSouls/Deerclawps] «Замедление», «Заморозка» и [i:FargowiltasSouls/NecromanticBrew] «Вялость»
 		Значительно увеличивает скорость [i:FargowiltasSouls/NecromanticBrew] рывков и [i:FargowiltasSouls/SlimyShield] падения, удерживайте вниз, чтобы падать через платформы
 		[i:FargowiltasSouls/SlimyShield] [i:FargowiltasSouls/AgitatingLens] Во время движения за вами остаётся след из кровавой слизи
 		[i:FargowiltasSouls/Deerclawps] Во время рывка уменьшает получаемый урон на 20%, а также за вами остаётся след из кровавых шипов
@@ -2002,7 +1984,7 @@ FargoBullet: {
 }
 
 EridanusBattleplate: {
-	DisplayName: Боевой доспех Эридануса
+	DisplayName: Боевой доспех Эридана
 	Tooltip:
 		'''
 		Увеличивает урон на 5%
@@ -2012,7 +1994,7 @@ EridanusBattleplate: {
 }
 
 EridanusHat: {
-	DisplayName: Шляпа Эридануса
+	DisplayName: Шляпа Эридана
 	Tooltip:
 		'''
 		Увеличивает урон на 10%
@@ -2024,7 +2006,7 @@ EridanusHat: {
 }
 
 EridanusLegwear: {
-	DisplayName: Поножи Эридануса
+	DisplayName: Поножи Эридана
 	Tooltip:
 		'''
 		Увеличивают урон на 5%
@@ -2146,7 +2128,7 @@ AbomBag: {
 }
 
 CosmosBag: {
-	DisplayName: Мешок с сокровищами (Эриданус)
+	DisplayName: Мешок с сокровищами (Эридан)
 	Tooltip: Нажмите ПКМ, чтобы открыть
 }
 
@@ -2268,7 +2250,7 @@ DeviatingEnergy: {
 }
 
 Eridanium: {
-	DisplayName: Эриданиум
+	DisplayName: Эриданий
 	Tooltip: Осколок космической силы
 }
 
@@ -2488,7 +2470,7 @@ EarthChampionRelic: {
 }
 
 EridanusRelic: {
-	DisplayName: Реликвия Эридануса
+	DisplayName: Реликвия Эридана
 	Tooltip: ""
 }
 
@@ -2548,7 +2530,7 @@ DeviTrophy: {
 }
 
 EridanusTrophy: {
-	DisplayName: Трофей Эридануса
+	DisplayName: Трофей Эридана
 	Tooltip: ""
 }
 
@@ -3521,7 +3503,7 @@ Extra: {
 	MagicSummonHybrid: ед. магического и призывательного урона
 	MeleeSummonHybrid: ед. ближнего и призывательного урона
 	SpaceBreathImmunity: Даёт иммунитет к удушью в космосе в режиме Вечность
-	// ConsumeBossSummon: Non-consumable until boss is defeated
+	ConsumeBossSummon: Не расходуется до победы над боссом
 }
 
 GravityTestItem: {
@@ -3734,7 +3716,7 @@ CoffinMusicBox: {
 }
 
 EridanusMusicBox: {
-	DisplayName: Музыкальная шкатулка (Эриданус)
+	DisplayName: Музыкальная шкатулка (Эридан)
 	Tooltip: Проигрывает «Platinum Star» от Yuri O
 }
 

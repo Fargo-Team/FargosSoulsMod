@@ -44,7 +44,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(ModContent.BuffType<InfestedBuff>(), 360);
             target.AddBuff(BuffID.Venom, 360);
             target.AddBuff(BuffID.Poisoned, 360);
         }

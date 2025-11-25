@@ -13,6 +13,7 @@ PalmwoodEffect: Palmwood Sentry
 PearlwoodStarEffect: Pearlwood Stars
 PearlwoodManaEffect: Pearlwood Mana Pickups
 PearlwoodRainbowEffect: Pearlwood Rainbow Trail
+LeafStormEffect: Leaf Storm
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: Adamantite Speed and Spread
 CobaltEffect: Cobalt Boosted Jumps
@@ -72,7 +73,7 @@ DarkArtistMinion: Flameburst Minion
 ApprenticeSupport: Apprentice Effect
 NecroEffect: Necro Graves
 ShadowBalls: Shadow Orbs
-AncientShadowDarkness: Ancient Shadow Darkness
+AncientShadowBolt: Ancient Shadow Bolts
 MonkDashEffect: Monk Dash
 ShinobiDashEffect: Shinobi Monk Dash Upgrade
 ShinobiThroughWalls: Shinobi Through Walls
@@ -80,6 +81,7 @@ SpookyEffect: Spooky Scythes
 NinjaEffect: Ninja Speed
 CrystalAssassinDash: Crystal Assassin Dash
 CrystalDiagonalDash: Diagonal Dash
+ShadowForceTendrilEffect: Shadow Tendrils
 ShadowForceDashEffect: Shadow Dash
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Fossil Bones On Hit

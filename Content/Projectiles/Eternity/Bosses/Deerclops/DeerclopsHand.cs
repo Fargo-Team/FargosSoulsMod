@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Frostburn, 90);
+            target.AddBuff(BuffID.Frostburn, 120);
             if (WorldSavingSystem.MasochistModeReal)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
         }

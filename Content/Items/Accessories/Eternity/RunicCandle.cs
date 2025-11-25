@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public static void RitualDamageBuff(Entity entity, Player player, ref NPC.HitModifiers modifiers)
         {
-            if (entity is null || (entity is not Item && entity is not Projectile) || player.whoAmI == Main.myPlayer)
+            if (entity is null || (entity is not Item && entity is not Projectile) || player.whoAmI != Main.myPlayer)
                 return;
 
             if (player.HasEffect<RunicCandleEffect>() && player.HasBuff<RunicRitualBuff>())

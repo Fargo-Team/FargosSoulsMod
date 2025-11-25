@@ -76,6 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
+            npc.damage = (int)(npc.damage * 1.15f);
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1f);
         }
 
@@ -683,7 +684,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     speed += 7f * enrageFactor;
                     Vector2 pos = new Vector2(npc.Center.X, npc.position.Y + npc.height * 0.8f);
-                    int dmg = 11;
+                    int dmg = 14;
                     int type = ProjectileID.QueenBeeStinger;
                     Vector2 vel = npc.DirectionTo(Main.player[npc.target].Center) * speed;
                     vel = vel.RotatedBy(angle);
@@ -727,7 +728,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
             //target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
 
             

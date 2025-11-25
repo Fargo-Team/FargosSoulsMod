@@ -60,9 +60,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             IsStandingStill = Math.Abs(Player.velocity.X) < 0.05 && Math.Abs(Player.velocity.Y) < 0.05;
 
-            if (!Infested && !FirstInfection)
-                FirstInfection = true;
-
 
             if (Unstable && Player.whoAmI == Main.myPlayer)
             {
@@ -223,6 +220,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     BossAliveLastFrame = true;
                     TinCrit = TinEffect.TinFloor(Player);
                     EbonwoodCharge = 0;
+                    ShadewoodCharge = 0;
                     HuntressStage = 0;
                     NekomiMeter = 0;
 
@@ -503,9 +501,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.lifeRegenCount -= 70;
             }
 
-            if (Infested)
-                DamageOverTime(InfestedExtraDot());
-
             if (Rotting)
                 DamageOverTime(2);
 
@@ -519,10 +514,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (FlamesoftheUniverse)
-                DamageOverTime(79, true);
+                DamageOverTime(50, true);
 
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);
+
+            if (Neurotoxin)
+                DamageOverTime(200, true);
 
             //if (Anticoagulation)
                 //DamageOverTime(4, true);
@@ -542,7 +540,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Shadowflame) regen += 16;
                 if (Daybroken) regen += 30;
-                if (FlamesoftheUniverse) regen += 79;
+                if (FlamesoftheUniverse) regen += 50;
 
                 if (regen > 0)
                 {

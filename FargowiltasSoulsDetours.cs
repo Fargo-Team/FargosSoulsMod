@@ -611,7 +611,7 @@ namespace FargowiltasSouls
         }
         public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC nPC)
         {
-            if (WorldSavingSystem.EternityMode && nPC.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper)
+            if (WorldSavingSystem.EternityMode && nPC.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
                 return;
             orig(self, nPC);
         }
@@ -690,8 +690,13 @@ namespace FargowiltasSouls
         }
         private void StatusPlayer(On_Projectile.orig_StatusPlayer orig, Projectile self, int playerIndex)
         {
-            if (self.type == ProjectileID.DeerclopsIceSpike && WorldSavingSystem.EternityMode && self.GetSourceNPC()?.type == NPCID.Deerclops)
-                return; // Remove annoying Frozen debuff from EMode+ Deer spikes
+            if (WorldSavingSystem.EternityMode)
+            {
+                if (self.type == ProjectileID.DeerclopsIceSpike && self.GetSourceNPC()?.type == NPCID.Deerclops)
+                    return; // Remove annoying Frozen debuff from EMode+ Deer spikes
+                if (self.type == ProjectileID.CursedFlameHostile && self.GetSourceNPC()?.type == NPCID.EaterofWorldsHead)
+                    return; // reduced duration in globalnpc
+            }
             orig(self, playerIndex);
         }
         private void HoverOverNPCs(On_Main.orig_HoverOverNPCs orig, Main self, Rectangle mouseRectangle)

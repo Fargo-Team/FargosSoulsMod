@@ -306,9 +306,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             }
             targetSpot = center + vectorTowardsTarget.SafeNormalize(Vector2.Zero) * num;
             Point tileCoordinates = targetSpot.ToTileCoordinates();
-            Microsoft.Xna.Framework.Rectangle rectangle1 = new(tileCoordinates.X, tileCoordinates.Y, 1, 1);
+            Rectangle rectangle1 = new(tileCoordinates.X, tileCoordinates.Y, 1, 1);
             rectangle1.Inflate(6, 16);
-            Microsoft.Xna.Framework.Rectangle rectangle2 = new(0, 0, Main.maxTilesX, Main.maxTilesY);
+            Rectangle rectangle2 = new(0, 0, Main.maxTilesX, Main.maxTilesY);
             rectangle2.Inflate(-40, -40);
             rectangle1 = Rectangle.Intersect(rectangle1, rectangle2);
             List<Point> pointList1 = [];

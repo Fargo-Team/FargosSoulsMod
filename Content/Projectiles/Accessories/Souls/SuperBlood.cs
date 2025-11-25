@@ -16,9 +16,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = 4;
-            Projectile.aiStyle = 2;
+            Projectile.aiStyle = ProjAIStyleID.ThrownProjectile;
             Projectile.timeLeft = 300;
-            AIType = 48;
+            AIType = ProjectileID.ThrowingKnife;
 
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 120;
@@ -28,13 +28,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void AI()
         {
+            Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
             //dust!
-            int dustId = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.Blood, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.Blood, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100);
-            Main.dust[dustId3].noGravity = true;
+            for (int i = 0; i < 2; i++)
+            {
+                int dustId = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Projectile.velocity.X * 0.2f, Alpha: 100);
+                Main.dust[dustId].noGravity = true;
+                Main.dust[dustId].velocity = Projectile.velocity * 0.2f;
+            }
         }
     }
 }

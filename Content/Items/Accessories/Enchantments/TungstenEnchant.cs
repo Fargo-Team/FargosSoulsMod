@@ -71,10 +71,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 scaling += falloffMin;
             }
             int dmg = 50;
-            if (scaling <= 30)
+            if (scaling <= 20)
             {
                 scaling = null;
-                dmg = 30;
+                dmg = 20;
             }
             damageClass = DamageClass.Default;
             tooltipColor = null;
@@ -106,8 +106,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (modPlayer.TungstenCD == 0 && weaponAttack)
             {
                 int damage = baseDamage / 2;
-                if (damage < 30)
-                    damage = 30;
+                if (damage < 20)
+                    damage = 20;
                 int falloffMin = 200;
                 if (damage > falloffMin)
                 {

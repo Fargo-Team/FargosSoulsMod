@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             else if (npc.type == NPCID.CursedHammer)
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             else if (npc.type == NPCID.CrimsonAxe)
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<BloodthirstyBuff>(), 180);
         }
     }
 }

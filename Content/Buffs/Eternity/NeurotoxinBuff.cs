@@ -21,12 +21,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             player.poisoned = true;
             player.venom = true;
             player.slowOgreSpit = true;
-
-            player.ClearBuff(ModContent.BuffType<InfestedBuff>());
-
-            p.MaxInfestTime = 2;
-            p.FirstInfection = false;
-            p.Infested = true;
+            p.Neurotoxin = true;
         }
     }
 }

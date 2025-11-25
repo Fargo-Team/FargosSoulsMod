@@ -58,7 +58,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Poisoned, 300);
-            target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
             //target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 600);
         }
     }

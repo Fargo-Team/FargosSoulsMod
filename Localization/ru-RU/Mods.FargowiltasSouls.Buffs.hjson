@@ -246,11 +246,6 @@ HexedBuff: {
 	Description: Ваши атаки лечат врагов
 }
 
-InfestedBuff: {
-	DisplayName: Заражение
-	Description: Дальше только хуже
-}
-
 IvyVenomBuff: {
 	DisplayName: Яд плюща
 	Description: Вы теряете здоровье, яд плюща станет нейротоксином на 20-й секунде

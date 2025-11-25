@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -242,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles
             Jammed = binaryReader.ReadBoolean();
         }
 
-        
+
 
         private static bool NonSwarmFight(Projectile projectile, params int[] types)
         {
@@ -257,7 +258,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Projectile? sourceProj = null;
 
-            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false)))
+            if (projectile.owner.IsWithinBounds(Main.maxPlayers) && (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere))
             {
                 if (source is not null)
                 {
@@ -268,13 +269,15 @@ namespace FargowiltasSouls.Content.Projectiles
                     FargoSoulsUtil.GetOrigin(projectile, source, out sourceProj);
                     SourceItemType = projectile.FargoSouls().SourceItemType;
 
-                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type)))
-                    { // reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
+                    if (sourceProj is not null && sourceProj.FargoSouls().ItemSource && (((sourceProj.minion || sourceProj.sentry) && (ProjectileID.Sets.MinionShot[projectile.type] || ProjectileID.Sets.SentryShot[projectile.type])) || FargoSoulsGlobalProjectile.DoesNotAffectHuntressType.Contains(sourceProj.type) || sourceProj.aiStyle == ProjAIStyleID.MagnetSphere))
+                    {// reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
                         projectile.FargoSouls().ItemSource = true;
                     }
                     projectile.FargoSouls().Homing = projectile.IsHoming(Main.player[projectile.owner], source);
-                if (source is not EntitySource_ItemUse_WithAmmo && source is EntitySource_ItemUse && ContentSamples.ItemsByType[SourceItemType].IsWeaponWithDamageClass())
-                    projectile.FargoSouls().IsOnHitSource = true;
+                    if (source is not EntitySource_ItemUse_WithAmmo && source is EntitySource_ItemUse && ContentSamples.ItemsByType[SourceItemType].IsWeaponWithDamageClass())
+                    {
+                        projectile.FargoSouls().IsOnHitSource = true;
+                    }
                 }
             }
 
@@ -446,7 +449,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             projectile.light = 1f;
                     }
                     break;
-                    
+
                 case ProjectileID.DeerclopsIceSpike: //note to future self: these are all mp compatible apparently?
                     if (sourceProj is Projectile && sourceProj.type == projectile.type == sourceProj.Eternity().altBehaviour)
                     {
@@ -503,11 +506,11 @@ namespace FargowiltasSouls.Content.Projectiles
                                 if (npc.TryGetGlobalNPC<Deerclops>(out var dcgnc) && dcgnc.EnteredPhase2)
                                     ai1 = 1.35f; //triggers recursive ai
                                 Vector2 spawnPos = projectile.Center + 200 * projectile.velocity.SafeNormalize(Vector2.Zero);
-                                
+
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Projectile.NewProjectile(projectile.GetSource_FromThis(), spawnPos, projectile.velocity, projectile.type, projectile.damage, projectile.knockBack, projectile.owner, 0f, ai1);
-                                    
+
                                     if (isSingleWaveAttack)
                                     {
                                         Projectile.NewProjectile(projectile.GetSource_FromThis(), spawnPos, Vector2.UnitX * Math.Sign(projectile.velocity.X) * projectile.velocity.Length(), projectile.type, projectile.damage, projectile.knockBack, projectile.owner, 0f, ai1);
@@ -527,14 +530,14 @@ namespace FargowiltasSouls.Content.Projectiles
                                         }
                                     }
                                 }
-                                
+
                             }
 
 
                         }
                     }
                     break;
-                    
+
                 default:
                     break;
             }
@@ -699,7 +702,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 WormPierceResist *= 0.99f;
             if (WormPierceResist < 0.01f)
                 WormPierceResist = 0;
-            
+
             counter++;
 
             //delay the very bottom piece of sharknados spawning in, also delays spawning sharkrons
@@ -1372,7 +1375,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                                     projectile.netUpdate = true;
                                 }
-                               if (projectile.localAI[0] != 0 && projectile.velocity.Length() > 9)
+                                if (projectile.localAI[0] != 0 && projectile.velocity.Length() > 9)
                                 {
                                     projectile.velocity = projectile.velocity.ClampLength(0, 9);
                                 }
@@ -1786,7 +1789,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (projectile.type == ProjectileID.DeerclopsIceSpike)
             {
-                target.longInvince = true;
+                //target.longInvince = true;
             }
         }
 
@@ -1936,6 +1939,13 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TimberChampion>())
                         target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
+                    if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TrojanSquirrel>())
+                        FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
+                    break;
+
+                case ProjectileID.CursedFlameHostile:
+                    if (sourceNPC is NPC && sourceNPC.type == NPCID.EaterofWorldsHead)
+                        target.AddBuff(BuffID.CursedInferno, 60);
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
@@ -1944,7 +1954,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     goto case ProjectileID.DeerclopsIceSpike;
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
-                    target.AddBuff(BuffID.Frostburn, 90);
+                    target.AddBuff(BuffID.Frostburn, 150);
                     //target.AddBuff(BuffID.BrokenArmor, 90);
                     if (WorldSavingSystem.MasochistModeReal)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);
@@ -2148,7 +2158,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.GreekFire1:
                 case ProjectileID.GreekFire2:
                 case ProjectileID.GreekFire3:
-                    target.AddBuff(BuffID.OnFire, 300);
+                    FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
                     break;
 
                 case ProjectileID.VortexAcid:
@@ -2359,7 +2369,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.JungleSpike:
                     //target.AddBuff(BuffID.Slimed, 120);
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
                     break;
 
                 default:
@@ -2426,7 +2435,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
             }
-                
+
             if (JammedRecoverTime > 0)
                 lightColor = Color.Lerp(lightColor, Color.Purple, JammedRecoverTime / 90f);
             return base.PreDraw(projectile, ref lightColor);

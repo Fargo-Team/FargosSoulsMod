@@ -11,27 +11,26 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class ShadowBolt : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => "Terraria/Images/NPC_30";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Shadow Ball");
             ProjectileID.Sets.TrailCacheLength[Type] = 12;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
         }
 
         public override void SetDefaults()
         {
             Projectile.width = 24;
             Projectile.height = 24;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
-            //Projectile.minion = true;
-            Projectile.DamageType = DamageClass.Generic;
+            Projectile.DamageType = DamageClass.Magic;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 300;
+            Projectile.tileCollide = false;
             AIType = ProjectileID.Bullet;
-
         }
 
         public ref float Side => ref Projectile.ai[1];
@@ -39,17 +38,34 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public Vector2 BaseVelocity = Vector2.Zero;
         public override void AI()
         {
+            Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
+            if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
+            else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
+
+            if (++Projectile.frameCounter > 4)
+            {
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+                Projectile.frameCounter = 0;
+            }
+
             if (BaseVelocity == Vector2.Zero)
                 BaseVelocity = Projectile.velocity;
-            //dust!
-            int dustId = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.Shadowflame, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 1f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.Shadowflame, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 1f);
-            Main.dust[dustId3].noGravity = true;
+
+            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
+            Main.dust[d].noGravity = true;
+            Main.dust[d].velocity = -Projectile.velocity / 2;
+            Main.dust[d].fadeIn = 0.5f;
 
             Projectile.velocity = BaseVelocity + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.TwoPi * Timer / 30) * 0.4f;
+            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16*5, true, true);
+            if (target != -1 && Timer >= 30)
+            {
+                NPC n = Main.npc[target];
+                Projectile.velocity += Projectile.SafeDirectionTo(n.Center + n.velocity) * 10;
+            }
+            if (Timer >= 30)
+                Projectile.tileCollide = true;
 
             Timer++;
         }
@@ -58,13 +74,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             for (int num468 = 0; num468 < 20; num468++)
             {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Shadowflame, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Shadowflame, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[num469].velocity *= 2f;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 2f);
+                Main.dust[d].noGravity = true;
+                Main.dust[d].fadeIn = 0.5f;
             }
         }
 

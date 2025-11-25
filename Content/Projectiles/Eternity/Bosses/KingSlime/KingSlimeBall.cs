@@ -38,10 +38,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
 
         public override void AI()
         {
-            Projectile.alpha -= 50;
-            if (Projectile.alpha < 0)
-                Projectile.alpha = 0;
-            if (Projectile.alpha == 0 && Main.rand.NextBool(3) && (Projectile.tileCollide || !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height)))
+            Projectile.alpha -= 25;
+            if (Projectile.alpha < 50)
+                Projectile.alpha = 50;
+            if (Projectile.alpha == 50 && Main.rand.NextBool(3) && (Projectile.tileCollide || !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height)))
             {
                 Color color = Color.Blue;
                 switch (Projectile.ai[0])

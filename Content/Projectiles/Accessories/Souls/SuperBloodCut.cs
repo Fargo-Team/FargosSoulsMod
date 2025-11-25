@@ -1,6 +1,4 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Dusts;
+﻿using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -76,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 SoundEngine.PlaySound(SoundID.NPCHit18 with { Pitch = -0.5f }, Projectile.Center);
             if (FargoSoulsUtil.HostCheck)
             {
-                int max = 9;
+                int max = Projectile.ai[1] == 1 ? 9 : 4;
                 for (int i = 0; i < max; i++)
                 {
                     int type = (Projectile.ai[1] == 1 && i % 2 == 0) ? ProjectileID.GoldenShowerFriendly : ProjectileID.BloodArrow;

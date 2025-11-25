@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         count++;
                         if (count < 10)
                         {
-                            modPlayer.ShadewoodCharge += 1f / (count);
+                            modPlayer.ShadewoodCharge += 2f / (count);
                             if (Main.rand.NextBool(count) && modPlayer.ShadewoodCharge < MaxCharge)
                             {
                                 int d = Dust.NewDust(npc.position, npc.width, npc.height, ModContent.DustType<ShadewoodDust>(), Scale: 1.5f);
@@ -149,8 +149,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             float softcapMult = force ? 2.5f : 1f;
             if (dmg > 50f * softcapMult)
                 dmg = ((100f * softcapMult) + dmg) / 3f;
-            if (dmg < (force ? 50 : 20))
-                dmg = force ? 50 : 20;
+            if (dmg < (force ? 60 : 30))
+                dmg = force ? 60 : 30;
             return dmg;
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)

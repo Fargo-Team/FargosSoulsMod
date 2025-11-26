@@ -19,8 +19,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
         {
             base.SetDefaults(npc);
 
-            npc.noTileCollide = true;
-            npc.lifeMax = (int)(npc.lifeMax * 1.5f);
+            //npc.noTileCollide = true;
+            //npc.lifeMax = (int)(npc.lifeMax * 1.5f);
         }
 
         public override void AI(NPC npc)
@@ -50,14 +50,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/Navi") { Pitch = 0.5f }, npc.Center);
                 Counter = 0;
             }
-            EModeGlobalNPC.Aura(npc, 100, ModContent.BuffType<SqueakyToyBuff>());
+            //EModeGlobalNPC.Aura(npc, 100, ModContent.BuffType<SqueakyToyBuff>());
         }
 
         public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
         {
             base.OnHitNPC(npc, target, hit);
 
-            target.AddBuff(ModContent.BuffType<UnluckyBuff>(), 60 * 30);
+            target.AddBuff(ModContent.BuffType<SqueakyToyBuff>(), 120);
         }
     }
 }

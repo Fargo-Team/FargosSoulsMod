@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             base.AI(npc);
 
             npc.position += npc.velocity / 2f;
-            EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredArmor, true, 119);
-            EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredWeapon, true, 14);
+            //EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredArmor, true, 119);
+            //EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredWeapon, true, 14);
             if (npc.ai[0] == 2f) //spinning up
                 npc.ai[1] += 6f * (1f - (float)npc.life / npc.lifeMax); //FINISH SPINNING FASTER
         }

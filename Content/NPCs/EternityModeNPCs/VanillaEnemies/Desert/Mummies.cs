@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         {
             base.AI(npc);
 
-            EModeGlobalNPC.Aura(npc, 500, BuffID.Slow, false, 0);
+            //EModeGlobalNPC.Aura(npc, 500, BuffID.Slow, false, 0);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

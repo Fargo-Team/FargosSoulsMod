@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         {
             base.AI(npc);
 
-            EModeGlobalNPC.Aura(npc, 200, BuffID.Bleeding, false, DustID.Blood);
+            //EModeGlobalNPC.Aura(npc, 200, BuffID.Bleeding, false, DustID.Blood);
 
             if (++Counter > 10)
             {

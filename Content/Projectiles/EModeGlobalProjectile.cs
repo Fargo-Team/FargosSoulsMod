@@ -2176,15 +2176,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.FargoSouls().HexedInflictor = sourceNPC.whoAmI;
                     break;
 
-                case ProjectileID.InfernoHostileBlast:
-                case ProjectileID.InfernoHostileBolt:
-                    if (!(sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<DeviBoss>()))
-                    {
-                        if (Main.rand.NextBool(5))
-                            target.AddBuff(ModContent.BuffType<FusedBuff>(), 1800);
-                    }
-                    break;
-
                 case ProjectileID.ShadowBeamHostile:
                     target.AddBuff(ModContent.BuffType<RottingBuff>(), 1800);
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);

@@ -61,7 +61,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity.X = -Projectile.oldVelocity.X / 3;
                 Projectile.velocity.Y = -Projectile.oldVelocity.Y;
-                Projectile.ai[0] = 20; //start gravity
             }
         }
 

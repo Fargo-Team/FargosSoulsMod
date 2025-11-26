@@ -87,8 +87,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             {
                 if (AngryBones.HellBone.Contains((int)Projectile.localAI[0]))
                 {
-                    Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), Projectile.damage, 10);
-                    proj.scale = 2;
+                    Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ProjectileID.InfernoHostileBlast, Projectile.damage, 10);
+                    proj.timeLeft = 30;
                     NetMessage.SendData(MessageID.SyncProjectile, number: proj.whoAmI);
                 }
                 if (AngryBones.RustBone.Contains((int)Projectile.localAI[0]))

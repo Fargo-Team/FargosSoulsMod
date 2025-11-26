@@ -160,20 +160,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEcl
                 Projectile.alpha = 0;
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            for (int i = 0; i < 30; i++)
-            {
-                int debuff = Main.rand.Next(FargowiltasSouls.DebuffIDs);
-                if (!target.buffImmune[debuff] && !Main.buffNoTimeDisplay[debuff])
-                {
-                    target.AddBuff(debuff, 240);
-                    if (target.HasBuff(debuff))
-                        break;
-                }
-            }
-        }
-
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;

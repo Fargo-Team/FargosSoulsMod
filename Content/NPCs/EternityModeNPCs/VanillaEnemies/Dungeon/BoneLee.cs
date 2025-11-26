@@ -1,7 +1,12 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
@@ -14,6 +19,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             DashTimer = -300;
             base.OnFirstTick(npc);
+        }
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Asset<Texture2D> shine = TextureAssets.Extra[ExtrasID.ThePerfectGlow];
+            int telegraphTime = 30;
+            int telegraphGap = 20;
+
+            float x = 0;
+            float size = 0;
+            if (DashTimer < -telegraphGap && DashTimer > -telegraphTime-telegraphGap) x = 1 - (-DashTimer / (float)telegraphTime);
+            else if (DashTimer > telegraphGap && DashTimer < telegraphGap+telegraphTime) x = 1 - (DashTimer / (float)telegraphTime);
+            float xremapenter = (1 / 0.7f) * x;
+            float xremapexit = (x - 0.7f) * (1 / 0.3f);
+            if (x < 0.7f) size = MathHelper.Lerp(0, 0.8f, xremapenter*xremapenter);
+            if (x > 0.7f) size = MathHelper.Lerp(0.8f, 0, xremapexit * xremapexit);
+            if (x != 0)
+            {
+                spriteBatch.Draw(shine.Value, npc.Top + new Vector2(4 * npc.spriteDirection, 8) - Main.screenPosition, null, Color.Red * 0.8f, MathHelper.ToRadians(25), shine.Size() / 2, new Vector2(size*0.5f, size), SpriteEffects.None, 1);
+            }
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -38,6 +62,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     }
                     npc.velocity = npc.DirectionTo(target.Center)*18;
                     DashTimer = 300;
+                }
+                if (DashTimer == 30 || DashTimer == -30)
+                {
+                    SoundEngine.PlaySound(SoundID.MaxMana with { Volume = 0.3f }, npc.Center);
                 }
                 if (DashTimer > 260)
                 {

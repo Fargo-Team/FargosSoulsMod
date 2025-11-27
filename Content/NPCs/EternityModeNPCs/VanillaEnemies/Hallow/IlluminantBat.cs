@@ -66,10 +66,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                                 if (i != 0)
                                 {
                                     Main.npc[bat].damage = (int)Math.Round(npc.damage / 1.5);
-                                    Main.npc[bat].lifeMax /= 5;
-                                    Main.npc[bat].knockBackResist *= 2;
+                                    Main.npc[bat].lifeMax = Main.npc[bat].life = 1;
+                                    Main.npc[bat].defense = 0;
                                     Main.npc[bat].lavaImmune = true;
                                     Main.npc[bat].noTileCollide = true;
+                                    Main.npc[bat].alpha = 255;
+                                    Main.npc[bat].ShowNameOnHover = false;
                                     Main.npc[bat].GetGlobalNPC<IlluminantBat>().IsFakeBat = true;
                                 }
                                 else
@@ -107,18 +109,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                     npc.netUpdate = true;
                     NetSync(npc);
                 }
-
-                npc.position -= npc.velocity * 0.3f; //slower
-                npc.alpha = 255; //trail only
-
-                if (npc.life > npc.lifeMax)
-                    npc.life = npc.lifeMax;
+                for (int i = 0; i < NPC.maxBuffs; i++)
+                {
+                    if (Main.debuff[npc.buffType[i]])
+                        npc.DelBuff(i);
+                }
+                npc.position -= npc.velocity * 0.3f;
             }
             else if (npc.GetLifePercent() <= 0.5f && npc.FargoSouls().CanHordeSplit && NPC.CountNPCS(NPCID.IlluminantBat) < 10)
-            {
                 State = 1;
-            }
-
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

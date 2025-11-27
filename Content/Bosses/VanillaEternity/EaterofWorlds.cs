@@ -38,9 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail);
 
-        int MassDefenseTimer;
-        bool UseMassDefense;
-
         // when segments become head, these variables exist to make them retain their velocity
         static Dictionary<int, int> oldType = []; // indexed by whoami, since the npc loses this instance when it becomes head
         static Dictionary<int, Vector2> oldVelocity = [];
@@ -82,37 +79,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             oldVelocity[npc.whoAmI] = npc.Center - oldPos;
             oldPos = npc.Center;
 
-            if (--MassDefenseTimer < 0)
-            {
-                MassDefenseTimer = 15;
-
-                //only apply to head and the segment immediately before it
-                if (npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody && FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.EaterofWorldsHead) != null)
-                {
-                    npc.defense = npc.defDefense;
-                    UseMassDefense = false;
-
-                    int totalCount = Main.npc.Count(n => n.active && (n.type == NPCID.EaterofWorldsBody || n.type == NPCID.EaterofWorldsHead || n.type == NPCID.EaterofWorldsTail));
-                    int headCount = NPC.CountNPCS(NPCID.EaterofWorldsHead);
-                    if (totalCount > 12 && headCount < totalCount / 5 + 1)
-                    {
-                        UseMassDefense = true;
-                        npc.defense += 2;
-
-                        if (npc.life < npc.lifeMax / 2)
-                            npc.life += 1;
-                    }
-                }
-            }
-
             return base.SafePreAI(npc);
         }
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
         {
-            if (UseMassDefense)
-                // TODO: maybe use defense for this?
-                modifiers.FinalDamage *= 0.8f;
 
             base.ModifyIncomingHit(npc, ref modifiers);
         }
@@ -139,11 +110,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return;
             npc.lifeRegen /= 2;
             damage /= 2;
-            if (UseMassDefense)
-            {
-                damage /= 2;
-                npc.lifeRegen /= 2;
-            }
         }
 
         public override void SafeModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
@@ -515,8 +481,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (Timer == prepTime + upTime)
             {
-                int projCount = WorldSavingSystem.MasochistModeReal ? 20 : 16;
+                int projCount = WorldSavingSystem.MasochistModeReal ? 16 : 12;
                 projCount /= HeadCount;
+                if (projCount < 1)
+                    projCount = 1;
                 SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -917,7 +885,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Movement(target, speed, 0.4f, 1f, turn);
 
                     //AttackTimer++;
-                    int x = WorldSavingSystem.MasochistModeReal ? 9 : 12;
+                    int x = WorldSavingSystem.MasochistModeReal ? 10 : 14;
                     if (Timer >= dashEndlag)
                         x -= 4;
                     int freq = x + HeadCount * x;

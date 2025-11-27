@@ -45,6 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int WingFrameTimer;
         public int WingFrame;
+        public int EnrageTimer;
 
         private const float StompTravelTime = 60;
         private const float StompGravity = 1.6f;
@@ -85,6 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             binaryWriter.Write(WingFrameTimer);
             binaryWriter.Write(WingFrame);
             binaryWriter.Write(HopGravityTimer);
+            binaryWriter.Write(EnrageTimer);
 
             binaryWriter.Write(State);
             binaryWriter.Write(Timer);
@@ -108,6 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             WingFrameTimer = binaryReader.ReadInt32();
             WingFrame = binaryReader.ReadInt32();
             HopGravityTimer = binaryReader.ReadInt32();
+            EnrageTimer = binaryReader.ReadInt32();
 
             State = binaryReader.ReadSingle();
             Timer = binaryReader.ReadSingle();
@@ -183,6 +186,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float oldScale = NPC.scale;
             NPC.scale = MathHelper.Lerp(NPC.scale, desiredScale, 0.1f);
+
+            if ((!Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Target.Center, 1, 1) || NPC.Distance(Target.Center) > 1200))
+                EnrageTimer++;
+            else if (EnrageTimer > 0)
+                EnrageTimer -= 10;
+            else if (EnrageTimer < 0)
+                EnrageTimer = 0;
 
             if (NPC.scale != oldScale)
             {
@@ -1113,10 +1123,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public void CheckStompy()
         {
-            if (StompTimer < 0 && (!Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Target.Center, 1, 1) || NPC.Distance(Target.Center) > 1200))
+            if (StompTimer < 0 && EnrageTimer > 60 * 5)
             {
                 StompCounter = -3; // enrage
                 StompTimer = 0;
+                EnrageTimer = 0;
+                NPC.netUpdate = true;
             }
                 
             if (StompTimer >= 0)

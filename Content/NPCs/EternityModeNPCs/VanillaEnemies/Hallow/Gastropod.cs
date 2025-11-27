@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(BuffID.Slimed, 120);
-            target.AddBuff(ModContent.BuffType<FusedBuff>(), 1800);
+            //target.AddBuff(ModContent.BuffType<FusedBuff>(), 1800);
         }
 
         public override void OnKill(NPC npc)

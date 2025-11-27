@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity.Y = 16f;
 
             Projectile.ai[1]++;
-            int attackRate = forceEffect ? 45 : 60;
+            int attackRate = forceEffect ? 30 : 60;
 
             if (Projectile.ai[1] >= attackRate)
             {
@@ -98,9 +98,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     NPC n = Main.npc[target];
                     if (n.Alive() && n.Hostile())
                     {
+                        float speed = forceEffect ? 24 : 16;
                         Vector2 offset = -Vector2.UnitY * 55 * MathHelper.Clamp(Projectile.Distance(n.Center) / 720, 0, 1);
-                        Vector2 velocity = Vector2.Normalize(n.Center + offset - Projectile.Center) * 16;
-                        velocity.Y -= 2; //account for gravity
+                        Vector2 velocity = Vector2.Normalize(n.Center + offset - Projectile.Center) * speed;
+                        velocity.Y -= 32/speed; //account for gravity
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), 2, Projectile.owner);
                     }
                     Projectile.ai[1] = 0f;

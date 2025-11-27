@@ -61,7 +61,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.velocity.X = -Projectile.oldVelocity.X / 3;
                 Projectile.velocity.Y = -Projectile.oldVelocity.Y;
-                Projectile.ai[0] = 20; //start gravity
             }
         }
 
@@ -90,7 +89,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
                     SoundEngine.PlaySound(SoundID.Grass, Projectile.Center);
                     Vector2 offset = forceEffect ? (-40 * Vector2.UnitX) + (-113f * Vector2.UnitY) : (-31f * Vector2.UnitY);
-                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), Projectile.Center + offset, Vector2.Zero, ModContent.ProjectileType<PalmTreeSentry>(), 0, 0f, player.whoAmI, ai1: -30);
+                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), Projectile.Center + offset, Vector2.Zero, ModContent.ProjectileType<PalmTreeSentry>(), 0, 0f, player.whoAmI);
                 }
             }
         }

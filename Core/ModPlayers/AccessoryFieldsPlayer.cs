@@ -348,7 +348,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Unstable;
         private int unstableCD;
         public bool Fused;
-        public int FusedStandStillTime;
+        public bool FusedSpawnedBomb;
         public bool Shadowflame;
         public bool Daybroken;
         public bool Oiled;

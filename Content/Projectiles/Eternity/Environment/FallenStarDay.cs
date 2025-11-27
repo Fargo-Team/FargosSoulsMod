@@ -119,12 +119,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             }
         }
 
-        public override void PostDraw(Color lightColor)
+        public override bool PreDraw(ref Color lightColor)
         {
             Texture2D value20 = TextureAssets.Projectile[Projectile.type].Value;
             Rectangle rectangle6 = new Rectangle(0, 0, value20.Width, value20.Height);
             Vector2 origin9 = rectangle6.Size() / 2f;
-            Color alpha3 = Projectile.GetAlpha(lightColor);
+            Color alpha3 = Projectile.GetAlpha(Color.White);
             Texture2D value21 = TextureAssets.Extra[91].Value;
             Rectangle value22 = value21.Frame();
             Vector2 origin10 = new Vector2(value22.Width / 2f, 10f);
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 Main.EntitySpriteDraw(value21, vector36 - Main.screenPosition + vector34, value22, color45 * num193, Projectile.velocity.ToRotation() + (float)Math.PI / 2f, origin10, 0.3f + num192 * 0.5f, SpriteEffects.None);
             }
             Main.EntitySpriteDraw(value20, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle6, alpha3, Projectile.rotation, origin9, Projectile.scale + 0.1f, SpriteEffects.None);
-            return;
+            return false;
         }
     }
 }

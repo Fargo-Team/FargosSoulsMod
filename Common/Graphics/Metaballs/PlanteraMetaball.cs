@@ -1,0 +1,94 @@
+﻿using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Common.Graphics.Metaballs
+{
+    public class PlanteraMetaball : MetaballType
+    {
+        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.AlphaBloom";
+
+        public override bool ShouldRender => ActiveParticleCount >= 1;
+
+        public override Color EdgeColor => Color.DeepSkyBlue;
+
+        public override Func<Texture2D>[] LayerTextures => new Func<Texture2D>[]
+        {
+        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/DarkBluePixel").Value
+        };
+
+        public override bool LayerIsFixedToScreen(int layerIndex) => true;
+
+        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
+        public override bool DrawnManually => true;
+        public override void Load()
+        {
+            On_Main.DrawProjectiles += DrawMetaballs;
+            base.Load();
+        }
+
+        private static void DrawMetaballs(On_Main.orig_DrawProjectiles orig, Main self)
+        {
+            PlanteraMetaball metaball = ModContent.GetInstance<PlanteraMetaball>();
+            if (metaball.ShouldRender)
+            {
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                metaball.RenderLayerWithShader();
+                Main.spriteBatch.End();
+            }
+
+            orig(self);
+        }
+        public override void UpdateParticle(MetaballInstance particle)
+        {
+            particle.Velocity *= 0.99f;
+            particle.Size *= 0.955f;
+        }
+    }
+
+    public class PlanteraMetaballPink : MetaballType
+    {
+        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.AlphaBloom";
+
+        public override bool ShouldRender => ActiveParticleCount >= 1;
+
+        public override Color EdgeColor => Color.HotPink;
+
+        public override Func<Texture2D>[] LayerTextures => new Func<Texture2D>[]
+        {
+        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/DarkPinkPixel").Value
+        };
+
+        public override bool LayerIsFixedToScreen(int layerIndex) => true;
+
+        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
+        public override bool DrawnManually => true;
+        public override void Load()
+        {
+            On_Main.DrawProjectiles += DrawMetaballs;
+            base.Load();
+        }
+
+        private static void DrawMetaballs(On_Main.orig_DrawProjectiles orig, Main self)
+        {
+            var metaball = ModContent.GetInstance<PlanteraMetaballPink>();
+            if (metaball.ShouldRender)
+            {
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                metaball.RenderLayerWithShader();
+                Main.spriteBatch.End();
+            }
+
+            orig(self);
+        }
+        public override void UpdateParticle(MetaballInstance particle)
+        {
+            particle.Velocity *= 0.99f;
+            particle.Size *= 0.955f;
+        }
+    }
+}

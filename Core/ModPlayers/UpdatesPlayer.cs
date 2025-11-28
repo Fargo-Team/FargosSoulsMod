@@ -561,7 +561,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             //placed here so it runs after our modded dots
-            if (WorldSavingSystem.EternityMode && !WorldSavingSystem.MasochistModeReal)
+            if (WorldSavingSystem.EternityMode)
             {
                 //silently make it much harder to die to DOT debuffs
                 if (Player.lifeRegen < 0 && Player.statLife < 10)
@@ -583,7 +583,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (MoonChalice || MasochistHeart) // remove regular minion toggle once galactic toggle is available
+            if (MasochistHeart) // remove regular minion toggle once galactic toggle is available
                 Toggler_MinionsDisabled = false;
 
             if (GalacticMinionsDeactivated)

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+﻿using System.Linq;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
@@ -28,15 +29,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (npc.velocity.Y == 0)
                     Timer++;
 
-                if (Timer % 10 == 0 && Timer != 0) SoundEngine.PlaySound(SoundID.Zombie55 with {Volume = 1.5f, Pitch = MathHelper.Lerp(0, 1, (float)(Timer/30))}, npc.Center);
+                if (Timer % 10 == 0 && Timer != 0) 
+                    SoundEngine.PlaySound(SoundID.Zombie55 with {Pitch = MathHelper.Lerp(0, 1, Timer/15f)}, npc.Center);
                 if (Timer > 0)
                 {
                     //rapid flashing
-                    if (Timer % 10 > 5)
-                        npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.25f, 0.2f);
+                    if (Timer % 5 > 2.5f) npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.25f, 0.2f);
                     else npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.75f, 0.2f);;
 
-                    if (Timer == 60)
+                    if (Timer >= 30)
                     {
                         npc.life = 0;
                         npc.dontTakeDamage = false;
@@ -59,13 +60,35 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void OnKill(NPC npc)
         {
-            if (FargoSoulsUtil.HostCheck)
+            foreach (Player p in Main.player.Where(p => p.Alive() && p.Distance(npc.Center) < 180))
             {
-                int p = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ProjectileID.DD2OgreSpit, 0, 1f);
-                if (p.IsWithinBounds(Main.maxProjectiles))
+                p.AddBuff(BuffID.OgreSpit, 900);
+            }
+
+            for (int i = 0; i < 120; i++)
+            {
+                Vector2 pos = npc.Center + Main.rand.NextVector2Circular(200, 200);
+                Dust c = Dust.NewDustPerfect(pos, DustID.ToxicBubble, Alpha: 100, Scale: Main.rand.NextFloat(1.2f, 2f));
+                c.velocity *= 3f;
+                c.noGravity = true;
+                c.fadeIn = -0.5f;
+            }
+
+            for (int i = 0; i < 30; i++)
+            {
+                Dust g = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.TintableDust, DustID.ToxicBubble), Alpha: 100);
+                g.scale = 0.8f + Main.rand.NextFloat() * 0.6f;
+                g.fadeIn = 0.5f;
+                Dust g2 = g;
+                g2.velocity *= 3f;
+                g.noLight = true;
+                if (g.velocity.Y > 0f)
                 {
-                    Main.projectile[p].timeLeft = 0; //insta ooze explosion
+                    g2 = g;
+                    g2.velocity *= -0.5f;
                 }
+                if (g.type == 4)
+                    g.color = new Color(80, 170, 40, 120);
             }
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

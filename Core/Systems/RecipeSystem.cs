@@ -295,6 +295,9 @@ namespace FargowiltasSouls.Core.Systems
                 ItemID.AmethystStaff, ItemID.TopazStaff, ItemID.SapphireStaff, ItemID.EmeraldStaff, 
                 ItemID.RubyStaff, ItemID.DiamondStaff, ItemID.AmberStaff);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGemStaff", group);
+
+            group = new RecipeGroup(() => ItemXOrY(ItemID.FrogGear, ItemID.FrogWebbing), ItemID.FrogGear, ItemID.FrogWebbing);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:FrogGearOrWebbing", group);
         }
         public override void PostAddRecipes()
         {

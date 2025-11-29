@@ -46,6 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.Opacity = 0;
             Projectile.hide = true;
             CooldownSlot = ImmunityCooldownID.Bosses;
+            Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
         ref float Timer => ref Projectile.ai[0];
         ref float MutantID => ref Projectile.ai[1];

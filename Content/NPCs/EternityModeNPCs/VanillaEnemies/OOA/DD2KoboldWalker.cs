@@ -1,8 +1,11 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.Utilities;
 
@@ -29,35 +32,48 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             Counter = binaryReader.ReadInt32();
         }
 
-        public override void AI(NPC npc)
+        public override bool SafePreAI(NPC npc)
         {
             if (npc.dontTakeDamage && npc.life < npc.lifeMax)
             {
-                NPCUtils.TargetClosestOldOnesInvasion(npc);
+                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Torch, Scale: 4f);
+                d.velocity.Y -= 2f;
+
                 Counter++;
-                npc.position.X += 1.2f * npc.velocity.X;
-                if (Counter > 40)
-                    Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, Scale: 4f);
-                if (Counter > 90)
+                npc.velocity.X *= 0;
+                if (Counter > 30)
                 {
+                    npc.dontTakeDamage = false;
                     npc.ai[1] = 2;
+                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                    if (FargoSoulsUtil.HostCheck)
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<DD2KoboldDeathExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.9f), 0f);
                     npc.HitEffect();
                 }
+                return false;
             }
 
-            base.AI(npc);
+            return base.SafePreAI(npc);
         }
 
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
             if (Counter == 0 && npc.life - hit.Damage < 0 && !npc.dontTakeDamage)
             {
+                SoundEngine.PlaySound(SoundID.DD2_KoboldIgnite, npc.Center);
                 hit.Null();
                 npc.life = 10;
                 npc.dontTakeDamage = true;
                 npc.ai[0] = 39;
+                npc.netUpdate = true;
+                return;
             }
             base.HitEffect(npc, hit);
+        }
+
+        public override void OnKill(NPC npc)
+        {
+            base.OnKill(npc);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

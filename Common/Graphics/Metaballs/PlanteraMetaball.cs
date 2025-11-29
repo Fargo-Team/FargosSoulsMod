@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 {
     public class PlanteraMetaball : MetaballType
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.AlphaBloom";
+        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
 
         public override bool ShouldRender => ActiveParticleCount >= 1;
 
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
     public class PlanteraMetaballPink : MetaballType
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.AlphaBloom";
+        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
 
         public override bool ShouldRender => ActiveParticleCount >= 1;
 

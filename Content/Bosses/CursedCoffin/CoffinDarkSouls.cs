@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -82,6 +84,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Projectile.Animate(6);
 
+            var metaball = ModContent.GetInstance<CoffinMetaball>();
+            Vector2 pos = Projectile.Center;
+            pos += Main.rand.NextVector2Circular(Projectile.width / 5, Projectile.width / 5);
+            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 2;
+            metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * Projectile.velocity * 0.35f, Projectile.width * 0.8f, extraInfo1: -0.04f);
+
             if (Projectile.ai[1] != 0)
                 Projectile.velocity.Y += Projectile.ai[1]; //ai1 is Y-acceleration
 
@@ -127,6 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            /*
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
@@ -150,8 +159,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
             Main.spriteBatch.ResetToDefault();
+            */
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             return false;
 

@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 
                 if (TimeUntilFall % 7 == 0)
                 {
-                    Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SandstormInABottle, 0, Main.rand.NextFloat(2, 4), Scale: Main.rand.NextFloat(0.7f, 1.5f));
+                    Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SandstormInABottle, 0, Main.rand.NextFloat(2, 7), Scale: Main.rand.NextFloat(1f, 2f));
                 }
             }
             else if (TimeUntilFall == 0)

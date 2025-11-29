@@ -69,7 +69,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool IsVenomEnraged;
         public bool InPhase2;
         public bool EnteredPhase2;
-        public bool EnteredPhase3;
 
         public bool DroppedSummon;
 
@@ -94,7 +93,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bitWriter.WriteBit(IsVenomEnraged);
             bitWriter.WriteBit(InPhase2);
             bitWriter.WriteBit(EnteredPhase2);
-            bitWriter.WriteBit(EnteredPhase3);
 
             binaryWriter.Write(DashTimer);
             binaryWriter.Write(Dashing);
@@ -115,7 +113,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             IsVenomEnraged = bitReader.ReadBit();
             InPhase2 = bitReader.ReadBit();
             EnteredPhase2 = bitReader.ReadBit();
-            EnteredPhase3 = bitReader.ReadBit();
 
             DashTimer = binaryReader.ReadInt32();
             Dashing = binaryReader.ReadBoolean();
@@ -123,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.7f);
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 2f);
 
             if (WorldSavingSystem.SwarmActive)
                 npc.lifeMax /= 3;
@@ -135,7 +132,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             IsVenomEnraged = false;
 
-            if (!EnteredPhase3 && (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3000))
+            if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3000)
             {
                 npc.velocity.Y++;
                 npc.TargetClosest(false);
@@ -151,455 +148,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             const float innerRingDistance = 130f;
             const int delayForRingToss = 360 + 120;
 
-            #region Phase 3
-            if (!EnteredPhase3 && npc.GetLifePercent() < 0.25f)
-            {
-                EnteredPhase3 = true;
-                SoundEngine.PlaySound(SoundID.Zombie21, npc.Center);
-
-
-                npc.localAI[1] = 0;
-                // these are unused but safeguarding anyway
-                npc.ai[0] = 0;
-                npc.ai[1] = 0;
-                npc.ai[2] = 0;
-                npc.ai[3] = 0;
-
-                FargoSoulsUtil.ClearHostileProjectiles(2, npc.whoAmI);
-                foreach (NPC n in Main.npc.Where(n => n.TypeAlive<CrystalLeaf>() && n.ai[0] == npc.whoAmI)) // delete crystal ring
-                {
-                    n.life = 0;
-                    n.HitEffect();
-                    n.checkDead();
-                    n.active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n.whoAmI);
-                }
-
-                const int halfAmt = 20;
-                for (int i = -halfAmt; i <= halfAmt; i++)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        int type = Main.rand.NextFromList(ModContent.ProjectileType<PlanteraManEater>(), ModContent.ProjectileType<PlanteraSnatcher>(), ModContent.ProjectileType<PlanteraTrapper>());
-                        float offset = Main.rand.NextFloat(MathHelper.Pi / halfAmt);
-                        Vector2 dir = Vector2.UnitY.RotatedBy(offset + MathHelper.Pi * ((float)i / halfAmt));
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir * 1500, -dir * 6,
-                            type, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, dir.ToRotation());
-                    }
-                }
-                //int ritual1 = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero,
-                //ModContent.ProjectileType<PlanteraRitual>(), 0, 0f, Main.myPlayer, npc.lifeMax, npc.whoAmI);
-            }
-            if (EnteredPhase3)
-            {
-
-                ref float timer = ref npc.ai[0];
-                ref float state = ref npc.ai[1];
-                ref float movementTimer = ref npc.ai[2];
-                ref float ai3 = ref npc.ai[3];
-
-
-                //Targeting
-                if (!player.active || player.dead || player.ghost || npc.Distance(player.Center) > 3000)
-                {
-                    npc.TargetClosest(false);
-                    player = Main.player[npc.target];
-                    if (!player.active || player.dead || player.ghost || npc.Distance(player.Center) > 3000)
-                    {
-                        if (npc.timeLeft > 60)
-                            npc.timeLeft = 60;
-                        npc.velocity.Y -= 0.4f;
-                        return false;
-                    }
-                }
-                else
-                {
-                    if (npc.timeLeft < 60)
-                        npc.timeLeft = 60;
-                }
-
-                if (FargoSoulsUtil.HostCheck && !Main.npc.Any(n => n.active && n.type == ModContent.NPCType<CrystalLeaf>() && n.ai[0] == npc.whoAmI && n.ai[1] == innerRingDistance))
-                {
-                    const int max = 5;
-                    float rotation = 2f * (float)Math.PI / max;
-                    for (int i = 0; i < max; i++)
-                    {
-                        Vector2 spawnPos = npc.Center + new Vector2(innerRingDistance, 0f).RotatedBy(rotation * i);
-                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 0, rotation * i);
-                    }
-                }
-
-                EnsureInnerRingSpawned();
-
-                npc.rotation = npc.SafeDirectionTo(player.Center).ToRotation() + MathHelper.PiOver2;
-
-                #region Movement
-                void Movement(Vector2 target, float speedMultiplier = 1f)
-                {
-                    float accel = 0.4f * speedMultiplier;
-                    float decel = 0.7f * speedMultiplier;
-                    float resistance = npc.velocity.Length() * accel / (35f * speedMultiplier);
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, target, npc.velocity, accel - resistance, decel + resistance);
-                }
-
-                if (state == 0) // Phase transition movement
-                {
-                    Vector2 playerToNPC = (npc.Center - player.Center);
-                    float distX;
-                    if (Math.Sign(playerToNPC.Y) > -10)
-                        distX = Utils.Clamp(Math.Abs(playerToNPC.X), 300, 500) * Math.Sign(playerToNPC.X);
-                    else
-                        distX = 0;
-                    float targetX = player.Center.X + Math.Sign(playerToNPC.X) * distX;
-                    float distY = 50;
-                    float targetY = player.Center.Y - distY;
-                    Vector2 targetPos = Vector2.UnitX * targetX + Vector2.UnitY * targetY;
-
-
-                    Vector2 offset = player.DirectionTo(npc.Center) * 400f;
-                    MovementAvoidWalls(player.Center + offset, speedMultiplier: 0.5f);
-
-                    if (timer == 50)
-                        Vineburst();
-                    if (timer >= 46)
-                        npc.velocity *= 0.8f;
-
-                    if (timer > 140)
-                    {
-                        timer = 0;
-                        state = 1;
-                        npc.TargetClosest(false);
-                    }
-                }
-                else
-                {
-                    movementTimer++;
-                }
-
-                bool MovementAvoidWalls(Vector2 target, int depth = 0, int direction = 0, float speedMultiplier = 1f)
-                {
-                    Vector2 dir = target.DirectionTo(npc.Center);
-                    float distance = target.Distance(npc.Center);
-                    int parts = 12;
-
-                    for (int i = 0; i < parts; i++)
-                    {
-                        if (i > parts / 2) // too close, try a different direction, up to 5 times
-                        {
-                            if (depth > 5)
-                            {
-                                break;
-                            }
-                            if (direction != 1 && !MovementAvoidWalls(target + dir.RotatedBy(MathHelper.PiOver2 * 0.2f) * distance, depth + 1, -1))
-                                if (direction != -1 && !MovementAvoidWalls(target + dir.RotatedBy(-MathHelper.PiOver2 * 0.2f) * distance, depth + 1, 1))
-                                    if (direction == 0)
-                                        Movement(target, speedMultiplier); // give up
-                            break;
-                        }
-                        Vector2 pos = target + dir * i * (distance / parts);
-                        if (Collision.SolidTiles(pos - npc.Size / 2, npc.width, npc.height))
-                            continue;
-                        // succeeded
-                        Movement(pos, speedMultiplier);
-                        break;
-                    }
-                    return true;
-                }
-
-                void Vineburst()
-                {
-                    SoundEngine.PlaySound(VineGrowth with { Volume = 3 }, npc.Center);
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = -2; i <= 2; i++)
-                        {
-                            if (i == 0)
-                                continue;
-                            Vector2 dir = npc.DirectionTo(player.Center);
-                            dir = dir.RotatedBy(MathHelper.PiOver2 * 1.2f * MathF.Sign(i));
-                            dir = dir.RotatedBy(MathHelper.PiOver2 * 0.3f * i);
-
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 14,
-                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                        }
-                    }
-                }
-                #endregion
-
-                #region Attacks
-                switch (state) // ATTACKS
-                {
-                    case 1: // crystal madness
-                        {
-                            ref float shotTimer = ref npc.localAI[1];
-
-                            Vector2 offset = player.DirectionTo(npc.Center) * 400f;
-                            if (!Main.projectile.Any(p => p.TypeAlive<PlanteraSpikevine>() && p.ai[0] < 60))
-                            {
-                                if (timer < 60 * 6)
-                                    MovementAvoidWalls(player.Center + offset, speedMultiplier: 0.3f);
-                                else
-                                    MovementAvoidWalls(player.Center + offset.RotateTowards((-Vector2.UnitY).ToRotation(), 0.1f), speedMultiplier: 0.2f);
-                            }
-                            else
-                                npc.velocity *= 0.6f;
-
-                            float attackDuration = LumUtils.SecondsToFrames(9);
-
-                            float startMult = WorldSavingSystem.MasochistModeReal ? 2 : 3;
-                            float progress = MathHelper.Clamp((timer * 2f) / attackDuration, 0, 1);
-                            int shotTime = (int)(17f * MathHelper.Lerp(startMult, 1f, progress));
-                            shotTimer++;
-                            if (shotTimer >= shotTime && timer > 0 && timer < 60 * 6)
-                            {
-                                shotTimer = 0;
-                                foreach (NPC leaf in Main.npc.Where(n => n.active && n.type == ModContent.NPCType<CrystalLeaf>() && n.ai[0] == npc.whoAmI && n.ai[1] == innerRingDistance))
-                                {
-                                    SoundEngine.PlaySound(SoundID.Grass, leaf.Center);
-                                    if (FargoSoulsUtil.HostCheck)
-                                    {
-                                        Vector2 dir = npc.SafeDirectionTo(leaf.Center);
-                                        Projectile.NewProjectile(Entity.InheritSource(leaf), leaf.Center, 7f * dir, ModContent.ProjectileType<CrystalLeafShot>(),
-                                            FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai0: npc.whoAmI);
-                                    }
-                                }
-                            }
-
-                            if (WorldSavingSystem.MasochistModeReal && timer == 60 * 3f)
-                                Vineburst();
-
-                            if (timer == 60 * 6) // redirect
-                            {
-                                SoundEngine.PlaySound(SoundID.Zombie21 with { Pitch = -0.3f }, npc.Center);
-                                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-                                Color color = recolor ? Color.DeepSkyBlue : Color.LimeGreen;
-                                Color color2 = recolor ? Color.DarkBlue : Color.ForestGreen;
-                                Particle particle = new ExpandingBloomParticle(npc.Center, Vector2.Zero, color, Vector2.Zero, Vector2.One * 100f, 20, true, color2);
-                                particle.Spawn();
-
-                                foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == ModContent.ProjectileType<CrystalLeafShot>() && p.ai[0] == npc.whoAmI)) //my crystal leaves
-                                {
-                                    p.ai[1] = 1;
-                                    p.ai[2] = player.whoAmI;
-                                    p.netUpdate = true;
-                                }
-                            }
-                            if (timer >= attackDuration)
-                            {
-                                timer = 0;
-                                shotTimer = 0;
-                                state = 2;
-                                npc.TargetClosest(false);
-                                if (timer == 60 * 8 && WorldSavingSystem.MasochistModeReal)
-                                    Vineburst();
-                            }
-                        }
-                        break;
-                    case 2:  // teeth spread
-                        {
-                            ref float repeatCheck = ref npc.localAI[1];
-
-                            const int vineSpawnTime = 40;
-
-                            int shotStartTime = vineSpawnTime + (WorldSavingSystem.MasochistModeReal ? -20 : 20);
-                            float endTime = vineSpawnTime * (repeatCheck == 1 ? 5f : 4.5f);
-                            if (timer >= shotStartTime)
-                            {
-                                Vector2 offset = player.DirectionTo(npc.Center) * 400f;
-                                if (!Main.projectile.Any(p => p.TypeAlive<PlanteraSpikevine>() && p.ai[0] < 60))
-                                    MovementAvoidWalls(player.Center + offset, speedMultiplier: 0.26f);
-                                else
-                                    npc.velocity *= 0.6f;
-
-                                float midTime = MathHelper.Lerp(shotStartTime, endTime, 0.5f);
-                                if (WorldSavingSystem.MasochistModeReal)
-                                    midTime += 60;
-
-                                int freq = 4;
-                                if (!WorldSavingSystem.MasochistModeReal)
-                                    freq = 6;
-                                if (timer % freq == 0)
-                                {
-                                    SoundEngine.PlaySound(SoundID.NPCDeath13, npc.Center);
-                                    if (FargoSoulsUtil.HostCheck)
-                                    {
-                                        float maxSpread = MathHelper.PiOver2 * 0.73f;
-                                        float side = (repeatCheck != 0 ? -1 : 1);
-                                        float angle = npc.DirectionTo(player.Center).RotatedBy(MathF.Sin(side * timer * MathHelper.TwoPi / 57f) * maxSpread).ToRotation();
-
-                                        float speed = 1;
-                                        Vector2 dir = angle.ToRotationVector2();
-                                        int alt = Main.rand.NextFromList((int)PlanteraTooth.Alts.BigNormal, (int)(PlanteraTooth.Alts.BigAlt));
-                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir * npc.width / 2f, dir * speed,
-                                            ModContent.ProjectileType<PlanteraTooth>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 20, ai1: alt);
-                                    }
-                                }
-                                /* ceroba
-                                if (timer % 50 == 0)
-                                {
-                                    SoundEngine.PlaySound(SoundID.NPCDeath13, npc.Center);
-                                    if (FargoSoulsUtil.HostCheck)
-                                    {
-                                        float spreadAngle = WorldSavingSystem.MasochistModeReal ? 0.18f : 0.27f;
-                                        int spreadAmount = WorldSavingSystem.MasochistModeReal ? 3 : 2;
-                                        for (int i = -spreadAmount; i <= spreadAmount; i++)
-                                        {
-                                            float angle = npc.SafeDirectionTo(player.Center).ToRotation();
-                                            float speed = 1;
-                                            angle += i * MathHelper.PiOver2 * spreadAngle;
-                                            Vector2 dir = angle.ToRotationVector2();
-                                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir * npc.width / 2f, dir * speed,
-                                                ModContent.ProjectileType<PlanteraTooth>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 4, ai1: (int)PlanteraTooth.Alts.Small);
-                                        }
-                                        for (int i = -spreadAmount; i <= spreadAmount + 1; i++)
-                                        {
-                                            float x = i - 0.5f;
-                                            float angle = npc.SafeDirectionTo(player.Center).ToRotation();
-                                            float speed = 2;
-                                            angle += x * MathHelper.PiOver2 * spreadAngle;
-                                            Vector2 dir = angle.ToRotationVector2();
-                                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir * npc.width / 2f, dir * speed,
-                                                ModContent.ProjectileType<PlanteraTooth>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 8);
-                                        }
-                                    }
-                                }
-                                */
-                            }
-
-                            if (timer < vineSpawnTime)
-                            {
-                                npc.velocity *= 0.96f;
-                                if (timer == 5)
-                                    Vineburst();
-                            }
-                            else
-                            {
-                                npc.velocity *= 0.96f;
-                                if (timer > endTime)
-                                {
-                                    timer = 0;
-                                    if (repeatCheck == 0)
-                                    {
-                                        repeatCheck = 1;
-                                    }
-                                    else
-                                    {
-                                        repeatCheck = 0;
-                                        timer = -90;
-                                        state = 3;
-                                        npc.TargetClosest(false);
-                                    }
-                                }
-                            }
-
-                        }
-                        break;
-                    case 3: // cone shots
-                        {
-                            const int vineSpawnTime = 100;
-
-                            if (timer < vineSpawnTime)
-                            {
-
-                                float vineProgress = timer / vineSpawnTime;
-
-                                if (timer < vineSpawnTime * 0.7f)
-                                {
-                                    Vector2 offset = player.DirectionTo(npc.Center) * 450f;
-                                    //if (offset.Y > 0)
-                                    //    MovementAvoidWalls(player.Center + offset.RotateTowards(Vector2.UnitY.ToRotation(), 0.1f));
-                                    //else
-                                    float speed = 0.05f;
-                                    if (timer < 0)
-                                        speed /= 8;
-                                    MovementAvoidWalls(player.Center + offset.RotateTowards((-Vector2.UnitY).ToRotation(), speed));
-                                }
-                                else
-                                    npc.velocity *= 0.96f;
-
-                                for (int i = -1; i <= 1; i += 2)
-                                {
-                                    float attackAngle = Vector2.Lerp(-Vector2.UnitY.RotatedBy(-i * MathHelper.PiOver2 * 0.1f), Vector2.UnitY.RotatedBy(i * MathHelper.PiOver2 * 0.3f), vineProgress).ToRotation();
-
-
-                                    const int freq = 5;
-                                    if (timer % freq == freq - 1)
-                                    {
-                                        if (FargoSoulsUtil.HostCheck)
-                                        {
-                                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, attackAngle.ToRotationVector2().RotatedByRandom(MathHelper.PiOver4) * 24,
-                                                ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle);
-                                        }
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                //WallHugMovement(true, 1, 1);
-                                npc.velocity *= 0.96f;
-                                /*
-                                if (timer % 200 == 0)
-                                {
-                                    float attackAngle = npc.SafeDirectionTo(player.Center).ToRotation();
-                                    if (FargoSoulsUtil.HostCheck)
-                                    {
-                                        int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, attackAngle.ToRotationVector2().RotatedByRandom(MathHelper.PiOver4) * 24,
-                                            ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle);
-                                        if (p.IsWithinBounds(Main.maxProjectiles))
-                                        {
-                                            Main.projectile[p].extraUpdates += 1;
-                                        }
-                                    }
-                                }
-                                */
-                                int freq = WorldSavingSystem.MasochistModeReal ? 9 : 14;
-                                if (timer % freq == 0 && (timer > vineSpawnTime || WorldSavingSystem.MasochistModeReal) && timer < vineSpawnTime * 3.33f)
-                                {
-                                    if (timer % (freq * 4) <= freq * 2)
-                                    {
-                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.SafeDirectionTo(player.Center),
-                                            ModContent.ProjectileType<PlanteraMushroomThing>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                                    }
-                                }
-                                const int endTime = 550;
-                                if (timer == endTime - 110)
-                                    Vineburst();
-                                if (timer == endTime - 60) // kill and instantly respawn ring, 1 second before attack1 starts
-                                {
-                                    for (int i = 0; i < Main.maxNPCs; i++)
-                                    {
-                                        if (Main.npc[i].TypeAlive<CrystalLeaf>() && Main.npc[i].ai[0] == npc.whoAmI)
-                                        {
-                                            Main.npc[i].StrikeInstantKill();
-                                        }
-                                    }
-
-
-                                }
-                                if (timer > endTime)
-                                {
-                                    timer = -90;
-                                    state = 1;
-                                    npc.TargetClosest(false);
-                                }
-                            }
-                        }
-                        break;
-                }
-                #endregion
-                if (npc.Center.Y < player.Center.Y)
-                {
-                    float maxClimbSpeed = MathHelper.Lerp(-6f, -3f, Math.Clamp(player.Center.Y - npc.Center.Y, 0, 1000f) / 1000f);
-                    if (npc.velocity.Y < maxClimbSpeed) // Cap climbing velocity
-                        npc.velocity.Y = MathHelper.Lerp(npc.velocity.Y, maxClimbSpeed, 0.2f);
-                }
-
-                timer++;
-                return false;
-            }
-            #endregion
-
             void EnsureInnerRingSpawned()
             {
                 if (FargoSoulsUtil.HostCheck && !Main.npc.Any(n => n.active && n.type == ModContent.NPCType<CrystalLeaf>() && n.ai[0] == npc.whoAmI && n.ai[1] == innerRingDistance))
@@ -610,6 +158,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Vector2 spawnPos = npc.Center + new Vector2(innerRingDistance, 0f).RotatedBy(rotation * i);
                         FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 0, rotation * i);
+                    }
+                }
+            }
+
+            void Vineburst()
+            {
+                SoundEngine.PlaySound(VineGrowth with { Volume = 3 }, npc.Center);
+                int areas = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    for (int i = 0; i < areas; i++)
+                    {
+                        Vector2 dir = npc.DirectionTo(player.Center).RotatedBy(MathF.Tau * i / areas);
+
+                        int j = Main.rand.NextBool() ? 1 : -1;
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 12,
+                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: npc.whoAmI, ai2: j);
                     }
                 }
             }
@@ -709,6 +274,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (!InPhase2) // redirect attack
             {
+                if (RingTossTimer == 120 && CrystalRedirectTimer == 1)
+                {
+                    Vineburst();
+                }
+                if (LumUtils.AnyProjectiles(ModContent.ProjectileType<PlanteraSpikevine>()))
+                {
+                    npc.velocity *= 0f;
+                }
                 if (RingTossTimer == 360 + 60)
                 {
                     if (CrystalRedirectTimer >= 2) // every 3 throws, redirect instead of throwing
@@ -966,25 +539,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            if (EnteredPhase3)
-            {
-                Vector2 drawPos = npc.Center - screenPos;
-
-                Color glowColor = recolor ? Color.Blue : Color.Green;
-                for (int j = 0; j < 12; j++)
-                {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 1f;
-
-                    spriteBatch.Draw(TextureAssets.Npc[npc.type].Value, drawPos + afterimageOffset, npc.frame, glowColor, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0f);
-                }
-            }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public static float DR(NPC npc) =>
-            npc.GetLifePercent() < 0.25f ? 0.55f // phase 3
-            : npc.GetLifePercent() < 0.5f ? 0.3f // phase 2
-            : -0.1f; // phase 1
+            npc.GetLifePercent() < 0.5f ? 0.2f // phase 2
+            : 0f; // phase 1
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
         {
             modifiers.FinalDamage *= 1 - DR(npc);

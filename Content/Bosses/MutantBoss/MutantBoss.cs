@@ -3503,7 +3503,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 int areas = 6;
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    for (int i = 0; i <= areas; i++)
+                    for (int i = 0; i < areas; i++)
                     {
                         Vector2 dir = NPC.DirectionTo(player.Center).RotatedBy(MathF.Tau * i / areas);
 

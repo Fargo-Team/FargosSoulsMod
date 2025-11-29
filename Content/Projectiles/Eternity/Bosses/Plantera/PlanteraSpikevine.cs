@@ -1,8 +1,11 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
@@ -44,7 +47,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.hide = true;
         }
         ref float Timer => ref Projectile.ai[0];
-        ref float Target => ref Projectile.ai[1];
+        ref float Flip => ref Projectile.ai[2];
+        ref float Distance => ref Projectile.localAI[0];
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             Vector2 position = Projectile.position;
@@ -94,27 +98,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         {
             if (Timer == 0)
             {
-                Target = Player.FindClosest(Projectile.Center, 0, 0);
+                //Target = Player.FindClosest(Projectile.Center, 0, 0);
                 Projectile.Opacity = 1;
-            }
-            int playerID = (int)Target;
-            if (!playerID.IsWithinBounds(Main.maxProjectiles))
-            {
-                Projectile.Kill();
-                return;
-            }
-            Player target = Main.player[playerID];
-            if (!target.Alive())
-            {
-                Projectile.Kill();
-                return;
             }
             if (Timer == 60)
                 SoundEngine.PlaySound(SoundID.Item63 with { Pitch = -1f, Volume = 10 }, Projectile.Center);
             if (Timer < 60)
             {
                 Projectile.velocity *= 0.97f;
-                Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 0.1f);
+                //Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 0.1f);
             }
             else if (Timer < 110)
             {
@@ -124,8 +116,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 if (Projectile.velocity.Length() > 40)
                     Projectile.velocity = dir * 40;
             }
+            float rotationModifier = 0.0005f * Flip;
+            Projectile.velocity = Projectile.velocity.RotatedBy(MathHelper.PiOver2 * rotationModifier);
 
-            if (Timer > 30)
+            if (Projectile.velocity != Vector2.Zero)
+            {
+                const float maxExpectedDistance = 1140;
+                const float numberOfUndulations = 5;
+
+                Vector2 waveAmplitude = 32f * Flip * Projectile.velocity.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2);
+
+                // need to undo the previous tick's undulation so that we're back along the original "line" of the real velocity
+                float oldUndulation = (float)System.Math.Sin(MathHelper.TwoPi * Distance / maxExpectedDistance * numberOfUndulations);
+                Projectile.position -= waveAmplitude * oldUndulation;
+
+                Distance += Projectile.velocity.Length();
+
+                float undulation = (float)System.Math.Sin(MathHelper.TwoPi * Distance / maxExpectedDistance * numberOfUndulations);
+                Projectile.position += waveAmplitude * undulation;
+            }
+
+            if (Timer > 300)
             {
                 TrailLength -= 4;
                 if (TrailLength <= 0)
@@ -144,12 +155,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 }
             }
             Timer++;
-            if (WorldSavingSystem.SwarmActive && Main.GameUpdateCount % 2 == 0)
-            {
-                Timer++;
-                if (Timer == 61)
-                    SoundEngine.PlaySound(SoundID.Item63 with { Pitch = -1f, Volume = 10 }, Projectile.Center);
-            }
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -168,6 +173,80 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             SoundEngine.PlaySound(SoundID.Item49, Projectile.Center);
             return false;
         }
+        public void RenderGlow()
+        {
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+
+            Vector2 position = Projectile.Center;
+            int index = 0;
+            Vector2 difference = Trail[index + 1] - Trail[index];
+            float lengthLeft = difference.Length();
+            string variant = recolor ? "" : "Vanilla";
+            Texture2D spikeTexture = ModContent.Request<Texture2D>(Texture + "End" + variant).Value;
+            Texture2D texture = ModContent.Request<Texture2D>(Texture + variant).Value;
+
+            int height = spikeTexture.Height;
+            Rectangle rectangle = new(0, 0, spikeTexture.Width, height);
+            Vector2 origin = rectangle.Size() / 2f;
+            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
+
+                Main.EntitySpriteDraw(spikeTexture, position + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(Color.White),
+                    (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
+            }
+
+            /*
+
+            for (int i = 0; i < TrailLength; i++)
+            {
+                float opacity = 1f;
+                int bound = 25;
+                if (Timer > 200 && i > TrailLength - bound)
+                    opacity *= 1 - ((i - (TrailLength - bound)) / bound);
+                position += difference.SafeNormalize(Vector2.Zero) * SpriteLength * Projectile.scale;
+                for (int j = 0; j < 1000; i++)
+                {
+                    lengthLeft -= SpriteLength * Projectile.scale;
+                    if (lengthLeft < 0)
+                    {
+                        index++;
+                        if (Trail[index + 1] != Vector2.Zero && Timer > index)
+                        {
+                            Vector2 dif = Trail[index + 1] - position;
+                            if (dif != Vector2.Zero)
+                            {
+                                difference = dif;
+                                lengthLeft = difference.Length();
+                            }
+                        }
+                        else
+                            return;
+
+                    }
+                    else
+                        break;
+                }
+
+                int frame = i % 4;
+                height = texture.Height / 4;
+                rectangle = new(0, height * frame, texture.Width, height);
+                origin = rectangle.Size() / 2f;
+
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
+
+
+                    Main.EntitySpriteDraw(texture, position + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(Color.White) * opacity,
+                        (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
+                }
+
+            }
+            */
+        }
         public override bool PreDraw(ref Color lightColor)
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -184,7 +263,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Rectangle rectangle = new(0, 0, spikeTexture.Width, height);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Color color = Lighting.GetColor(position.ToTileCoordinates());
+            Color color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.75f);
+
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            RenderGlow();
+            Main.spriteBatch.ResetToDefault();
+
+
             Main.EntitySpriteDraw(spikeTexture, position - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(color),
                 (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
 
@@ -221,7 +306,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 height = texture.Height / 4;
                 rectangle = new(0, height * frame, texture.Width, height);
                 origin = rectangle.Size() / 2f;
-                color = Lighting.GetColor(position.ToTileCoordinates());
+                color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.75f);
                 Main.EntitySpriteDraw(texture, position - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(color) * opacity,
                     (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
             }

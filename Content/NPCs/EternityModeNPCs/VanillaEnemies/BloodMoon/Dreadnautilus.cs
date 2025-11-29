@@ -433,7 +433,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             }
 
             Player target = Main.player[npc.target];
-            float speedmult = SpeedRng * (npc.FargoSouls().BloodDrinker ? 1.6f : 1);
+            float speedmult = SpeedRng * ((npc.FargoSouls().BloodDrinker && Timer < 90) ? 1.6f : 1);
             DelegateMethods.v3_1 = new Vector3(0.5f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
             if (Main.dayTime || npc.ai[2] == 1)
@@ -485,7 +485,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     {
                         int ydir = Math.Sign(npc.Center.Y - aimpos.Y);
                         if (Math.Abs(npc.velocity.Y) < Math.Abs(4 * speedmult * ydir))
-                            npc.velocity.Y -= 0.3f * speedmult * ydir;
+                            npc.velocity.Y -= 0.3f * speedmult * (npc.FargoSouls().BloodDrinker ? 1.3f : 1f) * ydir;
                     }
 
                     if (Timer == 10 && !Main.dedServ)
@@ -519,7 +519,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         {
                             npc.velocity.Y -= 2;
                             Vector2 vel = new(Main.rand.NextFloat(-1f, 1f) + npc.velocity.X / 6, Main.rand.NextFloat(8, 10));
-                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + npc.velocity, vel, ProjectileID.BloodNautilusShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + npc.velocity, vel, ProjectileID.BloodShot, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                             if (p.IsWithinBounds(Main.maxProjectiles))
                                 Main.projectile[p].tileCollide = true;
                         }

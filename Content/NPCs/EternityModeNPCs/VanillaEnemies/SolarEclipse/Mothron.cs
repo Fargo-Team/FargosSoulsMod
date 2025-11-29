@@ -107,8 +107,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Rabies, 3600);
-            target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+            //target.AddBuff(BuffID.Rabies, 3600);
+            //target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
         }
     }
 }

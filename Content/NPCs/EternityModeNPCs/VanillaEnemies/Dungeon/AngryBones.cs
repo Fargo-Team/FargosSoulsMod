@@ -60,19 +60,47 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override void OnFirstTick(NPC npc)
         {
             // Main.NewText(HeldProjectile);
+            int spear = ModContent.ProjectileType<BoneSpear>();
             List<int> weapons = [ModContent.ProjectileType<BoneSpear>(), ModContent.ProjectileType<BoneFlail>(), ModContent.ProjectileType<BoneShield>()];
+            Dictionary<int, int> weightedRandom = new();
+            weightedRandom.Add(ModContent.ProjectileType<BoneSpear>(), 20);
+            weightedRandom.Add(ModContent.ProjectileType<BoneFlail>(), 5);
+            weightedRandom.Add(ModContent.ProjectileType<BoneShield>(), 15);
+            weightedRandom.Add(0, 30);
+
+
             if (FargoSoulsUtil.HostCheck && HeldProjectile == -1)
             {
-                int weapon = Main.rand.NextFromList(weapons.ToArray());
-                HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
-                weapons.Remove(weapon);
+                int weapon = getRandomWeapon();
+                if (weapon != 0)
+                {
+                    HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
+                    weightedRandom.Remove(weapon);
+                }
                 if (WorldSavingSystem.MasochistModeReal)
                 {
-                    
-                    int weapon2 = Main.rand.NextFromList(weapons.ToArray());
+                    int weapon2 = getRandomWeapon();
                     MasoHeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon2, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
                 }
-
+            }
+            int getRandomWeapon()
+            {
+                //if theres a built in class to do this already im sorry i dont know it
+                int total = 0;
+                foreach (int value in weightedRandom.Values) total += value;
+                int selector = Main.rand.Next(0, total);
+                int tester = 0;
+                int type = 0;
+                foreach (KeyValuePair<int, int> pair in weightedRandom)
+                {
+                    tester += pair.Value;
+                    if (selector < tester)
+                    {
+                        type = pair.Key;
+                        break;
+                    }
+                }
+                return type;
             }
         }
 

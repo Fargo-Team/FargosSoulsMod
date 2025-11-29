@@ -1,11 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
+using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Eternity
@@ -23,26 +19,16 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         {
             player.FargoSouls().Fused = true;
 
-            if (player.buffTime[buffIndex] == 2)
+            if (FargoSoulsUtil.HostCheck && player.ownedProjectileCounts[ModContent.ProjectileType<FusedBomb>()] < 1 && !player.FargoSouls().FusedSpawnedBomb)
             {
-                player.immune = false;
-                player.immuneTime = 0;
-                int damage = (int)(Math.Max(player.statLife, player.statLifeMax) * 2.0 / 3.0);
-                // TODO: 1.4.4 porting: I have no idea what previous falses were
-                LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.Fused");
-                player.Hurt(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(player.name)), damage, 0, dodgeable: false);
-                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), damage, 12f, Main.myPlayer);
+                Projectile.NewProjectile(player.GetSource_Buff(buffIndex), player.Center - 200f * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<FusedBomb>(), 0, 0f, Main.myPlayer, player.whoAmI, -1);
+                player.FargoSouls().FusedSpawnedBomb = true;
             }
         }
 
         public override void Update(NPC npc, ref int buffIndex)
         {
             npc.FargoSouls().Fused = true;
-
-            if (npc.buffTime[buffIndex] == 2 && Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), 400, 12f, Main.myPlayer);
-            }
         }
 
         public override bool ReApply(NPC npc, int time, int buffIndex)

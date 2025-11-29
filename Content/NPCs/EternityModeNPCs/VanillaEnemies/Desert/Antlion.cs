@@ -150,7 +150,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             base.OnHitPlayer(npc, target, hurtInfo);
             if (BittenPlayer == -1 && BiteTimer == 0)
             {
-                target.AddBuff(BuffID.Bleeding, 300); //im keeping the bleeding here it fits
                 BittenPlayer = target.whoAmI;
                 BiteTimer = 360;
                 //NetSync(npc, false);

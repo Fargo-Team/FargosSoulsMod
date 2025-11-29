@@ -658,21 +658,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (Fused)
-            {
-                if (Main.rand.NextBool())
-                {
-                    int dust = Dust.NewDust(npc.position + new Vector2(npc.width / 2, npc.height / 5), 0, 0, DustID.Torch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, default, 2f);
-                    Main.dust[dust].velocity.Y -= 2f;
-                    Main.dust[dust].velocity *= 2f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        Main.dust[dust].scale += 0.5f;
-                        Main.dust[dust].noGravity = true;
-                    }
-                }
-            }
-
             if (DeathMarked)
             {
                 drawColor.R = (byte)(drawColor.R * 0.7f);

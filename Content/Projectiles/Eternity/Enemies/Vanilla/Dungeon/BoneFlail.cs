@@ -92,13 +92,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone);
                 d.velocity *= 0.5f;
             }
-            if (AngryBones.HellBone.Contains((int)Projectile.localAI[0]))
+            if (FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), Projectile.damage, 10);
-            }
-            if (AngryBones.RustBone.Contains((int)Projectile.localAI[0]))
-            {
-                Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BloodDroplet>(), Projectile.damage, 10);
+                if (AngryBones.HellBone.Contains((int)Projectile.localAI[0]))
+                {
+                    Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), Projectile.damage, 10);
+                    proj.scale = 2;
+                    NetMessage.SendData(MessageID.SyncProjectile, number: proj.whoAmI);
+                }
+                if (AngryBones.RustBone.Contains((int)Projectile.localAI[0]))
+                {
+                    Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BloodDroplet>(), Projectile.damage, 10);
+                }
             }
         }
 

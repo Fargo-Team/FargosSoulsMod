@@ -468,6 +468,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             Hexed = false;
             Unstable = false;
             Fused = false;
+            if (!Fused)
+                FusedSpawnedBomb = false;
             Shadowflame = false;
             Daybroken = false;
             Oiled = false;
@@ -1019,22 +1021,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 g *= 0.2f;
                 b *= 0.2f;
                 fullBright = true;
-            }
-
-            if (Fused)
-            {
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
-                {
-                    int dust = Dust.NewDust(Player.position + new Vector2(Player.width / 2, Player.height / 5), 0, 0, DustID.Torch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 0, default, 2f);
-                    Main.dust[dust].velocity.Y -= 2f;
-                    Main.dust[dust].velocity *= 2f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        Main.dust[dust].scale += 0.5f;
-                        Main.dust[dust].noGravity = true;
-                    }
-                    drawInfo.DustCache.Add(dust);
-                }
             }
 
             if (Supercharged)

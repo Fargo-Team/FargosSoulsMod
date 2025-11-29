@@ -394,7 +394,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             if (BittenPlayer == -1)
             {
-                
                 AttackTimer = 0;
                 AttackState = AttackStates.Idle;
                 NetSync(npc);

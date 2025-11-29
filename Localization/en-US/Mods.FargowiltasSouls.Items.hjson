@@ -1231,7 +1231,7 @@ GelicWings: {
 	DisplayName: Gelic Wings
 	Tooltip:
 		'''
-		Grants immunity to Illuminated
+		Prevents Illuminated from increasing damage taken
 		Allows flight and slow fall
 		While flying, crystal spikes are emitted from your wings
 		Allows the wearer to double jump, spawning more crystal spikes

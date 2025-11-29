@@ -42,24 +42,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             base.AI(npc);
 
-            if (++AttackTimer > 300)
-            {
-                AttackTimer = 0;
+            //if (++AttackTimer > 300)
+            //{
+            //    AttackTimer = 0;
 
-                if (!SpawnedByTim)
-                {
-                    for (int i = 0; i < 5; i++) //spray water bolts
-                    {
-                        SoundEngine.PlaySound(SoundID.Item21, npc.Center);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(-4.5f, 4.5f), ProjectileID.WaterBolt, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
-                            if (p != Main.maxProjectiles)
-                                Main.projectile[p].timeLeft = Main.rand.Next(180, 360);
-                        }
-                    }
-                }
-            }
+            //    if (!SpawnedByTim)
+            //    {
+            //        for (int i = 0; i < 5; i++) //spray water bolts
+            //        {
+            //            SoundEngine.PlaySound(SoundID.Item21, npc.Center);
+            //            if (FargoSoulsUtil.HostCheck)
+            //            {
+            //                int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(-4.5f, 4.5f), ProjectileID.WaterBolt, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+            //                if (p != Main.maxProjectiles)
+            //                    Main.projectile[p].timeLeft = Main.rand.Next(180, 360);
+            //            }
+            //        }
+            //    }
+            //}
         }
 
         public override bool CheckDead(NPC npc)

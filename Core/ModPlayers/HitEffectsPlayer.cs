@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -400,6 +401,25 @@ namespace FargowiltasSouls.Core.ModPlayers
                 else
                 {
                     npc.DelBuff(fusedIndex);
+                }
+            }
+
+            if (Fused || npc.FargoSouls().Fused)
+            {
+                foreach (Projectile p in Main.projectile.Where(p => p.type == ModContent.ProjectileType<FusedBomb>() && p.Alive()))
+                {
+                    if (Fused)
+                    {
+                        p.ai[0] = -1;
+                        p.ai[1] = npc.whoAmI;
+                        break;
+                    }
+                    else if (npc.FargoSouls().Fused)
+                    {
+                        p.ai[0] = Player.whoAmI;
+                        p.ai[1] = -1;
+                        break;
+                    }
                 }
             }
         }

@@ -1,23 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Terraria.Audio;
-using Terraria.ID;
-using Terraria;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.WorldGeneration;
-using Luminance.Core.Graphics;
-using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Common.StateMachines;
-using FargowiltasSouls.Assets.Sounds;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Terraria;
+using Terraria.Audio;
 using Terraria.Chat;
+using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.Localization;
-using FargowiltasSouls.Common.Utilities;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
@@ -194,6 +195,29 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         Main.dust[d].noGravity = true;
                     }
                 }
+            }
+
+            int severity = StateMachine?.CurrentState?.Identifier == BehaviorStates.RandomStuff ? 2 : 1;
+            if (Frame >= Main.npcFrameCount[Type] - severity)
+            {
+                for (int i = 0; i < severity; i++)
+                {
+                    // random in the correct rectangle
+                    // rectangle is: current hitbox, rotated by rotation
+                    Vector2 pos = NPC.Center;
+                    Vector2 dir = NPC.rotation.ToRotationVector2();
+                    float spriteDir = NPC.direction == 1 ? 1 : -1;
+                    dir *= spriteDir;
+                    pos += Main.rand.NextFloat(-1, 1) * 0.44f * NPC.width * dir + Main.rand.NextFloat(-1, 1) * NPC.height * 0.44f * dir.RotatedBy(MathHelper.PiOver2);
+
+                    Vector2 velDir = dir * spriteDir;
+                    velDir = velDir.RotatedByRandom(MathHelper.PiOver2) * 0.4f;
+                    velDir *= Main.rand.NextFloat(3f, 7f);
+
+                    var metaball = ModContent.GetInstance<CoffinMetaballAfterNPC>();
+                    metaball.CreateParticle(pos, velDir, NPC.width * 0.25f, extraInfo0: -14, extraInfo1: -0.04f);
+                }
+                
             }
 
             if (!Targeting())
@@ -553,7 +577,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     SoundEngine.PlaySound(SlamSFX, NPC.Center);
                     Timer = -180;
 					int dir = Math.Sign(Player.Center.X - CoffinArena.Center.ToWorldCoordinates().X);
-                    int leniencyTime = WorldSavingSystem.MasochistModeReal ? -20 : WorldSavingSystem.EternityMode ? 10 : Main.expertMode ? 20 : 30;
+                    int leniencyTime = WorldSavingSystem.MasochistModeReal ? -10 : WorldSavingSystem.EternityMode ? 30 : Main.expertMode ? 40 : 50;
                     Vector2 center = CoffinArena.Center.ToWorldCoordinates();
                     const int ProjCount = 20;
 
@@ -587,7 +611,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 						
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 1.5f) + Main.rand.Next(60, 80));
+                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80));
 
                     }
 

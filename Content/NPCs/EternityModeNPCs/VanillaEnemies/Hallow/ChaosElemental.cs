@@ -11,21 +11,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.ChaosElemental);
 
-        public override void OnFirstTick(NPC npc)
+        int HitCooldown;
+        public override void AI(NPC npc)
         {
-            base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Confused] = true;
-
-            if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, Main.rand.Next(3, 10));
+            if (HitCooldown > 0) HitCooldown--;
+            if (npc.justHit && HitCooldown == 0) //onhitbyanything just doesnt work??
+            {
+                npc.ai[3] = 180; //teleport
+                HitCooldown = 60;
+            }
         }
-
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<UnstableBuff>(), 240);
         }
     }

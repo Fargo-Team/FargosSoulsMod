@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                 Main.dust[d].velocity.Y -= 3;
                 for (int i = 0; i < 2; i++)
                 {
-                    int b = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<BloodDust>());
+                    int b = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<BloodDust>(), Scale: 2f);
                     Main.dust[b].noGravity = true;
                     Main.dust[b].velocity = Vector2.Zero;
                 }

@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.ShadowFlame, 120);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 120);
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 180);
         }

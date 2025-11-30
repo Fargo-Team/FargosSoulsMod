@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
         {
             base.OnHitPlayer(target, info);
 
-            target.AddBuff(BuffID.ShadowFlame, 60);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60);
         }
 
         public override bool PreDraw(ref Color lightColor)

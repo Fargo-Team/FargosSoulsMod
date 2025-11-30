@@ -2014,7 +2014,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DemonSickle:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60);
                     break;
 
                 case ProjectileID.HarpyFeather:
@@ -2095,7 +2095,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.CultistBossFireBallClone:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 
                 case ProjectileID.PaladinsHammerHostile:
@@ -2233,7 +2233,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DD2DrakinShot:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 240);
                     break;
 
                 case ProjectileID.NebulaSphere:
@@ -2266,9 +2266,9 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.UnholyTridentHostile:
-                    target.AddBuff(BuffID.Darkness, 300);
-                    target.AddBuff(BuffID.Blackout, 300);
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    //target.AddBuff(BuffID.Darkness, 300);
+                    //target.AddBuff(BuffID.Blackout, 300);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 180);
                     //target.AddBuff(ModContent.BuffType<MarkedforDeath>(), 180);
                     break;
 
@@ -2329,10 +2329,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.AncientDoomProjectile:
                     target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                    break;
-
-                case ProjectileID.ShadowFlame:
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 

@@ -270,7 +270,7 @@ CelestialRuneIceSpike.DisplayName: Ice Spike
 CelestialRuneLightningArc.DisplayName: Lightning Arc
 ClingerFlame.DisplayName: Cursed Flames
 ClownBomb.DisplayName: Clown Bomb
-CrystalLeafShot.DisplayName: Crystal Leaf
+CrystalLeafShot.DisplayName: Plantera Spore
 CultistArrow.DisplayName: Cultist Arrow
 CultistFireball.DisplayName: Fireball
 CultistRitual.DisplayName: Cultist Ritual
@@ -336,7 +336,7 @@ MothronZenith.DisplayName: Zenith
 PhantasmalBolt2.DisplayName: Phantasmal Bolt
 PhantasmalSphereDeathray.DisplayName: Phantasmal Deathray
 PhantasmalSphereRing.DisplayName: Phantasmal Sphere
-PlanteraCrystalLeafRing.DisplayName: Crystal Leaf
+PlanteraCrystalLeafRing.DisplayName: Plantera Spore
 PlanteraTentacle.DisplayName: Planty Tentacle
 PrimeGuardian.DisplayName: Dungeon Guardian Prime
 PrimeTrail.DisplayName: Trail
@@ -433,7 +433,7 @@ TrueEyeS.DisplayName: True Eye of Cthulhu
 BossRush.DisplayName: Mutant Seal
 MutantBomb.DisplayName: Phantasmal Blast
 MutantBombSmall.DisplayName: Phantasmal Blast
-MutantCrystalLeaf.DisplayName: Crystal Leaf
+MutantCrystalLeaf.DisplayName: Plantera Spore
 MutantDeathray1.DisplayName: Phantasmal Deathray
 MutantDeathray2.DisplayName: Phantasmal Deathray
 MutantDeathray3.DisplayName: Blazing Deathray

@@ -345,12 +345,12 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["Damage", "SpearRework"];
                     return EModeChange.ReworkBuff;
 
-                case ItemID.Excalibur:
+                /*case ItemID.Excalibur:
                 case ItemID.TrueExcalibur:
                 case ItemID.Gungnir:
                     balanceNumber = 1.2f;
                     balanceTextKeys = ["Speed", "Damage"];
-                    return EModeChange.Buff;
+                    return EModeChange.Buff;*/
 
                 case ItemID.ObsidianSwordfish:
                     balanceNumber = 1;

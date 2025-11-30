@@ -263,7 +263,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Rectangle rectangle = new(0, 0, spikeTexture.Width, height);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Color color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.75f);
+            Color color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.66f);
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             RenderGlow();
@@ -306,7 +306,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 height = texture.Height / 4;
                 rectangle = new(0, height * frame, texture.Width, height);
                 origin = rectangle.Size() / 2f;
-                color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.75f);
+                color = Color.Lerp(Color.White, Lighting.GetColor(position.ToTileCoordinates()), 0.66f);
                 Main.EntitySpriteDraw(texture, position - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(color) * opacity,
                     (-difference).ToRotation(), origin, Projectile.scale, spriteEffects, 0);
             }

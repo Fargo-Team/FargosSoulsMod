@@ -1,6 +1,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
@@ -61,6 +62,18 @@ namespace FargowiltasSouls
                 rangeMult *= 10f; // example mult
             }
             return rangeMult;
+        }
+        public static Vector2 PredictiveAim(Vector2 velocity, Vector2 startingPosition, int npcIndex)
+        {
+            if (velocity != Vector2.Zero && npcIndex != -1)
+            {
+                NPC nPC = Main.npc[npcIndex];
+                Vector2 targetPosition = nPC.Center;
+                Vector2 targetVelocity = nPC.velocity;
+
+                velocity = FargoSoulsUtil.PredictiveAim(startingPosition, targetPosition, targetVelocity, velocity.Length());
+            }
+            return velocity;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils
@@ -281,6 +294,23 @@ namespace FargowiltasSouls
             cursor.EmitDelegate(NormalizeMult); // Make sure this uses Ceiling
             cursor.Emit(OpCodes.Stloc_S, (byte)5); // Set yoyo range num to the multiplied value
             cursor.Emit(OpCodes.Ldloc_S, (byte)5); // Compensate for using the original one by filling in the rest for next instruction
+        }
+    }
+    internal sealed class Projectile_AI_130_FlameBurstTower_ILEdit : ILEditUtils
+    {
+        public override void OnModLoad() => IL_Projectile.AI_130_FlameBurstTower += Projectile_AI_130_FlameBurstTower_IL;
+        public static void Projectile_AI_130_FlameBurstTower_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(29))) // move just before the instruction which sets final projectile velocity
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Flameburst Sentry AI edit failure on finding stloc.s(29)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.EmitLdloc2(); // Get the starting position for the projectile
+            cursor.EmitLdloc(28); // Get the index of NPC currently being targetted
+            cursor.EmitDelegate(PredictiveAim); // change the projectile velocity to become better at predicting
         }
     }
     internal sealed class Projectile_Damage_ILEdit : ILEditUtils

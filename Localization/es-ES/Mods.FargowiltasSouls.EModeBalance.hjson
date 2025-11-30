@@ -62,15 +62,15 @@
 // ChlorophyteBullet: Homing range reduced to 0.5x
 // SporeSac: Improved projectile immunity frames
 // AvengerEmblem: Damage bonus increased by 3%
-// AmethystStaff: Bolt is faster and bounces towards enemies
+// AmethystStaff: Bolts are faster and bounce towards enemies
 // TopazStaff: Critical strikes cause an explosion, increased base critical strike chance
 // SapphireStaff: Rapidly fires bolts in a spread
 // EmeraldStaff: Fires a large bolt with strong knockback and pierce
-// AmberStaff: Bolt boomerangs back
-// RubyStaff: Bolt splits in half after a duration
+// AmberStaff: Bolts boomerangs back
+// RubyStaff: Bolts split in half after a duration
 // MeleeDamageBugFix: Fixed projectiles not dealing melee damage
 // VortexSet: Stealth lasts up to 10 seconds before going on cooldown
-// PossessedHatchet: Projectiles bounce off and between enemies
+// PossessedHatchet: Bounces off and between enemies
 // BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
 // ScourgeoftheCorruptor: Eater Bites that graze an enemy at close range split into Tiny Eaters prematurely
 // BookofSkulls: Projectiles can now travel through tiles when tracking an enemy
@@ -78,3 +78,4 @@
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // Trimarang: Doubled projectile speed
 // SkyFracture: Increased projectile speed
+// FlameburstSentry: Improved projectile accuracy, and sentry now prioritizes elevated targets.

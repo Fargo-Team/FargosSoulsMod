@@ -88,6 +88,7 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
+            On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage += PhantasmArrowRainFix;
             //On_Projectile.IsDamageDodgable += IsDamageDodgable;
             On_Projectile.StatusPlayer += StatusPlayer;
@@ -126,6 +127,7 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
+            On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage -= PhantasmArrowRainFix;
             //On_Projectile.IsDamageDodgable -= IsDamageDodgable;
             On_Projectile.StatusPlayer -= StatusPlayer;
@@ -739,6 +741,38 @@ namespace FargowiltasSouls
             {
                 typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, true);
             }
+        }
+        private int AI_130_FlameBurstTower_FindTarget(On_Projectile.orig_AI_130_FlameBurstTower_FindTarget orig, Projectile self, float sentryRadius, float angleRatioMax, Vector2 sentryPosition, bool canChangeDirection)
+        {
+            int value = orig(self, sentryRadius, angleRatioMax, sentryPosition, canChangeDirection);
+            if (!EmodeItemBalance.HasEmodeChange(Main.player[self.owner], self.FargoSouls().SourceItemType).Contains("FlameburstSentry"))
+            {
+                
+            }
+            else
+            {
+                angleRatioMax = 0f;
+                value = orig(self, sentryRadius, angleRatioMax, sentryPosition, canChangeDirection);
+                NPC ownerMinionAttackTargetNPC = self.OwnerMinionAttackTargetNPC;
+                if (ownerMinionAttackTargetNPC == null)
+                {
+                    for (int i = 0; i < Main.maxNPCs; i++)
+                    {
+                        NPC nPC = Main.npc[i];
+                        if (!nPC.CanBeChasedBy(self))
+                            continue;
+
+                        float distance = Vector2.Distance(sentryPosition, nPC.Center);
+                        if (distance <= sentryRadius)
+                        {
+                            Vector2 vector2 = (nPC.Center - sentryPosition).SafeNormalize(Vector2.UnitY);
+                            if ((canChangeDirection || !((float)self.direction * vector2.X < 0f)) && (value == -1 || Main.npc[value].Center.Y > nPC.Center.Y) && Collision.CanHitLine(sentryPosition, 0, 0, nPC.Center, 0, 0))
+                                value = i;
+                        }
+                    }
+                }
+            }
+            return value;
         }
     }
 }

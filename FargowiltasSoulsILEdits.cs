@@ -63,6 +63,111 @@ namespace FargowiltasSouls
             return rangeMult;
         }
     }
+    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils
+    {
+        public override void OnModLoad() => IL_Mount.DrillSmartCursor_Blocks += Mount_DrillSmartCursor_Blocks_IL;
+        public static void Mount_DrillSmartCursor_Blocks_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap check
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
+            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
+            cursor.Emit(OpCodes.Mul); // Multiply
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap set and do it again
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
+            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
+            cursor.Emit(OpCodes.Mul); // Multiply
+        }
+    }
+    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ILEditUtils // This is nearly a copy paste of the above IL because they are practically mirrored in origin
+    {
+        public override void OnModLoad() => IL_Mount.DrillSmartCursor_Walls += Mount_DrillSmartCursor_Walls_IL;
+        public static void Mount_DrillSmartCursor_Walls_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap check
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
+            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
+            cursor.Emit(OpCodes.Mul); // Multiply
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap set and do it again
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
+            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
+            cursor.Emit(OpCodes.Mul); // Multiply
+        }
+    }
+    internal sealed class PlayerInput_GamePadInput_ILEdit : ILEditUtils
+    {
+        public override void OnModLoad() => IL_PlayerInput.GamePadInput += PlayerInput_GamePadInput_IL;
+        public static void PlayerInput_GamePadInput_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("yoyoString"))) // Go after Player.yoyoString bool
+            {
+                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdfld<Player>('yoyoString')");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("controlTorch"))) // Go after controlTorch bool
+            {
+                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdfld<Player>('controlTorch')");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdloc(15))) // Then before the Item stack
+            {
+                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdloc(15)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+
+            cursor.Emit(OpCodes.Ldloc_3); // Push player field onto the stack
+            cursor.Emit(OpCodes.Ldloc_S, (byte)15); // Push item field onto the stack
+            cursor.EmitDelegate(GetYoyoRangeMultFromPlayerItem); // Get the yoyo range mod
+            cursor.Emit(OpCodes.Ldloc_S, (byte)16); // Push num3, the cursor range AKA yoyo range in this case, onto the stack
+            cursor.Emit(OpCodes.Mul); // Multiply cursor range with yoyo range mod
+            cursor.EmitDelegate(NormalizeMult); // Make sure this uses Ceiling
+            cursor.Emit(OpCodes.Stloc_S, (byte)16); // Set cursor range to the value
+        }
+    }
+    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ILEditUtils
+    {
+        public override void OnModLoad() => IL_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL;
+        public static void Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdsfld<Main>("dontStarveWorld"))) // Go directly after the second Main.dontStarveWorld check
+            {
+                FargowiltasSouls.Instance.Logger.Warn("dontStarveWorld cactus damage immunity failure on MatchLdfld<Main>('dontStarveWorld')");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0); // Get Player instance
+            cursor.EmitDelegate(NotSafeFromCactusDamage); // Check if the player has Cactus Passive Effect
+            cursor.EmitAnd(); // Push the two bools together
+        }
+    }
     internal sealed class Player_Update_ILEdit : ILEditUtils
     {
         public override void OnModLoad() => IL_Player.Update += Player_Update_IL;
@@ -178,42 +283,6 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldloc_S, (byte)5); // Compensate for using the original one by filling in the rest for next instruction
         }
     }
-    internal sealed class PlayerInput_GamePadInput_ILEdit : ILEditUtils
-    {
-        public override void OnModLoad() => IL_PlayerInput.GamePadInput += PlayerInput_GamePadInput_IL;
-        public static void PlayerInput_GamePadInput_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("yoyoString"))) // Go after Player.yoyoString bool
-            {
-                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdfld<Player>('yoyoString')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("controlTorch"))) // Go after controlTorch bool
-            {
-                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdfld<Player>('controlTorch')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-
-            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdloc(15))) // Then before the Item stack
-            {
-                FargowiltasSouls.Instance.Logger.Warn("GamePad Input IL edit failure on MatchLdloc(15)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-
-            cursor.Emit(OpCodes.Ldloc_3); // Push player field onto the stack
-            cursor.Emit(OpCodes.Ldloc_S, (byte)15); // Push item field onto the stack
-            cursor.EmitDelegate(GetYoyoRangeMultFromPlayerItem); // Get the yoyo range mod
-            cursor.Emit(OpCodes.Ldloc_S, (byte)16); // Push num3, the cursor range AKA yoyo range in this case, onto the stack
-            cursor.Emit(OpCodes.Mul); // Multiply cursor range with yoyo range mod
-            cursor.EmitDelegate(NormalizeMult); // Make sure this uses Ceiling
-            cursor.Emit(OpCodes.Stloc_S, (byte)16); // Set cursor range to the value
-        }
-    }
     internal sealed class Projectile_Damage_ILEdit : ILEditUtils
     {
         public override void OnModLoad() => IL_Projectile.Damage += Projectile_Damage_IL;
@@ -229,77 +298,6 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_0); // Get Projectile instance
             cursor.EmitDelegate(ProjectileIsNotFromArrowRain); // Check whether the arrow is spawned from Red Riding Enchantment's Arrow Rain. If so, fail Phantasm's Phantom Arrow spawn.
             cursor.EmitAnd(); // Push the two bools together
-        }
-    }
-    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ILEditUtils
-    {
-        public override void OnModLoad() => IL_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL;
-        public static void Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdsfld<Main>("dontStarveWorld"))) // Go directly after the second Main.dontStarveWorld check
-            {
-                FargowiltasSouls.Instance.Logger.Warn("dontStarveWorld cactus damage immunity failure on MatchLdfld<Main>('dontStarveWorld')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_0); // Get Player instance
-            cursor.EmitDelegate(NotSafeFromCactusDamage); // Check if the player has Cactus Passive Effect
-            cursor.EmitAnd(); // Push the two bools together
-        }
-    }
-
-    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils
-    {
-        public override void OnModLoad() => IL_Mount.DrillSmartCursor_Blocks += Mount_DrillSmartCursor_Blocks_IL;
-        public static void Mount_DrillSmartCursor_Blocks_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap check
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
-            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
-            cursor.Emit(OpCodes.Mul); // Multiply
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap set and do it again
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
-            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
-            cursor.Emit(OpCodes.Mul); // Multiply
-        }
-    }
-
-    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ILEditUtils // This is nearly a copy paste of the above IL because they are practically mirrored in origin
-    {
-        public override void OnModLoad() => IL_Mount.DrillSmartCursor_Walls += Mount_DrillSmartCursor_Walls_IL;
-        public static void Mount_DrillSmartCursor_Walls_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap check
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
-            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
-            cursor.Emit(OpCodes.Mul); // Multiply
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcR4(224f))) // Go directly after the drill mount range cap set and do it again
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Drill Mount range mod failure: i.MatchLdcR4(224f)");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_1); // Get player instance
-            cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
-            cursor.Emit(OpCodes.Mul); // Multiply
         }
     }
 }

@@ -39,7 +39,11 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             if (metaball.ShouldRender)
             {
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
+                for (int i = 0; i < metaball.LayerTargets.Count; i++)
+                {
+                    metaball.PrepareShaderForTarget(i);
+                    Main.spriteBatch.Draw((RenderTarget2D)metaball.LayerTargets[i], Main.screenLastPosition - Main.screenPosition, Color.White * 0.8f);
+                }
                 Main.spriteBatch.End();
             }
 
@@ -81,7 +85,11 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             if (metaball.ShouldRender)
             {
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                metaball.RenderLayerWithShader();
+                for (int i = 0; i < metaball.LayerTargets.Count; i++)
+                {
+                    metaball.PrepareShaderForTarget(i);
+                    Main.spriteBatch.Draw((RenderTarget2D)metaball.LayerTargets[i], Main.screenLastPosition - Main.screenPosition, Color.White * 0.8f);
+                }
                 Main.spriteBatch.End();
             }
 

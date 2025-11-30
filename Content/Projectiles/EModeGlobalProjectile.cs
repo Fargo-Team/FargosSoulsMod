@@ -2409,7 +2409,11 @@ namespace FargowiltasSouls.Content.Projectiles
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
             if (!WorldSavingSystem.EternityMode)
+
                 return base.PreDraw(projectile, ref lightColor);
+            if (JammedRecoverTime > 0)
+                lightColor = Color.Lerp(lightColor, Color.Purple, JammedRecoverTime / 90f);
+
             switch (projectile.type)
             {
                 case ProjectileID.PoisonSeedPlantera:
@@ -2417,6 +2421,26 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.Opacity = 1f;
                     FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor);
                     break;
+
+                case ProjectileID.ThornBall:
+
+                    Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlanteraSeed>());
+                    var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlanteraSeed>()].Value;
+                    var drawPos = projectile.GetDrawPosition();
+
+                    int freq = 5;
+                    int frames = 4;
+                    int sizeY = tex.Height / 4; //ypos of lower right corner of sprite to draw
+                    int frame = (int)(Main.GameUpdateCount / (float)freq);
+                    frame %= frames;
+                    int frameY = frame * sizeY;
+                    Rectangle rectangle = new(0, frameY, tex.Width, sizeY);
+                    Vector2 origin = rectangle.Size() / 2f;
+                    SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                    Main.EntitySpriteDraw(tex, drawPos, rectangle, projectile.GetAlpha(lightColor),
+                            projectile.rotation, origin, projectile.scale, spriteEffects, 0);
+
+                    return false;
 
                 case ProjectileID.QueenBeeStinger:
                     if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
@@ -2426,9 +2450,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
             }
-
-            if (JammedRecoverTime > 0)
-                lightColor = Color.Lerp(lightColor, Color.Purple, JammedRecoverTime / 90f);
             return base.PreDraw(projectile, ref lightColor);
         }
 

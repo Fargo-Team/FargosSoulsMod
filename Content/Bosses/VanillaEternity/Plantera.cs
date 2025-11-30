@@ -338,6 +338,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     InPhase2 = true;
                     DicerTimer = 0;
+
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive<PlanteraSpikevine>())
+                        {
+                            if (p.ai[0] < 300)
+                                p.ai[0] = 300; // fade now
+                        }
+                    }
                 }
 
                 void SpawnOuterLeafRing()

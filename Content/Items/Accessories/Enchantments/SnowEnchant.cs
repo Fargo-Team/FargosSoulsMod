@@ -1,6 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
@@ -17,7 +20,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             base.SetStaticDefaults();
         }
 
-        public override Color nameColor => new(37, 195, 242);
+        public static readonly Color NameColor = new(37, 195, 242);
+        public override Color nameColor => NameColor;
 
         public override void SetDefaults()
         {
@@ -48,10 +52,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return SnowEffect.BaseDamage(Main.LocalPlayer);
+            return SnowEffect.DamageFormula(Main.LocalPlayer);
         }
     }
     public class SnowEffect : AccessoryEffect
@@ -60,8 +64,80 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<SnowEnchant>();
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            target.AddBuff(BuffID.Frostburn, 120);
+            //target.AddBuff(BuffID.Frostburn, 120);
         }
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 41 : player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() ? 22 : 6);
+        public static int DamageFormula(Player player)
+        {
+            int damage = BaseDamage(player);
+            float buildup = (float)player.FargoSouls().SnowEnchantBuildup / SNOW_CAP;
+            damage += (int)(damage * buildup * MULT_CAP);
+            return damage;
+        }
+        public const int MULT_CAP = 8;
+        public const int SNOW_DELAY = 70;
+        public const int SNOW_CAP = SNOW_DELAY * MULT_CAP;
+        public override void PostUpdateEquips(Player player)
+        {
+            if (Main.myPlayer != player.whoAmI)
+            {
+                return;
+            }
+            var modPlayer = player.FargoSouls();
+
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<SnowEnchantMist>()] <= 0)
+            {
+                modPlayer.SnowEnchantBuildup++;
+                if (modPlayer.WeaponUseTimer <= 0)
+                    modPlayer.SnowEnchantBuildup++;
+            }
+
+            if (modPlayer.SnowEnchantBuildup > SNOW_CAP)
+                modPlayer.SnowEnchantBuildup = SNOW_CAP;
+
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("SnowEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "SnowEnchant").Value, SnowEnchant.NameColor,
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP, true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>() && player.HasEffectEnchant<SnowEffect>());
+
+
+            player.IncrementCooldown<SnowEffect>(1);
+            if (player.GetCooldown<SnowEffect>() > SNOW_DELAY + 15)
+            {
+                float knockBack = 2f;
+                float num = 180f;
+                NPC npc = null;
+                for (int i = 0; i < 200; i++)
+                {
+                    NPC npc2 = Main.npc[i];
+                    if (npc2 != null && npc2.active && npc2.CanBeChasedBy(player, false) && Collision.CanHit(player, npc2))
+                    {
+                        float num2 = Vector2.Distance(npc2.Center, player.Center);
+                        if (num2 < num)
+                        {
+                            num = num2;
+                            npc = npc2;
+                        }
+                    }
+                }
+                if (npc != null)
+                {
+                    player.SetCooldown<SnowEffect>(0);
+
+                    Vector2 spawnPos = npc.Center + npc.DirectionTo(player.Center) * 28;
+                    spawnPos += Main.rand.NextVector2Circular(38, 38);
+                    float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP;
+
+                    int damage = DamageFormula(player);
+
+                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<SnowEnchantMist>(), damage, knockBack, player.whoAmI, 0f, -1, ai2: buildup);
+
+                    modPlayer.SnowEnchantBuildup -= SNOW_CAP / 2;
+                    if (modPlayer.SnowEnchantBuildup < 0)
+                        modPlayer.SnowEnchantBuildup = 0;
+                }
+            }
+        }
+        /*
         public static int BaseDamage(Player player) => (int)(player.FargoSouls().ForceEffect<FrostEnchant>() ? 100 : (player.HasEffect<FrostEffect>() ? 50 : 18) * player.ActualClassDamage(DamageClass.Magic));
         public override void PostUpdateEquips(Player player)
         {
@@ -155,6 +231,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     modPlayer.icicleCD = 120;
                 }
             }
+       
         }
+         */
     }
 }

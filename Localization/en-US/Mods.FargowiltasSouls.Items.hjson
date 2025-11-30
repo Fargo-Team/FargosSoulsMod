@@ -213,9 +213,9 @@ FrostEnchant: {
 	DisplayName: Frost Enchantment
 	Tooltip:
 		'''
-		Your attacks briefly inflict Frostburn
-		Icicles will start to appear around you, attacking will launch them towards the cursor
-		When they hit an enemy they are inflicted with Frostbite and frozen solid
+		Being close to enemies releases a mist that deals damage and inflicts Frostbite
+		Mist size and damage is built up over time while far from enemies, faster while not attacking
+		The mist aggressively follows the closest enemy
 		'Let's coat the world in a deep freeze'
 		'''
 }
@@ -561,8 +561,8 @@ SnowEnchant: {
 	DisplayName: Snow Enchantment
 	Tooltip:
 		'''
-		Your attacks briefly inflict Frostburn
-		Snowballs will start to appear around you, attacking will launch them towards the cursor
+		Being close to enemies releases a mist that deals damage and inflicts Frostburn
+		Mist size and damage is built up over time while far from enemies, faster while not attacking
 		'It's Burning Cold Outside'
 		'''
 }

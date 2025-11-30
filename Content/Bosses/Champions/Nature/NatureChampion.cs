@@ -859,12 +859,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
             if (WorldSavingSystem.EternityMode) //aura
             {
-                Color outerColor = Color.Blue;
-                outerColor.A = 0;
-
-                Color darkColor = outerColor;
-                Color mediumColor = Color.Lerp(outerColor, Color.White, 0.75f);
-                Color lightColor2 = Color.Lerp(outerColor, Color.White, 0.5f);
 
                 Vector2 auraPos = NPC.Center;
                 float radius = auraDistance;
@@ -884,9 +878,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
                 borderShader.TrySetParameter("playerPosition", target.Center);
                 borderShader.TrySetParameter("maxOpacity", maxOpacity);
-                borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
-                borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
-                borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
 
                 spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 

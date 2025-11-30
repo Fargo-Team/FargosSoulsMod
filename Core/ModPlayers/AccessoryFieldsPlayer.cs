@@ -135,8 +135,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
-        public int IcicleCount;
-        public int icicleCD;
+        public int SnowEnchantBuildup;
         public int GladiatorCD;
         public bool GoldEnchMoveCoins;
         public bool GoldShell;
@@ -198,7 +197,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int freezeLength;
         public bool ChillSnowstorm;
         public int chillLength;
-        public int CHILL_DURATION => Player.HasEffect<FrostEffect>() ? 60 * 20 : 60 * 15;
 
         public int HallowRepelTime;
         public int TurtleCounter;

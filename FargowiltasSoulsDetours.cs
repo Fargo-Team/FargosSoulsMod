@@ -56,100 +56,96 @@ namespace FargowiltasSouls
 
         public void LoadDetours()
         {
-            On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
-            On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
-            On_Main.DrawMenu += DrawMenu;
-
-            On_WorldGen.MakeDungeon += CheckBricks;
-            On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
-
-            On_Player.CheckSpawn_Internal += LifeRevitalizer_CheckSpawn_Internal;
-            On_Player.AddBuff += AddBuff;
-            On_Player.QuickHeal_GetItemToUse += QuickHeal_GetItemToUse;
-            On_Player.CheckDrowning += PreventGillsDrowning;
-            //On_Player.HorsemansBlade_SpawnPumpkin += HorsemansBlade_SpawnPumpkin;
-            On_Player.ItemCheck_Shoot += InterruptShoot;
-
-            On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
-            //On_Projectile.IsDamageDodgable += IsDamageDodgable;
-
             On_Item.AffixName += AffixName;
 
+            On_ItemSlot.PickItemMovementAction += AllowSouls;
+
+            On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
+            On_Main.DrawMenu += DrawMenu;
+            On_Main.HoverOverNPCs += HoverOverNPCs;
+            On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
+
+            On_NPC.AI_123_Deerclops += AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnOnPlayer += SetSpawnPlayer;
+
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
+
+            On_Player.AddBuff += AddBuff;
+            On_Player.ApplyItemTime += MinerEnchBuffMoreToolSpeed;
+            On_Player.ApplyTouchDamage += ApplyTouchDamage;
+            On_Player.CheckDrowning += PreventGillsDrowning;
+            On_Player.CheckSpawn_Internal += LifeRevitalizer_CheckSpawn_Internal;
+            On_Player.ItemCheck_Shoot += InterruptShoot;
+            On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += GetTileType;
+            On_Player.ItemCheck_UseMiningTools_TryHittingWall += MinerEnchWallHammerSpeed;
+            //On_Player.HorsemansBlade_SpawnPumpkin += HorsemansBlade_SpawnPumpkin;
+            On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float += IgnorePlayerImmunityCooldowns;
+            On_Player.PutHallowedArmorSetBonusOnCooldown += ShadowDodgeNerf;
+            On_Player.QuickGrapple += DontDismountOnGrappleShoot;
+            On_Player.QuickHeal_GetItemToUse += QuickHeal_GetItemToUse;
+            On_Player.GrappleMovement += DontDismountOnGrappleLand;
+            On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
+
+            On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
+            //On_Projectile.Damage += PhantasmArrowRainFix;
+            //On_Projectile.IsDamageDodgable += IsDamageDodgable;
+            On_Projectile.StatusPlayer += StatusPlayer;
 
             On_ShimmerTransforms.IsItemTransformLocked += IsItemTransformLocked;
 
-            //On_Projectile.Damage += PhantasmArrowRainFix;
+            On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
+            On_WorldGen.MakeDungeon += CheckBricks;
+        }
 
-            On_Player.PutHallowedArmorSetBonusOnCooldown += ShadowDodgeNerf;
+        public void UnloadDetours()
+        {
+            On_Item.AffixName -= AffixName;
 
-            On_NPC.SpawnOnPlayer += SetSpawnPlayer;
-            On_Player.ApplyTouchDamage += ApplyTouchDamage;
-            On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
-            On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float += IgnorePlayerImmunityCooldowns;
-            On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += GetTileType;
-            On_Player.ApplyItemTime += MinerEnchBuffMoreToolSpeed;
-            On_Player.ItemCheck_UseMiningTools_TryHittingWall += MinerEnchWallHammerSpeed;
-            On_NPC.AI_123_Deerclops += AI_123_Deerclops;
-            On_Projectile.StatusPlayer += StatusPlayer;
+            On_ItemSlot.PickItemMovementAction -= AllowSouls;
 
-            On_ItemSlot.PickItemMovementAction += AllowSouls;
-            On_Main.HoverOverNPCs += HoverOverNPCs;
-            On_Player.QuickGrapple += DontDismountOnGrappleShoot;
-            On_Player.GrappleMovement += DontDismountOnGrappleLand;
+            On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
+            On_Main.DrawMenu -= DrawMenu;
+            On_Main.HoverOverNPCs -= HoverOverNPCs;
+            On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
+
+            On_Player.AddBuff -= AddBuff;
+            On_Player.ApplyItemTime -= MinerEnchBuffMoreToolSpeed;
+            On_Player.ApplyTouchDamage -= ApplyTouchDamage;
+            On_Player.CheckDrowning -= PreventGillsDrowning;
+            On_Player.CheckSpawn_Internal -= LifeRevitalizer_CheckSpawn_Internal;
+            On_Player.ItemCheck_Shoot -= InterruptShoot;
+            On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool -= GetTileType;
+            On_Player.ItemCheck_UseMiningTools_TryHittingWall -= MinerEnchWallHammerSpeed;
+            //On_Player.HorsemansBlade_SpawnPumpkin -= HorsemansBlade_SpawnPumpkin;
+            On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float -= IgnorePlayerImmunityCooldowns;
+            On_Player.PutHallowedArmorSetBonusOnCooldown -= ShadowDodgeNerf;
+            On_Player.QuickGrapple -= DontDismountOnGrappleShoot;
+            On_Player.QuickHeal_GetItemToUse -= QuickHeal_GetItemToUse;
+            On_Player.GrappleMovement -= DontDismountOnGrappleLand;
+            On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
+
+            On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
+            //On_Projectile.Damage -= PhantasmArrowRainFix;
+            //On_Projectile.IsDamageDodgable -= IsDamageDodgable;
+            On_Projectile.StatusPlayer -= StatusPlayer;
+
+            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
+            On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
+
+            On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
+
+            On_ShimmerTransforms.IsItemTransformLocked -= IsItemTransformLocked;
+
+            On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
+            On_WorldGen.MakeDungeon -= CheckBricks;
         }
 
         private void SetSpawnPlayer(On_NPC.orig_SpawnOnPlayer orig, int plr, int Type)
         {
             orig(plr, Type);
 
-        }
-
-        public void UnloadDetours()
-        {
-            On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
-            On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
-            On_Main.DrawMenu -= DrawMenu;
-
-            On_WorldGen.MakeDungeon -= CheckBricks;
-            On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
-
-            On_Player.CheckSpawn_Internal -= LifeRevitalizer_CheckSpawn_Internal;
-            On_Player.AddBuff -= AddBuff;
-            On_Player.QuickHeal_GetItemToUse -= QuickHeal_GetItemToUse;
-            On_Player.CheckDrowning -= PreventGillsDrowning;
-            //On_Player.HorsemansBlade_SpawnPumpkin -= HorsemansBlade_SpawnPumpkin;
-            On_Player.ItemCheck_Shoot -= InterruptShoot;
-
-            On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
-            //On_Projectile.IsDamageDodgable -= IsDamageDodgable;
-
-            On_Item.AffixName -= AffixName;
-
-            On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
-            On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
-
-            On_ShimmerTransforms.IsItemTransformLocked -= IsItemTransformLocked;
-
-            //On_Projectile.Damage -= PhantasmArrowRainFix;
-
-            On_Player.PutHallowedArmorSetBonusOnCooldown -= ShadowDodgeNerf;
-
-            On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
-            On_Player.ApplyTouchDamage -= ApplyTouchDamage;
-            On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
-            On_Player.Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float -= IgnorePlayerImmunityCooldowns;
-            On_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool -= GetTileType;
-            On_Player.ApplyItemTime -= MinerEnchBuffMoreToolSpeed;
-            On_Player.ItemCheck_UseMiningTools_TryHittingWall -= MinerEnchWallHammerSpeed;
-            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
-            On_Projectile.StatusPlayer -= StatusPlayer;
-
-            On_ItemSlot.PickItemMovementAction -= AllowSouls;
-            On_Main.HoverOverNPCs -= HoverOverNPCs;
-            On_Player.QuickGrapple -= DontDismountOnGrappleShoot;
-            On_Player.GrappleMovement -= DontDismountOnGrappleLand;
         }
 
         private int AllowSouls(On_ItemSlot.orig_PickItemMovementAction orig, Item[] inv, int context, int slot, Item checkItem)

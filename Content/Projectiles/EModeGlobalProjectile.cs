@@ -2424,15 +2424,13 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.ThornBall:
 
-                    Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlanteraSeed>());
-                    var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlanteraSeed>()].Value;
+                    Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlantera>());
+                    var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlantera>()].Value;
                     var drawPos = projectile.GetDrawPosition();
 
-                    int freq = 5;
-                    int frames = 4;
-                    int sizeY = tex.Height / 4; //ypos of lower right corner of sprite to draw
-                    int frame = (int)(Main.GameUpdateCount / (float)freq);
-                    frame %= frames;
+                    int frames = Main.projFrames[ModContent.ProjectileType<DicerPlantera>()];
+                    int sizeY = tex.Height / frames; //ypos of lower right corner of sprite to draw
+                    int frame = 0;
                     int frameY = frame * sizeY;
                     Rectangle rectangle = new(0, frameY, tex.Width, sizeY);
                     Vector2 origin = rectangle.Size() / 2f;

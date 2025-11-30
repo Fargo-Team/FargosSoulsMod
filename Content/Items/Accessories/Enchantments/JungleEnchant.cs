@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             }
             else // chloro
             {
-                if (player.timeSinceLastDashStarted % 10 != 0)
+                if (player.miscCounter % 8 != 0)
                     return;
                 int damage = BaseDamage(player, true);
                 damage = (int)(damage * Math.Max(1, player.velocity.Length() / 9f));

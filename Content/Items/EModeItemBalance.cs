@@ -618,6 +618,12 @@ namespace FargowiltasSouls.Content.Items
                     balanceNumber = 0.8f;
                     return EModeChange.Nerf;
 
+                case ItemID.DD2FlameburstTowerT1Popper:
+                case ItemID.DD2FlameburstTowerT2Popper:
+                case ItemID.DD2FlameburstTowerT3Popper:
+                    balanceTextKeys = ["FlameburstSentry"];
+                    return EModeChange.ReworkBuff;
+
                 default:
                     if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)
                     {

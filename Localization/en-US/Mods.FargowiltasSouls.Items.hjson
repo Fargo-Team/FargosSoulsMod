@@ -838,7 +838,7 @@ NatureForce: {
 	DisplayName: Force of Nature
 	Tooltip:
 		'''
-		Being close to enemies releases a damaging spore cloud that inflicts Frostburn and Hellfire
+		[i:FargowiltasSouls/FrostEnchant] Being close to enemies releases a damaging spore cloud that inflicts Frostburn and Hellfire
 		[i:FargowiltasSouls/FrostEnchant] You build up spores over time while far from enemies, faster while not attacking
 		[i:FargowiltasSouls/MoltenEnchant] You deal +20% damage while any enemies are affected by the spore cloud
 		[i:FargowiltasSouls/ChlorophyteEnchant] Reduced dash cooldown, dashing builds up spores, increases alchemy plant collection

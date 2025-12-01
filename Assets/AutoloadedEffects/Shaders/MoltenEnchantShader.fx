@@ -49,6 +49,7 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     
     float opacity = 0.25;
     
+    
     // Thresholds
     bool border = worldDistance < radius && opacity > 0;
     float colorMult = 1;
@@ -59,7 +60,7 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
         colorMult = InverseLerp(radius * 6, radius, worldDistance);
     }
         
-    opacity = clamp(opacity, 0, maxOpacity);
+    opacity *= maxOpacity;
     
     if (colorMult == 1 && (opacity == 0 || worldDistance > radius))
         return sampleColor;

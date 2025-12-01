@@ -11,6 +11,7 @@ using Fargowiltas.Common.Configs;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 using System.Text.RegularExpressions;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using System.Linq;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -31,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
+        public ref float FadeIn => ref Projectile.localAI[2];
         public override void AI()
         {
             if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
@@ -47,6 +49,31 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.Center = player.Center;
             Projectile.timeLeft = 60;
             Projectile.ai[0] = MoltenEffect.AuraSize(player);
+
+            bool fade = true;
+            foreach (var npc in Main.ActiveNPCs)
+            {
+                if (npc.Hostile() && !npc.dontTakeDamage && npc.DistanceSQ(Projectile.Center) < Projectile.ai[0] * Projectile.ai[0] * 4)
+                {
+                    fade = false;
+                    break;
+                }
+            }
+            if (fade)
+            {
+                if (FadeIn > 0)
+                    FadeIn -= 1f / 120;
+                else
+                    FadeIn = 0;
+                
+            }
+            else
+            {
+                if (FadeIn < 1)
+                    FadeIn += 1f / 30;
+                else
+                    FadeIn = 1;
+            }
         }
         public static bool CombinedAura(Player player) => player.HasEffect<NatureEffect>() && player.HasEffect<MoltenEffect>() && (player.HasEffect<EbonwoodEffect>() || player.HasEffect<EbonwoodEffect>()) && player.HasEffect<TimberEffect>();
         public override bool PreDraw(ref Color lightColor)
@@ -57,26 +84,20 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             }
             Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<MoltenEffect>())
+            if (!player.Alive() || !player.HasEffect<MoltenEffect>() || !player.HasEffectEnchant<MoltenEffect>())
             {
                 Projectile.Kill();
                 return false;
             }
 
             Vector2 auraPos = Projectile.Center;
-            float radius = Projectile.ai[0];
+            float radius = Projectile.ai[0] / 4;
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
-            var maxOpacity = Projectile.Opacity * (target.HasEffectEnchant<MoltenEffect>() ? 1f : 0.12f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
-
-            if (CombinedAura(player))
-            {
-                DrawCombinedAura(player, Projectile.Opacity, radius);
-                return false;
-            }
+            var maxOpacity = Projectile.Opacity * FadeIn * (target.HasEffectEnchant<MoltenEffect>() ? 1f : 0.12f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
             ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.MoltenEnchantShader");
             borderShader.TrySetParameter("colorMult", 7.35f);

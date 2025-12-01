@@ -2,6 +2,7 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
@@ -148,6 +149,10 @@ namespace FargowiltasSouls.Content.Items
                     if (item.type == ItemID.Mushroom)
                     {
                         player.AddBuff(ModContent.BuffType<MushroomPowerBuff>(), LumUtils.SecondsToFrames(20f));
+                        if (player.HasEffect<NatureSporeCloudEffect>())
+                        {
+                            player.FargoSouls().SnowEnchantBuildup += 120;
+                        }
                     }
                 }
                 if (player.HasEffect<HallowEffect>())

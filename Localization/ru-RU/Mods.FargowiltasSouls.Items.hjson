@@ -856,19 +856,6 @@ NatureForce: {
 		[i:FargowiltasSouls/RainEnchant] Создаёт над вами зонт, способный отразить до 200 урона
 		«Познал все секреты дикой природы»
 		'''
-	RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/CrimsonEnchant] Даёт вокруг вас ауру, которая похищает здоровье из врагов
-		[i:FargowiltasSouls/CrimsonEnchant] Аура похищает больше здоровья, если вы не получали урона недавно
-		[i:FargowiltasSouls/MoltenEnchant] Вы наносите в 1,15 раза больше урона врагам в ауре
-		[i:FargowiltasSouls/ChlorophyteEnchant] Периодически выпускает лазер кристального листа во врагов внутри ауры
-		[i:FargowiltasSouls/ShroomiteEnchant] Лазер кристального листа создаёт облако из грибов при попадании
-		[i:FargowiltasSouls/ShroomiteEnchant] Грибы восстанавливают 50 ОЗ и дают бафф «Сила грибов» на 20 секунд
-		[i:FargowiltasSouls/ShroomiteEnchant] «Сила грибов» увеличивает урон, шанс критического удара и размер ауры на 12%
-		[i:FargowiltasSouls/FrostEnchant] Ваши атаки ненадолго накладывают «Ледяной ожог» и «Обморожение»
-		[i:FargowiltasSouls/RainEnchant] Создаёт над вами зонт, способный отразить до 200 урона
-		«Познал все секреты дикой природы»
-		'''
 }
 
 DeathForce: {

@@ -29,27 +29,34 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
     
     float2 pixelatedUV = worldUV / screenSize;
     
-    float2 noiseUV = pixelatedUV - (anchorPoint / screenSize);
-    float2 vec1 = float2(0.56, 1.2);
-    float2 vec2 = float2(-0.3, -0.9);
-    float2 vec3 = float2(0.8, 0.3);
+    // Polar coordinates
+    float2 coords = uv;
+    // transform to polar, relative to anchor point
+    //coords.y /= screenSize.x / screenSize.y; // compensate for 
+    float2 anchorCoords = (anchorPoint - screenPosition) / screenSize;
+    float distanceFromCenter = distance(coords, anchorCoords);
+    float2 polar = float2(atan2(coords.y - anchorCoords.y, coords.x - anchorCoords.x) / (3.141 * 0.125) + 0.5, distanceFromCenter * 1);
+   
     
     // Textures
-    float noiseMesh1 = tex2D(diagonalNoise, frac(noiseUV * 1.46  + vec1 * adjustedTime)).g;
-    float noiseMesh2 = tex2D(diagonalNoise, frac(noiseUV * 1.57 + vec2 * adjustedTime)).g;
-    float noiseMesh3 = tex2D(diagonalNoise, frac(noiseUV * 1.57 + vec3 * adjustedTime)).g;
-    float textureMesh = noiseMesh1 * 0.3 + noiseMesh2 * 0.3 + noiseMesh3 * 0.3;
+    float polarMult = 4;
+    polar.x *= 0.125;
+    polar.y *= polarMult;
+    float noiseMesh1 = tex2D(diagonalNoise, polar - adjustedTime * float2(-0.47, 3)).g;
+    float noiseMesh2 = tex2D(diagonalNoise, polar - adjustedTime * float2(-1.39, 2)).g;
+    float noiseMesh3 = tex2D(diagonalNoise, polar - adjustedTime * float2(0.93, 2.7)).g;
+    float textureMesh = noiseMesh1 * 0.33 + noiseMesh2 * 0.33 + noiseMesh3 * 0.33;
     
-    float opacity = 0.2;
+    float opacity = 0.25;
     
     // Thresholds
     bool border = worldDistance < radius && opacity > 0;
     float colorMult = 1;
     if (border) 
-        colorMult = InverseLerp(radius * 0.6, radius, worldDistance);
+        colorMult = 1;
     else
     {
-        colorMult = InverseLerp(radius * 1.05, radius, worldDistance);
+        colorMult = InverseLerp(radius * 6, radius, worldDistance);
     }
         
     opacity = clamp(opacity, 0, maxOpacity);

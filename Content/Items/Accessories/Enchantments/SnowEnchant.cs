@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -80,9 +81,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             if (Main.myPlayer != player.whoAmI)
-            {
                 return;
-            }
+            if (player.HasEffect<NatureSporeCloudEffect>())
+                return;
             var modPlayer = player.FargoSouls();
 
             if (player.ownedProjectileCounts[ModContent.ProjectileType<SnowEnchantMist>()] <= 0)

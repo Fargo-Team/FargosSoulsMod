@@ -76,9 +76,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void PostUpdateEquips(Player player)
         {
+            if (!HasEffectEnchant(player))
+                return;
             if (player.whoAmI == Main.myPlayer)
             {
-                bool nature = player.HasEffect<NatureEffect>();
 
                 //player.inferno = true;
                 int visualProj = ModContent.ProjectileType<MoltenAuraProj>();
@@ -86,57 +87,30 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 {
                     Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
                 }
-                if (!nature)
-                    Lighting.AddLight((int)(player.Center.X / 16f), (int)(player.Center.Y / 16f), 0.65f, 0.4f, 0.1f);
+                Lighting.AddLight((int)(player.Center.X / 16f), (int)(player.Center.Y / 16f), 0.65f, 0.4f, 0.1f);
 
                 int buff = BuffID.OnFire3;
                 float distance = AuraSize(player);
 
                 if (player.whoAmI == Main.myPlayer)
                 {
-                    bool healed = false;
 
                     foreach (var npc in Main.ActiveNPCs)
                     {
-                        if (npc.active && !npc.friendly && !npc.dontTakeDamage && !(npc.damage == 0 && npc.lifeMax == 5)) //critters
+                        if (npc.Hostile() && !npc.dontTakeDamage)
                         {
                             if (Vector2.Distance(player.Center, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, player.Center)) <= distance)
                             {
                                 int dmgRate = 30;//60;
 
-                                if (!nature)
-                                {
-                                    //if (player.FindBuffIndex(BuffID.OnFire) == -1)
-                                    //    player.AddBuff(BuffID.OnFire, 10);
+                                //if (player.FindBuffIndex(BuffID.OnFire) == -1)
+                                //    player.AddBuff(BuffID.OnFire, 10);
 
-                                    if (npc.FindBuffIndex(buff) == -1)
-                                        npc.AddBuff(buff, 120);
+                                if (npc.FindBuffIndex(buff) == -1)
+                                    npc.AddBuff(buff, 120);
 
-                                    if (player.infernoCounter % dmgRate == 0)
-                                        player.ApplyDamageToNPC(npc, BaseDamage(player), 0f, 0, false);
-                                }
-                                else
-                                {
-                                    int time = player.FargoSouls().TimeSinceHurt;
-                                    float minTime = 60 * 4;
-                                    if (time > minTime)
-                                    {
-                                        float maxBonus = 4; // at 16s
-                                        float bonus = MathHelper.Clamp(time / (60 * 4), 1, maxBonus);
-                                        int naturedmg = (int)(BaseDamage(player) * bonus);
-
-                                        if (player.infernoCounter % dmgRate == 0)
-                                        {
-                                            player.ApplyDamageToNPC(npc, naturedmg, 0f, 0, false);
-                                            int heal = naturedmg / 100;
-                                            if (player.HasEffect<CrimsonEffect>() && !healed && heal > 0)
-                                            {
-                                                healed = true;
-                                                player.FargoSouls().HealPlayer(heal);
-                                            }  
-                                        }
-                                    }
-                                }
+                                if (player.infernoCounter % dmgRate == 0)
+                                    player.ApplyDamageToNPC(npc, BaseDamage(player), 0f, 0, false);
 
                                 int moltenDebuff = ModContent.BuffType<Buffs.Souls.MoltenAmplifyBuff>();
                                 if (npc.FindBuffIndex(moltenDebuff) == -1)

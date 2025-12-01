@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         if (t != -1)
                         {
                             int b = target.FindBuffIndex(BuffID.Webbed);
-                            TargetIsWebbed = b != -1; //remember if target is webbed until counter activates again
+                            TargetIsWebbed = (b != -1) || target.stickyBreak > 0; //remember if target is webbed until counter activates again
                         }
                     }
 

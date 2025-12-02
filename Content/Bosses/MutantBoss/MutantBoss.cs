@@ -2924,7 +2924,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 120 : 180))
             {
                 if (!Main.dedServ && Main.LocalPlayer.active)
-                    FargoSoulsUtil.ScreenshakeRumble(6);
+                    FargoSoulsUtil.ScreenshakeRumble(5);
 
                 if (FargoSoulsUtil.HostCheck)
                 {

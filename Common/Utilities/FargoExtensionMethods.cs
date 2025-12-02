@@ -152,7 +152,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 return false;
             return player.FargoSouls().ForceEffect(item.ModItem);
         }
-            
+
         public static bool Alive(this Player player) => player != null && player.active && !player.dead && !player.ghost;
         public static bool Alive(this Projectile projectile) => projectile != null && projectile.active;
         public static bool Alive(this NPC npc) => npc != null && npc.active;
@@ -229,7 +229,7 @@ namespace FargowiltasSouls //lets everything access it without using
             }
             return -1;
         }
-        public static Item FindAmmo(this Player player, List <int> ammoID)
+        public static Item FindAmmo(this Player player, List<int> ammoID)
         {
             Item ammo = new();
             bool gotammo = false;
@@ -401,34 +401,33 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             switch (projectile.type)
             {
+                // Celebration Mk2
                 case ProjectileID.Celeb2Rocket:
                 case ProjectileID.Celeb2RocketExplosive:
                 case ProjectileID.Celeb2RocketLarge:
                 case ProjectileID.Celeb2RocketExplosiveLarge:
                     if (Dynamic && projectile.FargoSouls().SourceItemType == ItemID.Celeb2 && projectile.ai[0] == 3f)
+                    {
                         return true;
+                    }
                     break;
 
-                case ProjectileID.FinalFractal: // Zenith // could probably use source null check here and use source first to speed things up but oh well I'll do it later
-                    if (Dynamic && player is not null && projectile.FargoSouls().SourceItemType == ItemID.Zenith)
+                case ProjectileID.FinalFractal: // Zenith
+                    if (Dynamic && player is not null && source is not null && projectile.FargoSouls().SourceItemType == ItemID.Zenith)
                     {
                         Item heldItem = player.HeldItem;
-                        bool noApprentice = false;
-                        if (FargoSoulsPlayer.ApprenticeSupportItem is null)
-                            noApprentice = true;
+                        Item? aItem = FargoSoulsPlayer.ApprenticeSupportItem;
 
-                        if (noApprentice && heldItem is not null && player.GetSource_ItemUse_WithPotentialAmmo(heldItem, 0) is EntitySource_ItemUse_WithAmmo)
+                        if (aItem is null && heldItem is not null && source is EntitySource_ItemUse_WithAmmo)
                         {
-                            if (player.itemAnimation <= (int)((float)heldItem.useAnimation * 2f / 3f))
+                            if (player.itemAnimation <= (int)(heldItem.useAnimation * 2f / 3f))
                             {
                                 return true;
                             }
                         }
-#pragma warning disable CS8604
-                        else if (!noApprentice && heldItem is not null && player.GetSource_ItemUse_WithPotentialAmmo(FargoSoulsPlayer.ApprenticeSupportItem, 0) is EntitySource_ItemUse_WithAmmo)
-#pragma warning restore CS8604
+                        else if (aItem is not null && heldItem is not null && source is EntitySource_ItemUse_WithAmmo)
                         {
-                            if (player.itemAnimation <= (int)((float)FargoSoulsPlayer.ApprenticeSupportItem.useAnimation * 2f / 3f))
+                            if (player.itemAnimation <= (int)(aItem.useAnimation * 2f / 3f))
                             {
                                 return true;
                             }
@@ -438,7 +437,9 @@ namespace FargowiltasSouls //lets everything access it without using
 
                 default:
                     if (ProjectileID.Sets.CultistIsResistantTo[projectile.type])
+                    {
                         return true;
+                    }
                     break;
             }
             return false;

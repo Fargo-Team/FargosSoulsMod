@@ -11,7 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 namespace FargowiltasSouls
 {
-    internal abstract class ILEditUtils : ModSystem
+    internal abstract class ILEditUtils_Souls : ModSystem
     {
         public static bool CanFallthrough(Player player)
         {
@@ -76,7 +76,7 @@ namespace FargowiltasSouls
             return velocity;
         }
     }
-    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils
+    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Mount.DrillSmartCursor_Blocks += Mount_DrillSmartCursor_Blocks_IL;
         public static void Mount_DrillSmartCursor_Blocks_IL(ILContext context)
@@ -102,7 +102,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Mul); // Multiply
         }
     }
-    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ILEditUtils // This is nearly a copy paste of the above IL because they are practically mirrored in origin
+    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ILEditUtils_Souls // This is nearly a copy paste of the above IL because they are practically mirrored in origin
     {
         public override void OnModLoad() => IL_Mount.DrillSmartCursor_Walls += Mount_DrillSmartCursor_Walls_IL;
         public static void Mount_DrillSmartCursor_Walls_IL(ILContext context)
@@ -128,7 +128,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Mul); // Multiply
         }
     }
-    internal sealed class PlayerInput_GamePadInput_ILEdit : ILEditUtils
+    internal sealed class PlayerInput_GamePadInput_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_PlayerInput.GamePadInput += PlayerInput_GamePadInput_IL;
         public static void PlayerInput_GamePadInput_IL(ILContext context)
@@ -164,7 +164,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Stloc_S, (byte)16); // Set cursor range to the value
         }
     }
-    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ILEditUtils
+    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL;
         public static void Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL(ILContext context)
@@ -181,7 +181,7 @@ namespace FargowiltasSouls
             cursor.EmitAnd(); // Push the two bools together
         }
     }
-    internal sealed class Player_Update_ILEdit : ILEditUtils
+    internal sealed class Player_Update_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Player.Update += Player_Update_IL;
         public static void Player_Update_IL(ILContext context)
@@ -200,7 +200,7 @@ namespace FargowiltasSouls
             cursor.EmitDelegate(CanFallthrough); // outputs 1 or 0, next instruction is "or" to include this and the previous stuff we collected with EmitOr
         }
     }
-    internal sealed class Player_UpdateBuffs_ILEdit : ILEditUtils
+    internal sealed class Player_UpdateBuffs_ILEdit : ILEditUtils_Souls
     {
         public static bool ShouldNerf() => WorldSavingSystem.EternityMode && !NPC.downedBoss2;
         public override void OnModLoad() => IL_Player.UpdateBuffs += Player_UpdateBuffs_IL;
@@ -238,7 +238,7 @@ namespace FargowiltasSouls
             cursor.Remove();
         }
     }
-    internal sealed class Projectile_AI_099_1_ILEdit : ILEditUtils
+    internal sealed class Projectile_AI_099_1_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Projectile.AI_099_1 += Projectile_AI_099_1_IL;
         public static void Projectile_AI_099_1_IL(ILContext context)
@@ -264,7 +264,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_0); // Compensate for its usage from earlier by filling in the rest for next instruction}
         }
     }
-    internal sealed class Projectile_AI_099_2_ILEdit : ILEditUtils
+    internal sealed class Projectile_AI_099_2_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Projectile.AI_099_2 += Projectile_AI_099_2_IL;
         public static void Projectile_AI_099_2_IL(ILContext context)
@@ -296,7 +296,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldloc_S, (byte)5); // Compensate for using the original one by filling in the rest for next instruction
         }
     }
-    internal sealed class Projectile_AI_130_FlameBurstTower_ILEdit : ILEditUtils
+    internal sealed class Projectile_AI_130_FlameBurstTower_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Projectile.AI_130_FlameBurstTower += Projectile_AI_130_FlameBurstTower_IL;
         public static void Projectile_AI_130_FlameBurstTower_IL(ILContext context)
@@ -313,7 +313,7 @@ namespace FargowiltasSouls
             cursor.EmitDelegate(PredictiveAim); // change the projectile velocity to become better at predicting
         }
     }
-    internal sealed class Projectile_Damage_ILEdit : ILEditUtils
+    internal sealed class Projectile_Damage_ILEdit : ILEditUtils_Souls
     {
         public override void OnModLoad() => IL_Projectile.Damage += Projectile_Damage_IL;
         public static void Projectile_Damage_IL(ILContext context)

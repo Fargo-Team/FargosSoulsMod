@@ -47,6 +47,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             player.AddEffect<FrostEffect>(Item);
             // chloro
             //player.AddEffect<ChloroMinion>(Item);
+            player.FargoSouls().ChlorophyteEnchantActive = true;
             player.AddEffect<JungleHerbEffect>(Item);
             player.AddEffect<JungleDashEffect>(Item);
             player.AddEffect<JungleSporesEffect>(Item);

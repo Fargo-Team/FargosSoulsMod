@@ -158,7 +158,7 @@ LifeRitual.DisplayName: Печать Жизни
 NatureBullet.DisplayName: Пуля Природы
 NatureCloudMoving.DisplayName: Облако Природы
 NatureCloudRaining.DisplayName: Облако Природы
-NatureCrystalLeaf.DisplayName: Кристальный лист
+NatureCrystalLeaf.DisplayName: Спора Плантеры
 NatureDeathray.DisplayName: Луч смерти Природы
 NatureDeathraySmall.DisplayName: Луч смерти Природы
 NatureExplosion.DisplayName: Взрыв Природы
@@ -270,7 +270,7 @@ CelestialRuneIceSpike.DisplayName: Ледяной шип
 CelestialRuneLightningArc.DisplayName: Молния
 ClingerFlame.DisplayName: Проклятые огни
 ClownBomb.DisplayName: Бомба клоуна
-CrystalLeafShot.DisplayName: Кристальный лист
+CrystalLeafShot.DisplayName: Спора Плантеры
 CultistArrow.DisplayName: Стрела культиста
 CultistFireball.DisplayName: Огненный шар
 CultistRitual.DisplayName: Ритуал культиста
@@ -336,7 +336,7 @@ MothronZenith.DisplayName: Зенит
 PhantasmalBolt2.DisplayName: Призрачный снаряд
 PhantasmalSphereDeathray.DisplayName: Призрачный луч смерти
 PhantasmalSphereRing.DisplayName: Призрачная сфера
-PlanteraCrystalLeafRing.DisplayName: Кристальный лист
+PlanteraCrystalLeafRing.DisplayName: Спора Плантеры
 PlanteraTentacle.DisplayName: Цветущее щупальце
 PrimeGuardian.DisplayName: Страж темницы Прайм
 PrimeTrail.DisplayName: След
@@ -911,12 +911,12 @@ BetsyDD2Shield.DisplayName: Этерианский щит
 CursedFlameThrower.DisplayName: Проклятое пламя
 MushroomSpore.DisplayName: Грибная спора
 NekhakhaExplosion.DisplayName: Взрыв
-// SuperBloodCut.DisplayName: Super Blood Cut
+SuperBloodCut.DisplayName: Рана
 PalmwoodAcorn.DisplayName: Жёлудь
 ShadowTendril.DisplayName: Теневой усик
 TimberLeafStorm.DisplayName: Лист
-// CursedSkullShot.DisplayName: Cursed Skull Shot
+CursedSkullShot.DisplayName: Проклятый выстрел
 FusedBomb.DisplayName: Бомба
-// DD2KoboldDeathExplosion.DisplayName: Explosion
-// SnowEnchantMist.DisplayName: Snow Enchant Mist
-// NatureSporeCloud.DisplayName: Nature Spore Cloud
+DD2KoboldDeathExplosion.DisplayName: Взрыв
+SnowEnchantMist.DisplayName: Морозный туман
+NatureSporeCloud.DisplayName: Споровое облако

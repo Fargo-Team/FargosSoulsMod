@@ -437,7 +437,7 @@ PearlwoodEnchant: {
 		'''
 		Retreiving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
 		While empowered, your critical strikes reroll favorably
-		Your attacks occasionally spawn mana stars on-hit
+		Your attacks occasionally spawn mana pickups on hit
 		'Too little, too late…'
 		''' */
 }
@@ -894,7 +894,7 @@ TimberForce: {
 	// DisplayName: Force of Timber
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/PearlwoodEnchant] Your attacks occasionally spawn mana stars on-hit
+		[i:FargowiltasSouls/PearlwoodEnchant] Your attacks occasionally spawn mana pickups on hit
 		[i:FargowiltasSouls/PearlwoodEnchant] Retreiving pickups empowers you, making your crits reroll favorably for 5 seconds
 		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] While empowered, your attacks are accompanied by a storm of leaves which shred enemy defenses
 		[i:FargowiltasSouls/RichMahoganyEnchant] All grappling hooks shoot, pull, and retract 2x as fast
@@ -1249,7 +1249,7 @@ GuttedHeart: {
 		Increases max life by 10%
 		Creepers hover around you blocking some damage
 		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
-		Creepers briefly inflict Ichor on-hit
+		Creepers briefly inflict Ichor on hit
 		'Once beating in the mind of a defeated foe'
 		''' */
 }

@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -10,15 +14,13 @@ using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Systems;
-
+using Luminance.Core.Graphics;
 //using FargowiltasSouls.Content.Buffs.Souls;
 //using FargowiltasSouls.Content.Projectiles.Critters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -420,53 +422,76 @@ namespace FargowiltasSouls.Content.Items
             return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
         }
 
+        public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (player.FargoSouls().PearlwoodCritDuration > 0 && hit.Crit)
+            {
+                //this needs to be done post crit 
+                int rerolls = player.FargoSouls().ForceEffect<PearlwoodEnchant>() ? 2 : 1;
+                for (int i = 0; i < rerolls; i++)
+                {
+                    if (Main.rand.Next(0, 100) < (int)player.ActualClassCrit(item.DamageType))
+                    {
+                        for (int j = 0; j < 3; j++)
+                        {
+                            Vector2 vel = Main.rand.NextFloat(4, 8) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                            Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
+                            Particle p = new SmallSparkle(target.Center + vel * 2, vel, color, Main.rand.NextFloat(), Main.rand.Next(12, 20), Main.rand.NextFloat(MathHelper.TwoPi), 20);
+                            p.Spawn();
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+
         //        public override bool AltFunctionUse(Item item, Player player)
         //        {
         //            FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            //            if (modPlayer.WoodEnchant)
-            //            {
-            //                switch (item.type)
-            //                {
-            //                    case ItemID.Bunny:
-            //                    case ItemID.Bird:
-            //                    case ItemID.BlueJay:
-            //                    case ItemID.Cardinal:
-            //                        return true;
+        //            if (modPlayer.WoodEnchant)
+        //            {
+        //                switch (item.type)
+        //                {
+        //                    case ItemID.Bunny:
+        //                    case ItemID.Bird:
+        //                    case ItemID.BlueJay:
+        //                    case ItemID.Cardinal:
+        //                        return true;
 
-            //                }
-            //            }
+        //                }
+        //            }
 
 
 
-            //            return base.AltFunctionUse(item, player);
-            //        }
+        //            return base.AltFunctionUse(item, player);
+        //        }
 
-            //        public override bool NewPreReforge(Item item)
-            //        {
-            //            /*if (Main.player[item.owner].FargoSouls().SecurityWallet)
-            //            {
-            //                switch(item.prefix)
-            //                {
-            //                    case PrefixID.Warding:  if (SoulConfig.Instance.walletToggles.Warding)  return false; break;
-            //                    case PrefixID.Violent:  if (SoulConfig.Instance.walletToggles.Violent)  return false; break;
-            //                    case PrefixID.Quick:    if (SoulConfig.Instance.walletToggles.Quick)    return false; break;
-            //                    case PrefixID.Lucky:    if (SoulConfig.Instance.walletToggles.Lucky)    return false; break;
-            //                    case PrefixID.Menacing: if (SoulConfig.Instance.walletToggles.Menacing) return false; break;
-            //                    case PrefixID.Legendary:if (SoulConfig.Instance.walletToggles.Legendary)return false; break;
-            //                    case PrefixID.Unreal:   if (SoulConfig.Instance.walletToggles.Unreal)   return false; break;
-            //                    case PrefixID.Mythical: if (SoulConfig.Instance.walletToggles.Mythical) return false; break;
-            //                    case PrefixID.Godly:    if (SoulConfig.Instance.walletToggles.Godly)    return false; break;
-            //                    case PrefixID.Demonic:  if (SoulConfig.Instance.walletToggles.Demonic)  return false; break;
-            //                    case PrefixID.Ruthless: if (SoulConfig.Instance.walletToggles.Ruthless) return false; break;
-            //                    case PrefixID.Light:    if (SoulConfig.Instance.walletToggles.Light)    return false; break;
-            //                    case PrefixID.Deadly:   if (SoulConfig.Instance.walletToggles.Deadly)   return false; break;
-            //                    case PrefixID.Rapid:    if (SoulConfig.Instance.walletToggles.Rapid)    return false; break;
-            //                    default: break;
-            //                }
-            //            }*/
-            //            return true;
-            //        }
+        //        public override bool NewPreReforge(Item item)
+        //        {
+        //            /*if (Main.player[item.owner].FargoSouls().SecurityWallet)
+        //            {
+        //                switch(item.prefix)
+        //                {
+        //                    case PrefixID.Warding:  if (SoulConfig.Instance.walletToggles.Warding)  return false; break;
+        //                    case PrefixID.Violent:  if (SoulConfig.Instance.walletToggles.Violent)  return false; break;
+        //                    case PrefixID.Quick:    if (SoulConfig.Instance.walletToggles.Quick)    return false; break;
+        //                    case PrefixID.Lucky:    if (SoulConfig.Instance.walletToggles.Lucky)    return false; break;
+        //                    case PrefixID.Menacing: if (SoulConfig.Instance.walletToggles.Menacing) return false; break;
+        //                    case PrefixID.Legendary:if (SoulConfig.Instance.walletToggles.Legendary)return false; break;
+        //                    case PrefixID.Unreal:   if (SoulConfig.Instance.walletToggles.Unreal)   return false; break;
+        //                    case PrefixID.Mythical: if (SoulConfig.Instance.walletToggles.Mythical) return false; break;
+        //                    case PrefixID.Godly:    if (SoulConfig.Instance.walletToggles.Godly)    return false; break;
+        //                    case PrefixID.Demonic:  if (SoulConfig.Instance.walletToggles.Demonic)  return false; break;
+        //                    case PrefixID.Ruthless: if (SoulConfig.Instance.walletToggles.Ruthless) return false; break;
+        //                    case PrefixID.Light:    if (SoulConfig.Instance.walletToggles.Light)    return false; break;
+        //                    case PrefixID.Deadly:   if (SoulConfig.Instance.walletToggles.Deadly)   return false; break;
+        //                    case PrefixID.Rapid:    if (SoulConfig.Instance.walletToggles.Rapid)    return false; break;
+        //                    default: break;
+        //                }
+        //            }*/
+        //            return true;
+        //        }
 
         public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {

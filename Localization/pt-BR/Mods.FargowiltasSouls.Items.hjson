@@ -1290,7 +1290,7 @@ GuttedHeart: {
 		Increases max life by 10%
 		Creepers hover around you blocking some damage
 		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
-		Creepers briefly inflict Ichor on-hit
+		Creepers briefly inflict Ichor on hit
 		'Once beating in the mind of a defeated foe'
 		''' */
 }

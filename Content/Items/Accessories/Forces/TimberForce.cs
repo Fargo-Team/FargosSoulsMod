@@ -93,14 +93,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 var modPlayer = player.FargoSouls();
                 if (modPlayer.PearlwoodCritDuration > 0)
                 {
-                    if (Main.rand.NextBool(4))
+                    if (!player.IncrementCooldownTowards<LeafStormEffect>(1, 4) && FargoSoulsUtil.HostCheck)
                     {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 26f;
-                            vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.26f);
-                            FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<LeafStormEffect>(), player.Center, vel, ModContent.ProjectileType<TimberLeafStorm>(), BaseDamage(player), 0f, player.whoAmI);
-                        }
+                        player.SetCooldown<LeafStormEffect>(0);
+                        Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 26f;
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.26f);
+                        FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<LeafStormEffect>(), player.Center, vel, ModContent.ProjectileType<TimberLeafStorm>(), BaseDamage(player), 0f, player.whoAmI);
                     }
                 }
             }

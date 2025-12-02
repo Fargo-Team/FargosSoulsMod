@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     modPlayer.AncientShadowCounter++;
                 else modPlayer.AncientShadowCounter = 4;
 
-                
+                AshadowProc(player, target);
             }
         }
         public static void AshadowProc(Player player, NPC target)

@@ -78,4 +78,4 @@ AntiSpam: Удерживаемые снаряды наносят удары ча
 Tipsy: Уменьшение защиты дебаффа «Опьянение» увеличено на 2 ед. защиты
 Trimarang: Скорость бумеранга увеличена вдвое
 SkyFracture: Скорость снарядов увеличена
-// FlameburstSentry: Improved projectile accuracy, and sentry now prioritizes elevated targets.
+// FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy

@@ -86,8 +86,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
-            int critChance = (int)player.ActualClassCrit(proj.DamageType);
-            PearlwoodCritReroll(player, ref modifiers, critChance, target);
+            PearlwoodCritReroll(player, ref modifiers, proj.CritChance, target);
         }
         public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
@@ -109,20 +108,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (Main.rand.Next(0, 100) < critChance)
                 {
                     modifiers.SetCrit();
-                    for (int j = 0; j < 7; j++)
-                    {
-                        Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
-                        Particle p = new SmallSparkle(
-                            worldPosition: Main.rand.NextVector2FromRectangle(target.Hitbox),
-                            velocity: (Main.rand.NextFloat(10, 25) * Vector2.UnitX).RotatedByRandom(MathHelper.TwoPi),
-                            drawColor: color,
-                            scale: 1f,
-                            lifetime: Main.rand.Next(10, 15),
-                            rotation: 0,
-                            rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                            );
-                        p.Spawn();
-                    }
                     break; // no need for this to run twice
                 }
             }

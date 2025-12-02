@@ -62,7 +62,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int CosmosMoonCycle;
         public bool CosmosForce;
         public bool LifeForceActive;
-        public float AuraSizeBonus;
         public int TerrariaSoulProcCD;
         public int AncientShadowCD;
         public float AncientShadowCounter;

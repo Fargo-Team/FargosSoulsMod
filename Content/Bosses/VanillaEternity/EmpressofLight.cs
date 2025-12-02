@@ -142,7 +142,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (npc.ai[1] % 5 == 0)
                             {
-                                for (float i = 0; i < 1; i += 1f / 24f)
+                                float swords = WorldSavingSystem.MasochistModeReal ? 20f : 16f;
+                                for (float i = 0; i < 1; i += 1f / swords)
                                 {
                                     Vector2 spinningpoint = Vector2.UnitY.RotatedBy(MathHelper.PiOver2 + MathHelper.TwoPi * i + startRotation);
                                     if (FargoSoulsUtil.HostCheck)

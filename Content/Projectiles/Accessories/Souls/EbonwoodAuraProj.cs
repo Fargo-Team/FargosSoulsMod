@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
+        public ref float FadeIn => ref Projectile.localAI[2];
         public override void AI()
         {
             if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
@@ -47,8 +48,32 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.Center = player.Center;
             Projectile.timeLeft = 60;
             Projectile.ai[0] = ShadewoodEffect.Range(player, player.ForceEffect<EbonwoodEffect>());
+
+            bool fade = true;
+            foreach (var npc in Main.ActiveNPCs)
+            {
+                if (npc.Hostile() && !npc.dontTakeDamage && npc.DistanceSQ(Projectile.Center) < Projectile.ai[0] * Projectile.ai[0] * 4)
+                {
+                    fade = false;
+                    break;
+                }
+            }
+            if (fade)
+            {
+                if (FadeIn > 0)
+                    FadeIn -= 1f / 120;
+                else
+                    FadeIn = 0;
+
+            }
+            else
+            {
+                if (FadeIn < 1)
+                    FadeIn += 1f / 30;
+                else
+                    FadeIn = 1;
+            }
         }
-        public static bool CombinedAura(Player player) => player.HasEffect<NatureEffect>() && player.HasEffect<MoltenEffect>() && (player.HasEffect<EbonwoodEffect>() || player.HasEffect<EbonwoodEffect>()) && player.HasEffect<TimberEffect>();
         public override bool PreDraw(ref Color lightColor)
         {
             if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
@@ -63,10 +88,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             }
 
-            if (CombinedAura(player))
-            {
-                return false;
-            }
 
             Color darkColor = Color.Magenta;
             Color mediumColor = Color.MediumPurple;
@@ -79,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             var diagonalNoise = FargoAssets.WavyNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
-            var maxOpacity = Projectile.Opacity * (target.HasEffectEnchant<EbonwoodEffect>() ? 1f : 0.12f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+            var maxOpacity = Projectile.Opacity * FadeIn * (target.HasEffectEnchant<EbonwoodEffect>() ? 1f : 0.12f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
             ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
             borderShader.TrySetParameter("colorMult", 7.35f);

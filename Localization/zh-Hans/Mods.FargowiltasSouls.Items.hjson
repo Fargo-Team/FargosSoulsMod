@@ -868,19 +868,6 @@ NatureForce: {
 		[i:FargowiltasSouls/RainEnchant] 产生一把伞，可从上方抵挡最多200点伤害
 		“走遍荒野的每一个秘密角落”
 		'''
-	/* RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/CrimsonEnchant] You have an aura that siphons life from nearby enemies
-		[i:FargowiltasSouls/CrimsonEnchant] Life siphon is stronger if you haven't taken damage recently
-		[i:FargowiltasSouls/MoltenEnchant] Deal 1.15x damage to enemies in the aura
-		[i:FargowiltasSouls/ChlorophyteEnchant] Occasionally fire leaf crystal shots at enemies in the aura
-		[i:FargowiltasSouls/ShroomiteEnchant] Leaf crystal shots spawn a cloud of mushrooms on hit
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them grants Mushroom Power for 20 seconds
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushroom Power grants +12% damage and crit and increases your aura size
-		[i:FargowiltasSouls/FrostEnchant] Your attacks briefly inflict Frostburn and Frostbite
-		[i:FargowiltasSouls/RainEnchant] Spawns an umbrella that deflects up to 200 damage from above
-		'Tapped into every secret of the wilds'
-		''' */
 }
 
 DeathForce: {

@@ -730,10 +730,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             for (int j = -1; j <= 1; j += 2) //spray spikes
                             {
                                 Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(10) * j));
-                                const int max = 12;
+                                int max = PhaseTwo ? 12 : 7;
+                                float rot = PhaseTwo ? 0.8f : 0.6f;
                                 for (int i = 0; i < max; i++)
                                 {
-                                    Vector2 vel = Main.rand.NextFloat(5f, 15f) * j * baseVel.RotatedBy(MathHelper.PiOver4 * 0.8f / max * i * -j);
+                                    Vector2 vel = Main.rand.NextFloat(5f, 15f) * j * baseVel.RotatedBy(MathHelper.PiOver4 * rot / max * i * -j);
                                     vel *= WorldSavingSystem.MasochistModeReal ? 2f : 1.5f;
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ProjectileID.QueenSlimeMinionBlueSpike, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                                 }
@@ -970,6 +971,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else
             {
                 NPC.ai[1] = 0; // reset animation timer
+                /*
                 if (WorldSavingSystem.MasochistModeReal)
                 {
                     if (cycleTimer % 15 == 0)
@@ -984,6 +986,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
                 }
+                */
             }
             if (Timer > startup + cycleTime * explosions)
             {

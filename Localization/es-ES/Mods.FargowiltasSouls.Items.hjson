@@ -186,7 +186,7 @@ EbonwoodEnchant: {
 	// DisplayName: Ebonwood Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an aura of corruption
+		You are surrounded by an aura of corruption while in combat
 		Having enemies in the aura builds up Corruption
 		Corruption causes attacks to deal up to 3 flat extra damage and grants up to 4% damage reduction
 		'Untapped potential'
@@ -333,8 +333,9 @@ MoltenEnchant: {
 	// DisplayName: Molten Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an inferno ring
-		Enemies in the inferno ring take 1.15x damage and are ignited
+		You radiate heat while in combat
+		Nearby enemies are ignited and take damage over time
+		+15% damage while any enemy is ignited
 		'They shall know the fury of hell' 
 		''' */
 }
@@ -505,7 +506,7 @@ ShadewoodEnchant: {
 	// DisplayName: Shadewood Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an aura of blood
+		You are surrounded by an aura of blood while in combat
 		Having enemies in the aura siphons blood power from them
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
@@ -837,23 +838,13 @@ NatureForce: {
 	// DisplayName: Force of Nature
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/CrimsonEnchant][i:FargowiltasSouls/MoltenEnchant][i:FargowiltasSouls/ChlorophyteEnchant][i:FargowiltasSouls/ShroomiteEnchant] You have an aura that siphons life from nearby enemies, increases damage taken, and auto-attacks them
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and buff your offenses for 20 seconds
-		[i:FargowiltasSouls/FrostEnchant] Your attacks briefly inflict Frostburn and Frostbite
-		[i:FargowiltasSouls/RainEnchant] Spawns an umbrella that deflects up to 200 damage from above
-		'Tapped into every secret of the wilds'
-		''' */
-	/* RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/CrimsonEnchant] You have an aura that siphons life from nearby enemies
-		[i:FargowiltasSouls/CrimsonEnchant] Life siphon is stronger if you haven't taken damage recently
-		[i:FargowiltasSouls/MoltenEnchant] Deal 1.15x damage to enemies in the aura
-		[i:FargowiltasSouls/ChlorophyteEnchant] Occasionally fire leaf crystal shots at enemies in the aura
-		[i:FargowiltasSouls/ShroomiteEnchant] Leaf crystal shots spawn a cloud of mushrooms on hit
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them grants Mushroom Power for 20 seconds
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushroom Power grants +12% damage and crit and increases your aura size
-		[i:FargowiltasSouls/FrostEnchant] Your attacks briefly inflict Frostburn and Frostbite
-		[i:FargowiltasSouls/RainEnchant] Spawns an umbrella that deflects up to 200 damage from above
+		[i:FargowiltasSouls/FrostEnchant] Being close to enemies releases a damaging spore cloud that inflicts Frostburn and Hellfire
+		[i:FargowiltasSouls/FrostEnchant] You build up spores over time while far from enemies, faster while not attacking
+		[i:FargowiltasSouls/MoltenEnchant] You deal +20% damage while any enemies are affected by the spore cloud
+		[i:FargowiltasSouls/ChlorophyteEnchant] Reduced dash cooldown, dashing builds up spores, increases alchemy plant collection
+		[i:FargowiltasSouls/CrimsonEnchant] The mist steals life on hit, increased if you haven't taken damage recently
+		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them builds up spores and grants Mushroom Power
+		[i:FargowiltasSouls/RainEnchant] The mist reduces damage of enemy projectiles that pass through it
 		'Tapped into every secret of the wilds'
 		''' */
 }

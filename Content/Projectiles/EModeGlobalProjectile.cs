@@ -1013,7 +1013,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (sourceNPC.HasValidTarget)
                             {
-                                float modifier = WorldSavingSystem.MasochistModeReal ? 0.6f : 0.4f;
+                                float modifier = WorldSavingSystem.MasochistModeReal ? 0.5f : 0.4f;
                                 projectile.position += modifier * (Main.player[sourceNPC.target].position - Main.player[sourceNPC.target].oldPosition);
                             }
                         }

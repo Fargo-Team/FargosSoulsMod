@@ -842,9 +842,9 @@ NatureForce: {
 		[i:FargowiltasSouls/FrostEnchant] You build up spores over time while far from enemies, faster while not attacking
 		[i:FargowiltasSouls/MoltenEnchant] You deal +20% damage while any enemies are affected by the spore cloud
 		[i:FargowiltasSouls/ChlorophyteEnchant] Reduced dash cooldown, dashing builds up spores, increases alchemy plant collection
-		[i:FargowiltasSouls/CrimsonEnchant] The mist steals life on hit, increased if you haven't taken damage recently
+		[i:FargowiltasSouls/CrimsonEnchant] The spore clouds steal life on hit, increased if you haven't taken damage recently
 		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them builds up spores and grants Mushroom Power
-		[i:FargowiltasSouls/RainEnchant] The mist reduces damage of enemy projectiles that pass through it
+		[i:FargowiltasSouls/RainEnchant] The spore clouds reduce damage of enemy projectiles that pass through them
 		'Tapped into every secret of the wilds'
 		'''
 }

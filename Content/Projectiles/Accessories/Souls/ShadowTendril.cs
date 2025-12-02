@@ -67,36 +67,52 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.dust[d].velocity = -Projectile.velocity / 2;
             Main.dust[d].fadeIn = 0.5f;
 
-            int target = (int)Target;
-            if (target != -1)
+            NPC? ValidTarget(int index) => index.IsWithinBounds(Main.maxNPCs) && Main.npc[index].Hostile() && Main.npc[index].CanBeChasedBy(Projectile) ? Main.npc[index] : null;
+            var n = ValidTarget((int)Target);
+            if (n == null)
             {
-                NPC n = Main.npc[target];
-
-                if (Timer < 20)
+                for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.05f);
-                }
-                else
-                {
-                    Vector2 idlePosition = n.Center;
-                    Vector2 toIdlePosition = idlePosition - Projectile.Center;
-                    float distance = toIdlePosition.Length();
-                    float speed = 80f;
-                    float inertia = 6f;
-                    toIdlePosition.Normalize();
-                    toIdlePosition *= speed;
-                    Projectile.velocity = (Projectile.velocity * (inertia - 1f) + toIdlePosition) / inertia;
-                    if (distance == 0)
-                        Projectile.velocity = Vector2.Zero;
-                    if (distance < Projectile.velocity.Length())
-                        Projectile.velocity = Vector2.Normalize(Projectile.velocity) * distance;
-                    if (Projectile.velocity == Vector2.Zero && distance > 10)
+                    if (ValidTarget(i) is NPC nPC && nPC.Center.DistanceSQ(Projectile.Center) < 360000f)
                     {
-                        Projectile.velocity.X = -0.15f;
-                        Projectile.velocity.Y = -0.05f;
+                        n ??= nPC;
+                        break;
+                        /*else if (n != null && nPC.Center.DistanceSQ(Projectile.Center) < n.Center.DistanceSQ(Projectile.Center)) // Prioritizes closer enemies if original target was gone
+                        {
+                            n = nPC;
+                        }*/
                     }
                 }
-                    
+                if (n == null)
+                {
+                    Projectile.Kill();
+                    return;
+                }
+            }
+
+            if (Timer < 20)
+            {
+                Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.05f);
+            }
+            else
+            {
+                Vector2 idlePosition = n.Center;
+                Vector2 toIdlePosition = idlePosition - Projectile.Center;
+                float distance = toIdlePosition.Length();
+                float speed = 80f;
+                float inertia = 6f;
+                toIdlePosition.Normalize();
+                toIdlePosition *= speed;
+                Projectile.velocity = (Projectile.velocity * (inertia - 1f) + toIdlePosition) / inertia;
+                if (distance == 0)
+                    Projectile.velocity = Vector2.Zero;
+                if (distance < Projectile.velocity.Length())
+                    Projectile.velocity = Vector2.Normalize(Projectile.velocity) * distance;
+                if (Projectile.velocity == Vector2.Zero && distance > 10)
+                {
+                    Projectile.velocity.X = -0.15f;
+                    Projectile.velocity.Y = -0.05f;
+                }
             }
 
             if (Timer >= 30)

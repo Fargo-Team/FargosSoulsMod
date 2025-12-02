@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.dust[d].fadeIn = 0.5f;
 
             Projectile.velocity = BaseVelocity + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.TwoPi * Timer / 30) * 0.4f;
-            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16*5, true, true);
+            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16 * 5, true, true);
             if (target != -1 && Timer >= 30)
             {
                 NPC n = Main.npc[target];

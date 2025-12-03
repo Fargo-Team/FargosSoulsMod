@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.DamageType = DamageClass.Ranged;
             Item.width = 66;
             Item.height = 30;
-            Item.useTime = 5;
-            Item.useAnimation = 5;
+            Item.useTime = 30;
+            Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 0.5f;
             Item.value = Item.sellPrice(0, 2);

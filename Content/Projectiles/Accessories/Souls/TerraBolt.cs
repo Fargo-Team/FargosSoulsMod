@@ -15,18 +15,18 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Type] = 30;
+            ProjectileID.Sets.TrailCacheLength[Type] = 20;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 24;
-            Projectile.height = 24;
+            Projectile.width = 60;
+            Projectile.height = 60;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Magic;
+            Projectile.DamageType = DamageClass.Generic;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(new(94, 85, 220), Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(Color.Black, Color.Transparent, completionRatio) * 0.7f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

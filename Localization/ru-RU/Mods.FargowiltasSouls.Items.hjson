@@ -828,7 +828,7 @@ LifeForce: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/BeeEnchant] Даёт могучие крылья и эффекты рюкзака-улья
-		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/BeetleEnchant][i:FargowiltasSouls/CactusEnchant] В полёте вы оставляете за собой цветы, которые могут ранить врагов или восстанавливать ваше время полёта и усилять вас при касании
+		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/BeetleEnchant][i:FargowiltasSouls/CactusEnchant] В полёте вы оставляете за собой цветы, которые могут ранить врагов или восстанавливать ваше время полёта и усиливать вас при касании
 		[i:FargowiltasSouls/TurtleEnchant] Остановитесь на месте, чтобы войти в панцирь, уменьшающий получаемый урон одного удара
 		«Живое существо, неподвластное вашей воле — это редкость»
 		'''
@@ -866,10 +866,10 @@ DeathForce: {
 	DisplayName: Артефакт Смерти
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant] Ваши атаки сопровождаются теневыми усиками, которые усиливаются повторяющимися крит. ударами (перезарядка 10 секунд)
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant] Ваши критические удары сопровождаются теневыми усиками, которые усиливаются повторяющимися крит. ударами (перезарядка 10 секунд)
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Даёт теневой рывок, который обнуляет вашу вертикальную скорость и можно направить по диагонали
 		[i:FargowiltasSouls/ShinobiEnchant] Каждые 4 секунды, ваш рывок укрывает вас во тьму, делая вас неуязвимым во время рывка
-		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье, накладывает на врагов «Помеченный смертью» и усиляет теневые усики
+		[i:FargowiltasSouls/SpookyEnchant] Тёмные рывки вызывают круговой взмах косы, который похищает здоровье, накладывает на врагов «Помеченный смертью» и усиливает теневые усики
 		[i:FargowiltasSouls/NecroEnchant] Из павших врагов могут выпадать костяные кучи, усиливающие теневые усики при подборе
 		[i:FargowiltasSouls/NinjaEnchant] Пока вы двигаетесь медленно, вы также усиливаете усики
 		[i:FargowiltasSouls/DarkArtistEnchant] Во время атаки, оружие в следующем слоте обеспечивает огневую поддержку. Если оружия нет, усиливает усики
@@ -1828,7 +1828,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/HeartoftheMasochist] Увеличивает урон и шанс крит. удара для класса взятого оружия на 12% и сопротивление урону на 5%
 		[i:FargowiltasSouls/HeartoftheMasochist] Уменьшает ваш хёртбокс для снарядов; даёт базовые баффы зелий и классовых станций; при погружении в воду улучшает передвижение
 		[i:FargowiltasSouls/HeartoftheMasochist] Превращает все эффекты аксессуаров с миньонами в +4% к урону и пустые слоты призыва в +2% к урону за каждый (можно переключить)
-		При выключенном эффекте, призывает на вашу сторону [i:FargowiltasSouls/LithosphericCluster] мрачный фонарь, усиляющийся при парированиях,
+		При выключенном эффекте, призывает на вашу сторону [i:FargowiltasSouls/LithosphericCluster] мрачный фонарь, усиливающийся при парированиях,
 		[i:FargowiltasSouls/PureHeart] ползунов, блокирующих урон, [i:FargowiltasSouls/HeartoftheMasochist] тарелку, стреляющую пулями, и истинные глаза Ктулху
 		[i:FargowiltasSouls/SandsofTime] Используйте, чтобы телепортироваться к месту, где вы были за минуту до смерти
 		«Прими власть, прими вечность»

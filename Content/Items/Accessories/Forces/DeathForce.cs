@@ -114,16 +114,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void PostUpdateMiscEffects(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
                 modPlayer.AncientShadowCD--;
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: player.HasEffect<ShadowForceTendrilEffect>);
+                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             if (hitInfo.Crit && hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
             {
                 // stack effect
@@ -137,6 +141,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public static void AshadowProc(Player player, NPC target)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             if (modPlayer.AncientShadowCD <= 0)
             {
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling

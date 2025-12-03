@@ -90,9 +90,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             public static int BaseDamage(Player player) => (int)(90 * player.ActualClassDamage(DamageClass.Generic));
             public override void PostUpdateEquips(Player player)
             {
+                var modPlayer = player.FargoSouls();
+                if (modPlayer.TerrariaSoul)
+                    return;
                 player.IncrementCooldownTowards<LeafStormEffect>(-1, 0);
 
-                var modPlayer = player.FargoSouls();
                 if (modPlayer.WeaponUseTimer > 0)
                 {
                     if (player.GetCooldown<LeafStormEffect>() <= 0 && FargoSoulsUtil.HostCheck)

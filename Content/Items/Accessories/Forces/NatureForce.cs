@@ -114,6 +114,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (Main.myPlayer != player.whoAmI)
                 return;
             var modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
 
             if (player.ownedProjectileCounts[ModContent.ProjectileType<NatureSporeCloud>()] <= 0)
             {
@@ -127,7 +129,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("NatureSporeCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Forces", "NatureForce").Value, Color.LimeGreen,
-                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SPORE_CAP, true, 60 * 10, activeFunction: player.HasEffect<NatureSporeCloudEffect>);
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SPORE_CAP, true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureSporeCloudEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
 
 
             player.IncrementCooldown<NatureSporeCloudEffect>(1);

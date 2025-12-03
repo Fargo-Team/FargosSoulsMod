@@ -1,9 +1,16 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TerraBolt : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ClothiersCurse);
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
 
         public override void SetStaticDefaults()
         {
@@ -90,16 +97,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
             }
 
-            if (Timer < 20)
+            if (Timer < 4)
             {
-                Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.05f);
+                Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.12f);
             }
             else
             {
                 Vector2 idlePosition = n.Center;
                 Vector2 toIdlePosition = idlePosition - Projectile.Center;
                 float distance = toIdlePosition.Length();
-                float speed = 80f;
+                float speed = 60f;
                 float inertia = 6f;
                 toIdlePosition.Normalize();
                 toIdlePosition *= speed;
@@ -123,12 +130,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void OnKill(int timeleft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].fadeIn = 0.5f;
-            }
+            // run in OnHitNPC instead
         }
         int hitTimer = 0;
         public override bool? CanHitNPC(NPC target)
@@ -139,22 +141,79 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             target.AddBuff(BuffID.ShadowFlame, 240);
             hitTimer++;
+
+            // cosmos
+
+            //SoundEngine.PlaySound(SoundID.Item89, Projectile.position);
+
+            if (!Main.dedServ && Main.LocalPlayer.active)
+                ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 4f / 30);
+
+            if (Projectile.owner == Main.myPlayer)
+            {
+                int solar = ModContent.ItemType<SolarBooster>();
+                int vortex = ModContent.ItemType<VortexBooster>();
+                int nebula = ModContent.ItemType<NebulaBooster>();
+                int stardust = ModContent.ItemType<StardustBooster>();
+
+                List<int> possibleBoosters = [solar, vortex, nebula, stardust];
+
+                int itemType = possibleBoosters[Main.LocalPlayer.FargoSouls().CosmosMoonCycle];
+                if (!Main.item.Any(n => n.type == itemType))
+                {
+                    int n = Item.NewItem(Projectile.GetSource_FromThis(), Projectile.Hitbox, itemType, noGrabDelay: true);
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                        NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);
+                }
+                    
+            }
+
+            List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
+            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[Main.LocalPlayer.FargoSouls().CosmosMoonCycle] with { A = 50 }, scale: 3f);
+            for (int i = 0; i < 30; i++)
+            {
+                int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);
+                Main.dust[d].noGravity = true;
+                Main.dust[d].velocity = 25 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
+            }
+
+            // terra
+            target.AddBuff(BuffID.Electrified, 60 * 5);
+            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<LeadEffect>())
+                target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 60 * 5);
+
+            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<ObsidianEffect>())
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero,
+                    ModContent.ProjectileType<ObsidianExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                }
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
         public float WidthFunction(float completionRatio)
         {
             float baseWidth = Projectile.scale * Projectile.width * 1.3f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+            float threshold = 0.1f;
+            if (completionRatio < threshold)
+            {
+
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+            }
+            completionRatio = (completionRatio - threshold) / (1 - threshold);
+            return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
         }
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Color.Black, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(new Color(23, 26, 76), Color.Transparent, completionRatio) * 0.7f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

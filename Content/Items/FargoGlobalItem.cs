@@ -554,7 +554,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }*/
 
-            if (player.HasEffect<BeeEffect>() && inUse)
+            if (player.HasEffect<BeeEffect>() && !player.FargoSouls().TerrariaSoul && inUse)
             {
                 bool lifeForce = modPlayer.LifeForceActive;
                 if (modPlayer.BeeCD == 0)

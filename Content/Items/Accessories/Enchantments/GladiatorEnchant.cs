@@ -93,7 +93,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (player.HasEffect<WillEffect>())
             {
-                if (player.ownedProjectileCounts[ModContent.ProjectileType<GladiatorSpirit>()] == 0 && player.whoAmI == Main.myPlayer)
+                if (modPlayer.TerrariaSoul)
+                {
+                    player.AddBuff(ModContent.BuffType<GladiatorSpiritBuff>(), 2);
+                }
+                else if (player.ownedProjectileCounts[ModContent.ProjectileType<GladiatorSpirit>()] == 0 && player.whoAmI == Main.myPlayer)
                 {
                     Projectile proj = Projectile.NewProjectileDirect(GetSource_EffectItem(player), player.Center, Vector2.Zero, ModContent.ProjectileType<GladiatorSpirit>(), 0, 0f, player.whoAmI);
                     proj.netUpdate = true;

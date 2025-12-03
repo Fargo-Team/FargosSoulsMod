@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -63,6 +64,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool MutantsPresenceAffects => true;
         public override void PostUpdateEquips(Player player)
         {
+            if (player.FargoSouls().TerrariaSoul)
+            {
+                player.AddBuff(ModContent.BuffType<AmbrosiaBuff>(), 2);
+            }
         }
     }
 }

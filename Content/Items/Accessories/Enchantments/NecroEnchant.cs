@@ -64,7 +64,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static void NecroSpawnGraveEnemy(NPC npc, Player player, FargoSoulsPlayer modPlayer)
         {
-
+            if (player.FargoSouls().TerrariaSoul)
+            {
+                return;
+            }
             if (player.ownedProjectileCounts[ModContent.ProjectileType<NecroGrave>()] < 15)
             {
                 int damage = npc.lifeMax / 4;
@@ -83,8 +86,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static void NecroSpawnGraveBoss(FargoSoulsGlobalNPC globalNPC, NPC npc, Player player, int damage)
         {
-
             globalNPC.NecroDamage += damage;
+
+            if (player.FargoSouls().TerrariaSoul)
+            {
+                return;
+            }
 
             if (globalNPC.NecroDamage > npc.lifeMax / 10 && player.ownedProjectileCounts[ModContent.ProjectileType<NecroGrave>()] < 45)
             {

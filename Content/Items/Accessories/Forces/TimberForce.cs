@@ -91,15 +91,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             public override void PostUpdateEquips(Player player)
             {
                 player.IncrementCooldownTowards<LeafStormEffect>(-1, 0);
-            }
-            public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
-            {
+
                 var modPlayer = player.FargoSouls();
-                if (modPlayer.PearlwoodCritDuration > 0)
+                if (modPlayer.WeaponUseTimer > 0)
                 {
                     if (player.GetCooldown<LeafStormEffect>() <= 0 && FargoSoulsUtil.HostCheck)
                     {
-                        player.SetCooldown<LeafStormEffect>(4);
+                        int cd = modPlayer.PearlwoodCritDuration > 0 ? 4 : 16;
+                        player.SetCooldown<LeafStormEffect>(cd);
                         Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 26f;
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.26f);
                         FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<LeafStormEffect>(), player.Center, vel, ModContent.ProjectileType<TimberLeafStorm>(), BaseDamage(player), 0f, player.whoAmI);

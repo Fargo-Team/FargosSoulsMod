@@ -30,11 +30,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             //ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 10000;
         }
-        const int SpriteLength = 20;
+        const int SpriteLength = 13;
         public override void SetDefaults()
         {
-            Projectile.width = 30;
-            Projectile.height = 30;
+            Projectile.width = 13;
+            Projectile.height = 13;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;

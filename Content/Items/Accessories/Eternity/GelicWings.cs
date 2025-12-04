@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
 
-            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(120);
+            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(120, 6.75f);
         }
 
         public override void SetDefaults()
@@ -50,8 +50,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)
         {
-            speed = 6.75f;
-            acceleration = 0.185f;
+            if (acceleration < 0.185f)
+            {
+                acceleration = 0.185f;
+            }
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {

@@ -186,7 +186,7 @@ EbonwoodEnchant: {
 	// DisplayName: Ebonwood Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an aura of corruption
+		You are surrounded by an aura of corruption while in combat
 		Having enemies in the aura builds up Corruption
 		Corruption causes attacks to deal up to 3 flat extra damage and grants up to 4% damage reduction
 		'Untapped potential'
@@ -333,8 +333,9 @@ MoltenEnchant: {
 	// DisplayName: Molten Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an inferno ring
-		Enemies in the inferno ring take 1.15x damage and are ignited
+		You radiate heat while in combat
+		Nearby enemies are ignited and take damage over time
+		+15% damage while any enemy is ignited
 		'They shall know the fury of hell' 
 		''' */
 }
@@ -436,7 +437,7 @@ PearlwoodEnchant: {
 		'''
 		Retreiving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
 		While empowered, your critical strikes reroll favorably
-		Your attacks occasionally spawn mana stars on-hit
+		Your attacks occasionally spawn mana pickups on hit
 		'Too little, too late…'
 		''' */
 }
@@ -505,7 +506,7 @@ ShadewoodEnchant: {
 	// DisplayName: Shadewood Enchantment
 	/* Tooltip:
 		'''
-		You are surrounded by an aura of blood
+		You are surrounded by an aura of blood while in combat
 		Having enemies in the aura siphons blood power from them
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
@@ -837,23 +838,13 @@ NatureForce: {
 	// DisplayName: Force of Nature
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/CrimsonEnchant][i:FargowiltasSouls/MoltenEnchant][i:FargowiltasSouls/ChlorophyteEnchant][i:FargowiltasSouls/ShroomiteEnchant] You have an aura that siphons life from nearby enemies, increases damage taken, and auto-attacks them
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and buff your offenses for 20 seconds
-		[i:FargowiltasSouls/FrostEnchant] Your attacks briefly inflict Frostburn and Frostbite
-		[i:FargowiltasSouls/RainEnchant] Spawns an umbrella that deflects up to 200 damage from above
-		'Tapped into every secret of the wilds'
-		''' */
-	/* RuminateTooltip:
-		'''
-		[i:FargowiltasSouls/CrimsonEnchant] You have an aura that siphons life from nearby enemies
-		[i:FargowiltasSouls/CrimsonEnchant] Life siphon is stronger if you haven't taken damage recently
-		[i:FargowiltasSouls/MoltenEnchant] Deal 1.15x damage to enemies in the aura
-		[i:FargowiltasSouls/ChlorophyteEnchant] Occasionally fire leaf crystal shots at enemies in the aura
-		[i:FargowiltasSouls/ShroomiteEnchant] Leaf crystal shots spawn a cloud of mushrooms on hit
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them grants Mushroom Power for 20 seconds
-		[i:FargowiltasSouls/ShroomiteEnchant] Mushroom Power grants +12% damage and crit and increases your aura size
-		[i:FargowiltasSouls/FrostEnchant] Your attacks briefly inflict Frostburn and Frostbite
-		[i:FargowiltasSouls/RainEnchant] Spawns an umbrella that deflects up to 200 damage from above
+		[i:FargowiltasSouls/FrostEnchant] Being close to enemies releases a damaging spore cloud that inflicts Frostburn and Hellfire
+		[i:FargowiltasSouls/FrostEnchant] You build up spores over time while far from enemies, faster while not attacking
+		[i:FargowiltasSouls/MoltenEnchant] You deal +20% damage while any enemies are affected by the spore cloud
+		[i:FargowiltasSouls/ChlorophyteEnchant] Reduced dash cooldown, dashing builds up spores, increases alchemy plant collection
+		[i:FargowiltasSouls/CrimsonEnchant] The spore clouds steal life on hit, increased if you haven't taken damage recently
+		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them builds up spores and grants Mushroom Power
+		[i:FargowiltasSouls/RainEnchant] The spore clouds reduce damage of enemy projectiles that pass through them
 		'Tapped into every secret of the wilds'
 		''' */
 }
@@ -862,7 +853,7 @@ DeathForce: {
 	// DisplayName: Force of Death
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant] Your attacks are accompanied by shadow tendrils, which are empowered by repeated critical strikes (10 second cooldown)
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant] Your critical strikes fire shadow tendrils, which are empowered by repeated critical strikes (10 second cooldown)
 		[i:FargowiltasSouls/CrystalAssassinEnchant] Grants a shadow dash that cancels vertical movement and can be angled diagonally
 		[i:FargowiltasSouls/ShinobiEnchant] Every 4 seconds, your next dash will envelop you in shade, making you invincible during the dash
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you on hit, inflicting Marked for Death and empowering your shadow tendrils
@@ -903,9 +894,9 @@ TimberForce: {
 	// DisplayName: Force of Timber
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/PearlwoodEnchant] Your attacks occasionally spawn mana stars on-hit
-		[i:FargowiltasSouls/PearlwoodEnchant] Retreiving pickups empowers you, making your crits reroll favorably for 5 seconds
-		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] While empowered, your attacks are accompanied by a storm of leaves which shred enemy defenses
+		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] Your attacks are accompanied by a storm of leaves which shred enemy defenses
+		[i:FargowiltasSouls/PearlwoodEnchant] Your attacks occasionally spawn mana pickups on hit
+		[i:FargowiltasSouls/PearlwoodEnchant] Retreiving pickups empowers you, making your crits reroll favorably for 5 seconds and your leaf storm fires 4x more often
 		[i:FargowiltasSouls/RichMahoganyEnchant] All grappling hooks shoot, pull, and retract 2x as fast
 		[i:FargowiltasSouls/WoodEnchant] Bestiary and banner entries complete faster
 		[i:FargowiltasSouls/WoodEnchant] You gain a shop discount based on bestiary completion (works in inventory and vanity)
@@ -1258,7 +1249,7 @@ GuttedHeart: {
 		Increases max life by 10%
 		Creepers hover around you blocking some damage
 		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
-		Creepers briefly inflict Ichor on-hit
+		Creepers briefly inflict Ichor on hit
 		'Once beating in the mind of a defeated foe'
 		''' */
 }
@@ -1865,29 +1856,29 @@ TerrariaSoul: {
 	// DisplayName: Soul of Terraria
 	/* Tooltip:
 		'''
-		[i:FargowiltasSouls/TimberForce][i:FargowiltasSouls/TerraForce][i:FargowiltasSouls/EarthForce][i:FargowiltasSouls/NatureForce][i:FargowiltasSouls/LifeForce][i:FargowiltasSouls/SpiritForce][i:FargowiltasSouls/DeathForce][i:FargowiltasSouls/WillForce][i:FargowiltasSouls/CosmoForce] Grants effects of all Forces
+		[i:FargowiltasSouls/CosmoForce][i:FargowiltasSouls/WillForce][i:FargowiltasSouls/DeathForce][i:FargowiltasSouls/SpiritForce][i:FargowiltasSouls/LifeForce][i:FargowiltasSouls/NatureForce][i:FargowiltasSouls/EarthForce][i:FargowiltasSouls/TerraForce][i:FargowiltasSouls/TimberForce] Grants empowered and combined versions of all Force effects
 		'A true master of Terraria'
 		''' */
 	/* RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/TimberForce] Gain an aura that fires projectiles, improved hooks, and occasional mana stars on hit
-		[i:FargowiltasSouls/TimberForce] Gain crit rerolls when retreiving pickups, bestiary completion and discount
-		[i:FargowiltasSouls/TerraForce] Critical strikes and parries fire powerful lightning, you take less debuff damage and your melee weapons are larger
-		[i:FargowiltasSouls/TerraForce] Critical strike chance increased when lightning bolts fire, further item grab range, pickups grant damage reduction
-		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
-		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage and you explode on hit while not attacking
-		[i:FargowiltasSouls/NatureForce] You have an aura that siphons life, increases damage dealt, and you fire leaf shots at nearby enemies
-		[i:FargowiltasSouls/NatureForce] Mushroom healing is improved and grants buffs, your attacks inflict several debuffs, and you have an umbrella
-		[i:FargowiltasSouls/LifeForce] Leave behind powerful flowers while flying that grant large bonuses when touched
-		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, your minions can crit for 1.25x damage, effects of Hive Pack
+		[i:FargowiltasSouls/CosmoForce] Your attacks are accompanied by powerful Terra Bolts which explode into Lunar Boosters
+		[i:FargowiltasSouls/CosmoForce] Increases your movement speed and acceleration and decreases your momentum, Stardust Stasis has a 60 second cooldown
+		[i:FargowiltasSouls/WillForce] Increases your healing and mount stats, and successive attacks gain bonus damage
+		[i:FargowiltasSouls/WillForce] Grants a permanent Gladiator Banner buff, enemies may drop extra loot
+		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, empowers Terra Bolts when moving slowly and on crit
+		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
-		[i:FargowiltasSouls/DeathForce] Grants a shadow dash, and an invincible shade dash every 4 seconds, increased projectile stats based on speed
-		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, and slain enemies may drop a pile of bones
-		[i:FargowiltasSouls/WillForce] Summons a gladiator spirit, increases your healing and mount stats, and successive attacks gain bonus damage
-		[i:FargowiltasSouls/WillForce] Enemies may drop extra loot
-		[i:FargowiltasSouls/CosmoForce] Attacking occasionally launches moons at enemies that explode into Lunar Boosters
-		[i:FargowiltasSouls/CosmoForce] Increases your movement speed and acceleration and decreases your momentum, Stardust Stasis has a 60 second cooldown
+		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decrease enemy damage when hitting at close range
+		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
+		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
+		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack
+		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
+		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage and you fire Terra Bolts when getting hit while not attacking
+		[i:FargowiltasSouls/TerraForce] Parries fire Terra Bolts and Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
+		[i:FargowiltasSouls/TerraForce] Critical strike chance increased when Terra Bolts fire, further item grab range, pickups grant damage reduction
+		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retreiving pickups
+		[i:FargowiltasSouls/TimberForce] Improved hooks, and occasional mana stars on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */
 }

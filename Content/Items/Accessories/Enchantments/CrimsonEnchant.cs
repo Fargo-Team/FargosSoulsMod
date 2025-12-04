@@ -55,6 +55,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
         public override void PostUpdateEquips(Player player)
         {
+            if (!HasEffectEnchant(player))
+                return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.CrimsonRegenTime > (modPlayer.ForceEffect<CrimsonEnchant>() ? 420 * 2 : 420))
             { //if its force effect, end at 14 seconds instead of 7

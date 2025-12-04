@@ -110,6 +110,12 @@ namespace FargowiltasSouls
             On_Main.HoverOverNPCs -= HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
 
+            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
+            On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
+
+            On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
+
             On_Player.AddBuff -= AddBuff;
             On_Player.ApplyItemTime -= MinerEnchBuffMoreToolSpeed;
             On_Player.ApplyTouchDamage -= ApplyTouchDamage;
@@ -131,12 +137,6 @@ namespace FargowiltasSouls
             //On_Projectile.Damage -= PhantasmArrowRainFix;
             //On_Projectile.IsDamageDodgable -= IsDamageDodgable;
             On_Projectile.StatusPlayer -= StatusPlayer;
-
-            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
-            On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
-            On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
-
-            On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
 
             On_ShimmerTransforms.IsItemTransformLocked -= IsItemTransformLocked;
 

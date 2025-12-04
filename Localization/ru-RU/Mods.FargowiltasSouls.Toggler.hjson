@@ -55,15 +55,15 @@ SpiderEffect: Криты призывателя
 TurtleEffect: Черепаший панцирь
 TurtleSmashEffect: Разбитый панцирь
 NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-ChloroMinion: Кристальный лист
+NatureSporeCloudEffect: Споровые облака
+JungleDashCooldownEffect: Задержка рывков
 CrimsonEffect: Лечение
 RainUmbrellaEffect: Зонт
 RainInnerTubeEffect: Воздушная камера
 RainFeatherfallEffect: Мягкое падение
-SnowEffect: Замораживающие снежки
+SnowEffect: Морозный туман
 JungleDashEffect: Рывок
 JungleSporesEffect: Снаряды при рывке
-JungleDashCooldownEffect: Задержка рывков
 MoltenEffect: Инферно
 ShroomiteHealEffect: Улучшенные грибы
 ShroomiteMushroomPriority: Грибы в приоритете

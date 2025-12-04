@@ -386,7 +386,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             {
                 CellState((int)States.Idle);
             }
-            if (AttackTimer > IdleTime)
+            if (AttackTimer > 10)
             {
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {

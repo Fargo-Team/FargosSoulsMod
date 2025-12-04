@@ -1382,12 +1382,7 @@ namespace FargowiltasSouls.Core.Globals
 
             if (MoltenAmplify)
             {
-                float modifier = 1.15f;
-                if (!player.HasEffectEnchant<MoltenEffect>())
-                    modifier = 1.15f;
-                else if (player.ForceEffect<MoltenEffect>())
-                    modifier = 1.25f;
-                modifiers.FinalDamage *= modifier;
+                // aeaeae
             }
 
             if (PungentGazeTime > 0)

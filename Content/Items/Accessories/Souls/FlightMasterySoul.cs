@@ -34,7 +34,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             modPlayer.FlightMasterySoul = true;
-            player.wingTimeMax = 999999;
             player.wingTime = player.wingTimeMax;
             player.ignoreWater = true;
 

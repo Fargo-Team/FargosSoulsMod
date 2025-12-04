@@ -51,7 +51,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void AI()
         {
-            ScreenShakeSystem.StartShake(3, shakeStrengthDissipationIncrement: 10f / 30);
+            if (!Projectile.hostile)
+                ScreenShakeSystem.StartShake(2, shakeStrengthDissipationIncrement: 10f / 30);
 
             Projectile.rotation = Projectile.ai[2];
             vfxinterpolant++;

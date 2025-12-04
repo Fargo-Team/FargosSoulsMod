@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -115,6 +116,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
 
             var modPlayer = player.FargoSouls();
+
+            if (player.HasEffect<NatureSporeCloudEffect>())
+            {
+                modPlayer.SnowEnchantBuildup += 1;
+            }
+            if (!player.HasEffectEnchant<JungleSporesEffect>())
+                return;
+
             if (!modPlayer.ChlorophyteEnchantActive) // jungle
             {
                 if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item62 with { Volume = 0.5f }, player.Center);

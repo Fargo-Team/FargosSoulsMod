@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<TurtleEnchant>(),
                 ModContent.ItemType<BeetleEnchant>()
             ];
-            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200);
+            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
 
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
@@ -93,8 +93,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)
         {
-            speed = 14.5f;
-            acceleration = 0.7f;
+            if (acceleration < 0.7f)
+            {
+                acceleration = 0.7f;
+            }
         }
     }
     public class LifeForceEffect : AccessoryEffect

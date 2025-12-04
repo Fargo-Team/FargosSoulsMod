@@ -78,4 +78,4 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // Trimarang: Doubled projectile speed
 // SkyFracture: Increased projectile speed
-// FlameburstSentry: Improved projectile accuracy, and sentry now prioritizes elevated targets.
+// FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy

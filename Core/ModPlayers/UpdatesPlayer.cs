@@ -734,8 +734,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
             }
-            if (BorealCD > 0)
-                BorealCD--;
+            if (BorealVolleyTimer > 0)
+                BorealVolleyTimer--;
 
             if (PalmWoodForceCD > 0)
                 PalmWoodForceCD--;

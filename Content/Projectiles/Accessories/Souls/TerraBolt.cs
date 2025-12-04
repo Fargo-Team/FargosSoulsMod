@@ -13,6 +13,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static log4net.Appender.ColoredConsoleAppender;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -210,14 +211,17 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             completionRatio = (completionRatio - threshold) / (1 - threshold);
             return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
         }
-
+        public static readonly Color blackColor = new(23, 26, 76);
+        public static readonly Color[] LunarColors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(new Color(23, 26, 76), Color.Transparent, completionRatio) * 0.7f;
+            Color color = LumUtils.MulticolorLerp((completionRatio + 10f * Main.GlobalTimeWrappedHourly) % 1, LunarColors);
+            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.TerraBoltTrail");
+            shader.TrySetParameter("baseColor", blackColor);
             FargoAssets.FadedStreak.Value.SetTexture1();
             PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }

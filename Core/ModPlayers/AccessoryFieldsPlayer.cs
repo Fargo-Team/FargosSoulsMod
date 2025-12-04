@@ -184,6 +184,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EarthAdamantiteCharge;
 
         //public int RainCD;
+        public int RainDRTimer;
 
         public int RedRidingArrowCD;
 

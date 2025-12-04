@@ -841,10 +841,10 @@ NatureForce: {
 		[i:FargowiltasSouls/FrostEnchant] Being close to enemies releases a damaging spore cloud that inflicts Frostburn and Hellfire
 		[i:FargowiltasSouls/FrostEnchant] You build up spores over time while far from enemies, faster while not attacking
 		[i:FargowiltasSouls/MoltenEnchant] You deal +20% damage while any enemies are affected by the spore cloud
+		[i:FargowiltasSouls/RainEnchant] You gain +10% damage reduction while any enemies are affected by the spore cloud
 		[i:FargowiltasSouls/ChlorophyteEnchant] Reduced dash cooldown, dashing builds up spores, increases alchemy plant collection
 		[i:FargowiltasSouls/CrimsonEnchant] The spore clouds steal life on hit, increased if you haven't taken damage recently
 		[i:FargowiltasSouls/ShroomiteEnchant] Mushrooms heal 50 HP and consuming them builds up spores and grants Mushroom Power
-		[i:FargowiltasSouls/RainEnchant] The spore clouds reduce damage of enemy projectiles that pass through them
 		'Tapped into every secret of the wilds'
 		''' */
 }
@@ -1869,7 +1869,7 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/DeathForce] You fire an additional weapon as support, otherwise empower your Terra Bolts, and slain enemies empower Terra Bolts
 		[i:FargowiltasSouls/SpiritForce] Double tap down to call an ancient tornado, healing potions restore more over time, and your whips are improved
 		[i:FargowiltasSouls/SpiritForce] Upon reaching zero health, you will revive with 300 health
-		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decrease enemy damage when hitting at close range
+		[i:FargowiltasSouls/NatureForce] Terra Bolts siphon life, increase your damage dealt and decreases damage taken when hitting at close range
 		[i:FargowiltasSouls/NatureForce] Not attacking empowers Terra Bolts, mushroom healing is improved and grants buffs, Terra Bolts inflict several debuffs
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
 		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack

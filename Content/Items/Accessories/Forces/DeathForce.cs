@@ -126,8 +126,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TerrariaSoul)
-                return;
             if (hitInfo.Crit && hitInfo.Damage >= 3 && modPlayer.AncientShadowCounter >= 0)
             {
                 // stack effect

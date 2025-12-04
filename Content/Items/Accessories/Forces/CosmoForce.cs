@@ -6,6 +6,7 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
@@ -117,13 +118,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
                         if (npcid != -1)
                         {
+                            static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
+                            float mult = 1f + 1f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
+
                             for (int i = -1; i <= 1; i += 2)
                             {
                                 int side = i;
                                 Vector2 dir = player.DirectionTo(result.Center).RotatedBy(MathHelper.PiOver2 * 0.7f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
                                 dir *= Main.rand.NextFloat(1f, 1.2f);
                                 Projectile.NewProjectile(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, dir * 60, ModContent.ProjectileType<TerraBolt>(),
-                                    BaseDamage(player) / 2, 0, player.whoAmI, ai0: npcid, ai1: side);
+                                    (int)(mult * BaseDamage(player) / 2f), 0, player.whoAmI, ai0: npcid, ai1: side, ai2: mult);
                             }
 
                             modPlayer.CosmosMoonTimer = 0;

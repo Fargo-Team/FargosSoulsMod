@@ -250,10 +250,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (OrdinaryCarrot)
             {
-                if (Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item))
-                {
-                    Player.scope = true;
-                }
+                Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
                 
 
@@ -734,8 +731,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
             }
-            if (BorealCD > 0)
-                BorealCD--;
+            if (BorealVolleyTimer > 0)
+                BorealVolleyTimer--;
 
             if (PalmWoodForceCD > 0)
                 PalmWoodForceCD--;

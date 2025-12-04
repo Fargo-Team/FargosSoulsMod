@@ -1,13 +1,12 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Projectiles;
+﻿using System;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -49,15 +48,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged)) / 2;
-            if (scaling < 0)
-                scaling = 0;
-
-            int softcapMult = player.ForceEffect<BorealEffect>() ? (15 / 3) : 1;
-            if (scaling > (12 * softcapMult))
-                scaling = ((24 * softcapMult) + scaling) / 3;
-            scaling = (int)Math.Round((decimal)scaling, MidpointRounding.AwayFromZero);
-
+            scaling = BorealEffect.BaseDamage(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
+            if (scaling < 0) scaling = 0;
             damageClass = DamageClass.Ranged;
             tooltipColor = null;
             return 50;
@@ -65,58 +57,61 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class BorealEffect : AccessoryEffect
     {
-
         public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
         public override int ToggleItemType => ModContent.ItemType<BorealWoodEnchant>();
         public override bool ExtraAttackEffect => true;
-
+        public static int BaseDamage(Player player, int baseDamage)
+        {
+            float snowballDamage = baseDamage / 2;
+            if (player.HeldItem != null && player.HeldItem.IsWeaponWithDamageClass())
+            {
+                snowballDamage *= player.ActualClassDamage(DamageClass.Ranged) / player.ActualClassDamage(player.HeldItem.DamageType);
+                float softcap = player.ForceEffect<BorealEffect>() ? 60f : 12f;
+                if (snowballDamage > softcap) // diminishing returns
+                    snowballDamage = (float)Math.Round(((2f * softcap) + snowballDamage) / 3f); // (https://www.desmos.com/calculator/vyaqqoegxq)
+            }
+            return (int)snowballDamage;
+        }
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
         {
-            if (!HasEffectEnchant(player))
-                return;
-            BorealSnowballs(player, damage);
-        }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            if (player.HasEffect<TimberEffect>())
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (player.GetCooldown<BorealEffect>() <= 0 && modPlayer.BorealVolleyTimer <= 0 && HasEffectEnchant(player))
             {
-                if (player.Distance(target.Center) > ShadewoodEffect.Range(player, true))
-                    return;
-                if (projectile != null && projectile.type == ProjectileID.SnowBallFriendly)
-                    return;
-                BorealSnowballs(player, baseDamage);
+                //this is used purely to count distinct "item uses", effect should only activate every 4 item uses
+                //for channeled weapons itll use their assigned use time that normally doesnt do anything
+                player.SetCooldown<BorealEffect>((int)Math.Round(player.HeldItem.useTime + player.HeldItem.reuseDelay / player.FargoSouls().AttackSpeed));
+                modPlayer.BorealCounter++;
+
+                if (modPlayer.BorealCounter >= 4 && player.whoAmI == Main.myPlayer)
+                {
+                    modPlayer.BorealCounter = 0;
+                    modPlayer.BorealVolleyTimer = Math.Max((int)player.GetCooldown<BorealEffect>(), player.HeldItem.channel ? 20 : 12) * (int)(player.ForceEffect<BorealEffect>() ? 3f : 2f);
+
+                    //bandaid for flails grabbing internal base damage and sucking ass
+                    damage *= (int)ItemID.Sets.ToolTipDamageMultiplier[player.HeldItem.type];
+                    modPlayer.BorealDamage = damage; //storing damage since grabbing from held item is weird for some things
+                }
             }
         }
-        public void BorealSnowballs(Player player, int baseDamage)
+        public override void PostUpdateMiscEffects(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.BorealCD <= 0 && player.whoAmI == Main.myPlayer)
+            bool wiz = player.ForceEffect<BorealEffect>();
+            player.IncrementCooldownTowards<BorealEffect>(-1, 0);
+            if (modPlayer.BorealVolleyTimer > 0)
             {
-                Item item = EffectItem(player);
-                bool forceEffect = modPlayer.ForceEffect(item.type);
-                Item heldItem = player.HeldItem;
-                modPlayer.BorealCD = forceEffect ? 45 : 60;
-                if (player.HasEffect<TimberEffect>())
-                    modPlayer.BorealCD = 90;
+                if (modPlayer.BorealDelay == 0)
+                    modPlayer.BorealDelay = modPlayer.BorealVolleyTimer / (wiz ? 6 : 3);
 
-                Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 17f;
-
-                float snowballDamage = baseDamage / 2;
-                if (!player.HasEffect<TimberEffect>() && heldItem != null && heldItem.IsWeaponWithDamageClass())
+                if (modPlayer.BorealVolleyTimer % modPlayer.BorealDelay == 0 && player.whoAmI == Main.myPlayer)
                 {
-                    snowballDamage *= player.ActualClassDamage(DamageClass.Ranged) / player.ActualClassDamage(heldItem.DamageType);
-                    float softcapMult = forceEffect ? (15f / 3f) : 1f;
-                    if (snowballDamage > (12f * softcapMult)) // diminishing returns above 12 snowballDamage for non wiz, 60 for wiz
-                        snowballDamage = (float)Math.Round(((24f * softcapMult) + snowballDamage) / 3f); // (https://www.desmos.com/calculator/vyaqqoegxq)
+                    if (!Main.dedServ)
+                        SoundEngine.PlaySound(SoundID.Item1 with {Pitch = 0.5f, MaxInstances = 1}, player.Center);
+                    Vector2 vel = (Vector2.Normalize(Main.MouseWorld - player.Center) * 12f).RotatedByRandom(MathHelper.Pi / 20);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<BorealEffect>(), player.Center, vel, ProjectileID.SnowBallFriendly, BaseDamage(player, modPlayer.BorealDamage), 1f, Main.myPlayer, -10);
                 }
-                if (player.HasEffect<TimberEffect>())
-                    snowballDamage = 300;
-                int p = Projectile.NewProjectile(player.GetSource_Accessory(item), player.Center, vel, ProjectileID.SnowBallFriendly, (int)snowballDamage, 1, Main.myPlayer);
-
-                int numSnowballs = forceEffect ? 7 : 3;
-                float angle = MathHelper.Pi / 10;
-                FargoSoulsGlobalProjectile.SplitProj(Main.projectile[p], numSnowballs, angle, 1);
             }
+            else modPlayer.BorealDelay = 0;
         }
     }
 }

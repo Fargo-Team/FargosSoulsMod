@@ -160,7 +160,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int Beetles;
         public float BeetleCharge;
         public int BeetleHitCD;
-        public int BorealCD;
+        public int BorealVolleyTimer;
+        public int BorealCounter;
+        public int BorealDelay;
+        public int BorealDamage;
         public int PalmWoodForceCD;
         public bool CrystalEnchantActive = false;
         public int CrystalDashFirstStrikeCD;

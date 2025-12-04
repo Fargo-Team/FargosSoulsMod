@@ -907,9 +907,9 @@ TimberForce: {
 	DisplayName: Артефакт Леса
 	Tooltip:
 		'''
+		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] Ваши атаки сопровождаются штормом из листьев, обрезающих защиту врагов
 		[i:FargowiltasSouls/PearlwoodEnchant] Ваши атаки периодически создают звёзды маны при попадании
-		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого предмета подбора усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд
-		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] Пока вы усилены, ваши атаки сопровождаются штормом из листьев, обрезающих защиту врагов
+		[i:FargowiltasSouls/PearlwoodEnchant] Подбор любого предмета подбора усиливает вас, заставляя шанс крит. удара выпадать в вашу пользу на 5 секунд и выпускать листья в 4 раза чаще
 		[i:FargowiltasSouls/RichMahoganyEnchant] Все крюки вылетают, притягивают и возвращаются в 2 раза быстрее
 		[i:FargowiltasSouls/WoodEnchant] Записи в бестиарии и счётчик для знамений заполняются быстрее
 		[i:FargowiltasSouls/WoodEnchant] Вы получаете скидку в магазине, размер которой зависит от заполнения бестиария (работает в инвентаре и слотах для украшений)
@@ -1872,31 +1872,27 @@ TerrariaSoul: {
 	DisplayName: Душа Террарии
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/TimberForce][i:FargowiltasSouls/TerraForce][i:FargowiltasSouls/EarthForce][i:FargowiltasSouls/NatureForce][i:FargowiltasSouls/LifeForce][i:FargowiltasSouls/SpiritForce][i:FargowiltasSouls/DeathForce][i:FargowiltasSouls/WillForce][i:FargowiltasSouls/CosmoForce] Даёт эффекты всех артефактов
+		[i:FargowiltasSouls/CosmoForce][i:FargowiltasSouls/WillForce][i:FargowiltasSouls/DeathForce][i:FargowiltasSouls/SpiritForce][i:FargowiltasSouls/LifeForce][i:FargowiltasSouls/NatureForce][i:FargowiltasSouls/EarthForce][i:FargowiltasSouls/TerraForce][i:FargowiltasSouls/TimberForce] Даёт усиленные и смешанные эффекты всех артефактов
 		«Истинный повелитель Террарии»
 		'''
 	RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/TimberForce] Даёт ауру, которая выпускает снаряды, улучшенные крюки и периодические звёзды маны при попадании
-		[i:FargowiltasSouls/TimberForce] Даёт перекрутку крит. ударов при подборе подбираемых предметов; ускоряет заполнение записей в бестиарий и даёт скидку за них
-		[i:FargowiltasSouls/TerraForce] Вы получаете меньше постепенного урона; увеличивает ваши ближние оружия
-		[i:FargowiltasSouls/TerraForce] Критические удары и парирования выпускают мощную молнию; ваш шанс критического удара увеличивается при выпуске молнии
-		[i:FargowiltasSouls/TerraForce] Увеличивает дальность подбора предметов, подбор увеличивает ваше сопротивление урону
-		[i:FargowiltasSouls/EarthForce] Вы получаете бонусы к защите, пока не атакуете, и бонусы к атаке, пока атакуете
-		[i:FargowiltasSouls/EarthForce] Увеличивает постепенный урон на 100%; вы взрываетесь при получении урона, пока не атакуете
-		[i:FargowiltasSouls/NatureForce] Даёт ауру, которая похищает здоровье, увеличивает наносимый урон и выпускает листовые лазеры в ближайших врагов
-		[i:FargowiltasSouls/NatureForce] Грибы лечат больше и усиливают вас; ваши атаки накладывают некоторые дебаффы; даёт зонт
-		[i:FargowiltasSouls/LifeForce] Вы оставляете за собой мощные цветы во время полёта, которые дают мощные усиления при касании
-		[i:FargowiltasSouls/LifeForce] Миньоны могут наносить крит. урон в размере 1,25 от изначального урона
-		[i:FargowiltasSouls/LifeForce] Остановитесь на месте, чтобы войти в панцирь, уменьшающий получаемый урон; эффекты рюкзака-улья
+		[i:FargowiltasSouls/CosmoForce] Ваши атаки сопровождаются терра-лучи, которые взрываются в лунные усилители
+		[i:FargowiltasSouls/CosmoForce] Увеличивает ваши максимальную скорость и ускорение, уменьшает инерцию; Стазис звёздной пыли перезаряжается 60 секунд
+		[i:FargowiltasSouls/WillForce] Улучшает восстановление здоровья и увеличивает хар-ки на средствах перемещения; успешные попадания дают доп. урон
+		[i:FargowiltasSouls/WillForce] Даёт перманентный бафф «Сила гладиатора»; у врагов есть шанс оставить больше добычи
+		[i:FargowiltasSouls/DeathForce] Даёт теневой рывок, а также неуязвимый рывок тени каждые 4 секунды; усиливает терра-лучи при крит. ударах и пока вы двигаетесь медленно
+		[i:FargowiltasSouls/DeathForce] Вы используете дополнительные оружия как огневую поддержку; из убитых врагов могут выпадать костяные кучи
 		[i:FargowiltasSouls/SpiritForce] Дважды нажмите ВНИЗ, чтобы вызвать древний шторм; лечебные зелья лечат больше, но постепенно; ваши кнуты улучшены
 		[i:FargowiltasSouls/SpiritForce] Если ваше здоровье достигнет 0, вы воскреснете с 300 ОЗ
-		[i:FargowiltasSouls/DeathForce] Даёт теневой рывок, а также неуязвимый рывок тени каждые 4 секунды; увеличивает скорость снарядов в зависимости от вашей скорости
-		[i:FargowiltasSouls/DeathForce] Вы используете дополнительные оружия как огневую поддержку; из убитых врагов могут выпадать костяные кучи
-		[i:FargowiltasSouls/WillForce] Призывает дух гладиатора; улучшает регенерацию здоровья, увеличивает хар-ки на средствах перемещения; успешные попадания дают доп. урон
-		[i:FargowiltasSouls/WillForce] У врагов есть шанс оставить больше добычи
-		[i:FargowiltasSouls/CosmoForce] Атаки периодически запускают во врагов луны, которые взрываются в лунные усилители
-		[i:FargowiltasSouls/CosmoForce] Увеличивает ваши максимальную скорость и ускорение, уменьшает инерцию; Стазис звёздной пыли перезаряжается 60 секунд
+		[i:FargowiltasSouls/NatureForce] Терра-лучи похищают здоровье, увеличивают наносимый урон и уменьшают защиту врагов, если наносят урон близко к вам
+		[i:FargowiltasSouls/NatureForce] Пока вы не атакуете, терра-лучи усиливаются; грибы лечат больше и усиливают вас; терра-лучи накладывают несколько дебаффов
+		[i:FargowiltasSouls/LifeForce] Даёт перманентный бафф «Амброзия»; эффекты рюкзака-улья
+		[i:FargowiltasSouls/LifeForce] Остановитесь на месте в воздухе, чтобы войти в панцирь, уменьшающий получаемый урон
+		[i:FargowiltasSouls/EarthForce] Вы получаете бонусы к защите, пока не атакуете, и бонусы к атаке, пока атакуете
+		[i:FargowiltasSouls/EarthForce] Увеличивает постепенный урон на 100%; вы выпускаете терра-лучи при получении урона, пока не атакуете
+		[i:FargowiltasSouls/TimberForce] При подборе предметов подбора даёт перекрутку шанса крит. удара и усиливает терра-лучи, позволяя им срезать защиту
+		[i:FargowiltasSouls/TimberForce] Улучшенные крюки и периодические звёзды маны при попадании; ускоряет заполнение записей в бестиарий и даёт скидку за них
 		«Истинный повелитель Террарии»
 		'''
 }

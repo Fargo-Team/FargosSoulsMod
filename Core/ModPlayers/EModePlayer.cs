@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             float regenReductionTime = LumUtils.SecondsToFrames(5);
-            
+
             if (Player.lifeRegen > 0 && Player.lifeRegenTime < regenReductionTime)
                 Player.lifeRegen = (int)(Player.lifeRegen * Player.lifeRegenTime / regenReductionTime);
         }
@@ -407,6 +407,26 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (LumUtils.AnyBosses())
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<RushJobBuff>(), 10);
+        }
+
+        public override void ModifyZoom(ref float zoom)
+        {
+            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<Content.Items.Consumables.MasoCarrotEffect>())
+                return;
+
+            if (Terraria.GameInput.PlayerInput.UsingGamepad && (Terraria.GameInput.PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
+            {
+                if (zoom == -1f)
+                    zoom = 1f;
+                zoom /= 2;
+            }
+            else if (Main.mouseRight)
+            {
+                if (zoom == -1f)
+                    zoom = 1f;
+                zoom /= 2;
+            }
+            base.ModifyZoom(ref zoom);
         }
     }
 }

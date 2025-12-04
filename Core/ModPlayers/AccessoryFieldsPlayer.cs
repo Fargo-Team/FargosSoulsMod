@@ -353,6 +353,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Daybroken;
         public bool Oiled;
         public bool DeathMarked;
+        public bool DeathMarkedSkullPresent;
         public bool noDodge;
         public bool NoMomentum;
         public bool Bloodthirsty;

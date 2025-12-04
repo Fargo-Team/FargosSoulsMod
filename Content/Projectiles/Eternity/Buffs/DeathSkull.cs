@@ -26,26 +26,24 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
         public override void AI()
         {
             Projectile.timeLeft = 2;
-
-            Player player = Main.player[Projectile.owner];
-            if (!player.active || player.dead || player.ghost || !player.FargoSouls().DeathMarked)
+            Entity owner = Projectile.ai[0] == 0 ? Main.player[Projectile.owner] : Main.npc[(int)Projectile.ai[0]];
+            if (owner == null || (owner is Player p && (!p.FargoSouls().DeathMarked || !p.Alive())) || owner is NPC n && (!n.Alive() || !n.FargoSouls().DeathMarked))
             {
                 Projectile.Kill();
+                if (owner is NPC npc) npc.FargoSouls().DeathMarkedSkullPresent = false;
+                else if (owner is Player pl) pl.FargoSouls().DeathMarkedSkullPresent = false;
                 return;
             }
 
-            Projectile.Center = player.Center - 60f * Vector2.UnitY;
+            Projectile.Center = owner.Top - 50f * Vector2.UnitY;
 
-            if (Main.rand.NextBool())
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Asphalt, player.velocity.X * 0.4f, player.velocity.Y * 0.4f, 0, default, 1.5f);
-                Main.dust[dust].velocity.Y--;
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 3f;
-                Main.dust[dust].velocity.Y -= 0.5f;
-            }
+            Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Wraith, Alpha: 50, Scale: 1f);
+            dust.noGravity = true;
+            dust.velocity *= 0.2f;
+            dust.velocity += owner.velocity;
+            dust.velocity.Y -= Main.rand.NextFloat(1, 3);
 
-            if (++Projectile.frameCounter > 2)
+            if (++Projectile.frameCounter > 4)
             {
                 Projectile.frameCounter = 0;
                 if (++Projectile.frame >= 8)
@@ -53,9 +51,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
             }
         }
 
-        public override Color? GetAlpha(Color lightColor)
+        public override void OnKill(int timeLeft)
         {
-            return Color.White * Projectile.Opacity;
+            Entity owner = Projectile.ai[0] == 0 ? Main.player[Projectile.owner] : Main.npc[(int)Projectile.ai[0]];
+            if (owner != null)
+            {
+                if (owner is NPC npc) npc.FargoSouls().DeathMarkedSkullPresent = false;
+                else if (owner is Player pl) pl.FargoSouls().DeathMarkedSkullPresent = false;
+            }
+
+            for (int i = 0; i < 30; i++)
+            {
+                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Wraith, Alpha: 50, Scale: 2f);
+                dust.noGravity = true;
+                dust.velocity.X = Main.rand.NextFloat(-4, 4);
+                dust.velocity.Y = -Main.rand.NextFloat(0, 10);
+                dust.fadeIn = 2;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -65,7 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White * Projectile.Opacity), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

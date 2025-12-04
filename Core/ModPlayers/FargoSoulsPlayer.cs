@@ -1004,23 +1004,17 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DeathMarked)
             {
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
+                if (drawInfo.shadow == 0f)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.Asphalt, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 0, default, 1.5f);
-                    Main.dust[dust].velocity.Y--;
-                    if (!Main.rand.NextBool(3))
-                    {
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].scale += 0.5f;
-                        Main.dust[dust].velocity *= 3f;
-                        Main.dust[dust].velocity.Y -= 0.5f;
-                    }
+                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Wraith, Alpha: 150, Scale: 1.5f);
+                    Main.dust[dust].noGravity = true;
+                    Main.dust[dust].velocity *= 1.5f;
                     drawInfo.DustCache.Add(dust);
                 }
-                r *= 0.2f;
-                g *= 0.2f;
-                b *= 0.2f;
-                fullBright = true;
+                r *= 0.8f;
+                g *= 0.8f;
+                b *= 0.8f;
+                //fullBright = true;
             }
 
             if (Supercharged)

@@ -250,10 +250,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (OrdinaryCarrot)
             {
-                if (Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item))
-                {
-                    Player.scope = true;
-                }
+                Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
                 
 

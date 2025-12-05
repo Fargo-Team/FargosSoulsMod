@@ -71,11 +71,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         modPlayer.NinjaCounter = 5;
                 }
                 
-                if (player.HasEffect<ShadowForceTendrilEffect>())
-                {
-                    modPlayer.AncientShadowCounter += 3f / 60;
-                }
-                
+                //if (player.HasEffect<ShadowForceTendrilEffect>())
+                    //emodPlayer.AncientShadowCounter += 3f / 60;
             }
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("NinjaEnchantStealth", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NinjaEnchant").Value, Color.LightGray,

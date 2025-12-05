@@ -286,6 +286,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     float summon = player.ActualClassDamage(DamageClass.Summon);
                     int scytheDmg = (int)(2800 * (((melee + summon - 2f) / 2f) + 1f)); // melee-summon 50-50 damage scaling
                     int proj = Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceDashEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SpookySpinScythe>(), scytheDmg, 3, player.whoAmI, ai2: 10);
+                    if (proj.IsWithinBounds(Main.maxProjectiles))
+                        Main.projectile[proj].DamageType = DamageClass.Generic;
                     if (Main.netMode == NetmodeID.MultiplayerClient)
                         NetMessage.SendData(MessageID.SyncProjectile, number: proj);
                 }

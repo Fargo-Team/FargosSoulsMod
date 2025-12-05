@@ -661,11 +661,9 @@ namespace FargowiltasSouls.Core.Globals
 
             if (DeathMarked)
             {
-                {
-                    int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Wraith, Alpha: 150, Scale: 1.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.5f;
-                }
+                int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Wraith, Alpha: 150, Scale: 1.5f);
+                Main.dust[dust].noGravity = true;
+                Main.dust[dust].velocity *= 1.5f;
                 drawColor.R = (byte)(drawColor.R * 0.7f);
                 drawColor.G = (byte)(drawColor.G * 0.6f);
                 drawColor.B = (byte)(drawColor.B * 0.7f);

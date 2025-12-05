@@ -25,8 +25,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (!player.HasEffect<NinjaEffect>())
                 return false;
 
-            float maxSpeed = modPlayer.ForceEffect<NinjaEnchant>() ? 7 : 4;
-            if (player.velocity.Length() < maxSpeed && DrawTime < 15)
+            if (NinjaEffect.PlayerCanHaveBuff(player) && DrawTime < 15)
             {
                 DrawTime++;
             }

@@ -471,7 +471,8 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && modPlayer.NinjaCounter >= 1
+            if (player.HasEffect<NinjaEffect>() && (modPlayer.NinjaCounter >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+                || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
                 && projectile.DamageType != DamageClass.Default
@@ -482,12 +483,11 @@ namespace FargowiltasSouls.Content.Projectiles
                 && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[projectile.type]
                 && projectile.type != ProjectileID.WireKite
                 && projectile.type != ModContent.ProjectileType<Retiglaive>()
-                && projectile.aiStyle != ProjAIStyleID.Spear
-                )
+                && projectile.aiStyle != ProjAIStyleID.Spear)
             {
                 projectile.velocity = projectile.velocity.LengthSquared() < 484 ? (projectile.velocity * 2).ClampLength(0f, 22f) : projectile.velocity;
-
                 projectile.knockBack *= 2;
+
                 if (modPlayer.NinjaDecrementCD <= 0)
                 {
                     modPlayer.NinjaCounter--;

@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
             public override int ToggleItemType => ModContent.ItemType<TimberForce>();
             public override bool ExtraAttackEffect => true;
-            public static int BaseDamage(Player player) => (int)(90 * player.ActualClassDamage(DamageClass.Generic));
+            public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 60);
             public override void PostUpdateEquips(Player player)
             {
                 var modPlayer = player.FargoSouls();

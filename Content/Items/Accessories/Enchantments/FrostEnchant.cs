@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.FrostBreastplate)
                 .AddIngredient(ItemID.FrostLeggings)
                 .AddIngredient(ModContent.ItemType<SnowEnchant>())
-                .AddIngredient(ItemID.Frostbrand)
+                .AddIngredient(ItemID.IceSickle)
                 .AddIngredient(ItemID.IceBow)
                 //frost staff
                 //coolwhip

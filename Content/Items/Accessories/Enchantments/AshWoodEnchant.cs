@@ -53,9 +53,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.AshWoodHelmet)
                 .AddIngredient(ItemID.AshWoodBreastplate)
                 .AddIngredient(ItemID.AshWoodGreaves)
-                .AddIngredient(ItemID.LavaBucket)
                 .AddIngredient(ItemID.Fireblossom)
                 .AddRecipeGroup("FargowiltasSouls:SpicyPepperOrPomegranate")
+                .AddIngredient(ItemID.LavaBucket)
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }

@@ -131,10 +131,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.AmethystRobe, ItemID.TopazRobe), ItemID.AmethystRobe, ItemID.TopazRobe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyTier1Robe", group);
             //tier 2 robe
-            group = new RecipeGroup(() => AnyItem(ItemID.SapphireRobe), ItemID.SapphireRobe, ItemID.EmeraldRobe, ItemID.RubyRobe);
+            group = new RecipeGroup(() => ItemXOrY(ItemID.SapphireRobe, ItemID.EmeraldRobe), ItemID.SapphireRobe, ItemID.EmeraldRobe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyTier2Robe", group);
             //tier 3 robe
-            group = new RecipeGroup(() => ItemXOrY(ItemID.AmberRobe, ItemID.DiamondRobe), ItemID.AmberRobe, ItemID.DiamondRobe);
+            group = new RecipeGroup(() => AnyItem(ItemID.DiamondRobe), ItemID.RubyRobe, ItemID.AmberRobe, ItemID.DiamondRobe);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyTier3Robe", group);
 
             //flight mastery soul
@@ -180,21 +180,21 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem(ItemID.Squirrel),
                 ItemID.Squirrel,
                 ItemID.SquirrelRed,
-                ItemID.SquirrelGold,
+                /*ItemID.SquirrelGold,
                 ItemID.GemSquirrelAmber,
                 ItemID.GemSquirrelAmethyst,
                 ItemID.GemSquirrelDiamond,
                 ItemID.GemSquirrelEmerald,
                 ItemID.GemSquirrelRuby,
                 ItemID.GemSquirrelSapphire,
-                ItemID.GemSquirrelTopaz,
-                ModContent.ItemType<TopHatSquirrelCaught>(),
-                ModContent.Find<ModItem>("Fargowiltas", "Squirrel").Type
+                ItemID.GemSquirrelTopaz,*/
+                ModContent.ItemType<TopHatSquirrelCaught>()
+                //ModContent.Find<ModItem>("Fargowiltas", "Squirrel").Type
             );
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnySquirrel", group);
 
             //vanilla fruits
-            group = new RecipeGroup(() => AnyItem("ForestFruit"), ItemID.Apple, ItemID.Grapefruit, ItemID.Lemon);
+            group = new RecipeGroup(() => AnyItem("ForestFruit"), ItemID.Apple, ItemID.Grapefruit, ItemID.Lemon, ItemID.Peach, ItemID.Apricot);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyForestFruit", group);
             group = new RecipeGroup(() => ItemXOrY(ItemID.Plum, ItemID.Cherry), ItemID.Plum, ItemID.Cherry);
             RecipeGroup.RegisterGroup("FargowiltasSouls:PlumOrCherry", group);
@@ -204,8 +204,8 @@ namespace FargowiltasSouls.Core.Systems
             RecipeGroup.RegisterGroup("FargowiltasSouls:ElderberryOrBlackcurrant", group);
             group = new RecipeGroup(() => ItemXOrY(ItemID.Rambutan, ItemID.BloodOrange), ItemID.Rambutan, ItemID.BloodOrange);
             RecipeGroup.RegisterGroup("FargowiltasSouls:RambutanOrBloodOrange", group);
-            //group = new RecipeGroup(() => ItemXOrY(ItemID.Coconut, ItemID.Banana), ItemID.Coconut, ItemID.Banana);
-            //RecipeGroup.RegisterGroup("FargowiltasSouls:CoconutOrBanana", group); //uses both rn
+            group = new RecipeGroup(() => ItemXOrY(ItemID.Coconut, ItemID.Banana), ItemID.Coconut, ItemID.Banana);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:CoconutOrBanana", group);
             group = new RecipeGroup(() => ItemXOrY(ItemID.SpicyPepper, ItemID.Pomegranate), ItemID.SpicyPepper, ItemID.Pomegranate);
             RecipeGroup.RegisterGroup("FargowiltasSouls:SpicyPepperOrPomegranate", group);
             group = new RecipeGroup(() => ItemXOrY(ItemID.Starfruit, ItemID.Dragonfruit), ItemID.Starfruit, ItemID.Dragonfruit);

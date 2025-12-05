@@ -50,9 +50,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.EbonwoodHelmet)
                 .AddIngredient(ItemID.EbonwoodBreastplate)
                 .AddIngredient(ItemID.EbonwoodGreaves)
-                .AddIngredient(ItemID.VileMushroom)
-                .AddRecipeGroup("FargowiltasSouls:ElderberryOrBlackcurrant")
                 .AddIngredient(ItemID.Deathweed)
+                .AddRecipeGroup("FargowiltasSouls:ElderberryOrBlackcurrant")
+                .AddIngredient(ItemID.VileMushroom)
 
 
                 .AddTile<EnchantedTreeSheet>()

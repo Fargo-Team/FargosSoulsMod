@@ -37,8 +37,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.MoltenHelmet)
                 .AddIngredient(ItemID.MoltenBreastplate)
                 .AddIngredient(ItemID.MoltenGreaves)
+                .AddIngredient(ItemID.Flamarang)
                 .AddIngredient(ItemID.MoltenFury)
-                .AddIngredient(ItemID.FlarefinKoi)
                 .AddIngredient(ItemID.MagmaSnail)
 
                 .AddTile<EnchantedTreeSheet>()

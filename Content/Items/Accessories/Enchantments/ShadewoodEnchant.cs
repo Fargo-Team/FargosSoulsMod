@@ -46,9 +46,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ShadewoodHelmet)
                 .AddIngredient(ItemID.ShadewoodBreastplate)
                 .AddIngredient(ItemID.ShadewoodGreaves)
-                .AddIngredient(ItemID.ViciousMushroom)
-                .AddRecipeGroup("FargowiltasSouls:RambutanOrBloodOrange")
                 .AddIngredient(ItemID.Deathweed)
+                .AddRecipeGroup("FargowiltasSouls:RambutanOrBloodOrange")
+                .AddIngredient(ItemID.ViciousMushroom)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

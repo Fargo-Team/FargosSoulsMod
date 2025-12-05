@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.IronGreaves)
                 .AddIngredient(ItemID.IronHammer)
                 .AddIngredient(ItemID.IronAnvil)
-                .AddIngredient(ItemID.Apricot) //(high in iron pog)
+                .AddIngredient(ItemID.EmptyBucket)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

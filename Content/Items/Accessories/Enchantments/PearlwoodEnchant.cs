@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
-            PearlwoodCritReroll(player, ref modifiers, proj.CritChance, target);
+            PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(proj.DamageType), target);
         }
         public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
         {

@@ -114,8 +114,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (Main.myPlayer != player.whoAmI)
                 return;
             var modPlayer = player.FargoSouls();
+            if (modPlayer.RainDRTimer > 0)
+                player.endurance += 0.1f;
             if (modPlayer.TerrariaSoul)
+            {
+                if (modPlayer.WeaponUseTimer > 0)
+                    modPlayer.AncientShadowCounter += 2f / 60;
                 return;
+            }
 
             if (player.ownedProjectileCounts[ModContent.ProjectileType<NatureSporeCloud>()] <= 0)
             {

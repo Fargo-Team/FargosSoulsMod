@@ -113,12 +113,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Main.dust[dust].velocity *= 0.3f;
             }
 
-            foreach (var p in Main.ActiveProjectiles)
-            {
-                if (p.hostile && p.damage > 0 && p.Colliding(p.Hitbox, Projectile.Hitbox))
-                    p.FargoSouls().NatureRainDR = true;
-
-            }
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -183,6 +177,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         HealCooldown = 20;
                     }
                 }
+            }
+
+            if (Main.LocalPlayer.HasEffect<RainUmbrellaEffect>())
+            {
+                Main.LocalPlayer.FargoSouls().RainDRTimer = 60;
             }
         }
     }

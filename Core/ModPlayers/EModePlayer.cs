@@ -413,17 +413,12 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (!WorldSavingSystem.EternityMode || !Player.HasEffect<Content.Items.Consumables.MasoCarrotEffect>())
                 return;
-            base.ModifyZoom(ref zoom);
 
-            if (Terraria.GameInput.PlayerInput.UsingGamepad)
+            if (Terraria.GameInput.PlayerInput.UsingGamepad && (Terraria.GameInput.PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
             {
-                Player player = Main.LocalPlayer;
-                if (Terraria.GameInput.PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed)
-                {
-                    if (zoom == -1f)
-                        zoom = 1f;
-                    zoom /= 2;
-                }
+                if (zoom == -1f)
+                    zoom = 1f;
+                zoom /= 2;
             }
             else if (Main.mouseRight)
             {
@@ -431,6 +426,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     zoom = 1f;
                 zoom /= 2;
             }
+            base.ModifyZoom(ref zoom);
         }
     }
 }

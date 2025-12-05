@@ -625,6 +625,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (VortexCD > 0)
                 VortexCD--;
 
+            if (RainDRTimer > 0)
+                RainDRTimer--;
+
             if (WretchedPouchCD > 0 && !Player.HasEffect<WretchedPouchEffect>())
                 WretchedPouchCD--;
 

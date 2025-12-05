@@ -79,8 +79,6 @@ namespace FargowiltasSouls.Content.Projectiles
         private bool firstTick = true;
         private readonly bool squeakyToy = false;
 
-        public bool NatureRainDR;
-
         public const int TimeFreezeMoveDuration = 10;
         public int TimeFrozen = 0;
         public bool TimeFreezeImmune;
@@ -1654,11 +1652,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 modifiers.SetMaxDamage(1);
                 FargoSoulsPlayer.Squeak(target.Center);
-            }
-
-            if (NatureRainDR)
-            {
-                modifiers.FinalDamage *= 0.85f;
             }
         }
 

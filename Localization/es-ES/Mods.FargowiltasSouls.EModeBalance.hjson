@@ -66,7 +66,7 @@
 // TopazStaff: Critical strikes cause an explosion, increased base critical strike chance
 // SapphireStaff: Rapidly fires bolts in a spread
 // EmeraldStaff: Fires a large bolt with strong knockback and pierce
-// AmberStaff: Bolts boomerangs back
+// AmberStaff: Bolts boomerang back
 // RubyStaff: Bolts split in half after a duration
 // MeleeDamageBugFix: Fixed projectiles not dealing melee damage
 // VortexSet: Stealth lasts up to 10 seconds before going on cooldown

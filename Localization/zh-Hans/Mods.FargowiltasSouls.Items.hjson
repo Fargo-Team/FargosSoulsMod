@@ -1978,10 +1978,10 @@ TerrariaSoul: {
 		[i:FargowiltasSouls/LifeForce] Grants permanent Ambrosia buff
 		[i:FargowiltasSouls/LifeForce] Hover in place to enter a shell and resist damage, effects of Hive Pack
 		[i:FargowiltasSouls/EarthForce] You gain defensive bonuses while not attacking and offensive bonuses while attacking
-		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage and you fire Terra Bolts when getting hit while not attacking
-		[i:FargowiltasSouls/TerraForce] Parries fire Terra Bolts and Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
-		[i:FargowiltasSouls/TerraForce] Critical strike chance increased when Terra Bolts fire, further item grab range, pickups grant damage reduction
-		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retreiving pickups
+		[i:FargowiltasSouls/EarthForce] Debuffs deal 100% more damage, increased jump height and speed, hold down to fall faster
+		[i:FargowiltasSouls/TerraForce] Terra Bolts explode on hit, you take less debuff damage and your melee weapons are larger
+		[i:FargowiltasSouls/TerraForce] Parries increase crit chance by 25% until you take damage, further item grab range, pickups grant damage reduction
+		[i:FargowiltasSouls/TimberForce] Gain crit rerolls and empowers Terra Bolts to shred defense when retrieving pickups
 		[i:FargowiltasSouls/TimberForce] Improved hooks, and occasional mana stars on hit, grants bestiary completion speed and shop discounts
 		'A true master of Terraria'
 		''' */

@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
@@ -95,6 +96,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
+
+            var metaball = ModContent.GetInstance<MutantEyeMetaball>();
+            Vector2 pos = Projectile.Center;
+            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
+            metaball.CreateParticle(pos, Projectile.velocity / 2, Projectile.width * 3.5f);
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -114,18 +121,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.width = Projectile.height = 144;
             Projectile.position.X -= Projectile.width / 2;
             Projectile.position.Y -= Projectile.height / 2;
-            for (int index = 0; index < 2; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-            for (int index1 = 0; index1 < 5; ++index1)
+            for (int i = 0; i < 6; i++)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity *= 3f;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Dust dust2 = Main.dust[index3];
-                dust2.velocity *= 2f;
-                Main.dust[index3].noGravity = true;
+                var metaball = ModContent.GetInstance<MutantEyeMetaball>();
+                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(6, 6), Projectile.width * 1f);
             }
         }
 
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
 
             }
-
+            /*
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color trailColor = Color.Blue;
@@ -170,6 +170,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 float oldRot = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture, oldPos + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), frame, trailColor, oldRot, frame.Size() / 2, Projectile.scale, spriteEffects, 0);
             }
+            */
 
             Main.spriteBatch.ResetToDefault();
             Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);

@@ -13,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
         public override void ModifyItemLoot(ItemLoot itemLoot)
         {
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<AbomBoss>()));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<AbomEnergy>(), 1, 15, 30));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<AbomEnergy>(), 1, 15, 30));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<AbomEnergy>(), 1, 30, 30));
             //itemLoot.Add(ItemDropRule.ByCondition(new PatreonDemonKingDropCondition("This is a patreon drop"), ModContent.ItemType<StaffOfUnleashedOcean>()));
         }
     }

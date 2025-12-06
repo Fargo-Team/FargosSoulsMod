@@ -2230,11 +2230,7 @@ Eridanium: {
 
 EternalEnergy: {
 	// DisplayName: Eternal Energy
-	/* Tooltip:
-		'''
-		Grants immunity to almost all Eternity Mode debuffs
-		'Proof of having embraced eternity'
-		''' */
+	// Tooltip: ""
 }
 
 BrokenSpearhead: {

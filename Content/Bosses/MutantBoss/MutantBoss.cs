@@ -42,6 +42,7 @@ using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
@@ -4531,6 +4532,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             base.ModifyNPCLoot(npcLoot);
 
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<EternalEnergy>(), 1, 15, 15));
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<MutantBag>()));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MutantTrophy>(), 10));
 

@@ -12,6 +12,7 @@ HoldShift: Удерживайте Shift, чтобы узнать больше
 Close: Закрыть
 OpenKeybinds: Открыть настройки клавиш
 ActiveSkillMenuButton: Открыть активные умения
+// ModName: "[c/00FFFF:Fargo's Souls Mod] "
 
 TitleLinks: {
 	// Patreon: Patreon

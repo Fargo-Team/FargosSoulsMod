@@ -694,7 +694,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.setMonkT3 = true;*/
 
 
-            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile))
+            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
                 WeaponUseTimer = 2;
             if (--WeaponUseTimer < 0)
                 WeaponUseTimer = 0;

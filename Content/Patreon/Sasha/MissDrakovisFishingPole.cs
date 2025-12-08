@@ -14,17 +14,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
         int modeSwitchCD;
 
-        public override string Texture => "Terraria/Images/Item_2296";
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Miss Drakovi's Fishing Pole");
-            // Tooltip.SetDefault("Right click to cycle through options of attack\nEvery damage type has one");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "Drakovi小姐的钓竿");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "右键循环切换攻击模式\n每种伤害类型对应一种模式");
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 360;
@@ -35,6 +24,11 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             Item.autoReuse = true;
 
             SetUpItem();
+        }
+
+        public override Vector2? HoldoutOffset()
+        {
+            return new Vector2(-8, -8);
         }
 
         public override bool AltFunctionUse(Player player)
@@ -73,7 +67,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 //melee
                 case 1:
-                    Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<PufferRang>(), (int)(damage * 0.75), knockback, player.whoAmI, 0f, 1f);
+                    Projectile.NewProjectile(source, position, velocity, type, (int)(damage * 0.75), knockback, player.whoAmI, 0f, 1f);
                     break;
 
                 //range
@@ -88,6 +82,13 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                             bulletSpeed.X += Main.rand.NextFloat(-1f, 1f);
                             bulletSpeed.Y += Main.rand.NextFloat(-1f, 1f);
                             Projectile.NewProjectile(source, position, bulletSpeed, type, damage, knockback, player.whoAmI);
+
+                            for (int i = 0; i < 3; i++)
+                            {
+                                Dust d = Dust.NewDustPerfect(position, DustID.ShimmerTorch, (bulletSpeed + player.velocity).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(0.5f, 1), Scale: Main.rand.NextFloat(1.5f, 3f));
+                                d.noGravity = true;
+                                d.fadeIn = 1f;
+                            }
                         }
 
                         for (int i = 0; i < Main.maxNPCs; i++) //shoot an extra bullet at every nearby enemy
@@ -96,6 +97,13 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                             {
                                 Vector2 bulletSpeed = 2f * speed.Length() * player.SafeDirectionTo(Main.npc[i].Center);
                                 Projectile.NewProjectile(source, position, bulletSpeed, type, damage / 2, knockback, player.whoAmI);
+
+                                for (int j = 0; j < 3; j++)
+                                {
+                                    Dust d = Dust.NewDustPerfect(position, DustID.ShimmerTorch, (bulletSpeed / 2 + player.velocity).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(0.5f, 1), Scale: Main.rand.NextFloat(1.5f, 3f));
+                                    d.noGravity = true;
+                                    d.fadeIn = 1f;
+                                }
                             }
                         }
                     }
@@ -109,21 +117,21 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                         {
                             float modifier = 1f - 0.75f / 2f * Math.Abs(i);
                             Projectile.NewProjectile(source, position, modifier * speed.RotatedBy(MathHelper.ToRadians(9) * i),
-                                ModContent.ProjectileType<Bubble>(), damage / 2, knockback, player.whoAmI);
+                                type, damage / 2, knockback, player.whoAmI);
                         }
                     }
                     break;
 
                 //summon
                 case 4:
-                    FargoSoulsUtil.NewSummonProjectile(source, position, velocity, ModContent.ProjectileType<FishMinion>(), (int)(Item.damage / 2 / 3), knockback, player.whoAmI);
+                    FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, (int)(Item.damage / 2 / 3), knockback, player.whoAmI);
                     break;
 
                 //throwing
                 default:
                     for (int i = 0; i < 10; i++)
                     {
-                        Projectile.NewProjectile(source, position, 4f * new Vector2(velocity.X + Main.rand.Next(-2, 2), velocity.Y + Main.rand.Next(-2, 2)), ModContent.ProjectileType<SpikyLure>(), damage, knockback, player.whoAmI);
+                        Projectile.NewProjectile(source, position, 4f * new Vector2(velocity.X + Main.rand.Next(-2, 2), velocity.Y + Main.rand.Next(-2, 2)), type, damage, knockback, player.whoAmI);
                     }
                     break;
             }
@@ -228,15 +236,13 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 CreateRecipe()
                 .AddIngredient(ItemID.GoldenFishingRod)
-                .AddIngredient(ItemID.BalloonPufferfish)
-                .AddIngredient(ItemID.PurpleClubberfish)
-                .AddIngredient(ItemID.FrostDaggerfish, 500)
-                .AddIngredient(ItemID.ZephyrFish)
-                .AddIngredient(ItemID.Toxikarp)
-                .AddIngredient(ItemID.Bladetongue)
-                .AddIngredient(ItemID.CrystalSerpent)
-                .AddIngredient(ItemID.ScalyTruffle)
                 .AddIngredient(ItemID.ObsidianSwordfish)
+                .AddIngredient(ItemID.Toxikarp)
+                .AddIngredient(ItemID.CrystalSerpent)
+                .AddIngredient(ItemID.ZephyrFish)
+                .AddIngredient(ItemID.Bone, 200)
+                .AddIngredient(ItemID.SoulofNight, 30)
+                .AddIngredient(ItemID.LunarBar, 5)
 
                 .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
 

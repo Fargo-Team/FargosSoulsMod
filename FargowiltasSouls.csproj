@@ -83,6 +83,9 @@
     <Folder Include="Content\WorldGen\" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="Daybreak">
+      <HintPath>lib\refs\Daybreak.dll</HintPath>
+    </Reference>
     <Reference Include="Luminance">
       <HintPath>Luminance.dll</HintPath>
     </Reference>

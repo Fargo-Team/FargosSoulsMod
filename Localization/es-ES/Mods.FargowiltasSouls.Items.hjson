@@ -920,7 +920,7 @@ WillForce: {
 }
 
 AbominableWand: {
-	// DisplayName: Abominable Wand
+	// DisplayName: Anabasis Cell
 	/* Tooltip:
 		'''
 		Grants immunity to Abominable Fang and Abominable Presence
@@ -930,7 +930,7 @@ AbominableWand: {
 		With Styx armor, charges energy when grazing
 		You can endure any attack and survive with 1 life
 		Endurance recovers when you reach full life again
-		'Seems like something's missing'
+		'Great for powering up massive attacks... and the dead!'
 		''' */
 }
 

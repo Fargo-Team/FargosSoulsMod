@@ -563,12 +563,12 @@
 // PrimeMinionProj.DisplayName: Micro Prime
 // PrimeMinionSaw.DisplayName: Prime Saw
 // PrimeMinionVice.DisplayName: Prime Vice
-// Bubble.DisplayName: Bubble
-// FishMinion.DisplayName: Fish Minion
-// PufferRang.DisplayName: PufferRang
-// PufferSpray.DisplayName: PufferSpray
+// Bubble.DisplayName: Acid Bubble
+// FishMinion.DisplayName: Bonefish
+// PufferRang.DisplayName: Fishirang
+// PufferSpray.DisplayName: Fishirang Spray
 // SpikyLure.DisplayName: Spiky Lure
-// WaterStream.DisplayName: Water Stream
+// WaterStream.DisplayName: Acid Stream
 // Crimetroid.DisplayName: Crimetroid
 // NanoBase.DisplayName: Nano Core
 // NanoBlade.DisplayName: Plasma Blade
@@ -921,3 +921,5 @@
 // SnowEnchantMist.DisplayName: Snow Enchant Mist
 // NatureSporeCloud.DisplayName: Nature Spore Cloud
 // TerraBolt.DisplayName: Terra Bolt
+// DrakoviHeld.DisplayName: Drakovi Held
+// Melee.DrakoviHeld.DisplayName: Drakovi Held

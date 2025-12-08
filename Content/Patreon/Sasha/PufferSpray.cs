@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
         {
             Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
             Projectile.timeLeft += Main.rand.Next(-20, 20);
+            Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
         }
 
         public override void AI()
@@ -57,9 +58,9 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
             for (int i = 0; i < 3; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Scale: 1.3f);
                 d.noGravity = true;
-                d.velocity *= 5;
+                d.velocity *= 3f;
             }
         }
 

@@ -109,6 +109,9 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 for (int i = 0; i < 3; i++)
                 {
                     int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Main.rand.NextVector2Circular(12f, 12f), ModContent.ProjectileType<PufferSpray>(), (int)(Projectile.damage * 0.15), Projectile.knockBack, Projectile.owner);
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Bone, Scale: 2f);
+                    d.noGravity = true;
+                    d.velocity *= 5;
                 }
             }
         }
@@ -126,7 +129,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 Color color27 = Color.DarkMagenta * Projectile.Opacity * 0.25f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
+                Vector2 value4 = Projectile.oldPos[i] + Main.rand.NextVector2Circular(0.5f, 0.5f);
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale - (0.05f * (i - 1)), effects);
             }

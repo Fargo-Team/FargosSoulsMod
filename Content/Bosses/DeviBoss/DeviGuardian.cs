@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -14,11 +15,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviGuardian : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_197";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
 
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Baby Guardian");
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
@@ -35,6 +37,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             Projectile.timeLeft = 600;
             Projectile.hide = true;
+
+            Projectile.frame = 1;
         }
 
         public override void AI()
@@ -42,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
-                Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
+                //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
 
                 SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
@@ -55,8 +59,31 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
             }
 
-            Projectile.direction = Projectile.velocity.X < 0 ? -1 : 1;
-            Projectile.rotation += Projectile.direction * .3f;
+            Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
+            Projectile.frameCounter++;
+            if (Projectile.frameCounter > 8)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame++;
+                if (Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 1;
+            }
+
+            var metaball = ModContent.GetInstance<SkeletronMetaball>();
+            Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
+            //metaPos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
+            metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, Projectile.width * 1 - 2f);
+
+            Projectile.frameCounter++;
+            if (Projectile.frameCounter > 8)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame++;
+                if (Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 1;
+            }
         }
 
         public override void OnKill(int timeLeft)
@@ -79,17 +106,19 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            NPC sourceNPC = Projectile.GetSourceNPC();
             bool recolor =
-                (sourceNPC != null && (sourceNPC.type == NPCID.SkeletronHead || sourceNPC.type == NPCID.SkeletronHand || sourceNPC.type == NPCID.DungeonGuardian)) &&
                 SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
 
-            Texture2D texture2D13 = recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian_Recolor").Value : Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            var tex = "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
+            Texture2D texture = recolor ? ModContent.Request<Texture2D>(tex + "_Recolor").Value : ModContent.Request<Texture2D>(tex).Value;
+            var drawPos = Projectile.GetDrawPosition();
+
+            int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int frameY = Projectile.frame * sizeY;
+            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Vector2 origin = rectangle.Size() / 2f;
+            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

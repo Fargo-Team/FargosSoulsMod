@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 npc.velocity.X = 0;
                 Player target = Main.player[npc.target];
-                aimRotation = MathHelper.Lerp(aimRotation, npc.AngleTo(target.Center), shootTimer / 300f);
+                aimRotation = MathHelper.Lerp(aimRotation, npc.AngleTo(target.Center), shootTimer / 300f / 1.5f);
                 Vector2 pos = npc.Center;
                 for (int i = 0; i < 1500; i++)
                 {

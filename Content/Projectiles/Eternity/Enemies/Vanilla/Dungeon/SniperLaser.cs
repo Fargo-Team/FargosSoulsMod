@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,11 +38,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 pos = new Vector2(Projectile.ai[1], Projectile.ai[2]);
-            for (int i = 0; i < Projectile.Distance(pos); i++)
-            {
-                float size = Projectile.timeLeft / (Projectile.localAI[0]);
-                Utils.DrawLine(Main.spriteBatch, Projectile.Center + Projectile.DirectionTo(pos) * i, Projectile.DirectionTo(pos)*(i+1), Color.Yellow, Color.Yellow, size * 4);
-            }
+            float size = Projectile.timeLeft / (Projectile.localAI[0]);
+            Utils.DrawLine(Main.spriteBatch, Projectile.Center, pos, Color.Yellow, Color.Yellow, size*4);
             return false;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

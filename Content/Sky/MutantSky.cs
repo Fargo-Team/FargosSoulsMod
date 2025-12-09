@@ -13,7 +13,6 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
-using static Fargowiltas.Content.UI.StatSheet.StatSheetUI;
 
 namespace FargowiltasSouls.Content.Sky
 {

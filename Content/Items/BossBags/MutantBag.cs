@@ -15,7 +15,8 @@ namespace FargowiltasSouls.Content.Items.BossBags
         {
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Masochist>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<MutantBoss>()));
-            itemLoot.Add(ItemDropRule.ByCondition(new EModeDropCondition(), ModContent.ItemType<EternalEnergy>(), 1, 15, 20));
+            itemLoot.Add(ItemDropRule.ByCondition(new EModeDropCondition(), ModContent.ItemType<EternalEnergy>(), 1, 50, 50));
+            itemLoot.Add(ItemDropRule.ByCondition(new NotEModeDropCondition(), ModContent.ItemType<EternalEnergy>(), 1, 15, 15));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<MutantsFury>()));
         }
     }

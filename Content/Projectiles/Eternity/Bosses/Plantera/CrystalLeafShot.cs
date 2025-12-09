@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core;
@@ -9,6 +10,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.UI.Chat;
@@ -17,7 +19,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 {
-    public class CrystalLeafShot : ModProjectile, IPixelatedPrimitiveRenderer
+    public class CrystalLeafShot : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "CrystalLeafShot");
 
@@ -87,6 +89,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
             }
 
+            float metaballVelocityMult = 1f;
+
             if (Projectile.timeLeft < 900 - 120)
                 Projectile.tileCollide = true;
 
@@ -118,6 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
                 }
                 Projectile.position -= Projectile.velocity * 0.9f;
+                metaballVelocityMult *= 0.1f;
                 Projectile.ai[1]++;
                 if (Projectile.ai[1] > redirectTime)
                 {
@@ -130,6 +135,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             {
                 Projectile.ai[2]++;
             }
+
+            if (Projectile.ai[1] > netWindow || hasRedirect)
+            {
+                var metaball = ModContent.GetInstance<PlanteraMetaballPink>();
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
+                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
+                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * 0.65f, Projectile.width * 0.8f, hasRedirect ? 1 : 0);
+            }
+            else
+            {
+                var metaball = ModContent.GetInstance<PlanteraMetaball>();
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4f, Projectile.width / 4f);
+                pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width / 3;
+                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1f, 1f) + metaballVelocityMult * Projectile.velocity * 0.65f, Projectile.width * 0.8f, hasRedirect ? 1 : 0);
+            }
+
             VanillaAIStyleCrystalLeafShot();
         }
 
@@ -140,7 +161,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
             }
         }
-
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
+        }
         public override bool PreDraw(ref Color lightColor)
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -165,10 +189,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+            color26 = Projectile.GetAlpha(Color.White);
 
             float scale = Projectile.scale;
 
+            /*
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int j = 0; j < 12; j++)
             {
@@ -178,29 +203,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + afterimageOffset, rectangle, Projectile.GetAlpha(glowColor), rotation, rectangle.Size() / 2, scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, rotation, origin2, scale, spriteEffects, 1);
+            */
+            float redirStrength = hasRedirect ? 1 : Projectile.ai[1] / 70f;
+            if (Projectile.ai[1] > 0 || hasRedirect)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26 * redirStrength, rotation, origin2, scale, spriteEffects, 1);
+                Main.spriteBatch.ResetToDefault();
+            }
+            if (!hasRedirect)
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26 * (1 - redirStrength), rotation, origin2, scale, spriteEffects, 1);
             return false;
-        }
-
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public static Color ColorFunction(float completionRatio)
-        {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            Color color = recolor? Color.Blue : Color.Green;
-            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.MushroomTrail");
-            FargoAssets.HoneycombNoise.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 75);
         }
     }
 }

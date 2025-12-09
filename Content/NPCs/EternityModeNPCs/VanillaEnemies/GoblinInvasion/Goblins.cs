@@ -66,8 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            if (Main.hardMode)
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+            //if (Main.hardMode)
+                //target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
 
             if (npc.type == NPCID.GoblinThief)
             {

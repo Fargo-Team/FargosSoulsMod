@@ -900,7 +900,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnHitPlayer(npc, target, hurtInfo);
 
             //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
-            target.AddBuff(BuffID.Rabies, 3600);
+            //target.AddBuff(BuffID.Rabies, 3600);
             target.FargoSouls().MaxLifeReduction += 30;
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
         }

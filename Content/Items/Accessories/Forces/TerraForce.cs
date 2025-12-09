@@ -96,11 +96,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             if (modPlayer.TerraProcCD > 0)
                 modPlayer.TerraProcCD--;
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             bool wetCheck = target.HasBuff(BuffID.Wet);
             if ((hitInfo.Crit || wetCheck))
             {
@@ -111,6 +116,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public static void LightningProc(Player player, NPC target, float damageMultiplier = 1f)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             if (modPlayer.TerraProcCD == 0 && player.HasEffect<CopperEffect>())
             {
                 int cdLength = 300;
@@ -147,6 +154,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void OnHurt(Player player, Player.HurtInfo info)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.TerrariaSoul)
+                return;
             modPlayer.TerraProcCD = 300 * 2;
         }
     }

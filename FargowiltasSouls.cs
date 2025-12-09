@@ -600,6 +600,8 @@ namespace FargowiltasSouls
                 fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<RabiesVaccine>()), () => Main.LocalPlayer.FargoSouls().RabiesVaccine);
                 fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsDiscountCard>()), () => Main.LocalPlayer.FargoSouls().MutantsDiscountCard);
                 fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<MutantsCreditCard>()), () => Main.LocalPlayer.FargoSouls().MutantsCreditCard);
+                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<OrdinaryCarrot>()), () => Main.LocalPlayer.FargoSouls().OrdinaryCarrot);
+                fargos.Call("AddPermaUpgrade", new Item(ModContent.ItemType<ConcentratedRainbowMatter>()), () => Main.LocalPlayer.FargoSouls().ConcentratedRainbowMatter);
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;

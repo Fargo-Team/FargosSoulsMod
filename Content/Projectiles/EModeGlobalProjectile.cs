@@ -858,12 +858,7 @@ namespace FargowiltasSouls.Content.Projectiles
             // OOA Sentry Jamming
             if (Jammed)
             {
-                if (!ProjectileID.Sets.IsADD2Turret[projectile.type])
-                {
-                    Jammed = false;
-                    JammedRecoverTime = 0;
-                }
-                else
+                if (ProjectileID.Sets.IsADD2Turret[projectile.type])
                 {
                     JammedRecoverTime = 90;
                     if (Main.rand.NextBool(4))
@@ -872,6 +867,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         new ElectricSpark(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25).Spawn();
                     }
                 }
+                else
+                    JammedRecoverTime = 0;
+                Jammed = false;
             }
             if (JammedRecoverTime > 0)
             {
@@ -1013,7 +1011,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (sourceNPC.HasValidTarget)
                             {
-                                float modifier = WorldSavingSystem.MasochistModeReal ? 0.6f : 0.4f;
+                                float modifier = WorldSavingSystem.MasochistModeReal ? 0.5f : 0.4f;
                                 projectile.position += modifier * (Main.player[sourceNPC.target].position - Main.player[sourceNPC.target].oldPosition);
                             }
                         }
@@ -2014,7 +2012,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DemonSickle:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60);
                     break;
 
                 case ProjectileID.HarpyFeather:
@@ -2095,7 +2093,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.CultistBossFireBallClone:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 
                 case ProjectileID.PaladinsHammerHostile:
@@ -2233,7 +2231,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DD2DrakinShot:
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 240);
                     break;
 
                 case ProjectileID.NebulaSphere:
@@ -2266,9 +2264,9 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.UnholyTridentHostile:
-                    target.AddBuff(BuffID.Darkness, 300);
-                    target.AddBuff(BuffID.Blackout, 300);
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 600);
+                    //target.AddBuff(BuffID.Darkness, 300);
+                    //target.AddBuff(BuffID.Blackout, 300);
+                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 180);
                     //target.AddBuff(ModContent.BuffType<MarkedforDeath>(), 180);
                     break;
 
@@ -2329,10 +2327,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.AncientDoomProjectile:
                     target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                    break;
-
-                case ProjectileID.ShadowFlame:
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 
@@ -2409,7 +2403,11 @@ namespace FargowiltasSouls.Content.Projectiles
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
             if (!WorldSavingSystem.EternityMode)
+
                 return base.PreDraw(projectile, ref lightColor);
+            if (JammedRecoverTime > 0)
+                lightColor = Color.Lerp(lightColor, Color.Purple, JammedRecoverTime / 90f);
+
             switch (projectile.type)
             {
                 case ProjectileID.PoisonSeedPlantera:
@@ -2417,6 +2415,24 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.Opacity = 1f;
                     FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor);
                     break;
+
+                case ProjectileID.ThornBall:
+
+                    Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlantera>());
+                    var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlantera>()].Value;
+                    var drawPos = projectile.GetDrawPosition();
+
+                    int frames = Main.projFrames[ModContent.ProjectileType<DicerPlantera>()];
+                    int sizeY = tex.Height / frames; //ypos of lower right corner of sprite to draw
+                    int frame = 0;
+                    int frameY = frame * sizeY;
+                    Rectangle rectangle = new(0, frameY, tex.Width, sizeY);
+                    Vector2 origin = rectangle.Size() / 2f;
+                    SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                    Main.EntitySpriteDraw(tex, drawPos, rectangle, projectile.GetAlpha(lightColor),
+                            projectile.rotation, origin, projectile.scale, spriteEffects, 0);
+
+                    return false;
 
                 case ProjectileID.QueenBeeStinger:
                     if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
@@ -2426,9 +2442,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
             }
-
-            if (JammedRecoverTime > 0)
-                lightColor = Color.Lerp(lightColor, Color.Purple, JammedRecoverTime / 90f);
             return base.PreDraw(projectile, ref lightColor);
         }
 

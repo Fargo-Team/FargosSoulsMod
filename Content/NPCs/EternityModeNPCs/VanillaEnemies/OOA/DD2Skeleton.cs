@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60 * 2);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60);
             //target.AddBuff(ModContent.BuffType<RottingBuff>(), 1200);
         }
     }

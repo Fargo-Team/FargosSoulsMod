@@ -165,6 +165,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             List<Vector2> laserPositions = Projectile.GetLaserControlPoints(12, drawDistance);
 
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlameFieldShader");
+            Color brightColor = AbomSword.midColor;
+            shader.TrySetParameter("mainColor", brightColor);
             shader.TrySetParameter("laserDirection", Projectile.velocity);
             shader.TrySetParameter("screenPosition", Main.screenPosition);
             shader.SetTexture(FargoAssets.WavyNoise.Value, 1, SamplerState.LinearWrap);

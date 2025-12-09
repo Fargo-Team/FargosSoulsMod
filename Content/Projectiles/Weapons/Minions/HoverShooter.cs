@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 }
                 else
                 {
-                    Projectile.velocity *= (float)Math.Pow(0.97, 40.0 / Inertia);
+                    Projectile.velocity *= (float)Math.Pow(0.9, 40.0 / Inertia);
                 }
             }
             else
@@ -124,16 +124,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 else
                 {
                     Projectile.direction = Main.player[Projectile.owner].direction;
-                    Projectile.velocity *= (float)Math.Pow(0.9, 40.0 / Inertia);
+                    Projectile.velocity *= (float)Math.Pow(0.99, 40.0 / Inertia);
                 }
             }
 
             Projectile.rotation = Projectile.velocity.X * 0.05f;
             SelectFrame();
             CreateDust();
-            if (Projectile.velocity.X > 0f)
-                Projectile.spriteDirection = Projectile.direction = -1;
-            else if (Projectile.velocity.X < 0f) Projectile.spriteDirection = Projectile.direction = 1;
+            Projectile.spriteDirection = Projectile.direction = Math.Sign(-Projectile.velocity.X);
             if (Projectile.ai[1] > 0f)
             {
                 Projectile.ai[1] += 1f;

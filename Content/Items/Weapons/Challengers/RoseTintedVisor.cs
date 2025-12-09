@@ -48,6 +48,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             crit = Charges * (100f / 6);
         }
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (Charges >= 6)
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
+        }
         public override void HoldItem(Player player)
         {
             if (Charges == 6)

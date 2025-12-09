@@ -1,19 +1,20 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
-using FargowiltasSouls.Content.WorldGeneration;
-using System.Linq;
-using Terraria.ModLoader;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
@@ -371,6 +372,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             State = (float)coffin.StateMachine.CurrentState.Identifier;
             if (RotateToVelocity)
                 NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+
+            if (SlowChargeStates.Contains(State) && NPC.Opacity == 1 && NPC.scale > 0.99f && !Collision.SolidTiles(NPC.position + NPC.velocity, NPC.width, NPC.height))
+            {
+                var metaball = ModContent.GetInstance<CoffinMetaball>();
+                Vector2 pos = NPC.Center;
+                pos += Main.rand.NextVector2Circular(NPC.width / 3, NPC.width / 3);
+                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f) + 1f * NPC.velocity * 0.35f, NPC.width * 0.25f, extraInfo0: -13, extraInfo1: -0.04f);
+            }
         }
         void SlamSupport(NPC owner)
         {
@@ -615,6 +624,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (NPC.scale < 0.5f)
                 trailLength /= 2;
 
+             
             for (int i = 0; i < trailLength; i++)
             {
                 Vector2 oldPos = NPC.oldPos[i];
@@ -624,6 +634,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 GameShaders.Misc["LCWingShader"].Apply(oldGlow);
                 oldGlow.Draw(spriteBatch);
             }
+            
+            
             for (int j = 0; j < 12; j++)
             {
                 float spinOffset = (Main.GameUpdateCount * 0.001f * j) % 12;
@@ -632,6 +644,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                 spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, NPC.GetAlpha(glowColor * NPC.Opacity), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             }
+            
             /*
             for (int j = 0; j < 12; j++)
             {

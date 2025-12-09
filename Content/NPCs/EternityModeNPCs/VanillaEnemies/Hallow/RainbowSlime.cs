@@ -113,6 +113,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
         {
             base.AI(npc);
             Player target = Main.player[npc.target];
+            if (npc.wet)
+            {
+                if (npc.velocity.Y > -6f)
+                    npc.velocity.Y = -6f;
+            }
             if (State == 0)
             {
                 if (npc.velocity.Y == 0)

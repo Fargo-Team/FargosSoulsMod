@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                         break;
                     }
 
-                    NPC.scale = 3f;
+                    NPC.scale = 1.5f;
                     targetPos = player.Center;
                     if (NPC.Distance(targetPos) > 50)
                         Movement(targetPos, 0.16f, 32f);

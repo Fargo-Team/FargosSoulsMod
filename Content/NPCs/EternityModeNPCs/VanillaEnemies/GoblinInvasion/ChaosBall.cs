@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 120);
         }
     }
 }

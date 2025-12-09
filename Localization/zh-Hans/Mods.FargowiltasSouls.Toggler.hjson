@@ -55,7 +55,8 @@ SpiderEffect: 蜘蛛 召唤物暴击
 TurtleEffect: 乌龟 缩壳减伤
 // TurtleSmashEffect: Shell Smash
 NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-ChloroMinion: 叶绿 水晶
+// NatureSporeCloudEffect: Nature Spore Cloud
+// JungleDashCooldownEffect: Dash Delay Reduction
 CrimsonEffect: 猩红 治愈
 RainUmbrellaEffect: 雨云 雨伞盾牌
 RainInnerTubeEffect: 雨云 游泳圈效果
@@ -63,7 +64,6 @@ RainFeatherfallEffect: 雨云 雨伞羽落效果
 SnowEffect: 冰雪 雪球
 // JungleDashEffect: Jungle Dash
 // JungleSporesEffect: Projectiles When Dashing
-// JungleDashCooldownEffect: Dash Delay Reduction
 MoltenEffect: 熔岩 狱火增益
 ShroomiteHealEffect: 蘑菇 蘑菇消耗增益
 ShroomiteMushroomPriority: 蘑菇 使用药水优先级

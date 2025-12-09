@@ -195,7 +195,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             // This should never happen, but just in case.
             if (projectile.velocity == Vector2.Zero)
                 return;
-
             Main.spriteBatch.PrepareForShaders();
 
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.FlamePillarShader");

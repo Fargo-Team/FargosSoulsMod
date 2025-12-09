@@ -1,12 +1,13 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -81,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         {
             base.OnHitPlayer(target, info);
 
-            target.AddBuff(BuffID.ShadowFlame, 90);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 90);
         }
 
         public override bool PreDraw(ref Color lightColor)

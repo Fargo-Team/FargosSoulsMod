@@ -1,4 +1,6 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -177,23 +179,31 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
         public override bool PreDraw(ref Color lightColor)
         {
+            var recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+
+            var baseTexture = FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraSpikevine");
+            var variant = recolor ? "" : "Vanilla";
+            Texture2D spikeTexture = ModContent.Request<Texture2D>(baseTexture + "End" + variant).Value;
+            Texture2D texture = ModContent.Request<Texture2D>(baseTexture + variant).Value;
+
+            var height = texture.Height / 4;
+            var width = texture.Width;
+            int spikeOffset = width + 10;
+
             if (Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0)
             {
-                Texture2D texture = TextureAssets.Chain27.Value;
-                Vector2 position = Projectile.Center;
+                Vector2 position = Projectile.Center + spikeOffset * Projectile.rotation.ToRotationVector2();
                 Vector2 mountedCenter = new(Projectile.localAI[0], Projectile.localAI[1]);
-                Rectangle? sourceRectangle = new Rectangle?();
-                Vector2 origin = new(texture.Width * 0.5f, texture.Height * 0.5f);
-                float num1 = texture.Height;
                 Vector2 vector24 = mountedCenter - position;
-                float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
+                float rotation = (float)Math.Atan2(vector24.Y, vector24.X);
                 bool flag = true;
                 if (float.IsNaN(position.X) && float.IsNaN(position.Y))
                     flag = false;
                 if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
                     flag = false;
+                int i = 0;
                 while (flag)
-                    if (vector24.Length() < num1 + 1.0)
+                    if (vector24.Length() < width + 1.0)
                     {
                         flag = false;
                     }
@@ -201,26 +211,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     {
                         Vector2 vector21 = vector24;
                         vector21.Normalize();
-                        position += vector21 * num1;
+                        position += vector21 * width;
                         vector24 = mountedCenter - position;
                         Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
                         color2 = Projectile.GetAlpha(color2);
+
+                        int frame = i % 4;
+                        i++;
+                        Rectangle sourceRectangle = new(0, height * frame, texture.Width, height);
+                        var origin = sourceRectangle.Size() / 2;
+
                         Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
                     }
             }
 
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPCID.PlanterasTentacle].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
+            Color color26 = Lighting.GetColor((int)Projectile.Center.X / 16, (int)(Projectile.Center.Y / 16.0));
             color26 = Projectile.GetAlpha(color26);
 
             SpriteEffects effects = SpriteEffects.None;
+            var spriteRotation = (Projectile.rotation.ToRotationVector2() * -1).ToRotation();
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(spikeTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, color26, spriteRotation, spikeTexture.Size() / 2, Projectile.scale, effects, 0);
 
             // glow overlay
             float fadeInTime = attackTime;
@@ -231,7 +242,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
                 float glowOpacity;
                 if (counter < fadeInTime)
-                    glowOpacity = counter / fadeInTime;
+                    glowOpacity = MathF.Pow(counter / fadeInTime, 0.5f);
                 else if (counter < fadeInTime + fadeDelay)
                     glowOpacity = 1;
                 else
@@ -241,21 +252,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 Main.spriteBatch.UseBlendState(BlendState.Additive);
                 if (Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0)
                 {
-                    Texture2D texture = TextureAssets.Chain27.Value;
-                    Vector2 position = Projectile.Center;
+                    Vector2 position = Projectile.Center + spikeOffset * Projectile.rotation.ToRotationVector2();
                     Vector2 mountedCenter = new(Projectile.localAI[0], Projectile.localAI[1]);
-                    Rectangle? sourceRectangle = new Rectangle?();
-                    Vector2 origin = new(texture.Width * 0.5f, texture.Height * 0.5f);
-                    float num1 = texture.Height;
                     Vector2 vector24 = mountedCenter - position;
-                    float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
+                    float rotation = (float)Math.Atan2(vector24.Y, vector24.X);
                     bool flag = true;
                     if (float.IsNaN(position.X) && float.IsNaN(position.Y))
                         flag = false;
                     if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
                         flag = false;
+                    int i = 0;
                     while (flag)
-                        if (vector24.Length() < num1 + 1.0)
+                        if (vector24.Length() < width + 1.0)
                         {
                             flag = false;
                         }
@@ -263,12 +271,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                         {
                             Vector2 vector21 = vector24;
                             vector21.Normalize();
-                            position += vector21 * num1;
+                            position += vector21 * width;
                             vector24 = mountedCenter - position;
+
+                            int frame = i % 4;
+                            i++;
+                            Rectangle sourceRectangle = new(0, height * frame, texture.Width, height);
+                            var origin = sourceRectangle.Size() / 2;
+
                             Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, glowColor, rotation, origin, 1f, SpriteEffects.None, 0);
                         }
                 }
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glowColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(spikeTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, glowColor, spriteRotation, spikeTexture.Size() / 2, Projectile.scale, effects, 0);
                 Main.spriteBatch.ResetToDefault();
             }
             return false;

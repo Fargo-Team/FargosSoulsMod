@@ -270,7 +270,7 @@ CelestialRuneIceSpike.DisplayName: Ice Spike
 CelestialRuneLightningArc.DisplayName: Lightning Arc
 ClingerFlame.DisplayName: Cursed Flames
 ClownBomb.DisplayName: Clown Bomb
-CrystalLeafShot.DisplayName: Crystal Leaf
+CrystalLeafShot.DisplayName: Plantera Spore
 CultistArrow.DisplayName: Cultist Arrow
 CultistFireball.DisplayName: Fireball
 CultistRitual.DisplayName: Cultist Ritual
@@ -336,7 +336,7 @@ MothronZenith.DisplayName: Zenith
 PhantasmalBolt2.DisplayName: Phantasmal Bolt
 PhantasmalSphereDeathray.DisplayName: Phantasmal Deathray
 PhantasmalSphereRing.DisplayName: Phantasmal Sphere
-PlanteraCrystalLeafRing.DisplayName: Crystal Leaf
+PlanteraCrystalLeafRing.DisplayName: Plantera Spore
 PlanteraTentacle.DisplayName: Planty Tentacle
 PrimeGuardian.DisplayName: Dungeon Guardian Prime
 PrimeTrail.DisplayName: Trail
@@ -433,7 +433,7 @@ TrueEyeS.DisplayName: True Eye of Cthulhu
 BossRush.DisplayName: Mutant Seal
 MutantBomb.DisplayName: Phantasmal Blast
 MutantBombSmall.DisplayName: Phantasmal Blast
-MutantCrystalLeaf.DisplayName: Crystal Leaf
+MutantCrystalLeaf.DisplayName: Plantera Spore
 MutantDeathray1.DisplayName: Phantasmal Deathray
 MutantDeathray2.DisplayName: Phantasmal Deathray
 MutantDeathray3.DisplayName: Blazing Deathray
@@ -563,12 +563,12 @@ PrimeMinionLaserGun.DisplayName: Prime Laser Arm
 PrimeMinionProj.DisplayName: Micro Prime
 PrimeMinionSaw.DisplayName: Prime Saw
 PrimeMinionVice.DisplayName: Prime Vice
-Bubble.DisplayName: Bubble
-FishMinion.DisplayName: Fish Minion
-PufferRang.DisplayName: PufferRang
-PufferSpray.DisplayName: PufferSpray
+Bubble.DisplayName: Acid Bubble
+FishMinion.DisplayName: Bonefish
+PufferRang.DisplayName: Fishirang
+PufferSpray.DisplayName: Fishirang Spray
 SpikyLure.DisplayName: Spiky Lure
-WaterStream.DisplayName: Water Stream
+WaterStream.DisplayName: Acid Stream
 Crimetroid.DisplayName: Crimetroid
 NanoBase.DisplayName: Nano Core
 NanoBlade.DisplayName: Plasma Blade
@@ -917,4 +917,10 @@ ShadowTendril.DisplayName: Shadow Tendril
 TimberLeafStorm.DisplayName: Timber Leaf Storm
 CursedSkullShot.DisplayName: Cursed Skull Shot
 FusedBomb.DisplayName: Fused Bomb
+DD2KoboldDeathExplosion.DisplayName: Explosion
+SnowEnchantMist.DisplayName: Snow Enchant Mist
+NatureSporeCloud.DisplayName: Nature Spore Cloud
+TerraBolt.DisplayName: Terra Bolt
+DrakoviHeld.DisplayName: Drakovi Held
+Melee.DrakoviHeld.DisplayName: Drakovi Held
 SniperLaser.DisplayName: Sniper Laser

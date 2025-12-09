@@ -1,10 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 {
@@ -60,22 +62,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             return base.SafePreAI(npc);
         }
 
-        public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
-        {
-            base.OnHitNPC(npc, target, hit);
-
-            if (target.townNPC && (hit.InstantKill || target.life < hit.Damage))
-            {
-                target.Transform(npc.type);
-                //SoundEngine.PlaySound(SoundID.);
-            }
-        }
-
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Rabies, 1800);
+            target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 240);
         }
     }
 }

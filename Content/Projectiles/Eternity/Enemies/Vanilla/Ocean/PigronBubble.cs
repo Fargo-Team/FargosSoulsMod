@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Ocean
             {
                 Vector2 dist = player.Center - Projectile.Center;
                 dist.Normalize();
-                dist *= Main.hardMode ? 10f : 8f;
+                dist *= Main.hardMode ? 8f : 6f;
                 if (FargoSoulsUtil.PlayerExists(Projectile.ai[1]).ZoneSnow)
                 {
                     Projectile.tileCollide = false;

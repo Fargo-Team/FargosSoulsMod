@@ -12,6 +12,8 @@ MasochistEnabled: Modo Masoquista está ativado
 // Close: Close
 // OpenKeybinds: Open Keybinds
 // ActiveSkillMenuButton: Open Active Skills
+// ModName: "[c/00FFFF:Fargo's Souls Mod] "
+// ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {
 	// Patreon: Patreon

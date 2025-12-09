@@ -8,7 +8,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
     public abstract class FlightMasteryWings : BaseSoul
     {
-
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(999999, 14.5f);
+        }
         public override void VerticalWingSpeeds(Player player, ref float ascentWhenFalling, ref float ascentWhenRising,
             ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)
         {
@@ -31,8 +35,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)
         {
-            speed = 14.5f;
-            acceleration = 0.75f;
+            if (acceleration < 0.75f)
+            {
+                acceleration = 0.75f;
+            }
         }
     }
 }

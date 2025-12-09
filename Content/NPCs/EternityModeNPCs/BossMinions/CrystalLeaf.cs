@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.height = 28;
             NPC.damage = 60;
             NPC.defense = WorldSavingSystem.MasochistModeReal ? 9999 : 20;
-            NPC.lifeMax = WorldSavingSystem.MasochistModeReal ? 9999 : 4500;
+            NPC.lifeMax = WorldSavingSystem.MasochistModeReal ? 9999 : 800;
             NPC.HitSound = SoundID.NPCHit1;
             //NPC.DeathSound = SoundID.Grass;
             NPC.noGravity = true;

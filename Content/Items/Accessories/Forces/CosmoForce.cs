@@ -4,10 +4,13 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
@@ -113,10 +116,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                         }
                         int npcid = result != null ? result.whoAmI : -1;
 
-                        Projectile.NewProjectileDirect(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, player.DirectionTo(Main.MouseWorld) * 7, ModContent.ProjectileType<TerrariaSoulMoon>(), BaseDamage(player), 1, player.whoAmI, MathHelper.Pi, ai1: npcid, ai2: modPlayer.CosmosMoonCycle);
-                        modPlayer.CosmosMoonTimer = 0;
-                        modPlayer.CosmosMoonCycle++;
-                        modPlayer.CosmosMoonCycle %= 4;
+                        if (npcid != -1)
+                        {
+                            static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
+                            float mult = 1f + 1f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
+
+                            for (int i = -1; i <= 1; i += 2)
+                            {
+                                int side = i;
+                                Vector2 dir = player.DirectionTo(result.Center).RotatedBy(MathHelper.PiOver2 * 0.7f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                                dir *= Main.rand.NextFloat(1f, 1.2f);
+                                Projectile.NewProjectile(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, dir * 60, ModContent.ProjectileType<TerraBolt>(),
+                                    (int)(mult * BaseDamage(player) / 2f), 0, player.whoAmI, ai0: npcid, ai1: side, ai2: mult);
+                            }
+
+                            modPlayer.CosmosMoonTimer = 0;
+                            modPlayer.CosmosMoonCycle++;
+                            modPlayer.CosmosMoonCycle %= 4;
+                        }
+                        
                     }
                 }
                 return;

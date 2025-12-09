@@ -73,17 +73,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     Dust.NewDustPerfect(npc.position, DustID.Frost, Scale: 0.5f);
 
 
-                if (Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height))
+                if (Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height) || AttackTimer > 300)
                 {
+                    if (AttackTimer <= 300)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                        FargoSoulsUtil.ScreenshakeRumble(2f);
+                    }
                     if (FargoSoulsUtil.HostCheck)
                     {
                         for (int i = 0; i < 6; i++)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy(i * (MathHelper.TwoPi / 6f)), ModContent.ProjectileType<IceShard>(), npc.damage / 6, 1f);
                     }
-
-                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item109, npc.Center);
-                    FargoSoulsUtil.ScreenshakeRumble(2f);
                     npc.velocity *= -0.3f;
                     AttackTimer = 0;
 
@@ -125,7 +127,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
 
                 Texture2D texture = ModContent.Request<Texture2D>("Terraria/Images/Projectile_464", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle frame = new(0, 0, texture.Width, texture.Height);
-                Main.EntitySpriteDraw(texture, npc.Center - screenPos, frame, drawColor * 0.7f, npc.rotation, new Vector2(frame.Width / 2, frame.Height / 2), npc.scale * 0.8f * scale, flip);
+                Vector2 drawpos = npc.Center - screenPos + Main.rand.NextVector2CircularEdge(1, 1);
+                float rot = npc.rotation + (AttackTimer - 180) * npc.spriteDirection;
+                Main.EntitySpriteDraw(texture, drawpos, frame, drawColor * 0.7f, rot, frame.Size() / 2f, npc.scale * 0.8f * scale, flip);
 
                 return false;
             }

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.OrichalcumBreastplate)
                 .AddIngredient(ItemID.OrichalcumLeggings)
                 .AddIngredient(ItemID.CursedFlames)
-                .AddIngredient(ItemID.ShadowFlameBow)
+                .AddIngredient(ItemID.ShadowFlameKnife)
                 .AddIngredient(ItemID.Toxikarp)
 
                 .AddTile<EnchantedTreeSheet>()

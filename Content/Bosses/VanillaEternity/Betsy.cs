@@ -41,7 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool DroppedSummon;
 
         public bool TargetPlayer = false;
-        public bool isStunning = false;
 
         private enum States
         {
@@ -69,7 +68,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             bitWriter.WriteBit(ContactDamage);
-            bitWriter.WriteBit(isStunning);
             bitWriter.WriteBit(InPhase2);
             bitWriter.WriteBit(InPhase3);
 
@@ -83,7 +81,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             ContactDamage = bitReader.ReadBit();
-            isStunning = bitReader.ReadBit();
             InPhase2 = bitReader.ReadBit();
             InPhase3 = bitReader.ReadBit();
 
@@ -128,23 +125,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             wingRate = 2;
 
-            if (isStunning)
-            {
-                foreach (var proj in Main.ActiveProjectiles)
-                {
-                    if (ProjectileID.Sets.IsADD2Turret[proj.type])
-                        proj.Eternity().Jammed = true;
-                }
-            }
-            else
-            {
-                foreach (var proj in Main.ActiveProjectiles)
-                {
-                    if (ProjectileID.Sets.IsADD2Turret[proj.type])
-                        proj.Eternity().Jammed = false;
-                }
-            }
-
             if (InPhase3)
             {
                 DeathAnim(npc);
@@ -186,13 +166,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     EModeDD2Event.BetsyOOAKills = 0;
                     SoundEngine.PlaySound(SoundID.Roar, npc.Center);
+                    ResetState(npc);
+                    State = (int)States.MiniOldOnesArmy;
                 }
-                if (State == (int)States.Idle)
-                {
-                    isStunning = false;
-                    MiniOldOnesArmy(npc);
-                    return false;
-                }
+                MiniOldOnesArmy(npc);
+                return false;
             }
 
             switch ((States)State)
@@ -257,24 +235,30 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
             float dist = npc.Distance(targetPos);
 
-            if (dist > 30)
+            if (SubState == 0)
             {
                 if (targetPos.X == npc.Center.X) // gets stuck on perfect veritcals??
-                    npc.Center += float.Epsilon * Vector2.UnitX;
+                    npc.position += Vector2.UnitX;
 
                 npc.direction = (int)npc.HorizontalDirectionTo(targetPos);
-                Movement(npc, targetPos, traction: 0.6f, maxSpeed: 50);
+                Movement(npc, targetPos, traction: 0.6f);
                 Timer = 1;
+                if (dist < 30)
+                {
+                    npc.rotation = 0;
+                    SubState++;
+                    Timer = 1;
+                }
             }
             else
             {
-                npc.velocity *= 0.8f;
+                npc.velocity *= 0.5f;
 
                 RoarFrame();
 
                 if (frameY == 4)
                 {
-                    isStunning = true;
+                    JamAllDD2Sentries(npc);
 
                     if (Timer == 20)
                         SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
@@ -315,7 +299,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     frameY = Math.Max(0, (int)Math.Floor((120 + 18 - Timer) / 6f));
                     if (frameY == 0)
                     {
-                        isStunning = false;
                         npc.dontTakeDamage = false;
                         npc.chaseable = true;
                         ResetToIdle(npc);
@@ -419,6 +402,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (dist < 100)
                 {
+                    npc.rotation = 0;
                     SubState++;
                     Timer = 0;
                 }
@@ -986,7 +970,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (frameY == 4)
                     {
-                        isStunning = true;
+                        JamAllDD2Sentries(npc);
                         if (Timer == 30)
                         {
                             SoundEngine.PlaySound(SoundID.DD2_BetsyScream with { Volume = 0.5f }, npc.Center);
@@ -1028,7 +1012,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (Timer > 300)
                         {
                             frameY = 0;
-                            isStunning = false;
                             InPhase2 = true;
                             ContactDamage = true;
                             npc.dontTakeDamage = false;
@@ -1163,22 +1146,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
 
                             int range = DD2Event.ArenaHitbox.Width / 4;
-                            foreach (var proj in Main.ActiveProjectiles)
-                            {
-                                if (ProjectileID.Sets.IsADD2Turret[proj.type] && npc.Distance(proj.Center) < range)
-                                    proj.Eternity().Jammed = true;
-                            }
+                            JamAllDD2Sentries(npc, range);
 
                             if (Timer > 220)
                             {
                                 frameY = 0;
                                 SubState++;
                                 Timer = 0;
-                                foreach (var proj in Main.ActiveProjectiles)
-                                {
-                                    if (ProjectileID.Sets.IsADD2Turret[proj.type] && npc.Distance(proj.Center) < range)
-                                        proj.Eternity().Jammed = false;
-                                }
                             }
                         }
                     }
@@ -1291,12 +1265,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         #endregion
 
         #region Helper Methods
+        private void JamAllDD2Sentries(NPC npc, float range = -1)
+        {
+            foreach (var proj in Main.ActiveProjectiles)
+            {
+                if (range != -1 && proj.Distance(npc.Center) > range)
+                    continue;
+
+                if (ProjectileID.Sets.IsADD2Turret[proj.type])
+                    proj.Eternity().Jammed = true;
+            }
+        }
+
         private void Movement(NPC npc, Vector2 target, float traction = 1.2f, float maxSpeed = 50)
         {
             float accel = traction;
             float decel = traction;
             float resistance = npc.velocity.Length() * accel / maxSpeed;
             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, target, npc.velocity, accel - resistance, decel + resistance);
+            npc.rotation = npc.direction * npc.velocity.Y * 0.015f;
         }
 
         private NPC FindClosestPortal(Vector2 pos)
@@ -1344,7 +1331,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 /*
                 Main.NewText("DEBUG");
-                State = (int)States.LightningAura;
+                State = (int)States.FireballRain;
                 */
                 State = (int)Main.rand.NextFromCollection(AvailableStates);
                 AvailableStates.Remove((States)State);
@@ -1355,6 +1342,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void ResetState(NPC npc)
         {
             Timer = -1;
+            npc.rotation = 0;
             SubState = 0;
             wingRate = 2;
             if (heldProj != -1)
@@ -1474,7 +1462,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
             npc.frame.Y = npc.frame.Height * frameY;
-            float invOpac = npc.dontTakeDamage && !InPhase3 && State != (int)States.Spawn ? 0.1f : 1f;
+            float invOpac = npc.dontTakeDamage && !InPhase3 && State != (int)States.Spawn ? 0.2f : 1f;
 
             # region evil ass vanilla draw code
             Texture2D bodyTexture = TextureAssets.Npc[npc.type].Value;

@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.FrostBreastplate)
                 .AddIngredient(ItemID.FrostLeggings)
                 .AddIngredient(ModContent.ItemType<SnowEnchant>())
-                .AddIngredient(ItemID.Frostbrand)
+                .AddIngredient(ItemID.IceSickle)
                 .AddIngredient(ItemID.IceBow)
                 //frost staff
                 //coolwhip
@@ -52,23 +52,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return (int)((Main.LocalPlayer.FargoSouls().ForceEffect<FrostEnchant>() ? 100 : 50) * Main.LocalPlayer.ActualClassDamage(DamageClass.Magic));
+            return SnowEffect.DamageFormula(Main.LocalPlayer);
         }
     }
     public class FrostEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<FrostEnchant>();
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            if (player.HasEffect<NatureEffect>())
-            {
-                target.AddBuff(BuffID.Frostburn, 60);
-                target.AddBuff(BuffID.Frostburn2, 60);
-            }
-        }
     }
 }

@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.CelestialShell)
             .AddIngredient(ItemID.ArcticDivingGear)
             .AddIngredient(ItemID.GreedyRing)
-            .AddIngredient(ItemID.FrogGear)
+            .AddRecipeGroup("FargowiltasSouls:FrogGearOrWebbing")
             .AddIngredient(ItemID.SporeSac)
             .AddIngredient(ItemID.BoneHelm)
             .AddIngredient(ItemID.RoyalGel)

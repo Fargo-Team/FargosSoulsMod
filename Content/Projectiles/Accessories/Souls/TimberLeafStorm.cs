@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
         public override void OnKill(int timeLeft)
         {
             Collision.HitTiles(Projectile.position + Projectile.velocity, Projectile.velocity, Projectile.width, Projectile.height);
-            SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
+            //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
             for (int d = 0; d < 7; d++)
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.JungleGrass, Projectile.velocity.X * 0.25f, Projectile.velocity.Y * 0.25f, 150, default, 0.7f);

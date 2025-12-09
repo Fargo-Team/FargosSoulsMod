@@ -55,15 +55,15 @@
 // TurtleEffect: Turtle Shell
 // TurtleSmashEffect: Shell Smash
 // NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-// ChloroMinion: Chlorophyte Leaf Crystal
+// NatureSporeCloudEffect: Nature Spore Cloud
+// JungleDashCooldownEffect: Dash Delay Reduction
 // CrimsonEffect: Crimson Healing
 // RainUmbrellaEffect: Umbrella Shield
 // RainInnerTubeEffect: Inner Tube
 // RainFeatherfallEffect: Umbrella Featherfall
-// SnowEffect: Freezing Snowballs
+// SnowEffect: Snow Mist
 // JungleDashEffect: Jungle Dash
 // JungleSporesEffect: Projectiles When Dashing
-// JungleDashCooldownEffect: Dash Delay Reduction
 // MoltenEffect: Molten Inferno
 // ShroomiteHealEffect: Shroomite Consumption Buff
 // ShroomiteMushroomPriority: Mushrooms Take Potion Priority
@@ -77,7 +77,7 @@
 // MonkDashEffect: Monk Dash
 // ShinobiDashEffect: Shinobi Monk Dash Upgrade
 // ShinobiThroughWalls: Shinobi Through Walls
-// SpookyEffect: Spooky Scythes
+// SpookyEffect: Spooky Scythe
 // NinjaEffect: Ninja Speed
 // CrystalAssassinDash: Crystal Assassin Dash
 // CrystalDiagonalDash: Diagonal Dash

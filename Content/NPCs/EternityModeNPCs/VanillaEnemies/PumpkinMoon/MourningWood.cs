@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinM
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 360);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 240);
         }
     }
 }

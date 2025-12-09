@@ -62,7 +62,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int CosmosMoonCycle;
         public bool CosmosForce;
         public bool LifeForceActive;
-        public float AuraSizeBonus;
         public int TerrariaSoulProcCD;
         public int AncientShadowCD;
         public float AncientShadowCounter;
@@ -135,8 +134,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
-        public int IcicleCount;
-        public int icicleCD;
+        public int SnowEnchantBuildup;
         public int GladiatorCD;
         public bool GoldEnchMoveCoins;
         public bool GoldShell;
@@ -162,7 +160,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int Beetles;
         public float BeetleCharge;
         public int BeetleHitCD;
-        public int BorealCD;
+        public int BorealVolleyTimer;
+        public int BorealCounter;
+        public int BorealDelay;
+        public int BorealDamage;
         public int PalmWoodForceCD;
         public bool CrystalEnchantActive = false;
         public int CrystalDashFirstStrikeCD;
@@ -183,6 +184,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EarthAdamantiteCharge;
 
         //public int RainCD;
+        public int RainDRTimer;
 
         public int RedRidingArrowCD;
 
@@ -198,7 +200,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int freezeLength;
         public bool ChillSnowstorm;
         public int chillLength;
-        public int CHILL_DURATION => Player.HasEffect<FrostEffect>() ? 60 * 20 : 60 * 15;
 
         public int HallowRepelTime;
         public int TurtleCounter;
@@ -353,6 +354,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Daybroken;
         public bool Oiled;
         public bool DeathMarked;
+        public bool DeathMarkedSkullPresent;
         public bool noDodge;
         public bool NoMomentum;
         public bool Bloodthirsty;

@@ -47,8 +47,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.PalmWoodBreastplate)
                 .AddIngredient(ItemID.PalmWoodGreaves)
                 .AddIngredient(ItemID.Coral)
-                .AddIngredient(ItemID.Banana)
-                .AddIngredient(ItemID.Coconut)
+                .AddRecipeGroup("FargowiltasSouls:CoconutOrBanana")
+                .AddIngredient(ItemID.PalmWoodHammer)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

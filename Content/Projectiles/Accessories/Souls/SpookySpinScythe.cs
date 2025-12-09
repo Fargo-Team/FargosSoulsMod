@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
         public static int Diameter => 100;
-        public static int MaxScale(Player player) => player.ForceEffect<SpookyEffect>() ? 6 : 5;
+        public static int MaxScale(Player player) => player.ForceEffect<SpookyEffect>() && player.HasEffectEnchant<SpookyEffect>() ? 6 : 5;
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = Diameter;
@@ -176,14 +176,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (CanHit == 1 && damageDone > 50)
             {
                 int heal = damageDone / 40;
-                if (player.HasEffect<ShadowForceDashEffect>())
+                if (player.HasEffect<ShadowForceEffect>())
+                {
                     heal = 20;
+                    //player.FargoSouls().AncientShadowCounter += 5f;
+                }
                 player.FargoSouls().HealPlayer(heal);
                 CanHit = 2;
-
-                player.FargoSouls().AncientShadowCounter += 5f;
             }
-            target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), player.HasEffect<ShadowForceDashEffect>() ? 60 * 5 : 60 * 6);
+            target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 60 * (player.HasEffect<ShadowForceDashEffect>() ? 3 : 6));
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
@@ -198,7 +199,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects effects = Direction > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

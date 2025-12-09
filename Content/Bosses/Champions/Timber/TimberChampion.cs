@@ -183,30 +183,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 int width = NPC.width / 5;
                                 dustPos.X += width * k + Main.rand.NextFloat(-width, width);
                                 dustPos.Y += Main.rand.NextFloat(NPC.height / 2);
-
-                                for (int i = 0; i < 30; i++)
-                                {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                                    Main.dust[dust].velocity *= 1.4f;
-                                }
-
-                                for (int i = 0; i < 20; i++)
-                                {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                                    Main.dust[dust].noGravity = true;
-                                    Main.dust[dust].velocity *= 7f;
-                                    dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                                    Main.dust[dust].velocity *= 3f;
-                                }
-
-                                float scaleFactor9 = 0.5f;
-                                for (int j = 0; j < 4; j++)
-                                {
-                                    int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                                    Main.gore[gore].velocity *= scaleFactor9;
-                                    Main.gore[gore].velocity.X += 1f;
-                                    Main.gore[gore].velocity.Y += 1f;
-                                }
+                                ExplodeDust(dustPos);
                             }
 
                             //chain blast jump
@@ -685,34 +662,27 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         {
             SoundEngine.PlaySound(SoundID.Item14, center);
 
-            const int width = 32;
-            const int height = 32;
+            Vector2 pos = center - new Vector2(32, 32) / 2f;
 
-            Vector2 pos = center - new Vector2(width, height) / 2f;
+            for (int i = 0; i < 30; i++)
+            {
+                int dust = Dust.NewDust(pos, 32, 32, DustID.Smoke, Alpha: 100);
+                Main.dust[dust].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
+            }
 
             for (int i = 0; i < 20; i++)
             {
-                int dust = Dust.NewDust(pos, width, height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                int dust = Dust.NewDust(pos, 32, 32, DustID.Torch, Alpha: 100, Scale: 2f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
-
-                dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                dust = Dust.NewDust(pos, 32, 32, DustID.Torch, Alpha: 100);
                 Main.dust[dust].velocity *= 3f;
             }
 
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 3; j++)
+            for (int j = 0; j < 4; j++)
             {
-                int gore = Gore.NewGore(NPC.GetSource_FromThis(), center, default, Main.rand.Next(61, 64));
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
+                int gore = Gore.NewGore(NPC.GetSource_FromThis(), pos, default, Main.rand.Next(61, 64), Main.rand.NextFloat(0.8f, 1.2f));
+                Main.gore[gore].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
             }
         }
 

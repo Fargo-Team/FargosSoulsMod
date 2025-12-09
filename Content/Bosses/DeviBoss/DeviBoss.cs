@@ -2243,7 +2243,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             base.ModifyNPCLoot(npcLoot);
 
-            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<DeviatingEnergy>(), 1, 15, 30));
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<DeviatingEnergy>(), 1, 30, 30));
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<DeviBag>()));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DeviTrophy>(), 10));
 

@@ -469,7 +469,8 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && modPlayer.NinjaCounter >= 1
+            if (player.HasEffect<NinjaEffect>() && (modPlayer.NinjaCounter >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+                || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
                 && projectile.DamageType != DamageClass.Default
@@ -480,12 +481,11 @@ namespace FargowiltasSouls.Content.Projectiles
                 && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[projectile.type]
                 && projectile.type != ProjectileID.WireKite
                 && projectile.type != ModContent.ProjectileType<Retiglaive>()
-                && projectile.aiStyle != ProjAIStyleID.Spear
-                )
+                && projectile.aiStyle != ProjAIStyleID.Spear)
             {
                 projectile.velocity = projectile.velocity.LengthSquared() < 484 ? (projectile.velocity * 2).ClampLength(0f, 22f) : projectile.velocity;
-
                 projectile.knockBack *= 2;
+
                 if (modPlayer.NinjaDecrementCD <= 0)
                 {
                     modPlayer.NinjaCounter--;
@@ -1520,7 +1520,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 modifiers.SetCrit();
             }
-            if ((projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType == DamageClass.Melee))
+            if (projectile.type == ProjectileID.TitaniumStormShard && projectile.DamageType == DamageClass.Melee)
             {
                 modifiers.DisableCrit();
             }
@@ -1528,9 +1528,33 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
+
+            Player player = Main.player[projectile.owner];
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             if (noInteractionWithNPCImmunityFrames)
             {
                 target.immune[projectile.owner] = tempIframe;
+            }
+
+            if (player.FargoSouls().PearlwoodCritDuration > 0 && hit.Crit)
+            {
+                //this needs to be done post crit 
+                int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;
+                for (int i = 0; i < rerolls; i++)
+                {
+                    if (Main.rand.Next(0, 100) < projectile.CritChance)
+                    {
+                        for (int j = 0; j < 3; j++)
+                        {
+                            Vector2 vel = Main.rand.NextFloat(4, 8) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                            Color color = Main.rand.NextFromList(Color.Goldenrod, Color.Pink, Color.Cyan);
+                            Particle p = new SmallSparkle(target.Center + vel * 2, vel, color, Main.rand.NextFloat(), Main.rand.Next(12, 20), Main.rand.NextFloat(MathHelper.TwoPi), 20);
+                            p.Spawn();
+                        }
+                        break;
+                    }
+                }
             }
 
             if (projectile.type == ProjectileID.SharpTears && !projectile.usesLocalNPCImmunity && projectile.usesIDStaticNPCImmunity && projectile.idStaticNPCHitCooldown == 60 && noInteractionWithNPCImmunityFrames)
@@ -1549,10 +1573,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 target.AddBuff(BuffID.Frostburn, 150);
             }
-            //if (projectile.type == ProjectileID.SeedlerNut && projectile.owner.IsWithinBounds(Main.maxPlayers) && EnchantmentProj && Main.player[projectile.owner].HasEffect<TimberEffect>())
-            //{
-            //    ShadewoodEffect.ShadewoodProc(Main.player[projectile.owner], target, projectile);
-            //}
 
             if (FrostFreeze)
             {
@@ -1576,9 +1596,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.AddBuff(debuff, duration);
                 }
             }
-
-            Player player = Main.player[projectile.owner];
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             if (projectile.type == ProjectileID.IceBlock && Main.player[projectile.owner].HasEffect<FrigidGraspKeyEffect>())
             {

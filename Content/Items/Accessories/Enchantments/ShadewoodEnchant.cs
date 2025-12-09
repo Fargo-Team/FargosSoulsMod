@@ -46,9 +46,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ShadewoodHelmet)
                 .AddIngredient(ItemID.ShadewoodBreastplate)
                 .AddIngredient(ItemID.ShadewoodGreaves)
-                .AddIngredient(ItemID.ViciousMushroom)
-                .AddRecipeGroup("FargowiltasSouls:RambutanOrBloodOrange")
                 .AddIngredient(ItemID.Deathweed)
+                .AddRecipeGroup("FargowiltasSouls:RambutanOrBloodOrange")
+                .AddIngredient(ItemID.ViciousMushroom)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
         public override int ToggleItemType => ModContent.ItemType<ShadewoodEnchant>();
-        public static int Range(Player player, bool forceEffect) => (int)((forceEffect ? 400f : 200f) * (1f + player.FargoSouls().AuraSizeBonus));
+        public static int Range(Player player, bool forceEffect) => (int)(forceEffect ? 400f : 200f);
         public static int MaxCharge = 180;
         public static bool MadeSound;
         public override void PostUpdateEquips(Player player)

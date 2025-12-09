@@ -35,8 +35,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.PlatinumChainmail)
                 .AddIngredient(ItemID.PlatinumGreaves)
                 .AddIngredient(ItemID.DiamondStaff)
-                .AddIngredient(ItemID.PlatinumCoin)
                 .AddIngredient(ItemID.GemSquirrelDiamond)
+                .AddIngredient(ItemID.PlatinumCoin)
 
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

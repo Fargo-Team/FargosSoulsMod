@@ -64,8 +64,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     rot = 0.6f;
                 npc.rotation += npc.direction * rot;
 
-                // check if it is ABOUT to hit a wall
-                if (Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height))
+                // check if it is hitting a wall
+                if (npc.collideX)
                 {
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51, npc.Center);
@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     State = 0;
                     AttackTimer = 0;
                 }
+                else Collision.StepUp(ref npc.position, ref npc.velocity, npc.width, npc.height, ref npc.stepSpeed, ref npc.gfxOffY);
                 return false;
             }
 

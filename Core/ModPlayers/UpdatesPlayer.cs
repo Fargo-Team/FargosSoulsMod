@@ -250,10 +250,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (OrdinaryCarrot)
             {
-                if (Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item))
-                {
-                    Player.scope = true;
-                }
+                Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
                 
 
@@ -561,7 +558,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             //placed here so it runs after our modded dots
-            if (WorldSavingSystem.EternityMode && !WorldSavingSystem.MasochistModeReal)
+            if (WorldSavingSystem.EternityMode)
             {
                 //silently make it much harder to die to DOT debuffs
                 if (Player.lifeRegen < 0 && Player.statLife < 10)
@@ -583,7 +580,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (MoonChalice || MasochistHeart) // remove regular minion toggle once galactic toggle is available
+            if (MasochistHeart) // remove regular minion toggle once galactic toggle is available
                 Toggler_MinionsDisabled = false;
 
             if (GalacticMinionsDeactivated)
@@ -627,6 +624,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (VortexCD > 0)
                 VortexCD--;
+
+            if (RainDRTimer > 0)
+                RainDRTimer--;
 
             if (WretchedPouchCD > 0 && !Player.HasEffect<WretchedPouchEffect>())
                 WretchedPouchCD--;
@@ -694,7 +694,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.setMonkT3 = true;*/
 
 
-            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile))
+            if (Player.channel && WeaponUseTimer < 2 && (Player.controlUseItem || Player.controlUseTile || Player.itemTime > 0))
                 WeaponUseTimer = 2;
             if (--WeaponUseTimer < 0)
                 WeaponUseTimer = 0;
@@ -734,8 +734,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
             }
-            if (BorealCD > 0)
-                BorealCD--;
+            if (BorealVolleyTimer > 0)
+                BorealVolleyTimer--;
 
             if (PalmWoodForceCD > 0)
                 PalmWoodForceCD--;

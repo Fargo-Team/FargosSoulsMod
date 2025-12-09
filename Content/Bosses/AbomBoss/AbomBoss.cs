@@ -1800,7 +1800,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             base.ModifyNPCLoot(npcLoot);
 
-            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<AbomEnergy>(), 1, 10, 20));
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<AbomEnergy>(), 1, 20, 20));
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<AbomBag>()));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<AbomTrophy>(), 10));
 

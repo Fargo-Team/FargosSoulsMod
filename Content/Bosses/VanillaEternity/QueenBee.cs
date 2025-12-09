@@ -95,6 +95,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             EModeGlobalNPC.beeBoss = npc.whoAmI;
             Main.LocalPlayer.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
 
+            if (!npc.HasValidTarget)
+            {
+                npc.TargetClosest();
+                if (!npc.HasValidTarget)
+                {
+                    npc.active = false;
+                }
+                else if (npc.HasPlayerTarget && Main.player[npc.target].Center.Distance(npc.Center) >= 3000f)
+                {
+                    npc.active = false;
+                }
+            }
+            else if (npc.HasPlayerTarget && Main.player[npc.target].Center.Distance(npc.Center) >= 3000f)
+            {
+                npc.active = false;
+            }
+
             if (npc.ai[0] == 0) // sound fix
             {
                 int oldDash = ShotTimer;

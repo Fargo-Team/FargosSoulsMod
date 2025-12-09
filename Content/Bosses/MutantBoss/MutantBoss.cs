@@ -42,6 +42,7 @@ using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
@@ -2924,7 +2925,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (NPC.ai[1] > (WorldSavingSystem.MasochistModeReal ? 120 : 180))
             {
                 if (!Main.dedServ && Main.LocalPlayer.active)
-                    FargoSoulsUtil.ScreenshakeRumble(6);
+                    FargoSoulsUtil.ScreenshakeRumble(5);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -3503,7 +3504,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 int areas = 6;
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    for (int i = 0; i <= areas; i++)
+                    for (int i = 0; i < areas; i++)
                     {
                         Vector2 dir = NPC.DirectionTo(player.Center).RotatedBy(MathF.Tau * i / areas);
 
@@ -4531,6 +4532,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             base.ModifyNPCLoot(npcLoot);
 
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<EternalEnergy>(), 1, 15, 15));
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<MutantBag>()));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MutantTrophy>(), 10));
 

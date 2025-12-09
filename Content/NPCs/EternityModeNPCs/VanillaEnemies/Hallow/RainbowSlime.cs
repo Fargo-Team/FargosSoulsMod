@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                                 slime.GetGlobalNPC<RainbowSlime>().MasoSlime = true;
                             slime.GetGlobalNPC<RainbowSlime>().ThirdJumpCount = i + 1;
                             slime.velocity = new Vector2(5 * i, -14);
-                            slime.dontTakeDamage = true;
+                            //slime.dontTakeDamage = true;
                             if (Main.netMode == NetmodeID.Server)
                                 NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, slimeIndex);
                         }

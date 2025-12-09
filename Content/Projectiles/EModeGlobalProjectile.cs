@@ -858,12 +858,7 @@ namespace FargowiltasSouls.Content.Projectiles
             // OOA Sentry Jamming
             if (Jammed)
             {
-                if (!ProjectileID.Sets.IsADD2Turret[projectile.type])
-                {
-                    Jammed = false;
-                    JammedRecoverTime = 0;
-                }
-                else
+                if (ProjectileID.Sets.IsADD2Turret[projectile.type])
                 {
                     JammedRecoverTime = 90;
                     if (Main.rand.NextBool(4))
@@ -872,6 +867,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         new ElectricSpark(projectile.Center, 5 * Vector2.UnitX.RotatedBy(rot), Color.Purple, 1f, 25).Spawn();
                     }
                 }
+                else
+                    JammedRecoverTime = 0;
+                Jammed = false;
             }
             if (JammedRecoverTime > 0)
             {

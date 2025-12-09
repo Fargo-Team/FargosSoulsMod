@@ -1076,14 +1076,14 @@ namespace FargowiltasSouls //lets everything access it without using
             sampleBomb.ExplodeTiles(compareSpot, radius, minI, maxI, minJ, maxJ, wallSplode);
         }
 
-        public static Vector2 SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
+        public static Vector2   SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
         {
             Vector2 dif = destination - position;
 
             if (dif == Vector2.Zero)
                 return Vector2.Zero;
 
-            if (velocity == Vector2.Zero)
+            if (velocity.Length() < 0.1f)
                 velocity = Vector2.UnitX * 0.1f;
 
             // Project velocity onto difference

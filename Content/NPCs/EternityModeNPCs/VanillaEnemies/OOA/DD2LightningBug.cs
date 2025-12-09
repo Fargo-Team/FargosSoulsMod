@@ -122,12 +122,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public override void OnKill(NPC npc)
         {
-            if (Target != -1 && Main.projectile[Target].Alive())
-            {
-                Main.projectile[Target].Eternity().Jammed = false;
-                if (Main.dedServ)
-                    NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Target);
-            }
             base.OnKill(npc);
         }
 

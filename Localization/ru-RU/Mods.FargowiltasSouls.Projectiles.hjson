@@ -564,11 +564,11 @@ PrimeMinionProj.DisplayName: Микро Прайм
 PrimeMinionSaw.DisplayName: Пила Прайм
 PrimeMinionVice.DisplayName: Тиски Прайм
 Bubble.DisplayName: Пузырь
-FishMinion.DisplayName: Рыба миньон
-PufferRang.DisplayName: Иглобумеранг
-PufferSpray.DisplayName: Иглобразброс
+FishMinion.DisplayName: Костерыба
+PufferRang.DisplayName: Рыбумеранг
+PufferSpray.DisplayName: Рыброс
 SpikyLure.DisplayName: Шипастая приманка
-WaterStream.DisplayName: Струя воды
+WaterStream.DisplayName: Струя кислоты
 Crimetroid.DisplayName: Криметроид
 NanoBase.DisplayName: Нано ядро
 NanoBlade.DisplayName: Плазменное лезвие
@@ -923,3 +923,4 @@ NatureSporeCloud.DisplayName: Споровое облако
 TerraBolt.DisplayName: Терра-луч
 // DrakoviHeld.DisplayName: Drakovi Held
 // Melee.DrakoviHeld.DisplayName: Drakovi Held
+// SniperLaser.DisplayName: Sniper Laser

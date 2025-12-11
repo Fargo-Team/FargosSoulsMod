@@ -66,6 +66,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // p1
             binaryWriter.Write(P1State);
+            binaryWriter.Write(P1Timer);
+            binaryWriter.Write(P1Variable);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -80,6 +82,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // p1
             P1State = binaryReader.ReadInt32();
+            P1Timer = binaryReader.ReadInt32();
+            P1Variable = binaryReader.ReadSingle();
         }
 
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -258,7 +262,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             const int gap = 40;
                             const int max = 14;
-                            float modifier = 1f - (float)npc.life / npc.lifeMax;
+                            float modifier = 1f - 0.75f * (float)npc.life / npc.lifeMax;
                             modifier *= 4f / 3f; //scaling maxes at 25% life
                             if (modifier > 1f || WorldSavingSystem.MasochistModeReal) //cap it, or force it to cap in emode
                                 modifier = 1f;
@@ -551,12 +555,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public int P1State;
         public int P1Timer;
+        public float P1Variable;
         public NPC NPC;
         public List<int> AvailableStates = [];
         public Player Target => Main.player[NPC.target];
         public bool ArmsPhaseAI()
         {
-            if (!NPC.HasPlayerTarget)
+
+            if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 5000f)
             {
                 NPC.TargetClosest();
                 Player p = Main.player[NPC.target];
@@ -584,15 +590,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public bool NormalSlaps()
         {
-            int attackDuration = 60 * 7 - 30;
+            int attackDuration = 60 * 7 + 140;
             P1Timer++;
             // no dg mode
             NPC.ai[2] = 0;
+
+            var idealPos = Target.Center + Vector2.Lerp(Vector2.UnitX * Target.HorizontalDirectionTo(NPC.Center) - Vector2.UnitY, Target.DirectionTo(NPC.Center), 0.75f).SafeNormalize(Vector2.UnitX) * 350;
+            NPC.velocity = Vector2.Lerp(NPC.velocity, FargoSoulsUtil.SmartAccel(NPC.Center, idealPos, NPC.velocity, 0.5f, 0.5f), 0.5f);
+
             if (P1Timer >= attackDuration)
             {
                 P1Reset();
             }
-            return true;
+            NPC.rotation = NPC.velocity.X / 15f;
+            return false;
         }
 
         public bool Clap()
@@ -627,10 +638,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             P1Timer++;
 
             var idealPos = Target.Center + Vector2.UnitX * Target.HorizontalDirectionTo(NPC.Center) * 400;
-            NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, (idealPos.X - NPC.Center.X) * 0.09f, 0.09f);
+            Vector2 newVel = NPC.velocity;
+            newVel.X = MathHelper.Lerp(newVel.X, (idealPos.X - NPC.Center.X) * 0.11f, 0.11f);
             float yDiff = idealPos.Y - NPC.Center.Y;
-            NPC.velocity.Y += Math.Sign(yDiff) * 0.2f;
-            NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -8, 8);
+            newVel.Y += Math.Sign(yDiff) * 0.3f;
+            newVel.Y = MathHelper.Clamp(newVel.Y, -8, 8);
+            NPC.velocity = Vector2.Lerp(NPC.velocity, newVel, 0.5f);
             /*
             float speed = 0.4f;
             Movement(idealPos, maxSpeed: 30, speedMultiplier: speed);
@@ -646,7 +659,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool SlamDown()
         {
             // hover over player then slam down
-            float prepTime = 90;
+            float prepTime = 120;
             float endlagTime = 100;
 
 
@@ -656,11 +669,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 float offsetDist = 350;
                 var upRot = -Vector2.UnitY;
                 var myRot = Target.DirectionTo(NPC.Center);
-                var idealPos = Target.Center + Target.velocity.X * 5f * Vector2.UnitX + Vector2.Lerp(myRot, upRot, 0.25f).SafeNormalize(Vector2.Zero) * offsetDist;
+                var idealPos = Vector2.UnitY * Target.Center.Y + Vector2.UnitX * (Target.Center.X + Target.velocity.X * 6.2f) + Vector2.Lerp(myRot, upRot, 0.25f).SafeNormalize(Vector2.Zero) * offsetDist;
                 float speed = 3f;
                 Movement(idealPos, maxSpeed: 40, speedMultiplier: speed);
 
-                if (FargoSoulsUtil.RotationDifference(NPC.DirectionTo(Target.Center), Vector2.UnitY) > MathHelper.PiOver2 * 0.2f && P1Timer > prepTime - 35 && P1Timer < prepTime - 12)
+                if (FargoSoulsUtil.RotationDifference(NPC.DirectionTo(Target.Center), Vector2.UnitY) > MathHelper.PiOver2 * 0.4f && P1Timer > prepTime - 35 && P1Timer < prepTime - 12)
                     P1Timer--;
 
 
@@ -814,8 +827,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             ref float handSide = ref npc.ai[0];
 
             NPC otherHand = Main.npc.First(n => n.type == npc.type && n.ai[0] != npc.ai[0] && npc.ai[1] == n.ai[1]);
-
-            if (otherHand == null)
+            if (otherHand == null || !otherHand.active)
             {
                 npc.StrikeInstantKill();
                 return;
@@ -826,7 +838,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
             int restDistance = (head.width / 2) + (npc.width / 2) + 30;
-            int rotwaveTime = 140;
+            int rotwaveTime = 70;
             const int extraDistMult = 50;
 
             float restrot = (float)Math.Sin(handSide * ((float)AI_Timer / rotwaveTime) * MathHelper.Pi) * MathHelper.Pi / 3;
@@ -966,9 +978,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 ref float handSide = ref npc.ai[0];
                 if (headAI.SpawnGrace > 120)
                     AI_Timer = 0;
-                if (AI_Timer < rotwaveTime * 2f)
+                if (AI_Timer < rotwaveTime * 6f)
                 {
-                    if (AI_Timer % rotwaveTime == rotwaveTime / 2 && head.ai[2] + LungeWindup < 800)
+                    if (AI_Timer % rotwaveTime == rotwaveTime - 1 && head.ai[2] + LungeWindup < 800)
                     {
                         //telegraph lunge
                         int sideToLunge = AI_Timer % (rotwaveTime * 2) <= rotwaveTime ? 1 : -1;
@@ -978,23 +990,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             PrepareLunge();
                         }
-                    }
-                    if (AI_Timer % rotwaveTime == rotwaveTime - 1 && head.ai[2] + ClapWindup < 800)
-                    {
-                        int sideToLunge = AI_Timer % (rotwaveTime * 2) <= rotwaveTime ? 1 : -1;
-                        if (handSide == sideToLunge)
-                        {
-                            PrepareLunge();
-
-                        }
-                        /*
-                        if (Main.npc.Any(n => OtherHandAlive(npc, n)))
-                        {
-                            //start clap
-                            Timer = -1;
-                            NetSync(npc);
-                        }
-                        */
                     }
                 }
                 void PrepareLunge()
@@ -1031,15 +1026,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer == LungeWindup)
                     {
-                        storedVel = npc.SafeDirectionTo(player.Center) * 30;
+                        storedVel = npc.SafeDirectionTo(player.Center) * 20;
+                        head.velocity += storedVel * 0.5f;
                     }
-                    if (Timer > LungeWindup + 10 && Timer <= LungeWindup + 30)
+                    if (Timer > LungeWindup + 10 && Timer <= LungeWindup + 20)
                     {
                         if (Timer < LungeWindup + 16)
                             storedVel = storedVel.RotateTowards(npc.SafeDirectionTo(player.Center).ToRotation(), 0.05f);
-                        storedVel *= 0.97f;
+                        storedVel *= 0.96f;
                     }
-                    if (Timer > LungeWindup + 30)
+                    if (Timer > LungeWindup + 20)
                     {
                         storedVel = FargoSoulsUtil.SmartAccel(npc.Center, restPos, storedVel, 1f, 1f);
                         if (Timer > LungeWindup + 90 || npc.Distance(restPos) < npc.width)
@@ -1211,6 +1207,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (Timer == LungeWindup)
                     {
                         storedVel = Vector2.UnitX * npc.HorizontalDirectionTo(player.Center) * 30;
+                        head.velocity += storedVel / 2;
                     }
                     if (Timer > LungeWindup + 10 && Timer <= LungeWindup + 30)
                     {
@@ -1253,7 +1250,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 AI_Timer = headAI.P1Timer;
 
-                float prepTime = 90;
+                float prepTime = 120;
                 if (AI_Timer < prepTime)
                 {
                     float sqrt2 = MathF.Sqrt(2);

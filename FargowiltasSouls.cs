@@ -167,6 +167,8 @@ namespace FargowiltasSouls
 
             SkyManager.Instance["FargowiltasSouls:CultistSky"] = new CultistSky();
 
+            Filters.Scene["CrystalDestructionVortex2"] = new Filter(new ScreenShaderData("FilterCrystalDestructionVortex").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
+
             //FreezeKey = KeybindLoader.RegisterKeybind(this, "Freeze", "P");
             //GoldKey = KeybindLoader.RegisterKeybind(this, "Gold", "O");
             //SmokeBombKey = KeybindLoader.RegisterKeybind(this, "SmokeBomb", "I");

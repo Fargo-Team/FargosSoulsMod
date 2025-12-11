@@ -35,6 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnSpawn(IEntitySource source)
         {
+            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
             SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak, Main.player[Projectile.owner].Center);
             if (!Main.dedServ)
             {
@@ -74,6 +75,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 2400, false, true));
             if (n.Alive())
             {
+                if (DashTimer > 25)
+                {
+                    Projectile.rotation = Projectile.rotation.AngleTowards(Projectile.SafeDirectionTo(n.Center).ToRotation() + (float)Math.PI / 2, Projectile.velocity.Length() / 20);
+                }
+
                 Projectile.timeLeft = 120;
                 if (Projectile.Distance(n.Center) >= 2400)
                 {
@@ -120,40 +126,51 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 {
                     if (!Main.dedServ)
                     {
-                        Gore.NewGore(Projectile.GetSource_Death(), Projectile.Left, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore1").Type, Projectile.scale);
-                        Gore.NewGore(Projectile.GetSource_Death(), Projectile.Right, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore2").Type, Projectile.scale);
+                        Gore.NewGore(Projectile.GetSource_Death(), Projectile.Left, Projectile.velocity * 0.3f + new Vector2(0, -Projectile.velocity.Y * 0.1f), ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore1").Type, Projectile.scale);
+                        Gore.NewGore(Projectile.GetSource_Death(), Projectile.Right, Projectile.velocity * 0.3f + new Vector2(0, Projectile.velocity.Y * 0.1f), ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore2").Type, Projectile.scale);
                     }
-                    
-                    Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(45, 45), Color.DarkRed, 2f, 25);
+
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        for (int i = 0; i <= 4; i++)
+                        {
+                            new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity / 10 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.4f, 45, true).Spawn();
+                        }
+                    }
+                    /*Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(45, 45), Color.DarkRed, 2f, 25);
                     Particle p2 = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(35, 35), Color.DarkRed, 2f, 25);
                     Particle p3 = new SparkParticle(Projectile.Center, Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 2f, 25);
                     p.Spawn();
                     p2.Spawn();
-                    p3.Spawn();
+                    p3.Spawn();*/
                     Projectile.Kill();
                 }
-                Projectile.rotation = Projectile.SafeDirectionTo(n.Center).ToRotation() + (float)Math.PI / 2;
-
-
-
-            }
-                  
+            }     
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Particle p = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(45, 45)) * 0.4f, Color.DarkRed, 2f, 25);
+            if (hit.Damage > 2)
+            {
+                for (int j = -1; j <= 1; j += 2)
+                {
+                    for (int i = 0; i <= 4; i++)
+                    {
+                        new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.4f, 45, true).Spawn();
+                    }
+                }
+            }
+            /*Particle p = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(45, 45)) * 0.4f, Color.DarkRed, 2f, 25);
             Particle p2 = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(35, 35)) * 0.4f, Color.DarkRed, 1.75f, 25);
             Particle p3 = new SparkParticle(target.Center, (Projectile.velocity + Main.rand.NextVector2Circular(25, 25)) * 0.4f, Color.DarkRed, 1.5f, 25);
             p.Spawn();
             p2.Spawn();
-            p3.Spawn();
-            base.OnHitNPC(target, hit, damageDone);
+            p3.Spawn();*/
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
+            /*for (int num468 = 0; num468 < 20; num468++)
             {
                 int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
                     -Projectile.velocity.Y * 0.2f, 100, default, 1.5f);
@@ -162,7 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
                     -Projectile.velocity.Y * 0.2f, 100, default, .75f);
                 Main.dust[num469].velocity *= 2f;
-            }
+            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)

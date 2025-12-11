@@ -19,6 +19,7 @@ using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 {
@@ -84,10 +85,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             NormalAI = false;
             EModeGlobalNPC.mageBoss = npc.whoAmI;
 
-            npc.TargetClosest();
-            if ((npc.HasValidTarget && Main.player[npc.target].Center.Distance(npc.Center) > 2000))
+            if (!npc.HasValidTarget || !npc.HasPlayerTarget)
+                npc.TargetClosest();
+
+            // despawn
+            if (!Main.player[npc.target].Alive() || npc.Distance(Main.player[npc.target].Center) > 3000)
             {
-                return base.SafePreAI(npc);
+                int p = Player.FindClosest(npc.Center, 0, 0); //extra despawn code for when summoned outside event
+                if (p < 0 || !Main.player[p].Alive() || npc.Distance(Main.player[p].Center) > 3000)
+                {
+                    if (!DD2Event.Ongoing)
+                    {
+                        npc.active = false;
+                        return false;
+                    }
+                    else
+                    {
+                        ResetToIdle(npc);
+                        NPCUtils.TargetClosestOldOnesInvasion(npc); // target crystal
+                        return base.SafePreAI(npc);
+                    }
+                }
             }
 
             Timer++;

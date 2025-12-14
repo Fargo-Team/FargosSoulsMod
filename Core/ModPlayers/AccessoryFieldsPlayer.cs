@@ -211,6 +211,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WizardEnchantActive;
         public bool WizardTooltips;
         public Item WizardedItem;
+        public Item WizardBuffItem;
 
         public int CritterAttackTimer;
 

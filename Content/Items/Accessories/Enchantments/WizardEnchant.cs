@@ -1,5 +1,8 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -56,6 +59,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
         }
+
+        Asset<Texture2D> wizTexture => ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/Items/Accessories/Enchantments", Texture));
+        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        {
+            Player player = Main.LocalPlayer;
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            if (modPlayer.WizardBuffItem != null && modPlayer.WizardBuffItem == Item)
+            {
+                Main.NewText("yes");
+            }
+
+            return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+        }
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().WizardEnchantActive = true;

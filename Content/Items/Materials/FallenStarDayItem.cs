@@ -15,6 +15,11 @@ namespace FargowiltasSouls.Content.Items.Materials
     {   
         public override string Texture => "Terraria/Images/Item_75";
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            Item.ResearchUnlockCount = 0;
+        }
         public override void SetDefaults()
         {
             Item.CloneDefaults(ItemID.FallenStar);

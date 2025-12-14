@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             ItemID.Sets.IgnoresEncumberingStone[Type] = true;
             ItemID.Sets.ItemsThatShouldNotBeInInventory[Type] = true;
             ItemID.Sets.ItemNoGravity[Type] = true;
+            Item.ResearchUnlockCount = 0;
             if (Frames > 1)
             {
                 ItemID.Sets.AnimatesAsSoul[Type] = true;

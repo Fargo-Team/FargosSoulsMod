@@ -2149,9 +2149,9 @@ MutantsDiscountCard: {
 	// DisplayName: Mutant's Discount Card
 	/* Tooltip:
 		'''
-		{$CommonItemTooltip.MajorStats}
 		[c/00FFFF:Permanent effect once consumed:]
 		Reduces Mutant's shop prices by 20%
+		{$CommonItemTooltip.MajorStats}
 		'It's not used how you think'
 		''' */
 }
@@ -2170,11 +2170,9 @@ OrdinaryCarrot: {
 	/* Tooltip:
 		'''
 		Increases night vision
-		{$CommonItemTooltip.MajorStats}
-		Increases life regeneration
-		3 minute duration
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		Right click to increase view range (toggled off by default)
+		{$CommonItemTooltip.MajorStats}
 		'Plucked from the face of a defeated foe'
 		''' */
 }

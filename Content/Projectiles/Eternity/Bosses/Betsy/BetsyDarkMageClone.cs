@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 return;
             }
 
-            if (timer <= 60)
+            if (timer <= 30)
             {
                 if (Projectile.frameCounter++ > 6)
                 {
@@ -55,8 +55,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 if (Projectile.frameCounter++ > 6)
                 {
                     Projectile.frameCounter = 0;
-                    Projectile.frame = Projectile.frame == 6 ? 7 : 6;
+                    Projectile.frame++;
+                    if (Projectile.frame > 7)
+                        Projectile.frame = 5;
                 }
+
+                new SparkParticle(Projectile.Center + new Vector2(-15 * Projectile.direction, 5), -3 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Pink * 0.6f, 0.2f, 8).Spawn();
 
                 Vector2 chargeCenter = Projectile.Center - 100 * Vector2.UnitY;
                 float scale = MathHelper.Clamp(timer / 240f, 0f, 2f);
@@ -94,9 +98,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Rectangle frame = text.Frame(5, 9, 0, Projectile.frame);
             Vector2 origin2 = frame.Size() / 2;
 
-            Color color = Color.Lerp(lightColor, Color.Purple, 0.5f);
+            Color glowColor = Color.Purple with { A = 0 };
+            for (int i = 0; i < 12; i++)
+            {
+                Vector2 afterImageOffset = 4f * (MathHelper.TwoPi * i / 12f).ToRotationVector2();
+                Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition + afterImageOffset, frame, glowColor, 0, origin2, Projectile.scale, SpriteEffects.None);
+            }
 
-            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, color * 0.7f, 0, origin2, Projectile.scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * 0.7f, 0, origin2, Projectile.scale, SpriteEffects.None);
 
             return false;
         }

@@ -15,6 +15,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -71,21 +72,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 sound.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
             });
 
-            NPC owner = Main.npc[(int)Projectile.ai[0]];
-            if (!owner.Alive() || owner.type != NPCID.DD2Betsy || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7)
+            NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
+            if (owner == null || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7)
             {
+                Filters.Scene.Deactivate("CrystalDestructionVortex2");
                 Projectile.Kill();
                 return;
             }
 
             if (!Main.dedServ)
             {
-                if (!Filters.Scene["CrystalDestructionVortex"].IsActive())
+                if (!Filters.Scene["CrystalDestructionVortex2"].IsActive())
                 {
-                    Filters.Scene.Activate("CrystalDestructionVortex", default(Vector2));
+                    Filters.Scene.Activate("CrystalDestructionVortex2", default(Vector2));
                 }
-                Filters.Scene["CrystalDestructionVortex"].GetShader().UseIntensity(5f).UseProgress(progress)
-                    .UseTargetPosition(Projectile.Center);
+                Filters.Scene["CrystalDestructionVortex2"].GetShader().UseIntensity(5f).UseProgress(progress)
+                    .UseTargetPosition(Projectile.Center).UseOpacity(0.1f);
             }
 
             if (Projectile.ai[1]++ % 14 == 0)
@@ -129,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
         public override void OnKill(int timeLeft)
         {
             if (!Main.dedServ)
-                Filters.Scene.Deactivate("CrystalDestructionVortex");
+                Filters.Scene.Deactivate("CrystalDestructionVortex2");
 
             base.OnKill(timeLeft);
         }

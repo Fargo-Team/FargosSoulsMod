@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()

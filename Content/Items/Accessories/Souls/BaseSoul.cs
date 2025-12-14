@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
 
             ItemID.Sets.ItemNoGravity[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)

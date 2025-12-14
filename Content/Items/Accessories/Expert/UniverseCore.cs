@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, NumFrames));
             ItemID.Sets.AnimatesAsSoul[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()

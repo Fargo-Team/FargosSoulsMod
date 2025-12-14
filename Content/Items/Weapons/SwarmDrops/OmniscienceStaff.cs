@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<GeminiGlaives>();
         }

@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
 
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;
         }

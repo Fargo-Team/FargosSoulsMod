@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 
             PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()

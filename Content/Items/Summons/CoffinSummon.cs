@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 5;
+            Item.ResearchUnlockCount = 5;
 
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<CoffinRoominator>();
         }

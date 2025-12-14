@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 

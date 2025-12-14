@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Placables.MusicBoxes
         public override void SetStaticDefaults()
         {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
 
             if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
             {

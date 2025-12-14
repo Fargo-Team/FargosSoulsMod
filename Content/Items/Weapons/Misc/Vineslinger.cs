@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 

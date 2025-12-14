@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;

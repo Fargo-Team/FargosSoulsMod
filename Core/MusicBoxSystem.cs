@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Core
             {
                 ItemID.Sets.CanGetPrefixes[Type] = false;
                 ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.MusicBox;
-                Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+                Item.ResearchUnlockCount = 1;
                 //base.SetStaticDefaults();
             }
 

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Gaia", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()

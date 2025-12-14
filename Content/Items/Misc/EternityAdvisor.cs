@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            Item.ResearchUnlockCount = 1;
         }
 
         public override void SetDefaults()

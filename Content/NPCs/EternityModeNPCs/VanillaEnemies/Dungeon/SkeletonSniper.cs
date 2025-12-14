@@ -7,10 +7,12 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 {
@@ -21,6 +23,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         int shootTimer;
         int soundTimer = 150;
         float aimRotation = 0;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write7BitEncodedInt(shootTimer);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            shootTimer = binaryReader.Read7BitEncodedInt();
+        }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (shootTimer > 0)
@@ -62,7 +72,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (shootTimer > 0 && npc.HasValidTarget)
             {
                 
-                if (shootTimer == 300 - soundTimer)
+                if (shootTimer == 300 - soundTimer && !Main.dedServ)
                 {
                     soundTimer /= 2;
                     Particle p = new SparkParticle(npc.Top + new Vector2(-2*npc.direction, 8), Vector2.One.RotatedBy(Main.rand.NextFloat(0, MathF.PI)) * 0.1f, Color.Yellow, 0.5f, 20);
@@ -88,8 +98,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 shootTimer++;
                 if (shootTimer >= 300)
                 {
-                    Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage*4), 1, -1, npc.whoAmI);
-                    proj.friendly = true;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage * 4), 1, -1, npc.whoAmI);
+                        proj.friendly = true;
+                    }
                     shootTimer = 0;
                     soundTimer = 150;
                 }

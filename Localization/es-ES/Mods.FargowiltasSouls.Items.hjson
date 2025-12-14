@@ -2172,6 +2172,7 @@ OrdinaryCarrot: {
 		Increases night vision
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		Right click to increase view range (toggled off by default)
+		{$CommonItemTooltip.MajorStats}
 		'Plucked from the face of a defeated foe'
 		''' */
 }

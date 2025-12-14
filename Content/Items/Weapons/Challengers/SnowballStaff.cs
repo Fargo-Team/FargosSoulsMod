@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     public class SnowballStaff : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
-        public override void SetStaticDefaults()
-        {
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

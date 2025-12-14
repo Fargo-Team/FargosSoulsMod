@@ -13,10 +13,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
     public class PhantasmalLeashOfCthulhu : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

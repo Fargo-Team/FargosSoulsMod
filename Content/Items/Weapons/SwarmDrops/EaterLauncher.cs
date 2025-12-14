@@ -18,10 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         private int delay;
         private bool lastLMouse = false;
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

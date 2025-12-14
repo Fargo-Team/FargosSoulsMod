@@ -22,11 +22,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

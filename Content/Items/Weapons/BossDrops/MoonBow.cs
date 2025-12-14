@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override bool IsLoadingEnabled(Mod mod) => false;
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 125;

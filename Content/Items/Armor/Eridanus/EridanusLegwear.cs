@@ -10,10 +10,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     public class EridanusLegwear : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eridanus", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
 
         public override void SetDefaults()
         {

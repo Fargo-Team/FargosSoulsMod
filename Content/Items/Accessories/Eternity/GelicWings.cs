@@ -17,8 +17,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {
-            Item.ResearchUnlockCount = 1;
-
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(120, 6.75f);
         }
 

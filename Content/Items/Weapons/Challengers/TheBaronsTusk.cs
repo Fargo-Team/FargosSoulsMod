@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         public override void SetStaticDefaults()
         {
-            Item.ResearchUnlockCount = 1;
-
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;
         }
 

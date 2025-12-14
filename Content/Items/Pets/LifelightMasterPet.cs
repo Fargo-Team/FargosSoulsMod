@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.Items.Pets
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.CloneDefaults(ItemID.ShadowOrb);

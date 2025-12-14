@@ -26,10 +26,6 @@ namespace FargowiltasSouls.Content.Items.Accessories
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

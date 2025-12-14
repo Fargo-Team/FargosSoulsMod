@@ -9,10 +9,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
     public class GaiaPlate : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Gaia", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

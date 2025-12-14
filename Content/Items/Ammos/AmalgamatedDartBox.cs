@@ -16,7 +16,7 @@
 //        {
 //            DisplayName.SetDefault("Amalgamated Dart Box");
 //            Tooltip.SetDefault("");
-//            Item.ResearchUnlockCount = 1;
+//            
 //        }
 
 //        public override void SetDefaults()

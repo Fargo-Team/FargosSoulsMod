@@ -28,10 +28,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<IceShieldEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

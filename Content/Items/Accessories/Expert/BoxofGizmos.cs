@@ -17,10 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     public class BoxofGizmos : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
 
         private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;
 

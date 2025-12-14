@@ -13,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
         public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
+        {            
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
         }
 

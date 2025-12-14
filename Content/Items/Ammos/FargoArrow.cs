@@ -9,10 +9,7 @@ namespace FargowiltasSouls.Content.Items.Ammos
     public class FargoArrow : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Ammos", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
 
         public override void SetDefaults()
         {

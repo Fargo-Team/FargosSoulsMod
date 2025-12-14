@@ -14,11 +14,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
 
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.width = 20;

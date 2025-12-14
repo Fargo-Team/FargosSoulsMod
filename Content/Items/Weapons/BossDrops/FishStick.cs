@@ -13,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
-            Item.ResearchUnlockCount = 1;
+            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;           
         }
 
         public override void SetDefaults()

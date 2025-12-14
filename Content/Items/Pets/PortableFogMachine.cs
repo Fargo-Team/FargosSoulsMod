@@ -11,10 +11,6 @@ namespace FargowiltasSouls.Content.Items.Pets
     public class PortableFogMachine : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

@@ -20,8 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemNoGravity[Type] = true;
-            Item.ResearchUnlockCount = 1;
+            ItemID.Sets.ItemNoGravity[Type] = true;            
         }
 
         public override void SetDefaults()

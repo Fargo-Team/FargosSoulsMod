@@ -6,12 +6,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class MutantStatueGift : MutantStatue
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "MutantStatueGift");
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

@@ -20,8 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
+        {        
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 

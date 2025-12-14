@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void SetStaticDefaults()
         {
 
-            Item.ResearchUnlockCount = 1;
+            
         }
 
         public override void SetDefaults()

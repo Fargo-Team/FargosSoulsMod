@@ -27,8 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 5));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-
-            Item.ResearchUnlockCount = 1;
+           
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 

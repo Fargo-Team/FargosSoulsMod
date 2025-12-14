@@ -19,10 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>()];
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
 
         public override void SetDefaults()
         {

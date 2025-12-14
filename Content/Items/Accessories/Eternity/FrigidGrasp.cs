@@ -20,8 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
 
         public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
+        {            
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -81,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {
-            Item.ResearchUnlockCount = 1;
+            
         }
 
         public override void SetDefaults()

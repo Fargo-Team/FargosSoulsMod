@@ -11,10 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class DiffractorBlaster : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
         public override void SetDefaults()
         {
             Item.CloneDefaults(ItemID.LaserRifle);

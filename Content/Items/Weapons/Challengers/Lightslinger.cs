@@ -20,11 +20,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         const int ReqShots = 40;
         int ShotType = ModContent.ProjectileType<LightslingerShot>();
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 22;

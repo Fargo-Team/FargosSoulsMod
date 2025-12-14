@@ -12,10 +12,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class RockSlide : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

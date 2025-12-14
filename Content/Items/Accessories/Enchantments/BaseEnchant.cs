@@ -32,8 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemNoGravity[Type] = true;
-            Item.ResearchUnlockCount = 1;
+            ItemID.Sets.ItemNoGravity[Type] = true;        
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)

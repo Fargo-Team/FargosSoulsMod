@@ -19,8 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];
 
         public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
+        {        
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 

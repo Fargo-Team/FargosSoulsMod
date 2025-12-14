@@ -18,10 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         private int delay = 0;
         private bool lastLMouse = false;
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

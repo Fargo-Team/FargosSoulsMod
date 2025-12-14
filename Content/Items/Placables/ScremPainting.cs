@@ -11,11 +11,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class ScremPainting : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "ScremPainting");
-        public override void SetStaticDefaults()
-        {
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SafeModifyTooltips(List<TooltipLine> list)
         {

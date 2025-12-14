@@ -11,10 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
         public override void SetStaticDefaults()
-        {
-
-            Item.ResearchUnlockCount = 1;
-
+        {           
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }

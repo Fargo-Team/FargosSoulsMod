@@ -17,11 +17,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

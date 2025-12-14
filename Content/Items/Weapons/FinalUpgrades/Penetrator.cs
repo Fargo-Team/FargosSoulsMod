@@ -27,9 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 
-            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
-
-            Item.ResearchUnlockCount = 1;
+            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;            
         }
 
         public override void SetDefaults()

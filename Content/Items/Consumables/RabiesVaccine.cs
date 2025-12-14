@@ -8,10 +8,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
     public class RabiesVaccine : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

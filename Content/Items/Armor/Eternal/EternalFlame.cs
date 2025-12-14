@@ -27,8 +27,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            Item.ResearchUnlockCount = 1;
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
         }
 
         public override void SetDefaults()

@@ -10,10 +10,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class CoffinPainting : ModItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "CoffinPainting");
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

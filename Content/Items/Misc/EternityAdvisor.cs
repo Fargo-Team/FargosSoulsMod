@@ -23,10 +23,6 @@ namespace FargowiltasSouls.Content.Items.Misc
     public class EternityAdvisor : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

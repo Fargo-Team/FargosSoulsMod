@@ -9,12 +9,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Relics
         public override string Texture => $"{Mod.Name}/Assets/Textures/Content/Items/Placables/Relics/{Name}";
         protected abstract int TileType { get; }
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

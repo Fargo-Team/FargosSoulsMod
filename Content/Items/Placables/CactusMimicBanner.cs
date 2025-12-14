@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class CactusMimicBanner : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "CactusMimicBanner");
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

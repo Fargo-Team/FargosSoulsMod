@@ -10,10 +10,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     public class NekomiLeggings : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

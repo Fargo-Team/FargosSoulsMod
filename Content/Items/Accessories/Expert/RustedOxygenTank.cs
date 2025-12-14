@@ -10,11 +10,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     public class RustedOxygenTank : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
-        public override void SetStaticDefaults()
-        {
 
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SetDefaults()
         {

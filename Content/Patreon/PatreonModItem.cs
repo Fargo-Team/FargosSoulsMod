@@ -8,12 +8,6 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public abstract class PatreonModItem : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            Item.ResearchUnlockCount = 1;
-        }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {

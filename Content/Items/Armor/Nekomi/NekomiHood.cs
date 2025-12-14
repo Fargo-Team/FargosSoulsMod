@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
         public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
+        {            
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 

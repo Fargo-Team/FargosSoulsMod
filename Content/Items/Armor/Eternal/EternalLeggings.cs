@@ -13,10 +13,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     public class EternalLeggings : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eternal", Name);
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
+
 
         public override void SetDefaults()
         {

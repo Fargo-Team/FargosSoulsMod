@@ -12,11 +12,6 @@ namespace FargowiltasSouls.Content.Items.Misc
     {
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
 
-        public override void SetStaticDefaults()
-        {
-            Item.ResearchUnlockCount = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.width = 20;

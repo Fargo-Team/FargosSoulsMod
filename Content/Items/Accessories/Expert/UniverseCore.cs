@@ -13,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, NumFrames));
-            ItemID.Sets.AnimatesAsSoul[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.AnimatesAsSoul[Type] = true;            
         }
 
         public override void SetDefaults()

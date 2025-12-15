@@ -27,21 +27,9 @@ namespace FargowiltasSouls.Core
             public override void SetStaticDefaults()
             {
                 ItemID.Sets.CanGetPrefixes[Type] = false;
-                ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.MusicBox;
-                Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-                //base.SetStaticDefaults();
-            }
+                ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.MusicBox;                
 
-            /*public override void ModifyTooltips(List<TooltipLine> list)
-            {
-                foreach (TooltipLine line2 in list)
-                {
-                    if (line2.Mod == "Terraria" && line2.Name == "ItemName")
-                    {
-                        line2.OverrideColor = Main.DiscoColor;
-                    }
-                }
-            }*/
+            }
         }
 
         public abstract class MusicBoxTile : ModTile

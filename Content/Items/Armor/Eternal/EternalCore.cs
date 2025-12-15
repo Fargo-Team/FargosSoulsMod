@@ -13,10 +13,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     public class EternalCore : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eternal", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public override void SetDefaults()
         {

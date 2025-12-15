@@ -135,6 +135,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
         public int SnowEnchantBuildup;
+        public int SnowDelay;
         public int GladiatorCD;
         public bool GoldEnchMoveCoins;
         public bool GoldShell;

@@ -42,10 +42,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             }
 
 
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor with { A = 0 }, Rotation, null, Scale, SpriteEffects.None);
+            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor with { A = 0 } * Opacity, Rotation, null, Scale, SpriteEffects.None);
 
             if (UseBloom)
-                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor with { A = 0 } * 0.5f, Rotation, null, Scale, SpriteEffects.None);
+                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor with { A = 0 } * 0.5f * Opacity, Rotation, null, Scale, SpriteEffects.None);
         }
     }
 }

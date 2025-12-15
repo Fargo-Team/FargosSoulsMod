@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             var modPlayer = player.FargoSouls();
 
-            if (player.HasEffect<NatureSporeCloudEffect>())
+            if (player.HasEffect<NatureEffect>())
             {
                 modPlayer.SnowEnchantBuildup += 1;
             }

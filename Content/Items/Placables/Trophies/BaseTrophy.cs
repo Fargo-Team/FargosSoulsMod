@@ -9,13 +9,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Trophies
         public override string Texture => $"{Mod.Name}/Assets/Textures/Content/Items/Placables/Trophies/{Name}";
         protected abstract int TileType { get; }
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class TophatSquirrelBanner : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "TophatSquirrelBanner");
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {

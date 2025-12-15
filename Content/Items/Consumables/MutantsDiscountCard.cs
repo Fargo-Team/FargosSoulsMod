@@ -1,5 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Items.Consumables
@@ -8,6 +10,23 @@ namespace FargowiltasSouls.Content.Items.Consumables
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
         public override bool Eternity => true;
+
+        public override void SetStaticDefaults()
+        {
+            DrawAnimationVertical drawAnim = new(1, 3);
+            drawAnim.NotActuallyAnimating = true;
+
+            Main.RegisterItemAnimation(Type, drawAnim);
+
+            ItemID.Sets.FoodParticleColors[Type] = [
+                Color.Black,
+                Color.Red,
+                Color.Blue,
+                Color.Orange
+                ];
+            Item.ResearchUnlockCount = 20;
+            ItemID.Sets.IsFood[Type] = true;
+        }
 
         public override void SetDefaults()
         {

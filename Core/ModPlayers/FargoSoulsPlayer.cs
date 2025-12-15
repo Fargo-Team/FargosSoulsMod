@@ -521,6 +521,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             OxygenTank = false;
             //IronEnchantShield = false;
             WizardedItem = null;
+            WizardBuffItem = null;
 
             EquippedEnchants.Clear();
 
@@ -547,6 +548,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         if (ench != null && !ench.IsAir && ench.ModItem != null && ench.ModItem is BaseEnchant)
                         {
                             WizardedItem = ench;
+                            WizardBuffItem = accessories[i];
                         }
                         break;
                     }

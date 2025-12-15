@@ -16,11 +16,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.width = 20;

@@ -11,10 +11,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     public class StyxChestplate : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public override void SetDefaults()
         {

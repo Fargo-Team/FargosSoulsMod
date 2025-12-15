@@ -1,7 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,21 +16,24 @@ namespace FargowiltasSouls.Content.Items.Consumables
 
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 20;
+            DrawAnimationVertical drawAnim = new(1, 3);
+            drawAnim.NotActuallyAnimating = true;
+
+            Main.RegisterItemAnimation(Type, drawAnim);
+
+            ItemID.Sets.FoodParticleColors[Type] = [
+                Color.Orange,
+                Color.DarkOrange,
+                Color.Green
+                ];
+            Item.ResearchUnlockCount = 20;
+            ItemID.Sets.IsFood[Type] = true;
         }
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
-            Item.maxStack = Item.CommonMaxStack;
-            Item.rare = ItemRarityID.LightRed;
-            Item.useStyle = ItemUseStyleID.EatFood;
-            Item.useAnimation = 17;
-            Item.useTime = 17;
-            Item.consumable = true;
-            Item.UseSound = SoundID.Item2;
-            Item.value = Item.sellPrice(0, 0, 10, 0);
+            Item.DefaultToFood(30, 52, BuffID.NightOwl, 10800);
+            Item.rare = ItemRarityID.Orange;
         }
         public override bool CanUseItem(Player player)
         {
@@ -42,7 +47,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
         {
             if (player.itemAnimation > 0 && player.itemTime == 0)
             {
-                player.AddBuff(BuffID.NightOwl, 10800);
                 player.AddBuff(BuffID.WellFed3, 10800);
                 player.FargoSouls().OrdinaryCarrot = true;
             }

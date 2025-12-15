@@ -29,10 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
         public override List<AccessoryEffect> ActiveSkillTooltips => 
             [AccessoryEffectLoader.GetEffect<SoulLanternEffect>()];
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public int SoulLanternID;
 

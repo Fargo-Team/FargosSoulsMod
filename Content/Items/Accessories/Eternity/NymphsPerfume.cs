@@ -16,8 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {            
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 

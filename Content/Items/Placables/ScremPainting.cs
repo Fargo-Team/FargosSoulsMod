@@ -11,11 +11,6 @@ namespace FargowiltasSouls.Content.Items.Placables
     public class ScremPainting : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables", "ScremPainting");
-        public override void SetStaticDefaults()
-        {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SafeModifyTooltips(List<TooltipLine> list)
         {

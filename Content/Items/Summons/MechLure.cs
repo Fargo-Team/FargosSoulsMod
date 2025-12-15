@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void SetStaticDefaults()
         {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 5;
+            Item.ResearchUnlockCount = 5;
         }
 
         public override void SetDefaults()

@@ -24,12 +24,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             base.SetStaticDefaults();
             Enchants[Type] =
             [
-                ModContent.ItemType<MeteorEnchant>(),
-                ModContent.ItemType<WizardEnchant>(),
                 ModContent.ItemType<SolarEnchant>(),
                 ModContent.ItemType<VortexEnchant>(),
                 ModContent.ItemType<NebulaEnchant>(),
-                ModContent.ItemType<StardustEnchant>()
+                ModContent.ItemType<StardustEnchant>(),
+                ModContent.ItemType<MeteorEnchant>(),
+                ModContent.ItemType<WizardEnchant>()
             ];
         }
 

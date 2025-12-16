@@ -97,7 +97,13 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();
             if (modPlayer.RunicRitualTime == -1)
             {
-                tip = Language.GetTextValue($"Mods.FargowiltasSouls.Buffs.RunicRitualBuff.ProgressiveDescription", (1 + modPlayer.RunicRitualManaStored * RunicCandleEffect.RunicRitualMultiplier).ToString()[..4]);
+                string number = (1 + modPlayer.RunicRitualManaStored * RunicCandleEffect.RunicRitualMultiplier).ToString();
+                int index = number.IndexOf(".");
+                if (index != -1 && number.Length - index > 2)
+                {// Only show 2 decimals
+                    number = number[..(index + 3)];
+                }
+                tip = Language.GetTextValue($"Mods.FargowiltasSouls.Buffs.RunicRitualBuff.ProgressiveDescription", number);
                 rare = 10;
             }
             else

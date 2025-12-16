@@ -1793,7 +1793,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Item.NewItem(NPC.GetSource_Loot(), NPC.Hitbox, ModContent.ItemType<BrokenHilt>());
             }
 
-            WorldSavingSystem.SetAbomDowned();
+            //WorldSavingSystem.SetAbomDowned();
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)

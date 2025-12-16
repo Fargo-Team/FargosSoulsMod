@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            //SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
         }
         public override void AI()

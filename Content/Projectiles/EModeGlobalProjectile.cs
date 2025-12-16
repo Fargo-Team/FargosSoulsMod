@@ -404,17 +404,17 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.FinalFractal: //zenith
-                    if (PerformSafetyChecks(projectile, ItemID.Zenith, out _, "ZenithHitRate") && !WorldSavingSystem.DownedMutant)
+                    if (PerformSafetyChecks(projectile, ItemID.Zenith, out _, "ZenithHitRate") && !WorldSavingSystem.DownedMutant && projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown == 15)
                     {
-                        projectile.usesLocalNPCImmunity = false;
+                        /*projectile.usesLocalNPCImmunity = false;
                         projectile.localNPCHitCooldown = 0;
 
-                        projectile.usesIDStaticNPCImmunity = true;
+                        projectile.usesIDStaticNPCImmunity = true;*/
                         if (WorldSavingSystem.DownedAbom)
-                            projectile.idStaticNPCHitCooldown = 3;
+                            projectile.localNPCHitCooldown = 30;
                         else
-                            projectile.idStaticNPCHitCooldown = 5;
-                    }
+                            projectile.localNPCHitCooldown = 50;
+                    }// originally 15 local
                     break;
 
                 case ProjectileID.FallingStar:

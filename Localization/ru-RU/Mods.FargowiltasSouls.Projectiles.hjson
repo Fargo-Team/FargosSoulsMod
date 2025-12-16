@@ -794,7 +794,7 @@ DungeonDebris.DisplayName: Обломки темницы
 PalmwoodShot.DisplayName: Выстрел пальмы
 BeetleEnchantBeetle.DisplayName: Жук
 SpookySpinScythe.DisplayName: Коса смертельной охоты
-SnowMist.DisplayName: Снежный туман
+SnowMist.DisplayName: Ледяной туман
 IceShard.DisplayName: Ледяной осколок
 DeviSniperTelegraph.DisplayName: Снайперская винтовка
 SmallStingHitbox.DisplayName: Маленькое жало
@@ -921,5 +921,5 @@ DD2KoboldDeathExplosion.DisplayName: Взрыв
 SnowEnchantMist.DisplayName: Морозный туман
 NatureSporeCloud.DisplayName: Споровое облако
 TerraBolt.DisplayName: Терра-луч
-// SniperLaser.DisplayName: Sniper Laser
-// Landmine.DisplayName: Landmine
+SniperLaser.DisplayName: Лазерный прицел
+Landmine.DisplayName: Мина

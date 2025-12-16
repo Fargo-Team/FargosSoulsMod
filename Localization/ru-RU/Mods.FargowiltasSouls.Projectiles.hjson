@@ -870,7 +870,6 @@ SnotBaseballSplit.DisplayName: Шарик слюней
 TwilightStar.DisplayName: Сумеречная звезда
 TwilightStarSpawn.DisplayName: Сумеречная звезда
 TimsInspectProjectile.DisplayName: Tims Inspect Projectile
-LifeForceBugs.DisplayName: Насекомые
 LifeForceBeetle.DisplayName: Жук
 LifeForceSpider.DisplayName: Паук
 LifeForceWasp.DisplayName: Оса
@@ -900,7 +899,7 @@ DD2CrystalDeathray.DisplayName: Луч смерти кристалла
 FlyingDragonHostile.DisplayName: Летающий дракон
 PhantasmalBoltEoC.DisplayName: Фантазматический выстрел
 BloodThornWarning.DisplayName: Предупреждение
-// DreadSuck.DisplayName: Dread Suck
+// DreadSuck.DisplayName: Dreadnautilus Vortex
 EelChum.DisplayName: Наживка
 EelChumBucket.DisplayName: Ведро наживки
 EelDrippler.DisplayName: Стекатель

@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!nature)
             {
                 string ench = player.HasEffect<FrostEffect>() ? "FrostEnchant" : "SnowEnchant";
-                CooldownBarManager.Activate("SnowEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", ench).Value, SnowEnchant.NameColor,
+                CooldownBarManager.Activate("SnowEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", ench).Value, Color.Lerp(Color.Snow, Color.LightBlue, 0.5f),
                     () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>());
             }
             else

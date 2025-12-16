@@ -224,8 +224,8 @@
 // DeviHammer.DisplayName: Paladin's Hammer
 // DeviHammerHeld.DisplayName: Paladin's Hammer
 // DeviHeart.DisplayName: Fake Heart
-// DeviLightBall.DisplayName: Light Ball
-// DeviLightBall2.DisplayName: Light Ball
+// DeviLightBall.DisplayName: Light Feather
+// DeviLightBall2.DisplayName: Light Feather
 // DeviLostSoul.DisplayName: Lost Soul
 // DeviMedusa.DisplayName: Medusa Head
 // DeviMimic.DisplayName: Mimic
@@ -319,7 +319,7 @@
 // HorsemansBlade.DisplayName: The Horseman's Blade
 // HostileHealingHeart.DisplayName: Hostile Healing Heart
 // JungleTentacle.DisplayName: Jungle Tentacle
-// LightBall.DisplayName: Light Ball
+// LightBall.DisplayName: Light Feather
 // LihzahrdBoulderFriendly.DisplayName: Boulder
 // LunarRitual.DisplayName: Lunar Ritual
 // MimicCoin.DisplayName: Coin
@@ -709,7 +709,7 @@
 // MutantSansHead.DisplayName: Mutant Sans Head
 // MoonBowHeld.DisplayName: Moon Bow Held
 // MoonBowPortal.DisplayName: Moon Bow Portal
-// FlightBall.DisplayName: Flight Ball
+// FlightBall.DisplayName: Flight Feather
 // AbomPhoenix.DisplayName: Phantom Phoenix
 // FrostShardFriendly.DisplayName: Frost Shard Friendly
 // PenetratorSword.DisplayName: Mutant Sword
@@ -809,7 +809,7 @@
 // MechElectricOrbTelegraphed.DisplayName: Electric Orb
 // DiabolistExplosion.DisplayName: Diabolist Explosion
 // FireEffect.DisplayName: Fire Effect
-// PigronBubble.DisplayName: Pigron Bubble
+// PigronBubble.DisplayName: Bubble
 // NymphHeart.DisplayName: Nymph Heart
 // SpiderEnchantSpiderling.DisplayName: Spiderling
 // AbomFlamePillar.DisplayName: Flame Pillar
@@ -830,7 +830,7 @@
 // MutantPenetratorNuke.DisplayName: Penetrator Nuke
 // MutantNukeBomb.DisplayName: Mutant Nuke Bomb
 // MutantSpikevine.DisplayName: Mutant Spikevine
-// TopazBoltExplosion.DisplayName: Topaz Bolt Explosion
+// TopazBoltExplosion.DisplayName: Topaz Burst
 // MutantTwin.DisplayName: Mutant Twin
 // EarthFireball.DisplayName: Earth Fireball
 // GraniteBolt.DisplayName: Granite Bolt
@@ -839,12 +839,12 @@
 // DarkTomeHostile.DisplayName: Dark Tome
 // DarkBolt.DisplayName: Dark Bolt
 // TomeShotHostile.DisplayName: Tome Shot
-// AbomShip.DisplayName: Abom Ship
-// AbomCannonball.DisplayName: Abom Cannonball
-// AbomReticle2.DisplayName: Abom Reticle2
-// AbomBullet.DisplayName: Abom Bullet
+// AbomShip.DisplayName: Abominable Ship
+// AbomCannonball.DisplayName: Ship Cannonball
+// AbomReticle2.DisplayName: Ship Reticle
+// AbomBullet.DisplayName: Ship Bullet
 // FallingIcicle.DisplayName: Falling Icicle
-// AbomGhost.DisplayName: Abom Ghost
+// AbomGhost.DisplayName: Ship Ghost
 // MutantSphereHelix.DisplayName: Mutant Sphere Helix
 // Pumpscare.DisplayName: Pumpscare
 // CosmosDeathray3.DisplayName: Cosmic Rift
@@ -855,11 +855,11 @@
 // MutantCursedFlame.DisplayName: Cursed Flames
 // MutantIchor.DisplayName: Golden Shower
 // ExplosionVisual.DisplayName: Explosion
-// OOAForcefield.DisplayName: O O A Forcefield
-// OOAForceFieldProj.DisplayName: O O A Force Field Proj
+// OOAForcefield.DisplayName: OOA Forcefield
+// OOAForceFieldProj.DisplayName: OOA Force Field Proj
 // LithoFlame.DisplayName: Glooming Spirits
 // CactusBall.DisplayName: Cactus Ball
-// DarkBall.DisplayName: Dark Ball
+// DarkBall.DisplayName: Dark Feather
 // RoseFruitTransform.DisplayName: Rose Fruit Transform
 // JavelinSpin.DisplayName: Spinning Javelin
 // WyvernClone.DisplayName: Wyvern Clone
@@ -867,52 +867,51 @@
 // StinkBombProj.DisplayName: Lingering Stink Cloud
 // SnotBaseball.DisplayName: Spit Ball
 // SnotBaseballSplit.DisplayName: Spit Chunk
-// TwilightStar.DisplayName: Twilight Star
-// TwilightStarSpawn.DisplayName: Twilight Star Spawn
+// TwilightStar.DisplayName: Twilight Galaxy
+// TwilightStarSpawn.DisplayName: Twilight Star
 // TimsInspectProjectile.DisplayName: Tims Inspect Projectile
-// LifeForceBugs.DisplayName: Life Force Bugs
-// LifeForceBeetle.DisplayName: Life Force Beetle
-// LifeForceSpider.DisplayName: Life Force Spider
-// LifeForceWasp.DisplayName: Life Force Wasp
+// LifeForceBeetle.DisplayName: Life Beetle
+// LifeForceSpider.DisplayName: Life Spider
+// LifeForceWasp.DisplayName: Life Wasp
 // TimMagicBlast.DisplayName: Magic Blast
 // TimInferno.DisplayName: Inferno Ring
 // TimFireball.DisplayName: Fireball
 // TimHatSummon.DisplayName: Tim's Magic Hat
 // BloodTrail.DisplayName: Blood Trail
-// MermanAnchor.DisplayName: Merman Anchor
+// MermanAnchor.DisplayName: Bloody Anchor
 // MoonChaliceCup.DisplayName: Moon Chalice Cup
 // MutantFancyMovementTell.DisplayName: Mutant Fancy Movement Tell
-// TrojanSnowPile.DisplayName: Trojan Snow Pile
-// ChloroBomb.DisplayName: Chloro Bomb
-// ChloroRay.DisplayName: Chloro Ray
+// TrojanSnowPile.DisplayName: Snow Pile
+// ChloroBomb.DisplayName: Chlorophyte Bomb
+// ChloroRay.DisplayName: Chlorophyte Ray
 // ShadowBolt.DisplayName: Shadow Bolt
-// BetsyDarkMageClone.DisplayName: Betsy Dark Mage Clone
-// BetsyFusedSigil.DisplayName: Betsy Fused Sigil
-// BetsyFusedSigilProj.DisplayName: Betsy Fused Sigil Proj
-// BetsyKoboldClone.DisplayName: Betsy Kobold Clone
-// BetsyLightningAura.DisplayName: Betsy Lightning Aura
-// BetsyLightningBugClone.DisplayName: Betsy Lightning Bug Clone
-// BetsySpawnPortal.DisplayName: Betsy Spawn Portal
-// BetsyWindVortex.DisplayName: Betsy Wind Vortex
-// BetsyWyvernClone.DisplayName: Betsy Wyvern Clone
+// BetsyDarkMageClone.DisplayName: Dark Mage Clone
+// BetsyFusedSigil.DisplayName: Fused Sigil
+// BetsyFusedSigilProj.DisplayName: Sigil Explosion
+// BetsyKoboldClone.DisplayName: Kobold Clone
+// BetsyLightningAura.DisplayName: Lightning Aura
+// BetsyLightningBugClone.DisplayName: Lightning Bug Clone
+// BetsySpawnPortal.DisplayName: Spawn Portal
+// BetsyWindVortex.DisplayName: Wind Vortex
+// BetsyWyvernClone.DisplayName: Wyvern Clone
 // DD2CrystalAura.DisplayName: Crystal Aura
 // DD2CrystalDeathray.DisplayName: Crystal Deathray
 // FlyingDragonHostile.DisplayName: Flying Dragon Hostile
-// PhantasmalBoltEoC.DisplayName: Phantasmal Bolt Eo C
+// PhantasmalBoltEoC.DisplayName: Phantasmal Bolt
 // BloodThornWarning.DisplayName: Blood Thorn Warning
-// DreadSuck.DisplayName: Dread Suck
-// EelChum.DisplayName: Eel Chum
-// EelChumBucket.DisplayName: Eel Chum Bucket
+// DreadSuck.DisplayName: Dreadnautilus Vortex
+// EelChum.DisplayName: Chum
+// EelChumBucket.DisplayName: Chum Bucket
 // EelDrippler.DisplayName: Eel Drippler
-// LacBeetleCloud.DisplayName: Lac Beetle Cloud
+// LacBeetleCloud.DisplayName: Violet Cloud
 // JavelinSpark.DisplayName: Javelin Spark
 // BetsyDD2Shield.DisplayName: Etherian Shield
 // DreadBat.DisplayName: Dread Bat
-// CursedFlameThrower.DisplayName: Cursed Flame Thrower
+// CursedFlameThrower.DisplayName: Clinger Fire
 // MushroomSpore.DisplayName: Mushroom Spore
-// NekhakhaExplosion.DisplayName: Nekhakha Explosion
+// NekhakhaExplosion.DisplayName: Shadowflame Explosion
 // SuperBloodCut.DisplayName: Super Blood Cut
-// PalmwoodAcorn.DisplayName: Palmwood Acorn
+// PalmwoodAcorn.DisplayName: Palm Acorn
 // ShadowTendril.DisplayName: Shadow Tendril
 // TimberLeafStorm.DisplayName: Timber Leaf Storm
 // CursedSkullShot.DisplayName: Cursed Skull Shot

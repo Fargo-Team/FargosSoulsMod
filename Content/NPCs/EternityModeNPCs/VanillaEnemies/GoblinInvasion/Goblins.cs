@@ -34,10 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             base.OnFirstTick(npc);
 
-            if (!WorldSavingSystem.DownedAnyBoss && (npc.type == NPCID.GoblinWarrior || npc.type == NPCID.GoblinThief || npc.type == NPCID.GoblinArcher) && NPC.CountNPCS(npc.type) > 3)
-            {
-                npc.Transform(NPCID.GoblinPeon);
-            }
+       
         }
 
         //public override void AI(NPC npc)
@@ -61,19 +58,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         //        }
         //    }
         //}
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            //if (Main.hardMode)
-                //target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-
-            if (npc.type == NPCID.GoblinThief)
-            {
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
-            }
-        }
 
         public override void OnKill(NPC npc)
         {

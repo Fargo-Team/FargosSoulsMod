@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             Rectangle source = new(0, 0, t.Width(), t.Height() / 21);
             if (shooting)
             {
-                SetGunSource(npc);
+                FargoSoulsUtil.SetVanillaNPCShootAngleFrame(npc, MathHelper.ToDegrees(npc.AngleTo(Main.player[npc.target].Center)));
             }
             if (!hiding && rope)
             {
@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     spriteBatch.Draw(rope.Value, pos - Main.screenPosition, rource, Lighting.GetColor(pos.ToTileCoordinates()), npc.AngleTo(ropeOrigin) + MathHelper.PiOver2, rource.Size() / 2, 1, SpriteEffects.None, 1);
                 }
                 spriteBatch.Draw(rope.Value, ropeOrigin - Main.screenPosition, rourceEnd, Lighting.GetColor(ropeOrigin.ToTileCoordinates()), 0, rourceEnd.Size() / 2, 1, SpriteEffects.None, 1);
-                SetGunSource(npc);
+                FargoSoulsUtil.SetVanillaNPCShootAngleFrame(npc, MathHelper.ToDegrees(npc.AngleTo(Main.player[npc.target].Center)));
             }
             if (hiding && rope)
             {
@@ -90,28 +90,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 spriteBatch.Draw(rope.Value, npc.Center - Main.screenPosition + new Vector2(0, 10).RotatedBy(npc.rotation), source, drawColor, MathHelper.PiOver2, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
-        private void SetGunSource(NPC npc)
-        {
-            float angle = 0;
-            if (npc.HasValidTarget) angle = MathHelper.ToDegrees(npc.AngleTo(Main.player[npc.target].Center) - npc.rotation);
-            if (angle < -25 && angle > -155)
-            {
-                npc.frame.Y = npc.frame.Height * 3;
-                if (angle < -50 && angle > -130)
-                    npc.frame.Y = npc.frame.Height * 4;
-
-            }
-            else if (angle > 25 && angle < 180 - 25)
-            {
-                npc.frame.Y = npc.frame.Height * 1;
-                if (angle > 90 - 25 && angle < 90 + 25)
-                    npc.frame.Y = npc.frame.Height * 0;
-            }
-            else
-            {
-                npc.frame.Y = npc.frame.Height * 2;
-            }
-        }
+        
         public override void OnFirstTick(NPC npc)
         {
             hidingPos = npc.Center;

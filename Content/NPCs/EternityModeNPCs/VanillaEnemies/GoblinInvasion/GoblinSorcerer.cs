@@ -1,4 +1,6 @@
 ﻿using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 
@@ -8,12 +10,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.GoblinSorcerer);
 
-        public override void OnFirstTick(NPC npc)
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            base.OnFirstTick(npc);
-
-            if (!Main.hardMode && !NPC.downedSlimeKing && !NPC.downedBoss1 && NPC.CountNPCS(npc.type) > 2)
-                npc.Transform(NPCID.GoblinPeon);
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
+        public override bool SafePreAI(NPC npc)
+        {
+            return base.SafePreAI(npc);
         }
     }
 }

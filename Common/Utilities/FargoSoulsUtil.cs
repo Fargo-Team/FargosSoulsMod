@@ -1133,7 +1133,375 @@ namespace FargowiltasSouls //lets everything access it without using
             return a;
 
         }
+        public static void SetVanillaNPCShootAngleFrame(NPC npc, float angle)
+        {
+            angle = MathHelper.ToDegrees(angle - npc.rotation);
+            //if (npc.HasValidTarget) angle = MathHelper.ToDegrees(npc.AngleTo(Main.player[npc.target].Center) - npc.rotation);
+            if (angle < -25 && angle > -155)
+            {
+                npc.frame.Y = npc.frame.Height * 3;
+                if (angle < -50 && angle > -130)
+                    npc.frame.Y = npc.frame.Height * 4;
 
+            }
+            else if (angle > 25 && angle < 180 - 25)
+            {
+                npc.frame.Y = npc.frame.Height * 1;
+                if (angle > 90 - 25 && angle < 90 + 25)
+                    npc.frame.Y = npc.frame.Height * 0;
+            }
+            else
+            {
+                npc.frame.Y = npc.frame.Height * 2;
+            }
+        }
+        #region FighterAI
+        public static void FighterAI(NPC npc, float speed, float jumpHeight, float acceleration = 0.07f, bool hitDoors = true, bool resetsShootingOnHit = true, bool runAwayDuringDay = false)
+        {
+            if (Main.player[npc.target].position.Y + (float)Main.player[npc.target].height == npc.position.Y + (float)npc.height)
+            {
+                npc.directionY = -1;
+            }
+            bool jumped = false;
+            bool flag5 = false;
+            bool flag6 = false;
+            if (npc.velocity.X == 0f)
+            {
+                flag6 = true;
+            }
+            if (npc.justHit)
+            {
+                flag6 = false;
+            }
+            int oneSecond = 60;
+
+            resetsShootingOnHit = !resetsShootingOnHit;
+
+            if (!resetsShootingOnHit && npc.ai[2] > 0f)
+            {
+                if (npc.position.X == npc.oldPosition.X || npc.ai[3] >= (float)oneSecond ||
+                    (npc.velocity.Y == 0f && ((npc.velocity.X > 0f && npc.direction < 0) || (npc.velocity.X < 0f && npc.direction > 0))))
+                {
+                    npc.ai[3] += 1f;
+                }
+                else if ((double)Math.Abs(npc.velocity.X) > 0.9 && npc.ai[3] > 0f)
+                {
+                    npc.ai[3] -= 1f;
+                }
+                if (npc.ai[3] > (float)(oneSecond * 10))
+                {
+                    npc.ai[3] = 0f;
+                }
+                if (npc.justHit)
+                {
+                    npc.ai[3] = 0f;
+                }
+                if (npc.ai[3] == (float)oneSecond)
+                {
+                    npc.netUpdate = true;
+                }
+                if (Main.player[npc.target].Hitbox.Intersects(npc.Hitbox))
+                {
+                    npc.ai[3] = 0f;
+                }
+            }
+
+            if (npc.ai[3] < (float)oneSecond)
+            {
+
+                npc.TargetClosest(true);
+                if (npc.directionY > 0 && Main.player[npc.target].Center.Y <= npc.Bottom.Y)
+                {
+                    npc.directionY = -1;
+                }
+            }
+            else if (npc.ai[2] <= 0f && runAwayDuringDay)
+            {
+                if (Main.IsItDay() && (double)(npc.position.Y / 16f) < Main.worldSurface)
+                {
+                    npc.EncourageDespawn(10);
+                }
+                if (npc.velocity.X == 0f)
+                {
+                    if (npc.velocity.Y == 0f)
+                    {
+                        npc.ai[0] += 1f;
+                        if (npc.ai[0] >= 2f)
+                        {
+                            npc.direction *= -1;
+                            npc.spriteDirection = npc.direction;
+                            npc.ai[0] = 0f;
+                        }
+                    }
+                }
+                else
+                {
+                    npc.ai[0] = 0f;
+                }
+                if (npc.direction == 0)
+                {
+                    npc.direction = 1;
+                }
+            }
+
+            if (npc.velocity.X < -speed || npc.velocity.X > speed)
+            {
+                if (npc.velocity.Y == 0f)
+                {
+                    npc.velocity *= 0.8f;
+                }
+            }
+            else if (npc.velocity.X < speed && npc.direction == 1)
+            {
+                npc.velocity.X = npc.velocity.X + acceleration;
+                if (npc.velocity.X > speed)
+                {
+                    npc.velocity.X = speed;
+                }
+            }
+            else if (npc.velocity.X > -speed && npc.direction == -1)
+            {
+                npc.velocity.X = npc.velocity.X - acceleration;
+                if (npc.velocity.X < -speed)
+                {
+                    npc.velocity.X = -speed;
+                }
+            }
+
+
+            if (npc.velocity.Y == 0f || jumped)
+            {
+                int num178 = (int)(npc.position.Y + (float)npc.height + 7f) / 16;
+                int num179 = (int)(npc.position.Y - 9f) / 16;
+                int num180 = (int)npc.position.X / 16;
+                int num181 = (int)(npc.position.X + (float)npc.width) / 16;
+                int num206 = (int)(npc.position.X + 8f) / 16;
+                int num182 = (int)(npc.position.X + (float)npc.width - 8f) / 16;
+                bool flag22 = false;
+                for (int num183 = num206; num183 <= num182; num183++)
+                {
+                    if (num183 >= num180 && num183 <= num181 && Main.tile[num183, num178] == null)
+                    {
+                        flag22 = true;
+                    }
+                    else
+                    {
+                        if (Main.tile[num183, num179] != null && Main.tile[num183, num179].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num183, num179].TileType)])
+                        {
+                            flag5 = false;
+                            break;
+                        }
+                        if (!flag22 && num183 >= num180 && num183 <= num181 && Main.tile[num183, num178].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num183, num178].TileType)])
+                        {
+                            flag5 = true;
+                        }
+                    }
+                }
+                if (!flag5 && npc.velocity.Y < 0f)
+                {
+                    npc.velocity.Y = 0f;
+                }
+                if (flag22)
+                {
+                    return;
+                }
+            }
+            if (npc.velocity.Y >= 0f && (npc.type != 580 || npc.directionY != 1))
+            {
+                int num184 = 0;
+                if (npc.velocity.X < 0f)
+                {
+                    num184 = -1;
+                }
+                if (npc.velocity.X > 0f)
+                {
+                    num184 = 1;
+                }
+                Vector2 vector36 = npc.position;
+                vector36.X += npc.velocity.X;
+                int num185 = (int)((vector36.X + (float)(npc.width / 2) + (float)((npc.width / 2 + 1) * num184)) / 16f);
+                int num186 = (int)((vector36.Y + (float)npc.height - 1f) / 16f);
+                if (WorldGen.InWorld(num185, num186, 4))
+                {
+                    if ((float)(num185 * 16) < vector36.X + (float)npc.width && (float)(num185 * 16 + 16) > vector36.X && ((Main.tile[num185, num186].HasUnactuatedTile && !Main.tile[num185, num186].TopSlope && !Main.tile[num185, num186 - 1].TopSlope && Main.tileSolid[(int)(Main.tile[num185, num186].TileType)] && !Main.tileSolidTop[(int)(Main.tile[num185, num186].TileType)]) || (Main.tile[num185, num186 - 1].IsHalfBlock && Main.tile[num185, num186 - 1].HasUnactuatedTile)) && (!Main.tile[num185, num186 - 1].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num185, num186 - 1].TileType)] || Main.tileSolidTop[(int)(Main.tile[num185, num186 - 1].TileType)] || (Main.tile[num185, num186 - 1].IsHalfBlock && (!Main.tile[num185, num186 - 4].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num185, num186 - 4].TileType)] || Main.tileSolidTop[(int)(Main.tile[num185, num186 - 4].TileType)]))) && (!Main.tile[num185, num186 - 2].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num185, num186 - 2].TileType)] || Main.tileSolidTop[(int)(Main.tile[num185, num186 - 2].TileType)]) && (!Main.tile[num185, num186 - 3].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num185, num186 - 3].TileType)] || Main.tileSolidTop[(int)(Main.tile[num185, num186 - 3].TileType)]) && (!Main.tile[num185 - num184, num186 - 3].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num185 - num184, num186 - 3].TileType)]))
+                    {
+                        float num187 = (float)(num186 * 16);
+                        if (Main.tile[num185, num186].IsHalfBlock)
+                        {
+                            num187 += 8f;
+                        }
+                        if (Main.tile[num185, num186 - 1].IsHalfBlock)
+                        {
+                            num187 -= 8f;
+                        }
+                        if (num187 < vector36.Y + (float)npc.height)
+                        {
+                            float num188 = vector36.Y + (float)npc.height - num187;
+                            float num189 = 16.1f;
+                            if (npc.type == 163 || npc.type == 164 || npc.type == 236 || npc.type == 239 || npc.type == 530)
+                            {
+                                num189 += 8f;
+                            }
+                            if (num188 <= num189)
+                            {
+                                npc.gfxOffY += npc.position.Y + (float)npc.height - num187;
+                                npc.position.Y = num187 - (float)npc.height;
+                                if (num188 < 9f)
+                                {
+                                    npc.stepSpeed = 1f;
+                                }
+                                else
+                                {
+                                    npc.stepSpeed = 2f;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (flag5)
+            {
+                int num190 = (int)((npc.position.X + (float)(npc.width / 2) + (float)((npc.width / 2 + 16) * npc.direction)) / 16f);
+                int num191 = (int)((npc.position.Y + (float)npc.height - 15f) / 16f);
+
+
+                if (Main.tile[num190, num191 - 1].HasUnactuatedTile && (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]) || Main.tile[num190, num191 - 1].TileType == 388) && hitDoors)
+                {
+                    npc.ai[2] += 1f;
+                    npc.ai[3] = 0f;
+                    if (npc.ai[2] >= 60f)
+                    {
+                        bool flag24 = Main.player[npc.target].ZoneGraveyard && Main.rand.Next(60) == 0;
+                        if ((!Main.bloodMoon || Main.getGoodWorld) && !flag24 && hitDoors)
+                        {
+                            npc.ai[1] = 0f;
+                        }
+                        npc.velocity.X = 0.5f * (float)(-(float)npc.direction);
+                        int num192 = 5;
+                        if (Main.tile[num190, num191 - 1].TileType == 388)
+                        {
+                            num192 = 2;
+                        }
+                        npc.ai[1] += (float)num192;
+                        npc.ai[2] = 0f;
+                        bool flag25 = false;
+                        if (npc.ai[1] >= 10f)
+                        {
+                            flag25 = true;
+                            npc.ai[1] = 10f;
+                        }
+                        WorldGen.KillTile(num190, num191 - 1, true, false, false);
+                        if ((Main.netMode != 1 || !flag25) && flag25 && Main.netMode != 1)
+                        {
+
+                            if (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]))
+                            {
+                                bool flag26 = WorldGen.OpenDoor(num190, num191 - 1, npc.direction);
+                                if (!flag26)
+                                {
+                                    npc.ai[3] = (float)oneSecond;
+                                    npc.netUpdate = true;
+                                }
+                                if (Main.netMode == 2 && flag26)
+                                {
+                                    NetMessage.SendData(19, -1, -1, null, 0, (float)num190, (float)(num191 - 1), (float)npc.direction, 0, 0, 0);
+                                }
+                            }
+                            if (Main.tile[num190, num191 - 1].TileType == 388)
+                            {
+                                bool flag27 = WorldGen.ShiftTallGate(num190, num191 - 1, false, false);
+                                if (!flag27)
+                                {
+                                    npc.ai[3] = (float)oneSecond;
+                                    npc.netUpdate = true;
+                                }
+                                if (Main.netMode == 2 && flag27)
+                                {
+                                    NetMessage.SendData(19, -1, -1, null, 4, (float)num190, (float)(num191 - 1), 0f, 0, 0, 0);
+                                }
+                            }
+
+                        }
+                    }
+                }
+                else
+                {
+                    int num193 = npc.spriteDirection;
+                    if ((npc.velocity.X < 0f && num193 == -1) || (npc.velocity.X > 0f && num193 == 1))
+                    {
+                        if (npc.height >= 32 && Main.tile[num190, num191 - 2].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num190, num191 - 2].TileType)])
+                        {
+                            if (Main.tile[num190, num191 - 3].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num190, num191 - 3].TileType)])
+                            {
+                                npc.velocity.Y = -jumpHeight;
+                                npc.netUpdate = true;
+                            }
+                            else
+                            {
+                                npc.velocity.Y = -7f;
+                                npc.netUpdate = true;
+                            }
+                        }
+                        else if (Main.tile[num190, num191 - 1].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num190, num191 - 1].TileType)])
+                        {
+                            npc.velocity.Y = -6f;
+                            npc.netUpdate = true;
+                        }
+                        else if (npc.position.Y + (float)npc.height - (float)(num191 * 16) > 20f && Main.tile[num190, num191].HasUnactuatedTile && !Main.tile[num190, num191].HasUnactuatedTile && Main.tileSolid[(int)(Main.tile[num190, num191].TileType)])
+                        {
+                            npc.velocity.Y = -5f;
+                            npc.netUpdate = true;
+                        }
+                        else if (npc.directionY < 0 && (!Main.tile[num190, num191 + 1].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num190, num191 + 1].TileType)]) && (!Main.tile[num190 + npc.direction, num191 + 1].HasUnactuatedTile || !Main.tileSolid[(int)(Main.tile[num190 + npc.direction, num191 + 1].TileType)]))
+                        {
+                            npc.velocity.Y = -jumpHeight;
+                            npc.velocity.X = npc.velocity.X * 1.5f;
+                            npc.netUpdate = true;
+                        }
+                        else if (hitDoors)
+                        {
+                            npc.ai[1] = 0f;
+                            npc.ai[2] = 0f;
+                        }
+                        if (npc.velocity.Y == 0f && flag6 && npc.ai[3] == 1f)
+                        {
+                            npc.velocity.Y = -5f;
+                        }
+                        if (npc.velocity.Y == 0f && (Main.expertMode) && Main.player[npc.target].Bottom.Y < npc.Top.Y && Math.Abs(npc.Center.X - Main.player[npc.target].Center.X) < (float)(Main.player[npc.target].width * 3) && Collision.CanHit(npc, Main.player[npc.target]))
+                        {
+
+                            if (npc.velocity.Y == 0f)
+                            {
+                                int num196 = (int)jumpHeight;
+                                if (Main.player[npc.target].Bottom.Y > npc.Top.Y - (float)(num196 * 16))
+                                {
+                                    npc.velocity.Y = -jumpHeight;
+                                }
+                                else
+                                {
+                                    int num197 = (int)(npc.Center.X / 16f);
+                                    int num198 = (int)(npc.Bottom.Y / 16f) - 1;
+                                    for (int num199 = num198; num199 > num198 - num196; num199--)
+                                    {
+                                        if (Main.tile[num197, num199].HasUnactuatedTile && TileID.Sets.Platforms[(int)(Main.tile[num197, num199].TileType)])
+                                        {
+                                            npc.velocity.Y = -jumpHeight;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else if (hitDoors)
+            {
+                npc.ai[1] = 0f;
+                npc.ai[2] = 0f;
+            }
+        }
+        #endregion
         #region npcloot
 
         public static bool LockEarlyBirdDrop(NPCLoot npcLoot, IItemDropRule rule)

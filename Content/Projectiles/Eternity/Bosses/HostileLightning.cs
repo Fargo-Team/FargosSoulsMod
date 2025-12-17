@@ -1,8 +1,12 @@
+using FargowiltasSouls.Content.Bosses.Champions.Terra;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -38,6 +42,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
         }
 
         Color DrawColor = Color.Cyan;
+        bool terrachamp;
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC && sourceNPC.type == ModContent.NPCType<TerraChampion>())
+                terrachamp = true;
+        }
 
         public override void AI()
         {
@@ -136,6 +146,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
+            if (terrachamp && WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
             target.AddBuff(BuffID.Electrified, 120);
         }
 

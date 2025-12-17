@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position.X = Projectile.ai[0];
-            Projectile.position.X += Main.rand.NextFloat(-1f, 1f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);
+            Projectile.position.X += Main.rand.NextFloat(-0.3f, 0.3f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);
             Projectile.position -= Projectile.velocity;
         }
 
@@ -127,16 +127,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                     Volume = 1.5f
                 }, Projectile.Center + Vector2.UnitY * 2000);
             }
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
-            }
-            target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale;

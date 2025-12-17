@@ -97,25 +97,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             num807 /= num805;
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            for (int num809 = 0; num809 < 2; num809 = num3 + 1)
-            {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.GoldFlame, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1.7f;
-                num3 = num809;
-            }
-            if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.GoldFlame, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            }
+
             //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
             //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
@@ -134,11 +116,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                         Vector2 spawnPos = Projectile.position + Projectile.velocity * offset;
                         if (Math.Abs(spawnPos.Y - Main.LocalPlayer.Center.Y) > Main.screenHeight * 0.75f)
                             continue;
-                        int d = Dust.NewDust(spawnPos,
-                            Projectile.width, Projectile.height, DustID.GoldFlame, 0f, 0f, 0, default, 6f);
-                        Main.dust[d].noGravity = Main.rand.NextBool();
-                        Main.dust[d].velocity += Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-6f, 6f);
-                        Main.dust[d].velocity *= Main.rand.NextFloat(1f, 3f);
+                        float spawnRange = Projectile.scale * 16f;
+                        int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange),
+                            Projectile.width, Projectile.height, DustID.GoldFlame, Scale: Main.rand.NextFloat(2f, 3f));
+                        Main.dust[d].noGravity = true;
+                        Main.dust[d].velocity += Projectile.velocity * 30f;
                     }
                 }
             }
@@ -151,10 +133,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             }
-            target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * (WorldSavingSystem.MasochistModeReal ? 2 : 1);

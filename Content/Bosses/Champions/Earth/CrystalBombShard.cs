@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,8 +34,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
-            target.AddBuff(BuffID.Frostburn, 180);
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override bool PreDraw(ref Color lightColor)

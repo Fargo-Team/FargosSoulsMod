@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
             }
         }
 

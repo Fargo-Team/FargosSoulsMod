@@ -78,10 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 180);
-            }
+            target.AddBuff(BuffID.Blackout, 300);
         }
 
         public override Color? GetAlpha(Color lightColor)

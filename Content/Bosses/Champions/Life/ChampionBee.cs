@@ -58,12 +58,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.BrokenArmor, 300);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Poisoned, 300);
-                target.AddBuff(ModContent.BuffType<SwarmingBuff>(), 300);
-            }
+            target.AddBuff(BuffID.Poisoned, 300);
         }
 
         public override bool PreDraw(ref Color lightColor)

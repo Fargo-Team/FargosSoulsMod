@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -69,9 +70,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         {
             if (Main.rand.NextBool(6))
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz);
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 0.5f;
+                Main.dust[d].velocity *= 0.3f;
             }
 
             if (Main.rand.NextBool(40))
@@ -100,7 +101,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override Color? GetAlpha(Color drawColor)
@@ -128,9 +130,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             {
                 for (int i = 0; i < 20; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie, Alpha: 200);
+                    //Main.dust[d].noGravity = true;
+                    //Main.dust[d].velocity *= 4f;
                 }
             }
         }
@@ -142,7 +144,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
 
-            SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int j = 0; j < 12; j++)

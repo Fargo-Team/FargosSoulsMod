@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 180);
+                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
             }
         }
 

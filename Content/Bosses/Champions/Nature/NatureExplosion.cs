@@ -1,5 +1,6 @@
 ﻿using System;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -57,30 +58,37 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             target.AddBuff(BuffID.OnFire, 300);
-            target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[0]].Center.X ? -15f : 15f;
-            target.velocity.Y = -10f;
+            //target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[0]].Center.X ? -15f : 15f;
+            //target.velocity.Y = -10f;
         }
 
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 
+            for (int i = 0; i < 60; i++)
+            {
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2).RotatedByRandom(MathHelper.TwoPi);
+                if (!Collision.SolidCollision(pos, 1, 1))
+                    Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, 0, 0, -1, 1, 1);
+            }
+
             for (int num615 = 0; num615 < 45; num615++)
             {
-                int num616 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
+                int num616 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, Scale: 1.5f);
                 Main.dust[num616].velocity *= 1.4f;
             }
 
             for (int num617 = 0; num617 < 60; num617++)
             {
-                int num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                int num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SolarFlare, Alpha: 100, Scale: 1.5f);
                 Main.dust[num618].noGravity = true;
                 Main.dust[num618].velocity *= 7f;
-                num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                num618 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Alpha: 100, Scale: 1.5f);
                 Main.dust[num618].velocity *= 3f;
             }
 
-            for (int num619 = 0; num619 < 3; num619++)
+            /*for (int num619 = 0; num619 < 3; num619++)
             {
                 float scaleFactor9 = 0.4f;
                 if (num619 == 1) scaleFactor9 = 0.8f;
@@ -140,7 +148,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     Main.gore[gore].velocity.X += 1f;
                     Main.gore[gore].velocity.Y += 1f;
                 }
-            }
+            }*/
 
 
             const int num226 = 80;

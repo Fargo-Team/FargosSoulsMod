@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -84,7 +85,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override Color? GetAlpha(Color lightColor)

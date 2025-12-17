@@ -131,6 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.GoldenShowerHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.CursedFlameHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.Skull] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2OgreSmash] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2ExplosiveTrapT3Explosion] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.QueenSlimeGelAttack] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.BombSkeletronPrime] = true;
@@ -1936,7 +1937,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TimberChampion>())
-                        target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
+                        target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TrojanSquirrel>())
                         FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
                     break;
@@ -2089,7 +2090,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.CultistBossFireBall:
-                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                        target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                     break;
 
                 case ProjectileID.CultistBossFireBallClone:
@@ -2216,7 +2217,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
 
                         if (sourceNPC.type == ModContent.NPCType<EarthChampion>())
-                            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+                            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
 
                         if (sourceNPC.type == ModContent.NPCType<TerraChampion>())
                         {
@@ -2336,7 +2337,8 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DD2OgreSmash:
-                    target.AddBuff(BuffID.BrokenArmor, 300);
+                    if (sourceNPC is NPC && (sourceNPC.type == NPCID.DD2OgreT2 || sourceNPC.type == NPCID.DD2OgreT3))
+                        target.AddBuff(BuffID.BrokenArmor, 300);
                     break;
 
                 case ProjectileID.DD2OgreStomp:

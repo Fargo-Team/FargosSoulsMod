@@ -151,11 +151,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.OnFire, 600);
+            /*target.AddBuff(BuffID.OnFire, 600);
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
-            }
+            }*/
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

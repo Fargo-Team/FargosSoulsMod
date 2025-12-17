@@ -110,9 +110,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 300);
-            target.AddBuff(BuffID.Frostburn, 300);
+            target.AddBuff(BuffID.Frostburn, 180);
+            //if (WorldSavingSystem.EternityMode)
+                //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override Color? GetAlpha(Color lightColor)

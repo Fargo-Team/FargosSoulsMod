@@ -1,7 +1,8 @@
+using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -11,11 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 {
     public class ShadowOrbProjectile : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Shadow Orb");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 20;
@@ -45,9 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Blackout, 300);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
         }
 
         public override void OnKill(int timeLeft)

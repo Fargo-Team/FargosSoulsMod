@@ -1,10 +1,12 @@
+using System;
+using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,16 +49,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Projectile.velocity -= reduction;
 
             Projectile.rotation += Projectile.velocity.Length() * 0.03f * Math.Sign(Projectile.velocity.X);
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
-            }
-            target.AddBuff(BuffID.Bleeding, 300);
         }
 
         private void SpawnSphereRing(int max, float speed, int damage, float rotationModifier)
@@ -123,7 +115,42 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 
-            for (int index1 = 0; index1 < 20; ++index1)
+            float radius = 500;
+
+            // fire
+            if (FargoSoulsUtil.HostCheck)
+            {
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40);
+            }
+
+            // sparks
+            int sparkDuration = 20;
+            float sparkVel = radius / sparkDuration;
+            for (int i = 0; i < 100; i++)
+            {
+                Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                vel *= 2f;
+                vel = vel * 0.6f + 0.4f * sparkVel * vel.SafeNormalize(Vector2.UnitX);
+                Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
+                offset /= 30;
+                Particle p = new SparkParticle(Projectile.Center + offset, vel, Color.DarkGoldenrod, 1f, sparkDuration, true, Color.Goldenrod);
+                p.Spawn();
+            }
+
+            // smoke
+            int smokeDuration = 50;
+            float smokeVel = radius / smokeDuration;
+            for (int i = 0; i < 50; i++)
+            {
+                Vector2 vel = Main.rand.NextVector2Circular(smokeVel, smokeVel);
+                vel *= 4f;
+                Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
+                offset /= 10;
+                Particle p = new SmokeParticle(Projectile.Center + offset, vel, Color.Gold, smokeDuration, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau), false);
+                p.Spawn();
+            }
+
+            /*for (int index1 = 0; index1 < 20; ++index1)
             {
                 int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 100, new Color(), 3f);
                 Main.dust[index2].noGravity = true;
@@ -158,7 +185,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2(Main.rand.Next(Projectile.width), Main.rand.Next(Projectile.height)), Vector2.Zero, Main.rand.Next(61, 64), scaleFactor9);
                 Main.gore[gore].velocity.Y += 2f;
                 Main.gore[gore].velocity *= 6f;
-            }
+            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)

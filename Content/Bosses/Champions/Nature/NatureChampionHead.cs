@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.damage = 110;
             NPC.defense = 100;
             NPC.lifeMax = 440000;
-            NPC.HitSound = SoundID.NPCHit6;
+            NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -457,11 +457,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            /*if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(BuffID.Frostburn, 300);
                 target.AddBuff(BuffID.OnFire, 300);
-            }
+            }*/
         }
 
         public override void HitEffect(NPC.HitInfo hit)

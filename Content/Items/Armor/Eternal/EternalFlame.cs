@@ -2,6 +2,9 @@
 using Fargowiltas.Content.Items.Vanity;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.PlayerDrawLayers;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -88,11 +91,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "MutantMask"))
-            .AddIngredient<AbomEnergy>(10)
-            .AddIngredient<EternalEnergy>(10)
-            .AddTile<CrucibleCosmosSheet>()
-
+            .AddIngredient(ModContent.ItemType<NekomiHood>())
+            .AddIngredient(ModContent.ItemType<GaiaHelmet>())
+            .AddIngredient(ModContent.ItemType<StyxCrown>())
+            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 8)
+            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
     }

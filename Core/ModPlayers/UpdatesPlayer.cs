@@ -187,6 +187,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             ConcentratedRainbowMatterTryAutoHeal();
 
+            if (Rotting)
+            {
+                if (Player.eyeHelper.CurrentEyeFrame == Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeOpen)
+                    Player.eyeHelper.CurrentEyeFrame = Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeHalfClosed;
+            }
         }
 
 

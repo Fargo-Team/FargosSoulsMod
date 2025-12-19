@@ -33,7 +33,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
 
             if (target != null && Projectile.Hitbox.Distance(target.Bottom) <= 16 && target.velocity.Y == 0)
             {
-                target.velocity.X *= .8f;
+                target.moveSpeed /= 3f;
+                if (target.velocity.Y == 0f && Math.Abs(target.velocity.X) > 1f)
+                    target.velocity.X /= 2f;
+
                 if (!WorldSavingSystem.MasochistModeReal)
                     FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Bleeding, 600);
                 else target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);

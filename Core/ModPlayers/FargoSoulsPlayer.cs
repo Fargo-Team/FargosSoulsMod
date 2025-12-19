@@ -1045,6 +1045,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //fullBright = true;
             }
 
+            if (LavaWet)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
+                {
+                    if (Main.rand.NextBool(6))
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Lava, Alpha: 150, Scale: 1.5f);
+                        Main.dust[dust].noGravity = true;
+                        drawInfo.DustCache.Add(dust);
+                    }
+                    else
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.OrangeTorch, Alpha: 150, Scale: 2f);
+                        if (Main.dust[dust].velocity.Y < 0)
+                            Main.dust[dust].velocity.Y = 0;
+                        Main.dust[dust].customData = 1; //tile collision
+                        drawInfo.DustCache.Add(dust);
+                    }
+                }
+            }
+
             if (Supercharged)
             {
                 if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)

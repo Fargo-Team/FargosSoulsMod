@@ -500,12 +500,12 @@ namespace FargowiltasSouls.Core.Globals
                                 if (NPC.downedMechBossAny && wallHackerSpawn)
                                     pool[NPCID.Probe] = 0.01f;
 
-                                if (NPC.downedPlantBoss)
+                                /*if (NPC.downedPlantBoss)
                                 {
                                     pool[NPCID.SkeletonSniper] = .005f;
                                     pool[NPCID.SkeletonCommando] = .005f;
                                     pool[NPCID.TacticalSkeleton] = .005f;
-                                }
+                                }*/
                             }
 
                             if (noInvasion && normalSpawn)

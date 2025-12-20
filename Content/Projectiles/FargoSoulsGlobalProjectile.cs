@@ -1223,6 +1223,19 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.position -= projectile.velocity * 0.5f;
             }
 
+            if (projectile.owner == Main.myPlayer && Main.player[projectile.owner].FargoSouls().Hexed && Main.player[projectile.owner].FargoSouls().HexedInflictor != -1 && !projectile.noEnchantments && !projectile.noEnchantmentVisuals
+                && projectile.friendly && !projectile.hostile && !projectile.npcProj && projectile.damage > 0)
+            {
+                if (Main.rand.NextBool(3))
+                {
+                    Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                    Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.HealingPlus, newColor: c, Alpha: 200);
+                    d.velocity.X /= 2f;
+                    d.noGravity = true;
+                    d.position.Y += 4f;
+                }
+            }
+
             if (projectile.bobber && modPlayer.FishSoul1)
             {
                 //ai0 = in water, localai1 = counter up to catching an item

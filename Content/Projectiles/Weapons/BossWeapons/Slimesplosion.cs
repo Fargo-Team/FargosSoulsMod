@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.penetrate = -1;
             Projectile.timeLeft = Main.projFrames[Type] * fpf;
             Projectile.tileCollide = false;
-            Projectile.light = 0.75f;
+            //Projectile.light = 0.75f;
             Projectile.ignoreWater = true;
             //Projectile.extraUpdates = 1;
             AIType = ProjectileID.Bullet;

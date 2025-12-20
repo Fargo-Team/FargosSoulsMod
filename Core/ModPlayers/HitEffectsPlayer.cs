@@ -54,13 +54,24 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
             }
 
+            if (Hexed && HexedInflictor == target.whoAmI)
+            {
+                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                dust7.velocity.X /= 2f;
+                dust7.noGravity = true;
+                dust7.position.Y += 4f;
+                if (FargoSoulsUtil.CanDeleteProjectile(proj))
+                {
+                    proj.timeLeft = 0;
+                    proj.penetrate = 0;
+                }
+            }
+
             ModifyHitNPCBoth(target, ref modifiers, proj.DamageType);
         }
 
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
-
-
             if (SqueakyToy)
             {
                 modifiers.SetMaxDamage(1);
@@ -132,7 +143,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
                     float ai1 = 30 + Main.rand.Next(30);
-                    Projectile.NewProjectile(target.GetSource_FromThis(), Player.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    hitInfo.HideCombatText = true;
                     hitInfo.Null();
                     return;
                 }

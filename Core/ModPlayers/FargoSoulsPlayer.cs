@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -34,10 +37,6 @@ using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -950,18 +949,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.BubbleBlock, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 2.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 2f;
-                    Main.dust[dust].velocity.Y -= 0.5f;
-                    Main.dust[dust].color = Color.GreenYellow;
-                    drawInfo.DustCache.Add(dust);
-                }
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
-                {
-                    int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.RuneWizard, 0.0f, 0.0f, 100, default, 2.5f);
-                    Main.dust[index2].noGravity = true;
-                    drawInfo.DustCache.Add(index2);
+                    Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.HealingPlus, newColor: c, Scale: 1.6f);
+                    d.velocity.X /= 2f;
+                    d.noGravity = true;
+                    d.position.Y += 4f;
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
                 fullBright = true;
             }
@@ -1093,6 +1086,19 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
         }
+
+        public override void MeleeEffects(Item item, Rectangle hitbox)
+        {
+            if (Player.FargoSouls().Hexed && Player.FargoSouls().HexedInflictor != -1 && !item.noMelee && !item.noUseGraphic && Main.rand.NextBool(3))
+            {
+                Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                Dust d = Dust.NewDustDirect(new Vector2(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, DustID.HealingPlus, newColor: c, Alpha: 200);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
+            }
+        }
+
         public void ConcentratedRainbowMatterTryAutoHeal()
         {
             if (ConcentratedRainbowMatter

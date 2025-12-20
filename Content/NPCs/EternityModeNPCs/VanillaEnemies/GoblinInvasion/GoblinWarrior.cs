@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -60,6 +61,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
+        public override void OnKill(NPC npc)
+        {
+            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: -1);
+            base.OnKill(npc);
+        }
         public override bool SafePreAI(NPC npc)
         {
             if (npc.HasValidTarget)
@@ -98,6 +104,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 npc.velocity.X = npc.spriteDirection * 14;
                 SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, npc.Center);
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: npc.whoAmI, ai1: 1);
             }
             if (attackTimer == 60)
             {
@@ -114,6 +121,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 npc.spriteDirection = npc.velocity.X > 0 ? 1 : -1;
                 npc.direction = npc.spriteDirection;
+            }
+            if (attackTimer % 3 == 0)
+            {
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC n = Main.npc[i];
+                    if (n.Alive() && n.type == ModContent.NPCType<GoblinBarrel>() && n.Hitbox.Intersects(npc.Hitbox))
+                    {
+                        n.velocity = new Vector2(6 * npc.direction, -10);
+                        npc.velocity = new Vector2(2 * -npc.direction, -2);
+                        SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4], Volume = 0.2f }, npc.Center);
+                    }
+                }
             }
             return false;
         }

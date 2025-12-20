@@ -1156,9 +1156,26 @@ namespace FargowiltasSouls //lets everything access it without using
             }
         }
         #region FighterAI
-        public static void FighterAI(NPC npc, float speed, float jumpHeight, float acceleration = 0.07f, bool hitDoors = true, bool resetsShootingOnHit = true, bool runAwayDuringDay = false)
+        /// <summary>
+        /// Fighter AI but removed all the specific cases per npc type,
+        /// and with settable speed, jump speed, acceleration, and target rectangle
+        /// </summary>
+        /// <param name="npc">the npc to make act like a fighter</param>
+        /// <param name="speed">the max speed they will walk at</param>
+        /// <param name="jumpHeight">the speed they will jump with when jumping off cliffs and to reach the player, not when jumping up cliffs though, that will use the appropriate speed to reach the top</param>
+        /// <param name="acceleration">how fast the npc accelerates and decelerates</param>
+        /// <param name="targetRect">if not null, the npc will chase this rectangle. otherwise chases the target player</param>
+        /// <param name="hitDoors">if this npc can knock on doors</param>
+        /// <param name="resetsShootingOnHit">if ai values should be set when damaged, unsure how this works dont recommend using it</param>
+        /// <param name="runAwayDuringDay">if the npc should run away during day. unsure if this works havent tested it and didnt read the ai thoroughly</param>
+        public static void FighterAI(NPC npc, float speed, float jumpHeight, float acceleration = 0.07f, Rectangle? targetRect = null, bool hitDoors = true, bool resetsShootingOnHit = true, bool runAwayDuringDay = false)
         {
-            if (Main.player[npc.target].position.Y + (float)Main.player[npc.target].height == npc.position.Y + (float)npc.height)
+            Rectangle target = Main.player[npc.target].Hitbox;
+            if (targetRect != null)
+            {
+                target = (Rectangle)targetRect;
+            }
+            if (target.Location.Y + (float)target.Height == npc.position.Y + (float)npc.height)
             {
                 npc.directionY = -1;
             }
@@ -1210,7 +1227,8 @@ namespace FargowiltasSouls //lets everything access it without using
             {
 
                 npc.TargetClosest(true);
-                if (npc.directionY > 0 && Main.player[npc.target].Center.Y <= npc.Bottom.Y)
+                npc.direction = npc.Center.X > target.Center.X ? -1 : 1;
+                if (npc.directionY > 0 && target.Center.Y <= npc.Bottom.Y)
                 {
                     npc.directionY = -1;
                 }
@@ -1467,13 +1485,13 @@ namespace FargowiltasSouls //lets everything access it without using
                         {
                             npc.velocity.Y = -5f;
                         }
-                        if (npc.velocity.Y == 0f && (Main.expertMode) && Main.player[npc.target].Bottom.Y < npc.Top.Y && Math.Abs(npc.Center.X - Main.player[npc.target].Center.X) < (float)(Main.player[npc.target].width * 3) && Collision.CanHit(npc, Main.player[npc.target]))
+                        if (npc.velocity.Y == 0f && (Main.expertMode) && target.Bottom < npc.Top.Y && Math.Abs(npc.Center.X - target.Center.X) < (float)(target.Width * 3) && Collision.CanHit(npc, Main.player[npc.target]))
                         {
 
                             if (npc.velocity.Y == 0f)
                             {
                                 int num196 = (int)jumpHeight;
-                                if (Main.player[npc.target].Bottom.Y > npc.Top.Y - (float)(num196 * 16))
+                                if (target.Bottom > npc.Top.Y - (float)(num196 * 16))
                                 {
                                     npc.velocity.Y = -jumpHeight;
                                 }

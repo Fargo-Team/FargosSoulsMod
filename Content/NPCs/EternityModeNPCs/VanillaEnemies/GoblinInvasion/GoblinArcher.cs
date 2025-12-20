@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -69,8 +70,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 Player player = Main.player[npc.target];
                 //guessed position arrows will start falling at, if they dont have line collision the archer cannot hit player from this position and should move
-                Vector2 lobPos = npc.Center + new Vector2(20 * npc.spriteDirection, -300);
-                if ((npc.Distance(player.Center) < 600 || shootTimer > 0) && npc.collideY && Collision.CanHitLine(lobPos, 1, 1, player.Center, 1, 1));
+                Vector2 lobPos = npc.Center + new Vector2(350 * npc.spriteDirection, -940);
+                if ((npc.Distance(player.Center) < 600 || shootTimer > 0) && npc.collideY && Collision.CanHitLine(lobPos, 1, 1, player.Center, 1, 1))
                 {
                     shootTimer++;
                     npc.direction = npc.spriteDirection = npc.Center.X > player.Center.X ? -1 : 1;
@@ -90,8 +91,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     }
                     return false;
                 }
+                else
+                {
+                    shootTimer = 0;
+                }
             }
-            FargoSoulsUtil.FighterAI(npc, speed, 8);
+            FargoSoulsUtil.FighterAI(npc, speed, 8, 0.1f);
             return false;
         }
     }

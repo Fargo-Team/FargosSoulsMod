@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
         {
             particle.Velocity *= 0.99f;
             particle.Velocity.Y -= 0.25f;
-            particle.Size *= 0.92f;
+            particle.Size *= 0.89f;
         }
     }
 }

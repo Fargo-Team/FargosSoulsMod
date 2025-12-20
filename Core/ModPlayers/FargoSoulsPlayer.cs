@@ -959,7 +959,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 fullBright = true;
             }
 
-            if (CurrentLifeReduction > 0)
+            if (CurrentLifeReduction > 0) //oceanic maul
             {
                 if (Main.rand.NextBool() && drawInfo.shadow == 0f)
                 {
@@ -968,6 +968,56 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.dust[d].scale += 1f;
                     drawInfo.DustCache.Add(d);
                 }
+            }
+
+            if (IvyVenom)
+            {
+                int index = Player.FindBuffIndex(ModContent.BuffType<IvyVenomBuff>());
+                if (index != -1)
+                {
+                    float timemult = MathHelper.Lerp(1, 5, (float)Player.buffTime[index] / (20 * 60));
+                    int frequency = (int)Math.Abs(timemult * 2 - 13);
+                    if (Main.rand.NextBool(frequency) && drawInfo.shadow == 0f)
+                    {
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
+                        d.noGravity = true;
+                        d.fadeIn = 1.5f;
+                        d.velocity *= 2;
+                        drawInfo.DustCache.Add(d.dustIndex);
+
+                        if (Main.rand.NextBool(3) && !Main.dedServ)
+                        {
+                            Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                            l.timeLeft = 1;
+                            l.alpha = 50;
+                            l.scale = 1.3f;
+                        }
+                    }
+                }
+                r *= 0.5f;
+                b *= 0.4f;
+            }
+
+            if (Neurotoxin)
+            {
+                if (drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 1f);
+                    d.noGravity = true;
+                    d.fadeIn = 1.5f;
+                    d.velocity *= 2;
+                    drawInfo.DustCache.Add(d.dustIndex);
+
+                    if (Main.rand.NextBool(3) && !Main.dedServ)
+                    {
+                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                        l.timeLeft = 1;
+                        l.alpha = 50;
+                        l.scale = 1.3f;
+                    }
+                }
+                r *= 0.3f;
+                b *= 0.25f;
             }
 
             if (GodEater)

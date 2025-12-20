@@ -26,6 +26,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -187,10 +188,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             ConcentratedRainbowMatterTryAutoHeal();
 
-            if (Rotting)
+            //vanilla slanted eyes visual when under a debuff, theres a better way to do this but this works
+            if (Rotting || IvyVenom)
             {
-                if (Player.eyeHelper.CurrentEyeFrame == Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeOpen)
-                    Player.eyeHelper.CurrentEyeFrame = Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeHalfClosed;
+                if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
+                    Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
             }
         }
 

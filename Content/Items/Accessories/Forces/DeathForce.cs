@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeathForce>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)(200 * player.ActualClassDamage(DamageClass.Generic));
+        public static int BaseDamage(Player player) => (int)(260 * player.ActualClassDamage(DamageClass.Generic));
         public override void PostUpdateEquips(Player player)
         {
 

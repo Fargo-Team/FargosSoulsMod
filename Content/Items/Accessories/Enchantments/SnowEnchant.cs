@@ -8,6 +8,7 @@ using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -63,78 +64,111 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
         public override int ToggleItemType => ModContent.ItemType<SnowEnchant>();
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            //target.AddBuff(BuffID.Frostburn, 120);
-        }
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 41 : player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() ? 22 : 6);
         public static int DamageFormula(Player player)
         {
             int damage = BaseDamage(player);
-            float buildup = (float)player.FargoSouls().SnowEnchantBuildup / SNOW_CAP;
-            damage += (int)(damage * buildup * MULT_CAP);
+            float buildup = (float)player.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player);
+            damage += (int)(damage * buildup * MULT_CAP(player)) / 2;
             return damage;
         }
-        public const int MULT_CAP = 8;
         public const int SNOW_DELAY = 70;
-        public const int SNOW_CAP = SNOW_DELAY * MULT_CAP;
+        public static int MULT_CAP(Player player) => player.HasEffect<NatureEffect>() ? 16 : 8;
+        public static int SNOW_CAP(Player player) => SNOW_DELAY * MULT_CAP(player);
         public override void PostUpdateEquips(Player player)
         {
             if (Main.myPlayer != player.whoAmI)
                 return;
-            if (player.HasEffect<NatureSporeCloudEffect>())
-                return;
+            bool nature = player.HasEffect<NatureEffect>();
+            bool frost = player.HasEffect<FrostEffect>();
             var modPlayer = player.FargoSouls();
 
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<SnowEnchantMist>()] <= 0)
+            if (nature)
             {
-                modPlayer.SnowEnchantBuildup++;
-                if (modPlayer.WeaponUseTimer <= 0)
-                    modPlayer.SnowEnchantBuildup++;
+                if (modPlayer.RainDRTimer > 0)
+                    player.endurance += 0.1f;
+                if (modPlayer.TerrariaSoul)
+                {
+                    if (modPlayer.WeaponUseTimer > 0)
+                        modPlayer.AncientShadowCounter += 2f / 60;
+                    if (!player.HasEffectEnchant<SnowEffect>())
+                        return;
+                }
             }
 
-            if (modPlayer.SnowEnchantBuildup > SNOW_CAP)
-                modPlayer.SnowEnchantBuildup = SNOW_CAP;
-
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("SnowEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "SnowEnchant").Value, SnowEnchant.NameColor,
-                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP, true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>() && player.HasEffectEnchant<SnowEffect>());
-
+            if (!nature)
+            {
+                string ench = player.HasEffect<FrostEffect>() ? "FrostEnchant" : "SnowEnchant";
+                CooldownBarManager.Activate("SnowEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", ench).Value, Color.Lerp(Color.Snow, Color.LightBlue, 0.5f),
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), true, 60 * 10, activeFunction: () => player.HasEffect<SnowEffect>());
+            }
+            else
+            {
+                CooldownBarManager.Activate("NatureSporeCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Forces", "NatureForce").Value, Color.LimeGreen,
+                    () => (float)Main.LocalPlayer.FargoSouls().SnowEnchantBuildup / SNOW_CAP(player), true, 60 * 10, activeFunction: () => Main.LocalPlayer.HasEffect<NatureEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
+            }
 
             player.IncrementCooldown<SnowEffect>(1);
             if (player.GetCooldown<SnowEffect>() > SNOW_DELAY + 15)
             {
-                float knockBack = 2f;
-                float num = 180f;
-                NPC npc = null;
-                for (int i = 0; i < 200; i++)
+                float maxdistance = nature ? 320 : 120;
+                NPC target = null;
+                foreach (NPC n in Main.npc.Where(n => n.Alive() && n.CanBeChasedBy(player, false) && Collision.CanHit(player, n)))
                 {
-                    NPC npc2 = Main.npc[i];
-                    if (npc2 != null && npc2.active && npc2.CanBeChasedBy(player, false) && Collision.CanHit(player, npc2))
+                    float distance = n.Hitbox.Distance(player.Center);
+                    if (distance < maxdistance)
                     {
-                        float num2 = Vector2.Distance(npc2.Center, player.Center);
-                        if (num2 < num)
+                        maxdistance = distance;
+                        target = n;
+                    }
+                }
+                if (target != null)
+                {
+                    if (modPlayer.SnowDelay == 0) 
+                        modPlayer.SnowDelay = 1; //tell it to start charging
+                }
+
+                if (modPlayer.SnowDelay != 0)
+                {
+                    if (modPlayer.SnowDelay++ >= 20)
+                    {
+                        modPlayer.SnowDelay = 0;
+                        player.SetCooldown<SnowEffect>(0);
+                        float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP(player);
+                        int type = nature ? ModContent.ProjectileType<NatureSporeCloud>() : ModContent.ProjectileType<SnowEnchantMist>();
+                        int dmg = nature ? NatureEffect.DamageFormula(player) : DamageFormula(player);
+                        Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, type, DamageFormula(player), 2f, player.whoAmI, ai2: buildup);
+
+                        modPlayer.SnowEnchantBuildup -= SNOW_CAP(player);
+                        if (modPlayer.SnowEnchantBuildup < 0)
+                            modPlayer.SnowEnchantBuildup = 0;
+                    }
+                    else
+                    {
+                        //the dust type here needs to be compatible with customdata
+                        int type = nature ? DustID.TintableDustLighted : frost ? DustID.Frost : DustID.SilverFlame;
+                        Dust d = Dust.NewDustPerfect(player.Center, type, Scale: 2f);
+                        d.velocity = Main.rand.NextVector2Circular(1, 1);
+                        d.velocity *= 5 * ((modPlayer.SnowEnchantBuildup / SNOW_CAP(player)) + 1);
+                        d.noGravity = true;
+                        d.customData = player; //this makes the vel relative to player pos so it doesnt just look like a trail
+                        if (nature)
                         {
-                            num = num2;
-                            npc = npc2;
+                            d.color = Color.Green;
+                            d.alpha = 255;
+                            d.velocity *= 2;
                         }
                     }
                 }
-                if (npc != null)
+                else
                 {
-                    player.SetCooldown<SnowEffect>(0);
+                    modPlayer.SnowDelay = 0;
+                    modPlayer.SnowEnchantBuildup++;
+                    if (modPlayer.WeaponUseTimer <= 0)
+                        modPlayer.SnowEnchantBuildup++;
 
-                    Vector2 spawnPos = npc.Center + npc.DirectionTo(player.Center) * 28;
-                    spawnPos += Main.rand.NextVector2Circular(38, 38);
-                    float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP;
-
-                    int damage = DamageFormula(player);
-
-                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<SnowEnchantMist>(), damage, knockBack, player.whoAmI, 0f, -1, ai2: buildup);
-
-                    modPlayer.SnowEnchantBuildup -= SNOW_CAP / 2;
-                    if (modPlayer.SnowEnchantBuildup < 0)
-                        modPlayer.SnowEnchantBuildup = 0;
+                    if (modPlayer.SnowEnchantBuildup > SNOW_CAP(player))
+                        modPlayer.SnowEnchantBuildup = SNOW_CAP(player);
                 }
             }
         }

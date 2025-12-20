@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 else
                 {
                     modPlayer.MythrilTimer += 1.125f;
-                    float diff = (modPlayer.MythrilMaxTime - modPlayer.MythrilTimer);
+                    float diff = modPlayer.MythrilMaxTime - modPlayer.MythrilTimer;
                     if (diff > 0 && diff < 2 && player.whoAmI == Main.myPlayer && modPlayer.MythrilSoundCooldown <= 0)
                     {
                         SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged"), player.Center);
@@ -102,6 +102,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     }
                 }
             }
+            if (modPlayer.MythrilTimer < modPlayer.MythrilMaxTime / 2)
+                modPlayer.MythrilDelay = 0;
 
             if (modPlayer.MythrilTimer > modPlayer.MythrilMaxTime)
                 modPlayer.MythrilTimer = modPlayer.MythrilMaxTime;

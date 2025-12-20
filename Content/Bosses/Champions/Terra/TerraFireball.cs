@@ -1,4 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,11 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
     public class TerraFireball : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_258";
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Fireball");
-        }
 
         public override void SetDefaults()
         {
@@ -36,6 +32,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         public override void AI()
         {
             int rampupTime = WorldSavingSystem.MasochistModeReal ? 75 : 150;
+
+            Projectile.rotation += 0.3f;
 
             if (Projectile.localAI[0]++ == 0)
             {
@@ -67,39 +65,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            for (int i = 0; i < 30; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 20; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 4; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
-            }
-
-            Projectile.rotation += 0.3f;
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ObsidianExplosion>(), 0, 0);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -107,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             target.AddBuff(BuffID.OnFire, 600);
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             }
         }
 

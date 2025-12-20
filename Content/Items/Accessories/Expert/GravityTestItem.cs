@@ -8,13 +8,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class GravityTestItem : SoulsItem
     {
-        public override bool IsLoadingEnabled(Mod mod) => true;
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
-        public override void SetStaticDefaults()
-        {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {

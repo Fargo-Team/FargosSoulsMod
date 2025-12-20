@@ -376,19 +376,16 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            /*
-            if (Corrupted || CorruptedForce)
+            if (Rotting)
             {
-                if (Main.rand.Next(8) < 9)
+                if (Main.rand.NextBool(2))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Shadowflame, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 10f;
+                    int dust = Dust.NewDust(npc.position + npc.velocity, npc.width, npc.height, DustID.CorruptGibs, npc.velocity.X * 0.1f, npc.velocity.Y * 0.1f, 0, default, 1.3f);
+                    Main.dust[dust].noGravity = !Main.rand.NextBool(4);
+                    Main.dust[dust].velocity.X *= 0.3f;
+                    Main.dust[dust].velocity.Y -= 0.5f;
                 }
             }
-            */
 
             if (OriPoison)
             {

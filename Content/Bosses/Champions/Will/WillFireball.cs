@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
 
             for (int i = 0; i < 30; i++)
@@ -91,10 +91,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 if (WorldSavingSystem.EternityMode)
                 {
-                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                    target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
-                target.AddBuff(BuffID.Bleeding, 300);
             }
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
             {

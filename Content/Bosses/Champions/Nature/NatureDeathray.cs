@@ -126,12 +126,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            /*if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(BuffID.Frostburn, 300);
                 target.AddBuff(BuffID.OnFire, 300);
                 target.AddBuff(BuffID.Poisoned, 300);
-            }
+            }*/
         }
     }
 }

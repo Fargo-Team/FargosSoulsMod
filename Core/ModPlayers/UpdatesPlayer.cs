@@ -2,6 +2,7 @@
 using System.Linq;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
@@ -186,6 +187,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             ConcentratedRainbowMatterTryAutoHeal();
 
+            if (Rotting)
+            {
+                if (Player.eyeHelper.CurrentEyeFrame == Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeOpen)
+                    Player.eyeHelper.CurrentEyeFrame = Terraria.GameContent.PlayerEyeHelper.EyeFrame.EyeHalfClosed;
+            }
         }
 
 
@@ -753,13 +759,21 @@ namespace FargowiltasSouls.Core.ModPlayers
                 EgyptianFlailCD--;
                 if (EgyptianFlailCD == 0)
                 {
-                    SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.8f }, Player.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, Player.Center);
 
-                    for (int i = 0; i < 20; i++)
+                    if (Player.HandPosition != null)
                     {
-                        int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.GemAmethyst, 0, 0, 0, default, 2.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 4f;
+                        for (int i = 0; i < 20; i++)
+                        {
+                            float val = Main.rand.NextFloat(2, 12);
+                            float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
+                            Vector2 pos = Player.HandPosition.Value + val*10 * Vector2.UnitX.RotatedBy(randRot);
+                            Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
+                            d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
+                            d.noGravity = true;
+                            d.customData = Player;
+                            d.fadeIn = 1;
+                        }
                     }
                 }
             }

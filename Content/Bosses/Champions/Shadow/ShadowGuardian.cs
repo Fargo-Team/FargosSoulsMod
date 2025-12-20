@@ -1,10 +1,11 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -37,6 +38,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             Projectile.light = 0.5f;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
+        }
+
+        bool deathchamp;
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC && sourceNPC.type == ModContent.NPCType<ShadowChampion>())
+                deathchamp = true;
         }
 
         public override void AI()
@@ -73,16 +81,19 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
+            if (deathchamp)
             {
-                //target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                //target.AddBuff(BuffID.Blackout, 300);
-                //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                target.AddBuff(BuffID.Blackout, 300);
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
-                target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+            else
+            {
+                if (WorldSavingSystem.EternityMode)
+                {
+                    target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+                        target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+                }
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)

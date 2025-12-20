@@ -55,7 +55,6 @@ SpiderEffect: 蜘蛛 召唤物暴击
 TurtleEffect: 乌龟 缩壳减伤
 // TurtleSmashEffect: Shell Smash
 NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-// NatureSporeCloudEffect: Nature Spore Cloud
 // JungleDashCooldownEffect: Dash Delay Reduction
 CrimsonEffect: 猩红 治愈
 RainUmbrellaEffect: 雨云 雨伞盾牌

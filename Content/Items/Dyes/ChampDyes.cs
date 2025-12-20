@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
         public override void SetStaticDefaults()
         {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Dyes", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()
@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Dyes
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Dyes", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()

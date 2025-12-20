@@ -17,11 +17,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>(),
              AccessoryEffectLoader.GetEffect<RemoteLightningEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {

@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnKill(int timeLeft)
         {
-            FargoSoulsUtil.XWay(16, Terraria.Entity.InheritSource(Projectile), Projectile.Center, ProjectileID.PineNeedleHostile, 5, Projectile.damage, 0);
+            FargoSoulsUtil.XWay(16, Terraria.Entity.InheritSource(Projectile), Projectile.Center, ModContent.ProjectileType<CactusMineNeedle>(), 5, Projectile.damage, 0);
         }
 
         public override bool PreDraw(ref Color lightColor)

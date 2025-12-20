@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.width = 800;
             Projectile.height = 800;
             Projectile.tileCollide = false;
+            Projectile.penetrate = -1;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
@@ -38,7 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (dist > 2000)
                 return false;
 
-            if (dist > 800)
+            if (dist > 800 || dist < 100)
                 return true;
 
             if (Projectile.ai[1] == 1 && Projectile.ai[2] > 180)
@@ -58,8 +59,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
         {
             ref float timer = ref Projectile.ai[2];
 
-            NPC betsy = Main.npc[(int)Projectile.ai[0]];
-            if (!betsy.Alive() || betsy.type != NPCID.DD2Betsy)
+            NPC betsy = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
+            if (betsy == null)
             {
                 Projectile.Kill();
                 return;
@@ -138,12 +139,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
         public override bool PreDraw(ref Color lightColor)
         {
-            NPC betsy = Main.npc[(int)Projectile.ai[0]];
-            if (!betsy.Alive() || betsy.type != NPCID.DD2Betsy)
+            NPC betsy = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
+            if (betsy == null)
             {
                 Projectile.Kill();
                 return false;
             }
+            Projectile.timeLeft++;
 
             int timeToDet = WorldSavingSystem.MasochistModeReal ? 120 : 180;
             float ai2;

@@ -11,8 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {            
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 

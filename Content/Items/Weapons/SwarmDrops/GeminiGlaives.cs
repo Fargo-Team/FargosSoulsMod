@@ -16,8 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         private int lastThrown = 0;
 
         public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {            
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OmniscienceStaff>();
         }

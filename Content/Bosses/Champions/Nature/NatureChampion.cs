@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.damage = 105;
             NPC.defense = 100;
             NPC.lifeMax = 440000;
-            NPC.HitSound = SoundID.NPCHit6;
+            NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             //NPC.noGravity = true;
             //NPC.noTileCollide = true;
@@ -332,35 +332,31 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         {
                             SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
 
-                            for (int k = -2; k <= 2; k++) //explosions
+                            for (int k = -2; k <= 2; k++)
                             {
-                                Vector2 dustPos = NPC.Center;
+                                Vector2 pos = NPC.Center;
                                 int width = NPC.width / 5;
-                                dustPos.X += width * k + Main.rand.NextFloat(-width, width);
-                                dustPos.Y += Main.rand.NextFloat(NPC.height / 2);
-
+                                pos.X += width * k + Main.rand.NextFloat(-width, width);
+                                pos.Y += Main.rand.NextFloat(NPC.height / 2);
                                 for (int i = 0; i < 30; i++)
                                 {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                                    Main.dust[dust].velocity *= 1.4f;
+                                    int dust = Dust.NewDust(pos, 32, 32, DustID.Smoke, Alpha: 100);
+                                    Main.dust[dust].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
                                 }
 
                                 for (int i = 0; i < 20; i++)
                                 {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                                    int dust = Dust.NewDust(pos, 32, 32, DustID.IceTorch, Alpha: 100, Scale: 2f);
                                     Main.dust[dust].noGravity = true;
                                     Main.dust[dust].velocity *= 7f;
-                                    dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                                    dust = Dust.NewDust(pos, 32, 32, DustID.IceTorch, Alpha: 100);
                                     Main.dust[dust].velocity *= 3f;
                                 }
 
-                                float scaleFactor9 = 0.5f;
                                 for (int j = 0; j < 4; j++)
                                 {
-                                    int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                                    Main.gore[gore].velocity *= scaleFactor9;
-                                    Main.gore[gore].velocity.X += 1f;
-                                    Main.gore[gore].velocity.Y += 1f;
+                                    int gore = Gore.NewGore(NPC.GetSource_FromThis(), pos, default, Main.rand.Next(61, 64), Main.rand.NextFloat(0.8f, 1.2f));
+                                    Main.gore[gore].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
                                 }
                             }
                         }
@@ -676,11 +672,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
+            /*if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(BuffID.Frostburn, 300);
                 target.AddBuff(BuffID.OnFire, 300);
-            }
+            }*/
         }
 
         public override void HitEffect(NPC.HitInfo hit)

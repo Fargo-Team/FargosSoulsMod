@@ -92,9 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-                target.AddBuff(BuffID.Poisoned, 300);
+                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
             }
         }
     }

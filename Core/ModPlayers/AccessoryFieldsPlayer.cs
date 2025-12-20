@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int MythrilDelay;
         public int MythrilSoundCooldown;
         public int MythrilMaxTime => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 300 : 180 : 180;
-        public float MythrilMaxSpeedBonus => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 1.75f : 1.5f : 1.5f;
+        public float MythrilMaxSpeedBonus => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 2f : 1.75f : 1.75f;
 
         public bool GalacticMinionsDeactivated = false;
         public bool GalacticMinionsDeactivatedBuffer = false; // Needed to make sure the item effect is applied during the entirety of the update cycle, so it doesn't miss anything
@@ -135,6 +135,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
         public int SnowEnchantBuildup;
+        public int SnowDelay;
         public int GladiatorCD;
         public bool GoldEnchMoveCoins;
         public bool GoldShell;
@@ -211,6 +212,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WizardEnchantActive;
         public bool WizardTooltips;
         public Item WizardedItem;
+        public Item WizardBuffItem;
 
         public int CritterAttackTimer;
 

@@ -74,15 +74,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
+            for (int num468 = 0; num468 < 10; num468++)
             {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 1.5f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Silver, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, .75f);
-                Main.dust[num469].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: Main.rand.NextFloat(1f, 1.5f));
+                d.fadeIn = Main.rand.NextFloat(1.5f, 2f);
+                d.velocity += Projectile.velocity * 0.3f;
             }
         }
 

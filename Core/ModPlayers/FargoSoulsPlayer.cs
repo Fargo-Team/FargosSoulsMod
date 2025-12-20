@@ -521,6 +521,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             OxygenTank = false;
             //IronEnchantShield = false;
             WizardedItem = null;
+            WizardBuffItem = null;
 
             EquippedEnchants.Clear();
 
@@ -547,6 +548,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         if (ench != null && !ench.IsAir && ench.ModItem != null && ench.ModItem is BaseEnchant)
                         {
                             WizardedItem = ench;
+                            WizardBuffItem = accessories[i];
                         }
                         break;
                     }
@@ -869,24 +871,50 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Shadowflame)
             {
-                if (Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+                if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Main.dust[dust].velocity.Y -= 0.5f;
-                    drawInfo.DustCache.Add(dust);
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, 27, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
+                    d.noGravity = true;
+                    d.velocity *= 0.75f;
+                    d.velocity.X *= 0.75f;
+                    d.velocity.Y -= 1f;
+                    if (Main.rand.NextBool(4))
+                    {
+                        d.noGravity = false;
+                        d.scale *= 0.5f;
+                    }
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
+                fullBright = true;
+            }
+
+            if (Daybroken)
+            {
+                if (!Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
+                    d.noGravity = true;
+                    d.velocity *= 2.8f;
+                    d.velocity.Y -= 0.5f;
+                    if (Main.rand.NextBool(4))
+                    {
+                        d.noGravity = false;
+                        d.scale *= 0.5f;
+                    }
+                    drawInfo.DustCache.Add(d.dustIndex);
+                }
+                Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
                 fullBright = true;
             }
 
             if (Rotting)
             {
-                if (drawInfo.shadow == 0f)
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(2))
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.Blood, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 2f);
-                    Main.dust[dust].noGravity = Main.rand.NextBool();
-                    Main.dust[dust].velocity *= 1.8f;
+                    int type = Main.rand.NextBool(60) ? DustID.PoisonStaff : Main.rand.NextBool(3) ? DustID.Blood : DustID.BrownMoss;
+                    int dust = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height / 2, type, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 1f);
+                    Main.dust[dust].noGravity = !Main.rand.NextBool(4);
+                    Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;
                     drawInfo.DustCache.Add(dust);
                 }
@@ -908,7 +936,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (drawInfo.shadow == 0f)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
+                    int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
                     Main.dust[d].noGravity = true;
                     Main.dust[d].velocity *= 0.5f;
                     Main.dust[d].velocity.Y -= 5;
@@ -1015,6 +1043,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                 g *= 0.8f;
                 b *= 0.8f;
                 //fullBright = true;
+            }
+
+            if (LavaWet)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
+                {
+                    if (Main.rand.NextBool(6))
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Lava, Alpha: 150, Scale: 1.5f);
+                        Main.dust[dust].noGravity = true;
+                        drawInfo.DustCache.Add(dust);
+                    }
+                    else
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.OrangeTorch, Alpha: 150, Scale: 2f);
+                        if (Main.dust[dust].velocity.Y < 0)
+                            Main.dust[dust].velocity.Y = 0;
+                        Main.dust[dust].customData = 1; //tile collision
+                        drawInfo.DustCache.Add(dust);
+                    }
+                }
             }
 
             if (Supercharged)

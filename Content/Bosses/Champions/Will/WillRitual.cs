@@ -56,10 +56,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             }
-            target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -397,7 +397,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (CurrentAIState != AIState.Spinning && CurrentAIState != AIState.Retracting && CurrentAIState != AIState.ForcedRetracting)
             {
                 modPlayer.LeashHit += 1;
-      
             }
             if (modPlayer.LeashHit >= 3)
             {
@@ -406,14 +405,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Kill();
                 modPlayer.LeashHit = 0;
             }
+            else
+            {
+                if (hit.Damage > 2)
+                {
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        for (int i = 0; i <= 4; i++)
+                        {
+                            new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(25, 25), Color.DarkRed, 0.25f, 45, true).Spawn();
+                        }
+                    }
+                }
+            }
 
-            Particle p = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 2f, 25);
+            /*Particle p = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 2f, 25);
             Particle p2 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 1.75f, 25);
             Particle p3 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 1.5f, 25);
             p.Spawn();
             p2.Spawn();
-            p3.Spawn();
-            base.OnHitNPC(target, hit, damageDone);
+            p3.Spawn();*/
         }
 
 
@@ -430,7 +441,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Vector2 chainOrigin = chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Size() / 2f : chainTexture.Size() / 2f;
             Vector2 chainDrawPosition = Projectile.Center;
-            Vector2 vectorFromProjectileToPlayerArms = playerArmPosition.MoveTowards(chainDrawPosition, 4f) - chainDrawPosition;
+            Vector2 vectorFromProjectileToPlayerArms = playerArmPosition.MoveTowards(chainDrawPosition, 25f) - chainDrawPosition;
             Vector2 unitVectorFromProjectileToPlayerArms = vectorFromProjectileToPlayerArms.SafeNormalize(Vector2.Zero);
             float chainSegmentLength = (chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Height : chainTexture.Height()) + chainHeightAdjustment;
             if (chainSegmentLength == 0)

@@ -1,4 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Styx;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -13,10 +18,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     public class EternalCore : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eternal", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public override void SetDefaults()
         {
@@ -44,11 +46,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "MutantBody"))
-            .AddIngredient(null, "AbomEnergy", 15)
-            .AddIngredient(null, "EternalEnergy", 15)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-
+            .AddIngredient(ModContent.ItemType<NekomiHoodie>())
+            .AddIngredient(ModContent.ItemType<GaiaPlate>())
+            .AddIngredient(ModContent.ItemType<StyxChestplate>())
+            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 16)
+            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
     }

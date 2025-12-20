@@ -107,11 +107,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 300);
+            target.AddBuff(BuffID.OnFire, 120);
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
             }
         }
 

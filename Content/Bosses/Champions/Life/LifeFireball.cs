@@ -170,10 +170,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(BuffID.CursedInferno, 120);
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 120);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             }
-            target.AddBuff(BuffID.OnFire, 120);
         }
 
         public override Color? GetAlpha(Color lightColor)

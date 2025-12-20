@@ -94,5 +94,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.ai[0] += 1f;
         }
 
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center - new Vector2(0, 6));
+            return false;
+        }
+
     }
 }

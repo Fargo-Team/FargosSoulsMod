@@ -108,17 +108,28 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             NormalAI = false;
 
-            if (npc.Distance(Main.player[Player.FindClosest(npc.position, npc.width, npc.height)].Center) > 3000 && !DD2Event.Ongoing)
-            {
-                npc.active = false;
-                return false;
-            }
-
-            if (!Main.player.Any(p => p.Alive()))
-                return base.SafePreAI(npc);
-
             if (!HasAttackTarget(npc))
                 npc.TargetClosest();
+
+            // despawn
+            if (!Main.player[npc.target].Alive() || npc.Distance(Main.player[npc.target].Center) > 3000)
+            {
+                int p = Player.FindClosest(npc.Center, 0, 0); //extra despawn code for when summoned outside event
+                if (p < 0 || !Main.player[p].Alive() || npc.Distance(Main.player[p].Center) > 3000)
+                {
+                    if (!DD2Event.Ongoing)
+                    {
+                        npc.active = false;
+                        return false;
+                    }
+                    else
+                    {
+                        ResetToIdle(npc);
+                        NPCUtils.TargetClosestOldOnesInvasion(npc); // target crystal
+                        return base.SafePreAI(npc);
+                    }
+                }
+            }
 
 
             Timer++;
@@ -207,7 +218,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             NPC crystal = EModeDD2Event.GetEterniaCrystal();
             if (crystal == null || npc.Distance(crystal.Center) < 500)
             {
-                ChooseAttack(npc);
+                ResetToIdle(npc);
                 return;
             }
 
@@ -468,10 +479,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         // Can't use HasValidTarget since crystal is targeted
         private bool HasAttackTarget(NPC npc)
         {
-            if (!npc.HasPlayerTarget)
+            if (!npc.HasValidTarget || !npc.HasPlayerTarget)
                 return false;
             Player p = Main.player[npc.target];
-            return (p.active && !p.dead && !p.ghost);
+            return p.Alive();
         }
         #endregion
         #region Animation

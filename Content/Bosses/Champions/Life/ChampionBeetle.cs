@@ -75,11 +75,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.BrokenArmor, 300);
+            //target.AddBuff(BuffID.BrokenArmor, 300);
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(BuffID.WitheredArmor, 300);
+                //target.AddBuff(BuffID.WitheredArmor, 300);
             }
         }
 

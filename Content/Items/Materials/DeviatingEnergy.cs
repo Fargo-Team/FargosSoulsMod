@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(6, 4));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 30;
+            Item.ResearchUnlockCount = 30;
         }
 
         public override void SetDefaults()

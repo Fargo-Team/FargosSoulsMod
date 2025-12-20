@@ -88,8 +88,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Frostburn, 180);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
+            //if (WorldSavingSystem.EternityMode)
+                //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override void OnKill(int timeLeft)
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 Main.dust[index2].scale *= 0.9f;
             }
 
-            if (FargoSoulsUtil.HostCheck)
+            /*if (FargoSoulsUtil.HostCheck)
             {
                 for (int index = 0; index < 6; ++index)
                 {
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center.X, Projectile.Center.Y, SpeedX, SpeedY,
                         ModContent.ProjectileType<SniperBulletShard>(), 0, 0f, Projectile.owner);
                 }
-            }
+            }*/
         }
 
         public override Color? GetAlpha(Color lightColor)

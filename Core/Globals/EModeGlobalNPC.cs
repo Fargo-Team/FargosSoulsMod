@@ -500,12 +500,12 @@ namespace FargowiltasSouls.Core.Globals
                                 if (NPC.downedMechBossAny && wallHackerSpawn)
                                     pool[NPCID.Probe] = 0.01f;
 
-                                if (NPC.downedPlantBoss)
+                                /*if (NPC.downedPlantBoss)
                                 {
                                     pool[NPCID.SkeletonSniper] = .005f;
                                     pool[NPCID.SkeletonCommando] = .005f;
                                     pool[NPCID.TacticalSkeleton] = .005f;
-                                }
+                                }*/
                             }
 
                             if (noInvasion && normalSpawn)
@@ -588,7 +588,7 @@ namespace FargowiltasSouls.Core.Globals
                         pool[NPCID.LeechHead] = .025f;
                         pool[NPCID.BlazingWheel] = .05f;
 
-                        if (NPC.downedPlantBoss)
+                        /*if (NPC.downedPlantBoss)
                         {
                             pool[NPCID.DiabolistRed] = .01f;
                             pool[NPCID.DiabolistWhite] = .01f;
@@ -596,7 +596,7 @@ namespace FargowiltasSouls.Core.Globals
                             pool[NPCID.NecromancerArmored] = .01f;
                             pool[NPCID.RaggedCaster] = .01f;
                             pool[NPCID.RaggedCasterOpenCoat] = .01f;
-                        }
+                        }*/
                     }
                     else if (sky && normalSpawn)
                     {

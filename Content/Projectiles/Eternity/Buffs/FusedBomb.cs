@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
                 Projectile.Kill();
                 return;
             }
-            if (BuffTimer <= 2 || !owner.active)
+            if (BuffTimer <= 2 || !owner.active || (owner is Player p && !p.Alive()))
             {
                 Projectile.Kill();
                 KillDebuff(owner, Projectile);

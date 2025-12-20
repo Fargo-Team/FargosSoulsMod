@@ -106,11 +106,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
-            EModeGlobalNPC.betsyBoss = npc.whoAmI;
-            EModeDD2Event.BetsyBlockSpawn = true;
+            if (DD2Event.Ongoing)
+            {
+                EModeGlobalNPC.betsyBoss = npc.whoAmI;
+                EModeDD2Event.BetsyBlockSpawn = true;
+            }
 
-            if (!DD2Event.Ongoing)
-                npc.active = false;
 
             ContactDamage = true;
             Timer++;
@@ -131,8 +132,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return false;
             }
 
-            if (DD2Event.LostThisRun) // no crystal, betsy wins
+            if (DD2Event.Ongoing && DD2Event.LostThisRun) // no crystal, betsy wins
             {
+                frameY = 0;
                 npc.dontTakeDamage = true;
                 npc.chaseable = false;
                 return base.SafePreAI(npc);
@@ -141,15 +143,28 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (!npc.HasValidTarget)
                 npc.TargetClosest(false);
 
-            if (!Main.player.Any(x => x.Alive() && x.Distance(npc.Center) < 3000) || !npc.HasValidTarget || !npc.HasPlayerTarget)
+            // despawn code
+            if (npc.HasPlayerTarget && (!Main.player[npc.target].Alive() || Main.player[npc.target].Distance(npc.Center) > 3000))
             {
-                if (State != (int)States.HarassCrystal)
+                if (DD2Event.Ongoing)
                 {
-                    ResetToIdle(npc);
-                    State = (int)States.HarassCrystal;
+                    if (State != (int)States.HarassCrystal)
+                    {
+                        ResetToIdle(npc);
+                        State = (int)States.HarassCrystal;
+                    }
+                    HarassCrystal(npc);
+                    return false;
                 }
-                HarassCrystal(npc);
-                return false;
+                else
+                {
+                    int p = Player.FindClosest(npc.Center, 0, 0); //extra despawn code for when summoned outside event
+                    if (p < 0 || !Main.player[p].active || Main.player[p].dead || npc.Distance(Main.player[p].Center) > 3000)
+                    {
+                        npc.active = false;
+                        return false;
+                    }
+                }
             }
 
             TargetPlayer = true;
@@ -157,7 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (State == (int)States.HarassCrystal)
                 ResetToIdle(npc);
 
-            if (!InPhase2 && npc.life < npc.lifeMax / 2)
+            if (DD2Event.Ongoing && !InPhase2 && npc.life < npc.lifeMax / 2)
             {
                 if (EModeDD2Event.BetsyOOAKills < 0)
                 {
@@ -203,13 +218,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
 
-            if (!DD2Event.Ongoing && npc.HasPlayerTarget && (!Main.player[npc.target].active || Main.player[npc.target].dead || npc.Distance(Main.player[npc.target].Center) > 3000))
-            {
-                int p = Player.FindClosest(npc.Center, 0, 0); //extra despawn code for when summoned outside event
-                if (p < 0 || !Main.player[p].active || Main.player[p].dead || npc.Distance(Main.player[p].Center) > 3000)
-                    npc.active = false;
-            }
-
             if (DD2Event.Ongoing)
             {
                 EModeUtils.DropSummon(npc, "BetsyEgg", WorldSavingSystem.DownedBetsy, ref DroppedSummon, NPC.downedGolemBoss);
@@ -220,6 +228,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         #region AI States
         private void SpawnAnim(NPC npc)
         {
+            if (!DD2Event.Ongoing)
+            {
+                ResetToIdle(npc);
+                return;
+            }
+
             ContactDamage = false;
             npc.dontTakeDamage = true;
             npc.chaseable = false;
@@ -726,11 +740,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         private void LightningAura(NPC npc)
         {
-
             Player player = Main.player[npc.target];
             Vector2 targetPos = player.Center + new Vector2(-200 * npc.HorizontalDirectionTo(player.Center), -200);
             float dist = npc.Distance(targetPos);
-            if (SubState <= 2)
+            if (SubState < 2)
                 npc.direction = (int)npc.HorizontalDirectionTo(player.Center);
 
             if (SubState == 0)
@@ -752,7 +765,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                     {
                         heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyLightningAura>(),
-                            FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 1f, ai0: npc.whoAmI);
+                            FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, ai0: npc.whoAmI);
                         float initRot = npc.AngleTo(player.Center);
                         float count = 20;
                         for (int i = 0; i < count; i++)
@@ -788,12 +801,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SpawnPortal(npc, NPCID.DD2DarkMageT3, npc.target, pos: npc.Center + 70 * Vector2.UnitY);
                 }
 
-                if (heldProj == Main.maxProjectiles)
+                Projectile p = FargoSoulsUtil.ProjectileExists(heldProj, ModContent.ProjectileType<BetsyLightningAura>());
+                if (p == null)
                 {
                     ResetToIdle(npc);
                     return;
                 }
-                Projectile p = Main.projectile[heldProj];
 
                 targetPos = p.Center + new Vector2(-500 * npc.direction, 0);
                 Movement(npc, targetPos);
@@ -812,8 +825,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 int dir = SubState == 3 ? 1 : -1;
                 float rotDir = SubState == 3 ? MathHelper.Pi : MathHelper.Pi;
 
-                Projectile p = Main.projectile[heldProj];
-                if (!p.Alive() || p.type != ModContent.ProjectileType<BetsyLightningAura>())
+                Projectile p = FargoSoulsUtil.ProjectileExists(heldProj, ModContent.ProjectileType<BetsyLightningAura>());
+                if (p == null)
                 {
                     npc.rotation = 0;
                     ContactDamage = true;
@@ -860,8 +873,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState == 5)
             {
-                Projectile p = Main.projectile[heldProj];
-                if (!p.Alive() || p.type != ModContent.ProjectileType<BetsyLightningAura>())
+                Projectile p = FargoSoulsUtil.ProjectileExists(heldProj, ModContent.ProjectileType<BetsyLightningAura>());
+                if (p == null)
                 {
                     npc.rotation = 0;
                     frameY = 0;
@@ -886,16 +899,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 return;
             }
-            Vector2 targetPos = target.Center - 650 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 50 * Vector2.UnitY;
+            Vector2 targetPos = target.Center - 250 * npc.HorizontalDirectionTo(target.Center) * Vector2.UnitX - 50 * Vector2.UnitY;
             float dist = npc.Distance(targetPos);
             npc.rotation = 0;
+
 
             if (SubState % 3 == 0)
             {
                 Movement(npc, targetPos);
                 npc.direction = npc.spriteDirection = (int)npc.HorizontalDirectionTo(target.Center);
 
-                if (dist < 100)
+                if (dist < 40)
                 {
                     SubState++;
                     Timer = 0;
@@ -903,8 +917,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState % 3 == 1)
             {
-                npc.velocity.Y *= 0.9f;
-                if (Timer % 4 == 0)
+                Movement(npc, targetPos);
+                npc.velocity *= 0.5f;
+                if (Timer % 8 == 0)
                 {
                     frameY = 4 + (Timer / 4);
                 }
@@ -916,24 +931,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (SubState % 3 == 2)
             {
-                if (Timer == 1)
+                npc.velocity *= 0.5f;
+                if (Timer % 30 == 1)
                 {
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), breathPos(npc), Vector2.Zero, ProjectileID.DD2BetsyFlameBreath, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1f), 1f, ai1: npc.whoAmI);
-                }
-
-
-                if (Timer <= 50)
-                    npc.velocity = 24 * npc.direction * Vector2.UnitX;
-                else
-                    npc.velocity *= 0.98f;
-
-                if (Timer > 60)
-                {
-                    frameY = 0;
-                    SubState++;
-                    Timer = 0;
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), breathPos(npc), Vector2.Zero, ProjectileID.DD2BetsyFlameBreath, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 15f), 1f, ai1: npc.whoAmI);
                 }
             }
         }
@@ -1331,10 +1334,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 /*
                 Main.NewText("DEBUG");
-                State = (int)States.FireballRain;
+                State = (int)States.WindVortex;
                 */
                 State = (int)Main.rand.NextFromCollection(AvailableStates);
                 AvailableStates.Remove((States)State);
+                
+                
             }
             NetSync(npc);
         }

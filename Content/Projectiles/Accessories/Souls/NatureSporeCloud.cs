@@ -1,6 +1,8 @@
-﻿using Fargowiltas.Common.Configs;
+﻿using System;
+using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -8,7 +10,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -21,11 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class NatureSporeCloud : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
-        public override void SetStaticDefaults()
-        {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-        }
-        public static int Duration => 80;
+        public static int Duration => 240;
         public override void SetDefaults()
         {
             Projectile.width = 80;
@@ -42,10 +39,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 20;
         }
-        public ref float Target => ref Projectile.ai[1];
         public ref float Timer => ref Projectile.ai[0];
+        public ref float Radius => ref Projectile.ai[1];
         public ref float BuildupMult => ref Projectile.ai[2]; // from 0 to 1
-        public ref float HealCooldown => ref Projectile.localAI[2];
+        public ref float HealCooldown => ref Projectile.localAI[1];
         public override bool? CanDamage() => Projectile.Opacity > 0.2f ? null : false;
         public override bool? CanCutTiles() => false;
         public override bool? CanHitNPC(NPC target)
@@ -56,69 +53,68 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void OnSpawn(IEntitySource source)
         {
+            float mult = 1 + BuildupMult;
             if (BuildupMult > 0)
             {
                 Projectile.position = Projectile.Center;
-                Projectile.scale *= (1 + BuildupMult * 0.5f);
+                Projectile.scale *= 1 + BuildupMult * 0.5f;
                 Projectile.width = (int)(Projectile.width * Projectile.scale);
                 Projectile.height = (int)(Projectile.height * Projectile.scale);
                 Projectile.Center = Projectile.position;
             }
+
+            for (int i = 0; i < 6 * mult; i++)
+            {
+                Color color = Main.rand.NextFromList(Color.OrangeRed, Color.LightBlue, Color.DarkBlue, Color.Crimson);
+                if (Main.rand.NextBool()) color = Color.DarkOliveGreen;
+                Particle bigspark = new BigSparkle(Projectile.Center, Main.rand.NextVector2Circular(4, 4) * (mult), color, Main.rand.NextFloat(0.6f, 1f), Main.rand.Next(40, 80));
+                Particle smallspark = new SmallSparkle(Projectile.Center, Main.rand.NextVector2Circular(2, 2) * (mult), color, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(40, 80), MathHelper.PiOver4);
+                if (i % 2 == 0)
+                    bigspark.Spawn();
+                else smallspark.Spawn();
+            }
+
+            if (!Main.dedServ)
+            {
+                SoundEngine.PlaySound(SoundID.Item65 with { Pitch = -0.5f }, Projectile.Center);
+                if (BuildupMult > 0.3f) SoundEngine.PlaySound(SoundID.Item84 with { Pitch = -0.15f }, Projectile.Center);
+            }
         }
         public override void AI()
         {
-            Timer++;
-            if (HealCooldown > 0)
-                HealCooldown--;
-            float halfDuration = Duration / 2;
-            if (Timer < halfDuration)
-            {
-                Projectile.Opacity = Utils.SmoothStep(0, 1, Timer / halfDuration);
-                Projectile.Opacity = MathF.Pow(Projectile.Opacity, 0.5f);
-            }
+            if (HealCooldown > 0) HealCooldown--;
+            if (Timer++ < 10)
+                Radius = MathHelper.Lerp(Radius, 1.8f, 0.1f);
             else
             {
-                Projectile.Opacity = Utils.SmoothStep(1, 0, (Timer - halfDuration) / halfDuration);
-                Projectile.Opacity = MathF.Pow(Projectile.Opacity, 0.5f);
+                if (Timer < 200)
+                    Radius = MathHelper.Lerp(Radius, 1.2f - (Timer / Duration), 0.02f);
+                else Radius -= 0.02f;
+
+                if (Radius < 0f) Projectile.Kill();
             }
-            bool movement = false;
-            if (Target < 0) // has no target
-            {
-                NPC npc = Projectile.FindTargetWithinRange(450, false);
-                if (npc != null && npc.Alive())
-                {
-                    Target = npc.whoAmI;
-                    Projectile.netUpdate = true;
-                }
-            }
-            else // has target, seek it out
-            {
-                NPC npc = Main.npc[(int)Target];
-                if (npc != null && npc.Alive())
-                {
-                    float modifier = 0.3f;
-                    Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, npc.Center, Projectile.velocity, modifier, modifier);
-                    movement = true;
-                }
-                else
-                    Target = -2;
-            }
-            if (!movement)
-                Projectile.velocity *= 0.94f;
+            Projectile.velocity *= 0.94f;
 
             if (Main.rand.NextBool(6))
             {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SnowSpray, Scale: 0.8f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 0.3f;
+                int mult = (int)Radius + 1;
+                int type = Main.rand.NextFromList(DustID.InfernoFork, DustID.Frost, DustID.MushroomSpray, DustID.CrimsonSpray);
+                if (Main.rand.NextBool()) type = DustID.JungleSpore;
+                Dust dust = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width * mult, Projectile.height * mult), type, Scale: 1.5f);
+                dust.noGravity = true;
+                dust.velocity *= 0.3f;
             }
+        }
 
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
         public override bool PreDraw(ref Color lightColor)
         {
 
             Vector2 auraPos = Projectile.Center;
-            float radius = Projectile.width / 2;
+            float radius = Projectile.width / 2 * Math.Max(Radius, 0);
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.DottedNoise;
@@ -153,16 +149,20 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             target.AddBuff(BuffID.Frostburn2, 120);
             target.AddBuff(BuffID.OnFire3, 120);
 
-            if (Main.LocalPlayer.HasEffect<MoltenEffect>())
+            Player player = Main.player[Projectile.owner];
+            if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
+                return;
+
+            if (player.HasEffect<MoltenEffect>())
             {
-                int moltenDebuff = ModContent.BuffType<Buffs.Souls.MoltenAmplifyBuff>();
+                int moltenDebuff = ModContent.BuffType<MoltenAmplifyBuff>();
                 if (target.FindBuffIndex(moltenDebuff) == -1)
                     target.AddBuff(moltenDebuff, 20);
             }
 
-            if (Main.LocalPlayer.HasEffect<CrimsonEffect>())
+            if (player.HasEffect<CrimsonEffect>())
             {
-                int time = Main.LocalPlayer.FargoSouls().TimeSinceHurt;
+                int time = player.FargoSouls().TimeSinceHurt;
                 float minTime = 60 * 4;
                 if (time > minTime)
                 {
@@ -173,15 +173,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     int heal = naturedmg / 100;
                     if (heal > 0)
                     {
-                        Main.LocalPlayer.FargoSouls().HealPlayer(heal);
+                        player.FargoSouls().HealPlayer(heal);
                         HealCooldown = 20;
                     }
                 }
             }
 
-            if (Main.LocalPlayer.HasEffect<RainUmbrellaEffect>())
+            if (player.HasEffect<RainUmbrellaEffect>())
             {
-                Main.LocalPlayer.FargoSouls().RainDRTimer = 60;
+                player.FargoSouls().RainDRTimer = 60;
             }
         }
     }

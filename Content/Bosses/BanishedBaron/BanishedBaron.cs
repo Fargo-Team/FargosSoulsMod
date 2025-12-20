@@ -1,5 +1,6 @@
 ﻿
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -17,6 +18,7 @@ using Luminance.Core.Graphics;
 using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -36,8 +38,9 @@ using Rectangle = Microsoft.Xna.Framework.Rectangle;
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
     [AutoloadBossHead]
-    public class BanishedBaron : ModNPC
+    public partial class BanishedBaron : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/BanishedBaron", "BanishedBaron");
         Player player => Main.player[NPC.target];
 
         #region Variables
@@ -115,10 +118,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public ref float AI4 => ref NPC.localAI[0];
         private bool droppedSummon = false;
         #endregion
+
         #region Standard
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = 19;
+            Main.npcFrameCount[NPC.type] = 7;
             NPCID.Sets.TrailCacheLength[NPC.type] = 10;
             NPCID.Sets.TrailingMode[NPC.type] = 3;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -137,6 +141,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Rotation = MathHelper.Pi,
                 Position = Vector2.UnitX * 60
             });
+
+            if (!Main.dedServ)
+            {
+                BaronHead = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead", AssetRequestMode.AsyncLoad).Asset;
+                BaronEngine = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines", AssetRequestMode.AsyncLoad).Asset;
+                BaronThrusters = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad).Asset;
+                Willbur = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWillbur", AssetRequestMode.AsyncLoad).Asset;
+                BaronWings = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings", AssetRequestMode.AsyncLoad).Asset;
+            }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
@@ -287,96 +300,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 modifiers.FinalDamage /= 4;
             }
         }
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-
-            Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            Vector2 drawPos = NPC.Center - screenPos;
-            float rot = NPC.rotation + (NPC.direction == 1 ? 0 : MathHelper.Pi);
-            if (NPC.aiStyle != -1 && NPC.ai[0] != 7)
-            {
-                Vector2 dir = NPC.DirectionTo(player.Center);
-                NPC.direction = Math.Sign(dir.X);
-                rot = dir.ToRotation() + (NPC.direction == 1 ? 0 : MathHelper.Pi);
-            }
-
-            int currentFrame = NPC.frame.Y / (bodytexture.Height / Main.npcFrameCount[NPC.type]);
-            SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-
-            for (int i = 0; i < Math.Min(Trail, NPCID.Sets.TrailCacheLength[NPC.type]); i++) //math.min to safeguard against uncached trail
-            {
-                float oldrot = NPC.oldRot[i] + (NPC.direction == 1 ? 0 : MathHelper.Pi);
-                Vector2 value4 = NPC.oldPos[i];
-                int oldFrame = Frame;
-                Rectangle oldRectangle = new(0, oldFrame * bodytexture.Height / Main.npcFrameCount[NPC.type], bodytexture.Width, bodytexture.Height / Main.npcFrameCount[NPC.type]);
-                DrawData oldGlow = new(bodytexture, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(oldRectangle), NPC.GetAlpha(drawColor) * (0.5f / i), oldrot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.Blue).UseSecondaryColor(Color.Black);
-                GameShaders.Misc["LCWingShader"].Apply(oldGlow);
-                oldGlow.Draw(spriteBatch);
-            }
-
-            spriteBatch.Draw(origin: new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), texture: bodytexture, position: drawPos, sourceRectangle: NPC.frame, color: NPC.GetAlpha(drawColor), rotation: rot, scale: NPC.scale, effects: flip, layerDepth: 0f);
-            return false;
-        }
-
-        float AnimationSpeed = 1f;
-        public override void FindFrame(int frameHeight)
-        {
-            //FRAMES OF ANIMATIONS:
-            //P1 Normal fly loop: 0-5 (Anim 0)
-            //P1 Open mouth: 6-7 (Anim 1)
-            //Unused: 8-10
-            //P2 Normal fly loop: 11-16 (Anim 0)
-            //P2 Open mouth: 17-18 (Anim 1)
-
-            double fpf = 60 / (10 * AnimationSpeed); //  60/fps
-            int StartFrame = 0;
-            int EndFrame = 5;
-            switch (Phase)
-            {
-                case 1:
-                    switch (Anim)
-                    {
-                        case 0:
-                            //no change required, default values
-                            break;
-                        case 1:
-                            StartFrame = 6;
-                            EndFrame = 7;
-                            break;
-                    }
-                    break;
-                case 2:
-                    switch (Anim)
-                    {
-                        case 0:
-                            StartFrame = 11;
-                            EndFrame = 16;
-                            break;
-                        case 1:
-                            StartFrame = 17;
-                            EndFrame = 18;
-                            break;
-                    }
-                    break;
-            }
-            NPC.spriteDirection = NPC.direction;
-            if (++NPC.frameCounter >= fpf)
-            {
-                if (++Frame > EndFrame || Frame < StartFrame)
-                {
-                    Frame = StartFrame;
-                }
-                NPC.frameCounter = 0;
-            }
-            NPC.frame.Y = frameHeight * Frame;
-
-            if (Anim == 3) //phase transition
-            {
-                NPC.frame.Y = frameHeight * 9;
-            }
-        }
         public override void OnKill()
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], -1);
@@ -504,7 +427,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void AI()
         {
-            //Main.NewText(NPC.velocity.Length() / 15);
+            NPC.hide = false;
+            NPC.alpha = 0;
+            NPC.rotation = 0;
+            NPC.direction = -1;
+            return;
             if (Phase == 2 && !startedThrusterLoop)
             {
                 startedThrusterLoop = true;

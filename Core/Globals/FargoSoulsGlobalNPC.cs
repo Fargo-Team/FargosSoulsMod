@@ -93,6 +93,7 @@ namespace FargowiltasSouls.Core.Globals
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
+        public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheUniverse;
         public bool Lethargic;
@@ -308,6 +309,9 @@ namespace FargowiltasSouls.Core.Globals
             SuffocationTimer += Suffocation ? 1 : -3;
             if (SuffocationTimer < 0)
                 SuffocationTimer = 0;
+
+            if (SqueakyToyTimer > 0)
+                SqueakyToyTimer--;
 
             if (!npc.friendly && npc.damage > 0
                 && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(WorldSavingSystem.EternityMode && npc.type is NPCID.TheHungry or NPCID.TheHungryII))

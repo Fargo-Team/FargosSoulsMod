@@ -26,6 +26,7 @@ using Mono.Cecil;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -51,6 +52,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
             }
 
@@ -76,6 +82,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
             }
 

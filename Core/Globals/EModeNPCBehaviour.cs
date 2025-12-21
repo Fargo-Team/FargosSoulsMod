@@ -20,10 +20,10 @@ namespace FargowiltasSouls.Core.Globals
 
         public sealed override bool AppliesToEntity(NPC entity, bool lateInstantiation)
         {
-            return lateInstantiation && Matcher.Satisfies(entity.type);
+            return lateInstantiation && Matcher.Satisfies(entity.type); // IF THIS NULL ERRORS, Load has an override without calling Base. Load NEEDS to call Base for the Matcher.
         }
 
-        public override void Load()
+        public override void Load() // If this is overridden, call base.Load() !!!
         {
             Matcher = CreateMatcher();
             base.Load();

@@ -1,3 +1,4 @@
+using Daybreak.Common.Rendering;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -1007,7 +1008,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             ref float handSide = ref npc.ai[0];
 
             NPC otherHand = Main.npc.First(n => n.type == npc.type && n.ai[0] != npc.ai[0] && npc.ai[1] == n.ai[1]);
-            if (otherHand == null || !otherHand.active)
+            if (otherHand == null || !otherHand.active || otherHand.type != npc.type)
             {
                 npc.StrikeInstantKill();
                 return;
@@ -1018,7 +1019,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
             int restDistance = (head.width / 2) + (npc.width / 2) + 30;
-            int rotwaveTime = 70;
+            int rotwaveTime = 84;
             const int extraDistMult = 50;
 
             float restrot = (float)Math.Sin(handSide * ((float)AI_Timer / rotwaveTime) * MathHelper.Pi) * MathHelper.Pi / 3;
@@ -1162,7 +1163,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     headAI.P1Timer = 0;
                 }
                     
-                if (AI_Timer < rotwaveTime * 6f)
+                if (AI_Timer < rotwaveTime * 5f)
                 {
                     if (AI_Timer % rotwaveTime == rotwaveTime - 1 && head.ai[2] + LungeWindup < 800)
                     {
@@ -1474,7 +1475,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (AI_Timer < prepTime + 50)
                     {
                         storedVel *= 0.97f;
-                        if (AI_Timer < prepTime + 40 && AI_Timer % 8 == 0)
+                        int frequency = WorldSavingSystem.MasochistModeReal ? 8 : 16;
+                        if (AI_Timer < prepTime + 40 && AI_Timer % frequency == 0)
                         {
                             float speed = Main.rand.NextFloat(4f, 9f);
                             Vector2 velocity = speed * npc.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.PiOver2 * 0.4f);
@@ -1550,12 +1552,43 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             LoadNPCSprite(recolor, npc.type);
         }
+        public override void Load()
+        {
+            base.Load(); // necessary for Matcher
+            On_Main.DrawNPCDirect += DrawNPCDirect_Detour;
+        }
+        public static void DrawNPCDirect_Detour(On_Main.orig_DrawNPCDirect orig, Main self, SpriteBatch mySpriteBatch, NPC rCurrentNPC, bool behindTiles, Vector2 screenPos)
+        {
+            bool shouldGhost = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
+
+            if (shouldGhost)
+            {
+                bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                var color = resprite ? Color.Red : Color.LightBlue;
+                GameShaders.Misc["QueenSlime"].UseColor(color);
+                GameShaders.Misc["QueenSlime"].UseSecondaryColor(color);
+                GameShaders.Misc["QueenSlime"].Apply();
+            }
+            orig(self, mySpriteBatch, rCurrentNPC, behindTiles, screenPos);
+            if (shouldGhost)
+            {
+                Main.spriteBatch.ResetToDefault();
+            }
+
+        }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             if (npc.dontTakeDamage)
             {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                var color = resprite ? Color.Red : Color.LightBlue;
+                GameShaders.Misc["QueenSlime"].UseColor(color);
+                GameShaders.Misc["QueenSlime"].UseSecondaryColor(color);
+                GameShaders.Misc["QueenSlime"].Apply();
             }
 
             bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;

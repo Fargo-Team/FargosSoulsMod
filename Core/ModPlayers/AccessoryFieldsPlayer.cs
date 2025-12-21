@@ -367,6 +367,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool Smite;
         public bool Anticoagulation;
+        public bool BloodDrinker;
         public bool IvyVenom;
         public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT

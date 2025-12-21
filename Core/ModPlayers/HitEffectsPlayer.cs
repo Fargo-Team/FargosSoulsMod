@@ -656,12 +656,16 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Defenseless)
             {
-                SoundEngine.PlaySound(SoundID.Item27, Player.Center);
+                if (!Main.dedServ)
+                    SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f}, Player.Center);
                 for (int i = 0; i < 30; i++)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.t_SteampunkMetal, 0, 0, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 5f;
+                    //Color c = Main.rand.NextFromList(Color.LightSteelBlue);
+                    int type = Main.rand.NextFromList(DustID.Glass, DustID.Iron, DustID.Lead, DustID.FireflyHit, DustID.PortalBoltTrail);
+                    float scale = 0.7f * Main.rand.NextFloat(1, 1.5f);
+                    int d = Dust.NewDust(Player.position, Player.width, Player.height, type, Scale: scale);
+                    Main.dust[d].noGravity = !Main.rand.NextBool(3);
+                    Main.dust[d].velocity *= Main.rand.NextFloat(2, 5);
                 }
             }
 

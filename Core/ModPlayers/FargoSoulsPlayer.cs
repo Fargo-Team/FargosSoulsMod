@@ -482,6 +482,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             Smite = false;
             Anticoagulation = false;
+            BloodDrinker = false;
             GodEater = false;
             FlamesoftheUniverse = false;
             IvyVenom = false;
@@ -711,6 +712,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             CurrentLifeReduction = newLifeReduction;
                             CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
+
+                            if (!Main.dedServ)
+                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f}, Player.Center);
+                            for (int i = 0; i < 12; i++)
+                            {
+                                int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
+                                Main.dust[d].velocity *= 2f;
+                            }
                         }
                     }
                     else //after maul wears off, real max life gradually recovers to normal value
@@ -719,6 +728,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                         if (MaxLifeReduction > CurrentLifeReduction)
                             MaxLifeReduction = CurrentLifeReduction;
                         CombatText.NewText(Player.Hitbox, Color.DarkGreen, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeUp"));
+
+                        if (!Main.dedServ)
+                            SoundEngine.PlaySound(SoundID.NPCDeath9 with { Pitch = 0.2f, PitchVariance = 0.4f }, Player.Center);
+                        for (int i = 0; i < 12; i++)
+                        {
+                            Dust d = Dust.NewDustDirect(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Alpha: 150, Scale: 2f);
+                            d.noGravity = true;
+                            d.position += Main.rand.NextVector2Square(-40, 41);
+                            d.velocity = (Player.Center + Player.velocity - d.position) * 0.1f;
+                        }
                     }
                 }
             }
@@ -906,6 +925,28 @@ namespace FargowiltasSouls.Core.ModPlayers
                 fullBright = true;
             }
 
+            if (Midas)
+            {
+                r *= 0.85f;
+                b *= 0.3f;
+            }
+
+            if (Oiled)
+            {
+                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 2, DustID.TintableDust, Alpha: 175, newColor: new(0, 0, 0, 250), Scale: 1.4f);
+                    if (Main.rand.NextBool())
+                        d.alpha += Main.rand.NextBool() ? 50 : 25;
+                    d.velocity *= 0.2f;
+                    d.velocity.Y += 0.2f;
+                    d.customData = Player;
+                }
+                r *= 0.4f;
+                g *= 0.4f;
+                b *= 0.4f;
+            }
+
             if (Rotting)
             {
                 if (drawInfo.shadow == 0f && Main.rand.NextBool(2))
@@ -931,18 +972,18 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (Anticoagulation)
+            if (Anticoagulation || BloodDrinker)
             {
-                if (drawInfo.shadow == 0f)
+                if (drawInfo.shadow == 0f && (!BloodDrinker || Main.rand.NextBool(3)))
                 {
                     int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
                     Main.dust[d].noGravity = true;
                     Main.dust[d].velocity *= 0.5f;
                     Main.dust[d].velocity.Y -= 5;
                     Main.dust[d].fadeIn = 2f;
+                    drawInfo.DustCache.Add(d);
                 }
                 Lighting.AddLight(Player.position, TorchID.Crimson);
-                fullBright = true;
             }
 
             if (Hexed)
@@ -957,17 +998,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
                 fullBright = true;
-            }
-
-            if (CurrentLifeReduction > 0) //oceanic maul
-            {
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
-                {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].scale += 1f;
-                    drawInfo.DustCache.Add(d);
-                }
             }
 
             if (IvyVenom)

@@ -431,6 +431,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.alpha = 0;
             NPC.rotation = 0;
             NPC.direction = -1;
+            //NPC.rotation = 30;
+            //Phase = 2;
             return;
             if (Phase == 2 && !startedThrusterLoop)
             {

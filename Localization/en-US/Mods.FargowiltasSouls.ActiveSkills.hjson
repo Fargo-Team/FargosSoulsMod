@@ -55,6 +55,7 @@ ParryEffect: {
 		'''
 		Hold to guard, increasing defense by 20
 		Guard shortly before being hit to parry, nullifying damage taken
+		Parry cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		'''
 }

@@ -81,6 +81,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int CopperProcCD;
         public bool GuardRaised;
         public int ParryDebuffImmuneTime;
+        public int ShieldCooldownMax;
         public int ObsidianCD;
         public bool LavaWet;
         public float TinCritMax = 25;

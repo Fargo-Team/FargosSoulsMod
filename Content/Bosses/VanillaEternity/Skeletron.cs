@@ -184,6 +184,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Phase = 3;
                 // enter grow arms state
                 P1State = (int)State.RegrowArms;
+                VelocityOverride = Vector2.Zero;
                 NPC.netUpdate = true;
             }
 

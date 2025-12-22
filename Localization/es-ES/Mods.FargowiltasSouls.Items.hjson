@@ -552,8 +552,8 @@ SilverEnchant: {
 	// DisplayName: Silver Enchantment
 	/* Tooltip:
 		'''
-		Parry negates up to 100 damage
 		Perfectly timing a parry briefly increases your damage by 100%
+		Reduces shield guard cooldown
 		'Reflection'
 		''' */
 }
@@ -881,7 +881,6 @@ TerraForce: {
 	/* Tooltip:
 		'''
 		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] Critical strikes sometimes fire a lightning bolt that explodes on hit and inflicts a stronger Lead Poisoning
-		[i:FargowiltasSouls/SilverEnchant] Parry negates up to 200 damage
 		[i:FargowiltasSouls/TinEnchant] Successful parries instantly increase critical strike chance by 25%, resetting when you take damage
 		[i:FargowiltasSouls/LeadEnchant] You take 60% less damage over time from debuffs
 		[i:FargowiltasSouls/TungstenEnchant] Increases melee weapon size by 50% and whip range by 20%
@@ -1419,7 +1418,7 @@ PumpkingsCape: {
 		'''
 		Increases critical strike chance by 10%
 		Massively increases life regeneration while guarding
-		Parry negates up to 200 damage and steals life based on the blocked damage
+		Steals life based on the blocked damage
 		'Somehow, it's the right size'
 		''' */
 }

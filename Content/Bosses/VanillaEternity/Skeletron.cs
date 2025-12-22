@@ -49,6 +49,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool HasSaidEndure;
         public bool FirstCycle;
 
+        bool Skipped = false;
+
         public int SpawnGrace;
         public Vector2 VelocityOverride;
         public override void SetDefaults(NPC npc)
@@ -190,16 +192,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 noArms = true;
             }
 
-            if (!noArms || Phase == 3) // phase 1 and 3
-            {
-                return ArmsPhaseAI();
-            }
-
             if (Phase > 1)
             {
                 var metaball = ModContent.GetInstance<SkeletronMetaball>();
                 Vector2 metaPos = NPC.Center + Main.rand.NextVector2Circular(NPC.width / 3f, NPC.width / 3f);
                 metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + NPC.velocity * 0.65f, NPC.width * 0.65f);
+            }
+
+            if (!noArms || Phase == 3) // phase 1 and 3
+            {
+                return ArmsPhaseAI();
             }
 
 
@@ -332,9 +334,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (!WorldSavingSystem.MasochistModeReal)
                             BabyGuardianTimer += 60;
 
-                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                        if (!Skipped)
+                        {
+                            Skipped = true;
+                        }
+                        else
+                        {
+                            SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
 
-                        BigHeartFan(npc);
+                            BigHeartFan(npc);
+                        }
                     }
                 }
             }
@@ -443,6 +452,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         void BigHeartFan(NPC npc)
         {
+                
             float lerper = WorldSavingSystem.MasochistModeReal ? 0.8f : 0.6f;
             if (Phase == 3)
                 lerper = WorldSavingSystem.MasochistModeReal ? 0.6f : 0.4f;
@@ -814,7 +824,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (P1Timer > prepTime)
             {
-                NPC.velocity *= 0.96f;
+                NPC.velocity *= 0.935f;
                 if (P1Timer > prepTime + endlagTime)
                     P1Reset();
             }
@@ -827,7 +837,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             // 
             float slowdownTime = 40;
-            float idleTime = 120;
+            float idleTime = 90;
             float endlagTime = 40;
 
             float offsetDist = 350;

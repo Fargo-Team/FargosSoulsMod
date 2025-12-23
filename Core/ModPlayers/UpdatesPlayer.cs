@@ -653,6 +653,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
 
+            if (PearlwoodCritDuration > 0 && !Player.HasEffect<PearlwoodEffect>())
+                PearlwoodCritDuration = 0;
+
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
 

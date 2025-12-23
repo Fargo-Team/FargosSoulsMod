@@ -18,18 +18,18 @@ namespace FargowiltasSouls.Content.Buffs.Boss
         public override void Update(Player player, ref int buffIndex)
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            player.poisoned = true;
-            player.venom = true;
-            player.ichor = true;
-            player.onFire2 = true;
-            player.electrified = true;
-            fargoPlayer.OceanicMaul = true;
-            fargoPlayer.CurseoftheMoon = true;
-            fargoPlayer.Rotting = true;
-            fargoPlayer.noDodge = true;
-            fargoPlayer.MutantPresence = true;
+            //player.poisoned = true;
+            //player.venom = true;
+            //player.ichor = true;
+            //player.onFire2 = true;
+            //player.electrified = true;
+            //fargoPlayer.OceanicMaul = true;
+            //fargoPlayer.CurseoftheMoon = true;
+            //fargoPlayer.Rotting = true;
+            //fargoPlayer.noDodge = true;
+            //fargoPlayer.MutantPresence = true;
             fargoPlayer.MutantFang = true;
-            player.moonLeech = true;
+            //player.moonLeech = true;
         }
     }
 }

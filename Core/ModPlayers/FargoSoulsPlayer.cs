@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -699,8 +700,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
                     {
-                        if (MutantFang) //update faster
-                            LifeReductionUpdateTimer = threshold - 10;
+                        //if (MutantFang) //update faster
+                            //LifeReductionUpdateTimer = threshold - 10;
 
                         int newLifeReduction = CurrentLifeReduction + 5;
                         if (newLifeReduction > MaxLifeReduction)
@@ -1084,23 +1085,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                 fullBright = true;
             }
 
-            if (CurseoftheMoon)
+            if (CurseoftheMoon || MutantFang)
             {
-                if (Main.rand.NextBool(5))
+                if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
                 {
-                    int d = Dust.NewDust(Player.Center, 0, 0, DustID.Vortex, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 3f;
-                    drawInfo.DustCache.Add(d);
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, MutantFang ? ModContent.DustType<MutantFangDust>() : ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
+                    float scale = Main.rand.NextFloat(1, 2);
+                    d.customData = Player;
+                    d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
+                    d.position = Player.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
+                    d.scale = scale;
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
-                if (Main.rand.NextBool(5))
-                {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Vortex, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
-                    drawInfo.DustCache.Add(d);
-                }
+
+                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.5f);
+                e.rotation = -MathHelper.PiOver4;
+                e.noGravity = true;
+                e.velocity *= 0;
+                e.customData = Player;
+                drawInfo.DustCache.Add(e.dustIndex);
+
+                Lighting.AddLight(Player.Center, TorchID.UltraBright);
             }
 
             if (DeathMarked)

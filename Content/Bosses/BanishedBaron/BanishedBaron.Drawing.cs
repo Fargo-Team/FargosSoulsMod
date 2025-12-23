@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 oldGlow.Draw(spriteBatch);
             }*/
 
-            Vector2 EnginePos = bodyPos - (new Vector2(29, 0) * NPC.direction) - new Vector2(0, 24);
+            Vector2 EnginePos = bodyPos - (new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
 
             ThrustersFrame = new(0, 0, 78, 70);
             Vector2 ThrustersPos = EnginePos - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 layerDepth: 0f);
 
             WingFrame = new(0, 0, 82, 64);
-            Vector2 WingPos = bodyPos - (new Vector2(60, 0) * NPC.direction) + new Vector2(0, 21);
+            Vector2 WingPos = bodyPos - (new Vector2(60, 0) * NPC.direction) + new Vector2(0, 23);
 
             //Wings
             spriteBatch.Draw(
@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 layerDepth: 0f);
              
             HeadFrame = new(0, 0, 68, 112);
-            Vector2 HeadPos = bodyPos + (new Vector2(26, 0) * NPC.direction) - new Vector2(0, -7);
+            Vector2 HeadPos = bodyPos + (new Vector2(27, 0) * NPC.direction) - new Vector2(0, -7);
 
             //Head
             spriteBatch.Draw(

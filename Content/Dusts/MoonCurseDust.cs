@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.Dusts
     internal class MoonCurseDust : ModDust
     {
         public override string Texture => null;
+        public virtual int Speed => 1;
         public override void OnSpawn(Dust dust)
         {
             dust.noGravity = true;
@@ -22,14 +23,14 @@ namespace FargowiltasSouls.Content.Dusts
             //dusts dont have fields so fadein acts as the rotation
             if (dust.customData != null && dust.customData is Player p)
             {
-                Vector2 headpos = p.EyePosition() + (Vector2.UnitY * 3);
+                Vector2 headpos = p.Top + (Vector2.UnitY * 10);
                 Vector2 orbit = headpos + (60 * Vector2.UnitX.RotatedBy(dust.fadeIn));
                 if (dust.scale < 1f)
                 {
                     orbit = headpos;
-                    dust.scale -= 0.02f;
+                    dust.scale -= 0.02f * Speed;
                 }
-                dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, orbit, dust.velocity, 0.3f, 0.3f);
+                dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, orbit, dust.velocity, 0.3f*Speed, 0.3f*Speed);
                 dust.position += dust.velocity + p.position - p.oldPosition;
             }
 
@@ -37,11 +38,11 @@ namespace FargowiltasSouls.Content.Dusts
                 dust.alpha -= 5;
             dust.rotation += dust.velocity.ToRotation();
 
-            dust.fadeIn += MathHelper.Pi / 60;
+            dust.fadeIn += MathHelper.Pi / (60 / Speed);
             if (dust.fadeIn > MathHelper.TwoPi)
                 dust.fadeIn = 0;
 
-            dust.scale -= 0.005f;
+            dust.scale -= 0.005f * Speed;
             if (dust.scale < 0.1f)
                 dust.active = false;
             Lighting.AddLight((int)(dust.position.X / 16f), (int)(dust.position.Y / 16f), 12, dust.scale * 0.6f);
@@ -58,7 +59,6 @@ namespace FargowiltasSouls.Content.Dusts
 
             Color drawColor = Lighting.GetColor((int)(dust.position.X + 4) / 16, (int)(dust.position.Y + 4) / 16);
             drawColor = dust.GetAlpha(drawColor);
-            //Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int i = 0; i < trailLength; i++)
             {
                 Vector2 trailPosition = dust.position - dust.velocity * i;
@@ -67,5 +67,12 @@ namespace FargowiltasSouls.Content.Dusts
             }
             return base.PreDraw(dust);
         }
+    }
+
+    internal class MutantFangDust : MoonCurseDust
+    {
+        //i assume making a dust check if mutant is alive or if the player has a debuff constantly is a bad idea
+        //so its just a different dust
+        public override int Speed => (int)1.8;
     }
 }

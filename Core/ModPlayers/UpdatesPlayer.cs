@@ -512,6 +512,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (CurseoftheMoon)
                 DamageOverTime(10);
 
+            if (MutantFang)
+                DamageOverTime(100, true);
+
             if (MutantPresence)
             {
                 //if (Player.lifeRegen > 5)
@@ -900,6 +903,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance -= 0.1f;
                 AttackSpeed -= 0.1f;
                 Player.GetDamage(DamageClass.Generic) -= 0.1f;
+            }
+
+            if (MutantFang)
+            {
+                Player.moveSpeed *= 0.9f;
+                Player.statDefense -= 10;
+                Player.endurance -= 0.3f;
+                AttackSpeed -= 0.1f;
             }
 
             ManageLifeReduction();

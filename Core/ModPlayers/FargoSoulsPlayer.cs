@@ -700,8 +700,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
                     {
-                        if (MutantFang) //update faster
-                            LifeReductionUpdateTimer = threshold - 10;
+                        //if (MutantFang) //update faster
+                            //LifeReductionUpdateTimer = threshold - 10;
 
                         int newLifeReduction = CurrentLifeReduction + 5;
                         if (newLifeReduction > MaxLifeReduction)
@@ -1087,9 +1087,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (CurseoftheMoon || MutantFang)
             {
-                if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(6)) || Player.miscCounter % 50 == 40)
+                if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
                 {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, MutantFang ? ModContent.DustType<MutantFangDust>() : ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
                     float scale = Main.rand.NextFloat(1, 2);
                     d.customData = Player;
                     d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
@@ -1104,6 +1104,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 e.velocity *= 0;
                 e.customData = Player;
                 drawInfo.DustCache.Add(e.dustIndex);
+
+                Lighting.AddLight(Player.Center, TorchID.UltraBright);
             }
 
             if (DeathMarked)

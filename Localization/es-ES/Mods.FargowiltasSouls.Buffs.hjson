@@ -159,12 +159,12 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	// DisplayName: Abominable Cooldown
+	// DisplayName: Styxian Cooldown
 	// Description: Cannot endure another attack yet
 }
 
 AbomRebirthBuff: {
-	// DisplayName: Abominable Rebirth
+	// DisplayName: Anastasis
 	// Description: You cannot die unless struck
 }
 

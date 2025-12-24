@@ -1174,13 +1174,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void MeleeEffects(Item item, Rectangle hitbox)
         {
-            if (Player.FargoSouls().Hexed && Player.FargoSouls().HexedInflictor != -1 && !item.noMelee && !item.noUseGraphic && Main.rand.NextBool(3))
+            if (!item.noMelee && !item.noUseGraphic)
             {
-                Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
-                Dust d = Dust.NewDustDirect(new Vector2(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, DustID.HealingPlus, newColor: c, Alpha: 200);
-                d.velocity.X /= 2f;
-                d.noGravity = true;
-                d.position.Y += 4f;
+                FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height);
             }
         }
 

@@ -10,6 +10,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -365,19 +366,14 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (LeadPoison)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(30))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Lead, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 1f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
+                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Lead, Alpha: 120, Scale: 0.2f);
+                    dust.noGravity = true;
+                    dust.fadeIn = 1.5f;
                 }
+                drawColor.R = (byte)(drawColor.R * 0.6f);
+                drawColor.G = (byte)(drawColor.G * 0.75f);
             }
 
             if (Rotting)
@@ -393,19 +389,50 @@ namespace FargowiltasSouls.Core.Globals
 
             if (OriPoison)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(3))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.PinkTorch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 1f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ModContent.DustType<OrichalcumPoisonDust>(), Alpha: 255, Scale: Main.rand.NextFloat(1.2f, 1.8f));
+                    d.velocity.Y -= 2.8f;
+                    d.fadeIn = Main.rand.Next(50);
                 }
+                drawColor = Color.Lerp(Color.White, Color.Magenta, 0.4f);
+            }
+
+            if (EarthPoison)
+            {
+                Color cobalt = new(61, 164, 196);
+                Color mythril = new(157, 210, 144);
+                Color adam = new(221, 85, 125);
+                Color pallad = new(245, 172, 40);
+                Color orichal = new(235, 50, 145);
+                Color titanium = new(130, 140, 136);
+                if (Main.rand.NextBool(10) && !Main.gamePaused)
+                {
+                    Color co = Main.rand.NextFromList(cobalt, mythril, adam, pallad, orichal, titanium);
+                    co = Color.Lerp(Color.Black, co, 0.5f);
+                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), co, 0.6f, 40, true, co);
+                    p.Rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                    p.Opacity = 0.5f;
+                    p.Spawn();
+                }
+
+                //color that lerps between enchantment colors idk
+                float decider = Main.mouseTextColor - 190;
+                Color c = new();
+                if (decider <= 10)
+                    c = Color.Lerp(cobalt, mythril, decider / 10f);
+                else if (decider <= 20)
+                    c = Color.Lerp(mythril, adam, (decider - 10) / 10f);
+                else if (decider <= 30)
+                    c = Color.Lerp(adam, pallad, (decider - 20) / 10f);
+                else if (decider <= 40)
+                    c = Color.Lerp(pallad, orichal, (decider - 30) / 10f);
+                else if (decider <= 50)
+                    c = Color.Lerp(orichal, titanium, (decider - 40) / 10f);
+                else c = Color.Lerp(titanium, cobalt, (decider - 50) / 10f);
+
+                drawColor = Color.Lerp(Color.White, c, 0.5f);
+                Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, c.R/255f, c.G/255f, c.B/255f);
             }
 
             if (IvyVenom)
@@ -495,25 +522,6 @@ namespace FargowiltasSouls.Core.Globals
 
             if (Suffocation)
                 drawColor = Colors.RarityPurple;
-
-            //            if (Villain)
-            //            {
-            //                if (Main.rand.Next(4) < 3)
-            //                {
-            //                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.AncientLight, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-            //                    Main.dust[dust].noGravity = true;
-            //                    Main.dust[dust].velocity *= 1.8f;
-            //                    Dust expr_1CCF_cp_0 = Main.dust[dust];
-            //                    expr_1CCF_cp_0.velocity.Y = expr_1CCF_cp_0.velocity.Y - 0.5f;
-            //                    if (Main.rand.NextBool(4))
-            //                    {
-            //                        Main.dust[dust].noGravity = false;
-            //                        Main.dust[dust].scale *= 0.5f;
-            //                    }
-            //                }
-
-            //                Lighting.AddLight((int)(npc.position.X / 16f), (int)(npc.position.Y / 16f + 1f), 1f, 0.3f, 0.1f);
-            //            }
 
             if (Electrified)
             {

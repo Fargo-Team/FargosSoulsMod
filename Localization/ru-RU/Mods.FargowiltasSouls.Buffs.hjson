@@ -148,9 +148,9 @@ MutantPresenceBuff: {
 	Description: Получаемое здоровье и радиус грэйза снижены, некоторые переключаемые эффекты выключены
 }
 
-BlackInfernoBuff: {
-	DisplayName: Тёмное инферно
-	Description: Mods.FargowiltasSouls.BuffDescription.BlackInfernoBuff
+SoulBurnBuff: {
+	// DisplayName: Soul Burn
+	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {

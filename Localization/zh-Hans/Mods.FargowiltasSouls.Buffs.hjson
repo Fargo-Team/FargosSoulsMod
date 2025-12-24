@@ -148,9 +148,9 @@ MutantPresenceBuff: {
 	Description: 减少防御力、伤害减免和生命恢复速度，减小擦弹范围，关闭部分饰品效果
 }
 
-BlackInfernoBuff: {
-	// DisplayName: Black Inferno
-	// Description: Mods.FargowiltasSouls.BuffDescription.BlackInfernoBuff
+SoulBurnBuff: {
+	// DisplayName: Soul Burn
+	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {

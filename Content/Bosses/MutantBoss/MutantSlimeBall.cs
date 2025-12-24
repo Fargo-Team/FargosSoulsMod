@@ -78,12 +78,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 case <= 17: color = Color.Red; break;
             }
 
-            for (int i = 0; i < 20; i++)
+            if (!Projectile.hostile)
             {
-                int num469 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.TintableDust, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 150, color, 2f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
+                for (int i = 0; i < 20; i++)
+                {
+                    int num469 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.TintableDust, -Projectile.velocity.X * 0.2f,
+                        -Projectile.velocity.Y * 0.2f, 150, color, 2f);
+                    Main.dust[num469].noGravity = true;
+                    Main.dust[num469].velocity *= 2f;
+                }
             }
         }
 

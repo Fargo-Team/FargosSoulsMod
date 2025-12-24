@@ -6,6 +6,7 @@ using System.Reflection;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
@@ -76,8 +77,8 @@ namespace FargowiltasSouls.Core.Globals
         public bool Needled;
         public bool SolarFlare;
         public bool TimeFrozen;
-        public bool BlackInferno;
-        public bool HellFireMarked;
+        public bool SoulBurn;
+        public bool SoulBurnMarked;
         // public bool Corrupted;
         // public bool CorruptedForce;
         public bool Electrified;
@@ -152,8 +153,8 @@ namespace FargowiltasSouls.Core.Globals
             LeadPoison = false;
             LeadPoisonSpread = false;
             SolarFlare = false;
-            BlackInferno = false;
-            HellFireMarked = false;
+            SoulBurn = false;
+            SoulBurnMarked = false;
             // Corrupted = false;
             // CorruptedForce = false;
             OriPoison = false;
@@ -473,42 +474,30 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (BlackInferno)
+            if (SoulBurn)
             {
                 if (Main.rand.Next(4) < 3)
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.SolarFlare, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.DungeonSpirit, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, Scale: 1.4f);
+                    d.noGravity = true;
+                    d.velocity.Y -= 2f;
+                    if (SoulBurnMarked)
                     {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
+                        d.scale *= 1.5f;
+                        d.velocity.Y *= 2f;
                     }
                 }
             }
 
-            if (HellFireMarked)
+            if (SoulBurnMarked)
             {
-                if (Main.rand.NextBool(3))
+                if (Main.rand.NextBool(3) && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.SolarFlare, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, Scale: 4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-
-                    d.velocity *= 3;
+                    var metaball = ModContent.GetInstance<HellZoneMetaball>();
+                    Vector2 metaPos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
+                    metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(0.1f, 0.1f) * (SoulBurn ? 30 : 1), 50);
                 }
+                Lighting.AddLight(npc.Center, TorchID.Ice);
             }
 
             if (SBleed)
@@ -790,12 +779,12 @@ namespace FargowiltasSouls.Core.Globals
             }
 
             //100 dps
-            if (BlackInferno)
+            if (SoulBurn)
             {
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;
 
-                int hellfireMarkedMultiplier = HellFireMarked ? 10 : 1;
+                int hellfireMarkedMultiplier = SoulBurnMarked ? 10 : 1;
 
                 npc.lifeRegen -= 200 * hellfireMarkedMultiplier;
 

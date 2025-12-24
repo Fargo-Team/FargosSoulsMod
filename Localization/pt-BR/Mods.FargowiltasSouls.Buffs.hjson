@@ -148,9 +148,9 @@ MutantPresenceBuff: {
 	// Description: Reduces healing received and graze radius, disables certain accessory effects
 }
 
-BlackInfernoBuff: {
-	// DisplayName: Black Inferno
-	// Description: Mods.FargowiltasSouls.BuffDescription.BlackInfernoBuff
+SoulBurnBuff: {
+	// DisplayName: Soul Burn
+	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {

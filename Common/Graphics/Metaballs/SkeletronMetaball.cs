@@ -16,11 +16,14 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override bool ShouldRender => ActiveParticleCount >= 1;
 
-        public override Color EdgeColor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? Color.DarkRed : Color.LightBlue;
+        public virtual bool HellZone => false;
+        public bool Recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode && !HellZone;
+
+        public override Color EdgeColor => Recolor ? Color.DarkRed : Color.MidnightBlue;
 
         public override Func<Texture2D>[] LayerTextures =>
         [
-        () => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CoffinSoulPixel").Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LightBluePixel").Value
+        () => Recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CoffinSoulPixel").Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LightBluePixel").Value
         ];
 
         public override bool LayerIsFixedToScreen(int layerIndex) => true;
@@ -33,9 +36,9 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             base.Load();
         }
 
-        private static void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
+        private void DrawMetaballs(On_Main.orig_DrawNPCs orig, Main self, bool behindTiles)
         {
-            var metaball = ModContent.GetInstance<SkeletronMetaball>();
+            var metaball = HellZone ? ModContent.GetInstance<HellZoneMetaball>() : ModContent.GetInstance<SkeletronMetaball>();
             if (metaball.ShouldRender)
             {
                 Main.spriteBatch.End();
@@ -52,5 +55,10 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
             particle.Velocity.Y -= 0.25f;
             particle.Size *= 0.89f;
         }
+    }
+
+    public class HellZoneMetaball : SkeletronMetaball
+    {
+        public override bool HellZone => true;
     }
 }

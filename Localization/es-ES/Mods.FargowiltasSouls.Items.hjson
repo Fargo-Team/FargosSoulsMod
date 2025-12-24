@@ -2939,9 +2939,9 @@ HellZone: {
 		'''
 		Uses bones for ammo
 		80% chance to not consume ammo
-		Left click attack inflicts Black Inferno
+		Left click attack inflicts Soul Burn
 		Right click to fire a skull that marks enemies
-		Marked enemies take 5x damage over time from Black Inferno
+		Marked enemies take 5x damage over time from Soul Burn
 		'The reward for a mighty rematch...'
 		''' */
 }

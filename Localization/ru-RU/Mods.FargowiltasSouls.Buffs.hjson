@@ -159,12 +159,12 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	DisplayName: Отвратительная перезарядка
+	DisplayName: Перезарядка Стикс
 	Description: Вы пока не можете выдержать ещё одну атаку
 }
 
 AbomRebirthBuff: {
-	DisplayName: Отвратительное перерождение
+	DisplayName: Возрождение
 	Description: Вы не можете умереть не от прямых атак
 }
 

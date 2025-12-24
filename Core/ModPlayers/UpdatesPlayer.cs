@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             ConcentratedRainbowMatterTryAutoHeal();
 
             //vanilla slanted eyes visual when under a debuff, theres a better way to do this but this works
-            if (Rotting || IvyVenom)
+            if (Rotting || IvyVenom || GodEater)
             {
                 if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
                     Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;

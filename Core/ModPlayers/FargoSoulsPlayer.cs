@@ -1053,18 +1053,19 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (GodEater)
             {
-                if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
+                if (Player.miscCounter % 2 == 0 && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width + 4, Player.height + 4, DustID.GemAmethyst, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 3f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.2f;
-                    Main.dust[dust].velocity.Y -= 0.15f;
-                    drawInfo.DustCache.Add(dust);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + (Player.position - Player.oldPosition);
+                    Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
+                    new ElectricSpark(pos, -pos.DirectionTo(Player.Center) * Main.rand.NextFloat(5, 10) + (Player.position - Player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
+
+                    new SparkParticle(pos, Vector2.UnitY * Main.rand.NextFloat(-2, 2), c, 1f, 30, true, c).Spawn();
                 }
                 r *= 0.15f;
                 g *= 0.03f;
                 b *= 0.09f;
                 fullBright = true;
+                Lighting.AddLight(Player.Center, TorchID.Purple);
             }
 
             if (FlamesoftheUniverse)
@@ -1098,7 +1099,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
 
-                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.5f);
+                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.7f);
                 e.rotation = -MathHelper.PiOver4;
                 e.noGravity = true;
                 e.velocity *= 0;
@@ -1146,11 +1147,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Supercharged)
             {
+                drawInfo.drawPlayer.electrified = true; //sprite visual
                 if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
                     Vector2 dir = Main.rand.NextVector2Circular(20, 15);
-                    Particle p = new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
-                    p.Spawn();
+                    new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true).Spawn();
                 }
             }
 
@@ -1166,7 +1167,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
                     float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
                     Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
-                    p.Velocity.X += Main.windSpeedCurrent * 10;
+                    if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+                        p.Velocity.X += Main.windSpeedCurrent * 5;
                     p.Spawn();
                 }
             }

@@ -21,9 +21,9 @@ namespace FargowiltasSouls.Content.Dusts
         public override bool Update(Dust dust)
         {
             //dusts dont have fields so fadein acts as the rotation
-            if (dust.customData != null && dust.customData is Player p)
+            if (dust.customData != null && dust.customData is Entity p)
             {
-                Vector2 headpos = p.Top + (Vector2.UnitY * 10);
+                Vector2 headpos = p is Player ? p.Top + (Vector2.UnitY * 10) : p.Center;
                 Vector2 orbit = headpos + (60 * Vector2.UnitX.RotatedBy(dust.fadeIn));
                 if (dust.scale < 1f)
                 {

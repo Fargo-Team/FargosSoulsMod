@@ -69,7 +69,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool OriPoison;
         public bool EarthPoison;
         public int EarthDoTValue; //value to base Earth Poison DoT on.
-        public bool SBleed;
         //        public bool Shock;
         public bool Rotting;
         public bool LeadPoison;
@@ -147,7 +146,6 @@ namespace FargowiltasSouls.Core.Globals
         {
             BrokenArmor = false;
             TimeFrozen = false;
-            SBleed = false;
             // Shock = false;
             Rotting = false;
             LeadPoison = false;
@@ -413,7 +411,6 @@ namespace FargowiltasSouls.Core.Globals
                     co = Color.Lerp(Color.Black, co, 0.5f);
                     Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), co, 0.6f, 40, true, co);
                     p.Rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-                    p.Opacity = 0.5f;
                     p.Spawn();
                 }
 
@@ -500,39 +497,17 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.Center, TorchID.Ice);
             }
 
-            if (SBleed)
-            {
-                if (Main.rand.Next(4) < 3)
-                {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Blood, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-                }
-            }
-
             if (Suffocation)
                 drawColor = Colors.RarityPurple;
 
             if (Electrified)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(3))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    if (Main.rand.NextBool(3))
-                    {
-                        Main.dust[dust].noGravity = false;
-                        Main.dust[dust].scale *= 0.5f;
-                    }
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Electric, Alpha: 100, Scale: 0.5f);
+                    d.velocity *= 1.6f;
+                    d.velocity.Y -= 1f;
+                    d.position = Vector2.Lerp(d.position, npc.Center, 0.5f);
                 }
 
                 Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, 0.3f, 0.8f, 1.1f);
@@ -545,42 +520,33 @@ namespace FargowiltasSouls.Core.Globals
                 drawColor.B = (byte)(drawColor.B * 0.7f);
             }
 
-            if (CurseoftheMoon)
+            if (CurseoftheMoon || Sadism)
             {
-                int d = Dust.NewDust(npc.Center, 0, 0, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].scale += 0.5f;
-
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(30))
                 {
-                    d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ModContent.DustType<MutantFangDust>(), Alpha: 255, Scale: 3f);
+                    float scale = Main.rand.NextFloat(1, 2);
+                    d.customData = npc;
+                    d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
+                    d.position = npc.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
+                    d.scale = scale;
                 }
-            }
 
-            if (Sadism)
-            {
-                if (Main.rand.NextBool(7))
-                {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.UltraBrightTorch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, Color.White, 4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 2f;
-                }
+                Lighting.AddLight(npc.Center, TorchID.UltraBright);
             }
 
             if (GodEater)
             {
-                if (Main.rand.NextBool(7))
+                //this is eternal armor themed instead of normal god eater visuals
+                if (Main.rand.NextBool(3) && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(npc.position - new Vector2(2f, 2f), npc.width + 4, npc.height + 4, DustID.GemAmethyst, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, Color.White, 4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.2f;
-                    Main.dust[dust].velocity.Y -= 0.15f;
+                    Color c = Color.Lerp(Color.HotPink, new(51, 255, 191), Main.rand.NextFloat());
+                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Vector2.Zero, c, Main.rand.NextFloat(0.5f, 0.9f), Main.rand.Next(30, 50), true, c);
+                    p.Rotation = Main.rand.NextBool() ? MathHelper.PiOver2 : 0;
+                    p.Velocity.Y -= Main.rand.NextFloat(1, 3);
+                    p.Spawn();
                 }
-                Lighting.AddLight(npc.position, 0.15f, 0.03f, 0.09f);
+                Lighting.AddLight(npc.Center, TorchID.Rainbow);
             }
 
             if (Chilled)

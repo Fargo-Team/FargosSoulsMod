@@ -1176,7 +1176,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (!item.noMelee && !item.noUseGraphic)
             {
-                FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height);
+                FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
             }
         }
 

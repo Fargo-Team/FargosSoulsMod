@@ -437,21 +437,30 @@ namespace FargowiltasSouls.Core.Globals
 
             if (IvyVenom)
             {
-                drawColor = Color.Lerp(Color.White, Color.DarkOliveGreen, 0.5f);
-                int dust = 157;
-                int frequency = 4;
-                if (IvyVenomTime >= 420)
-                {
-                    dust = 107;
-                    frequency = 2;
-                }
+                int type = IvyVenomTime >= 420 ? DustID.JungleSpore : DustID.DryadsWard;
+                int frequency = IvyVenomTime >= 420 ? 4 : 8;
+                if (MagicalCurse) 
+                    frequency /= 2;
+
                 if (Main.rand.NextBool(frequency))
                 {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, dust);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 1f/frequency;
-                    Main.dust[d].scale = 4f/frequency;
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, type, Alpha: 100);
+                    d.noGravity = true;
+                    d.fadeIn = 1.5f;
+                    d.velocity *= 1f / frequency;
+                    d.scale = 4f / frequency;
+
+                    if (Main.rand.NextBool(3) && !Main.dedServ)
+                    {
+                        Gore l = Gore.NewGoreDirect(npc.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(npc.Hitbox), -npc.velocity, GoreID.TreeLeaf_Jungle);
+                        l.timeLeft = 1;
+                        l.alpha = 50;
+                        l.scale = 0.8f;
+                    }
                 }
+
+                drawColor.R = (byte)(drawColor.R * 0.7f);
+                drawColor.B = (byte)(drawColor.B * 0.9f);
             }
             if (Sublimation)
             {

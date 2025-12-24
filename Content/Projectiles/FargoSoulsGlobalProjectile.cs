@@ -269,7 +269,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.velocity *= scale;
         }
 
-        public static void FlaskLikeVisuals(Player player, Vector2 position, int width, int height)
+        public static void FlaskLikeVisuals(Player player, Vector2 position, int width, int height, Vector2 velocity)
         {
             //since we want these to work on all weapons they cant be under normal flask methods i think
             if (player.FargoSouls().Hexed && Main.rand.NextBool(3))
@@ -302,6 +302,15 @@ namespace FargowiltasSouls.Content.Projectiles
                 Dust d = Dust.NewDustDirect(position, width, height, DustID.Enchanted_Gold, Alpha: 100, Scale: 1.1f);
                 d.noGravity = true;
                 d.velocity /= 2;
+            }
+
+            if (player.HasEffect<IvyVenomEffect>() && Main.rand.NextBool(4))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.DryadsWard, Alpha: 200);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+                d.fadeIn = 0.5f;
+                d.scale = 0.2f;
             }
         }
 
@@ -1255,7 +1264,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals
                 && projectile.friendly && !projectile.hostile && !projectile.npcProj && projectile.damage > 0)
             {
-                FlaskLikeVisuals(Main.player[projectile.owner], projectile.position, projectile.width, projectile.height);
+                FlaskLikeVisuals(Main.player[projectile.owner], projectile.position, projectile.width, projectile.height, projectile.velocity);
             }
 
             if (ChilledProj)
@@ -1329,7 +1338,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals)
             {
-                FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight);
+                FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
             }
         }
 

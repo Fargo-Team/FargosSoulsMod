@@ -961,6 +961,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
+            if (Berserked)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.RedTorch, Scale: 2f);
+                    d.noGravity = true;
+                    d.noLight = true;
+                    drawInfo.DustCache.Add(d.dustIndex);
+                }
+            }
+
             if (Smite)
             {
                 if (drawInfo.shadow == 0f)
@@ -1400,6 +1411,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
                 drawInfo.bodyGlowColor = Color.White;
                 drawInfo.armGlowColor = Color.White;
+            }
+
+            if (Berserked && drawInfo.shadow == 0f)
+            {
+                drawInfo.colorEyes = Color.Red;
             }
         }
 

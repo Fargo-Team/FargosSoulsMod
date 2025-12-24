@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 int num2 = 10;
                 Rectangle rect = Main.LocalPlayer.getRect();
                 rect.Inflate((num - rect.Width) / 2, (num - rect.Height) / 2 + num2 / 2);
-                rect.Offset(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y + (int)Main.player[Main.myPlayer].gfxOffY - num2);
+                rect.Offset(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y + (int)Main.LocalPlayer.gfxOffY - num2);
                 Rectangle destinationRectangle = Rectangle.Union(new Rectangle(0, 0, 1, 1), new Rectangle(rect.Right - 1, rect.Top - 1, 1, 1));
                 Rectangle destinationRectangle2 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, 0, 1, 1), new Rectangle(rect.Right, rect.Bottom - 1, 1, 1));
                 Rectangle destinationRectangle3 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left, rect.Bottom, 1, 1));

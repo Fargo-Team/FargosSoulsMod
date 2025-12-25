@@ -1,5 +1,7 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -30,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
 
-            Projectile.timeLeft = 120;
+            Projectile.timeLeft = 20;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
@@ -49,11 +51,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.rotation += 1f;
 
             const int aislotHomingCooldown = 1;
-            const int homingDelay = 30;
+            const int homingDelay = 10;
             const float desiredFlySpeedInPixelsPerFrame = 70;
             const float amountOfFramesToLerpBy = 10; // minimum of 1, please keep in full numbers even though it's a float!
 
-            Projectile.ai[aislotHomingCooldown]++;
+            //Projectile.ai[aislotHomingCooldown]++;
             if (Projectile.ai[aislotHomingCooldown] > homingDelay)
             {
                 Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
@@ -73,22 +75,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnKill(int timeLeft)
         {
-            const int dustMax = 25;
-            const float speed = 6;
-            for (int i = 0; i < dustMax; i++)
+            Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);
+            for (int i = 0; i < 10; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, Scale: 3.5f);
-                Main.dust[d].velocity *= speed;
-                Main.dust[d].noGravity = true;
+                Particle p = new SparkParticle(Projectile.Center, Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), purpl, Main.rand.NextFloat(1f, 1.5f), 30, true, Color.White);
+                p.Spawn();
             }
 
             if (Projectile.owner == Main.myPlayer)
             {
-                Vector2 vel = 30f * Vector2.Normalize(Projectile.velocity);
+                Vector2 vel = 10f * Vector2.Normalize(Projectile.velocity);
                 const int max = 6;
                 for (int i = 0; i < max; i++)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel.RotatedBy(MathHelper.TwoPi / max * i), ModContent.ProjectileType<AbomMinionSickle>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 30);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel.RotatedBy(MathHelper.TwoPi / max * i), ModContent.ProjectileType<AbomMinionSickle>(), Projectile.damage / 4, Projectile.knockBack, Projectile.owner, Projectile.ai[0], 1);
                 }
             }
         }
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame, 600);
+            //target.AddBuff(BuffID.ShadowFlame, 600);
         }
     }
 }

@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -10,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
-    public class RingDeathray : BaseDeathray
+    public class RingDeathray : MutantSpecialDeathray, IPixelatedPrimitiveRenderer
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "PhantasmalDeathrayML");
         public RingDeathray() : base(90) { }
@@ -18,7 +20,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
@@ -39,6 +40,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void AI()
         {
+            base.AI();
+
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
@@ -63,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
+                //SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
             }
             float num801 = 0.5f;
             Projectile.localAI[0] += 1f;
@@ -77,11 +80,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
+
             float num804 = Projectile.velocity.ToRotation() - 1.57079637f;
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
+            if (byIdentity != -1)
+            {
+                NPC npc = FargoSoulsUtil.NPCExists(Main.projectile[byIdentity].localAI[2]);
+                if (npc != null) 
+                    num804 = Projectile.velocity.ToRotation().AngleLerp(Projectile.DirectionTo(npc.Center).ToRotation(), 1f) - 1.57079637f;
+            }
+
             Projectile.rotation = num804;
             num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
@@ -132,6 +139,47 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
+        }
+
+        public override bool PreDraw(ref Color lightColor) => false;
+
+        public float WidthFunction(float trailInterpolant) => Projectile.width * Projectile.scale * 0.7f;
+
+        public static Color ColorFunction(float trailInterpolant)
+        {
+            Color color = Color.Cyan;
+            color.A = 100;
+            return color;
+        }
+        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        {
+            if (Projectile.hide)
+                return;
+
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.GenericDeathray");
+
+            // Get the laser end position.
+            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance * 1.1f;
+
+            // Create 8 points that span across the draw distance from the projectile center.
+
+            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
+            // sharp lines.
+            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 50f;
+            Vector2[] baseDrawPoints = new Vector2[8];
+            for (int i = 0; i < baseDrawPoints.Length; i++)
+                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
+
+            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
+            FargoSoulsUtil.SetTexture1(FargoAssets.MutantStreak.Value);
+            // The laser should fade to this in the middle.
+            shader.TrySetParameter("mainColor", new Color(183, 252, 253, 100));
+            shader.TrySetParameter("stretchAmount", 1);
+            shader.TrySetParameter("scrollSpeed", 3f);
+            shader.TrySetParameter("uColorFadeScaler", 1f);
+            shader.TrySetParameter("useFadeIn", true);
+
+            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), 25);
         }
     }
 }

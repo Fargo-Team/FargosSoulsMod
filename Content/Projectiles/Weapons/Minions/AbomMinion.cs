@@ -1,8 +1,7 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -61,11 +60,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Vector2 targetPos = npc.Center + Projectile.DirectionFrom(npc.Center) * 250;
                     if (Projectile.Distance(targetPos) > 50)
                         Movement(targetPos, 1f);
-                    if (++Projectile.localAI[0] > 15)
+                    if (++Projectile.localAI[0] > 60)
                     {
                         Projectile.localAI[0] = 0;
                         if (Projectile.owner == Main.myPlayer)
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity + Projectile.SafeDirectionTo(npc.Center) * 30, ModContent.ProjectileType<AbomMinionScythe>(), Projectile.damage, Projectile.knockBack / 2, Projectile.owner, npc.whoAmI);
+                    }
+
+                    if (Projectile.localAI[0] == 60 - AbomMinionStyxGazer.TelegraphTime && FargoSoulsUtil.HostCheck)
+                    {
+                        float rotation = MathHelper.Pi * AbomMinionStyxGazer.Direction;
+                        AbomMinionStyxGazer.Direction *= -1;
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(player.Center).RotatedBy(rotation * 0.6f),
+                            ModContent.ProjectileType<AbomMinionStyxGazer>(), Projectile.damage, 0f, Main.myPlayer, Projectile.whoAmI, rotation / 60 * 2);
                     }
                 }
                 else //forget target
@@ -143,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame, 600);
+            //target.AddBuff(BuffID.ShadowFlame, 600);
         }
 
         public override bool PreDraw(ref Color lightColor)

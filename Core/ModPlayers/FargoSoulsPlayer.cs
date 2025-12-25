@@ -489,6 +489,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             IvyVenom = false;
             Neurotoxin = false;
             Asocial = false;
+            BoneFracture = false;
             Defenseless = false;
             Rotting = false;
             SqueakyToy = false;
@@ -968,6 +969,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.RedTorch, Scale: 2f);
                     d.noGravity = true;
                     d.noLight = true;
+                    drawInfo.DustCache.Add(d.dustIndex);
+                }
+            }
+
+            if (BoneFracture)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Bone, Alpha: 100);
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
             }

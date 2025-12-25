@@ -111,8 +111,6 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
                 BuffID.Suffocation,
                 BuffID.OnFire,
                 BuffID.OnFire3,
-                ModContent.BuffType<SoulBurnBuff>(),
-                ModContent.BuffType<LethargicBuff>()
             ]);
             /*
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

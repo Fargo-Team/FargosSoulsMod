@@ -615,7 +615,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnHitPlayer(npc, target, hurtInfo);
 
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -1541,7 +1541,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
             
             //not while spinning outside maso
             //if (!HeadSpinning(npc) || WorldSavingSystem.MasochistModeReal)

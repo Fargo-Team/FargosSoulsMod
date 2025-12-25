@@ -501,7 +501,7 @@ namespace FargowiltasSouls
                     ModContent.BuffType<NeurotoxinBuff>(),
                     ModContent.BuffType<IvyVenomBuff>(),
                     ModContent.BuffType<JammedBuff>(),
-                    ModContent.BuffType<LethargicBuff>(),
+                    ModContent.BuffType<BoneFractureBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
                     //ModContent.BuffType<LowGroundBuff>(),
                     ModContent.BuffType<MarkedforDeathBuff>(),

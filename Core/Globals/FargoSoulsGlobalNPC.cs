@@ -97,8 +97,6 @@ namespace FargowiltasSouls.Core.Globals
         public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheUniverse;
-        public bool Lethargic;
-        public int LethargicCounter;
         //        public bool ExplosiveCritter = false;
         //        private int critterCounter = 120;
         public bool Sublimation;
@@ -248,33 +246,6 @@ namespace FargowiltasSouls.Core.Globals
                 FirstTick = true;
             }
 
-            if (Lethargic && ++LethargicCounter > 3)
-            {
-                LethargicCounter = 0;
-                retval = false;
-            }
-
-            //            if (ExplosiveCritter)
-            //            {
-            //                critterCounter--;
-
-            //                if (critterCounter <= 0)
-            //                {
-            //                    Player player = Main.player[npc.releaseOwner];
-            //                    FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            //                    int damage = 25;
-
-            //                    if (modPlayer.WoodForce || modPlayer.WizardEnchant)
-            //                    {
-            //                        damage *= 5;
-            //                    }
-
-            //                    Projectile.NewProjectile(npc.Center, Vector2.Zero, ModContent.ProjectileType<ExplosionSmall>(), modPlayer.HighestDamageTypeScaling(damage), 4, npc.releaseOwner);
-            //                    //gold critters make coin value go up of hit enemy, millions of other effects eeech
-            //                }
-
-            //            }
             if (SnowChilled)
             {
                 SnowChilledTimer--;

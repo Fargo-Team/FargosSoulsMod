@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             {
                 if (WorldSavingSystem.EternityMode)
                 {
-                    target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
                     if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
                 }

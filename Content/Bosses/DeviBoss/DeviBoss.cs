@@ -102,7 +102,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     BuffID.OnFire,
                     BuffID.Suffocation,
                     BuffID.Lovestruck,
-                    ModContent.BuffType<LethargicBuff>()
             ]);
         }
 

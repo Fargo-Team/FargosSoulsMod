@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 480);
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 480);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 480);
         }
 
         public override void OnKill(int timeLeft)

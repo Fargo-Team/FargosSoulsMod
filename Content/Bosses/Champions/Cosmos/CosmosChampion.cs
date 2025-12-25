@@ -58,7 +58,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 BuffID.OnFire,
                 BuffID.Suffocation,
                 BuffID.Lovestruck,
-                ModContent.BuffType<LethargicBuff>(),
                 ModContent.BuffType<LightningRodBuff>()
             ]);
 

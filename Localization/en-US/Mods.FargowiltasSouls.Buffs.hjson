@@ -693,7 +693,7 @@ TouhouHoardBuff: {
 	Description: The mythical beings will fight for you
 }
 
-BleedingOut: {
+BleedingOutBuff: {
 	DisplayName: Bleeding Out
 	Description: You're bleeding quickly!
 }

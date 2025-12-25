@@ -525,7 +525,8 @@ namespace FargowiltasSouls
                     ModContent.BuffType<MutantPresenceBuff>(),
                     ModContent.BuffType<AbomRebirthBuff>(),
                     ModContent.BuffType<TimeFrozenBuff>(),
-                    ModContent.BuffType<TwinsInstallBuff>()
+                    ModContent.BuffType<TwinsInstallBuff>(),
+                    ModContent.BuffType<BleedingOutBuff>()
                 ];
                 DefenseReducingDebuffs =
                 [

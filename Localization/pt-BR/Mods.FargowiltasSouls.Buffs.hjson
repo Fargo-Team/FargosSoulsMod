@@ -257,9 +257,9 @@ JammedBuff: {
 	// Description: Your ranged weapons are faulty
 }
 
-LethargicBuff: {
-	// DisplayName: Lethargic
-	// Description: Your weapons feel sluggish
+BoneFractureBuff: {
+	// DisplayName: Bone Fracture
+	// Description: Your arms feel sluggish
 }
 
 LightningRodBuff: {
@@ -693,7 +693,7 @@ TouhouHoardBuff: {
 	// Description: The mythical beings will fight for you
 }
 
-BleedingOut: {
+BleedingOutBuff: {
 	// DisplayName: Bleeding Out
 	// Description: You're bleeding quickly!
 }

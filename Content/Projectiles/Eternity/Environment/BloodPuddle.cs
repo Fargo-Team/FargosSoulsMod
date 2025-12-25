@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                     NPC.StrikeInstantKill();
                     return;
                 }
-                target.AddBuff(ModContent.BuffType<BleedingOut>(), 2);
+                target.AddBuff(ModContent.BuffType<BleedingOutBuff>(), 2);
 
                 if (NPC.ai[1] % 50 == 0)
                     SoundEngine.PlaySound(SoundID.Item3 with { Volume = 0.75f, Pitch = 1.5f }, NPC.Center);

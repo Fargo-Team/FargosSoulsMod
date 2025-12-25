@@ -1,12 +1,12 @@
-﻿using Terraria;
-using Terraria.ID;
+﻿using FargowiltasSouls.Assets.Textures;
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Eternity
 {
-    public class BleedingOut : ModBuff
+    public class BleedingOutBuff : ModBuff
     {
-        public override string Texture => "Terraria/Images/Buff_" + BuffID.Bleeding;
+        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

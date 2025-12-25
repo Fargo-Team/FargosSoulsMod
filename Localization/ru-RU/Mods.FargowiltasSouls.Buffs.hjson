@@ -257,9 +257,9 @@ JammedBuff: {
 	Description: Ваше стрелковое оружие неисправно
 }
 
-LethargicBuff: {
-	DisplayName: Вялость
-	Description: Ваше оружие медлительно
+BoneFractureBuff: {
+	// DisplayName: Bone Fracture
+	// Description: Your arms feel sluggish
 }
 
 LightningRodBuff: {
@@ -693,7 +693,7 @@ TouhouHoardBuff: {
 	Description: Мифические существа сражаются за вас
 }
 
-BleedingOut: {
+BleedingOutBuff: {
 	DisplayName: Кровотечение
 	Description: Вы быстро кровоточите!
 }

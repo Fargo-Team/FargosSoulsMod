@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             //the important part
             Projectile minion = FargoSoulsUtil.ProjectileExists(Projectile.ai[0], ModContent.ProjectileType<AbomMinion>());
             NPC npc = Main.npc[(int)Projectile.ai[0]];
-            if (minion != null && minion.Alive() && npc.Alive())
+            if (minion != null && minion.Alive() && npc != null)
             {
                 float toTarget = minion.DirectionTo(npc.Center).ToRotation();
                 float idleRot = MathHelper.Pi * 0.7f * -Math.Sign(Projectile.ai[1]);

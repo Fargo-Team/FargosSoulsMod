@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (Player.longInvince && !Player.immune) // TODO: Check for HasEmodeChange just in case
+            if (Player.longInvince && !Player.immune && EmodeItemBalance.HasEmodeChange(Player, ItemID.CrossNecklace).Contains("CrossNecklaceNerf"))
             {
                 if (CrossNecklaceTimer < 20)
                 {
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 CrossNecklaceTimer = 0;
             }
 
-            if (Player.vortexStealthActive && !Player.HasBuff(ModContent.BuffType<VortexStealthCDBuff>()))
+            if (Player.vortexStealthActive && !Player.HasBuff(ModContent.BuffType<VortexStealthCDBuff>()) && EmodeItemBalance.HasEmodeChange(Player, ItemID.VortexHelmet).Contains("VortexSet"))
             {
                 Player.AddBuff(ModContent.BuffType<VortexStealthCDBuff>(), VortexStealthCDBuff.STEALTH_UPTIME + VortexStealthCDBuff.STEALTH_DOWNTIME);
             }

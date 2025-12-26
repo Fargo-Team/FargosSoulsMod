@@ -61,8 +61,7 @@ namespace FargowiltasSouls.Content.Items
         {
             if (player.whoAmI == Main.myPlayer && player.HasEffect<IronEffect>())
             {
-                if (player.HasEffect<IronEquippedEffect>() || (item.type != ItemID.CopperCoin && item.type != ItemID.SilverCoin && item.type != ItemID.GoldCoin && item.type != ItemID.PlatinumCoin && item.type != ItemID.CandyApple && item.type != ItemID.SoulCake &&
-                    item.type != ItemID.Star && item.type != ItemID.CandyCane && item.type != ItemID.SugarPlum && item.type != ItemID.Heart && item.type != ItemID.ManaCloakStar))
+                if (player.HasEffect<IronEquippedEffect>() || (!ItemID.Sets.CommonCoin[item.type] && !ItemID.Sets.IsAPickup[item.type] && !ItemID.Sets.IgnoresEncumberingStone[item.type] && !ItemID.Sets.ItemsThatShouldNotBeInInventory[item.type]))
                 {
                     grabRange += IronEquippedEffect.GrabRangeBonus(player);
                 }

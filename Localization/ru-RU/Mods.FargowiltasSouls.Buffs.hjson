@@ -149,7 +149,7 @@ MutantPresenceBuff: {
 }
 
 SoulBurnBuff: {
-	// DisplayName: Soul Burn
+	DisplayName: Огонь душ
 	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
@@ -258,8 +258,8 @@ JammedBuff: {
 }
 
 BoneFractureBuff: {
-	// DisplayName: Bone Fracture
-	// Description: Your arms feel sluggish
+	DisplayName: Перелом
+	Description: Ваши руки стали вялыми
 }
 
 LightningRodBuff: {

@@ -327,13 +327,7 @@ namespace FargowiltasSouls
         public static void Projectile_Damage_IL(ILContext context)
         {
             ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("nebulaCD")))
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchLdfld<Player>('nebulaCD')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdfld<Player>("nebulaCD")))
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStfld<Player>("nebulaCD")))
             {
                 FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchLdfld<Player>('nebulaCD')");
                 MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);

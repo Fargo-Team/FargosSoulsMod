@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noMelee = true;
             Item.damage = 600;
             Item.DamageType = DamageClass.Magic;
-            Item.mana = 20;
+            Item.mana = 40;
             Item.rare = ItemRarityID.Purple;
             Item.width = 44;
             Item.height = 48;
@@ -43,14 +43,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override bool CanUseItem(Player player)
         {
-            bool starCount = Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4).Count() < 3;
+            bool starCount = Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4 && p.owner == player.whoAmI).Count() < 3;
             Item.UseSound = SoundID.Item8 with { Volume = starCount ? 1f : 0f };
             return base.CanUseItem(player) && timer == 0;
         }
 
         public override bool CanShoot(Player player)
         {
-            return Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4).Count() < 3 && base.CanShoot(player);
+            return Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4 && p.owner == player.whoAmI).Count() < 9 && base.CanShoot(player);
         }
 
 

@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer == null)
                 return false;
-            if (!player.HasEffect<NinjaEffect>())
+            if (!player.HasEffectEnchant<NinjaEffect>())
                 return false;
 
             if (NinjaEffect.PlayerCanHaveBuff(player) && DrawTime < 15)

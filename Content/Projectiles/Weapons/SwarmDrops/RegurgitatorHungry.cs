@@ -1,12 +1,11 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -48,15 +47,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool? CanDamage()
         {
             return Projectile.ai[0] != 0;
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            if (Projectile.ai[0] != 0)
-            {
-                Projectile.penetrate = 1;
-                Projectile.maxPenetrate = 1;
-            }
         }
 
         public override void AI()
@@ -123,15 +113,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
             else
             {
-                Projectile.penetrate = 1;
-                Projectile.maxPenetrate = 1;
-
                 if (!Projectile.tileCollide && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                     Projectile.tileCollide = true;
                 Projectile.ignoreWater = false;
 
                 const int aislotHomingCooldown = 0;
-                int homingDelay = 5;
+                const int homingDelay = 5;
                 const float desiredFlySpeedInPixelsPerFrame = 60;
                 const float amountOfFramesToLerpBy = 10; // minimum of 1, please keep in full numbers even though it's a float!
 
@@ -167,65 +154,55 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Projectile.rotation += (float)Math.PI / 2;
 
+            Projectile.damage = (int)(Projectile.ai[1] * Projectile.scale * 3);
             if (Projectile.scale < 5f / 2f)
                 Projectile.damage /= 2;
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            /* if (Projectile.scale >= 5)
+            if (Projectile.scale >= 5)
             {
                 modifiers.SourceDamage *= 1.5f;
                 modifiers.SetCrit();
-            } */
+            }
         }
 
         public override void OnKill(int timeleft)
         {
             if (Projectile.scale >= 5f)
             {
-                for (int i = 0; i < 40; i++)
+                for (int i = 0; i < 20; i++)
                 {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, Main.rand.NextFloat(3f, 6f));
+                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.RedTorch, 0f, 0f, 100, default, Main.rand.NextFloat(3f, 6f));
                     if (Main.rand.NextBool(3))
                         Main.dust[d].noGravity = true;
                     Main.dust[d].velocity *= Main.rand.NextFloat(12f, 24f);
                     Main.dust[d].position = Projectile.Center;
                 }
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    int totalDamageToDo = (int)(Projectile.damage * 1.5);
-                    int max = 16;
-                    int damagePerHungry = totalDamageToDo / max;
-                    for (int i = 0; i < max; i++)
-                    {
-                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, 20f * Vector2.UnitX.RotatedBy(MathHelper.TwoPi / max * i), ModContent.ProjectileType<Hungry>(), damagePerHungry, Projectile.knockBack / max, Projectile.owner, 0, 0, 1);
-                    }
-                }
             }
 
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
 
-            for (int i = 0; i < 30; i++)
+            for (int i = 0; i < 15; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
+                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
                 Main.dust[dust].velocity *= 1.4f;
             }
 
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 10; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                    Projectile.height, DustID.RedTorch, 0f, 0f, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                    Projectile.height, DustID.RedTorch, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
             }
 
-            float scaleFactor9 = 0.5f;
+            /*float scaleFactor9 = 0.5f;
             for (int j = 0; j < 4; j++)
             {
                 int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
@@ -235,7 +212,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Main.gore[gore].velocity *= scaleFactor9;
                 Main.gore[gore].velocity.X += 1f;
                 Main.gore[gore].velocity.Y += 1f;
-            }
+            }*/
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -266,8 +243,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 for (int j = 0; j < 12; j++)
                 {
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 8f;
-                    Color glowColor = Color.OrangeRed;
-                    float opacity = 1f;
+                    Color glowColor = Color.Orange;
+                    float opacity = 0.5f;
                     glowColor *= opacity;
                     float scale = Projectile.scale * Main.rand.NextFloat(1f, 1.05f);
                     Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, glowColor, Projectile.rotation, origin2, scale, effects, 0);

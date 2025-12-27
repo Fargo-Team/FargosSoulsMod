@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Hungry");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             Main.projFrames[Type] = 6;
         }
@@ -33,60 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             AIType = ProjectileID.Bullet;
         }
 
-        /*public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(modifier);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            modifier = reader.ReadSingle();
-        }*/
-
-        bool spawned;
-
-        public override bool PreAI()
-        {
-            if (!spawned)
-            {
-                spawned = true;
-                if (Projectile.ai[2] == 1)
-                {
-                    Projectile.usesIDStaticNPCImmunity = false;
-                    Projectile.idStaticNPCHitCooldown = 0;
-                    Projectile.penetrate = 1;
-                    Projectile.maxPenetrate = 1;
-                }
-            }
-
-            return base.PreAI();
-        }
-
         public override void AI()
         {
-            /*if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-
-                float minionSlotsUsed = 0;
-                for (int i = 0; i < Main.maxProjectiles; i++)
-                {
-                    if (Main.Projectile[i].active && !Main.Projectile[i].hostile && Main.Projectile[i].owner == Projectile.owner && Main.Projectile[i].minion)
-                        minionSlotsUsed += Main.Projectile[i].minionSlots;
-                }
-
-                modifier = Main.player[Projectile.owner].maxMinions - minionSlotsUsed;
-                if (modifier < 0)
-                    modifier = 0;
-                if (modifier > 3)
-                    modifier = 3;
-
-                if (Projectile.owner == Main.myPlayer)
-                {
-                    Projectile.netUpdate = true;
-                }
-            }*/
-
             if (++Projectile.frameCounter > 4)
             {
                 if (++Projectile.frame >= Main.projFrames[Type])
@@ -104,19 +51,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.velocity.Y * 0.2f, 100, default, 2f);
             Main.dust[dustId3].noGravity = true;
 
-            const int aislotHomingCooldown = 1;
-            int homingDelay = Projectile.ai[2] == 0 ? 15 : 30;
+            const int aislotHomingCooldown = 0;
+            const int homingDelay = 15;
             const float desiredFlySpeedInPixelsPerFrame = 60;
 
-            float amountOfFramesToLerpBy = Projectile.ai[2] == 0 ? 40 : 30; // minimum of 1, please keep in full numbers even though it's a float!
+            float amountOfFramesToLerpBy = 40; //120 - 33 * modifier; // minimum of 1, please keep in full numbers even though it's a float!
 
             Projectile.ai[aislotHomingCooldown]++;
             if (Projectile.ai[aislotHomingCooldown] > homingDelay)
             {
                 Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
 
-                float homingRange = Projectile.ai[2] == 0 ? 600 : 1200;
-                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, homingRange, true));
+                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 600, true));
                 if (n.Alive())
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(n.Center) * desiredFlySpeedInPixelsPerFrame;

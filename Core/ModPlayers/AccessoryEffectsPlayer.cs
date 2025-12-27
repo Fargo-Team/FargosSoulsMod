@@ -858,7 +858,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public const int BASE_SHIELD_COOLDOWN = 100;
         public const int LONG_SHIELD_COOLDOWN = 360;
 
-        public static int ShieldCooldownBase(Player player) => player.HasEffect<DreadShellEffect>() || player.HasEffect<PumpkingsCapeEffect>() ? LONG_SHIELD_COOLDOWN : BASE_SHIELD_COOLDOWN;
+        public static int ShieldCooldownBase(Player player) => player.HasEffectEnchant<SilverEffect>() ? BASE_SHIELD_COOLDOWN : LONG_SHIELD_COOLDOWN;
         public static int ShieldCooldown(Player player) => Math.Max(player.FargoSouls().ShieldCooldownMax, ShieldCooldownBase(player));
 
         void RaisedShieldEffects()

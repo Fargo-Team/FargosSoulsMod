@@ -136,10 +136,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 BuffID.Suffocation,
                 ModContent.BuffType<LethargicBuff>()
             ]);
+
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
-                Rotation = MathHelper.Pi,
-                Position = Vector2.UnitX * 60
+                CustomTexturePath = $"FargowiltasSouls/Assets/Textures/Content/Bosses/BanishedBaron/{Name}_Still",
+                Position = new Vector2(16 * 4.5f, 16 * 0.8f),
             });
 
             if (!Main.dedServ)

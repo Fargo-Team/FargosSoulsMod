@@ -77,3 +77,13 @@ BanishedBaronAchievement: {
 	// FriendlyName: Back For Blood
 	// Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
 }
+
+MasochistCompletionAchievement: {
+	// FriendlyName: Analgesia
+	// Description: Beat Masochist Mode, the truest test of willpower and capability.
+}
+
+EternityCompletionAchievement: {
+	// FriendlyName: Eternity Completion Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.EternityCompletionAchievement.Description
+}

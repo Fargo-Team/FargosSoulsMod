@@ -77,3 +77,13 @@ BanishedBaronAchievement: {
 	FriendlyName: Back For Blood
 	Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
 }
+
+MasochistCompletionAchievement: {
+	FriendlyName: Analgesia
+	Description: Beat Masochist Mode, the ultimate test of willpower and capability.
+}
+
+EternityCompletionAchievement: {
+	FriendlyName: Lemniscate
+	Description: Beat Eternity Mode, a challenge most demanding.
+}

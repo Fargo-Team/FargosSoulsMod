@@ -72,3 +72,8 @@ FiftyDeathToEternityBossAchievement: {
 	FriendlyName: Конфликт компетентности
 	Description: Умрите 50 раз, сражаясь с боссами режима Вечность.
 }
+
+BanishedBaronAchievement: {
+	// FriendlyName: Back For Blood
+	// Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+}

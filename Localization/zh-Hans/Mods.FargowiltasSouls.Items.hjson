@@ -3928,8 +3928,8 @@ TwilightTome: {
 	// DisplayName: Twilight Compendium
 	/* Tooltip:
 		'''
-		Hold attack to conjure up to 3 twilight stars that chase your cursor
-		Release attack to make them fire smaller stars at your cursor, then home in on the nearest enemy and unleash a starstorm
+		Hold attack to conjure up to 9 twilight galaxies that chase your cursor
+		Release attack to make them fire stars at your cursor and unleash a star shower
 		'The reward for a mighty rematch...'
 		''' */
 }

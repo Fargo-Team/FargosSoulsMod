@@ -72,3 +72,8 @@ FiftyDeathToEternityBossAchievement: {
 	FriendlyName: Capability Conundrum
 	Description: Die fifty times to Eternity Mode bosses.
 }
+
+BanishedBaronAchievement: {
+	FriendlyName: Back For Blood
+	Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+}

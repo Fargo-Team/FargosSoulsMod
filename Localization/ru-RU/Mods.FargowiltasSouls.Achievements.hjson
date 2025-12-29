@@ -74,8 +74,8 @@ FiftyDeathToEternityBossAchievement: {
 }
 
 BanishedBaronAchievement: {
-	// FriendlyName: Back For Blood
-	// Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+	FriendlyName: Он пришёл мстить
+	Description: Одержите победу над Бранным Бароном, неидеальной пародией на акулу.
 }
 
 MasochistCompletionAchievement: {

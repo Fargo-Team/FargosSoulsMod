@@ -1,0 +1,230 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Patreon.BallisticBanana
+{
+    public class DragonSupportMinion : ModProjectile
+    {
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 8;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+        }
+
+        public override void SetDefaults()
+        {
+            Projectile.netImportant = true;
+            Projectile.width = 60;
+            Projectile.height = 50;
+            Projectile.friendly = true;
+            Projectile.minion = true;
+            Projectile.minionSlots = 1;
+            Projectile.DamageType = DamageClass.Summon;
+            Projectile.penetrate = -1;
+            Projectile.tileCollide = false;
+        }
+
+        ref float ShotTimer => ref Projectile.ai[0];
+        ref float DiverseMinionLevel => ref Projectile.ai[1];
+        public Projectile? closestMinion;
+
+        public List<int> DiverseMinionItemIDs = [];
+        public override bool? CanDamage() => false;
+        public static int ShotCooldown(Projectile p)
+        {
+            int cd = (int)(120 / (p.ai[1] / 2));
+            if (cd > 120) cd = 120;
+            return cd;
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            ShotTimer = 30;
+        }
+        public override void AI()
+        {
+            Player player = Main.player[Projectile.owner];
+            PatreonPlayer patronPlayer = player.GetModPlayer<PatreonPlayer>();
+
+            if (!player.dead && patronPlayer.DragonSupport)
+                Projectile.timeLeft = 2;
+            else patronPlayer.DragonSupport = false;
+
+            if (Projectile.frameCounter++ >= 5)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+            }
+
+            closestMinion = null; //this needs to reset every frame i think
+            DiverseMinionItemIDs.Clear(); //this definitely needs to reset every frame
+            int npc = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 3200);
+            if (npc != -1) FindMinions(Main.npc[npc].Center);
+            DiverseMinionLevel = Math.Min(DiverseMinionItemIDs.Count, 10) + 1;
+
+            if (Projectile.Distance(player.Center) > 2000)
+                Projectile.Center = player.Center;
+
+            if (closestMinion != null && npc != -1)
+            {
+                if (Projectile.Distance(closestMinion.Center) > 320)
+                    Movement(closestMinion.Center);
+                else Movement(closestMinion.Center - Projectile.SafeDirectionTo(closestMinion.Center) * 200);
+                Projectile.direction = (int)Projectile.HorizontalDirectionTo(closestMinion.Center);
+
+                float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5;
+                Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset/2), Projectile.Center.Y + offset);
+
+                if (ShotTimer-- <= ShotCooldown(Projectile) / 4 && ShotTimer % 2 == 0)
+                {
+                    new SparkParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, true, Color.Red).Spawn();
+                    Lighting.AddLight(mouth, TorchID.Orange);
+                }
+                if (ShotTimer <= 0)
+                {
+                    ShotTimer = ShotCooldown(Projectile);
+                    Vector2 dir = mouth.SafeDirectionTo(closestMinion.Center);
+                    Projectile.velocity -= dir * 3;
+                    if (FargoSoulsUtil.HostCheck)
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), mouth, dir * 15, ModContent.ProjectileType<DragonSupportFireball>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    if (!Main.dedServ)
+                        SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, Projectile.Center);
+                }
+            }
+            else
+            {
+                ShotTimer = ShotCooldown(Projectile);
+                Vector2 pos = new(player.Center.X + (-40 * player.direction), player.Center.Y - 20);
+                if (Projectile.Distance(pos) > 16)
+                {
+                    Movement(pos);
+                    if (Math.Abs(Projectile.velocity.X) > 3)
+                        Projectile.direction = Math.Sign(Projectile.velocity.X);
+                }
+                else
+                {
+                    Projectile.velocity *= 0.8f;
+                    Projectile.direction = player.direction;
+                }
+            }
+            Projectile.spriteDirection = Projectile.direction;
+        }
+
+        public void Movement(Vector2 loc)
+        {
+            float speed = MathHelper.Lerp(0.2f, 2f, MathHelper.Lerp(0, 1, Math.Min(Projectile.Distance(loc), 400) / 400));
+            float accel = 0.7f * speed;
+            float decel = 0.7f * speed;
+            float resistance = Projectile.velocity.Length() * accel / (20f * speed);
+            Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, loc, Projectile.velocity, accel - resistance, decel + resistance);
+            if (Projectile.velocity.Length() > 3)
+                Projectile.frameCounter++;
+        }
+
+        public void FindMinions(Vector2 pos)
+        {
+            //finds target closest to the stored target npc rather than itself
+            //so its more likely to shoot into a group of contact minions rather than a lone shooter minion
+            float range = 16000;
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if ((p.minionSlots > 0 || p.sentry) && p.type != Type)
+                {
+                    if (!DiverseMinionItemIDs.Contains(p.FargoSouls().SourceItemType))
+                        DiverseMinionItemIDs.Add(p.FargoSouls().SourceItemType);
+
+                    //sentries count half as much range as normal minions to avoid getting stuck
+                    float sentrymult = p.sentry ? 0.5f : 1f;
+                    if (p.Distance(pos) < (range * sentrymult))
+                    {
+                        //fuck you fuck you fuuuuuuuuck youuuuuu
+                        if (p.aiStyle == ProjAIStyleID.DesertTigerBall)
+                        {
+                            //im glad these dont store their normal minion in any of their ai arrays :)
+                            //TODO: fix bug where having abigail and tiger at the same time randomly makes diverse minion counter to fucking die
+                            if (p.type == ProjectileID.StormTigerGem)
+                            {
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= 833 && g.type <= 835))
+                                {
+                                    range = g.Distance(pos);
+                                    closestMinion = g;
+                                    return;
+                                }
+                            }
+                            if (p.type == ProjectileID.AbigailCounter)
+                            {
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type == ProjectileID.AbigailMinion))
+                                {
+                                    range = g.Distance(pos);
+                                    closestMinion = g;
+                                    return;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            range = p.Distance(pos);
+                            closestMinion = p;
+                        }
+                    }
+                }
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5; //slight bobbing up and down synced to wing anim
+            Vector2 drawpos = Projectile.Center + (Vector2.UnitY * offset);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: drawpos);
+            return false;
+        }
+    }
+
+    public class DragonMinionGlobalProjectile : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.IsMinionOrSentryRelated;
+
+        public int DragonBuffTime;
+
+        public override void PostAI(Projectile projectile)
+        {
+            if (DragonBuffTime > 0)
+            {
+                DragonBuffTime--;
+
+                Lighting.AddLight(projectile.Center, TorchID.Orange);
+
+                if (Main.rand.NextBool(10))
+                {
+                    new FlameParticle(Main.rand.NextVector2FromRectangle(projectile.Hitbox), Vector2.Zero, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
+                }
+            }
+        }
+        public override void OnSpawn(Projectile projectile, IEntitySource source)
+        {
+            FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
+            if (sourceProj != null && DragonBuffTime > 0)
+            { 
+                sourceProj.GetGlobalProjectile(this).DragonBuffTime += 180;
+            }
+        }
+        public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            // 20% chance for crit
+            if (Main.rand.NextBool(5) && DragonBuffTime > 0)
+            {
+                modifiers.SetCrit();
+                modifiers.SetCritOverride(true); //automatically ignores crit damage reduction of spider ench
+            }
+        }
+    }
+}

@@ -734,3 +734,8 @@ RunicRitualBuff: {
 	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
 	FailureText: Недостаточно маны
 }
+
+DragonSupportBuff: {
+	// DisplayName: Magma Dragon
+	// Description: The dragon!
+}

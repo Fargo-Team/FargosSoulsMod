@@ -734,3 +734,8 @@ RunicRitualBuff: {
 	// ProgressiveDescription: Your next weapon hit will deal {0}x damage
 	// FailureText: Not enough mana
 }
+
+DragonSupportBuff: {
+	// DisplayName: Magma Dragon
+	// Description: The dragon!
+}

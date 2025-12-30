@@ -3862,3 +3862,15 @@ TerrysChocolateOrange: {
 		'Favored by great enthusiasts'
 		''' */
 }
+
+DragonSupportStaff: {
+	// DisplayName: Magma Dragon Staff
+	/* Tooltip:
+		'''
+		Summons a small dragon to support your summoned minions and sentries
+		The dragon fires fireballs at your minions, enflaming minions when touched by them 
+		Enflamed minions gain 25% summon tag critical strike chance
+		Fireballs are shot more often depending on how many diverse minion types you have summoned, up to 10 different types
+		'I'm not calling you a "good dragon," that buff was [i:5395]'
+		''' */
+}

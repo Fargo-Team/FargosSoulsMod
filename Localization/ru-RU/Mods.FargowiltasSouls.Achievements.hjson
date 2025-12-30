@@ -80,10 +80,10 @@ BanishedBaronAchievement: {
 
 MasochistCompletionAchievement: {
 	// FriendlyName: Analgesia
-	// Description: Beat Masochist Mode, the truest test of willpower and capability.
+	// Description: Beat Masochist Mode, the ultimate test of willpower and capability.
 }
 
 EternityCompletionAchievement: {
-	// FriendlyName: Eternity Completion Achievement
-	// Description: Mods.FargowiltasSouls.Achievements.EternityCompletionAchievement.Description
+	// FriendlyName: Lemniscate
+	// Description: Beat Eternity Mode, a challenge most demanding.
 }

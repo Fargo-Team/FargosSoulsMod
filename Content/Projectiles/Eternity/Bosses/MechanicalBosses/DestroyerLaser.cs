@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 {
     public class DestroyerLaser : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_658";
+        public override string Texture => "FargowiltasSouls/Content/Projectiles/Eternity/Bosses/MechanicalBosses/ProbeLaserHostile";
 
         public override void SetStaticDefaults()
         {
@@ -107,13 +107,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            var resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            Texture2D texture = resprite ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>(Texture + "_Vanilla").Value;
+
+            var rotation = Projectile.rotation - MathHelper.PiOver2 * 3;
+
+            int num156 = texture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = new(0, y3, texture.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 scale = new(1, 1 + Projectile.velocity.Length() / 5 * (Projectile.extraUpdates + 1));
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, SpriteEffects.None, 0);
+            Vector2 scale = new(1 + Projectile.velocity.Length() / 5 * (Projectile.extraUpdates + 1), 1);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, scale, SpriteEffects.None, 0);
 
             /*if (Projectile.timeLeft > 10 * (Projectile.extraUpdates + 1))
             {

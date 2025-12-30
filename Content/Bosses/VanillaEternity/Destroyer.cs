@@ -1315,7 +1315,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (++AttackTimer > attackTime)
                     {
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, towardsPlayer, ProjectileID.DeathLaser, (int)(1.1 * FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage)), 0f, Main.myPlayer);
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, towardsPlayer, ModContent.ProjectileType<ProbeLaserHostile>(), (int)(1.1 * FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage)), 0f, Main.myPlayer);
 
                         npc.velocity -= towardsPlayer * 2.5f;
                         AttackTimer = 0;

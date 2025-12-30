@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.MinionShot[Type] = true;
         }
-
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -51,7 +50,6 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
 
             foreach (Projectile p in Main.projectile.Where(p => p.active && (p.minionSlots > 0 || p.sentry || (p.type >= 833 && p.type <= 835) || p.type == 963) && p.type != ModContent.ProjectileType<DragonSupportMinion>()))
             {
-                //fuck you fuck you fuuuuuuuuck youuuuuu
                 if (p.Hitbox.Intersects(Projectile.Hitbox) && !PassedMinions.Contains(p.whoAmI))
                 {
                     PassedMinions.Add(p.whoAmI);
@@ -61,25 +59,8 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                         SoundEngine.PlaySound(SoundID.Item42 with {PitchVariance = 0.5f, MaxInstances = 5}, Projectile.Center);
                     Projectile.scale -= 0.1f;
                     FargoSoulsUtil.DustRing(Projectile.Center + ((p.Center - Projectile.Center) / 2), 8, DustID.Torch, 4, scale: 2.5f);
-
-                    if (p.type >= ProjectileID.StormTigerTier1 && p.type <= ProjectileID.StormTigerTier3)
-                    {
-                        //we actually do want to buff every proj of the type here
-                        foreach (Projectile g in Main.projectile.Where(g => g.active && g.type == ProjectileID.StormTigerGem && g.owner == Projectile.owner))
-                        {
-                            g.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;
-                            return;
-                        }
-                    }
-                    else if (p.type == ProjectileID.AbigailMinion)
-                    {
-                        foreach (Projectile g in Main.projectile.Where(g => g.active && g.type == ProjectileID.AbigailMinion && g.owner == Projectile.owner))
-                        {
-                            g.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;
-                            return;
-                        }
-                    }
-                    else p.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;
+                    p.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;
+                    p.GetGlobalProjectile<DragonMinionGlobalProjectile>().SyncDragonBuff = true;
                 }
             }
         }

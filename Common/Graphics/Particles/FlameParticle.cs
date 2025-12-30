@@ -28,6 +28,8 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             BloomColor = bloomColor.Value;
             DegradationSpeed = degradationSpeed;
             RotateToVelocity = rotateToVelocity;
+
+            CurrentFrame = Main.rand.Next(FrameCount + 1);
         }
 
         public override void Update()

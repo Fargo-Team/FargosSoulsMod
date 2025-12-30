@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
             }
 
-            closestMinion = null; //this needs to reset every frame i think
+            closestMinion = null; //this needs to reset every frame
             DiverseMinionItemIDs.Clear(); //this definitely needs to reset every frame
             int npc = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 3200);
             if (npc != -1) FindMinions(Main.npc[npc].Center);
@@ -83,9 +83,12 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5;
                 Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset/2), Projectile.Center.Y + offset);
 
-                if (ShotTimer-- <= ShotCooldown(Projectile) / 4 && ShotTimer % 2 == 0)
+                if (ShotTimer-- <= ShotCooldown(Projectile) / 4)
                 {
-                    new SparkParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, true, Color.Red).Spawn();
+                    if (ShotTimer % 2 == 0)
+                        new FlameParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, rotateToVelocity: true, useBloom: true, bloomColor: Color.Red).Spawn();
+
+                    //new SparkParticle(mouth, Main.rand.NextVector2CircularEdge(3, 3), Color.OrangeRed, 0.5f, 15, true, Color.Red).Spawn();
                     Lighting.AddLight(mouth, TorchID.Orange);
                 }
                 if (ShotTimer <= 0)
@@ -143,13 +146,50 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
 
                     //sentries count half as much range as normal minions to avoid getting stuck
                     float sentrymult = p.sentry ? 0.5f : 1f;
-                    if (p.Distance(pos) < (range * sentrymult))
+                    if (p.Distance(pos) < (range * sentrymult) && p.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime <= 0)
                     {
                         //fuck you fuck you fuuuuuuuuck youuuuuu
                         if (p.aiStyle == ProjAIStyleID.DesertTigerBall)
                         {
                             //im glad these dont store their normal minion in any of their ai arrays :)
                             //TODO: fix bug where having abigail and tiger at the same time randomly makes diverse minion counter to fucking die
+                            if (p.type == ProjectileID.StormTigerGem)
+                            {
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= 833 && g.type <= 835))
+                                {
+                                    range = g.Distance(pos);
+                                    closestMinion = g;
+                                    return;
+                                }
+                            }
+                            else if (p.type == ProjectileID.AbigailCounter)
+                            {
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type == ProjectileID.AbigailMinion))
+                                {
+                                    range = g.Distance(pos);
+                                    closestMinion = g;
+                                    return;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            range = p.Distance(pos);
+                            closestMinion = p;
+                        }
+                    }
+                }
+            }
+
+            //if every found minion had the buff, run logic again without requiring buff or adding to item id list
+            if (closestMinion == null)
+            {
+                foreach (Projectile p in Main.ActiveProjectiles)
+                {
+                    if ((p.minionSlots > 0 || p.sentry) && p.type != Type && p.Distance(pos) < (range * (p.sentry ? 0.5f : 1f)))
+                    {
+                        if (p.aiStyle == ProjAIStyleID.DesertTigerBall) //yes this part has to run again
+                        {
                             if (p.type == ProjectileID.StormTigerGem)
                             {
                                 foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= 833 && g.type <= 835))
@@ -194,18 +234,62 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.IsMinionOrSentryRelated;
 
         public int DragonBuffTime;
+        public bool SyncDragonBuff;
 
         public override void PostAI(Projectile projectile)
         {
             if (DragonBuffTime > 0)
             {
-                DragonBuffTime--;
-
-                Lighting.AddLight(projectile.Center, TorchID.Orange);
-
-                if (Main.rand.NextBool(10))
+                //sync buff time for multisegment minions, done manually so wont work with modded minions
+                float minionslots = 0;
+                if (SyncDragonBuff)
                 {
-                    new FlameParticle(Main.rand.NextVector2FromRectangle(projectile.Hitbox), Vector2.Zero, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
+                    if (projectile.type is ProjectileID.StardustDragon2 or ProjectileID.StardustDragon3)
+                    {
+                        foreach (Projectile p in Main.ActiveProjectiles)
+                        {
+                            if (p.owner == projectile.owner && p.type >= 625 && p.type <= 628)
+                            {
+                                p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
+                                if (p.type == ProjectileID.StardustDragon1)
+                                    minionslots = (p.localAI[0] - 1) / 2f;
+                            }
+                        }
+                    }
+
+                    if (projectile.type >= 833 && projectile.type <= 835)
+                    {
+                        foreach (Projectile p in Main.projectile.Where(p => p.active && p.owner == projectile.owner && p.type == ProjectileID.StormTigerGem))
+                        {
+                            p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
+                            minionslots++;
+                        }
+                    }
+
+                    if (projectile.type == ProjectileID.AbigailMinion)
+                    {
+                        foreach (Projectile p in Main.projectile.Where(p => p.active && p.owner == projectile.owner && p.type == ProjectileID.AbigailCounter))
+                        {
+                            p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
+                            minionslots++;
+                        }
+                    }
+                }
+                SyncDragonBuff = false;
+
+                //degradation time scales with minion count, to not fuck over optic staff likes and not be single minion op
+                if (minionslots == 0) 
+                    minionslots = projectile.minionSlots;
+                DragonBuffTime -= (int)(1 * (minionslots > 0 ? minionslots : 1));
+
+                if (projectile.aiStyle != ProjAIStyleID.DesertTigerBall)
+                {
+                    Lighting.AddLight(projectile.Center, TorchID.Orange);
+                    if (Main.rand.NextBool(10))
+                    {
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(projectile.Hitbox);
+                        new FlameParticle(pos, Vector2.Zero, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
+                    }
                 }
             }
         }

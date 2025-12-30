@@ -736,6 +736,6 @@ RunicRitualBuff: {
 }
 
 DragonSupportBuff: {
-	// DisplayName: Magma Dragon
-	// Description: The dragon!
+	DisplayName: Магматическая дракониха
+	Description: Та самая!
 }

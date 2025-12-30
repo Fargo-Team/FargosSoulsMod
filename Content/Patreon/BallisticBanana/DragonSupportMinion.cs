@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -235,15 +234,15 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
 
         public int DragonBuffTime;
         public bool SyncDragonBuff;
-
+        public float MinionSlots;
         public override void PostAI(Projectile projectile)
         {
             if (DragonBuffTime > 0)
             {
                 //sync buff time for multisegment minions, done manually so wont work with modded minions
-                float minionslots = 0;
                 if (SyncDragonBuff)
                 {
+                    MinionSlots = 0;
                     if (projectile.type is ProjectileID.StardustDragon2 or ProjectileID.StardustDragon3)
                     {
                         foreach (Projectile p in Main.ActiveProjectiles)
@@ -252,35 +251,37 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                             {
                                 p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
                                 if (p.type == ProjectileID.StardustDragon1)
-                                    minionslots = (p.localAI[0] - 1) / 2f;
+                                {
+                                    MinionSlots = p.GetGlobalProjectile(this).MinionSlots = (p.localAI[0] - 1) / 2f;
+                                }
                             }
                         }
                     }
-
-                    if (projectile.type >= 833 && projectile.type <= 835)
+                    if (projectile.type >= ProjectileID.StormTigerTier1 && projectile.type <= ProjectileID.StormTigerTier3)
                     {
                         foreach (Projectile p in Main.projectile.Where(p => p.active && p.owner == projectile.owner && p.type == ProjectileID.StormTigerGem))
                         {
                             p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
-                            minionslots++;
+                            MinionSlots++;
                         }
                     }
-
-                    if (projectile.type == ProjectileID.AbigailMinion)
+                    else if (projectile.type == ProjectileID.AbigailMinion)
                     {
                         foreach (Projectile p in Main.projectile.Where(p => p.active && p.owner == projectile.owner && p.type == ProjectileID.AbigailCounter))
                         {
                             p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
-                            minionslots++;
+                            MinionSlots++;
                         }
                     }
+                    // surprisingly works automatically on bbb. probably does not work on other modded segmented minions.
+                    SyncDragonBuff = false;
                 }
-                SyncDragonBuff = false;
 
                 //degradation time scales with minion count, to not fuck over optic staff likes and not be single minion op
-                if (minionslots == 0) 
-                    minionslots = projectile.minionSlots;
-                DragonBuffTime -= (int)(1 * (minionslots > 0 ? minionslots : 1));
+                if (MinionSlots == 0) 
+                    MinionSlots = projectile.minionSlots;
+                float divisor = 1.5f; //decrease this to decrease buff time on segmented minions
+                DragonBuffTime -= (int)(1/divisor + (MinionSlots/divisor));
 
                 if (projectile.aiStyle != ProjAIStyleID.DesertTigerBall)
                 {
@@ -288,7 +289,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     if (Main.rand.NextBool(10))
                     {
                         Vector2 pos = Main.rand.NextVector2FromRectangle(projectile.Hitbox);
-                        new FlameParticle(pos, Vector2.Zero, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
+                        new FlameParticle(pos, projectile.velocity / 10, Color.OrangeRed, 1, 30, useBloom: true, bloomColor: Color.Red).Spawn();
                     }
                 }
             }
@@ -296,9 +297,9 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
             FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
-            if (sourceProj != null && DragonBuffTime > 0)
+            if (sourceProj != null && sourceProj.GetGlobalProjectile(this).DragonBuffTime > 0)
             { 
-                sourceProj.GetGlobalProjectile(this).DragonBuffTime += 180;
+                DragonBuffTime += 180;
             }
         }
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)

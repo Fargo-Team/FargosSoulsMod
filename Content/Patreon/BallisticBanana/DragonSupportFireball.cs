@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             Projectile.width = 32;
             Projectile.height = 32;
             Projectile.friendly = true;
-            Projectile.minion = true;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = 5;
             Projectile.tileCollide = false;
@@ -48,7 +47,8 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             d.noGravity = true;
             d.velocity *= 2 * Projectile.scale;
 
-            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.minionSlots > 0 || p.sentry || (p.type >= 833 && p.type <= 835) || p.type == 963) && p.type != ModContent.ProjectileType<DragonSupportMinion>()))
+            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.minionSlots > 0 || p.sentry || 
+            (p.type >= 833 && p.type <= 835) || p.type == 963) && p.type != ModContent.ProjectileType<DragonSupportMinion>() && p.aiStyle != ProjAIStyleID.DesertTigerBall))
             {
                 if (p.Hitbox.Intersects(Projectile.Hitbox) && !PassedMinions.Contains(p.whoAmI))
                 {

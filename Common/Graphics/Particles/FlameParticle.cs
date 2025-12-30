@@ -58,10 +58,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             int height = 64;
             Frame = new(0, CurrentFrame * height, width, height - 8);
 
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, null, Scale, SpriteEffects.None);
+            Vector2 offset = Vector2.UnitY * 4;
+
+            spriteBatch.Draw(Texture, Position - Main.screenPosition + offset, Frame, DrawColor * Opacity, Rotation, null, Scale, SpriteEffects.None);
 
             if (UseBloom)
-                spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, BloomColor * 0.5f * Opacity, Rotation, null, Scale, SpriteEffects.None);
+                spriteBatch.Draw(Texture, Position - Main.screenPosition + offset, Frame, BloomColor * 0.5f * Opacity, Rotation, null, Scale, SpriteEffects.None);
         }
     }
 }

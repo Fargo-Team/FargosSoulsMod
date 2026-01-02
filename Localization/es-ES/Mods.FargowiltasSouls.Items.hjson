@@ -3878,17 +3878,22 @@ DragonSupportStaff: {
 		''' */
 }
 
+TreeChainsaw: {
+	// DisplayName: Tree Chainsaw
+	// Tooltip: ""
+}
+
 AzureknightsChestpiece: {
-	// DisplayName: Azureknights Chestpiece
+	// DisplayName: Azureknight's Chestpiece
 	// Tooltip: ""
 }
 
 AzureknightsLeggings: {
-	// DisplayName: Azureknights Leggings
+	// DisplayName: Azureknight's Leggings
 	// Tooltip: ""
 }
 
 FortissimoHairpin: {
 	// DisplayName: Fortissimo Hairpin
-	// Tooltip: ""
+	// Tooltip: "'A blinding sense of justice can be one's downfall'"
 }

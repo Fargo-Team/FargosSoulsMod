@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,7 +13,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class FleshHandHeld : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 2;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 14;
@@ -34,29 +42,53 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Timer += 1; //TODO: refactor shoot conditionals so that this can work with attack speed
 
             //weird vanilla thing used by cbc which allows it to turn in place
-            Vector2 value5 = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY) - pcenter;
+            Vector2 directionToMouse = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY) - pcenter;
             if (player.gravDir == -1f)
-                value5.Y = Main.screenHeight - Main.mouseY + Main.screenPosition.Y - pcenter.Y;
-            Vector2 vector10 = Vector2.Normalize(value5);
-            if (float.IsNaN(vector10.X) || float.IsNaN(vector10.Y))
-                vector10 = -Vector2.UnitY;
-            vector10 *= player.HeldItem.shootSpeed * Projectile.scale;
-            if (vector10.X != Projectile.velocity.X || vector10.Y != Projectile.velocity.Y)
+                directionToMouse.Y = Main.screenHeight - Main.mouseY + Main.screenPosition.Y - pcenter.Y;
+            directionToMouse.Normalize();
+            if (float.IsNaN(directionToMouse.X) || float.IsNaN(directionToMouse.Y))
+                directionToMouse = -Vector2.UnitY;
+            directionToMouse *= player.HeldItem.shootSpeed * Projectile.scale;
+            if (directionToMouse.X != Projectile.velocity.X || directionToMouse.Y != Projectile.velocity.Y)
                 Projectile.netUpdate = true;
-            Projectile.velocity = vector10;
+            Projectile.velocity = directionToMouse;
 
-            //dust on hand
-            if (Timer >= 65 && Timer < 88 && player.HandPosition != null)
+            //other weird vanilla thing to center it on the hand
+            Vector2 handOffset = Main.OffsetsPlayerOnhand[player.bodyFrame.Y / 56] * 2f;
+            if (player.direction != 1)
+                handOffset.X = player.bodyFrame.Width - handOffset.X;
+            if (player.gravDir != 1f)
+                handOffset.Y = player.bodyFrame.Height - handOffset.Y;
+
+            handOffset -= new Vector2(player.bodyFrame.Width - player.width, player.bodyFrame.Height - 42) / 2f;
+            Projectile.Center = player.RotatedRelativePoint(player.MountedCenter - new Vector2(20f, 42f) / 2f + handOffset, reverseRotation: false, addGfxOffY: false) - Projectile.velocity;
+
+            //dust
+            if (player.HandPosition != null)
             {
-                float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                float mult = Main.rand.NextFloat(0.75f, 1.5f);
-                Vector2 pos = player.HandPosition.Value + new Vector2(0, -5 * mult);
-                for (int k = 0; k < 3; k++)
+                Dust e = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Blood, Alpha: 100);
+                if (!Main.rand.NextBool(3))
+                    e.noGravity = true;
+                e.velocity += 3 * (Projectile.rotation + MathHelper.PiOver2).ToRotationVector2();
+                e.velocity += player.velocity;
+
+                if (Timer >= 65 && Timer < 88)
                 {
-                    Dust d = Dust.NewDustPerfect(pos + 50 * mult * Vector2.UnitX.RotatedBy(randRot), ModContent.DustType<FleshHandDust>(), -5 * mult * Vector2.UnitX.RotatedBy(randRot), Alpha: 100, Scale: 1.5f);
-                    d.customData = player;
+                    float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
+                    float mult = Main.rand.NextFloat(0.75f, 1.5f);
+                    Vector2 pos = player.HandPosition.Value + new Vector2(0, -5 * mult);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        Dust b = Dust.NewDustPerfect(pos + 50 * mult * Vector2.UnitX.RotatedBy(randRot), ModContent.DustType<FleshHandDust>(), -5 * mult * Vector2.UnitX.RotatedBy(randRot), Alpha: 100, Scale: 1.5f);
+                        b.customData = player;
+                    }
                 }
             }
+
+            //frame
+            if (Timer >= 65 && Timer < 130)
+                Projectile.frame = 1;
+            else Projectile.frame = 0;
 
             if (Main.myPlayer == Projectile.owner)
             {
@@ -77,20 +109,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                                 vel = -Vector2.UnitY;
                             if (!hungry) vel = vel.RotatedByRandom(MathHelper.Pi / 20);
                             else vel *= 2;
-                            int dmg = (int)(Projectile.damage * (hungry ? 0.75f : 1));
+                            int dmg = (int)(Projectile.damage * (hungry ? 0.5f : 1));
                             int type = hungry ? ModContent.ProjectileType<Hungry>() : ModContent.ProjectileType<FleshHandLaser>();
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, type, dmg, Projectile.knockBack, Projectile.owner, 0f);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + vel, vel, type, dmg, Projectile.knockBack, Projectile.owner, 0f);
 
                             //dust
                             if (!hungry)
                             {
                                 for (int i = 0; i < 10; i++)
                                 {
-                                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5), DustID.PurpleTorch, Alpha: 100, Scale: 2);
+                                    Vector2 dvel = vel.RotatedByRandom(MathHelper.Pi / 20) * Main.rand.NextFloat(0.4f, 0.6f);
+                                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5) + (dvel*5), DustID.PurpleTorch, Alpha: 100, Scale: 2);
                                     d.noGravity = true;
-                                    d.velocity *= 0;
-                                    d.velocity = vel.RotatedByRandom(MathHelper.Pi / 20) * Main.rand.NextFloat(0.4f, 0.6f);
-                                    d.velocity += player.velocity;
+                                    d.velocity = dvel + player.velocity;
                                 }
                             }
                             else
@@ -118,6 +149,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
                 else Projectile.Kill();
             }
+        }
+
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            overPlayers.Add(index);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D t = TextureAssets.Projectile[Type].Value;
+            int sizeY = TextureAssets.Projectile[Type].Height() / Main.projFrames[Type];
+            int frameY = sizeY * Projectile.frame;
+            Vector2 drawPos = (Projectile.position + new Vector2(Projectile.width, Projectile.height) / 2f + Vector2.UnitY * Projectile.gfxOffY - Main.screenPosition).Floor();
+            SpriteEffects dir = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            if (Projectile.frame == 1 && Projectile.ai[0] < 100)
+                drawPos += Main.rand.NextVector2CircularEdge(1, 1); //shaking effect
+
+            Main.EntitySpriteDraw(t, drawPos, new Rectangle(0, frameY, t.Width, sizeY), Projectile.GetAlpha(lightColor), Projectile.rotation, new Vector2(t.Width / 2f, sizeY / 2f), Projectile.scale, dir);
+
+            return false;
         }
 
         public override void OnKill(int timeLeft)

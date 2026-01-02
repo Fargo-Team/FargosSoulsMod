@@ -129,11 +129,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 //release
                 if (Timer >= 480 && Main.rand.NextBool(10))
                 {
+                    if (!Main.dedServ)
+                        SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = 0.2f }, Projectile.Center);
+
                     if (target.Alive())
                     {
                         State = 1;
                         Timer = 0;
                         Projectile.velocity = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * 10;
+                        Projectile.damage *= 2;
                         Projectile.penetrate = 3;
                         Projectile.usesIDStaticNPCImmunity = false;
                         Projectile.usesLocalNPCImmunity = true;
@@ -168,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
                 Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Alpha: 100, Scale: 1.7f);
                 d.velocity -= Projectile.velocity;
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
@@ -194,6 +198,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnKill(int timeleft)
         {
+            Main.player[Projectile.owner].usedAegisFruit = false;
             for (int i = 0; i < 20; i++)
             {
                 Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
@@ -221,7 +226,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             for (int i = 0; i < Projectile.Distance(hand); i += (int)(TextureAssets.Chain12.Value.Height * Projectile.scale))
             {
                 Vector2 pos = Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(hand));
-                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Scale: 1.7f);
+                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Alpha: 100, Scale: 1.7f);
                 if (!Main.rand.NextBool(3))
                 {
                     d.noGravity = true;
@@ -232,9 +237,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool PreDraw(ref Color lightColor)
         {
-            if (State == 0)
+            Player owner = Main.player[Projectile.owner];
+            if (Projectile.ai[1] == 0 && owner.Alive())
             {
-                Player owner = Main.player[Projectile.owner];
                 Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
                 Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "Chain").Value;
                 float scale = Projectile.scale;
@@ -245,7 +250,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Main.EntitySpriteDraw(chain, pos - Main.screenPosition, null, light, Projectile.AngleTo(hand) + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
                 }
             }
-
+            
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }

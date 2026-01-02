@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Dusts
 {
     internal class FleshHandDust : ModDust
     {
-        //this is literally just normal blood dust but with customdata yeahhhhhhhh
+        //this is literally just normal red torch dust but with customdata yeahhhhhhhh
         public override string Texture => null;
         public override void OnSpawn(Dust dust)
         {

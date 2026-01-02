@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void HoldItem(Player player)
         {
-            if (player.HandPosition != null)
+            if (player.HandPosition != null && !Main.mouseLeft)
             {
                 Dust d = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Blood, Scale: 1.7f);
                 d.position += new Vector2(2 * player.direction, -2);

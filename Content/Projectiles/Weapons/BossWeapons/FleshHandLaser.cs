@@ -28,7 +28,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.timeLeft = 600;
             Projectile.alpha = 255;
             Projectile.extraUpdates = 2;
-            //Projectile.scale = 1.5f;
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -45,6 +44,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.alpha -= (int)(Projectile.velocity.Length() * 0.9f);
             if (Projectile.alpha < 0)
                 Projectile.alpha = 0;
+
+            if (Main.rand.NextBool(10))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.PurpleTorch, Alpha: 100, Scale: 1.5f);
+                d.noGravity = true;
+            }
 
             float num1 = 50f;
             float num2 = 3f;

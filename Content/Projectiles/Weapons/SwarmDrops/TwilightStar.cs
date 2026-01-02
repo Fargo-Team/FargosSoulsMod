@@ -230,8 +230,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.spriteDirection = Projectile.velocity.X > 0 ? -1 : 1;
             Projectile.netUpdate = true;
         }
-
-        public override bool? CanHitNPC(NPC target) => state >= 4;
+        public override bool? CanDamage() => state >= 4;
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

@@ -2639,7 +2639,11 @@ FishStick: {
 
 FleshHand: {
 	DisplayName: Flesh Hand
-	Tooltip: "'The enslaved minions of a defeated foe...'"
+	Tooltip:
+		'''
+		Fires lasers and slowly generates rabid Hungry while in use
+		'The enslaved minions of a defeated foe...'
+		'''
 }
 
 Eyeleash: {

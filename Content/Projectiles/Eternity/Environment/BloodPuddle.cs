@@ -13,7 +13,8 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
-{
+{   
+    // TODO: Move to NPCs Folder.
     public class BloodPuddle : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Environment", Name);
@@ -22,6 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
         {
             NPCID.Sets.TrailingMode[Type] = 2;
             NPCID.Sets.TrailCacheLength[Type] = 20;
+            NPCID.Sets.CantTakeLunchMoney[Type] = true;
             Main.npcFrameCount[Type] = 5;
 
             this.ExcludeFromBestiary();

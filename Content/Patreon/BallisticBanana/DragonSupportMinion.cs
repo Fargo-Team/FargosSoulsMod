@@ -297,7 +297,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
             FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
-            if (sourceProj != null && sourceProj.GetGlobalProjectile(this).DragonBuffTime > 0)
+            if (sourceProj != null && sourceProj.IsMinionOrSentryRelated && sourceProj.GetGlobalProjectile(this).DragonBuffTime > 0)
             { 
                 DragonBuffTime += 180;
             }

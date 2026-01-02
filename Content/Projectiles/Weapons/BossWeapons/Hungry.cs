@@ -1,7 +1,12 @@
+using System;
+using System.IO;
+using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,7 +19,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             Main.projFrames[Type] = 6;
         }
 
@@ -22,52 +27,152 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             Projectile.width = 24;
             Projectile.height = 24;
-            Projectile.aiStyle = 1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.penetrate = 4;
-            Projectile.timeLeft = 240;
+            Projectile.penetrate = -1;
+            Projectile.timeLeft = 900;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 10;
-            AIType = ProjectileID.Bullet;
+            Projectile.tileCollide = false;
+        }
+
+        public int MaxRange = 16 * 25;
+        ref float Timer => ref Projectile.ai[0];
+        ref float State => ref Projectile.ai[1];
+        public Vector2 RandomHoverMain;
+        public Vector2 RandomHoverSide;
+        public Vector2 mousePos;
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.WriteVector2(RandomHoverMain);
+            writer.WriteVector2(RandomHoverSide);
+            writer.WriteVector2(mousePos);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            RandomHoverMain = reader.ReadVector2();
+            RandomHoverSide = reader.ReadVector2();
+            mousePos = reader.ReadVector2();
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            SoundEngine.PlaySound(SoundID.NPCDeath13 with { Pitch = 0.3f, Volume = 0.66f}, Projectile.Center);
+            Projectile.scale = Main.rand.NextFloat(0.9f, 1.1f);
         }
 
         public override void AI()
         {
-            if (++Projectile.frameCounter > 4)
+            Player owner = Main.player[Projectile.owner];
+            if (owner.whoAmI == Main.myPlayer)
+                mousePos = Main.MouseWorld;
+            Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
+            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(mousePos, 1200, true));
+
+            if (Projectile.frameCounter++ >= 4)
             {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                {
-                    Projectile.frame = 0;
-                }
                 Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
             }
 
-            //dust!
-            int dustId = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.RedTorch, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y + 2f), Projectile.width, Projectile.height + 5, DustID.RedTorch, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId3].noGravity = true;
-
-            const int aislotHomingCooldown = 0;
-            const int homingDelay = 15;
-            const float desiredFlySpeedInPixelsPerFrame = 60;
-
-            float amountOfFramesToLerpBy = 40; //120 - 33 * modifier; // minimum of 1, please keep in full numbers even though it's a float!
-
-            Projectile.ai[aislotHomingCooldown]++;
-            if (Projectile.ai[aislotHomingCooldown] > homingDelay)
+            Timer++;
+            if (State == 0) //chained
             {
-                Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
+                if (Timer % 100 == 0 || Timer == 1)
+                    RandomHoverMain = Main.rand.NextVector2Circular(80, 80);
+                if (Timer % 30 == 0 || Timer == 1)
+                    RandomHoverSide = Main.rand.NextVector2Circular(20, 20);
 
-                NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 600, true));
-                if (n.Alive())
+                float distance = Math.Min(320, owner.Distance(mousePos));
+                Vector2 desiredPos = owner.Center + (Vector2.Normalize(mousePos - owner.Center) * distance) + RandomHoverMain + RandomHoverSide;
+
+                if (target.Alive() && target.Distance(mousePos) < 300) //small homing/auto assist effect
+                    desiredPos = Vector2.Lerp(desiredPos, target.Hitbox.ClosestPointInRect(desiredPos), 0.5f);
+
+                if (Timer % 100 < 50) //real hungries alternate between having high range and low range, this mimics that but less extreme
+                    desiredPos = Vector2.Lerp(desiredPos, hand, 0.2f);
+
+                float accel = 0.6f;
+                float decel = 0.4f;
+                float resistance = Projectile.velocity.Length() * accel / 20f;
+                if (Projectile.Distance(desiredPos) > 25)
+                    Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.position, desiredPos, Projectile.velocity, accel - resistance, decel + resistance);
+
+                //further anti clumping
+                foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == Type && p.whoAmI != Projectile.whoAmI))
                 {
-                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(n.Center) * desiredFlySpeedInPixelsPerFrame;
+                    if (p.Center.Distance(Projectile.Center) < 20)
+                    {
+                        if (Projectile.position.X < p.position.X)
+                            Projectile.velocity.X -= 1f;
+                        else Projectile.velocity.X += 1f;
+                        if (Projectile.position.Y < p.position.Y) 
+                            Projectile.velocity.Y -= 1f;
+                        else Projectile.velocity.Y += 1f;
+                    }
+                }
+                Projectile.rotation = Projectile.DirectionTo(hand).ToRotation() - MathHelper.PiOver2;
+                Projectile.spriteDirection = Math.Sign(hand.X - Projectile.position.X);
+
+                if (Projectile.Center.Distance(owner.Center) > 1000)
+                    Projectile.Center = owner.Center;
+
+                if (Main.rand.NextBool(30))
+                {
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
+                    if (!Main.rand.NextBool(3))
+                        d.noGravity = true;
+                    else d.scale = 1.2f;
+                }
+
+                //release
+                if (Timer >= 480 && Main.rand.NextBool(10))
+                {
+                    if (target.Alive())
+                    {
+                        State = 1;
+                        Timer = 0;
+                        Projectile.velocity = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * 10;
+                        Projectile.penetrate = 3;
+                        Projectile.usesIDStaticNPCImmunity = false;
+                        Projectile.usesLocalNPCImmunity = true;
+                        Projectile.localNPCHitCooldown = 10;
+                        Projectile.netUpdate = true;
+                        Projectile.tileCollide = true;
+
+                        if (!Main.dedServ)
+                            SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = 0.2f }, Projectile.Center);
+
+                        Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
+                        if (!Main.rand.NextBool(3)) 
+                            d.noGravity = true;
+                        else d.scale = 1f;
+                        d.velocity += Projectile.velocity / 2;
+
+                        ChainDust();
+                    }
+                    else Projectile.Kill();
+                }
+            }
+            else //unchained
+            {
+                if (Timer > 20) Timer = 20;
+                float desiredFlySpeedInPixelsPerFrame = 10 + Timer;
+                const float amountOfFramesToLerpBy = 25; // minimum of 1, please keep in full numbers even though it's a float!
+                if (target.Alive())
+                {
+                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * desiredFlySpeedInPixelsPerFrame;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
                 }
+                Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+                Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
+
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
+                d.velocity -= Projectile.velocity;
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale = 1.2f;
             }
         }
 
@@ -77,47 +182,71 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.velocity.X = -oldVelocity.X;
             if (Projectile.velocity.Y != oldVelocity.Y)
                 Projectile.velocity.Y = -oldVelocity.Y;
+            return base.OnTileCollide(oldVelocity);
+        }
 
-            return --Projectile.penetrate <= 0;
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            //reduced damage to targets behind walls like yoyos
+            if (State == 0 && !Collision.CanHit(Projectile, target))
+                modifiers.SourceDamage *= 0.75f;
         }
 
         public override void OnKill(int timeleft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
+            for (int i = 0; i < 20; i++)
             {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[num469].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.velocity *= 2f;
+                }
+                else 
+                {
+                    d.fadeIn = 1;
+                    d.scale = 2f; 
+                }
+                d.velocity += Projectile.velocity / 2;
+            }
+
+            if (State == 0)
+                ChainDust();
+        }
+
+        public void ChainDust()
+        {
+            Player owner = Main.player[Projectile.owner];
+            Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
+            for (int i = 0; i < Projectile.Distance(hand); i += (int)(TextureAssets.Chain12.Value.Height * Projectile.scale))
+            {
+                Vector2 pos = Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(hand));
+                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Scale: 1.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale = 2f;
+                }
             }
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
-            SpriteEffects effects = Projectile.velocity.X > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+            if (State == 0)
             {
-                Color color27 = color26 * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Player owner = Main.player[Projectile.owner];
+                Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
+                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "Chain").Value;
+                float scale = Projectile.scale;
+                for (int i = 0; i < Projectile.Distance(hand); i += (int)(chain.Height * scale))
+                {
+                    Vector2 pos = Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(hand));
+                    Color light = Lighting.GetColor(pos.ToTileCoordinates());
+                    Main.EntitySpriteDraw(chain, pos - Main.screenPosition, null, light, Projectile.AngleTo(hand) + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                }
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

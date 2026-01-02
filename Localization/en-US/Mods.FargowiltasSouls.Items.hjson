@@ -25,8 +25,7 @@ AncientHallowEnchant: {
 	DisplayName: Ancient Hallowed Enchantment
 	Tooltip:
 		'''
-		Summons a Terraprisma familiar that takes a minion slot
-		The sword follows the direction of your mouse
+		Summons a Terraprisma familiar that follows the direction of your mouse
 		Press Right Click to slash with the sword
 		Slashing enemy projectiles reflects them back at the enemy
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
@@ -2640,7 +2639,11 @@ FishStick: {
 
 FleshHand: {
 	DisplayName: Flesh Hand
-	Tooltip: "'The enslaved minions of a defeated foe...'"
+	Tooltip:
+		'''
+		Fires lasers and slowly generates rabid Hungry while in use
+		'The enslaved minions of a defeated foe...'
+		'''
 }
 
 Eyeleash: {
@@ -3856,4 +3859,19 @@ DragonSupportStaff: {
 TreeChainsaw: {
 	DisplayName: Tree Chainsaw
 	Tooltip: ""
+}
+
+AzureknightsChestpiece: {
+	DisplayName: Azureknight's Chestpiece
+	Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	DisplayName: Azureknight's Leggings
+	Tooltip: ""
+}
+
+FortissimoHairpin: {
+	DisplayName: Fortissimo Hairpin
+	Tooltip: "'A blinding sense of justice can be one's downfall'"
 }

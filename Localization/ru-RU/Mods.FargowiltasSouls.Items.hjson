@@ -3891,7 +3891,17 @@ DragonSupportStaff: {
 		'''
 }
 
-TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
+AzureknightsChestpiece: {
+	// DisplayName: Azureknights Chestpiece
+	// Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	// DisplayName: Azureknights Leggings
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	// DisplayName: Fortissimo Hairpin
 	// Tooltip: ""
 }

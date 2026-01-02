@@ -1155,7 +1155,7 @@ DubiousCircuitry: {
 		''' */
 	/* RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Exposed
+		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
 		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
 		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
@@ -1473,7 +1473,7 @@ ReinforcedPlating: {
 	// DisplayName: Reinforced Plating
 	/* Tooltip:
 		'''
-		Grants immunity to knockback and Exposed
+		Grants immunity to knockback and Defenseless
 		Reduces damage taken by 4%
 		Further increases defense and damage reduction while afflicted with a debuff
 		'The sturdiest piece of a defeated foe'

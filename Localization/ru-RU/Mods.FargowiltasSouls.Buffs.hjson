@@ -211,6 +211,7 @@ CurseoftheMoonBuff: {
 DefenselessBuff: {
 	DisplayName: Пробитие
 	Description: Ваше сопротивление урону снижено вдвое
+	// DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {

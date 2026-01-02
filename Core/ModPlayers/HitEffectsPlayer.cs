@@ -472,20 +472,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-            /*
-            if (ModContent.GetInstance<SoulConfig>().BigTossMode)
-            {
-                AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-
-                Vector2 attacker = default;
-                if (npc != null)
-                    attacker = npc.Center;
-                else if (proj != null)
-                    attacker = proj.Center;
-                if (attacker != default)
-                    Player.velocity = Vector2.Normalize(Player.Center - attacker) * 30 * 2;
-            }
-            */
         }
 
         public override bool CanBeHitByNPC(NPC npc, ref int CooldownSlot)
@@ -633,29 +619,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                     NekomiMeter = 0;
             }
 
-            /*if ((player.HasEffectEnchant<TurtleSmashEffect>() || player.FargoSouls().ShellHide) && !player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
-            {
-                int shelldmg = info.SourceDamage;
-                if (player.HasEffectEnchant<TurtleEffect>())
-                    TurtleShellHP -= shelldmg;
-                if (!Main.dedServ && player.FargoSouls().ShellHide)
-                {
-                    for (int j = 0; j < 6; j++)
-                    {
-                        if (shelldmg < 60)
-                            break;
-                        shelldmg -= 60;
-                        int i = j % 9;
-                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
-                        int type = i + 1;
-                        Gore.NewGore(player.GetSource_Accessory(player.EffectItem<TurtleEffect>()), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"TurtleFragment{type}").Type, Main.rand.NextFloat(0.7f, 1.3f));
-                    }
-                }
-            }*/
-
             if (Defenseless)
             {
+                int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);
+                DefenselessLostDefense += defenseloss;
+                DefenseRecoveryTimer = 0;
+
+                Rectangle pos = new(Player.Hitbox.X, Player.Hitbox.Y - 48, Player.Hitbox.Width, Player.Hitbox.Height);
+                CombatText.NewText(pos, Color.LightGray, Language.GetTextValue("Mods.FargowiltasSouls.Buffs.DefenselessBuff.DefenseLoss", defenseloss), true);
+
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f}, Player.Center);
                 for (int i = 0; i < 30; i++)

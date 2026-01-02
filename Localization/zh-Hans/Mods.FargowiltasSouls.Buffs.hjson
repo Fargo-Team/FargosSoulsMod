@@ -211,6 +211,7 @@ CurseoftheMoonBuff: {
 DefenselessBuff: {
 	DisplayName: 毫无防御
 	Description: 你的防御完全崩溃了
+	// DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {

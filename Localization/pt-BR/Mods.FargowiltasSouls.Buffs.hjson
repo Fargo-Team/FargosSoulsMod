@@ -209,8 +209,9 @@ CurseoftheMoonBuff: {
 }
 
 DefenselessBuff: {
-	// DisplayName: Exposed
-	// Description: Halves your damage reduction
+	// DisplayName: Defenseless
+	// Description: Taking damage weakens your armor
+	// DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {

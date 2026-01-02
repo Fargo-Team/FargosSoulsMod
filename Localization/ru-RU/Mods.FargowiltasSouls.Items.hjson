@@ -3890,3 +3890,8 @@ DragonSupportStaff: {
 		«Нет, ты не „хорошая дракоша“, этот бафф полное [i:5395]»
 		'''
 }
+
+TreeChainsaw: {
+	// DisplayName: Tree Chainsaw
+	// Tooltip: ""
+}

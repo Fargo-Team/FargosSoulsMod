@@ -3852,3 +3852,8 @@ DragonSupportStaff: {
 		'I'm not calling you a "good dragon," that buff was [i:5395]'
 		'''
 }
+
+TreeChainsaw: {
+	DisplayName: Tree Chainsaw
+	Tooltip: ""
+}

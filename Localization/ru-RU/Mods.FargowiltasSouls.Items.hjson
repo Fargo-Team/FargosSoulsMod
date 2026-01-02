@@ -3890,3 +3890,18 @@ DragonSupportStaff: {
 		«Нет, ты не „хорошая дракоша“, этот бафф полное [i:5395]»
 		'''
 }
+
+AzureknightsChestpiece: {
+	// DisplayName: Azureknights Chestpiece
+	// Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	// DisplayName: Azureknights Leggings
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	// DisplayName: Fortissimo Hairpin
+	// Tooltip: ""
+}

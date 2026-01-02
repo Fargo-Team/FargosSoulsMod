@@ -3877,3 +3877,18 @@ DragonSupportStaff: {
 		'I'm not calling you a "good dragon," that buff was [i:5395]'
 		''' */
 }
+
+AzureknightsChestpiece: {
+	// DisplayName: Azureknights Chestpiece
+	// Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	// DisplayName: Azureknights Leggings
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	// DisplayName: Fortissimo Hairpin
+	// Tooltip: ""
+}

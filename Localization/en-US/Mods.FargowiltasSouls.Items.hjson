@@ -3855,3 +3855,18 @@ DragonSupportStaff: {
 		'I'm not calling you a "good dragon," that buff was [i:5395]'
 		'''
 }
+
+AzureknightsChestpiece: {
+	DisplayName: Azureknight's Chestpiece
+	Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	DisplayName: Azureknight's Leggings
+	Tooltip: ""
+}
+
+FortissimoHairpin: {
+	DisplayName: Fortissimo Hairpin
+	Tooltip: "'A blinding sense of justice can be one's downfall'"
+}

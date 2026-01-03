@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile<CrucibleCosmosSheet>();
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
     }

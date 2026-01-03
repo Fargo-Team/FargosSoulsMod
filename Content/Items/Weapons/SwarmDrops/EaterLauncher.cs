@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient(ModContent.ItemType<EnergizerWorm>())
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

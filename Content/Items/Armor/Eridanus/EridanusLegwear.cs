@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -36,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
             .AddIngredient(ItemID.FragmentVortex, 5)
             .AddIngredient(ItemID.FragmentNebula, 5)
             .AddIngredient(ItemID.FragmentStardust, 5)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
@@ -77,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.CharmofMyths)
             .AddIngredient(ItemID.ShinyStone)
             .AddIngredient(ItemID.HandWarmer)
-            .AddTile<CrucibleCosmosSheet>()
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

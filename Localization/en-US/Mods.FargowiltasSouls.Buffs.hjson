@@ -737,6 +737,6 @@ RunicRitualBuff: {
 }
 
 DragonSupportBuff: {
-	DisplayName: Magma Dragon
-	Description: The dragon!
+	DisplayName: The Dragon!
+	Description: I'm not calling you a "good dragon," that buff was [i:5395]
 }

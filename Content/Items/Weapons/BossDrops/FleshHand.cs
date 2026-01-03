@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void SetDefaults()
         {
-            Item.damage = 50;
+            Item.damage = 45;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 10;
             Item.width = 50;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void HoldItem(Player player)
         {
-            if (player.HandPosition != null && !Main.mouseLeft)
+            if (player.HandPosition != null && player.ownedProjectileCounts[Item.shoot] < 1)
             {
                 Dust d = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Blood, Scale: 1.7f);
                 d.position += new Vector2(2 * player.direction, -2);

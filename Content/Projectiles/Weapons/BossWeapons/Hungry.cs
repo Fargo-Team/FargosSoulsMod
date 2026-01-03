@@ -59,7 +59,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void OnSpawn(IEntitySource source)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath13 with { Pitch = 0.3f, Volume = 0.66f}, Projectile.Center);
-            Projectile.scale = Main.rand.NextFloat(0.9f, 1.1f);
+
+            //random scale, needs to be set numbers or else it causes chain drawing to rarely crash
+            Projectile.scale *= Main.rand.NextFromList(0.9f, 0.95f, 1f, 1.05f, 1.1f);
         }
 
         public override void AI()
@@ -238,9 +240,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override bool PreDraw(ref Color lightColor)
         {
             Player owner = Main.player[Projectile.owner];
-            if (Projectile.ai[1] == 0 && owner.Alive())
+            if (Projectile.ai[1] == 0 && owner.Alive() && owner.HandPosition != null)
             {
-                Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
+                Vector2 hand = owner.HandPosition.Value;
                 Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "Chain").Value;
                 float scale = Projectile.scale;
                 for (int i = 0; i < Projectile.Distance(hand); i += (int)(chain.Height * scale))

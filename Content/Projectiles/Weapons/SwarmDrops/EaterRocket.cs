@@ -16,8 +16,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 8;
         }
         public override void SetDefaults()
         {
@@ -55,6 +56,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             //    Projectile.ai[1] = 1;
             //    Projectile.timeLeft = 10;
             //}
+
+            if (++Projectile.frameCounter >= 7)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+            }
         }
 
         bool sweetspot;
@@ -150,6 +158,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D glowTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "EaterRocket_glow").Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
@@ -170,6 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(glowTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

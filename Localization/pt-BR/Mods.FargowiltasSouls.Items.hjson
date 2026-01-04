@@ -2975,9 +2975,9 @@ Regurgitator: {
 	// DisplayName: The Regurgitator
 	/* Tooltip:
 		'''
-		Grows a Hungry when firing
-		Hungry deals much more damage when fully charged
-		'The enslaved face of a defeated foe...'
+		Grows two laser-shooting appendages that target your cursor
+		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
+		'The enslaved chambers of a defeated foe...'
 		''' */
 }
 

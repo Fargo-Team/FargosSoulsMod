@@ -32,6 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.hide = true;
             Projectile.ignoreWater = true;
+
+            Projectile.ContinuouslyUpdateDamageStats = true;
         }
         public float ShootTimer;
         public override bool? CanDamage() => false;
@@ -132,8 +134,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             SpriteEffects flip = direction == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             if (player.channel)
             {
-                Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(32, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
-                Main.EntitySpriteDraw(glowTexture, drawPos, null, Color.White, rot, new Vector2(32, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
+                Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
+                Main.EntitySpriteDraw(glowTexture, drawPos, null, Color.White, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
             }      
             return false;
         }

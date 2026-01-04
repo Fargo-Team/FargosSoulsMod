@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -7,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
@@ -30,43 +32,47 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 1200;
             Projectile.extraUpdates = 1;
+        }
 
-            //Projectile.penetrate = 99;
-            //Projectile.usesLocalNPCImmunity = true;
-            //Projectile.localNPCHitCooldown = 20;
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
+            Projectile.ai[1] = Main.rand.NextFloat(-10, 10);
         }
 
         public override void AI()
         {
             //dust!
+            Projectile.ai[1]++;
             int width = 3;   
             Vector2 dustCenter = Projectile.Center - Vector2.UnitX * width;
             Vector2 dustSpinny = Projectile.velocity;
             dustSpinny.Normalize();
             dustCenter -= dustSpinny * Projectile.width / 2;
             dustSpinny *= Projectile.width / 2;
-            dustSpinny = dustSpinny.RotatedBy(Projectile.timeLeft * MathF.Tau / 23f);
+            dustSpinny = dustSpinny.RotatedBy(Projectile.ai[1] * MathF.Tau / 23f);
             dustCenter += dustSpinny;
-            int dustId = Dust.NewDust(dustCenter, width * 2, width * 2, DustID.PurpleCrystalShard, 0f, 0f, 100, default, 1f);
+            int dustId = Dust.NewDust(dustCenter, width * 2, width * 2, DustID.CursedTorch, 0f, 0f, 100, default, 1.5f);
             Main.dust[dustId].noGravity = true;
             Main.dust[dustId].velocity *= 0;
 
-            //if (Projectile.penetrate < 99 && Projectile.ai[1] != 1)
-            //{
-            //    Projectile.ai[1] = 1;
-            //    Projectile.timeLeft = 10;
-            //}
-
-            if (++Projectile.frameCounter >= 7)
+            if (++Projectile.frameCounter >= 4)
             {
                 Projectile.frameCounter = 0;
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
+
+            DelegateMethods.v3_1 = new Vector3(0, 0.8f, 0);
+            Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity, 10, DelegateMethods.CastLight);
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(BuffID.CursedInferno, 420);
         }
 
         bool sweetspot;
-
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             Player owner = Main.player[Projectile.owner];
@@ -88,38 +94,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            //dust
-            /*for (int num468 = 0; num468 < 20; num468++)
-            {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 1.5f);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[num469].velocity *= 1.5f;
-            }*/
-
             if (sweetspot)
             {
                 for (int i = 0; i < 3; i++)
                 {
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WitherLightning, 0f, 0f, 100, new Color(), 1f);
-                    Main.dust[index2].noGravity = false;
-                    Main.dust[index2].velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Main.dust[index2].velocity *= Main.rand.NextFloat(0.5f, 1.3f);
-                    Main.dust[index2].scale *= Main.rand.NextFloat(0.8f, 1.2f);
+                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.5f) * Main.rand.NextFloat(1f, 1.5f);
+                    new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + vel, vel, Color.Lime, 0.2f, 40, true).Spawn();
                 }
             }
             else
             {
                 for (int i = 0; i < 5; i++)
                 {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptTorch, 0f, 0f, 100, default, 1.5f);
+                    int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, 0f, 0f, 100, default, 1.5f);
                     Main.dust[dust].noGravity = true;
                     Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CorruptTorch, 0f, 0f, 100, default, 1.5f);
+                    Main.dust[dust].velocity += Projectile.velocity / 10;
+                    dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, 0f, 0f, 100, default, 1f);
                     Main.dust[dust].velocity *= 3f;
+                    Main.dust[dust].velocity += Projectile.velocity / 10;
                 }
             }
 
@@ -129,30 +122,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             for (int j = 0; j < (sweetspot ? 4 : 2); j++)
             {
-                Color color = Color.Lerp(Color.DarkViolet, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
+                Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
                 int lifetime = Main.rand.Next(18, 32);
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) / 4, color, lifetime, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau));
-                p.Spawn();
-                /*
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity += new Vector2(1, 1).RotatedBy(MathHelper.TwoPi / 4 * j);
-                */
+                new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) / 4, color, lifetime, 1f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
             }
-
-            /*if (Projectile.owner == Main.myPlayer)
-            {
-                int max = 2;
-                for (int i = 0; i < max; i++)
-                {
-                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(Main.rand.Next(-10, 10), Main.rand.Next(-10, 10)), ProjectileID.TinyEater, Projectile.damage / 6, Projectile.knockBack / 6, Main.myPlayer);
-                    if (p != Main.maxProjectiles)
-                        Main.projectile[p].DamageType = DamageClass.Ranged;
-                }
-            }*/
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -163,15 +136,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = Color.Purple * Projectile.Opacity * 0.55f;
+                Color color27 = Color.Lime * Projectile.Opacity * 0.55f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];

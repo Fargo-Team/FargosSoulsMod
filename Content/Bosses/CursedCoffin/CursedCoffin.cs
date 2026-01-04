@@ -330,7 +330,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], -1);
 		}
 
-		public override void BossLoot(ref string name, ref int potionType)
+		public override void BossLoot(ref int potionType)
 		{
 			potionType = ItemID.HealingPotion;
 		}

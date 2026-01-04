@@ -1,7 +1,4 @@
-
 using System;
-using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
@@ -154,6 +151,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Particle p = new ElectricSpark(position, velocity / 5 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(0.75f, 1.5f), Main.rand.Next(35, 55), true, Color.DarkRed);
                         p.Spawn();
                     }
+
+                    if (ReleaseHungry == 6 && !Main.gamePaused)
+                    {
+                        Vector2 randompos = position + (Main.rand.NextVector2Square(-40, 20) * Projectile.direction);
+                        Vector2 vel = Main.rand.NextVector2Circular(2, 2);
+                        vel.Y -= Projectile.height / 10;
+                        Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
+                        if (Main.rand.NextBool(4))
+                            new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
+                    }
+
                     HungryBuffer = ReleaseHungry;
                 }
                 else //letting go
@@ -185,6 +193,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             SpriteEffects flip = direction == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
             float shake = 0;
+            float scale = Projectile.scale;
             if (Timer < -10) //start anim
                 shake = MathHelper.Lerp(-0.5f, 3, (Timer + 70) / 60);
             else if (Timer < 0) //start anim aftermath
@@ -193,13 +202,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 shake = ReleaseHungry / 12f;
                 if (ReleaseHungry == 6) shake *= 2;
+                scale += ReleaseHungry / 20f;
             }
 
             if (shake < 0) 
                 shake = 0;
             drawPos += Main.rand.NextVector2CircularEdge(shake, shake);
 
-            Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(40, player.direction > 0 ? 48 : 12), Projectile.scale, flip);
+            Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(40, player.direction > 0 ? 48 : 12), scale, flip);
 
             return false;
         }
@@ -212,7 +222,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 velocity = Projectile.velocity * player.HeldItem.shootSpeed;
                 Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 30 : -34).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
                 Texture2D shine = MiscTexturesRegistry.ShineFlareTexture.Value;
-                float flarescale = Projectile.localAI[0] / 120;
+                float flarescale = Projectile.localAI[0] / 90;
                 for (int i = 0; i < 4; i++)
                 {
                     Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Red with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, flarescale + 0.05f, 0, 0f);

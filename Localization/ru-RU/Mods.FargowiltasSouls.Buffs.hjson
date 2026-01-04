@@ -210,7 +210,7 @@ CurseoftheMoonBuff: {
 
 DefenselessBuff: {
 	DisplayName: Пробитие
-	Description: Ваше сопротивление урону снижено вдвое
+	Description: Получаемый урон снижает вашу защиту
 	// DefenseLoss: -{0}
 }
 
@@ -737,6 +737,6 @@ RunicRitualBuff: {
 }
 
 DragonSupportBuff: {
-	DisplayName: Магматическая дракониха
-	Description: Та самая!
+	DisplayName: Та самая дракониха!
+	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
 }

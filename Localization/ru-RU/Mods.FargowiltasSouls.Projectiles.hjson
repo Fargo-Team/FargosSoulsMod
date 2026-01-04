@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: Проникатель
 PenetratorThrown.DisplayName: Проникатель
 PenetratorWand.DisplayName: Проникатель
 PenetratorSphereRing.DisplayName: Фантазматическая сфера
-Hungry.DisplayName: Голодный
-RegurgitatorHungry.DisplayName: Голодный
+// FleshHandHungry.DisplayName: Hungry
+// RegurgitatorEye.DisplayName: Hungry
 EyeleashFlail.DisplayName: Булава-глаз
 LeashofCthulhuEyeProjectile.DisplayName: Глаз привязи
 LeashofCthulhuFlail.DisplayName: Булава Ктулху
@@ -931,3 +931,5 @@ AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
 // TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
 // FleshHandHeld.DisplayName: Flesh Hand Held
 // FleshHandLaser.DisplayName: Hand Laser
+// RegurgitatorHeld.DisplayName: Regurgitator Held
+// RegurgitatorMass.DisplayName: Regurgitated Mass

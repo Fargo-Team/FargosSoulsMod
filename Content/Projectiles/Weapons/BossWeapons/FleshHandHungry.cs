@@ -13,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
-    public class Hungry : ModProjectile
+    public class FleshHandHungry : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
 
@@ -70,9 +70,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (owner.whoAmI == Main.myPlayer)
                 mousePos = Main.MouseWorld;
             Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
-            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(mousePos, 1200, true));
+            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(State == 0 ? mousePos : Projectile.Center, 1200, true));
 
-            if (Projectile.frameCounter++ >= 4)
+            if (Projectile.frameCounter++ >= 4 && Main.projFrames[Type] > 1)
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 if (Main.rand.NextBool(30))
                 {
-                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Alpha: 100, Scale: 1.7f);
                     if (!Main.rand.NextBool(3))
                         d.noGravity = true;
                     else d.scale = 1.2f;
@@ -203,7 +203,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Main.player[Projectile.owner].usedAegisFruit = false;
             for (int i = 0; i < 20; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
                 if (!Main.rand.NextBool(3))
                 {
                     d.noGravity = true;
@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (Projectile.ai[1] == 0 && owner.Alive() && owner.HandPosition != null)
             {
                 Vector2 hand = owner.HandPosition.Value;
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "Chain").Value;
+                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
                 float scale = Projectile.scale;
                 for (int i = 0; i < Projectile.Distance(hand); i += (int)(chain.Height * scale))
                 {

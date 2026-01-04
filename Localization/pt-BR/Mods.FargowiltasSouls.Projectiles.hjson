@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: O Penetrador
 PenetratorThrown.DisplayName: O Penetrador
 PenetratorWand.DisplayName: O Penetrador
 PenetratorSphereRing.DisplayName: Anel Fantasmagórico
-Hungry.DisplayName: Faminto
-// RegurgitatorHungry.DisplayName: Hungry
+// FleshHandHungry.DisplayName: Hungry
+// RegurgitatorEye.DisplayName: Hungry
 // EyeleashFlail.DisplayName: Eyeleash Flail
 // LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
 // LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
@@ -931,3 +931,5 @@ PlasmaProj.DisplayName: Raio de Plasma
 // TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
 // FleshHandHeld.DisplayName: Flesh Hand Held
 // FleshHandLaser.DisplayName: Hand Laser
+// RegurgitatorHeld.DisplayName: Regurgitator Held
+// RegurgitatorMass.DisplayName: Regurgitated Mass

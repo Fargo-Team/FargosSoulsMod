@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Dusts
         public override void OnSpawn(Dust dust)
         {
             dust.noGravity = true;
-            int desiredVanillaDustTexture = DustID.RedTorch;
+            int desiredVanillaDustTexture = DustID.CrimsonTorch;
             int frameX = desiredVanillaDustTexture * 10 % 1000;
             int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
             dust.frame = new Rectangle(frameX, frameY, 8, 8);
@@ -26,6 +26,6 @@ namespace FargowiltasSouls.Content.Dusts
             }
             return true;
         }
-        public override Color? GetAlpha(Dust dust, Color lightColor) => new Color(255, 255, 255, 0) * ((255f - dust.alpha) / 255f);
+        public override Color? GetAlpha(Dust dust, Color lightColor) => new Color(255, 200, 200, 0) * ((255f - dust.alpha) / 255f);
     }
 }

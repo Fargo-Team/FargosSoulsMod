@@ -2,9 +2,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.Graphics.Shaders;
-using Terraria.ID;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
@@ -32,7 +29,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         {
             Velocity *= 0.95f;
             Scale *= 0.95f;
-            Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio) ;
+            Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio);
             Rotation += Velocity.X * 0.2f;
         }
 

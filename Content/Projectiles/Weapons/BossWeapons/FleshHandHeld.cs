@@ -37,6 +37,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
+            if (!player.Alive())
+                Projectile.Kill();
             Vector2 pcenter = player.RotatedRelativePoint(player.MountedCenter);
 
             Timer += 1; //TODO: refactor shoot conditionals so that this can work with attack speed
@@ -101,7 +103,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     else if (canShoot)
                     {
                         bool hungry = Timer == 100;
-                        bool mana = player.CheckMana(player.HeldItem, pay: true);
+                        //dont consume mana on first shot since holdout spawn does that
+                        bool mana = Timer == 1 || player.CheckMana(player.HeldItem, pay: true);
                         if (mana)
                         {
                             Vector2 vel = Vector2.Normalize(Projectile.velocity) * 10;
@@ -110,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             if (!hungry) vel = vel.RotatedByRandom(MathHelper.Pi / 20);
                             else vel *= 2;
                             int dmg = (int)(Projectile.damage * (hungry ? 0.5f : 1));
-                            int type = hungry ? ModContent.ProjectileType<Hungry>() : ModContent.ProjectileType<FleshHandLaser>();
+                            int type = hungry ? ModContent.ProjectileType<FleshHandHungry>() : ModContent.ProjectileType<FleshHandLaser>();
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + vel, vel, type, dmg, Projectile.knockBack, Projectile.owner, 0f);
 
                             //dust
@@ -119,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                                 for (int i = 0; i < 10; i++)
                                 {
                                     Vector2 dvel = vel.RotatedByRandom(MathHelper.Pi / 20) * Main.rand.NextFloat(0.4f, 0.6f);
-                                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5) + (dvel*5), DustID.PurpleTorch, Alpha: 100, Scale: 2);
+                                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5) + (dvel * 5), DustID.PurpleTorch, Alpha: 100, Scale: 2);
                                     d.noGravity = true;
                                     d.velocity = dvel + player.velocity;
                                 }
@@ -145,6 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                                 }
                             }
                         }
+                        else Projectile.Kill();
                     }
                 }
                 else Projectile.Kill();

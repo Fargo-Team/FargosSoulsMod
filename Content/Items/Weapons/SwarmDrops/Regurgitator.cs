@@ -15,14 +15,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class Regurgitator : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
-        public int counter;
+        private int delay;
+        private bool lastLMouse = false;
 
         public override void SetDefaults()
         {
             Item.damage = 90;
             Item.DamageType = DamageClass.Magic;
             Item.channel = true;
-            Item.mana = 6;
+            Item.mana = 12;
             Item.width = 24;
             Item.height = 24;
             Item.useTime = 8;
@@ -30,33 +31,20 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2f;
-            Item.UseSound = SoundID.Item12;
             Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Purple;
             Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<RegurgitatorHungry>();
-            Item.shootSpeed = 20f;
+            Item.shoot = ModContent.ProjectileType<RegurgitatorHeld>();
+            Item.shootSpeed = 24f;
+            Item.noUseGraphic = true;
+            Item.channel = true;
         }
 
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        public override void OnConsumeMana(Player player, int manaConsumed)
         {
-            const int FACTOR = 10; // (Make sure this is even)
-
-            counter++;
-            if (player.ownedProjectileCounts[type] < 1 && counter % (FACTOR / 2) == 0)
-            {
-                Projectile.NewProjectile(source, position, velocity * 2f, type, damage, knockback, player.whoAmI, 0f, damage);
-                SoundEngine.PlaySound(SoundID.NPCDeath13, position);
-            }
-
-            float rotation = MathHelper.ToRadians(7) * (float)Math.Sin((counter + 0.2) * Math.PI / (FACTOR / 2));
-            Projectile.NewProjectile(source, position, velocity.RotatedBy(rotation) * 0.4f, ModContent.ProjectileType<RegurgitatorLaser>(), damage, knockback, player.whoAmI, ai0: 0);
-            Projectile.NewProjectile(source, position, velocity.RotatedBy(-rotation) * 0.4f, ModContent.ProjectileType<RegurgitatorLaser>(), damage, knockback, player.whoAmI, ai0: 1);
-
-            if (counter >= FACTOR) //reset
-                counter = 0;
-
-            return false;
+            //dont consume mana on holdout spawn
+            if (player.ownedProjectileCounts[Item.shoot] < 1)
+                player.statMana += manaConsumed;
         }
 
         public override void AddRecipes()

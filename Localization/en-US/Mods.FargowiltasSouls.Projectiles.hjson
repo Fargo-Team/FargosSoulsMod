@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: The Penetrator
 PenetratorThrown.DisplayName: The Penetrator
 PenetratorWand.DisplayName: The Penetrator
 PenetratorSphereRing.DisplayName: Phantasmal Sphere
-Hungry.DisplayName: Hungry
-RegurgitatorHungry.DisplayName: Hungry
+FleshHandHungry.DisplayName: Hungry
+RegurgitatorEye.DisplayName: Hungry
 EyeleashFlail.DisplayName: Eyeleash Flail
 LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
 LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
@@ -931,3 +931,5 @@ TreeChainsawProj.DisplayName: Tree Chainsaw
 TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
 FleshHandHeld.DisplayName: Flesh Hand Held
 FleshHandLaser.DisplayName: Hand Laser
+RegurgitatorHeld.DisplayName: Regurgitator Held
+RegurgitatorMass.DisplayName: Regurgitated Mass

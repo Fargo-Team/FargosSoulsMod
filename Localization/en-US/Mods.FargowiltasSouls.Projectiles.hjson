@@ -51,7 +51,7 @@ FishStickProj.DisplayName: Fish Stick
 FishStickShark.DisplayName: Shark
 RegurgitatorLaser.DisplayName: Regurgitator Laser
 GibExplosion.DisplayName: Explosion
-GolemGib.DisplayName: Golem Gibs
+RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: Golem Head
 HellBone.DisplayName: Hell Bone
 HellBonez.DisplayName: Hell Bonez
@@ -406,7 +406,7 @@ OpticRetinazer.DisplayName: Retinazer
 OpticSpazmatism.DisplayName: Spazmatism
 PalmTreeSentry.DisplayName: Palm Tree
 PhantasmalBoltTrueEye.DisplayName: Phantasmal Bolt
-PhantasmalDeathrayPungent.DisplayName: Divine Deathray
+PhantasmalDeathrayPungent.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Phantasmal Deathray
 PhantasmalRing.DisplayName: Phantasmal Ring
 PhantasmalRing2.DisplayName: Phantasmal Ring
@@ -416,7 +416,7 @@ PoisonSeedPlanterasChild.DisplayName: Poison Seed
 Probe1.DisplayName: Probe
 Probe2.DisplayName: Probe
 ProbeLaser.DisplayName: Probe Laser
-PungentEyeball.DisplayName: Pungent Eyeball
+PungentEyeball.DisplayName: Glooming Lantern
 RainbowSlime.DisplayName: Rainbow Slime
 RingDeathray.DisplayName: Phantasmal Deathray
 SaucerDeathray.DisplayName: Saucer Beam
@@ -683,7 +683,7 @@ ObsidianExplosion.DisplayName: Obsidian Explosion
 DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 MagmawJaw.DisplayName: Magmaw Jaw
 MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: Pungent Eyeball Minion
+PungentEyeballMinion.DisplayName: Glooming Lantern
 MinosPrime.DisplayName: Minos Prime
 RainLightning.DisplayName: Rain Lightning
 PlanteraTooth.DisplayName: Plantera Tooth
@@ -922,14 +922,17 @@ NatureSporeCloud.DisplayName: Nature Spore Cloud
 TerraBolt.DisplayName: Terra Bolt
 SniperLaser.DisplayName: Sniper Laser
 Landmine.DisplayName: Landmine
-CactusMineNeedle.DisplayName: Cactus Mine Needle
+CactusMineNeedle.DisplayName: Cactus Needle
 AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
 DragonSupportMinion.DisplayName: Tartarian Dragon
 DragonSupportFireball.DisplayName: Tartarian Fireball
-ProbeLaserHostile.DisplayName: Probe Laser Hostile
+ProbeLaserHostile.DisplayName: Death Laser
 TreeChainsawProj.DisplayName: Tree Chainsaw
-TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
-FleshHandHeld.DisplayName: Flesh Hand Held
+TreeChainsawSplinter.DisplayName: Wooden Splinter
+FleshHandHeld.DisplayName: Flesh Hand
 FleshHandLaser.DisplayName: Hand Laser
-RegurgitatorHeld.DisplayName: Regurgitator Held
+RegurgitatorHeld.DisplayName: Regurgitator
 RegurgitatorMass.DisplayName: Regurgitated Mass
+RockslideHeld.DisplayName: Rockslide
+RockslideSolarRock.DisplayName: Solar Rock
+GolemGib.DisplayName: Golem Gib

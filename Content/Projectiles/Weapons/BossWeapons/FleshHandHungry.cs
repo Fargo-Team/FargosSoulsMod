@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override bool PreDraw(ref Color lightColor)
         {
             Player owner = Main.player[Projectile.owner];
-            if (Projectile.ai[1] == 0 && owner.Alive() && owner.HandPosition != null)
+            if (Projectile.ai[1] == 0 && owner.Alive() && owner.HandPosition.HasValue)
             {
                 Vector2 hand = owner.HandPosition.Value;
                 Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;

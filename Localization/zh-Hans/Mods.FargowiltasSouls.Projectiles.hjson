@@ -51,7 +51,7 @@ FishStickProj.DisplayName: 鱼杖
 FishStickShark.DisplayName: 鲨鱼
 // RegurgitatorLaser.DisplayName: Regurgitator Laser
 GibExplosion.DisplayName: 爆炸
-GolemGib.DisplayName: 石巨人碎片
+// RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: 石巨人头
 HellBone.DisplayName: 地狱之骨
 HellBonez.DisplayName: 地狱骸骨
@@ -922,14 +922,17 @@ EmpressRitual.DisplayName: 女皇结界
 // TerraBolt.DisplayName: Terra Bolt
 // SniperLaser.DisplayName: Sniper Laser
 // Landmine.DisplayName: Landmine
-// CactusMineNeedle.DisplayName: Cactus Mine Needle
+// CactusMineNeedle.DisplayName: Cactus Needle
 // AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
 // DragonSupportMinion.DisplayName: Tartarian Dragon
 // DragonSupportFireball.DisplayName: Tartarian Fireball
-// ProbeLaserHostile.DisplayName: Probe Laser Hostile
+// ProbeLaserHostile.DisplayName: Death Laser
 // TreeChainsawProj.DisplayName: Tree Chainsaw
-// TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
-// FleshHandHeld.DisplayName: Flesh Hand Held
+// TreeChainsawSplinter.DisplayName: Wooden Splinter
+// FleshHandHeld.DisplayName: Flesh Hand
 // FleshHandLaser.DisplayName: Hand Laser
-// RegurgitatorHeld.DisplayName: Regurgitator Held
+// RegurgitatorHeld.DisplayName: Regurgitator
 // RegurgitatorMass.DisplayName: Regurgitated Mass
+// RockslideHeld.DisplayName: Rockslide
+// RockslideSolarRock.DisplayName: Solar Rock
+// GolemGib.DisplayName: Golem Gib

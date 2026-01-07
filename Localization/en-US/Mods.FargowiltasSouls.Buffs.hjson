@@ -438,8 +438,8 @@ PlanterasChildBuff: {
 }
 
 PungentEyeballBuff: {
-	DisplayName: Pungent Eyeball
-	Description: The pungent eyeball will protect you
+	DisplayName: Glooming Lantern
+	Description: The Glooming Lantern will protect you
 }
 
 RainbowSlimeBuff: {

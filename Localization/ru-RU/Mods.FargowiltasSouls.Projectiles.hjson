@@ -51,7 +51,7 @@ FishStickProj.DisplayName: Рыбная палка
 FishStickShark.DisplayName: Акула
 RegurgitatorLaser.DisplayName: Красный лазер
 GibExplosion.DisplayName: Взрыв
-GolemGib.DisplayName: Части тела Голема
+// RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: Голова Голема
 HellBone.DisplayName: Адская кость
 HellBonez.DisplayName: Адские козте
@@ -926,10 +926,13 @@ CactusMineNeedle.DisplayName: Колючка
 AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
 // DragonSupportMinion.DisplayName: Tartarian Dragon
 // DragonSupportFireball.DisplayName: Tartarian Fireball
-// ProbeLaserHostile.DisplayName: Probe Laser Hostile
+// ProbeLaserHostile.DisplayName: Death Laser
 // TreeChainsawProj.DisplayName: Tree Chainsaw
-// TreeChainsawSplinter.DisplayName: Tree Chainsaw Splinter
-// FleshHandHeld.DisplayName: Flesh Hand Held
+// TreeChainsawSplinter.DisplayName: Wooden Splinter
+// FleshHandHeld.DisplayName: Flesh Hand
 // FleshHandLaser.DisplayName: Hand Laser
-// RegurgitatorHeld.DisplayName: Regurgitator Held
+// RegurgitatorHeld.DisplayName: Regurgitator
 // RegurgitatorMass.DisplayName: Regurgitated Mass
+// RockslideHeld.DisplayName: Rockslide
+// RockslideSolarRock.DisplayName: Solar Rock
+// GolemGib.DisplayName: Golem Gib

@@ -3863,7 +3863,7 @@ DragonSupportStaff: {
 
 TreeChainsaw: {
 	DisplayName: Tree Chainsaw
-	Tooltip: "Lodges itself inside struck enemies and releases wooden splinters"
+	Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 
 AzureknightsChestpiece: {

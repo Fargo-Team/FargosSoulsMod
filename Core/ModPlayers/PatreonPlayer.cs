@@ -63,6 +63,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool DragonSupport;
 
+        public bool TigerFood;
+
         public bool dolvan;
         public int dolvanDeathTimer;
 
@@ -117,6 +119,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             RazorContainer = false;
             TouhouBuff = false;
             DragonSupport = false;
+            TigerFood = false;
             dolvan = false;
             Dartslinger = false;
             Exertype = false;

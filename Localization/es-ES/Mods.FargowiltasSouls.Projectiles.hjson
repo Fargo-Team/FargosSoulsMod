@@ -927,6 +927,7 @@
 // DragonSupportMinion.DisplayName: Tartarian Dragon
 // DragonSupportFireball.DisplayName: Tartarian Fireball
 // ProbeLaserHostile.DisplayName: Death Laser
+// Rambo.DisplayName: Rambo
 // TreeChainsawProj.DisplayName: Tree Chainsaw
 // TreeChainsawSplinter.DisplayName: Wooden Splinter
 // FleshHandHeld.DisplayName: Flesh Hand
@@ -936,3 +937,4 @@
 // RockslideHeld.DisplayName: Rockslide
 // RockslideSolarRock.DisplayName: Solar Rock
 // GolemGib.DisplayName: Golem Gib
+// Dingo.DisplayName: Dingo

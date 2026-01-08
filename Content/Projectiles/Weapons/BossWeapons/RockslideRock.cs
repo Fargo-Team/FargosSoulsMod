@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                     Timer = 0;
                     Strength += 1;
-                    SizePositionFix();
+                    Projectile.Resize((int)(64 + (40 * Strength)), (int)(64 + (40 * Strength)));
                     FargoSoulsUtil.DustRing(Projectile.Center, (int)(6 * Strength), DustID.GoldFlame, 6 * Strength);
                 }
             }
@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         PostHitTimer--;
                         if (PostHitTimer < 50)
                         {
-                            Projectile.rotation += Projectile.velocity.X ;
+                            Projectile.rotation += Projectile.velocity.X * (0.005f * Strength);
                             Projectile.aiStyle = -1;
                             Projectile.velocity *= 0.95f;
 
@@ -173,13 +173,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.rotation -= Projectile.velocity.X * (0.016f * Strength); //rotate less
                 }
             }
-        }
-
-        public void SizePositionFix()
-        {
-            Projectile.width = (int)(64 + (40 * Strength));
-            Projectile.height = (int)(64 + (40 * Strength));
-            Projectile.position -= new Vector2(Projectile.width, Projectile.height) / 10;
         }
 
         public override bool? CanCutTiles() => State == 0 ? false : null;

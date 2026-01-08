@@ -2654,7 +2654,7 @@ FishStick: {
 		'''
 		Right click to deploy a typhoon
 		The typhoon fires sharks when you attack
-		Sharks ignore 20 enemy defense
+		Sharks ignore 20 points of enemy Defense
 		'The carcass of a defeated foe shoved violently on a stick...'
 		''' */
 }

@@ -1,21 +1,17 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class TreeChainsawSplinter : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
         public override void SetStaticDefaults()
         {
-
+            ProjectileID.Sets.DontApplyParryDamageBuff[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -25,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Melee;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 5;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 15;
             Projectile.ignoreWater = false;

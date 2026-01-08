@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool? CanDamage() => false;
         ref float Timer => ref Projectile.ai[2];
-        public bool LaserSwap;
+        public bool LaserShot;
         public override void OnSpawn(IEntitySource source)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6}, Projectile.Center);
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             else 
             { 
                 Timer = 0;
-                LaserSwap = false;
+                LaserShot = false;
             }
 
             float distance = Vector2.Distance(Projectile.Center, idlePos);
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (regurg != null && Timer >= 10) //checks if player can shoot etc
                 {
                     Timer = 0;
-                    LaserSwap = true;
+                    LaserShot = true;
                     //need to consume half as much since theres two eyes
                     bool mana = player.CheckMana(player.HeldItem, player.GetManaCost(player.HeldItem) / 2, pay: true);
                     if (mana)
@@ -209,7 +209,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
             }
 
-            int frame = (owner != null && owner.channel && (Timer >= 10 || (Timer < 4 && LaserSwap))) ? Projectile.frame + 4 : Projectile.frame;
+            int frame = (owner != null && owner.channel && (Timer >= 10 || (Timer < 4 && LaserShot))) ? Projectile.frame + 4 : Projectile.frame;
 
             Texture2D t = TextureAssets.Projectile[Type].Value;
             int sizeY = t.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw

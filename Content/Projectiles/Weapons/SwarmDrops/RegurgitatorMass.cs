@@ -295,7 +295,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 bool flag24 = true;
                 while (flag24)
                 {
-                    float num121 = 0.85f;
+                    float num121 = 1.5f;
                     float num122 = origin5.Distance(owner.MountedCenter);
                     float num123 = num122;
                     if ((double)num122 < chain.Height * 1.5)

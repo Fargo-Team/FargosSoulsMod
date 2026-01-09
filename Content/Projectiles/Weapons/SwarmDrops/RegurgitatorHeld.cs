@@ -50,11 +50,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Timer = -70;
         }
-
-        public override bool PreAI()
-        {
-            return base.PreAI();
-        }
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -72,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
             }
 
-            if (!player.noItems && !player.CCed)
+            if (!player.CannotUseItems())
             {
                 player.ChangeDir(Projectile.direction);
                 Vector2 velocity = Projectile.velocity * player.HeldItem.shootSpeed;

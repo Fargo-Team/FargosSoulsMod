@@ -1,11 +1,7 @@
-using FargowiltasSouls.Assets.Sounds;
+using System;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -25,8 +21,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override void SetDefaults()
         {
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
-            Projectile.width = 80;
-            Projectile.height = 80;
+            Projectile.width = 66;
+            Projectile.height = 66;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 3600;
             Projectile.tileCollide = false;
@@ -35,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.DamageType = DamageClass.Melee;
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
+            Projectile.ownerHitCheck = true;
         }
         public int SwingDirection = 1;
         public float Extension = 0;
@@ -180,6 +177,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 }
             }
             
+        }
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            //normally chainsaw hitboxes are only at the tip, this one has to be nicer for its mechanic
+            float length = Math.Max(Projectile.width, Projectile.velocity.Length() * 2);
+            float dummy = 0f;
+            Vector2 offset = length / 2 * Projectile.scale * Projectile.rotation.ToRotationVector2();
+            Vector2 end = Projectile.Center - offset;
+            Vector2 tip = Projectile.Center + offset;
+            return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), end, tip, 8f * Projectile.scale, ref dummy);
         }
         public override bool PreDraw(ref Color lightColor)
         {

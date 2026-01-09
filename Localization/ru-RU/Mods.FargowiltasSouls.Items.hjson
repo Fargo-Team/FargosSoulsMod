@@ -3894,9 +3894,14 @@ DragonSupportStaff: {
 		'''
 }
 
+TigerFood: {
+	// DisplayName: Tiger Food
+	// Tooltip: ""
+}
+
 TreeChainsaw: {
 	// DisplayName: Tree Chainsaw
-	// Tooltip: ""
+	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 
 AzureknightsChestpiece: {

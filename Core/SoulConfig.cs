@@ -114,6 +114,10 @@ namespace FargowiltasSouls.Core
         [ReloadRequired]
         public bool PatreonDragon;
 
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonDogs;
+
         #endregion
     }
 }

@@ -736,3 +736,8 @@ DragonSupportBuff: {
 	// DisplayName: The Dragon!
 	// Description: I'm not calling you a "good dragon," that buff was [i:5395]
 }
+
+TigerFoodBuff: {
+	// DisplayName: Rambo and Dingo
+	// Description: Friends forever
+}

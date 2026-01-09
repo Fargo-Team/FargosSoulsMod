@@ -740,3 +740,8 @@ DragonSupportBuff: {
 	DisplayName: Та самая дракониха!
 	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
 }
+
+TigerFoodBuff: {
+	// DisplayName: Rambo and Dingo
+	// Description: Friends forever
+}

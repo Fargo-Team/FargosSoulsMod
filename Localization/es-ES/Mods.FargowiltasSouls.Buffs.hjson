@@ -438,8 +438,8 @@ PlanterasChildBuff: {
 }
 
 PungentEyeballBuff: {
-	// DisplayName: Pungent Eyeball
-	// Description: The pungent eyeball will protect you
+	// DisplayName: Glooming Lantern
+	// Description: The Glooming Lantern will protect you
 }
 
 RainbowSlimeBuff: {
@@ -739,4 +739,9 @@ RunicRitualBuff: {
 DragonSupportBuff: {
 	// DisplayName: The Dragon!
 	// Description: I'm not calling you a "good dragon," that buff was [i:5395]
+}
+
+TigerFoodBuff: {
+	// DisplayName: Rambo and Dingo
+	// Description: Friends forever
 }

@@ -2654,7 +2654,7 @@ FishStick: {
 		'''
 		Right click to deploy a typhoon
 		The typhoon fires sharks when you attack
-		Sharks ignore 20 enemy defense
+		Sharks ignore 20 points of enemy Defense
 		'The carcass of a defeated foe shoved violently on a stick...'
 		''' */
 }
@@ -2689,7 +2689,12 @@ RefractorBlaster: {
 
 RockSlide: {
 	// DisplayName: The Rockslide
-	// Tooltip: "'The crumbling remains of a defeated foe...'"
+	/* Tooltip:
+		'''
+		Holds and grows a massive boulder above yourself
+		Larger boulders deal additional damage and erupt into homing fragments
+		'The crumbling remains of a defeated foe...'
+		''' */
 }
 
 SlimeKingsSlasher: {
@@ -3177,8 +3182,8 @@ NanoCore: {
 	// DisplayName: Nano Core
 	/* Tooltip:
 		'''
-		When holding this, 7 nano units will appear and construct weapons.
-		Left click to attack and right click to switch weapons.
+		When holding this, 7 nano units will appear and construct weapons
+		Left click to attack and right click to switch weapons
 		'The science sits in our side.'
 		''' */
 }
@@ -3878,9 +3883,14 @@ DragonSupportStaff: {
 		''' */
 }
 
+TigerFood: {
+	// DisplayName: Tiger Food
+	// Tooltip: ""
+}
+
 TreeChainsaw: {
 	// DisplayName: Tree Chainsaw
-	// Tooltip: ""
+	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 
 AzureknightsChestpiece: {

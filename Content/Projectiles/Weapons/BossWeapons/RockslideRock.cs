@@ -206,7 +206,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Math.Abs(oldVelocity.Y) > 8)
+            if ((Projectile.velocity.X != oldVelocity.X && Math.Abs(oldVelocity.X) > 3f) || (Projectile.velocity.Y != oldVelocity.Y && Math.Abs(oldVelocity.Y) > 3f))
             {
                 for (int n = 0; n < 10; n++)
                 {
@@ -244,11 +244,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Projectile.velocity.Y != oldVelocity.Y)
                     Projectile.velocity.Y = -oldVelocity.Y / 1.5f;
             }
-            else
-            {
-                if (Projectile.velocity.X != oldVelocity.X)
-                    Projectile.velocity.X = -oldVelocity.X / 1.5f;
-            }
 
             return false;
         }
@@ -280,7 +275,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         HitPauseTarget = target;
                     }
                 }
-                else Projectile.penetrate++;
+                else if (Projectile.velocity.Length() > 3)
+                    Projectile.penetrate++;
             }
 
             if (!Main.dedServ)
@@ -388,10 +384,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 //trail
                 int length = ProjectileID.Sets.TrailCacheLength[Type];
+                float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                 for (int i = 0; i < length; i++)
                 {
                     Color oldColor = Color.Yellow * Projectile.Opacity * 0.25f;
                     oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                    oldColor *= lightLevel;
                     Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
                     float oldRot = Projectile.oldRot[i];
                     Main.spriteBatch.Draw(t, oldPos - Main.screenPosition, Projectile.GetDefaultFrame(), Projectile.GetAlpha(oldColor), oldRot, Projectile.GetDefaultFrame().Size() / 2, Projectile.scale - (0.05f * i), spriteEffects, 0);

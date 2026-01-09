@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,14 +10,15 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
-    public class RockslideSolarRock : ModProjectile
+    public class RockslideSolarFragment : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BoulderStaffOfEarth);
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            Main.projFrames[Type] = 6;
         }
         public override void SetDefaults()
         {
@@ -35,6 +37,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             Timer = Main.rand.Next(-20, 0);
             BounceCount = 5;
+
+            if (Main.rand.NextBool(10)) //these are kind of joke variants, so they are rarer
+                Projectile.frame = Main.rand.NextBool() ? 5 : 3;
+            else Projectile.frame = Main.rand.NextFromList(0, 1, 2, 4);
         }
         public override bool? CanDamage() => Timer > 20;
         public override void AI()
@@ -146,10 +152,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.Goldenrod, 2);
-
             Texture2D texture = TextureAssets.Projectile[Type].Value;
+            int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int frameY = Projectile.frame * sizeY;
+            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            //Rectangle rectangle = //new(texture.Width / Main.projFrames[Type] * Projectile.frame, 0, texture.Width / Main.projFrames[Type], texture.Height);
+            Vector2 origin = rectangle.Size() / 2;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            //trail
             int length = ProjectileID.Sets.TrailCacheLength[Type];
             for (int i = 0; i < length; i++)
             {
@@ -157,11 +168,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
                 float oldRot = Projectile.oldRot[i];
-                Main.spriteBatch.Draw(texture, oldPos - Main.screenPosition, null, Projectile.GetAlpha(oldColor), oldRot, Projectile.GetDefaultFrame().Size() / 2, Projectile.scale - (0.05f * (i - 1)), spriteEffects, 0);
+                Main.spriteBatch.Draw(texture, oldPos - Main.screenPosition, rectangle, Projectile.GetAlpha(oldColor), oldRot, origin, Projectile.scale - (0.05f * (i - 1)), spriteEffects, 0);
             }
 
-            Texture2D e = TextureAssets.GlowMask[GlowMaskID.BoulderStaffOfEarth].Value;
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.White, e);
+            //glow
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2;
+                Main.EntitySpriteDraw(texture, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Color.Goldenrod, Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            }
+            Main.spriteBatch.ResetToDefault();
+
+            //normal draw
+            Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+
+            //glowmask
+            Texture2D e = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", Name + "_glow").Value;
+            Main.spriteBatch.Draw(e, Projectile.Center - Main.screenPosition, rectangle, Color.White, Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

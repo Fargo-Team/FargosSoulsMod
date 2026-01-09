@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
@@ -48,6 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public int PostHitTimer;
         public int KillTimer;
         public int StoredDamageBuff;
+        public int ScaleLerpTimer;
+        public int GlowTimer;
         public override bool? CanDamage() => (State == 1 && Projectile.penetrate == 1 && Strength > 2) ? false : base.CanDamage();
         public override void OnSpawn(IEntitySource source)
         {
@@ -65,17 +68,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
                 return;
             }
-
+            Projectile book = Main.projectile.FirstOrDefault(book => book.active && book.type == ModContent.ProjectileType<RockslideHeld>() && book.ai[2] == 0 && book.owner == owner.whoAmI, null);
             if (Projectile.alpha > 0)
                 Projectile.alpha -= 9;
-
             Projectile.frame = (int)Strength - 1;
 
-            if (owner.channel && State == 0)
+            if (owner.channel && State == 0 && book != null)
             {
                 Projectile.rotation += 0.02f * (Strength / 2) * owner.direction;
                 Projectile.timeLeft = 2;
-                Vector2 pos = owner.MountedCenter - Vector2.UnitY * 200;
+                Vector2 pos = book.Center + new Vector2(-6 * book.spriteDirection, -200);
                 Timer += owner.FargoSouls().AttackSpeed;
 
                 //we want this to be a little swingily and out of control
@@ -97,13 +99,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             SoundEngine.PlaySound(SoundID.Item89 with { Pitch = -0.5f}, owner.Center);
                             SoundEngine.PlaySound(SoundID.Item151 with { Pitch = 0.5f }, owner.Center);
                         }
-                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength}, owner.Center);
+                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength}, Projectile.Center);
                     }
 
                     Timer = 0;
                     Strength += 1;
                     Projectile.Resize((int)(64 + (40 * Strength)), (int)(64 + (40 * Strength)));
-                    FargoSoulsUtil.DustRing(Projectile.Center, (int)(6 * Strength), DustID.GoldFlame, 6 * Strength);
+                    ScaleLerpTimer = 5;
+                }
+
+                if (ScaleLerpTimer > 0)
+                {
+                    Projectile.scale = MathHelper.Lerp(1, 1.15f, ScaleLerpTimer / 5f);
+                    ScaleLerpTimer--;
+                }
+
+                if (Strength == 5)
+                {
+                    if (GlowTimer < 60)
+                        GlowTimer++;
+                    float mult = MathHelper.Lerp(0, 1, GlowTimer / 60f);
+                    Lighting.AddLight(Projectile.Center, Color.Orange.ToVector3() * mult);
                 }
             }
             else //launched
@@ -113,6 +129,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     if (owner.CheckMana(owner.HeldItem, pay: true))
                     {
                         State = 1;
+                        ScaleLerpTimer = GlowTimer = 0;
                         Projectile.localNPCHitCooldown = 5;
                         Projectile.ResetLocalNPCHitImmunity();
                         Projectile.penetrate = (int)Strength * 3;
@@ -121,9 +138,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             mousePos = Main.MouseWorld;
 
                         StoredDamageBuff = (int)Strength * 10;
-
+                        if (!Main.dedServ)
+                            SoundEngine.PlaySound(SoundID.DD2_WyvernDiveDown with { Pitch = (-0.2f * Strength) + 0.2f }, Projectile.Center);
                         Projectile.velocity = Projectile.Center.DirectionTo(mousePos) * owner.HeldItem.shootSpeed;
-                        owner.SetDummyItemTime(owner.HeldItem.useTime);
+
+                        if (book != null)
+                            book.ai[0] = owner.itemAnimationMax + 1;
+                        else owner.SetDummyItemTime(owner.itemAnimationMax);
                     }
                     else Projectile.Kill();
                 }
@@ -150,6 +171,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         PostHitTimer--;
                         if (PostHitTimer < 50)
                         {
+                            GlowTimer = Math.Abs(PostHitTimer - 60);
                             Projectile.rotation += Projectile.velocity.X * (0.005f * Strength);
                             Projectile.aiStyle = -1;
                             Projectile.velocity *= 0.95f;
@@ -312,7 +334,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 for (int i = 0; i < max; i++)
                 {
                     Vector2 vel = Main.rand.NextFloat(3, 16) * Vector2.UnitX.RotatedBy(MathHelper.TwoPi / max * i);
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<RockslideSolarRock>(), (int)(Projectile.damage * 0.66f), Projectile.knockBack / 5, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vel, ModContent.ProjectileType<RockslideSolarFragment>(), (int)(Projectile.damage * 0.66f), Projectile.knockBack / 5, Projectile.owner);
                 }
 
                 for (int i = 0; i < 15; i++)
@@ -351,8 +373,43 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 pos += Main.rand.NextVector2CircularEdge(shake, shake);
             }
             if (State == 0)
+            {
+                if (GlowTimer > 0)
+                {
+                    float mult = MathHelper.Lerp(0, 1, GlowTimer / 60f);
+                    FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.Goldenrod * mult, 5);
+                }
+                else FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
+            }
+            else
+            {
+                Texture2D t = TextureAssets.Projectile[Type].Value;
+                SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                //trail
+                int length = ProjectileID.Sets.TrailCacheLength[Type];
+                for (int i = 0; i < length; i++)
+                {
+                    Color oldColor = Color.Yellow * Projectile.Opacity * 0.25f;
+                    oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                    Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
+                    float oldRot = Projectile.oldRot[i];
+                    Main.spriteBatch.Draw(t, oldPos - Main.screenPosition, Projectile.GetDefaultFrame(), Projectile.GetAlpha(oldColor), oldRot, Projectile.GetDefaultFrame().Size() / 2, Projectile.scale - (0.05f * i), spriteEffects, 0);
+                }
+                if (GlowTimer > 0)
+                {
+                    Main.spriteBatch.UseBlendState(BlendState.Additive);
+                    float mult = MathHelper.Lerp(0, 1, GlowTimer / 60f);
+                    for (int j = 0; j < 12; j++)
+                    {
+                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 5;
+                        Main.EntitySpriteDraw(t, pos + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), Projectile.GetDefaultFrame(), Color.Goldenrod * mult, Projectile.rotation, Projectile.GetDefaultFrame().Size() / 2, Projectile.scale, spriteEffects, 0);
+                    }
+                    Main.spriteBatch.ResetToDefault();
+                }
                 FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: pos);
-            else FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, lightColor, drawPos: pos);
+
+            }
 
             if (PostHitTimer < 50)
             {

@@ -23,18 +23,24 @@ namespace FargowiltasSouls.Content.Dusts
             if (dust.alpha > 100)
                 dust.alpha -= 20;
 
-            if (dust.alpha <= 100 && dust.customData != null && dust.customData is Projectile p)
+            if (dust.customData != null && dust.customData is Projectile p)
             {
-                if (p.Hitbox.Distance(dust.position) > 1)
+                if (dust.alpha <= 100)
                 {
-                    if (p.ai[2] == 0)
+                    if (p.Hitbox.Distance(dust.position) > 1)
                     {
-                        dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, p.Center, dust.velocity, 2f, 2f);
-                        dust.scale += 0.03f;
+                        if (p.ai[2] == 0)
+                        {
+                            dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, p.Center, dust.velocity, 2f, 2f);
+                            dust.scale += 0.03f;
+                        }
+                        else dust.active = false;
                     }
                     else dust.active = false;
                 }
-                else dust.active = false;
+
+                if (Main.player[p.owner] != null)
+                    dust.position += Main.player[p.owner].position - Main.player[p.owner].oldPosition;
             }
 
             return true;

@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         {
             Item.CloneDefaults(ItemID.DogWhistle);
             Item.shoot = ModContent.ProjectileType<Rambo>();
-            Item.shoot = ModContent.ProjectileType<Dingo>();
             Item.buffType = ModContent.BuffType<TigerFoodBuff>();
         }
 

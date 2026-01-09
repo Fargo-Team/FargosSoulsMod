@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         int frameDelay = 0;
         int blinkTimer = 0;
         int sitTimer = 0;
+        bool restingEars = false;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 28;
@@ -135,9 +136,8 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                                         }
                                     }
                                 }
-                                if (sitTimer >= 720)
+                                if (sitTimer >= 720 && sitTimer < 1440)
                                 {
-                                    sitTimer = 720;
                                     if (++frameDelay % 6 == 0 && column != 2)
                                     {
                                         column = 1;
@@ -156,6 +156,29 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                                         {
                                             blinkTimer = 0;
                                             row = 0;
+                                            frameDelay = 0;
+                                        }
+                                    }
+                                }
+                                if (sitTimer >= 1440)
+                                {
+                                    sitTimer = 1440;
+                                    if (++frameDelay % 6 == 0)
+                                    {
+                                        if (!restingEars)
+                                        {
+                                            row = 3;
+                                            restingEars = true;
+                                        }
+                                    }
+                                    if (++blinkTimer % 180 == 0)
+                                    {
+                                        row++;
+                                        blinkTimer = 170;
+                                        if (row > 4)
+                                        {
+                                            blinkTimer = 0;
+                                            row = 3;
                                             frameDelay = 0;
                                         }
                                     }

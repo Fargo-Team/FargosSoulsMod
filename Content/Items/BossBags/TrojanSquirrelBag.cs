@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.OneFromOptions(1,
             [
                 ModContent.ItemType<TreeChainsaw>(),
-                ModContent.ItemType<MountedAcornGun>(),
+                ModContent.ItemType<AcornCannon>(),
                 ModContent.ItemType<SnowballStaff>(),
                 ModContent.ItemType<KamikazeSquirrelStaff>()
             ]));

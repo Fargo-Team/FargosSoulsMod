@@ -116,8 +116,7 @@ Whirlpool.DisplayName: 旋涡
 WhirlpoolBase.DisplayName: 旋涡
 Acorn.DisplayName: 橡实
 RollingSnowball.DisplayName: 雪球
-Sprout.DisplayName: 新芽
-SproutingAcorn.DisplayName: 橡实
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: 闪电弧
 TheLightningRodProj.DisplayName: 避雷针
 TrojanAcorn.DisplayName: 橡实
@@ -938,3 +937,5 @@ EmpressRitual.DisplayName: 女皇结界
 // RockslideSolarFragment.DisplayName: Solar Fragment
 // GolemGib.DisplayName: Golem Gib
 // Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log

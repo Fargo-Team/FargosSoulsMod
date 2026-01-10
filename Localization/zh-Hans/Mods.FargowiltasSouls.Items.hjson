@@ -2863,14 +2863,15 @@ KamikazeSquirrelStaff: {
 		'''
 }
 
-MountedAcornGun: {
-	DisplayName: 安装好的橡实枪
-	Tooltip:
+AcornCannon: {
+	// DisplayName: Acorn Cannon
+	/* Tooltip:
 		'''
-		使用橡实作为弹药
-		50%的几率不消耗弹药
-		向敌怪射出会发芽的橡果
-		'''
+		Uses Acorns for ammo
+		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		Attempting to fire also grinds an Acorn if necessary
+		Release while firing to shoot a piercing log, consuming 5 shots
+		''' */
 }
 
 SnowballStaff: {

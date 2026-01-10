@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
@@ -45,12 +46,34 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         ref float State => ref Projectile.ai[2];
         public Vector2 mousePos;
         public int HitPauseTimer;
-        public NPC? HitPauseTarget;
+        public int HitPauseTarget;
         public int PostHitTimer;
         public int KillTimer;
         public int StoredDamageBuff;
         public int ScaleLerpTimer;
         public int GlowTimer;
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.WriteVector2(mousePos);
+            writer.Write(HitPauseTimer);
+            writer.Write(HitPauseTarget);
+            writer.Write(PostHitTimer);
+            writer.Write(KillTimer);
+            writer.Write(StoredDamageBuff);
+            writer.Write(ScaleLerpTimer);
+            writer.Write(GlowTimer);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            mousePos = reader.ReadVector2();
+            HitPauseTimer = reader.ReadInt32();
+            HitPauseTarget = reader.ReadInt32();
+            PostHitTimer = reader.ReadInt32();
+            KillTimer = reader.ReadInt32(); 
+            StoredDamageBuff = reader.ReadInt32();  
+            ScaleLerpTimer = reader.ReadInt32();
+            GlowTimer = reader.ReadInt32();
+        }
         public override bool? CanDamage() => (State == 1 && Projectile.penetrate == 1 && Strength > 2) ? false : base.CanDamage();
         public override void OnSpawn(IEntitySource source)
         {
@@ -161,9 +184,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         HitPauseTimer--;
                         Projectile.position = Projectile.oldPosition;
-                        if (HitPauseTarget != null && HitPauseTarget.Alive())
+                        if (Main.npc[HitPauseTarget] != null && Main.npc[HitPauseTarget].Alive())
                         {
-                            Projectile.position += HitPauseTarget.position - HitPauseTarget.oldPosition;
+                            Projectile.position += Main.npc[HitPauseTarget].position - Main.npc[HitPauseTarget].oldPosition;
                         }
                     }
                     else if (PostHitTimer <= 60)
@@ -272,7 +295,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     if (Projectile.penetrate > 1)
                     {
                         HitPauseTimer = Strength < 4 ? 3 : 4;
-                        HitPauseTarget = target;
+                        HitPauseTarget = target.whoAmI;
                     }
                 }
                 else if (Projectile.velocity.Length() > 3)

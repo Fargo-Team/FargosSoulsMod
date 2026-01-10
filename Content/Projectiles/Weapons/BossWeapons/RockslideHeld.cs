@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
@@ -37,6 +38,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public float shakeAmount;
         public int FrameX;
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(shakeAmount);
+            writer.Write(FrameX);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            shakeAmount = reader.Read();
+            FrameX = reader.ReadInt32();
+        }
         public override bool? CanDamage() => false;
         public override void AI()
         {

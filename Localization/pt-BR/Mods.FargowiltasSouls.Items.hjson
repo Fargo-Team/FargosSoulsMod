@@ -2824,14 +2824,15 @@ KamikazeSquirrelStaff: {
 		'''
 }
 
-MountedAcornGun: {
-	DisplayName: Arma de Bolota Montada
-	Tooltip:
+AcornCannon: {
+	// DisplayName: Acorn Cannon
+	/* Tooltip:
 		'''
-		Utiliza bolotas como munição
-		50% de chance de não consumir munição
-		Dispara bolotas que brotam nos inimigos
-		'''
+		Uses Acorns for ammo
+		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		Attempting to fire also grinds an Acorn if necessary
+		Release while firing to shoot a piercing log, consuming 5 shots
+		''' */
 }
 
 SnowballStaff: {

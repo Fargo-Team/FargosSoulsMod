@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
@@ -46,6 +47,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         ref float HungryBuffer => ref Projectile.ai[2];
         public bool ReleaseState;
         public int HungryCounter;
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(ReleaseState);
+            writer.Write(HungryCounter);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            ReleaseState = reader.ReadBoolean();
+            HungryCounter = reader.ReadInt32();
+        }
         public override void OnSpawn(IEntitySource source)
         {
             Timer = -70;

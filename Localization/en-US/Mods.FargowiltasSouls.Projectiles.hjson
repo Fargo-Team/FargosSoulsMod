@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Whirlpool
 WhirlpoolBase.DisplayName: Whirlpool
 Acorn.DisplayName: Acorn
 RollingSnowball.DisplayName: Rolling Snowball
-Sprout.DisplayName: Sprout
-SproutingAcorn.DisplayName: Acorn
+MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Lightning Arc
 TheLightningRodProj.DisplayName: The Lightning Rod
 TrojanAcorn.DisplayName: Acorn
@@ -938,3 +937,5 @@ RockslideHeld.DisplayName: Rockslide
 RockslideSolarFragment.DisplayName: Solar Fragment
 GolemGib.DisplayName: Golem Gib
 Dingo.DisplayName: Dingo
+AcornCannonHeld.DisplayName: Acorn Cannon
+AcornLog.DisplayName: Acorn Log

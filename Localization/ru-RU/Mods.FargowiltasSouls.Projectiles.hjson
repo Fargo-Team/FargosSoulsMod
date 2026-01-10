@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Водоворот
 WhirlpoolBase.DisplayName: Водоворот
 Acorn.DisplayName: Жёлудь
 RollingSnowball.DisplayName: Катящийся снежок
-Sprout.DisplayName: Отросток
-SproutingAcorn.DisplayName: Жёлудь
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Молния
 TheLightningRodProj.DisplayName: Посох-громоотвод
 TrojanAcorn.DisplayName: Жёлудь
@@ -938,3 +937,5 @@ AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
 // RockslideSolarFragment.DisplayName: Solar Fragment
 // GolemGib.DisplayName: Golem Gib
 // Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log

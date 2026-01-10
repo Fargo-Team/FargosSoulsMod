@@ -2753,13 +2753,14 @@ KamikazeSquirrelStaff: {
 		''' */
 }
 
-MountedAcornGun: {
-	// DisplayName: Mounted Acorn Gun
+AcornCannon: {
+	// DisplayName: Acorn Cannon
 	/* Tooltip:
 		'''
-		Uses acorns as ammo
-		50% chance to not consume ammo
-		Shoots acorns that sprout on enemies
+		Uses Acorns for ammo
+		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		Attempting to fire also grinds an Acorn if necessary
+		Release while firing to shoot a piercing log, consuming 5 shots
 		''' */
 }
 

@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Redemoinho
 WhirlpoolBase.DisplayName: Redemoinho
 Acorn.DisplayName: Bolota
 RollingSnowball.DisplayName: Bola de Neve Rolante
-Sprout.DisplayName: Broto
-SproutingAcorn.DisplayName: Bolota
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Arco do Relâmpago
 TheLightningRodProj.DisplayName: O Para-raios
 TrojanAcorn.DisplayName: Bolota
@@ -938,3 +937,5 @@ PlasmaProj.DisplayName: Raio de Plasma
 // RockslideSolarFragment.DisplayName: Solar Fragment
 // GolemGib.DisplayName: Golem Gib
 // Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log

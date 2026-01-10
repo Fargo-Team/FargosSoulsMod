@@ -2738,7 +2738,7 @@ AcornCannon: {
 		Uses Acorns for ammo
 		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
 		Attempting to fire also grinds an Acorn if necessary
-		Release while firing to shoot a piercing log, consuming 5 shots
+		Releasing after firing 5 shots fires a piercing log, consuming 5 shots
 		'''
 }
 

@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 
         public override void SetDefaults()
         {
-            Item.damage = 16;
+            Item.damage = 18;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 54;
             Item.height = 26;
@@ -65,13 +65,37 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item ammo = Main.LocalPlayer.FindAmmo([ItemID.Acorn]);
             if (ammo.type > 0 && player.ConsumeItem(ammo.type))
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph with { Pitch = 0.5f }, player.Center);
-                Charge += 25;
+                if (!Main.dedServ && player.FargoSouls().WeaponUseTimer == 0)
+                    SoundEngine.PlaySound(SoundID.Item64, player.Center);
+
+                int amount = ammo.type switch //im glad gemcorns arent id sorted by rarity :)))
+                {
+                    ItemID.GemTreeAmethystSeed => 35,
+                    ItemID.GemTreeTopazSeed => 45,
+                    ItemID.GemTreeSapphireSeed => 55,
+                    ItemID.GemTreeEmeraldSeed => 65,
+                    ItemID.GemTreeRubySeed => 75,
+                    ItemID.GemTreeAmberSeed => 85,
+                    ItemID.GemTreeDiamondSeed => 95,
+                    _ => 25 //normal acorn
+                };
+
+                Charge += amount;
                 if (Charge > MaxCharge)
                     Charge = MaxCharge;
 
-                //store ammo dmg bonus
-                gun?.ai[2] = ammo.damage;
+                if (gun != null)
+                {
+                    for (int i = 0; i < 12; i++)
+                    {
+                        int type = Main.rand.NextBool() ? DustID.Grass : DustID.WoodFurniture;
+                        Dust d = Dust.NewDustPerfect(gun.Center + new Vector2(16, 10 * player.direction).RotatedBy(gun.rotation) + player.velocity, type, Alpha: 50, Scale: Main.rand.NextFloat(1f, 1.5f));
+                        d.velocity -= gun.velocity * player.HeldItem.shootSpeed / 3;
+                        if (!Main.rand.NextBool(3))
+                            d.noGravity = true;
+                        else d.scale *= 0.7f;
+                    }
+                }
             }
             else gun?.ai[2] = -1; //tells it no ammo exists
         }

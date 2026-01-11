@@ -8,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Face)]   
+    
     public class ConjuristsSoul : BaseSoul
     {
         public static readonly Color ItemColor = new(0, 255, 255);

@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Neck)]
+    [AutoloadEquip(EquipType.Back)]
     public class SnipersSoul : BaseSoul
     {
         public override void SetStaticDefaults()

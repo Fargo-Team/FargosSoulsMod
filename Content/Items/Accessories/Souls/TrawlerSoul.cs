@@ -10,6 +10,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Waist)]   
+    
     public class TrawlerSoul : BaseSoul
     {
         public override void SetStaticDefaults()

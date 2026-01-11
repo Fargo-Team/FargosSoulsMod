@@ -8,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Face)]   
+    
     public class ArchWizardsSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -15,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 48));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
         }
         public static readonly Color ItemColor = new(255, 83, 255);
         protected override Color? nameColor => ItemColor;

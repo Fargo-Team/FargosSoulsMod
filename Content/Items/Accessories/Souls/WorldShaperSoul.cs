@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Back)]
+    [AutoloadEquip(EquipType.Back, EquipType.HandsOn, EquipType.HandsOff)]
     public class WorldShaperSoul : BaseSoul
     {
         public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];

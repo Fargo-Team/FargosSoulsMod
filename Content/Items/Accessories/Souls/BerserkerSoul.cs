@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Waist)]
+    [AutoloadEquip(EquipType.HandsOn, EquipType.HandsOff)]
     public class BerserkerSoul : BaseSoul
     {
         public override void SetStaticDefaults()

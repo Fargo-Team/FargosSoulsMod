@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Shoes)]
+    [AutoloadEquip(EquipType.Shoes)]
     public class SupersonicSoul : BaseSoul
     {
         public override void SetStaticDefaults()

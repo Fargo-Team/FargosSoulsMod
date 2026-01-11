@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
@@ -15,8 +16,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class AcornCannonHeld : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", "AcornCannon");
-
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -35,19 +39,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         ref float Count => ref Projectile.ai[1];
         ref float CanShoot => ref Projectile.ai[2];
         public bool Released;
+        public bool ChargeVisual;
         public float RotationTimer;
-        public int ScaleLerpTimer;
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(Released);
+            writer.Write(ChargeVisual);
             writer.Write(RotationTimer);
-            writer.Write(ScaleLerpTimer);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Released = reader.ReadBoolean();
+            ChargeVisual = reader.ReadBoolean();
             RotationTimer = reader.Read();
-            ScaleLerpTimer = reader.ReadInt32();
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -93,20 +97,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         Timer = 0;
                         Count++;
                     }
-
-                    if (Count > 4)
+                    Projectile.frame = Math.Clamp((int)Count - 2, 0, 3);
+                    if (Count > 4 && !ChargeVisual)
                     {
-                        if (ScaleLerpTimer == 0 && !Main.dedServ)
+                        ChargeVisual = true;
+                        if (!Main.dedServ)
                         {
                             SoundEngine.PlaySound(SoundID.Item64, player.Center);
-                            FargoSoulsUtil.DustRing(Projectile.Center + new Vector2(16, 10 * player.direction).RotatedBy(Projectile.rotation) + player.velocity, 20, DustID.WoodFurniture, 3, scale: 1.5f);
+                            FargoSoulsUtil.DustRing(Projectile.Center + new Vector2(16, 10 * player.direction).RotatedBy(Projectile.rotation) + Vector2.Normalize(Projectile.velocity * player.HeldItem.shootSpeed) * Projectile.width + player.velocity, 20, DustID.WoodFurniture, 3, scale: 1.5f);
                         }
-                        if (ScaleLerpTimer < 10)
-                            ScaleLerpTimer++;
                     }
                 }
                 else //releasing
                 {
+                    Projectile.frame = 0;
                     if (!Released)
                     {
                         Released = true;
@@ -121,16 +125,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                             else Shoot(true, player);
                             Timer = -player.HeldItem.useTime * 2;
                         }
-                        else Timer = -player.HeldItem.useTime;
+                        else Timer -= player.HeldItem.useTime;
                     }
-                    if (Timer > 0) Projectile.Kill();
-                    else
-                    {
                         Timer += player.FargoSouls().AttackSpeed;
                         endlag = true;
                         if (Timer >= 0)
                             Projectile.Kill();
-                    }
                 }
 
                 if (RotationTimer > 0)
@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 AcornCannon.Charge -= 5;
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, velocity * 0.9f, ModContent.ProjectileType<AcornLog>(), Projectile.damage * 2, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, velocity * 1.5f, ModContent.ProjectileType<AcornLog>(), Projectile.damage * 2, Projectile.knockBack * 3, Projectile.owner);
                     for (int i = 0; i < 10; i++)
                     {
                         Dust d = Dust.NewDustPerfect(position + player.velocity, Main.rand.NextBool() ? DustID.WoodFurniture : DustID.Grass, (velocity / Main.rand.NextFloat(10, 20)).RotatedByRandom(MathHelper.Pi / 10) + player.velocity);
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
                 }
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(SoundID.Item61 with { Pitch = 0.2f}, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item61 with { Pitch = -0.3f}, Projectile.Center);
                 RotationTimer = 10;
             }
             else
@@ -192,15 +192,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             {
                 Texture2D texture = TextureAssets.Projectile[Type].Value;
                 Vector2 drawPos = Projectile.Center - Main.screenPosition + Vector2.UnitY * player.gfxOffY;
+                if (Projectile.frame == 3)
+                    drawPos += Main.rand.NextVector2CircularEdge(0.5f, 0.5f);
+                int sizeY = texture.Height / Main.projFrames[Type];
+                int frameY = Projectile.frame * sizeY;
+                Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
                 float rot = Projectile.rotation + MathHelper.Pi + (RotationTimer * -0.1f * player.direction);
                 SpriteEffects flip = player.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-                Vector2 scale = Vector2.One * Projectile.scale;
-                if (ScaleLerpTimer != 0 && player.channel)
-                {
-                    scale.Y *= MathHelper.Lerp(1, 1.1f, ScaleLerpTimer / 10f);
-                    drawPos += Main.rand.NextVector2CircularEdge(0.5f, 0.5f);
-                }
-                Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(16, player.direction > 0 ? 16 : 8), scale, flip);
+                Main.EntitySpriteDraw(texture, drawPos, rectangle, lightColor, rot, new Vector2(16, player.direction > 0 ? 24 : 8), Projectile.scale, flip);
             }
             return false;
         }

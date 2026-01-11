@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void AI()
         {
-            if (Projectile.ai[0]++ > 10 && Projectile.velocity.Y < 16)
+            if (Projectile.ai[0]++ > 20 && Projectile.velocity.Y < 16)
                 Projectile.velocity.Y += 0.2f;
 
             if (Projectile.velocity.Y > 16)

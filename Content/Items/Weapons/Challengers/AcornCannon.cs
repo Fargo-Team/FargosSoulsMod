@@ -31,12 +31,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useTime = 24;
             Item.useAnimation = 24;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 0.5f;
+            Item.knockBack = 3;
             Item.value = Item.sellPrice(0, 0, 50);
             Item.rare = ItemRarityID.Blue;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<AcornCannonHeld>();
-            Item.shootSpeed = 16f;
+            Item.shootSpeed = 11f;
 
             Item.channel = true;
             //Item.useAmmo = ItemID.Acorn;

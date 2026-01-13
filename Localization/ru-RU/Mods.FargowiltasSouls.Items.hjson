@@ -2702,7 +2702,12 @@ RefractorBlaster: {
 
 RockSlide: {
 	DisplayName: Обвал
-	Tooltip: «Трескающися останки побеждённого врага...»
+	Tooltip:
+		'''
+		Призывает над вами булыжник, который со временем растёт
+		Большие булыжники наносят больше урона и разрываются на самонаводящиеся осколки
+		«Трескающися останки побеждённого врага...»
+		'''
 }
 
 SlimeKingsSlasher: {
@@ -2762,14 +2767,14 @@ KamikazeSquirrelStaff: {
 }
 
 AcornCannon: {
-	// DisplayName: Acorn Cannon
-	/* Tooltip:
+	DisplayName: Желудёвая пушка
+	Tooltip:
 		'''
-		Uses Acorns for ammo
-		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
-		Attempting to fire also grinds an Acorn if necessary
-		Releasing after firing 5 shots fires a piercing log, consuming 5 shots
-		''' */
+		Использует жёлуди в качестве боеприпасов
+		Нажмите <right> в инвентаре, чтобы перемолоть жёлуди в 25 выстрелов
+		Попытка выстрелить также перемалывает жёлуди при необходимости
+		Отпустите после 5 выстрелов, чтобы выстрелить прошивающим бревном, взамен на 5 выстрелов
+		'''
 }
 
 SnowballStaff: {
@@ -2925,7 +2930,7 @@ Regurgitator: {
 }
 
 GeminiGlaives: {
-	DisplayName: Гемини глевии
+	DisplayName: Гемини-глевии
 	Tooltip:
 		'''
 		Нажмите ЛКМ, чтобы кинуть Спазмаглевию, которая разрывает врагов
@@ -3193,8 +3198,8 @@ NanoCore: {
 	DisplayName: Нано-ядро
 	Tooltip:
 		'''
-		Пока вы держите его, 7 нано-модулей перед вами будут собираться в оружия.
-		Нажмите ЛКМ для атаки и ПКМ, чтобы переключаться между оружиями.
+		Пока вы держите его, 7 нано-модулей перед вами собираются в оружия
+		Нажмите ЛКМ для атаки и ПКМ, чтобы переключаться между оружиями
 		«Наука на нашей стороне.»
 		'''
 }
@@ -3901,8 +3906,8 @@ TigerFood: {
 }
 
 TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
-	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
+	DisplayName: Деревянная бензопила
+	Tooltip: Прицепляется к поражённому врагу и выпускает занозы
 }
 
 AzureknightsChestpiece: {

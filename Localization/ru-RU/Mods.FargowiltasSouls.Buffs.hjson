@@ -438,8 +438,8 @@ PlanterasChildBuff: {
 }
 
 PungentEyeballBuff: {
-	DisplayName: Едкий глаз
-	Description: Едкий глаз защищает вас
+	DisplayName: Мрачный фонарь
+	Description: Мрачный фонарь защищает вас
 }
 
 RainbowSlimeBuff: {

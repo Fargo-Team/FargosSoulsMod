@@ -87,3 +87,8 @@ EternityCompletionAchievement: {
 	FriendlyName: Бесконечность
 	Description: Пройдите режим Вечность, действительно требующее многого испытание.
 }
+
+TrojanSquirrelAchievement: {
+	// FriendlyName: Squirrels Made What!?
+	// Description: Defeat the Trojan Squirrel, an impressive feat of carpentry that's capable of fitting an impossibly large amount of squirrels within.
+}

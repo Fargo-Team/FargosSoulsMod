@@ -87,3 +87,8 @@ EternityCompletionAchievement: {
 	FriendlyName: Бесконечность
 	Description: Пройдите режим Вечность, действительно требующее многого испытание.
 }
+
+TrojanSquirrelAchievement: {
+	// FriendlyName: Smarter Than They Look
+	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of woods from all over the land.
+}

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -7,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Neck)]
+    [AutoloadEquip(EquipType.Back)]
     public class SnipersSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -68,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.Xenopopper)
             //.AddIngredient(ItemID.Celeb2)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
 
             //alt recipe with abom energy instead of weapons
@@ -79,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.PiranhaGun)
             .AddIngredient(ItemID.Tsunami)
             .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

@@ -380,7 +380,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], -1);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }

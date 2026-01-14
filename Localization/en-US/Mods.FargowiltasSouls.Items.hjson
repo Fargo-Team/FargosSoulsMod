@@ -25,8 +25,7 @@ AncientHallowEnchant: {
 	DisplayName: Ancient Hallowed Enchantment
 	Tooltip:
 		'''
-		Summons a Terraprisma familiar that takes a minion slot
-		The sword follows the direction of your mouse
+		Summons a Terraprisma familiar that follows the direction of your mouse
 		Press Right Click to slash with the sword
 		Slashing enemy projectiles reflects them back at the enemy
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
@@ -1156,7 +1155,7 @@ DubiousCircuitry: {
 		'''
 	RuminateTooltip:
 		'''
-		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Exposed
+		Grants immunity to [i:FargowiltasSouls/FusedLens] Cursed Inferno, Ichor, [i:FargowiltasSouls/RemoteControl] Electrified, Lightning Rod, [i:FargowiltasSouls/ReinforcedPlating] knockback, and Defenseless
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
 		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
 		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
@@ -1474,7 +1473,7 @@ ReinforcedPlating: {
 	DisplayName: Reinforced Plating
 	Tooltip:
 		'''
-		Grants immunity to knockback and Exposed
+		Grants immunity to knockback and Defenseless
 		Reduces damage taken by 4%
 		Further increases defense and damage reduction while afflicted with a debuff
 		'The sturdiest piece of a defeated foe'
@@ -2633,14 +2632,18 @@ FishStick: {
 		'''
 		Right click to deploy a typhoon
 		The typhoon fires sharks when you attack
-		Sharks ignore 20 enemy defense
+		Sharks ignore 20 points of enemy Defense
 		'The carcass of a defeated foe shoved violently on a stick...'
 		'''
 }
 
 FleshHand: {
 	DisplayName: Flesh Hand
-	Tooltip: "'The enslaved minions of a defeated foe...'"
+	Tooltip:
+		'''
+		Fires lasers and slowly generates rabid Hungry while in use
+		'The enslaved minions of a defeated foe...'
+		'''
 }
 
 Eyeleash: {
@@ -2664,7 +2667,12 @@ RefractorBlaster: {
 
 RockSlide: {
 	DisplayName: The Rockslide
-	Tooltip: "'The crumbling remains of a defeated foe...'"
+	Tooltip:
+		'''
+		Holds and grows a massive boulder above yourself
+		Larger boulders deal additional damage and erupt into homing fragments
+		'The crumbling remains of a defeated foe...'
+		'''
 }
 
 SlimeKingsSlasher: {
@@ -2723,13 +2731,14 @@ KamikazeSquirrelStaff: {
 		'''
 }
 
-MountedAcornGun: {
-	DisplayName: Mounted Acorn Gun
+AcornCannon: {
+	DisplayName: Acorn Cannon
 	Tooltip:
 		'''
-		Uses acorns as ammo
-		50% chance to not consume ammo
-		Shoots acorns that sprout on enemies
+		Uses Acorns for ammo
+		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		Attempting to fire also grinds an Acorn if necessary
+		Releasing after firing 5 shots fires a piercing log, consuming 5 shots
 		'''
 }
 
@@ -2879,9 +2888,9 @@ Regurgitator: {
 	DisplayName: The Regurgitator
 	Tooltip:
 		'''
-		Grows a Hungry when firing
-		Hungry deals much more damage when fully charged
-		'The enslaved face of a defeated foe...'
+		Grows two laser-shooting appendages that target your cursor
+		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
+		'The enslaved chambers of a defeated foe...'
 		'''
 }
 
@@ -3152,8 +3161,8 @@ NanoCore: {
 	DisplayName: Nano Core
 	Tooltip:
 		'''
-		When holding this, 7 nano units will appear and construct weapons.
-		Left click to attack and right click to switch weapons.
+		When holding this, 7 nano units will appear and construct weapons
+		Left click to attack and right click to switch weapons
 		'The science sits in our side.'
 		'''
 }
@@ -3842,15 +3851,40 @@ TerrysChocolateOrange: {
 }
 
 DragonSupportStaff: {
-	DisplayName: Magma Dragon Staff
+	DisplayName: Tartarian Tuna
 	Tooltip:
 		'''
 		Summons a small dragon to support your summoned minions and sentries
 		The dragon fires fireballs at your minions, enflaming minions when touched by them 
 		Enflamed minions gain 25% summon tag critical strike chance
 		Fireballs are shot more often depending on how many diverse minion types you have summoned, up to 10 different types
-		'I'm not calling you a "good dragon," that buff was [i:5395]'
+		'The Dragon!'
 		'''
+}
+
+TigerFood: {
+	DisplayName: Tiger Food
+	Tooltip: ""
+}
+
+TreeChainsaw: {
+	DisplayName: Tree Chainsaw
+	Tooltip: Lodges itself inside struck enemies and releases wooden splinters
+}
+
+AzureknightsChestpiece: {
+	DisplayName: Azureknight's Chestpiece
+	Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	DisplayName: Azureknight's Leggings
+	Tooltip: ""
+}
+
+FortissimoHairpin: {
+	DisplayName: Fortissimo Hairpin
+	Tooltip: "'A blinding sense of justice can be one's downfall'"
 }
 
 MiniTopHat: {

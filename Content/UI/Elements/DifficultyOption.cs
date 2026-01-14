@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.OncomingMutantnt.Value;
+            var texture = FargoAssets.UI.InactiveDifficulty.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }
@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.OncomingMutantTexture.Value;
+            var texture = FargoAssets.UI.EternityModeIcon.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }
@@ -251,11 +251,8 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
         {
-            var texture = FargoAssets.UI.OncomingMutantTexture.Value;
+            var texture = FargoAssets.UI.MasochistModeIcon.Value;
             Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
-            spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
-            texture = FargoAssets.UI.OncomingMutantAura.Value;
-            center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
             spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
         }
     }

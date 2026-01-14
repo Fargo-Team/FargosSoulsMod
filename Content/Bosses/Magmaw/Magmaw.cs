@@ -287,7 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Magmaw], -1);
             NPC.SetEventFlagCleared(ref NPC.downedGolemBoss, 6);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }

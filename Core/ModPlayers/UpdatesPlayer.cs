@@ -874,10 +874,20 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance = 0;
             }
 
-            if (Defenseless)
+            if (DefenselessLostDefense > 0)
             {
-                Player.endurance /= 2;
+                if (DefenselessLostDefense > Player.statDefense)
+                    DefenselessLostDefense = Player.statDefense;
+
+                //regenerate 1 point of defense every 1/2s, every 1/10s when debuff is off
+                if (DefenseRecoveryTimer++ % (Defenseless ? 30 : 6) == 0)
+                {
+                    DefenselessLostDefense--;
+                }
+
+                Player.statDefense -= DefenselessLostDefense;
             }
+            else DefenseRecoveryTimer = 0;
 
             if (Asocial)
             {

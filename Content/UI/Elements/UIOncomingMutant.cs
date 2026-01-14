@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -12,6 +13,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements
@@ -21,9 +23,12 @@ namespace FargowiltasSouls.Content.UI.Elements
         // Stores the offset from the top left of the UIPanel while dragging.
         private Vector2 offset;
         public bool dragging;
-        public Texture2D Texture;
-        public Texture2D AuraTexture;
-        public Texture2D EmptyTexture;
+        public Texture2D EternityModeIcon;
+        public Texture2D MasochistModeIcon;
+        public Texture2D InactiveDifficultyIcon;
+        public Texture2D InactiveDifficultyIcon_Hover;
+        public Texture2D EternityModeIcon_Hover;
+        public Texture2D MasochistModeIcon_Hover;
         public string TextEMode;
         public string TextMaso;
         public string TextDisabled;
@@ -41,12 +46,15 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public string mode;
 
-        public UIOncomingMutant(Texture2D tex, Texture2D auraTex, Texture2D emptyTex, string textEMode, string textMaso, string textDisabled, string textRightClick, 
+        public UIOncomingMutant(Texture2D eternityTexture, Texture2D eternityHoverTexture, Texture2D masochistTexture, Texture2D masochistHoverTexture, Texture2D inactiveTexture, Texture2D inactiveHoverTexture, string textEMode, string textMaso, string textDisabled, string textRightClick, 
             string textHoldShift, string textExpandedEternity, string textExpandedMaso, string textExpandedFeatures, string textMasoMultiplayer)
         {
-            Texture = tex;
-            AuraTexture = auraTex;
-            EmptyTexture = emptyTex;
+            EternityModeIcon = eternityTexture;
+            MasochistModeIcon = masochistTexture;
+            EternityModeIcon_Hover = eternityHoverTexture;
+            MasochistModeIcon_Hover = masochistHoverTexture;
+            InactiveDifficultyIcon = inactiveTexture;
+            InactiveDifficultyIcon_Hover = inactiveHoverTexture;
             TextEMode = textEMode;
             TextMaso = textMaso;
             TextDisabled = textDisabled;
@@ -57,8 +65,8 @@ namespace FargowiltasSouls.Content.UI.Elements
             TextExpandedFeatures = textExpandedFeatures;
             TextMasoMultiplayer = textMasoMultiplayer;
 
-            Width.Set(24, 0);
-            Height.Set(26, 0);
+            Width.Set(25, 0);
+            Height.Set(25, 0);
         }
 
         private void DragStart(Vector2 pos)
@@ -178,24 +186,35 @@ namespace FargowiltasSouls.Content.UI.Elements
                 else
                     text += $"\n[c/787878:{TextHoldShift}]";
 
-                Utils.DrawBorderString(
+                /*Utils.DrawBorderString(
                     spriteBatch,
                     text,
                     textPosition,
-                    Color.White);
+                    Color.White);*/
+
+
+                UICommon.TooltipMouseText(text);
             }
 
             // Drawing
-            Vector2 position = style.Position();
-            if (WorldSavingSystem.EternityMode)
+            Vector2 position = style.Center();
+            if (WorldSavingSystem.MasochistModeReal)
             {
-                spriteBatch.Draw(Texture, position + new Vector2(2), Texture.Bounds, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
-                if (WorldSavingSystem.MasochistModeReal)
-                    spriteBatch.Draw(AuraTexture, position, AuraTexture.Bounds, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+                spriteBatch.Draw(MasochistModeIcon, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+                if (IsMouseHovering)
+                    spriteBatch.Draw(MasochistModeIcon_Hover, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+            }
+            else if (WorldSavingSystem.EternityMode)
+            {
+                spriteBatch.Draw(EternityModeIcon, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);  
+                if (IsMouseHovering)
+                    spriteBatch.Draw(EternityModeIcon_Hover, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
             else
             {
-                spriteBatch.Draw(EmptyTexture, position + new Vector2(2), Texture.Bounds, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+                spriteBatch.Draw(InactiveDifficultyIcon, position, null, Color.White, 0f, InactiveDifficultyIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+                if (IsMouseHovering)
+                    spriteBatch.Draw(InactiveDifficultyIcon_Hover, position, null, Color.White, 0f, InactiveDifficultyIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
         }
     }

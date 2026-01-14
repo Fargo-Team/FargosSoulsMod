@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -244,7 +245,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 .AddIngredient(ItemID.SoulofNight, 30)
                 .AddIngredient(ItemID.LunarBar, 5)
 
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                .AddTile<LuminiteOmniforgeTile>()
 
 
                 .Register();

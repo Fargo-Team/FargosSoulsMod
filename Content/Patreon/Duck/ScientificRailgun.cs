@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Tiles;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,17 +8,6 @@ namespace FargowiltasSouls.Content.Patreon.Duck
 {
     public class ScientificRailgun : PatreonModItem
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Scientific Railgun");
-            /* Tooltip.SetDefault(
-@"Uses coins for ammo
-Higher valued coins do more damage
-'Particular and specific'"); */
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 880;
@@ -58,7 +48,7 @@ Higher valued coins do more damage
                 .AddIngredient(ItemID.LastPrism)
                 .AddIngredient(ItemID.LunarBar, 10)
                 .AddIngredient(ItemID.MartianConduitPlating, 100)
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                .AddTile<LuminiteOmniforgeTile>()
                 .Register();
         }
     }

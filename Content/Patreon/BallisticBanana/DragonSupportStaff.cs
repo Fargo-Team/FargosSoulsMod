@@ -31,8 +31,9 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             Item.buffType = ModContent.BuffType<DragonSupportBuff>();
             Item.value = Item.sellPrice(0, 8);
 
-            //lava fishing drops are lime instead of following normal rules
+            //rare lava fishing drops are lime instead of following normal rules
             //this is pretty weird but its necessary to make it noticeable as a rare drop when using sonar potion
+            //if there are complaints of people not knowing this items tiering, feel free to change this
             Item.rare = ItemRarityID.Lime;
         }
 

@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -11,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Back)]
+    [AutoloadEquip(EquipType.Back, EquipType.HandsOn, EquipType.HandsOff)]
     public class WorldShaperSoul : BaseSoul
     {
         public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];
@@ -101,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddRecipeGroup("FargowiltasSouls:AnyShellphone")
             //.AddIngredient(ItemID.ShroomiteDiggingClaw)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
 
             .Register();

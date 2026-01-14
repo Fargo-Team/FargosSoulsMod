@@ -1081,6 +1081,14 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
+                case ProjAIStyleID.Bobber:
+                    if (Main.player[projectile.owner].FargoSouls().FishSoul1)
+                    {
+                        Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
+                        FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
+                        return false;
+                    }
+                    break;
             }
             return base.PreDraw(projectile, ref lightColor);
         }

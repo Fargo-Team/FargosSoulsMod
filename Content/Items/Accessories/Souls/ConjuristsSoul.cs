@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Face)]   
+    
     public class ConjuristsSoul : BaseSoul
     {
         public static readonly Color ItemColor = new(0, 255, 255);
@@ -64,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.XenoStaff)
             //.AddIngredient(ItemID.EmpressBlade) //terraprisma
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile(ModContent.TileType<LuminiteOmniforgeTile>())
             .Register();
 
             //alt recipe with abom energy instead of weapons
@@ -75,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
             .AddIngredient(ItemID.EmpressBlade) // Terraprisma
             .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

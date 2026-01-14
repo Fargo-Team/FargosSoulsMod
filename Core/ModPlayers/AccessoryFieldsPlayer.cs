@@ -384,7 +384,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool HidePetToggle0 = true;
         public bool HidePetToggle1 = true;
         public bool BoneFracture;
-        public bool Defenseless;            //-30 defense, no damage reduction, cross necklace and knockback prevention effects disabled
+        public bool Defenseless;
+        public int DefenselessLostDefense;
+        public int DefenseRecoveryTimer;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises
         public bool Atrophied;              //melee speed and damage reduced. maybe Player cannot fire melee projectiles?

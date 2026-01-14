@@ -51,7 +51,7 @@ FishStickProj.DisplayName: Palito de Peixe
 FishStickShark.DisplayName: Tubarão
 // RegurgitatorLaser.DisplayName: Regurgitator Laser
 GibExplosion.DisplayName: Explosão
-GolemGib.DisplayName: Pedaço do Golem
+// RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: Cabeça do Golem
 HellBone.DisplayName: Osso do Inferno
 HellBonez.DisplayName: Ossoz do Inferno
@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: O Penetrador
 PenetratorThrown.DisplayName: O Penetrador
 PenetratorWand.DisplayName: O Penetrador
 PenetratorSphereRing.DisplayName: Anel Fantasmagórico
-Hungry.DisplayName: Faminto
-// RegurgitatorHungry.DisplayName: Hungry
+// FleshHandHungry.DisplayName: Hungry
+// RegurgitatorEye.DisplayName: Hungry
 // EyeleashFlail.DisplayName: Eyeleash Flail
 // LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
 // LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Redemoinho
 WhirlpoolBase.DisplayName: Redemoinho
 Acorn.DisplayName: Bolota
 RollingSnowball.DisplayName: Bola de Neve Rolante
-Sprout.DisplayName: Broto
-SproutingAcorn.DisplayName: Bolota
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Arco do Relâmpago
 TheLightningRodProj.DisplayName: O Para-raios
 TrojanAcorn.DisplayName: Bolota
@@ -683,7 +682,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 // MagmawJaw.DisplayName: Magmaw Jaw
 // MagmawHand.DisplayName: Magmaw Hand
-// PungentEyeballMinion.DisplayName: Pungent Eyeball Minion
+// PungentEyeballMinion.DisplayName: Glooming Lantern
 // MinosPrime.DisplayName: Minos Prime
 // RainLightning.DisplayName: Rain Lightning
 // PlanteraTooth.DisplayName: Plantera Tooth
@@ -922,7 +921,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // TerraBolt.DisplayName: Terra Bolt
 // SniperLaser.DisplayName: Sniper Laser
 // Landmine.DisplayName: Landmine
-// CactusMineNeedle.DisplayName: Cactus Mine Needle
+// CactusMineNeedle.DisplayName: Cactus Needle
 // AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
 // DragonSupportMinion.DisplayName: Magma Dragon
 // DragonSupportFireball.DisplayName: Magma Dragon Fireball
@@ -931,3 +930,19 @@ PlasmaProj.DisplayName: Raio de Plasma
 // MiniCoffin.DisplayName: Mini Coffin
 // MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
 // BabyEarth.DisplayName: Baby Earth
+// DragonSupportMinion.DisplayName: Tartarian Dragon
+// DragonSupportFireball.DisplayName: Tartarian Fireball
+// ProbeLaserHostile.DisplayName: Death Laser
+// Rambo.DisplayName: Rambo
+// TreeChainsawProj.DisplayName: Tree Chainsaw
+// TreeChainsawSplinter.DisplayName: Wooden Splinter
+// FleshHandHeld.DisplayName: Flesh Hand
+// FleshHandLaser.DisplayName: Hand Laser
+// RegurgitatorHeld.DisplayName: Regurgitator
+// RegurgitatorMass.DisplayName: Regurgitated Mass
+// RockslideHeld.DisplayName: Rockslide
+// RockslideSolarFragment.DisplayName: Solar Fragment
+// GolemGib.DisplayName: Golem Gib
+// Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log

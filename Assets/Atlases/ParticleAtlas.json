@@ -98,12 +98,12 @@
     },
     "ElectricSpark": {
       "frame": {
-        "x": 160,
-        "y": 580,
+        "x": 240,
+        "y": 360,
         "w": 22,
         "h": 170
       },
-      "rotated": true,
+      "rotated": false,
       "trimmed": true,
       "spriteSourceSize": {
         "x": 0,
@@ -123,7 +123,7 @@
     "Bloom": {
       "frame": {
         "x": 240,
-        "y": 360,
+        "y": 530,
         "w": 100,
         "h": 100
       },
@@ -146,8 +146,8 @@
     },
     "AlphaBloom": {
       "frame": {
-        "x": 240,
-        "y": 460,
+        "x": 262,
+        "y": 360,
         "w": 93,
         "h": 93
       },
@@ -170,8 +170,8 @@
     },
     "SparkParticle": {
       "frame": {
-        "x": 330,
-        "y": 553,
+        "x": 262,
+        "y": 453,
         "w": 64,
         "h": 64
       },
@@ -194,8 +194,8 @@
     },
     "BigSparkle": {
       "frame": {
-        "x": 333,
-        "y": 460,
+        "x": 160,
+        "y": 580,
         "w": 50,
         "h": 50
       },
@@ -218,12 +218,12 @@
     },
     "RectangleParticle": {
       "frame": {
-        "x": 160,
-        "y": 617,
+        "x": 210,
+        "y": 580,
         "w": 16,
         "h": 50
       },
-      "rotated": true,
+      "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
@@ -242,8 +242,8 @@
     },
     "HexagonParticle": {
       "frame": {
-        "x": 333,
-        "y": 510,
+        "x": 326,
+        "y": 453,
         "w": 36,
         "h": 40
       },
@@ -266,12 +266,12 @@
     },
     "HeartParticle": {
       "frame": {
-        "x": 240,
-        "y": 553,
+        "x": 326,
+        "y": 493,
         "w": 22,
         "h": 20
       },
-      "rotated": true,
+      "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
@@ -290,8 +290,8 @@
     },
     "Bubble": {
       "frame": {
-        "x": 210,
-        "y": 617,
+        "x": 226,
+        "y": 580,
         "w": 10,
         "h": 19
       },
@@ -314,8 +314,8 @@
     },
     "SmallSparkle": {
       "frame": {
-        "x": 160,
-        "y": 602,
+        "x": 326,
+        "y": 513,
         "w": 15,
         "h": 15
       },

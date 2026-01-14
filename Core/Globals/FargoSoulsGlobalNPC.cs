@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
@@ -36,6 +31,11 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
@@ -1022,6 +1022,15 @@ namespace FargowiltasSouls.Core.Globals
             if (player.HasEffect<NecroEffect>() && !npc.boss)
             {
                 NecroEffect.NecroSpawnGraveEnemy(npc, player, modPlayer);
+            }
+
+            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>())
+            {
+                for (int i = 0; i < 14; i++)
+                {
+                    Projectile.NewProjectile(chainsaw.GetSource_FromThis(), chainsaw.Center + chainsaw.velocity.SafeNormalize(Vector2.Zero) * chainsaw.width / 2, chainsaw.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.TwoPi) * 16,
+                        ModContent.ProjectileType<TreeChainsawSplinter>(), chainsaw.damage, chainsaw.knockBack, chainsaw.owner);
+                }
             }
 
             if (!lootMultiplierCheck)

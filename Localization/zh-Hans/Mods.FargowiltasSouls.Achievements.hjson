@@ -87,3 +87,8 @@ EternityCompletionAchievement: {
 	// FriendlyName: Lemniscate
 	// Description: Beat Eternity Mode, a challenge most demanding.
 }
+
+TrojanSquirrelAchievement: {
+	// FriendlyName: Smarter Than They Look
+	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of woods from all over the land.
+}

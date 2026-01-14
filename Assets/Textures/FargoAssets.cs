@@ -153,9 +153,12 @@ namespace FargowiltasSouls.Assets.Textures
         {   
             public static Asset<Texture2D> CooldownBarTexture => ModContent.Request<Texture2D>(Filepath + "UI/CooldownBar", AssetRequestMode.ImmediateLoad);
             public static Asset<Texture2D> CooldownBarFillTexture => ModContent.Request<Texture2D>(Filepath + "UI/CooldownBarFill", AssetRequestMode.ImmediateLoad);
-            public static Asset<Texture2D> OncomingMutantnt => ModContent.Request<Texture2D>(Filepath + "UI/OncomingMutantnt", AssetRequestMode.ImmediateLoad);
-            public static Asset<Texture2D> OncomingMutantTexture => ModContent.Request<Texture2D>(Filepath + "UI/OncomingMutant", AssetRequestMode.ImmediateLoad);
-            public static Asset<Texture2D> OncomingMutantAura => ModContent.Request<Texture2D>(Filepath + "UI/OncomingMutantAura", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> InactiveDifficulty => ModContent.Request<Texture2D>(Filepath + "UI/InactiveDifficulty", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> InactiveDifficulty_Hover => ModContent.Request<Texture2D>(Filepath + "UI/InactiveDifficulty_Hover", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> EternityModeIcon => ModContent.Request<Texture2D>(Filepath + "UI/EternityModeIcon", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> EternityModeIcon_Hover => ModContent.Request<Texture2D>(Filepath + "UI/EternityModeIcon_Hover", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> MasochistModeIcon => ModContent.Request<Texture2D>(Filepath + "UI/MasochistModeIcon", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> MasochistModeIcon_Hover => ModContent.Request<Texture2D>(Filepath + "UI/MasochistModeIcon_Hover", AssetRequestMode.ImmediateLoad);
 
             public static Asset<Texture2D> EnchantSlotIcon => ModContent.Request<Texture2D>(Filepath + "UI/EnchantSlotIcon", AssetRequestMode.ImmediateLoad);
 

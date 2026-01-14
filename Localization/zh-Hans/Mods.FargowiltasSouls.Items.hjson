@@ -3987,3 +3987,44 @@ DragonSupportStaff: {
 		'I'm not calling you a "good dragon," that buff was [i:5395]'
 		''' */
 }
+
+MiniTopHat: {
+	// DisplayName: Mini Top Hat
+	// Tooltip: Summons Eridinis
+}
+
+Minibrella: {
+	// DisplayName: Minibrella
+	/* Tooltip:
+		'''
+		Summons Baby Nature
+		'Baby-sized umbrellas for a baby-sized creatures!'
+		''' */
+}
+
+ToyScepter: {
+	// DisplayName: Toy Scepter
+	/* Tooltip:
+		'''
+		Summons miniature Cursed Coffin
+		'Wants more spirits than the bigger one'
+		''' */
+}
+
+TrojanPet: {
+	// DisplayName: Wooden Remote Controller
+	/* Tooltip:
+		'''
+		Summons miniature Trojan Squirrel
+		'It fits more squirrels that it appears'
+		''' */
+}
+
+EarthRock: {
+	// DisplayName: Earth Rock
+	/* Tooltip:
+		'''
+		Summons Baby Earth
+		'The keepsake from the core itself!'
+		''' */
+}

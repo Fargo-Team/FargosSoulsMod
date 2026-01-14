@@ -333,6 +333,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             ChibiDevi = false;
             MutantSpawn = false;
             BabyAbom = false;
+            Eridinis = false;
+            BabyNature = false;
+            MiniCoffin = false;
+            MiniTrojanSquirrel = false;
+            BabyEarth = false;
 
             //            #region enchantments 
             PetsActive = true;

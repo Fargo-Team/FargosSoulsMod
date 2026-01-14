@@ -53,6 +53,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MutantSpawn;
         public bool BabyAbom;
         public bool PetsActive;
+        public bool Eridinis;
+        public bool BabyNature;
+        public bool MiniCoffin;
+        public bool MiniTrojanSquirrel;
+        public bool BabyEarth;
 
         #region enchantments
 

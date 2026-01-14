@@ -739,3 +739,28 @@ DragonSupportBuff: {
 	// DisplayName: Magma Dragon
 	// Description: The dragon!
 }
+
+EridinisBuff: {
+	// DisplayName: Eridinis
+	// Description: Eridinis follows you
+}
+
+BabyNatureBuff: {
+	// DisplayName: Baby Nature
+	// Description: Baby Nature follows you
+}
+
+MiniCoffinBuff: {
+	// DisplayName: Mini Coffin
+	// Description: Miniature Cursed Coffin follows you
+}
+
+MiniTrojanSquirrelBuff: {
+	// DisplayName: Mini Trojan Squirrel
+	// Description: Miniature Trojan Squirrel follows you
+}
+
+BabyEarthBuff: {
+	// DisplayName: Baby Earth
+	// Description: Baby Earth follows you
+}

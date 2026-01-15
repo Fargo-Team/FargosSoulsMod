@@ -742,6 +742,31 @@ DragonSupportBuff: {
 }
 
 TigerFoodBuff: {
-	// DisplayName: Rambo and Dingo
-	// Description: Friends forever
+	DisplayName: Рэмбо и Динго
+	Description: Друзья навсегда
+}
+
+EridinisBuff: {
+	DisplayName: Минидан
+	Description: Минидан следует за вами
+}
+
+BabyNatureBuff: {
+	DisplayName: Дитя Природы
+	Description: Дитя Природы следует за вами
+}
+
+MiniCoffinBuff: {
+	DisplayName: Скромный Саркофаг
+	Description: Миниатюрный Скверный Саркофаг следует за вами
+}
+
+MiniTrojanSquirrelBuff: {
+	DisplayName: Миниатюрная троянская белка
+	Description: Миниатюрная троянская белка следует за вами
+}
+
+BabyEarthBuff: {
+	DisplayName: Дитя Земли
+	Description: Дитя Земли следует за вами
 }

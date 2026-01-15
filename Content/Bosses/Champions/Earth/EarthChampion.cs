@@ -15,6 +15,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Luminance.Core.Graphics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Content.Items.Pets;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 {
@@ -451,6 +452,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<EarthForce>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<EarthChampionRelic>()));
+            npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<EarthRock>(), 4));
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

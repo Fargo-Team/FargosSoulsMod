@@ -202,19 +202,19 @@ namespace FargowiltasSouls.Content.UI.Elements
             {
                 spriteBatch.Draw(MasochistModeIcon, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
                 if (IsMouseHovering)
-                    spriteBatch.Draw(MasochistModeIcon_Hover, position, null, Color.Yellow, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+                    spriteBatch.Draw(MasochistModeIcon_Hover, position, null, Color.White, 0f, MasochistModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
             else if (WorldSavingSystem.EternityMode)
             {
                 spriteBatch.Draw(EternityModeIcon, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);  
                 if (IsMouseHovering)
-                    spriteBatch.Draw(EternityModeIcon_Hover, position, null, Color.Yellow, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+                    spriteBatch.Draw(EternityModeIcon_Hover, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
             else
             {
                 spriteBatch.Draw(InactiveDifficultyIcon, position, null, Color.White, 0f, InactiveDifficultyIcon.Size() / 2, 1f, SpriteEffects.None, 0);
                 if (IsMouseHovering)
-                    spriteBatch.Draw(InactiveDifficultyIcon_Hover, position, null, Color.Yellow, 0f, InactiveDifficultyIcon.Size() / 2, 1f, SpriteEffects.None, 0);
+                    spriteBatch.Draw(InactiveDifficultyIcon_Hover, position, null, Color.White, 0f, InactiveDifficultyIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }
         }
     }

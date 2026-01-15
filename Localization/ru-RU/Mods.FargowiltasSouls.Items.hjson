@@ -3865,17 +3865,17 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	// DisplayName: T Shirt
+	DisplayName: Рубашка З
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyHead: {
-	// DisplayName: W Mask
+	DisplayName: Маска Ч
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyLegs: {
-	// DisplayName: F Legs
+	DisplayName: Штаны Х
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
@@ -3923,4 +3923,45 @@ AzureknightsLeggings: {
 FortissimoHairpin: {
 	DisplayName: Заколка фортиссимо
 	Tooltip: «Ослепляющая справедливость может привести человека к его же падению»
+}
+
+MiniTopHat: {
+	DisplayName: Миниатюрный колпак
+	Tooltip: Призывает Минидана
+}
+
+Minibrella: {
+	DisplayName: Маленький зонтик
+	Tooltip:
+		'''
+		Призывает Дитя Природы
+		«Маленький зонтик для маленького создания!»
+		'''
+}
+
+ToyScepter: {
+	DisplayName: Игрушечный анх
+	Tooltip:
+		'''
+		Призывает миниатюрный Скверный Саркофаг
+		«Хочет больше душ, чем большой»
+		'''
+}
+
+TrojanPet: {
+	DisplayName: Деревянный пульт дистанционного управления
+	Tooltip:
+		'''
+		Призывает миниатюрную Троянскую белку
+		«В неё вмещается больше белок, чем кажется»
+		'''
+}
+
+EarthRock: {
+	DisplayName: Камень Земли
+	Tooltip:
+		'''
+		Призывает Дитя Земли
+		«Сувенир прямиком из ядра!»
+		'''
 }

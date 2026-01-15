@@ -346,27 +346,4 @@ namespace FargowiltasSouls
             cursor.EmitAnd(); // Push the two bools together
         }
     }
-
-    internal sealed class LastPrismDevColor_ILEdit : ILEditUtils_Souls
-    {
-        public override void OnModLoad() => IL_Projectile.GetLastPrismHue += LastPrismDevColor_IL;
-        public static void LastPrismDevColor_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-
-            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchLdstr("Criddle")))
-            {
-                FargowiltasSouls.Instance.Logger.Warn("Last Prism color edit failure on finding criddle");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-
-            cursor.Emit("lizzy");
-            cursor.Emit
-
-                //cursor.EmitLdloc2(); // Get the starting position for the projectile
-                //cursor.EmitLdloc(28); // Get the index of NPC currently being targetted
-                //cursor.EmitDelegate(PredictiveAim); // change the projectile velocity to become better at predicting
-        }
-    }
 }

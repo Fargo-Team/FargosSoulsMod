@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,19 +15,33 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonGlobalProjectile : GlobalProjectile
     {
+        public override bool PreAI(Projectile projectile)
+        {
+            
+
+            return base.PreAI(projectile);
+        }
+
+        public override void AI(Projectile projectile)
+        {
+            
+        }
+
         public override void PostAI(Projectile projectile)
         {
-            if (projectile.type == ProjectileID.LastPrismLaser)
-            {
-                Player player = Main.player[projectile.owner];
-                PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
 
-                if (modPlayer.LizzyDragon)
-                {
-                    LastPrismColor(projectile);
-                }
-            }
+            //if (projectile.type == ProjectileID.LastPrismLaser)
+            //{
+            //    Player player = Main.player[projectile.owner];
+            //    PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
 
+            //    if (modPlayer.LizzyDragon)
+            //    {
+            //        LastPrismColor(projectile);
+
+                    
+            //    }
+            //}
         }
 
 
@@ -83,6 +98,8 @@ namespace FargowiltasSouls.Content.Patreon
                 ((WaterShaderData)Filters.Scene["WaterDistortion"].GetShader()).QueueRipple(projectile.position + new Vector2(size2.X * 0.5f, 0f).RotatedBy(num747), new Color(0.5f, 0.1f * (float)Math.Sign(value8) + 0.5f, 0f, 1f) * Math.Abs(value8), size2, RippleShape.Square, num747);
             }
             Utils.PlotTileLine(projectile.Center, projectile.Center + projectile.velocity * projectile.localAI[1], (float)projectile.width * projectile.scale, DelegateMethods.CastLight);
+
+            Main.NewText("hi");
         }
 
         public float GetLastPrismHue(Projectile projetile, float laserIndex, ref float laserLuminance, ref float laserAlphaMultiplier)
@@ -90,13 +107,37 @@ namespace FargowiltasSouls.Content.Patreon
             if (Main.player[projetile.owner].active)
             {
                 double timeForVisualEffects = Main.timeForVisualEffects;
-                switch (Main.player[projetile.owner].name)
-                {
-                    case "Criddle":
-                        return 0.91f + (float)Math.Cos(timeForVisualEffects / 180.0 * 6.2831854820251465) * 0.19f;
-                }
+
+                //lizzy
+                return 0.91f + (float)Math.Cos(timeForVisualEffects / 180.0 * 6.2831854820251465) * 0.19f;
             }
             return (float)(int)laserIndex / 6f;
+        }
+
+        public override Color? GetAlpha(Projectile projectile, Color lightColor)
+        {
+            if (projectile.type == ProjectileID.LastPrismLaser)
+            {
+                Player player = Main.player[projectile.owner];
+                PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
+
+                if (modPlayer.LizzyDragon)
+                {
+                    //LastPrismColor(projectile);
+
+
+                    float laserLuminance = 0.5f;
+                    float laserAlphaMultiplier = 0f;
+                    float lastPrismHue = GetLastPrismHue(projectile, projectile.ai[0], ref laserLuminance, ref laserAlphaMultiplier);
+                    Color color = Main.hslToRgb(lastPrismHue, 1f, laserLuminance);
+                    color.A = (byte)((float)(int)color.A * laserAlphaMultiplier);
+
+                    return color;
+
+                }
+            }
+
+            return base.GetAlpha(projectile, lightColor);
         }
     }
 }

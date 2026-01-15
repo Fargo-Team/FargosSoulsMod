@@ -97,6 +97,13 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
+
+            On_Projectile.GetLastPrismHue += GetLastPrismHue;
+        }
+
+        private float GetLastPrismHue(On_Projectile.orig_GetLastPrismHue orig, Projectile self, float laserIndex, ref float laserLuminance, ref float laserAlphaMultiplier)
+        {
+            
         }
 
         public void UnloadDetours()

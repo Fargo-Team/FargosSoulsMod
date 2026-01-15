@@ -3900,6 +3900,31 @@ DragonSupportStaff: {
 		'''
 }
 
+TigerFood: {
+	// DisplayName: Tiger Food
+	// Tooltip: ""
+}
+
+TreeChainsaw: {
+	DisplayName: Деревянная бензопила
+	Tooltip: Прицепляется к поражённому врагу и выпускает занозы
+}
+
+AzureknightsChestpiece: {
+	DisplayName: Нагрудник лазурного рыцаря
+	Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	DisplayName: Поножи лазурного рыцаря
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	DisplayName: Заколка фортиссимо
+	Tooltip: «Ослепляющая справедливость может привести человека к его же падению»
+}
+
 MiniTopHat: {
 	DisplayName: Миниатюрный колпак
 	Tooltip: Призывает Минидана
@@ -3939,29 +3964,4 @@ EarthRock: {
 		Призывает Дитя Земли
 		«Сувенир прямиком из ядра!»
 		'''
-}
-
-TigerFood: {
-	// DisplayName: Tiger Food
-	// Tooltip: ""
-}
-
-TreeChainsaw: {
-	DisplayName: Деревянная бензопила
-	Tooltip: Прицепляется к поражённому врагу и выпускает занозы
-}
-
-AzureknightsChestpiece: {
-	DisplayName: Нагрудник лазурного рыцаря
-	Tooltip: ""
-}
-
-AzureknightsLeggings: {
-	DisplayName: Поножи лазурного рыцаря
-	// Tooltip: ""
-}
-
-FortissimoHairpin: {
-	DisplayName: Заколка фортиссимо
-	Tooltip: «Ослепляющая справедливость может привести человека к его же падению»
 }

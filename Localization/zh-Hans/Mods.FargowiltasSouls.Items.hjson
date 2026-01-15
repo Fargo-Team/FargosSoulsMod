@@ -3989,6 +3989,31 @@ DragonSupportStaff: {
 		''' */
 }
 
+TigerFood: {
+	// DisplayName: Tiger Food
+	// Tooltip: ""
+}
+
+TreeChainsaw: {
+	// DisplayName: Tree Chainsaw
+	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
+}
+
+AzureknightsChestpiece: {
+	// DisplayName: Azureknight's Chestpiece
+	// Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	// DisplayName: Azureknight's Leggings
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	// DisplayName: Fortissimo Hairpin
+	// Tooltip: "'A blinding sense of justice can be one's downfall'"
+}
+
 MiniTopHat: {
 	// DisplayName: Mini Top Hat
 	// Tooltip: Summons Eridinis
@@ -4028,29 +4053,4 @@ EarthRock: {
 		Summons Baby Earth
 		'The keepsake from the core itself!'
 		''' */
-}
-
-TigerFood: {
-	// DisplayName: Tiger Food
-	// Tooltip: ""
-}
-
-TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
-	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
-}
-
-AzureknightsChestpiece: {
-	// DisplayName: Azureknight's Chestpiece
-	// Tooltip: ""
-}
-
-AzureknightsLeggings: {
-	// DisplayName: Azureknight's Leggings
-	// Tooltip: ""
-}
-
-FortissimoHairpin: {
-	// DisplayName: Fortissimo Hairpin
-	// Tooltip: "'A blinding sense of justice can be one's downfall'"
 }

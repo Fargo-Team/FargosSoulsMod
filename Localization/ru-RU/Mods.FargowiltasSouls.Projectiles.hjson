@@ -923,15 +923,13 @@ SniperLaser.DisplayName: Лазерный прицел
 Landmine.DisplayName: Мина
 CactusMineNeedle.DisplayName: Кактусовая колючка
 AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
-DragonSupportMinion.DisplayName: Магмовый дракон
-DragonSupportFireball.DisplayName: Магмовый шар
+DragonSupportMinion.DisplayName: Тартарийский дракон
+DragonSupportFireball.DisplayName: Тартарийский шар огня
 Eridinis.DisplayName: Минидан
 BabyNature.DisplayName: Дитя Природы
 MiniCoffin.DisplayName: Скромный Саркофаг
 MiniTrojanSquirrel.DisplayName: Миниатюрная троянская белка
 BabyEarth.DisplayName: Дитя Земли
-DragonSupportMinion.DisplayName: Тартарийский дракон
-DragonSupportFireball.DisplayName: Тартарийский шар огня
 ProbeLaserHostile.DisplayName: Смертельный лазер
 Rambo.DisplayName: Рэмбо
 TreeChainsawProj.DisplayName: Деревянная бензопила

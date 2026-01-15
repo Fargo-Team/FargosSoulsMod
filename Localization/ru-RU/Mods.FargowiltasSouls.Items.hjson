@@ -3865,17 +3865,17 @@ DraconicCrystal: {
 }
 
 SoulGuyBody: {
-	// DisplayName: T Shirt
+	DisplayName: Рубашка З
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyHead: {
-	// DisplayName: W Mask
+	DisplayName: Маска Ч
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyLegs: {
-	// DisplayName: F Legs
+	DisplayName: Штаны Х
 	// Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
@@ -3901,44 +3901,44 @@ DragonSupportStaff: {
 }
 
 MiniTopHat: {
-	// DisplayName: Mini Top Hat
-	// Tooltip: Summons Eridinis
+	DisplayName: Миниатюрный колпак
+	Tooltip: Призывает Минидана
 }
 
 Minibrella: {
-	// DisplayName: Minibrella
-	/* Tooltip:
+	DisplayName: Маленький зонтик
+	Tooltip:
 		'''
-		Summons Baby Nature
-		'Baby-sized umbrellas for a baby-sized creatures!'
-		''' */
+		Призывает Дитя Природы
+		«Маленький зонтик для маленького создания!»
+		'''
 }
 
 ToyScepter: {
-	// DisplayName: Toy Scepter
-	/* Tooltip:
+	DisplayName: Игрушечный анх
+	Tooltip:
 		'''
-		Summons miniature Cursed Coffin
-		'Wants more spirits than the bigger one'
-		''' */
+		Призывает миниатюрный Скверный Саркофаг
+		«Хочет больше душ, чем большой»
+		'''
 }
 
 TrojanPet: {
-	// DisplayName: Wooden Remote Controller
-	/* Tooltip:
+	DisplayName: Деревянный пульт дистанционного управления
+	Tooltip:
 		'''
-		Summons miniature Trojan Squirrel
-		'It fits more squirrels that it appears'
-		''' */
+		Призывает миниатюрную Троянскую белку
+		«В неё вмещается больше белок, чем кажется»
+		'''
 }
 
 EarthRock: {
-	// DisplayName: Earth Rock
-	/* Tooltip:
+	DisplayName: Камень Земли
+	Tooltip:
 		'''
-		Summons Baby Earth
-		'The keepsake from the core itself!'
-		''' */
+		Призывает Дитя Земли
+		«Сувенир прямиком из ядра!»
+		'''
 }
 
 TigerFood: {

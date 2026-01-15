@@ -5,12 +5,12 @@ AeolusBootsAchievement: {
 
 LifelightAchievement: {
 	FriendlyName: Пронзатель небес
-	Description: Одержите победу над Жизнесветом, ярчайшим скопидомом освящения.
+	Description: Победите Жизнесвет, ярчайший скопидом освящения.
 }
 
 CursedCoffinAchievement: {
 	FriendlyName: Расхититель гробниц
-	Description: Одержите победу над Скверным Саркофагом, скоплением бесчисленного множества неупокоенных душ.
+	Description: Победите Скверный Саркофаг, скопление бесчисленного множества неупокоенных душ.
 }
 
 EnchantmentAchievement: {
@@ -30,12 +30,12 @@ SoulAchievement: {
 
 ChampionsAchievement: {
 	FriendlyName: Потрясение проигравшего
-	Description: Одержите победу над Эриданом и могучими чемпионами, уступающими ему.
+	Description: Победите Эридана и могучих чемпионов, уступающих ему.
 }
 
 FirstEternityBossAchievement: {
 	FriendlyName: Дорога долгая легка
-	Description: Одержите победу над своим первым боссом в режиме Вечность.
+	Description: Победите своего первого босса в режиме Вечность.
 }
 
 PenetratorAchievement: {
@@ -75,12 +75,12 @@ FiftyDeathToEternityBossAchievement: {
 
 BanishedBaronAchievement: {
 	FriendlyName: Он пришёл мстить
-	Description: Одержите победу над Бранным Бароном, неидеальной пародией на акулу.
+	Description: Победите Бранного Барона, неидеальную пародию на акулу.
 }
 
 MasochistCompletionAchievement: {
 	FriendlyName: Обезбол
-	Description: Пройдите режим Мазохиста, финальная проверка ваших силы воли и возможностей.
+	Description: Пройдите режим Мазохиста, финальную проверка ваших силы воли и возможностей.
 }
 
 EternityCompletionAchievement: {
@@ -89,6 +89,6 @@ EternityCompletionAchievement: {
 }
 
 TrojanSquirrelAchievement: {
-	// FriendlyName: Smarter Than They Look
-	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of woods from all over the land.
+	FriendlyName: Умнее, чем кажется
+	Description: Победите Троянскую белку, внушительную конструкцию, сделанную из дерева, собранного со всего света.
 }

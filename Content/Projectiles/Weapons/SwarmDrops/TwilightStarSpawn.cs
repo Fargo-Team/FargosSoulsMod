@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.scale = 1f;
             Projectile.DamageType = DamageClass.Magic;
             Projectile.friendly = true;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 5;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 20;
@@ -46,6 +46,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.velocity *= 1.01f;
             Projectile.rotation = MathHelper.Pi + Projectile.velocity.ToRotation();
+            if (Projectile.ai[0]++ >= 10)
+            {
+                int n = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 160f);
+                if (n != -1 && Main.npc[n].Alive())
+                {
+                    if (Projectile.ai[1]++ <= 30 && Projectile.numHits < 1)
+                        Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(Main.npc[n].Center).ToRotation(), Main.rand.NextFloat(0.06f, 0.18f));
+                }
+            }
         }
 
         public override void OnKill(int timeLeft)

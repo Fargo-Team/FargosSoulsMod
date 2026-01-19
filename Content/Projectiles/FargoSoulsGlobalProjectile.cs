@@ -268,6 +268,52 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.aiStyle == ProjAIStyleID.Spear || projectile.aiStyle == ProjAIStyleID.ShortSword)
                 projectile.velocity *= scale;
         }
+
+        public static void FlaskLikeVisuals(Player player, Vector2 position, int width, int height, Vector2 velocity)
+        {
+            //since we want these to work on all weapons they cant be under normal flask methods i think
+            if (player.FargoSouls().Hexed && Main.rand.NextBool(3))
+            {
+                Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.HealingPlus, newColor: c, Alpha: 200);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
+            }
+
+            if (player.HasEffectEnchant<LeadEffect>() && Main.rand.NextBool(8))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.Lead, Alpha: 150);
+                d.noGravity = true;
+                d.fadeIn = 1.2f;
+                d.velocity *= 0.25f;
+            }
+
+            if (player.HasEffectEnchant<OrichalcumEffect>() && Main.rand.NextBool(4))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.PinkTorch, Alpha: 200);
+                d.velocity.Y -= 1f;
+                d.noGravity = true;
+            }
+
+            if (player.HasEffectEnchant<GoldEffect>() && Main.rand.NextBool(4))
+            {
+                //this is just vanilla gold flask
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.Enchanted_Gold, Alpha: 100, Scale: 1.1f);
+                d.noGravity = true;
+                d.velocity /= 2;
+            }
+
+            if (player.HasEffect<IvyVenomEffect>() && Main.rand.NextBool(4))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.DryadsWard, Alpha: 200);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+                d.fadeIn = 0.5f;
+                d.scale = 0.2f;
+            }
+        }
+
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
             if (WorldGen.generatingWorld)
@@ -1035,6 +1081,14 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
+                case ProjAIStyleID.Bobber:
+                    if (Main.player[projectile.owner].FargoSouls().FishSoul1)
+                    {
+                        Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
+                        FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
+                        return false;
+                    }
+                    break;
             }
             return base.PreDraw(projectile, ref lightColor);
         }
@@ -1215,6 +1269,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
 
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
+            {
+                FlaskLikeVisuals(Main.player[projectile.owner], projectile.position, projectile.width, projectile.height, projectile.velocity);
+            }
+
             if (ChilledProj)
             {
                 int dustId = Dust.NewDust(projectile.position, projectile.width, projectile.height, DustID.Snow, projectile.velocity.X, projectile.velocity.Y, 100, default, 1f);
@@ -1279,6 +1339,14 @@ namespace FargowiltasSouls.Content.Projectiles
                 Vector2 nextPos = projectile.position + projectile.velocity;
                 if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
                     projectile.position = nextPos;
+            }
+        }
+
+        public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
+        {
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.DamageType != DamageClass.Default)
+            {
+                FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
             }
         }
 

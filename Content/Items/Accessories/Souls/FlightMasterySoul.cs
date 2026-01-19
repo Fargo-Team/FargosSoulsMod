@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ModPlayers;
@@ -82,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.LongRainbowTrailWings) //celestial starboard
             //.AddIngredient(ItemID.GravityGlobe)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
 

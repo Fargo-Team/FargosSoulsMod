@@ -1,3 +1,4 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ModLoader;
@@ -18,10 +19,13 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         {
             FargoSoulsPlayer p = player.FargoSouls();
 
-            player.poisoned = true;
-            player.venom = true;
-            player.slowOgreSpit = true;
+            //player.poisoned = true;
+            //player.venom = true;
+            //player.slowOgreSpit = true;
             p.Neurotoxin = true;
+            player.moveSpeed /= 3f;
+            if (player.velocity.Y == 0f && Math.Abs(player.velocity.X) > 1f)
+                player.velocity.X /= 2f;
         }
     }
 }

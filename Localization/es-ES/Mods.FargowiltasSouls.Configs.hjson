@@ -199,6 +199,16 @@ SoulConfig: {
 		// Label: Multiplayer Respawn Prevention
 		// Tooltip: Selects in what mode respawning multiple times during a bossfight should be prevented in multiplayer.
 	}
+
+	PatreonDragon: {
+		// Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonDogs: {
+		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		// Tooltip: ""
+	}
 }
 
 RespawnPreventionSetting: {

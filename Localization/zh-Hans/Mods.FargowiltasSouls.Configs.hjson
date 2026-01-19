@@ -199,6 +199,16 @@ SoulConfig: {
 		Label: 多人重生限制
 		Tooltip: 选择在多人模式下BOSS战中的多次重生应该被禁用的模式
 	}
+
+	PatreonDragon: {
+		// Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonDogs: {
+		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		// Tooltip: ""
+	}
 }
 
 RespawnPreventionSetting: {

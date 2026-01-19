@@ -53,6 +53,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MutantSpawn;
         public bool BabyAbom;
         public bool PetsActive;
+        public bool Eridinis;
+        public bool BabyNature;
+        public bool MiniCoffin;
+        public bool MiniTrojanSquirrel;
+        public bool BabyEarth;
 
         #region enchantments
 
@@ -81,6 +86,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int CopperProcCD;
         public bool GuardRaised;
         public int ParryDebuffImmuneTime;
+        public int ShieldCooldownMax;
         public int ObsidianCD;
         public bool LavaWet;
         public float TinCritMax = 25;
@@ -367,6 +373,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool Smite;
         public bool Anticoagulation;
+        public bool BloodDrinker;
         public bool IvyVenom;
         public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT
@@ -376,7 +383,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WasAsocial;
         public bool HidePetToggle0 = true;
         public bool HidePetToggle1 = true;
-        public bool Defenseless;            //-30 defense, no damage reduction, cross necklace and knockback prevention effects disabled
+        public bool BoneFracture;
+        public bool Defenseless;
+        public int DefenselessLostDefense;
+        public int DefenseRecoveryTimer;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises
         public bool Atrophied;              //melee speed and damage reduced. maybe Player cannot fire melee projectiles?

@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -9,6 +12,7 @@ using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -34,10 +38,6 @@ using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -333,6 +333,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             ChibiDevi = false;
             MutantSpawn = false;
             BabyAbom = false;
+            Eridinis = false;
+            BabyNature = false;
+            MiniCoffin = false;
+            MiniTrojanSquirrel = false;
+            BabyEarth = false;
 
             //            #region enchantments 
             PetsActive = true;
@@ -483,11 +488,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             Smite = false;
             Anticoagulation = false;
+            BloodDrinker = false;
             GodEater = false;
             FlamesoftheUniverse = false;
             IvyVenom = false;
             Neurotoxin = false;
             Asocial = false;
+            BoneFracture = false;
             Defenseless = false;
             Rotting = false;
             SqueakyToy = false;
@@ -699,8 +706,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                     if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
                     {
-                        if (MutantFang) //update faster
-                            LifeReductionUpdateTimer = threshold - 10;
+                        //if (MutantFang) //update faster
+                            //LifeReductionUpdateTimer = threshold - 10;
 
                         int newLifeReduction = CurrentLifeReduction + 5;
                         if (newLifeReduction > MaxLifeReduction)
@@ -712,6 +719,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             CurrentLifeReduction = newLifeReduction;
                             CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
+
+                            if (!Main.dedServ)
+                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f}, Player.Center);
+                            for (int i = 0; i < 12; i++)
+                            {
+                                int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
+                                Main.dust[d].velocity *= 2f;
+                            }
                         }
                     }
                     else //after maul wears off, real max life gradually recovers to normal value
@@ -720,6 +735,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                         if (MaxLifeReduction > CurrentLifeReduction)
                             MaxLifeReduction = CurrentLifeReduction;
                         CombatText.NewText(Player.Hitbox, Color.DarkGreen, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeUp"));
+
+                        if (!Main.dedServ)
+                            SoundEngine.PlaySound(SoundID.NPCDeath9 with { Pitch = 0.2f, PitchVariance = 0.4f }, Player.Center);
+                        for (int i = 0; i < 12; i++)
+                        {
+                            Dust d = Dust.NewDustDirect(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Alpha: 150, Scale: 2f);
+                            d.noGravity = true;
+                            d.position += Main.rand.NextVector2Square(-40, 41);
+                            d.velocity = (Player.Center + Player.velocity - d.position) * 0.1f;
+                        }
                     }
                 }
             }
@@ -871,26 +896,94 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Shadowflame)
             {
-                if (Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+                if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Main.dust[dust].velocity.Y -= 0.5f;
-                    drawInfo.DustCache.Add(dust);
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, 27, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
+                    d.noGravity = true;
+                    d.velocity *= 0.75f;
+                    d.velocity.X *= 0.75f;
+                    d.velocity.Y -= 1f;
+                    if (Main.rand.NextBool(4))
+                    {
+                        d.noGravity = false;
+                        d.scale *= 0.5f;
+                    }
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
                 fullBright = true;
             }
 
+            if (Daybroken)
+            {
+                if (!Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
+                    d.noGravity = true;
+                    d.velocity *= 2.8f;
+                    d.velocity.Y -= 0.5f;
+                    if (Main.rand.NextBool(4))
+                    {
+                        d.noGravity = false;
+                        d.scale *= 0.5f;
+                    }
+                    drawInfo.DustCache.Add(d.dustIndex);
+                }
+                Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
+                fullBright = true;
+            }
+
+            if (Midas)
+            {
+                r *= 0.85f;
+                b *= 0.3f;
+            }
+
+            if (Oiled)
+            {
+                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 2, DustID.TintableDust, Alpha: 175, newColor: new(0, 0, 0, 250), Scale: 1.4f);
+                    if (Main.rand.NextBool())
+                        d.alpha += Main.rand.NextBool() ? 50 : 25;
+                    d.velocity *= 0.2f;
+                    d.velocity.Y += 0.2f;
+                    d.customData = Player;
+                }
+                r *= 0.4f;
+                g *= 0.4f;
+                b *= 0.4f;
+            }
+
             if (Rotting)
             {
-                if (drawInfo.shadow == 0f)
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(2))
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.Blood, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 2f);
-                    Main.dust[dust].noGravity = Main.rand.NextBool();
-                    Main.dust[dust].velocity *= 1.8f;
+                    int type = Main.rand.NextBool(60) ? DustID.PoisonStaff : Main.rand.NextBool(3) ? DustID.Blood : DustID.BrownMoss;
+                    int dust = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height / 2, type, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 1f);
+                    Main.dust[dust].noGravity = !Main.rand.NextBool(4);
+                    Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;
                     drawInfo.DustCache.Add(dust);
+                }
+            }
+
+            if (Berserked)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.RedTorch, Scale: 2f);
+                    d.noGravity = true;
+                    d.noLight = true;
+                    drawInfo.DustCache.Add(d.dustIndex);
+                }
+            }
+
+            if (BoneFracture)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Bone, Alpha: 100);
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
             }
 
@@ -906,65 +999,99 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (Anticoagulation)
+            if (Anticoagulation || BloodDrinker)
             {
-                if (drawInfo.shadow == 0f)
+                if (drawInfo.shadow == 0f && (!BloodDrinker || Main.rand.NextBool(3)))
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
+                    int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
                     Main.dust[d].noGravity = true;
                     Main.dust[d].velocity *= 0.5f;
                     Main.dust[d].velocity.Y -= 5;
                     Main.dust[d].fadeIn = 2f;
+                    drawInfo.DustCache.Add(d);
                 }
                 Lighting.AddLight(Player.position, TorchID.Crimson);
-                fullBright = true;
             }
 
             if (Hexed)
             {
                 if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width, Player.height, DustID.BubbleBlock, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 2.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 2f;
-                    Main.dust[dust].velocity.Y -= 0.5f;
-                    Main.dust[dust].color = Color.GreenYellow;
-                    drawInfo.DustCache.Add(dust);
-                }
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
-                {
-                    int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.RuneWizard, 0.0f, 0.0f, 100, default, 2.5f);
-                    Main.dust[index2].noGravity = true;
-                    drawInfo.DustCache.Add(index2);
+                    Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.HealingPlus, newColor: c, Scale: 1.6f);
+                    d.velocity.X /= 2f;
+                    d.noGravity = true;
+                    d.position.Y += 4f;
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
                 fullBright = true;
             }
 
-            if (CurrentLifeReduction > 0)
+            if (IvyVenom)
             {
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
+                int index = Player.FindBuffIndex(ModContent.BuffType<IvyVenomBuff>());
+                if (index != -1)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].scale += 1f;
-                    drawInfo.DustCache.Add(d);
+                    float timemult = MathHelper.Lerp(1, 5, (float)Player.buffTime[index] / (20 * 60));
+                    int frequency = (int)Math.Abs(timemult * 2 - 13);
+                    if (Main.rand.NextBool(frequency) && drawInfo.shadow == 0f)
+                    {
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
+                        d.noGravity = true;
+                        d.fadeIn = 1.5f;
+                        d.velocity *= 2;
+                        drawInfo.DustCache.Add(d.dustIndex);
+
+                        if (Main.rand.NextBool(3) && !Main.dedServ)
+                        {
+                            Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                            l.timeLeft = 1;
+                            l.alpha = 50;
+                            l.scale = 1.3f;
+                        }
+                    }
                 }
+                r *= 0.5f;
+                b *= 0.4f;
+            }
+
+            if (Neurotoxin)
+            {
+                if (drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.JungleSpore, Alpha: 100, Scale: 1f);
+                    d.noGravity = true;
+                    d.fadeIn = 1.5f;
+                    d.velocity *= 2;
+                    drawInfo.DustCache.Add(d.dustIndex);
+
+                    if (Main.rand.NextBool(3) && !Main.dedServ)
+                    {
+                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, GoreID.TreeLeaf_Jungle);
+                        l.timeLeft = 1;
+                        l.alpha = 50;
+                        l.scale = 1.3f;
+                    }
+                }
+                r *= 0.3f;
+                b *= 0.25f;
             }
 
             if (GodEater)
             {
-                if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
+                if (Player.miscCounter % 2 == 0 && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(Player.position - new Vector2(2f, 2f), Player.width + 4, Player.height + 4, DustID.GemAmethyst, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, default, 3f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.2f;
-                    Main.dust[dust].velocity.Y -= 0.15f;
-                    drawInfo.DustCache.Add(dust);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + (Player.position - Player.oldPosition);
+                    Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
+                    new ElectricSpark(pos, -pos.DirectionTo(Player.Center) * Main.rand.NextFloat(5, 10) + (Player.position - Player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
+
+                    new SparkParticle(pos, Vector2.UnitY * Main.rand.NextFloat(-2, 2), c, 1f, 30, true, c).Spawn();
                 }
                 r *= 0.15f;
                 g *= 0.03f;
                 b *= 0.09f;
                 fullBright = true;
+                Lighting.AddLight(Player.Center, TorchID.Purple);
             }
 
             if (FlamesoftheUniverse)
@@ -985,23 +1112,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                 fullBright = true;
             }
 
-            if (CurseoftheMoon)
+            if (CurseoftheMoon || MutantFang)
             {
-                if (Main.rand.NextBool(5))
+                if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
                 {
-                    int d = Dust.NewDust(Player.Center, 0, 0, DustID.Vortex, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 3f;
-                    drawInfo.DustCache.Add(d);
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, MutantFang ? ModContent.DustType<MutantFangDust>() : ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
+                    float scale = Main.rand.NextFloat(1, 2);
+                    d.customData = Player;
+                    d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
+                    d.position = Player.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
+                    d.scale = scale;
+                    drawInfo.DustCache.Add(d.dustIndex);
                 }
-                if (Main.rand.NextBool(5))
-                {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Vortex, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
-                    drawInfo.DustCache.Add(d);
-                }
+
+                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.7f);
+                e.rotation = -MathHelper.PiOver4;
+                e.noGravity = true;
+                e.velocity *= 0;
+                e.customData = Player;
+                drawInfo.DustCache.Add(e.dustIndex);
+
+                Lighting.AddLight(Player.Center, TorchID.UltraBright);
             }
 
             if (DeathMarked)
@@ -1019,13 +1150,34 @@ namespace FargowiltasSouls.Core.ModPlayers
                 //fullBright = true;
             }
 
+            if (LavaWet)
+            {
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
+                {
+                    if (Main.rand.NextBool(6))
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Lava, Alpha: 150, Scale: 1.5f);
+                        Main.dust[dust].noGravity = true;
+                        drawInfo.DustCache.Add(dust);
+                    }
+                    else
+                    {
+                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.OrangeTorch, Alpha: 150, Scale: 2f);
+                        if (Main.dust[dust].velocity.Y < 0)
+                            Main.dust[dust].velocity.Y = 0;
+                        Main.dust[dust].customData = 1; //tile collision
+                        drawInfo.DustCache.Add(dust);
+                    }
+                }
+            }
+
             if (Supercharged)
             {
+                drawInfo.drawPlayer.electrified = true; //sprite visual
                 if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
                     Vector2 dir = Main.rand.NextVector2Circular(20, 15);
-                    Particle p = new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true);
-                    p.Spawn();
+                    new RectangleParticle(Player.Center + dir, Player.velocity * 0.7f + dir, Color.Teal, Main.rand.NextFloat(0.1f, 0.25f), 50, true).Spawn();
                 }
             }
 
@@ -1041,11 +1193,21 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
                     float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
                     Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
-                    p.Velocity.X += Main.windSpeedCurrent * 10;
+                    if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+                        p.Velocity.X += Main.windSpeedCurrent * 5;
                     p.Spawn();
                 }
             }
         }
+
+        public override void MeleeEffects(Item item, Rectangle hitbox)
+        {
+            if (!item.noMelee && !item.noUseGraphic)
+            {
+                FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
+            }
+        }
+
         public void ConcentratedRainbowMatterTryAutoHeal()
         {
             if (ConcentratedRainbowMatter
@@ -1264,6 +1426,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
                 drawInfo.bodyGlowColor = Color.White;
                 drawInfo.armGlowColor = Color.White;
+            }
+
+            if (Berserked && drawInfo.shadow == 0f)
+            {
+                drawInfo.colorEyes = Color.Red;
             }
         }
 

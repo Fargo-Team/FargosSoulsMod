@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -84,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
 

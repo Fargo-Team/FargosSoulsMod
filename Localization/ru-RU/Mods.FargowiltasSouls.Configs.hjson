@@ -199,6 +199,16 @@ SoulConfig: {
 		Label: Возрождения в мультиплеере
 		Tooltip: Позволяет выбрать режим, в котором многократное возрождение при битвах с боссами в мультиплеере будет отключено.
 	}
+
+	PatreonDragon: {
+		// Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonDogs: {
+		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		// Tooltip: ""
+	}
 }
 
 RespawnPreventionSetting: {

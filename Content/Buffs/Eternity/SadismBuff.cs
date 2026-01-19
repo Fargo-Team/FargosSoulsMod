@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
+            player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             player.buffImmune[ModContent.BuffType<LowGroundBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;

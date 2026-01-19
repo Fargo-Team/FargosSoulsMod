@@ -232,7 +232,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 BuffID.Confused,
                     BuffID.Chilled,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>()
             ]);
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -3053,7 +3052,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight], -1);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }

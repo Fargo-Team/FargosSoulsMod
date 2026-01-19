@@ -1,3 +1,4 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
@@ -57,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             .AddIngredient(ItemID.DD2ElderCrystal)
             .AddIngredient(ItemID.LunarBar, 5)
             .DisableDecraft()
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

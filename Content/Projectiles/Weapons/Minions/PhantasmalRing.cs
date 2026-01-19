@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class PhantasmalRing : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_454";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
 
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 57f;
@@ -18,8 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Ring");
-            Main.projFrames[Projectile.type] = 2;
+            Main.projFrames[Projectile.type] = 11;
         }
 
         public override void SetDefaults()
@@ -58,12 +57,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.netUpdate = true;
             }
 
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter >= 6)
+            if (++Projectile.frameCounter >= 6)
             {
                 Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame > 1)
+                if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
 
@@ -76,7 +73,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Projectile.localAI[1] = 0;
                     if (++Projectile.localAI[1] >= 7)
                         Projectile.localAI[1] = 0;
-                    NPC npc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1500, true));
+                    Projectile.localAI[2] = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1500, true);
+                    NPC npc = FargoSoulsUtil.NPCExists(Projectile.localAI[2]);
                     if (npc != null)
                     {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(npc.Center), ModContent.ProjectileType<RingDeathray>(), Projectile.damage, 0f, Projectile.owner, Projectile.identity, Projectile.localAI[1]);
@@ -120,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return Color.White * Projectile.Opacity * .3f;
+            return Color.White * Projectile.Opacity;
         }
     }
 }

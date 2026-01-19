@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Core
     internal class LifelightSceneEffect : ModSceneEffect
     {
         public override int Music => ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/LieflightNoCum") : MusicID.OtherworldlyBoss1;
+                ? MusicLoader.GetMusicSlot(musicMod, musicMod.Version >= Version.Parse("0.1.7.4") ? "Assets/Music/Lifelight" : "Assets/Music/LieflightNoCum") : MusicID.OtherworldlyBoss1;
         public override SceneEffectPriority Priority => SceneEffectPriority.BossLow;
         public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
         public override float GetWeight(Player player) => 0.560f;

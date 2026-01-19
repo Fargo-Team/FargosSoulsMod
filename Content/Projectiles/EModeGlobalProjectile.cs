@@ -2029,7 +2029,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.Skull:
                     if (sourceNPC != null && sourceNPC.type == NPCID.SkeletronHead)
-                        target.AddBuff(ModContent.BuffType<LethargicBuff>(), 120);
+                        target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 120);
                     if (sourceNPC != null && sourceNPC.type == NPCID.DungeonGuardian)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
                     break;
@@ -2239,7 +2239,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.NebulaLaser:
                 case ProjectileID.NebulaBolt:
                     target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
-                    target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
                     break;
 
                 case ProjectileID.StardustJellyfishSmall:

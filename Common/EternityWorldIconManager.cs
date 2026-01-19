@@ -45,8 +45,8 @@ namespace FargowiltasSouls.Common
                 byte.MinValue);
         }
 
-        internal static string EternityIconPath => FargoAssets.GetAssetString("UI", "OncomingMutant");
-        internal static string MasochistIconPath => FargoAssets.GetAssetString("UI", "OncomingMutantWithAura");
+        internal static string EternityIconPath => FargoAssets.GetAssetString("UI", "EternityModeIcon");
+        internal static string MasochistIconPath => FargoAssets.GetAssetString("UI", "MasochistModeIcon");
         
     }
 

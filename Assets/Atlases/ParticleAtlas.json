@@ -24,9 +24,33 @@
         "y": 0.5
       }
     },
-    "MetaballBase": {
+    "FlameParticle": {
       "frame": {
         "x": 160,
+        "y": 0,
+        "w": 32,
+        "h": 362
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 8,
+        "y": 11,
+        "w": 32,
+        "h": 362
+      },
+      "sourceSize": {
+        "w": 48,
+        "h": 384
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "MetaballBase": {
+      "frame": {
+        "x": 192,
         "y": 0,
         "w": 360,
         "h": 360
@@ -51,7 +75,7 @@
     "SmokeParticle": {
       "frame": {
         "x": 160,
-        "y": 360,
+        "y": 362,
         "w": 80,
         "h": 218
       },
@@ -171,7 +195,7 @@
     "BigSparkle": {
       "frame": {
         "x": 160,
-        "y": 578,
+        "y": 580,
         "w": 50,
         "h": 50
       },
@@ -195,7 +219,7 @@
     "RectangleParticle": {
       "frame": {
         "x": 210,
-        "y": 578,
+        "y": 580,
         "w": 16,
         "h": 50
       },
@@ -216,10 +240,34 @@
         "y": 0.5
       }
     },
-    "HeartParticle": {
+    "HexagonParticle": {
       "frame": {
         "x": 326,
         "y": 453,
+        "w": 36,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 36,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "HeartParticle": {
+      "frame": {
+        "x": 326,
+        "y": 493,
         "w": 22,
         "h": 20
       },
@@ -243,7 +291,7 @@
     "Bubble": {
       "frame": {
         "x": 226,
-        "y": 578,
+        "y": 580,
         "w": 10,
         "h": 19
       },
@@ -267,7 +315,7 @@
     "SmallSparkle": {
       "frame": {
         "x": 326,
-        "y": 473,
+        "y": 513,
         "w": 15,
         "h": 15
       },
@@ -295,7 +343,7 @@
     "image": "ParticleAtlas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 520,
+      "w": 552,
       "h": 636
     },
     "scale": 1

@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using System;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Patreon.Catsounds;
 using FargowiltasSouls.Content.Patreon.Daawnz;
 using FargowiltasSouls.Content.Patreon.DemonKing;
@@ -8,10 +11,11 @@ using FargowiltasSouls.Content.Patreon.LaBonez;
 using FargowiltasSouls.Content.Patreon.Purified;
 using FargowiltasSouls.Content.Patreon.Sam;
 using FargowiltasSouls.Content.Patreon.Shucks;
+using FargowiltasSouls.Content.Patreon.Squeaker;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using System;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -27,7 +31,6 @@ namespace FargowiltasSouls.Content.Patreon
             if (shop.NpcType == NPCID.Steampunker)
                 shop.Add(new Item(ModContent.ItemType<RoombaPet>()) { shopCustomPrice = Item.buyPrice(copper: 50000) }, new Condition("Mods.FargowiltasSouls.Conditions.RoombaPetSold", () => SoulConfig.Instance.PatreonRoomba));
         }
-
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             base.ModifyNPCLoot(npc, npcLoot);
@@ -81,7 +84,7 @@ namespace FargowiltasSouls.Content.Patreon
                     AddPatreonDrop(
                         () => SoulConfig.Instance.PatreonDevious && WorldSavingSystem.EternityMode,
                         ModContent.ItemType<DeviousAestheticus>(),
-                        20,
+                        10,
                         "PatreonEMode");
                     break;
 
@@ -103,6 +106,14 @@ namespace FargowiltasSouls.Content.Patreon
                         () => SoulConfig.Instance.PatreonFishron,
                         ModContent.ItemType<StaffOfUnleashedOcean>(),
                         12);
+            }
+            if (npc.type == ModContent.NPCType<MutantBoss>())
+            {
+                    AddPatreonDrop(
+                        () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && WorldSavingSystem.MasochistModeReal,
+                        ModContent.ItemType<TigerFood>(),
+                        1,
+                        "PatreonEMode");
             }
         }
     }

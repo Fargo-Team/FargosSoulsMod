@@ -26,6 +26,7 @@ using Mono.Cecil;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -51,7 +52,25 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
+            }
+
+            if (Hexed && HexedInflictor == target.whoAmI)
+            {
+                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                dust7.velocity.X /= 2f;
+                dust7.noGravity = true;
+                dust7.position.Y += 4f;
+                if (FargoSoulsUtil.CanDeleteProjectile(proj))
+                {
+                    proj.timeLeft = 0;
+                    proj.penetrate = 0;
+                }
             }
 
             ModifyHitNPCBoth(target, ref modifiers, proj.DamageType);
@@ -59,12 +78,15 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
-
-
             if (SqueakyToy)
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
             }
 
@@ -132,7 +154,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
                     float ai1 = 30 + Main.rand.Next(30);
-                    Projectile.NewProjectile(target.GetSource_FromThis(), Player.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    hitInfo.HideCombatText = true;
                     hitInfo.Null();
                     return;
                 }
@@ -449,20 +472,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-            /*
-            if (ModContent.GetInstance<SoulConfig>().BigTossMode)
-            {
-                AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-
-                Vector2 attacker = default;
-                if (npc != null)
-                    attacker = npc.Center;
-                else if (proj != null)
-                    attacker = proj.Center;
-                if (attacker != default)
-                    Player.velocity = Vector2.Normalize(Player.Center - attacker) * 30 * 2;
-            }
-            */
         }
 
         public override bool CanBeHitByNPC(NPC npc, ref int CooldownSlot)
@@ -610,35 +619,25 @@ namespace FargowiltasSouls.Core.ModPlayers
                     NekomiMeter = 0;
             }
 
-            /*if ((player.HasEffectEnchant<TurtleSmashEffect>() || player.FargoSouls().ShellHide) && !player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
-            {
-                int shelldmg = info.SourceDamage;
-                if (player.HasEffectEnchant<TurtleEffect>())
-                    TurtleShellHP -= shelldmg;
-                if (!Main.dedServ && player.FargoSouls().ShellHide)
-                {
-                    for (int j = 0; j < 6; j++)
-                    {
-                        if (shelldmg < 60)
-                            break;
-                        shelldmg -= 60;
-                        int i = j % 9;
-                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
-                        int type = i + 1;
-                        Gore.NewGore(player.GetSource_Accessory(player.EffectItem<TurtleEffect>()), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"TurtleFragment{type}").Type, Main.rand.NextFloat(0.7f, 1.3f));
-                    }
-                }
-            }*/
-
             if (Defenseless)
             {
-                SoundEngine.PlaySound(SoundID.Item27, Player.Center);
+                int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);
+                DefenselessLostDefense += defenseloss;
+                DefenseRecoveryTimer = 0;
+
+                Rectangle pos = new(Player.Hitbox.X, Player.Hitbox.Y - 48, Player.Hitbox.Width, Player.Hitbox.Height);
+                CombatText.NewText(pos, Color.LightGray, Language.GetTextValue("Mods.FargowiltasSouls.Buffs.DefenselessBuff.DefenseLoss", defenseloss), true);
+
+                if (!Main.dedServ)
+                    SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f}, Player.Center);
                 for (int i = 0; i < 30; i++)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.t_SteampunkMetal, 0, 0, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 5f;
+                    //Color c = Main.rand.NextFromList(Color.LightSteelBlue);
+                    int type = Main.rand.NextFromList(DustID.Glass, DustID.Iron, DustID.Lead, DustID.FireflyHit, DustID.PortalBoltTrail);
+                    float scale = 0.7f * Main.rand.NextFloat(1, 1.5f);
+                    int d = Dust.NewDust(Player.position, Player.width, Player.height, type, Scale: scale);
+                    Main.dust[d].noGravity = !Main.rand.NextBool(3);
+                    Main.dust[d].velocity *= Main.rand.NextFloat(2, 5);
                 }
             }
 

@@ -15,6 +15,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             base.PostAI();
             Projectile.Opacity -= 0.5f / 60;
+            if (Projectile.Opacity <= 0) 
+                Projectile.Kill();
         }
     }
 }

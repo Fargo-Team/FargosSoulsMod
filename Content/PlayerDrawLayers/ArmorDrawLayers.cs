@@ -297,7 +297,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             if (modPlayer.MutantSetBonusItem != null)
             {
-                if (modPlayer.frameCounter % 4 == 0)
+                if (modPlayer.frameCounter % 4 == 0 && !Main.gamePaused)
                 {
                     if (++modPlayer.frameMutantAura >= 19)
                         modPlayer.frameMutantAura = 0;

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +8,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Face)]   
+    
     public class ArchWizardsSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -14,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 48));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
         }
         public static readonly Color ItemColor = new(255, 83, 255);
         protected override Color? nameColor => ItemColor;
@@ -67,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.LaserMachinegun)
             //.AddIngredient(ItemID.LastPrism)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
 
             //alt recipe with abom energy instead of weapons
@@ -78,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.RainbowGun)
             .AddIngredient(ItemID.FairyQueenMagicItem) // Nightglow
             .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

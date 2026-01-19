@@ -113,7 +113,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 BuffID.Chilled,
                 BuffID.OnFire,
                 BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>(),
                 ModContent.BuffType<OceanicMaulBuff>(),
                 ModContent.BuffType<LightningRodBuff>(),
                 ModContent.BuffType<SadismBuff>(),
@@ -4544,7 +4543,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             npcLoot.Add(emodeRule);
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

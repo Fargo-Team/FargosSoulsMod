@@ -51,7 +51,7 @@ FishStickProj.DisplayName: 鱼杖
 FishStickShark.DisplayName: 鲨鱼
 // RegurgitatorLaser.DisplayName: Regurgitator Laser
 GibExplosion.DisplayName: 爆炸
-GolemGib.DisplayName: 石巨人碎片
+// RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: 石巨人头
 HellBone.DisplayName: 地狱之骨
 HellBonez.DisplayName: 地狱骸骨
@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: 洞察者
 PenetratorThrown.DisplayName: 洞察者
 PenetratorWand.DisplayName: 洞察者
 PenetratorSphereRing.DisplayName: 幻影球
-Hungry.DisplayName: 饿鬼
-// RegurgitatorHungry.DisplayName: Hungry
+// FleshHandHungry.DisplayName: Hungry
+// RegurgitatorEye.DisplayName: Hungry
 // EyeleashFlail.DisplayName: Eyeleash Flail
 // LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
 // LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
@@ -116,8 +116,7 @@ Whirlpool.DisplayName: 旋涡
 WhirlpoolBase.DisplayName: 旋涡
 Acorn.DisplayName: 橡实
 RollingSnowball.DisplayName: 雪球
-Sprout.DisplayName: 新芽
-SproutingAcorn.DisplayName: 橡实
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: 闪电弧
 TheLightningRodProj.DisplayName: 避雷针
 TrojanAcorn.DisplayName: 橡实
@@ -922,4 +921,26 @@ EmpressRitual.DisplayName: 女皇结界
 // TerraBolt.DisplayName: Terra Bolt
 // SniperLaser.DisplayName: Sniper Laser
 // Landmine.DisplayName: Landmine
-// CactusMineNeedle.DisplayName: Cactus Mine Needle
+// CactusMineNeedle.DisplayName: Cactus Needle
+// AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
+// DragonSupportMinion.DisplayName: Tartarian Dragon
+// DragonSupportFireball.DisplayName: Tartarian Fireball
+// Eridinis.DisplayName: Eridinis
+// BabyNature.DisplayName: Baby Nature
+// MiniCoffin.DisplayName: Mini Coffin
+// MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
+// BabyEarth.DisplayName: Baby Earth
+// ProbeLaserHostile.DisplayName: Death Laser
+// Rambo.DisplayName: Rambo
+// TreeChainsawProj.DisplayName: Tree Chainsaw
+// TreeChainsawSplinter.DisplayName: Wooden Splinter
+// FleshHandHeld.DisplayName: Flesh Hand
+// FleshHandLaser.DisplayName: Hand Laser
+// RegurgitatorHeld.DisplayName: Regurgitator
+// RegurgitatorMass.DisplayName: Regurgitated Mass
+// RockslideHeld.DisplayName: Rockslide
+// RockslideSolarFragment.DisplayName: Solar Fragment
+// GolemGib.DisplayName: Golem Gib
+// Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log

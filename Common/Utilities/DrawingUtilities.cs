@@ -116,9 +116,9 @@ namespace FargowiltasSouls
                 Main.spriteBatch.ResetToDefault();
             }
         }
-        public static void ProjectileWithTrailDraw(Projectile projectile, Color lightColor, Texture2D texture = null, int? trailLength = null, bool additiveTrail = false, bool alsoAdditiveMainSprite = true)
+        public static void ProjectileWithTrailDraw(Projectile projectile, Color lightColor, Texture2D texture = null, Vector2? drawPos = null, int? trailLength = null, bool additiveTrail = false, bool alsoAdditiveMainSprite = true)
         {
-
+            drawPos ??= projectile.Center;
             texture ??= TextureAssets.Projectile[projectile.type].Value;
 
             int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
@@ -147,7 +147,7 @@ namespace FargowiltasSouls
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
-            GenericProjectileDraw(projectile, lightColor, texture);
+            GenericProjectileDraw(projectile, lightColor, texture, drawPos);
             if (additiveTrail && alsoAdditiveMainSprite)
             {
                 Main.spriteBatch.ResetToDefault();

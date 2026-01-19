@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Placables.MusicBoxes
             {
                 MusicLoader.AddMusicBox(
                     Mod,
-                    MusicLoader.GetMusicSlot(musicMod, "Assets/Music/LieflightNoCum"),
+                    MusicLoader.GetMusicSlot(musicMod, musicMod.Version >= Version.Parse("0.1.7.4") ? "Assets/Music/Lifelight" : "Assets/Music/LieflightNoCum"),
                     ModContent.ItemType<LifelightMusicBox>(),
                     ModContent.TileType<LifelightMusicBoxSheet>());
             }

@@ -26,6 +26,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -187,6 +188,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             ConcentratedRainbowMatterTryAutoHeal();
 
+            //vanilla slanted eyes visual when under a debuff, theres a better way to do this but this works
+            if (Rotting || IvyVenom || GodEater)
+            {
+                if (Player.eyeHelper.CurrentEyeFrame == PlayerEyeHelper.EyeFrame.EyeOpen)
+                    Player.eyeHelper.CurrentEyeFrame = PlayerEyeHelper.EyeFrame.EyeHalfClosed;
+            }
         }
 
 
@@ -505,6 +512,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (CurseoftheMoon)
                 DamageOverTime(10);
 
+            if (MutantFang)
+                DamageOverTime(100, true);
+
             if (MutantPresence)
             {
                 //if (Player.lifeRegen > 5)
@@ -642,6 +652,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 MythrilTimer--;
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
+
+            if (PearlwoodCritDuration > 0 && !Player.HasEffect<PearlwoodEffect>())
+                PearlwoodCritDuration = 0;
 
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
@@ -861,10 +874,20 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance = 0;
             }
 
-            if (Defenseless)
+            if (DefenselessLostDefense > 0)
             {
-                Player.endurance /= 2;
+                if (DefenselessLostDefense > Player.statDefense)
+                    DefenselessLostDefense = Player.statDefense;
+
+                //regenerate 1 point of defense every 1/2s, every 1/10s when debuff is off
+                if (DefenseRecoveryTimer++ % (Defenseless ? 30 : 6) == 0)
+                {
+                    DefenselessLostDefense--;
+                }
+
+                Player.statDefense -= DefenselessLostDefense;
             }
+            else DefenseRecoveryTimer = 0;
 
             if (Asocial)
             {
@@ -893,6 +916,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.endurance -= 0.1f;
                 AttackSpeed -= 0.1f;
                 Player.GetDamage(DamageClass.Generic) -= 0.1f;
+            }
+
+            if (MutantFang)
+            {
+                Player.moveSpeed *= 0.9f;
+                Player.statDefense -= 10;
+                Player.endurance -= 0.3f;
+                AttackSpeed -= 0.1f;
             }
 
             ManageLifeReduction();

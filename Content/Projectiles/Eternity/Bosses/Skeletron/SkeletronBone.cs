@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
                 target.immuneTime = 0;
                 target.hurtCooldowns[1] = 0;*/
             }
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
         public override bool PreDraw(ref Color lightColor)
         {

@@ -148,9 +148,9 @@ MutantPresenceBuff: {
 	Description: Reduces healing received and graze radius, disables certain accessory effects
 }
 
-BlackInfernoBuff: {
-	DisplayName: Black Inferno
-	Description: Mods.FargowiltasSouls.BuffDescription.BlackInfernoBuff
+SoulBurnBuff: {
+	DisplayName: Soul Burn
+	Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {
@@ -159,12 +159,12 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	DisplayName: Abominable Cooldown
+	DisplayName: Styxian Cooldown
 	Description: Cannot endure another attack yet
 }
 
 AbomRebirthBuff: {
-	DisplayName: Abominable Rebirth
+	DisplayName: Anastasis
 	Description: You cannot die unless struck
 }
 
@@ -209,8 +209,9 @@ CurseoftheMoonBuff: {
 }
 
 DefenselessBuff: {
-	DisplayName: Exposed
-	Description: Halves your damage reduction
+	DisplayName: Defenseless
+	Description: Taking damage weakens your armor
+	DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
@@ -257,9 +258,9 @@ JammedBuff: {
 	Description: Your ranged weapons are faulty
 }
 
-LethargicBuff: {
-	DisplayName: Lethargic
-	Description: Your weapons feel sluggish
+BoneFractureBuff: {
+	DisplayName: Bone Fracture
+	Description: Your arms feel sluggish
 }
 
 LightningRodBuff: {
@@ -437,8 +438,8 @@ PlanterasChildBuff: {
 }
 
 PungentEyeballBuff: {
-	DisplayName: Pungent Eyeball
-	Description: The pungent eyeball will protect you
+	DisplayName: Glooming Lantern
+	Description: The Glooming Lantern will protect you
 }
 
 RainbowSlimeBuff: {
@@ -693,7 +694,7 @@ TouhouHoardBuff: {
 	Description: The mythical beings will fight for you
 }
 
-BleedingOut: {
+BleedingOutBuff: {
 	DisplayName: Bleeding Out
 	Description: You're bleeding quickly!
 }
@@ -733,4 +734,39 @@ RunicRitualBuff: {
 	Description: You are charging mana
 	ProgressiveDescription: Your next weapon hit will deal {0}x damage
 	FailureText: Not enough mana
+}
+
+DragonSupportBuff: {
+	DisplayName: The Dragon!
+	Description: I'm not calling you a "good dragon," that buff was [i:5395]
+}
+
+TigerFoodBuff: {
+	DisplayName: Rambo and Dingo
+	Description: Friends forever
+}
+
+EridinisBuff: {
+	DisplayName: Eridinis
+	Description: Eridinis follows you
+}
+
+BabyNatureBuff: {
+	DisplayName: Baby Nature
+	Description: Baby Nature follows you
+}
+
+MiniCoffinBuff: {
+	DisplayName: Mini Coffin
+	Description: Miniature Cursed Coffin follows you
+}
+
+MiniTrojanSquirrelBuff: {
+	DisplayName: Mini Trojan Squirrel
+	Description: Miniature Trojan Squirrel follows you
+}
+
+BabyEarthBuff: {
+	DisplayName: Baby Earth
+	Description: Baby Earth follows you
 }

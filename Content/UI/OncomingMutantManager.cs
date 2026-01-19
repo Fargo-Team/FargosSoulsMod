@@ -34,12 +34,16 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnActivate()
         {
-            const int x = 570;
-            const int y = 250;
+            const int x = 580;
+            const int y = 240;
 
-            OncomingMutant = new UIOncomingMutant(FargoAssets.UI.OncomingMutantTexture.Value,
-                FargoAssets.UI.OncomingMutantAura.Value,
-                FargoAssets.UI.OncomingMutantnt.Value,
+            OncomingMutant = new UIOncomingMutant(
+                FargoAssets.UI.EternityModeIcon.Value,
+                FargoAssets.UI.EternityModeIcon_Hover.Value,
+                FargoAssets.UI.MasochistModeIcon.Value,
+                FargoAssets.UI.MasochistModeIcon_Hover.Value,
+                FargoAssets.UI.InactiveDifficulty.Value,
+                FargoAssets.UI.InactiveDifficulty_Hover.Value,
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.EternityEnabled"),
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.MasochistEnabled"),
                 Language.GetTextValue("Mods.FargowiltasSouls.UI.EternityDisabled"),
@@ -55,19 +59,6 @@ namespace FargowiltasSouls.Content.UI
             Append(OncomingMutant);
 
             base.OnActivate();
-        }
-        private void IconHighlight_MouseOver(UIMouseEvent evt, UIElement listeningElement)
-        {
-            FargoUIManager.Get<SoulToggler>().NeedsToggleListBuilding = true;
-        }
-        private void IconHighlight_OnClick(UIMouseEvent evt, UIElement listeningElement)
-        {
-            if (!Main.playerInventory || Main.LocalPlayer.chest != -1)
-            {
-                return;
-            }
-
-            //FargoUIManager.Toggle<SoulToggler>();
         }
 
 

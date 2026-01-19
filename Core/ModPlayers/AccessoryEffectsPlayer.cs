@@ -795,14 +795,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 int damageBlocked = Math.Min(damageBlockCap, hurtInfo.Damage);
                 var newDamage = hurtInfo.Damage - damageBlocked;
-                if (newDamage < 1)
-                {
-                    hurtInfo.Null();
-                }
-                else
-                {
-                    hurtInfo.Damage = newDamage;
-                }
+                float mult = 1f + newDamage / 175f + hurtInfo.Damage / 500f; // increase cd based on damage blocked
+                mult = Math.Min(mult, 2);
+                extrashieldCD = (int)(extrashieldCD * mult);
+
+                hurtInfo.Null();
+
+
 
                 if (dreadEffect && !lithoEffect && perfectParry)
                 {
@@ -823,6 +822,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.hurtCooldowns[1] = invul;
                 ParryDebuffImmuneTime = invul;
                 shieldCD = invul + extrashieldCD;
+                ShieldCooldownMax = shieldCD;
 
                 if (pumpkingEffect)
                 {   
@@ -858,7 +858,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public const int BASE_SHIELD_COOLDOWN = 100;
         public const int LONG_SHIELD_COOLDOWN = 360;
 
-        public static int ShieldCooldown(Player player) => player.HasEffect<DreadShellEffect>() || player.HasEffect<PumpkingsCapeEffect>() ? LONG_SHIELD_COOLDOWN : BASE_SHIELD_COOLDOWN;
+        public static int ShieldCooldownBase(Player player) => player.HasEffectEnchant<SilverEffect>() ? BASE_SHIELD_COOLDOWN : LONG_SHIELD_COOLDOWN;
+        public static int ShieldCooldown(Player player) => Math.Max(player.FargoSouls().ShieldCooldownMax, ShieldCooldownBase(player));
 
         void RaisedShieldEffects()
         {
@@ -898,7 +899,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.velocity.Y *= 0.85f;
             }
 
-            int cooldown = ShieldCooldown(Player);
+            int cooldown = ShieldCooldownBase(Player);
 
             if (shieldCD < cooldown)
                 shieldCD = cooldown;

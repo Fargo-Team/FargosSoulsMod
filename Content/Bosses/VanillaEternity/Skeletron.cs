@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
             npc.damage = (int)(npc.damage * 1.15f);
-            npc.lifeMax = (int)(npc.lifeMax * 0.75f);
+            npc.lifeMax = (int)(npc.lifeMax * 0.85f);
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -287,8 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.ai[1] == 1f && --BabyGuardianTimer < 0)
                 {
                     BabyGuardianTimer = BabyGuardianTimerRefresh(npc);
-
-                    if (P1State == 0)
+                    if (P1State == 0 && npc.ai[2] < 350) // skip the last one for fairer transition
                     {
 
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
@@ -1224,7 +1223,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer == LungeWindup)
                     {
-                        storedVel = npc.SafeDirectionTo(player.Center) * 20;
+                        storedVel = npc.SafeDirectionTo(player.Center) * 17.75f;
                         float mod = WorldSavingSystem.MasochistModeReal ? 0.3f : 0.5f; // compensate for both hands punching
                         head.velocity += storedVel * mod;
                     }
@@ -1232,7 +1231,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer < LungeWindup + 16)
                             storedVel = storedVel.RotateTowards(npc.SafeDirectionTo(player.Center).ToRotation(), 0.05f);
-                        storedVel *= 0.96f;
+                        storedVel *= 0.9675f;
                     }
                     if (Timer > LungeWindup + 20)
                     {

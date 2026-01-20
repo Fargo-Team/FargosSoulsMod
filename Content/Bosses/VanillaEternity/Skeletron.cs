@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
-            if (Phase == 4) // dg phase
+            if (Phase == 4 || Main.IsItDay()) // dg phase
             {
                 noArms = true;
             }
@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.defense = 9999;
                 npc.damage = npc.defDamage * 15;
 
-                if (!Main.dayTime && !WorldSavingSystem.MasochistModeReal)
+                if (!Main.IsItDay() && !WorldSavingSystem.MasochistModeReal)
                 {
                     if (++DGSpeedRampup < 120)
                     {
@@ -363,7 +363,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
 
-                if (Main.dayTime && !Main.remixWorld)
+                if (Main.IsItDay())
                 {
                     npc.Transform(NPCID.DungeonGuardian);
                     //DGDaytime = true;

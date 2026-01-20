@@ -996,11 +996,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void SafePostAI(NPC npc)
         {
-            if (Main.dayTime)
-                return;
 
             NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronHead);
-            if (head == null)
+            if (head == null || head.ai[1] == 2) // dead or dungeon guardian
                 return;
             var headAI = head.GetGlobalNPC<SkeletronHead>();
             Player player = Main.player[head.target];

@@ -51,7 +51,7 @@ FishStickProj.DisplayName: Рыбная палка
 FishStickShark.DisplayName: Акула
 RegurgitatorLaser.DisplayName: Красный лазер
 GibExplosion.DisplayName: Взрыв
-// RockslideRock.DisplayName: Lihzahrd Boulder
+RockslideRock.DisplayName: Валун ящщеров
 GolemHeadProj.DisplayName: Голова Голема
 HellBone.DisplayName: Адская кость
 HellBonez.DisplayName: Адские козте
@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: Проникатель
 PenetratorThrown.DisplayName: Проникатель
 PenetratorWand.DisplayName: Проникатель
 PenetratorSphereRing.DisplayName: Фантазматическая сфера
-// FleshHandHungry.DisplayName: Hungry
-// RegurgitatorEye.DisplayName: Hungry
+FleshHandHungry.DisplayName: Голодный
+RegurgitatorEye.DisplayName: Голодный
 EyeleashFlail.DisplayName: Булава-глаз
 LeashofCthulhuEyeProjectile.DisplayName: Глаз привязи
 LeashofCthulhuFlail.DisplayName: Булава Ктулху
@@ -116,7 +116,7 @@ Whirlpool.DisplayName: Водоворот
 WhirlpoolBase.DisplayName: Водоворот
 Acorn.DisplayName: Жёлудь
 RollingSnowball.DisplayName: Катящийся снежок
-// MiniAcorn.DisplayName: Acorn
+MiniAcorn.DisplayName: Жёлудь
 TheLightning.DisplayName: Молния
 TheLightningRodProj.DisplayName: Посох-громоотвод
 TrojanAcorn.DisplayName: Жёлудь
@@ -415,7 +415,7 @@ PoisonSeedPlanterasChild.DisplayName: Ядовитое семя
 Probe1.DisplayName: Зонд
 Probe2.DisplayName: Зонд
 ProbeLaser.DisplayName: Лазер зонда
-PungentEyeball.DisplayName: Едкое глазное яблоко
+PungentEyeball.DisplayName: Мрачный фонарь
 RainbowSlime.DisplayName: Радужный слизень
 RingDeathray.DisplayName: Призрачный луч смерти
 SaucerDeathray.DisplayName: Луч тарелки
@@ -682,7 +682,7 @@ ObsidianExplosion.DisplayName: Обсидиановый взрыв
 DeviGuardianHarmless.DisplayName: Страж Деви безобидный
 MagmawJaw.DisplayName: Челюсть Магможора
 MagmawHand.DisplayName: Рука Магможора
-PungentEyeballMinion.DisplayName: Едкое глазное яблоко миньон
+PungentEyeballMinion.DisplayName: Мрачный фонарь
 MinosPrime.DisplayName: Минос Прайм
 RainLightning.DisplayName: Дождевая молния
 PlanteraTooth.DisplayName: Зуб Плантеры
@@ -921,23 +921,28 @@ NatureSporeCloud.DisplayName: Споровое облако
 TerraBolt.DisplayName: Терра-луч
 SniperLaser.DisplayName: Лазерный прицел
 Landmine.DisplayName: Мина
-CactusMineNeedle.DisplayName: Колючка
+CactusMineNeedle.DisplayName: Кактусовая колючка
 AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
-// DragonSupportMinion.DisplayName: Tartarian Dragon
-// DragonSupportFireball.DisplayName: Tartarian Fireball
-// ProbeLaserHostile.DisplayName: Death Laser
-// Rambo.DisplayName: Rambo
-// TreeChainsawProj.DisplayName: Tree Chainsaw
-// TreeChainsawSplinter.DisplayName: Wooden Splinter
-// FleshHandHeld.DisplayName: Flesh Hand
-// FleshHandLaser.DisplayName: Hand Laser
-// RegurgitatorHeld.DisplayName: Regurgitator
-// RegurgitatorMass.DisplayName: Regurgitated Mass
-// RockslideHeld.DisplayName: Rockslide
-// RockslideSolarFragment.DisplayName: Solar Fragment
-// GolemGib.DisplayName: Golem Gib
-// Dingo.DisplayName: Dingo
-// AcornCannonHeld.DisplayName: Acorn Cannon
-// AcornLog.DisplayName: Acorn Log
+DragonSupportMinion.DisplayName: Тартарийский дракон
+DragonSupportFireball.DisplayName: Тартарийский шар огня
+Eridinis.DisplayName: Минидан
+BabyNature.DisplayName: Дитя Природы
+MiniCoffin.DisplayName: Скромный Саркофаг
+MiniTrojanSquirrel.DisplayName: Миниатюрная троянская белка
+BabyEarth.DisplayName: Дитя Земли
+ProbeLaserHostile.DisplayName: Смертельный лазер
+Rambo.DisplayName: Рэмбо
+TreeChainsawProj.DisplayName: Деревянная бензопила
+TreeChainsawSplinter.DisplayName: Занона
+FleshHandHeld.DisplayName: Лазер плоти
+FleshHandLaser.DisplayName: Лазер из руки
+RegurgitatorHeld.DisplayName: Изрыгатель
+RegurgitatorMass.DisplayName: Масса Изрыгателя
+RockslideHeld.DisplayName: Обвал
+RockslideSolarFragment.DisplayName: Солнечный фрагмент
+GolemGib.DisplayName: Часть тела Голема
+Dingo.DisplayName: Динго
+AcornCannonHeld.DisplayName: Желудёвая пушка
+AcornLog.DisplayName: Бревно
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile

@@ -9,32 +9,20 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Pets
 {
-    public class EnerGear : SoulsItem
+    public class EnerGear : PetItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
+
+        public override int DefaultsTo => ItemID.QueenBeePetItem;
+        public override int ProjectileType => ModContent.ProjectileType<BiteSizeBaron>();
+        public override int BuffType => ModContent.BuffType<BiteSizeBaronBuff>();
+
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
         }
 
-        public override void SetDefaults()
-        {
-            Item.CloneDefaults(ItemID.DukeFishronPetItem);
-            Item.shoot = ModContent.ProjectileType<BiteSizeBaron>();
-            Item.buffType = ModContent.BuffType<BiteSizeBaronBuff>();
-        }
-
         public override Color? GetAlpha(Color lightColor) => Color.White;
-
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            base.UseStyle(player, heldItemFrame);
-
-            if (player.whoAmI == Main.myPlayer && player.itemTime == 0)
-            {
-                player.AddBuff(Item.buffType, 3600);
-            }
-        }
     }
 }

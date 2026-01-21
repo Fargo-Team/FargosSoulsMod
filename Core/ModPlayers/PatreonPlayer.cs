@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool AubreyFlower;
 
         public bool Ariyah;
+        public bool LizzyDragon;
 
         public override void SaveData(TagCompound tag)
         {
@@ -129,11 +130,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             AubreyFlower = false;
             Ariyah = false;
+            LizzyDragon = false;
         }
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -237,6 +239,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     break;
                 case "Ariyah":
                     Ariyah = true;
+                    break;
+                case "lizzy":
+                    LizzyDragon = true;
                     break;
             }
 

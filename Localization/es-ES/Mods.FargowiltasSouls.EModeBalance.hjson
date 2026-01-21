@@ -74,9 +74,8 @@
 // PossessedHatchet: Bounces off and between enemies
 // BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
 // ScourgeoftheCorruptor: Eater Bites that graze an enemy at close range split into Tiny Eaters prematurely
-// BookofSkulls: Projectiles can now travel through tiles when tracking an enemy
-// AntiSpam: Held projectiles have increased hitrate
+// BookofSkulls: Skulls travel through tiles while tracking an enemy
+// AntiSpam: Controlled projectiles hit faster
 // Tipsy: Tipsy buff additionally reduces defense by 2
-// Trimarang: Doubled projectile speed
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy

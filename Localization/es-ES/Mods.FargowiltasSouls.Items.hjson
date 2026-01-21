@@ -2769,12 +2769,11 @@ AcornCannon: {
 }
 
 SnowballStaff: {
-	// DisplayName: The Snowball Effect
+	// DisplayName: Boreal Staff
 	/* Tooltip:
 		'''
-		Creates a snowball that grows as you roll it
-		Must use continuously to sustain snowball
-		Right click to recall the snowball to yourself
+		Casts melting snow that creates piles of snow
+		Snow piles slow down enemies
 		''' */
 }
 

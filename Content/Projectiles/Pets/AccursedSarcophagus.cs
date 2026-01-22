@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projFrames[Projectile.type] = 5;
             Main.projPet[Projectile.type] = true;
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 5, 5).WithOffset(new(0, 0));
         }
 
         public override void SetDefaults()

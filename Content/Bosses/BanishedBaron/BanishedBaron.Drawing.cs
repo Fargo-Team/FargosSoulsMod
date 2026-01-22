@@ -53,6 +53,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
+            Color color = NPC.GetAlpha(drawColor);
+
             if (NPC.aiStyle != -1 && NPC.ai[0] != 7)
             {
                 Vector2 dir = NPC.DirectionTo(player.Center);
@@ -75,19 +77,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 oldGlow.Draw(spriteBatch);
             }*/
 
-            Vector2 EnginePos = bodyPos - (new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
+            Vector2 engineOffset = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
 
             ThrustersFrame = new(0, 0, 78, 70);
-            Vector2 ThrustersPos = EnginePos - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
+            Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
 
             //Thrusters
             spriteBatch.Draw(
                 texture: BaronThrusters.Value,
-                position: ThrustersPos,
+                position: bodyPos + thrusterOffset.RotatedBy(rot),
                 sourceRectangle: ThrustersFrame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: ThrustersFrame.Size() * 0.5f,
+                origin: ThrustersFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
@@ -97,11 +99,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //Engine
             spriteBatch.Draw(
                 texture: BaronEngine.Value,
-                position: EnginePos,
+                position: bodyPos + engineOffset.RotatedBy(rot),
                 sourceRectangle: EngineFrame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: EngineFrame.Size() * 0.5f,
+                origin: EngineFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
@@ -111,54 +113,54 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 texture: bodytexture,
                 position: bodyPos,
                 sourceRectangle: NPC.frame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: NPC.frame.Size() * 0.5f,
+                origin: NPC.frame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
 
             WillburFrame = new(0, 0, 36, 32);
-            Vector2 WillburPos = bodyPos - (new Vector2(7,0) * NPC.direction) - new Vector2(0, 49);
+            Vector2 willburOffset = -(new Vector2(7,0) * NPC.direction) - new Vector2(0, 49);
 
             //Willbur
             spriteBatch.Draw(
                 texture: Willbur.Value,
-                position: WillburPos,
+                position: bodyPos + willburOffset.RotatedBy(rot),
                 sourceRectangle: WillburFrame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: WillburFrame.Size() * 0.5f,
+                origin: WillburFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
 
             WingFrame = new(0, 0, 82, 64);
-            Vector2 WingPos = bodyPos - (new Vector2(60, 0) * NPC.direction) + new Vector2(0, 23);
+            Vector2 wingOffset = -(new Vector2(60, 0) * NPC.direction) + new Vector2(0, 23);
 
             //Wings
             spriteBatch.Draw(
                 texture: BaronWings.Value,
-                position: WingPos,
+                position: bodyPos + wingOffset.RotatedBy(rot),
                 sourceRectangle: WingFrame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: WingFrame.Size() * 0.5f,
+                origin: WingFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
              
             HeadFrame = new(0, 0, 68, 112);
-            Vector2 HeadPos = bodyPos + (new Vector2(27, 0) * NPC.direction) - new Vector2(0, -7);
+            Vector2 headOffset = (new Vector2(27, 0) * NPC.direction) - new Vector2(0, -7);
 
             //Head
             spriteBatch.Draw(
                 texture: BaronHead.Value,
-                position: HeadPos,
+                position: bodyPos + headOffset.RotatedBy(rot),
                 sourceRectangle: HeadFrame,
-                color: NPC.GetAlpha(drawColor),
+                color: color,
                 rotation: rot,
-                origin: HeadFrame.Size() * 0.5f,
+                origin: HeadFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);

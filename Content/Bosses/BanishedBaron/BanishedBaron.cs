@@ -433,6 +433,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.direction = -1;
             //NPC.rotation = 30;
             //Phase = 2;
+
+            NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation();
             return;
             if (Phase == 2 && !startedThrusterLoop)
             {

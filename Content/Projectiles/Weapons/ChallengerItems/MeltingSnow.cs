@@ -31,14 +31,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.stopsDealingDamageAfterPenetrateHits = true;
         }
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
+        }
+
         public override void AI()
         {
-            /*Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(1, 1), DustID.SnowBlock, Scale: Projectile.scale);
-            d.velocity *= 0.1f;
-            d.noGravity = true;
-            if (Projectile.scale < 1)
-                d.alpha = 100;*/
-
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
             if (Projectile.frameCounter++ >= 5)
             {

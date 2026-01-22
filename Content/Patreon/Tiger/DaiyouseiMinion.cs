@@ -14,19 +14,25 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Projectile.type] = 4;
-            Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Projectile.width = 41;
-            Projectile.height = 31;
+            Projectile.width = 50;
+            Projectile.height = 55;
+        }
+
+        public override void PostAI()
+        {
+            if (Main.rand.NextBool(10))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.JungleSpore, Alpha: 100, Scale: 0.7f);
+                d.velocity *= 0.2f;
+                d.noGravity = true;
+                d.fadeIn = 1f;
+            }
         }
 
         public override void MinionAttack(Vector2 target)

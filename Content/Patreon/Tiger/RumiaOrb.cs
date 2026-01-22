@@ -1,20 +1,21 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
     public class RumiaOrb : ModProjectile
     {
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionShot[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 28;
-            Projectile.height = 14;
+            Projectile.height = 28;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
@@ -31,7 +32,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override void AI()
         {
             Projectile.alpha = 100;
-            Projectile.scale *= 1.005f; 
+            Projectile.scale *= 1.005f;
 
 
             const int aislotHomingCooldown = 0;
@@ -52,6 +53,21 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
                 }
             }
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            for (int i = 0; i < 12; i++)
+            {
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Water_Cavern, Main.rand.NextVector2Circular(9, 9), Scale: Main.rand.NextFloat(1.6f, 2.4f));
+                d.velocity.Y -= 2;
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
         }
     }
 }

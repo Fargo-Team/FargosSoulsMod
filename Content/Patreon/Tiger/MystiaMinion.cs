@@ -20,19 +20,25 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Projectile.type] = 6;
-            Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Projectile.width = 20;
-            Projectile.height = 16;
+            Projectile.width = 40;
+            Projectile.height = 40;
+        }
+
+        public override void PostAI()
+        {
+            if (Main.rand.NextBool(6))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BoneTorch, Alpha: 100, Scale: 0.7f);
+                d.velocity *= 0.2f;
+                d.noGravity = true;
+                d.fadeIn = 1;
+            }
         }
 
         //-mystia shoots a music note that pulses and spreads smaller notes from it before going away
@@ -41,7 +47,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                 Projectile.SafeDirectionTo(target) * 3, ModContent.ProjectileType<MystiaNote>(),
                 Projectile.damage, Projectile.knockBack, Projectile.owner);
-            
+
         }
     }
 }

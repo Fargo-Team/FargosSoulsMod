@@ -71,13 +71,13 @@ namespace FargowiltasSouls.Core
 
         [Increment(1f)]
         [Range(0f, max4kX)]
-        [DefaultValue(572f)]
+        [DefaultValue(580f)]
         public float EternityMutantX;
 
 
         [Increment(1f)]
         [Range(0f, max4kY)]
-        [DefaultValue(244f)]
+        [DefaultValue(240f)]
         public float EternityMutantY;
 
         [DefaultValue(false)]

@@ -1,9 +1,5 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,11 +9,15 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
     public class MystiaNote2 : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.EighthNote;
-
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionShot[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+        }
         public override void SetDefaults()
         {
-            Projectile.width = 10;
-            Projectile.height = 22;
+            Projectile.width = 18;
+            Projectile.height = 24;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;

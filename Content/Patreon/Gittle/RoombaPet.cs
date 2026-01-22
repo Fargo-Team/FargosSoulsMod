@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -24,12 +23,13 @@ namespace FargowiltasSouls.Content.Patreon.Gittle
             Item.buffType = ModContent.BuffType<RoombaPetBuff>();
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
+        public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer && player.itemTime == 0)
+            if (player.whoAmI == Main.myPlayer)
             {
-                player.AddBuff(Item.buffType, 3600, true);
+                player.AddBuff(Item.buffType, 3600);
             }
+            return true;
         }
     }
 }

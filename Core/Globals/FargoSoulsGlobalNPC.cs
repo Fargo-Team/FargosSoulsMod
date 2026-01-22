@@ -265,11 +265,12 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void PostAI(NPC npc)
         {
-
-            if (SnowChilled)
+            if (SnowChilled && Main.rand.NextBool(3))
             {
-                int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Snow, npc.velocity.X, npc.velocity.Y, 100, default, 1f);
-                Main.dust[dustId].noGravity = true;
+                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Snow, Alpha: 100, Scale: 0.5f);
+                d.noGravity = true;
+                d.velocity = new(Main.rand.NextFloat(-0.1f, 0.1f), Main.rand.NextFloat(0.2f, 1f));
+                d.fadeIn = 1;
             }
 
             if (TimberArmorPen > 0)

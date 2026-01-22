@@ -20,11 +20,26 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mutant Spawn");
+
             Main.projFrames[Projectile.type] = 12;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 12, 5).WithOffset(new(-6, 0)).WithCode(CustomPreviewAnimation).WithSpriteDirection(-1);
+        }
+
+        private void CustomPreviewAnimation(Projectile proj, bool walking)
+        {
+            if (walking)
+            {
+                if (proj.frame >= 5)
+                    proj.frame = 2;
+            }
+            else
+            {
+                proj.frame = 0;
+            }
         }
 
         public override void SetDefaults()

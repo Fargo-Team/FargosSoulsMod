@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projFrames[Projectile.type] = 6;
             Main.projPet[Projectile.type] = true;
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 6, 5).WithOffset(new(-24, 0)).WithSpriteDirection(-1);
         }
 
         public override void SetDefaults()
@@ -57,24 +58,6 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             Projectile.frame = realFrame;
 
-            if (Main.dayTime && Projectile.Center.ToTileCoordinates().Y <= Main.worldSurface
-                && Main.wallLight[Framing.GetTileSafely(Projectile.Center).WallType])
-            {
-                for (int i = 0; i < 5; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0f, 0f, 0, default, 1f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].velocity += Projectile.velocity * 0.9f;
-                }
-                for (int i = 0; i < 5; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Wraith, 0f, 0f, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.5f;
-                    Main.dust[d].velocity += Projectile.velocity * 0.9f;
-                }
-            }
         }
 
         public override bool PreDraw(ref Color lightColor)

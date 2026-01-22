@@ -463,7 +463,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantEyeVisual = false;
             AbomRebirth = false;
             WasHurtBySomething = false;
-            PrecisionSeal = false;
+            if (!Player.dead)
+                PrecisionSeal = false;
             GelicWingsItem = null;
 
             Ambrosia = false;

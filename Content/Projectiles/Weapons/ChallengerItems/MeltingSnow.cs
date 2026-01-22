@@ -1,4 +1,5 @@
 using System.Linq;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -11,7 +12,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class MeltingSnow : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 3;
+        }
 
         public override void SetDefaults()
         {
@@ -27,13 +33,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void AI()
         {
-            Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(1, 1), DustID.SnowBlock, Scale: Projectile.scale);
+            /*Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(1, 1), DustID.SnowBlock, Scale: Projectile.scale);
             d.velocity *= 0.1f;
             d.noGravity = true;
             if (Projectile.scale < 1)
-                d.alpha = 100;
+                d.alpha = 100;*/
+
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
+            if (Projectile.frameCounter++ >= 5)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+            }
 
             Projectile.ai[0]++;
+
+            if (Projectile.ai[0] % 2 == 0)
+            {
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Scale: 0.8f * Projectile.scale);
+                d.noGravity = true;
+                d.velocity *= 0.1f;
+                d.velocity -= Projectile.velocity / 10;
+            }
 
             if (Projectile.numHits > 0)
             {
@@ -70,10 +91,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
                 for (int i = 0; i < 3; i++)
                 {
-                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SnowBlock, Main.rand.NextVector2CircularEdge(1, 1) + (Projectile.velocity / 10), 0, Scale: Projectile.scale);
-                    if (!Main.rand.NextBool(3))
-                        d.noGravity = true;
-                    else d.scale *= 0.6f;
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Main.rand.NextVector2CircularEdge(1, 1) + (Projectile.velocity / 10), 0, Scale: Projectile.scale);
+                    d.noGravity = true;
                 }
 
                 Projectile.scale /= 2;
@@ -122,6 +141,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             fallThrough = (Projectile.numHits <= 0 || Projectile.ai[0] > 20) ? false : fallThrough;
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center + (4 * Vector2.UnitX).RotatedBy(Projectile.rotation));
+            return false;
         }
     }
 

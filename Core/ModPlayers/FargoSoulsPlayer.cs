@@ -309,12 +309,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 NekomiHitCD--;
             if (NekomiAttackReadyTimer > 0)
                 NekomiAttackReadyTimer--;
-            if (!Player.HasBuff<RunicRitualBuff>())
+            /*if (!Player.HasBuff<RunicRitualBuff>())
             {
                 RunicRitualManaGoal = 0;
                 RunicRitualManaStored = 0;
                 RunicRitualTime = 0;
-            }
+            }*/
 
             BrainMinion = false;
             EaterMinion = false;

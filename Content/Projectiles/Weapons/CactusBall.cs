@@ -30,18 +30,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
             if (oldVelocity.Y != Projectile.velocity.Y)
-            {
                 Projectile.velocity.Y = -oldVelocity.Y * 0.8f;
-                SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            }
             if (oldVelocity.X != Projectile.velocity.X)
-            {
                 Projectile.velocity.X = -oldVelocity.X;
-                SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            }
             
-                return false;
+            return false;
         }
         public override void OnKill(int timeLeft)
         {

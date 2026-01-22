@@ -615,9 +615,9 @@ namespace FargowiltasSouls.Content.Items
                     balanceNumber = 1.3f;
                     return EModeChange.Buff;*/
 
-                case ItemID.Trimarang:
+                /*case ItemID.Trimarang:
                     balanceTextKeys = ["Trimarang"];
-                    return EModeChange.Buff;
+                    return EModeChange.Buff;*/
 
                 case ItemID.BatScepter:
                     balanceTextKeys = ["Damage"];

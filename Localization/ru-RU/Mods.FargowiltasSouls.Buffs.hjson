@@ -770,3 +770,8 @@ BabyEarthBuff: {
 	DisplayName: Дитя Земли
 	Description: Дитя Земли следует за вами
 }
+
+GelatinMinionBuff: {
+	// DisplayName: Gelatin Minion Buff
+	// Description: Mods.FargowiltasSouls.Buffs.GelatinMinionBuff.Description
+}

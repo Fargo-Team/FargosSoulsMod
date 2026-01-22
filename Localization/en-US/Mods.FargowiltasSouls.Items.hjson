@@ -3927,3 +3927,13 @@ EarthRock: {
 		'The keepsake from the core itself!'
 		'''
 }
+
+QueenSlimeStaff: {
+	DisplayName: Slime Queen's Scepter
+	Tooltip:
+		'''
+		Summons gelatin subjects that follow your cursor
+		Rams into enemies close to your cursor
+		Shoots spikes at enemies far from your cursor
+		'''
+}

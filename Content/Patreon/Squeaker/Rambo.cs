@@ -1,8 +1,9 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -32,6 +33,10 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
             Projectile.penetrate = -1;
             Projectile.timeLeft *= 5;
             Projectile.aiStyle = ProjAIStyleID.Pet;
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.position.Y -= 16;
         }
         public override bool PreAI()
         {

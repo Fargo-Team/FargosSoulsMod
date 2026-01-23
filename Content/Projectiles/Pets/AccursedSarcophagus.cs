@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         {
             Main.projFrames[Projectile.type] = 5;
             Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 5, 5).WithOffset(new(0, 0));
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 5, 6).WithOffset(new(0, 0));
         }
 
         public override void SetDefaults()
@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             Projectile.width = 30;
             Projectile.height = 52;
+            Projectile.extraUpdates = 1;
         }
 
         int realFrameCounter;
@@ -42,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 Projectile.timeLeft = 2;
             }
 
-            if (++realFrameCounter > 6)
+            if (++realFrameCounter > 6 * Projectile.MaxUpdates)
             {
                 realFrameCounter = 0;
                 if (++realFrame >= Main.projFrames[Projectile.type])

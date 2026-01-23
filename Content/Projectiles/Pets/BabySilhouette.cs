@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
         int realFrameCounter;
         int realFrame;
-
+        public int DayTimer;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -47,7 +47,10 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 Projectile.timeLeft = 2;
             }
 
-
+            if (Main.dayTime && DayTimer < 120 && Projectile.Center.ToTileCoordinates().Y <= Main.worldSurface && Main.wallLight[Framing.GetTileSafely(Projectile.Center).WallType])
+                DayTimer++;
+            else if (DayTimer > 0) 
+                DayTimer--;
 
             if (++realFrameCounter > 4)
             {
@@ -55,21 +58,23 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                 if (++realFrame >= Main.projFrames[Projectile.type])
                     realFrame = 0;
             }
-
             Projectile.frame = realFrame;
 
+            if (DayTimer > 0)
+                Projectile.Opacity = MathHelper.Lerp(1, 0.3f, DayTimer / 120f);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
+            if (DayTimer > 0)
+            {
+                for (int i = -1; i <= 1; i += 2)
+                {
+                    Vector2 pos = Projectile.Center + (Vector2.UnitX * DayTimer / 10 * i);
+                    FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.DarkMagenta with { A = 200 }, drawPos: pos);
+                }
+            }
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

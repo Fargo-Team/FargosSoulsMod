@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -39,10 +40,21 @@ namespace FargowiltasSouls.Content.Patreon.Gittle
                 Projectile.timeLeft = 2;
             }
 
-            int num113 = Dust.NewDust(new Vector2(Projectile.Center.X - Projectile.direction * (Projectile.width / 2), Projectile.Center.Y + Projectile.height / 2), Projectile.width, 6, DustID.Snow, 0f, 0f, 0, default, 1f);
-            Main.dust[num113].noGravity = true;
-            Main.dust[num113].velocity *= 0.3f;
-            Main.dust[num113].noLight = true;
+            if (Math.Abs(Projectile.velocity.X) > 0.5f || Projectile.ai[0] == 1)
+            {
+                Vector2 pos = Projectile.Bottom + Vector2.UnitX * 16 * Projectile.direction + Main.rand.NextVector2Square(-6, 0);
+                if (Projectile.ai[0] == 1)
+                    pos = Projectile.Bottom;
+                Dust d = Dust.NewDustPerfect(pos, DustID.Snow);
+                d.noGravity = true;
+                d.velocity *= 0.3f;
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
         }
     }
 }

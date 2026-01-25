@@ -15,8 +15,10 @@ namespace FargowiltasSouls.Common.Graphics.Verlet
             Locked = locked;
         }
 
-        public static List<VerletSegment> VerletSimulation(List<VerletSegment> segments, int RopeDistance, int loops, float gravity = 0.3f)
+        public static List<VerletSegment> VerletSimulation(List<VerletSegment> segments, int RopeDistance, int loops, Vector2? gravity = null)
         {
+            gravity ??= Vector2.UnitY * 0.3f;
+
             // Referenced from https://www.youtube.com/watch?v=PGk0rnyTa1U&t=400s.
             foreach (VerletSegment segment in segments)
             {
@@ -25,7 +27,7 @@ namespace FargowiltasSouls.Common.Graphics.Verlet
                     Vector2 positionBeforeUpdate = segment.Position;
 
                     segment.Position += (segment.Position - segment.oldPosition);
-                    segment.Position += Vector2.UnitY * gravity;
+                    segment.Position += gravity.Value;
 
                     segment.oldPosition = positionBeforeUpdate;
                 }

@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -38,7 +42,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool? CanDamage() => false;
         ref float Timer => ref Projectile.ai[2];
+        ref float IdleMovementTimer => ref Projectile.localAI[0];
         public bool LaserShot;
+
+        public List<VerletSegment> VerletChain1;
+        public List<VerletSegment> VerletChain2;
+        public List<VerletSegment> VerletChain3;
+        public const int ChainLength = 10;
+        public Vector2 HoverOffset;
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(LaserShot);
+            writer.WriteVector2(HoverOffset);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            LaserShot = reader.ReadBoolean();
+            HoverOffset = reader.ReadVector2();
+        }
         public override void OnSpawn(IEntitySource source)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6}, Projectile.Center);
@@ -71,6 +92,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Projectile.timeLeft = 2;
             bool topEye = Projectile.ai[0] == 0;
+            Projectile regurg = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], ModContent.ProjectileType<RegurgitatorHeld>());
+            Vector2 regurgpos = regurg == null ? player.Center : regurg.Center + regurg.velocity + new Vector2(22, player.direction * 22).RotatedBy(regurg.rotation);
+            Vector2 idlePos = pcenter + (topEye ? new Vector2(0, -128) : new Vector2(0, 128)) + HoverOffset;
+
+            if (player.channel && regurg != null && regurg.ai[0] >= 0)
+            {
+                Timer += player.FargoSouls().AttackSpeed;
+                IdleMovementTimer++;
+            }
+            else
+            {
+                Timer = 0;
+                LaserShot = false;
+                if (IdleMovementTimer != 0)
+                {
+                    HoverOffset = Vector2.Zero;
+                    Projectile.netUpdate = true;
+                }
+                IdleMovementTimer = 0;
+            }
 
             if (Main.rand.NextBool(30))
             {
@@ -80,15 +121,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 else d.scale = 1.2f;
             }
 
-            Projectile regurg = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], ModContent.ProjectileType<RegurgitatorHeld>());
-            Vector2 idlePos = pcenter + (topEye ? new Vector2(0, -128) : new Vector2(0, 128));
-
-            if (player.channel && regurg != null && regurg.ai[0] >= 0)
-                Timer += player.FargoSouls().AttackSpeed;
-            else 
-            { 
-                Timer = 0;
-                LaserShot = false;
+            //let's take a look...
+            foreach (NPC target in Main.npc.Where(target => target.CanBeChasedBy(Projectile) && target.Distance(Projectile.Center) < 1000))
+            {
+                float rotgoal = Projectile.SafeDirectionTo(target.Center).ToRotation(); //if its being looked at enough
+                if (Projectile.rotation <= rotgoal + 0.2 && Projectile.rotation >= rotgoal - 0.2)
+                {
+                    if (IdleMovementTimer > 30 && Main.rand.NextBool(5))
+                    {
+                        IdleMovementTimer = 0;
+                        HoverOffset = Vector2.Normalize(Projectile.SafeDirectionTo(target.Center)) * 80 + Main.rand.NextVector2Circular(32, 32);
+                        Projectile.netUpdate = true;
+                    }
+                    break;
+                }
+            }
+            if (IdleMovementTimer > 60) //not taking a look
+            {
+                IdleMovementTimer = 0;
+                HoverOffset = Main.rand.NextVector2Circular(32, 32);
+                Projectile.netUpdate = true;
             }
 
             float distance = Vector2.Distance(Projectile.Center, idlePos);
@@ -107,8 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.position.X = (int)Projectile.position.X;
             Projectile.position.Y = (int)Projectile.position.Y;
             float scalelerp = Main.mouseTextColor / 200f - 0.35f;
-            scalelerp *= 0.2f;
-            Projectile.scale = scalelerp + 0.95f;
+            Projectile.scale = (scalelerp * 0.2f) + 0.95f;
 
             if (Main.myPlayer == Projectile.owner)
             {
@@ -149,30 +200,60 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.frame = (Projectile.frame + 1) % (Main.projFrames[Type] / 2);
             }
 
+            //6 verlets ohmy
+            for (int b = -1; b <= 1; b++)
+            {
+                List<VerletSegment> list = b == -1 ? VerletChain1 : b == 0 ? VerletChain2 : VerletChain3;
+                Vector2 chainConnectPos = Projectile.Center + Projectile.velocity + new Vector2(b * 20, (Math.Abs(b) * -20) + 20).RotatedBy(Projectile.rotation + MathHelper.PiOver2);
+                if (list == null || list.Count < ChainLength)
+                {
+                    list = new List<VerletSegment>(ChainLength);
+                    for (int i = 0; i < ChainLength; i++)
+                    {
+                        VerletSegment segment = new(chainConnectPos + Vector2.UnitY * i);
+                        list.Add(segment);
+                    }
+
+                    list[0].Locked = true;
+                    list[list.Count - 1].Locked = true;
+                }
+
+                list[0].oldPosition = list[0].Position;
+                list[0].Position = regurgpos;
+                list[list.Count - 1].oldPosition = list[list.Count - 1].Position;
+                list[list.Count - 1].Position = chainConnectPos;
+                Vector2 gravity = (Vector2.UnitX * -6).RotatedBy(Projectile.rotation);
+                list = VerletSegment.VerletSimulation(list, 5, 5, gravity);
+
+                if (b == -1) VerletChain1 = list;
+                else if (b == 0) VerletChain2 = list;
+                else VerletChain3 = list;
+            }
+
             Lighting.AddLight(Projectile.Center, 1, 0, 0);
         }
 
         public override void OnKill(int timeLeft)
         {
             Player owner = Main.player[Projectile.owner];
-            if (owner.Alive())
+            for (int b = -1; b <= 1; b++)
             {
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
-                for (int b = -1; b <= 1; b++)
+                List<VerletSegment> list = b == -1 ? VerletChain1 : b == 0 ? VerletChain2 : VerletChain3;
+                if (list != null && owner.Alive())
                 {
-                    Vector2 chainConnectPos = Projectile.Center + new Vector2(b * 20, Math.Abs(b) * 5);
-                    for (int i = 0; i < Projectile.Distance(owner.Center); i += chain.Height)
+                    for (int i = 0; i <= list.Count - 1; i++)
                     {
-                        Vector2 pos = chainConnectPos + new Vector2(i, 0).RotatedBy(chainConnectPos.AngleTo(owner.Center));
-                        Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Alpha: 100, Scale: 1.2f);
+                        Vector2 position = list[i].Position;
+                        Dust d = Dust.NewDustPerfect(position + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Alpha: 100, Scale: 1.7f);
                         if (!Main.rand.NextBool(3))
                         {
                             d.noGravity = true;
-                            d.scale = 1.5f;
+                            d.scale = 2f;
                         }
                     }
                 }
             }
+
             for (int i = 0; i < 20; i++)
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
@@ -196,31 +277,49 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Player owner = Main.player[Projectile.owner];
             if (owner.Alive())
             {
-                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
+                Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "RegurgitatorEyeChain").Value;
                 for (int b = -1; b <= 1; b++)
                 {
-                    Vector2 chainConnectPos = Projectile.Center + ((new Vector2((b * 20) + 2, 0).RotatedBy(Projectile.rotation) + new Vector2(0, Math.Abs(b) * 5) * (Projectile.ai[0] == 0 ? 1 : -1)) * Projectile.scale);
-                    for (int i = 0; i < Projectile.Distance(owner.Center); i += chain.Height)
+                    List<VerletSegment> list = b == -1 ? VerletChain1 : b == 0 ? VerletChain2 : VerletChain3;
+                    if (list != null)
                     {
-                        Vector2 pos = chainConnectPos + new Vector2(i, 0).RotatedBy(chainConnectPos.AngleTo(owner.Center));
-                        Color light = Lighting.GetColor(pos.ToTileCoordinates());
-                        Main.EntitySpriteDraw(chain, pos - Main.screenPosition, null, light, chainConnectPos.AngleTo(owner.Center) + MathHelper.PiOver2, chain.Size() / 2, Projectile.scale, SpriteEffects.None);
+                        for (int i = 0; i <= list.Count - 1; i++)
+                        {
+                            Vector2 position = list[i].Position;
+                            float rotation = i == list.Count - 1 ? list[i].Position.AngleFrom(list[i - 1].Position) : list[i].Position.AngleTo(list[i + 1].Position);
+                            Color light = Lighting.GetColor(position.ToTileCoordinates());
+                            Vector2 scale = new(Projectile.scale);
+                            Vector2 offset = Vector2.Zero;
+
+                            if (i != list.Count - 1)
+                            {
+                                float height = chain.Height * Projectile.scale;
+                                float emptyspace = list[i].Position.Distance(list[i + 1].Position) - height;
+                                if (i == 0)
+                                    offset = (emptyspace + height) / height * 16 * Vector2.UnitX.RotatedBy(rotation);
+                                scale.Y *= (emptyspace + height) / height + .05f;
+                            }
+                            else
+                            {
+                                float height = chain.Height * Projectile.scale;
+                                float emptyspace = list[i].Position.Distance(list[i - 1].Position) - height;
+                                //offset = (emptyspace + height) / height * -16 * Vector2.UnitX.RotatedBy(rotation);
+                                scale.Y *= (emptyspace + height) / height + .05f;
+                            }
+
+                            Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                        }
                     }
                 }
             }
 
             int frame = (owner != null && owner.channel && (Timer >= 10 || (Timer < 4 && LaserShot))) ? Projectile.frame + 4 : Projectile.frame;
-
             Texture2D t = TextureAssets.Projectile[Type].Value;
-            int sizeY = t.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int sizeY = t.Height / Main.projFrames[Type];
             int frameY = frame * sizeY;
             Rectangle rectangle = new(0, frameY, t.Width, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
-
-            //i dont think this is entirely right but fuck it we ball
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.None;
-            Main.EntitySpriteDraw(t, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
-            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Main.EntitySpriteDraw(t, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
             return false;
         }
     }

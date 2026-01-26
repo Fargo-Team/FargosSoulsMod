@@ -99,6 +99,8 @@ namespace FargowiltasSouls
             On_WorldGen.MakeDungeon += CheckBricks;
 
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
+
+            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
         }
 
         public void UnloadDetours()
@@ -146,6 +148,37 @@ namespace FargowiltasSouls
             On_WorldGen.MakeDungeon -= CheckBricks;
 
             On_Projectile.GetLastPrismHue -= GetLastPrismHue;
+            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+        }
+
+        private Color On_Projectile_GetFairyQueenWeaponsColor(On_Projectile.orig_GetFairyQueenWeaponsColor orig, Projectile self, float alphaChannelMultiplier, float lerpToWhite, float? rawHueOverride)
+        {
+            Player player = Main.player[self.owner];
+            PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
+
+            if (modPlayer.LizzyDragon)
+            {
+                //Alchemystics - red,pink,purple
+                float num = self.ai[1];
+                float num2 = (num + 0.5f) % 1f;
+                num2 = MathHelper.Lerp(0.74f, 0.96f, Utils.Turn01ToCyclic010(num2));
+                float luminosity = 0.6f;
+                alphaChannelMultiplier = MathHelper.Lerp(alphaChannelMultiplier, 0.6f, 0.5f);
+
+                float saturation = 1f;
+                Color color4 = Main.hslToRgb(num2, saturation, luminosity);
+                color4 *= self.Opacity;
+
+                if (lerpToWhite != 0f)
+                {
+                    color4 = Color.Lerp(color4, Color.White, lerpToWhite);
+                }
+                color4.A = (byte)((float)(int)color4.A * alphaChannelMultiplier);
+
+                return color4;
+            }
+
+            return orig(self, alphaChannelMultiplier, lerpToWhite, rawHueOverride);
         }
 
         private float GetLastPrismHue(On_Projectile.orig_GetLastPrismHue orig, Projectile self, float laserIndex, ref float laserLuminance, ref float laserAlphaMultiplier)

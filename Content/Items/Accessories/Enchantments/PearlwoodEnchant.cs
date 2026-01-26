@@ -59,10 +59,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => (int)((player.FargoSouls().ForceEffect<PearlwoodEnchant>() ? 120 : 60) * player.ActualClassDamage(DamageClass.Magic));
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.PearlwoodCritDuration > 0)
+            if (player.IncrementCooldownTowards<PearlwoodEffect>(-1, 0))
             {
-                modPlayer.PearlwoodCritDuration--;
                 if (player.HasEffect<PearlwoodRainbowEffect>())
                 {
                     int p = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, player.velocity, ProjectileID.RainbowBack, 0, 1);
@@ -77,13 +75,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             }
                 
         }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (modPlayer.PearlwoodCritDuration <= 0)
-                return;
-        }
         public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
             PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(proj.DamageType), target);
@@ -96,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.PearlwoodCritDuration <= 0 || critChance <= 0 || critChance >= 100)
+            if (player.GetCooldown<PearlwoodEffect>() <= 0 || critChance <= 0 || critChance >= 100)
                 return;
 
             if (typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool? is not null)
@@ -117,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffect<PearlwoodEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.PearlwoodCritDuration = 60 * 3;
+            player.SetCooldown<PearlwoodManaEffect>(60 * 3);
 
             if (player.HasEffect<PearlwoodStarEffect>())
             {
@@ -151,16 +142,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.PearlwoodManaCD > 0)
-                modPlayer.PearlwoodManaCD--;
+            player.IncrementCooldownTowards<PearlwoodManaEffect>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.PearlwoodManaCD <= 0 && !target.immortal)
+            if (player.GetCooldown<PearlwoodManaEffect>() <= 0 && !target.immortal)
             {
-                modPlayer.PearlwoodManaCD = 60 * 6;
+                player.SetCooldown<PearlwoodManaEffect>(60*6);
 
                 if (Main.netMode == NetmodeID.SinglePlayer)
                 {

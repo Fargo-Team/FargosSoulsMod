@@ -98,6 +98,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (player.channel && regurg != null && regurg.ai[0] >= 0)
             {
+                if (IdleMovementTimer < 0)
+                    IdleMovementTimer = 30; //go back to peering immediately
                 Timer += player.FargoSouls().AttackSpeed;
                 IdleMovementTimer++;
             }
@@ -105,12 +107,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Timer = 0;
                 LaserShot = false;
-                if (IdleMovementTimer != 0)
+                if (IdleMovementTimer > 0)
                 {
+                    IdleMovementTimer = 0;
                     HoverOffset = Vector2.Zero;
                     Projectile.netUpdate = true;
                 }
-                IdleMovementTimer = 0;
+                IdleMovementTimer--;
             }
 
             if (Main.rand.NextBool(30))
@@ -136,7 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     break;
                 }
             }
-            if (IdleMovementTimer > 60) //not taking a look
+            if (IdleMovementTimer > 60 && Main.rand.NextBool(5)) //not taking a look
             {
                 IdleMovementTimer = 0;
                 HoverOffset = Main.rand.NextVector2Circular(32, 32);
@@ -175,7 +178,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     if (mana)
                     {
                         Vector2 vel = Vector2.Normalize(Projectile.rotation.ToRotationVector2()) * player.HeldItem.shootSpeed;
-                        Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center + vel, vel, ModContent.ProjectileType<FleshHandLaser>(), Projectile.damage, Projectile.knockBack, Projectile.owner, 0f, ai2: 2);
+                        Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center + vel, vel, ModContent.ProjectileType<RegurgitatorLaser>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 
                         //dust
                         for (int i = 0; i < 10; i++)

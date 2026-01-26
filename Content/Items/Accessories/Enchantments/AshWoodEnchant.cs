@@ -106,18 +106,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AshwoodCD > 0)
-                modPlayer.AshwoodCD--;
+            player.IncrementCooldownTowards<AshWoodFireballs>(-1, 0);
         }
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
         {
             if (!HasEffectEnchant(player))
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AshwoodCD <= 0 && (AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet))
+            if (player.GetCooldown<AshWoodFireballs>() <= 0 && (AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet))
             {
-                modPlayer.AshwoodCD = modPlayer.ForceEffect<AshWoodEnchant>() ? 20 : 35;
+                player.SetCooldown<AshWoodFireballs>(modPlayer.ForceEffect<AshWoodEnchant>() ? 20 : 35);
 
                 float softcapMult = 1.75f;
                 int effectItemType = EffectItem(player).type;

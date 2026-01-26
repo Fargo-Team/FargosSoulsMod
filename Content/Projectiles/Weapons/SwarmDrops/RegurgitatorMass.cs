@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (owner.whoAmI == Main.myPlayer)
                 mousePos = Main.MouseWorld;
             Projectile regurg = FargoSoulsUtil.ProjectileExists(Projectile.ai[1], ModContent.ProjectileType<RegurgitatorHeld>());
-            Vector2 regurgpos = regurg == null ? owner.Center : regurg.Center + regurg.velocity + new Vector2(12, regurg.direction * 22).RotatedBy(regurg.rotation);
+            Vector2 regurgpos = regurg == null ? owner.Center : regurg.Center + regurg.velocity + new Vector2(-20, regurg.direction * 22).RotatedBy(regurg.rotation);
             NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1200, true));
             Timer++;
 

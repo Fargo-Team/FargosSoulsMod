@@ -57,9 +57,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.doubleTapCardinalTimer[3] = 2;
             }
 
-            if (HurtTimer > 0)
-                HurtTimer--;
-
             IsStandingStill = Math.Abs(Player.velocity.X) < 0.05 && Math.Abs(Player.velocity.Y) < 0.05;
 
 
@@ -227,8 +224,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     BossAliveLastFrame = true;
                     TinCrit = TinEffect.TinFloor(Player);
-                    EbonwoodCharge = 0;
-                    ShadewoodCharge = 0;
+                    Player.SetCooldown<EbonwoodEffect>(0);
+                    Player.SetCooldown<ShadewoodEffect>(0);
                     HuntressStage = 0;
                     NekomiMeter = 0;
 
@@ -244,15 +241,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 GrazeRadius *= DeviGraze || CirnoGraze ? 1.5f : 0.75f;
             }
 
-            if (SpectreGhostTime > 0)
+            if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
 
             if (DeerSinew)
             {
                 if (Player.AddEffect<DeerSinewEffect>(ModContent.GetInstance<DeerSinew>().Item))
                 {
-                    if (DeerSinewFreezeCD > 0)
-                        DeerSinewFreezeCD--;
+                    Player.IncrementCooldownTowards<DeerSinewEffect>(-1, 0);
                 }
             }
 
@@ -339,8 +335,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DevianttHeartItem != null)
             {
-                if (DevianttHeartsCD > 0)
-                    DevianttHeartsCD--;
+                Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
             }
 
             if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
@@ -625,48 +620,41 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!Player.ItemAnimationActive)
                 swingDirection = -1;
 
-            if (CosmosMoonTimer > 0) // naturally degrades
-                CosmosMoonTimer--;
-            else
-                CosmosMoonTimer = 0;
+            Player.IncrementCooldownTowards<CosmosMoonEffect>(-1, 0);
 
-            if (FallthroughCD > 0)
-                FallthroughCD--;
-
-            if (VortexCD > 0)
-                VortexCD--;
+            Player.IncrementCooldownTowards<PlatformFallthroughEffect>(-1, 0);
 
             if (RainDRTimer > 0)
                 RainDRTimer--;
 
-            if (WretchedPouchCD > 0 && !Player.HasEffect<WretchedPouchEffect>())
-                WretchedPouchCD--;
+            if (!Player.HasEffect<WretchedPouchEffect>())
+                Player.SetCooldown<WretchedPouchEffect>(0);
 
             if (LightslingerHitShots > 0 && Player.HeldItem.type != ModContent.ItemType<Lightslinger>())
                 LightslingerHitShots--;
 
-            if (MeteorCD < MeteorEffect.Cooldown && !Player.HasEffect<MeteorEffect>())
-                MeteorCD++;
+            if (!Player.HasEffect<PearlwoodEffect>())
+                Player.SetCooldown<PearlwoodEffect>(MeteorEffect.Cooldown);
 
             if (MythrilTimer > 0 && !Player.HasEffect<MythrilEffect>())
                 MythrilTimer--;
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
 
-            if (PearlwoodCritDuration > 0 && !Player.HasEffect<PearlwoodEffect>())
-                PearlwoodCritDuration = 0;
+            if (!Player.HasEffect<PearlwoodEffect>())
+                Player.SetCooldown<PearlwoodEffect>(0);
 
             if (TinCrit > 0 && !Player.HasEffect<TinEffect>())
                 TinCrit = 0;
 
-            if (NinjaCounter > 0 && !Player.HasEffect<NinjaEffect>())
-                NinjaCounter = 0;
+            if (!Player.HasEffect<NinjaEffect>())
+                Player.SetCooldown<NinjaEffect>(0);
 
             if (NinjaDecrementCD > 0)
                 NinjaDecrementCD--;
 
-            if (ShadewoodCharge > 0 && !Player.HasEffect<ShadewoodEffect>())
-                ShadewoodCharge = 0;
+            if (!Player.HasEffect<ShadewoodEffect>())
+                Player.SetCooldown<ShadewoodEffect>(0);
 
             if (!Player.HasEffectEnchant<BeetleEffect>())
             {
@@ -684,8 +672,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (HuntressStage < 0)
                 HuntressStage = 0;
 
-            if (EbonwoodCharge > 0 && !Player.HasEffect<EbonwoodEffect>())
-                EbonwoodCharge = 0;
+            if (!Player.HasEffect<EbonwoodEffect>())
+                Player.SetCooldown<EbonwoodEffect>(0);
 
             if (HallowRepelTime > 0 && !Player.HasEffect<HallowEffect>())
                 HallowRepelTime = 0;
@@ -719,11 +707,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.dashDelay = -1;
             }
 
-            if (CoyoteTime > 0)
-                CoyoteTime--;
-
-            if (CrystalDashFirstStrikeCD > 0)
-                CrystalDashFirstStrikeCD--;
+            Player.IncrementCooldownTowards<CrystalAssassinDash>(-1, 0);
 
             if (GoldEnchMoveCoins)
             {
@@ -731,10 +715,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 GoldEnchMoveCoins = false;
             }
 
-            if (SpectreCD > 0)
-                SpectreCD--;
-            if (SpectreGhostTime > 0)
-                SpectreGhostTime--;
+            Player.IncrementCooldownTowards<SpectreEffect>(-1, 0);
 
             if (LockedMana > 0)
             {
@@ -791,31 +772,25 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (ParryDebuffImmuneTime > 0)
             {
                 ParryDebuffImmuneTime--;
-                DreadShellVulnerabilityTimer = 0;
+                Player.SetCooldown<DreadShellEffect>(0);
             }
-            else if (DreadShellVulnerabilityTimer > 0)
+            else if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
             {
-                DreadShellVulnerabilityTimer--;
-
                 Player.statDefense -= 15;
                 Player.endurance -= 0.15f;
             }
 
-            if (HallowHealTime > 0)
+            if (Player.IncrementCooldownTowards<HallowEffect>(-1, 0))
             {
                 const int healDelay = 60;
-                if (Player.HasEffect<HallowEffect>() && HallowHealTime % healDelay == 0)
+                if (Player.HasEffect<HallowEffect>() && Player.GetCooldown<HallowEffect>() % healDelay == 0)
                 {
                     int heal = (int)Math.Round(HallowHealTotal / 10);
                     Player.Heal(heal);
                 }
-                HallowHealTime--;
             }
             if (++frameCounter >= 60)
                 frameCounter = 0;
-
-            if (HealTimer > 0)
-                HealTimer--;
 
 
             if (Player.grapCount > 0)
@@ -845,20 +820,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.statLifeMax2 = 100;
             }
 
-            if (StealingCooldown > 0 && !Player.dead)
-                StealingCooldown--;
-
             if (Graze) //decrease graze bonus over time
             {
-                if (++DeviGrazeCounter > 60)
+                if (Player.IncrementCooldownTowards<MasoGraze>(1, 60))
                 {
-                    DeviGrazeCounter = 0;
                     if (DeviGrazeBonus > 0f)
                         DeviGrazeBonus -= 0.01;
                 }
-
-                if (CirnoGrazeCounter > 0)
-                    CirnoGrazeCounter--;
             }
 
             if (Slimed)
@@ -932,9 +900,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.statManaMax2 = 999;
             else if (UniverseSoul)
                 Player.statManaMax2 += 200;
-
-            if (Player.HasEffect<CelestialRuneAttacks>() && AdditionalAttacksTimer > 0)
-                AdditionalAttacksTimer--;
 
             StatLifePrevious = Player.statLife;
         }

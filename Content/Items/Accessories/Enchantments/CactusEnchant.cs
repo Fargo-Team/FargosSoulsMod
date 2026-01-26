@@ -62,12 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (modPlayer.CactusProcCD > 0)
-            {
-                modPlayer.CactusProcCD--;
-            }
+            player.IncrementCooldownTowards<CactusEffect>(-1, 0);
         }
 
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
@@ -76,10 +71,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CactusProcCD == 0)
+            if (player.GetCooldown<CactusEffect>() == 0)
             {
                 CactusSpray(player, player.Center);
-                modPlayer.CactusProcCD = 20;
+                player.SetCooldown<CactusEffect>(20);
             }
         }
         public static void CactusProc(NPC npc, Player player)

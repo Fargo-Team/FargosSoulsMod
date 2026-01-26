@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             // timber
-            if (modPlayer.PearlwoodCritDuration > 0)
+            if (Main.LocalPlayer.GetCooldown<PearlwoodEffect>() > 0)
             {
                 var modNPC = target.FargoSouls();
                 modNPC.TimberArmorPen += 1f / 4;

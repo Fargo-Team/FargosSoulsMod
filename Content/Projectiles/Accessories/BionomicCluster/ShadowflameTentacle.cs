@@ -32,8 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.ShadowFlame, 300);
-            if (Projectile.owner == Main.myPlayer)
-                Main.player[Projectile.owner].FargoSouls().WretchedPouchCD += 8;
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

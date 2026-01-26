@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(player.GetSource_Accessory(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<GrazeRing>(), 0, 0f, Main.myPlayer);
         }
         public static double GrazeCap(FargoSoulsPlayer fargoPlayer) => 0.25 + (fargoPlayer.AbomWandItem != null ? 0.25 * 0.2 : 0) + (fargoPlayer.MutantEyeItem != null ? 0.25 * 0.25 : 0);
-        public static void OnGraze(FargoSoulsPlayer fargoPlayer, int damage)
+        public static void OnGraze(Player player, FargoSoulsPlayer fargoPlayer, int damage)
         {
             double grazeCap = GrazeCap(fargoPlayer);
             double grazeGain = 0.0125;
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 if (fargoPlayer.StyxSet && fargoPlayer.AbomWandItem != null)
                     fargoPlayer.StyxMeter += (int)(FargoSoulsUtil.HighestDamageTypeScaling(Main.LocalPlayer, damage) * 4 * StyxCrown.StyxChargeMultiplier(fargoPlayer.Player, StyxCrown.ChargeContext.Graze)); //as if gaining the damage, times SOU crit
             }
-            fargoPlayer.DeviGrazeCounter = -1; //reset counter whenever successful graze
+            player.SetCooldown<MasoGraze>(-1); //reset counter whenever successful graze
 
             if (fargoPlayer.Player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SparklingAdorationGraze", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SparklingAdoration").Value, Color.Pink, () => (float)(fargoPlayer.DeviGrazeBonus / GrazeCap(fargoPlayer)), true, 0, () => fargoPlayer.DeviGraze, 11);

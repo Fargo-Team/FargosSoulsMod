@@ -103,12 +103,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
-                modPlayer.AncientShadowCD--;
+            if (modPlayer.AncientShadowCounter >= 0)
+                player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("AncientShadowEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: player.HasEffect<AncientShadowBolt>);
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), true, activeFunction: player.HasEffect<AncientShadowBolt>);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AncientShadowCD <= 0)
+            if (player.GetCooldown<AncientShadowBolt>() <= 0)
             {
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
                 float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 120f);
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 modPlayer.AncientShadowTarget = target;
                 modPlayer.AncientShadowCounter = -mult;
-                modPlayer.AncientShadowCD = 60 * 10;
+                player.SetCooldown<AncientShadowBolt>(600);
             }
         }
     }

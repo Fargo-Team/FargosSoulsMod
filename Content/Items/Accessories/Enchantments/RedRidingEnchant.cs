@@ -60,11 +60,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<RedRidingEnchant>();
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.RedRidingArrowCD > 0)
-            {
-                modPlayer.RedRidingArrowCD--;
-            }
+            player.IncrementCooldownTowards<RedRidingEffect>(-1, 0);
         }
         public static void SpawnArrowRain(Player player, NPC target)
         {
@@ -82,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             //proj spawns arrows all around it until it dies
 
             Projectile.NewProjectile(player.GetSource_Accessory(effectItem), target.Center.X, player.Center.Y - 500, 0f, 0f, ModContent.ProjectileType<ArrowRain>(), damage, 0f, player.whoAmI, arrowType, target.whoAmI);
-            modPlayer.RedRidingArrowCD = modPlayer.ForceEffect<RedRidingEnchant>() ? 240 : 360;
+            player.SetCooldown<RedRidingEffect>(modPlayer.ForceEffect<RedRidingEnchant>() ? 240 : 360);
         }
     }
 }

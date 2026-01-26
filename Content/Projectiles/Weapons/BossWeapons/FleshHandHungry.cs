@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.rotation = Projectile.DirectionTo(hand).ToRotation() - MathHelper.PiOver2;
                 Projectile.spriteDirection = Math.Sign(hand.X - Projectile.position.X);
 
-                if (Projectile.Center.Distance(owner.Center) > 1000)
+                if (Projectile.Center.Distance(owner.Center) > 600)
                     Timer += 480; //snap if too far
 
                 if (Main.rand.NextBool(30))

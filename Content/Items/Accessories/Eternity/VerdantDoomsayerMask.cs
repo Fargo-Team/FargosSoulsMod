@@ -60,7 +60,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
             player.buffImmune[ModContent.BuffType<AntisocialBuff>()] = true;
-            fargoPlayer.MoonChalice = true;
             //player.AddEffect<CultistMinionEffect>(Item);
 
         }

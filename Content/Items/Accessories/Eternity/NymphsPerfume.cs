@@ -63,17 +63,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.NymphsPerfume = true;
-            if (modPlayer.NymphsPerfumeCD > 0)
-                modPlayer.NymphsPerfumeCD -= 1;
+            player.IncrementCooldownTowards<NymphPerfumeEffect>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
             int healamount = 10;
-            if (modPlayer.NymphsPerfumeCD <= 0 && !target.immortal && !player.moonLeech && target.canGhostHeal)
+            if (player.GetCooldown<NymphPerfumeEffect>() <= 0 && !target.immortal && !player.moonLeech && target.canGhostHeal)
             {
                 Projectile.NewProjectile(player.GetSource_EffectItem<NymphPerfumeEffect>(), target.Center, Vector2.Zero, ModContent.ProjectileType<NymphHeart>(), 0, 0, player.whoAmI, player.whoAmI, healamount);
-                modPlayer.NymphsPerfumeCD = 600;
+                player.SetCooldown<NymphPerfumeEffect>(600);
             }
         }
     }

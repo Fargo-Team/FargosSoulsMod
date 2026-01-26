@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
+using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
@@ -117,9 +118,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (MinionCrits && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
                     {
                         // summon spiderlings
-                        if (Player.whoAmI == Main.myPlayer && SpiderCD <= 0)
+                        if (Player.whoAmI == Main.myPlayer && Player.GetCooldown<SpiderEffect>() <= 0)
                         {
-                            SpiderCD = 30;
+                            Player.SetCooldown<SpiderEffect>(30);
                             Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
                             Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
                             Projectile.NewProjectile(Player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(Player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
@@ -236,10 +237,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 TitaniumEffect.TitaniumShards(this, Player);
             }
 
-            if (DevianttHeartItem != null && DevianttHeartsCD <= 0 && Player.HasEffect<DevianttHearts>()
+            if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
                 && (projectile == null || (projectile.type != ModContent.ProjectileType<FriendRay>() && projectile.type != ModContent.ProjectileType<FriendHeart>())))
             {
-                DevianttHeartsCD = 600;
+                Player.SetCooldown<DevianttHearts>(600);
 
                 if (Main.myPlayer == Player.whoAmI)
                 {
@@ -277,29 +278,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             }
 
-
-            //            /*if (PalladEnchant && !TerrariaSoul && palladiumCD == 0 && !target.immortal && !Player.moonLeech)
-            //            {
-            //                int heal = damage / 10;
-
-            //                if ((EarthForce) && heal > 16)
-            //                    heal = 16;
-            //                else if (!EarthForce && !WizardEnchant && heal > 8)
-            //                    heal = 8;
-            //                else if (heal < 1)
-            //                    heal = 1;
-            //                Player.statLife += heal;
-            //                Player.HealEffect(heal);
-            //                palladiumCD = 240;
-            //            }*/
-
-            if (FusedLens)
-            {
-                if (FusedLensCursed)
-                    target.AddBuff(BuffID.CursedInferno, 120);
-                if (FusedLensIchor)
-                    target.AddBuff(BuffID.Ichor, 120);
-            }
+            if (FusedLensCursed)
+                target.AddBuff(BuffID.CursedInferno, 120);
+            if (FusedLensIchor)
+                target.AddBuff(BuffID.Ichor, 120);
 
             if (Supercharged)
             {
@@ -595,9 +577,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
             }
 
-            if (DeerSinewNerf && DeerSinewFreezeCD <= 0 && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
+            if (DeerSinewNerf && Player.GetCooldown<DeerSinewEffect>() <= 0 && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
             {
-                DeerSinewFreezeCD = 240;
+                Player.SetCooldown<DeerSinewEffect>(240);
                 FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Frozen, 10);
             }
 
@@ -647,7 +629,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (info.Damage > 1)
             {
                 DeviGrazeBonus = 0;
-                DeviGrazeCounter = 0;
+                player.SetCooldown<MasoGraze>(0);
             }
 
             if (Main.myPlayer == Player.whoAmI)

@@ -117,12 +117,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.TerrariaSoul)
                 return;
-            if (modPlayer.AncientShadowCD > 0 && modPlayer.AncientShadowCounter >= 0)
-                modPlayer.AncientShadowCD--;
+            if (modPlayer.AncientShadowCounter >= 0)
+                player.IncrementCooldownTowards<AncientShadowBolt>(-1, 0);
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("DeathForceTendrilCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientShadowEnchant").Value, new(94, 85, 220),
-                    () => Main.LocalPlayer.FargoSouls().AncientShadowCD / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
+                    () => Main.LocalPlayer.GetCooldown<AncientShadowBolt>() / (60f * 10), true, activeFunction: () => Main.LocalPlayer.HasEffect<ShadowForceTendrilEffect>() && !Main.LocalPlayer.FargoSouls().TerrariaSoul);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.TerrariaSoul)
                 return;
-            if (modPlayer.AncientShadowCD <= 0)
+            if (player.GetCooldown<AncientShadowBolt>() <= 0)
             {
                 static float DamageFormula(float x) => x / MathF.Sqrt(x * x + 1); // decaying linear scaling
                 float mult = 3f + 20f * DamageFormula(modPlayer.AncientShadowCounter / 320f);
@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     return;
 
                 modPlayer.AncientShadowTarget = target;
-                modPlayer.AncientShadowCD = 60 * 10;
+                player.SetCooldown<AncientShadowBolt>(600);
 
                 int damage = BaseDamage(player);
                 Vector2 baseDir = player.DirectionTo(target.Center);
@@ -199,7 +199,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             }
             if (farg.IsDashingTimer <= 0)
                 farg.IFrameDash = false;
-            if (farg.ShadowDashTimer > 0)
+            if (player.GetCooldown<ShadowForceDashEffect>() > 0)
             {
                 Color color = Color.Purple;
                 if (farg.IFrameDash)
@@ -213,7 +213,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     part.Spawn();
                     player.Yoraiz0rEye();
                 }
-                farg.ShadowDashTimer--;
+                player.IncrementCooldownTowards<ShadowForceDashEffect>(-1, 0);
                 
                 Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f) , color, 0.5f, 10, false);
                 bub.Spawn();
@@ -224,7 +224,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer farg = player.FargoSouls();
             if (farg.IFrameDash)
             {
-                float jerp = farg.ShadowDashTimer / 10f;
+                float jerp = player.GetCooldown<ShadowForceDashEffect>() / 10f;
                 jerp = MathHelper.Clamp(jerp, 0f, 1f);
                 r = MathHelper.Lerp(r, 0, jerp);
                 g = MathHelper.Lerp(g, 0, jerp);
@@ -239,7 +239,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         }
         public static void ShadowDash(Player player, int dir)
         {
-            player.FargoSouls().ShadowDashTimer = 30;
+            player.SetCooldown<ShadowForceDashEffect>(30);
             
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();

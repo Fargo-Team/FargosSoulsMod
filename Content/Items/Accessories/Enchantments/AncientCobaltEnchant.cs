@@ -73,10 +73,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CobaltCooldownTimer > 0)
-            {
-                modPlayer.CobaltCooldownTimer--;
-            }
+            player.IncrementCooldownTowards<AncientCobaltEffect>(-1, 0);
 
             if (player.jump <= 0 && player.velocity.Y == 0f)
             {
@@ -88,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.CanCobaltJump = false;
             }
             bool notAncient = EffectItem(player).type != ModContent.ItemType<AncientCobaltEnchant>();
-            if (player.controlJump && player.releaseJump && modPlayer.CanCobaltJump && !modPlayer.JustCobaltJumped && modPlayer.CobaltCooldownTimer <= 0)
+            if (player.controlJump && player.releaseJump && modPlayer.CanCobaltJump && !modPlayer.JustCobaltJumped && player.GetCooldown<AncientCobaltEffect>() <= 0)
             {
                 bool upgrade = notAncient || player.ForceEffect<AncientCobaltEffect>();
 
@@ -104,8 +101,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 modPlayer.JustCobaltJumped = true;
 
-                if (modPlayer.CobaltCooldownTimer <= 30)
-                    modPlayer.CobaltCooldownTimer = 30;
+                player.SetCooldown<AncientCobaltEffect>(60);
             }
 
             if (modPlayer.CanCobaltJump || modPlayer.JustCobaltJumped && !player.ExtraJumps.ToArray().Any(j => j.Active))

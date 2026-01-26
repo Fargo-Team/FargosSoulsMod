@@ -30,7 +30,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
             player.AddEffect<CelestialRuneAttacks>(Item);
-          //player.AddEffect<CelestialRuneOnhit>(Item);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -68,12 +67,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<CelestialRune>();
         public override bool ExtraAttackEffect => true;
         public static int BaseDamage(Player player) => 50;
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<CelestialRuneAttacks>(-1, 0);
+        }
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (player.whoAmI == Main.myPlayer && modPlayer.AdditionalAttacksTimer <= 0)
+            if (player.whoAmI == Main.myPlayer && player.GetCooldown<CelestialRuneAttacks>() <= 0)
             {
-                modPlayer.AdditionalAttacksTimer = 100;
+                player.SetCooldown<CelestialRuneAttacks>(100);
 
                 Vector2 position = player.Center;
                 Vector2 velocity = Vector2.Normalize(Main.MouseWorld - position);
@@ -114,37 +116,4 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             }
         }
     }
-  /*public class CelestialRuneOnhit : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<ChaliceHeader>();
-        public override int ToggleItemType => ModContent.ItemType<CelestialRune>();
-        public override bool MinionEffect => true;
-        public override void OnHurt(Player player, Player.HurtInfo info)
-        {
-            int damage = info.Damage;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (modPlayer.HurtTimer <= 0)
-            {
-                modPlayer.HurtTimer = 20;
-
-                if (modPlayer.MoonChalice)
-                {
-                    int dam = 50;
-                    if (modPlayer.MasochistSoul)
-                        dam *= 2;
-                    for (int i = 0; i < 5; i++)
-                    {
-                        Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Main.rand.NextVector2Circular(20, 20),
-                                ModContent.ProjectileType<AncientVision>(), (int)(dam * player.ActualClassDamage(DamageClass.Summon)), 6f, player.whoAmI);
-                    }
-                }
-                else
-                {
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, new Vector2(0, -10), ModContent.ProjectileType<AncientVision>(),
-                        (int)(40 * player.ActualClassDamage(DamageClass.Summon)), 3f, player.whoAmI);
-                }
-            }
-        }
-    }*/
 }

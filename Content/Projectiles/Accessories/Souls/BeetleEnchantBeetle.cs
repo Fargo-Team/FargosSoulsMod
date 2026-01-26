@@ -86,14 +86,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 if (Target < 0) // has no target
                 {
-                    if (player.FargoSouls().BeetleAttackCD <= 0)
+                    if (player.GetCooldown<BeetleEffect>() <= 0)
                     {
                         NPC npc = Projectile.FindTargetWithinRange(800, true);
                         if (npc != null && npc.Alive())
                         {
                             Target = npc.whoAmI;
                             Projectile.netUpdate = true;
-                            player.FargoSouls().BeetleAttackCD = (int)((float)HitCooldown / player.ownedProjectileCounts[Type]);
+                            player.SetCooldown<BeetleEffect>((int)((float)HitCooldown / player.ownedProjectileCounts[Type]));
                         }
                     }
                 }

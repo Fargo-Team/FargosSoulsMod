@@ -56,12 +56,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<NecroEnchant>();
         public override bool ExtraAttackEffect => true;
         public override bool MutantsPresenceAffects => true;
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.NecroCD != 0)
-                modPlayer.NecroCD--;
-        }
         public static void NecroSpawnGraveEnemy(NPC npc, Player player, FargoSoulsPlayer modPlayer)
         {
             if (player.FargoSouls().TerrariaSoul)
@@ -73,15 +67,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 int damage = npc.lifeMax / 4;
                 if (damage > 5)
                     Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<NecroEffect>()), npc.Bottom, new Vector2(0, -4), ModContent.ProjectileType<NecroGrave>(), 0, 0, player.whoAmI, damage);
-
-                //if (modPlayer.ShadowForce || modPlayer.WizardEnchantActive)
-                //{
-                //    modPlayer.NecroCD = 15;
-                //}
-                //else
-                //{
-                //    modPlayer.NecroCD = 30;
-                //}
             }
         }
         public static void NecroSpawnGraveBoss(FargoSoulsGlobalNPC globalNPC, NPC npc, Player player, int damage)

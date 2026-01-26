@@ -67,6 +67,8 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             Width.Set(25, 0);
             Height.Set(25, 0);
+
+            OverrideSamplerState = SamplerState.PointClamp;
         }
 
         private void DragStart(Vector2 pos)

@@ -19,9 +19,9 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            modPlayer.CrimsonRegenTime += 1; //add one tick from counter
+            player.IncrementCooldown<CrimsonEffect>(1); //add one tick from counter
 
-            if (modPlayer.CrimsonRegenTime % 420 == 0)
+            if (player.GetCooldown<CrimsonEffect>() % 420 == 0)
             {
                 player.statLife += modPlayer.CrimsonRegenAmount;
                 player.HealEffect(modPlayer.CrimsonRegenAmount);
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 
             for (int i = 0; i < 6; i++)
             {
-                int dustType = modPlayer.CrimsonRegenTime > 420 ? DustID.Crimson : DustID.Blood; //change dust if its wizarded
+                int dustType = player.GetCooldown<CrimsonEffect>() > 420 ? DustID.Crimson : DustID.Blood; //change dust if its wizarded
                 int num6 = Dust.NewDust(player.position, player.width, player.height, dustType, 0f, 0f, 175, default, 1.75f);
                 Main.dust[num6].noGravity = true;
                 Main.dust[num6].velocity *= 0.75f;

@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 {
                     if (player.GetCooldown<LeafStormEffect>() <= 0 && FargoSoulsUtil.HostCheck)
                     {
-                        int cd = modPlayer.PearlwoodCritDuration > 0 ? 4 : 16;
+                        int cd = player.GetCooldown<PearlwoodEffect>() > 0 ? 4 : 16;
                         player.SetCooldown<LeafStormEffect>(cd);
                         Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 26f;
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.26f);

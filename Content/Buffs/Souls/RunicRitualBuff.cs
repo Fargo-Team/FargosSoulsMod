@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
-    public class RunicRitualBuff : ModBuff
+    /*public class RunicRitualBuff : ModBuff
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "PlaceholderBuff");
         public const float Radius = 360000f;
@@ -121,5 +121,5 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             }
             return value;
         }
-    }
+    }*/
 }

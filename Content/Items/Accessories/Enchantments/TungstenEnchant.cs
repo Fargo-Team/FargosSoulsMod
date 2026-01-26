@@ -89,9 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool MutantsPresenceAffects => true;
         public override void PostUpdateMiscEffects(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TungstenCD > 0)
-                modPlayer.TungstenCD--;
+            player.IncrementCooldownTowards<TungstenShockwaveEffect>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -103,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (projectile != null && projectile.FargoSouls().ItemSource)
                 weaponAttack = true;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TungstenCD == 0 && weaponAttack)
+            if (player.GetCooldown<TungstenShockwaveEffect>() == 0 && weaponAttack)
             {
                 int damage = baseDamage / 2;
                 if (damage < 20)
@@ -117,9 +115,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
                 float ai0 = player.ForceEffect<TungstenShockwaveEffect>() ? 1 : 0;
                 Projectile.NewProjectile(GetSource_EffectItem(player), target.Center, player.DirectionTo(target.Center), ModContent.ProjectileType<TungstenShockwave>(), damage, 3f, player.whoAmI, ai0);
-                modPlayer.TungstenCD = LumUtils.SecondsToFrames(2.5f);
+                player.SetCooldown<TungstenShockwaveEffect>(2.5f * 60);
                 if (ai0 == 1)
-                    modPlayer.TungstenCD /= 3;
+                    player.SetCooldown<TungstenShockwaveEffect>(2.5f * 60 / 3);
             }
         }
     }

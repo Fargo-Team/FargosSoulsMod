@@ -1,5 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -43,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return;
             }
             Player owner = Main.player[Projectile.owner];
-            if (owner == null || !owner.active || owner.dead || owner.FargoSouls().ShadowDashTimer <= 0)
+            if (owner == null || !owner.active || owner.dead || owner.GetCooldown<ShadowForceDashEffect>() <= 0)
             {
                 Projectile.Kill();
                 return;

@@ -34,8 +34,8 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnActivate()
         {
-            const int x = 570;
-            const int y = 250;
+            const int x = 580;
+            const int y = 240;
 
             OncomingMutant = new UIOncomingMutant(
                 FargoAssets.UI.EternityModeIcon.Value,

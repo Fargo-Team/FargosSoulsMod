@@ -16,12 +16,13 @@ namespace FargowiltasSouls.Content.Achievements
     {
         public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
 
-        public override int Index => 8;
+        public override int Index => 7;
 
         public CustomFlagCondition Condition { get; private set; }
 
         public override void SetStaticDefaults()
         {
+            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
             Condition = AddCondition("EternityCompletionCondition");
 
             AchievementsHelper.OnNPCKilled += NPCKilledListener;

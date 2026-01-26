@@ -67,12 +67,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CopperProcCD > 0)
-                modPlayer.CopperProcCD--;
+            player.IncrementCooldownTowards<CopperEffect>(-1, 0);
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("CopperEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "CopperEnchant").Value, new(213, 102, 23),
-                    () => Main.LocalPlayer.FargoSouls().CopperProcCD / (60f * 4), true, activeFunction: player.HasEffect<CopperEffect>);
+                    () => Main.LocalPlayer.GetCooldown<CopperEffect>() / (60f * 4), true, activeFunction: player.HasEffect<CopperEffect>);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -80,9 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if ((hitInfo.Crit || wetCheck))
             {
                 CopperProc(player, target);
-                FargoSoulsPlayer modPlayer = player.FargoSouls();
-                if (modPlayer.CopperProcCD > 0)
-                    modPlayer.CopperProcCD -= 2;
+                player.IncrementCooldownTowards<CopperEffect>(-2, 0);
             }
         }
         public static int BaseDamage(Player player) => (int)((player.ForceEffect<CopperEffect>() ? 150 : 40) * player.ActualClassDamage(DamageClass.Ranged));
@@ -91,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<CopperEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CopperProcCD <= 0)
+            if (player.GetCooldown<CopperEffect>() <= 0)
             {
                 bool forceEffect = modPlayer.ForceEffect<CopperEnchant>();
                 target.AddBuff(BuffID.Electrified, 180);
@@ -109,7 +105,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Projectile.NewProjectile(player.GetSource_EffectItem<CopperEffect>(), player.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<CopperLightning>(), 
                     damage, 0f, modPlayer.Player.whoAmI, player.DirectionTo(target.Center).ToRotation(), damage, ai2: arcs);
 
-                modPlayer.CopperProcCD = cdLength;
+                player.SetCooldown<CopperEffect>(cdLength);
             }
         }
     }

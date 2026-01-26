@@ -65,27 +65,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 var modPlayer = player.FargoSouls();
                 if (player.HasEffectEnchant<NinjaEffect>())
                 {
-                    if (modPlayer.NinjaCounter < 5)
-                        modPlayer.NinjaCounter += 5f / 60;
-                    else
-                        modPlayer.NinjaCounter = 5;
+                    player.IncrementCooldownTowards<NinjaEffect>(5f / 60, 5);
                 }
-                
-                //if (player.HasEffect<ShadowForceTendrilEffect>())
-                    //emodPlayer.AncientShadowCounter += 3f / 60;
             }
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("NinjaEnchantStealth", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NinjaEnchant").Value, Color.LightGray,
-                    () => (int)(Main.LocalPlayer.FargoSouls().NinjaCounter) / 5f, true, activeFunction: player.HasEffect<NinjaEffect>);
+                    () => (int)Main.LocalPlayer.GetCooldown<NinjaEffect>() / 5f, true, activeFunction: player.HasEffect<NinjaEffect>);
         }
         public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
             if (!player.HasEffectEnchant<NinjaEffect>())
                 return;
             var modPlayer = player.FargoSouls();
-            if (modPlayer.NinjaCounter >= 1 && modPlayer.NinjaDecrementCD <= 0)
+            if (modPlayer.NinjaDecrementCD <= 0)
             {
-                modPlayer.NinjaCounter--;
+                player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
                 modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
             }
         }
@@ -94,9 +88,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<NinjaEffect>())
                 return;
             var modPlayer = player.FargoSouls();
-            if (proj.FargoSouls().IsAHeldProj && modPlayer.NinjaCounter >= 1 && modPlayer.NinjaDecrementCD <= 0)
+            if (proj.FargoSouls().IsAHeldProj && modPlayer.NinjaDecrementCD <= 0)
             {
-                modPlayer.NinjaCounter--;
+                player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
                 modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
             }
         }

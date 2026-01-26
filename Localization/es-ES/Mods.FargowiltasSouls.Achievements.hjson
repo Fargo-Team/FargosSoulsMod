@@ -80,12 +80,12 @@ BanishedBaronAchievement: {
 
 MasochistCompletionAchievement: {
 	// FriendlyName: Analgesia
-	// Description: Beat Masochist Mode, the ultimate test of willpower and capability.
+	// Description: Embrace Masochism.
 }
 
 EternityCompletionAchievement: {
 	// FriendlyName: Lemniscate
-	// Description: Beat Eternity Mode, a challenge most demanding.
+	// Description: Embrace Eternity.
 }
 
 TrojanSquirrelAchievement: {

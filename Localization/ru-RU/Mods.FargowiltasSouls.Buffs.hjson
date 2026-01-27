@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -276,17 +276,17 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: Заземление
-	Description: Нет крюка, не можете стоять на платформах или жидкостях
+	Description: Вы не можете пользоваться крюком, стоять на платформах или жидкостях
 }
 
 LowGroundEridanusBuff: {
 	DisplayName: Заземление
-	Description: Не можете стоять на платформах
+	Description: Вы не можете стоять на платформах
 }
 
 MarkedforDeathBuff: {
-	DisplayName: Помеченный смертью
-	Description: Просто не получай урона
+	DisplayName: Метка смерти
+	Description: Просто не получайте урона
 }
 
 MidasBuff: {
@@ -303,7 +303,7 @@ PoweroftheCosmosBuff: {
 	DisplayName: Силы Космоса
 	Description:
 		'''
-		Оружия, совпадающие с фазой Лунного лорда, наносят в 1,5 раза больше урона!
+		Оружия, совпадающие с фазой Лунного лорда, наносят в 1,75 раза больше урона!
 		Призываемые существа наносят половину урона, пока вы не держите призывательное оружие
 		'''
 	CombatText: x1,75 ед. {0} урона!
@@ -316,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
-	Description: Защитные характеристики и максимальное здоровье обрезаны
+	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
 	LifeUp: +5 макс. здоровья
 	LifeDown: -5 макс. здоровья
 }

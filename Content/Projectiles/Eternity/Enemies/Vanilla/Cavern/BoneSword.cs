@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
                 shader3.Apply(Projectile, new Terraria.DataStructures.DrawData?());
 
-                Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor * progress * 7f, Projectile.rotation, origin, 1, effects);
+                Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor * progress * 2.5f, Projectile.rotation, origin, 1, effects);
 
                 Main.spriteBatch.ResetToDefault();
             }

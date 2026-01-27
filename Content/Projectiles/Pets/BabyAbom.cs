@@ -32,9 +32,11 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         public override bool PreAI()
         {
             Main.player[Projectile.owner].hornet = false;
-            return true;
+            return base.PreAI();
         }
 
+        int realFrameCounter;
+        int realFrame;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -51,18 +53,27 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             if (Projectile.Distance(player.Center) > 3000)
                 Projectile.Center = player.Center;
 
+            if (++realFrameCounter > 5 * Projectile.MaxUpdates)
+            {
+                realFrameCounter = 0;
+                if (++realFrame >= Main.projFrames[Type])
+                    realFrame = 0;
+            }
+            Projectile.frame = realFrame;
+
             for (int i = 0; i < 2; i++)
             {
-                int index = Dust.NewDust(Projectile.position, (int)(Projectile.width * Projectile.scale), (int)(Projectile.height * Projectile.scale),
-                  DustID.Shadowflame, Projectile.velocity.X, Projectile.velocity.Y, 100, new Color(), 1.5f);
+                Dust d = Dust.NewDustDirect(Projectile.position, (int)(Projectile.width * Projectile.scale), (int)(Projectile.height * Projectile.scale),
+                  DustID.ShadowbeamStaff, Projectile.velocity.X, Projectile.velocity.Y, 100);
                 Vector2 focus = Projectile.position;
                 if (Projectile.direction >= 0)
                     focus.X += Projectile.width;
                 focus.Y += Projectile.height / 2;
-                Main.dust[index].position = (Main.dust[index].position + focus) / 2f;
-                Main.dust[index].noGravity = true;
-                Main.dust[index].velocity = Main.dust[index].velocity * 0.3f;
-                Main.dust[index].velocity = Main.dust[index].velocity - Projectile.velocity * 0.1f;
+                d.position = (d.position + focus) / 2f;
+                d.noGravity = true;
+                d.velocity *= 0.3f;
+                d.velocity -= Projectile.velocity * 0.7f;
+                d.noLight = true;
             }
 
             /*float distance = Projectile.width * Projectile.scale; //aura dust

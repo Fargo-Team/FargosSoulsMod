@@ -90,45 +90,35 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 CooldownBarManager.Activate("TurtleHP", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "TurtleEnchant").Value, Color.SandyBrown, () => Main.LocalPlayer.FargoSouls().TurtleShellHP / TurtleShellMaxHP, activeFunction: () => player.HasEffect<TurtleEffect>());
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool broken = player.FargoSouls().TurtleShellBroken;
-            //Main.NewText($"shell HP: {modPlayer.TurtleShellHP}, counter: {modPlayer.TurtleCounter}");
+            //Main.NewText($"shell HP: {modPlayer.TurtleShellHP}, counter: {player.GetCooldown<TurtleEffect>()}");
 
-            if (modPlayer.TurtleCounter < 0)
+            if (player.GetCooldown<TurtleEffect>() < 0)
             {
                 broken = true;
-                modPlayer.TurtleCounter++;
+                player.IncrementCooldownTowards<TurtleEffect>(1, 0);
             }
 
             if (!broken)
             {
                 if (player.HasEffectEnchant<TurtleEffect>() && player.velocity.X == 0 && player.velocity.Y == 0 && !player.controlUseItem && !player.controlUseTile && player.whoAmI == Main.myPlayer)
                 {
-                    modPlayer.TurtleCounter++;
-
-                    if (modPlayer.TurtleCounter > 20)
+                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 20))
                     {
                         modPlayer.ShellHide = true;
                     }
                 }
                 else if (player.HasEffect<LifeForceEffect>() && player.velocity.X == 0 && player.velocity.Y < 0.0001 && player.velocity.Y > -0.0001 && player.controlJump && player.TryingToHoverDown == true && !player.controlUseItem && player.whoAmI == Main.myPlayer)
                 {
-                    modPlayer.TurtleCounter++;
-
-                    if (modPlayer.TurtleCounter > 40)
+                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 40))
                     {
                         modPlayer.ShellHide = true;
                     }
                 }
                 else
                 {
-                    modPlayer.TurtleCounter = 0;
+                    player.SetCooldown<TurtleEffect>(0);
                     modPlayer.ShellHide = false;
                 }
-                /*
-                if (modPlayer.TurtleShellHP < TurtleShellMaxHP && !broken && !modPlayer.ShellHide && !player.controlUseItem && !player.controlUseTile)
-                {
-                    modPlayer.TurtleShellHP++;
-                }
-                */
             }
             if (modPlayer.TurtleShellHP <= 0 && !broken)
             {
@@ -261,7 +251,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 dr += (player.ForceEffect<TurtleEffect>() && player.HasEffectEnchant<TurtleEffect>()) ? 0.8f : 0.66f;
                 if (!player.HasEffectEnchant<TurtleEffect>())
-                    modPlayer.TurtleCounter = -90;
+                    player.SetCooldown<TurtleEffect>(-90);
             }
             return dr;
         }

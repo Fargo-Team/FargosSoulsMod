@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if ((player.controlLeft || player.controlRight) && !modPlayer.IsStandingStill && player.whoAmI == Main.myPlayer)
             {
-                if (modPlayer.PumpkinSpawnCD <= 0 && player.ownedProjectileCounts[ModContent.ProjectileType<GrowingPumpkin>()] < 10)
+                if (player.GetCooldown<PumpkinEffect>() <= 0 && player.ownedProjectileCounts[ModContent.ProjectileType<GrowingPumpkin>()] < 10)
                 {
                     int x = (int)player.Center.X / 16;
                     int y = (int)(player.position.Y + player.height - 1f) / 16;
@@ -76,15 +76,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         || modPlayer.ForceEffect<PumpkinEnchant>())
                     {
                         Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI);
-                        modPlayer.PumpkinSpawnCD = LumUtils.SecondsToFrames(7.5f);
+                        player.SetCooldown<PumpkinEffect>(7.5f * 60);
                     }
                 }
             }
 
-            if (modPlayer.PumpkinSpawnCD > 0)
-            {
-                modPlayer.PumpkinSpawnCD--;
-            }
+            player.IncrementCooldownTowards<PumpkinEffect>(-1, 0);
         }
     }
 

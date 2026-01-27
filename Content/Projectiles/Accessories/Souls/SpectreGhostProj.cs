@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
@@ -53,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
 
-            if (modPlayer.SpectreGhostTime <= 0)
+            if (player.GetCooldown<SpectreEffect>() <= 0)
             {
                 Projectile.Kill();
                 return;

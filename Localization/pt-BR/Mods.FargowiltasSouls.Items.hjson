@@ -2790,7 +2790,7 @@ TheSmallSting: {
 		Uses darts for ammo
 		50% chance to not consume ammo
 		Stingers will stick to enemies, hitting the same spot again will deal extra damage
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		'Repurposed from the abdomen of a defeated foe...'
 		''' */
 }
@@ -3065,7 +3065,7 @@ TheBigSting: {
 	/* Tooltip:
 		'''
 		Uses darts for ammo
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		66% chance to not consume ammo
 		'The reward for a mighty rematch...'
 		''' */
@@ -3492,7 +3492,7 @@ TheBiggestSting: {
 	/* Tooltip:
 		'''
 		Uses darts for ammo
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		66% chance to not consume ammo
 		'The Queen's unwavering swarm...'
 		''' */

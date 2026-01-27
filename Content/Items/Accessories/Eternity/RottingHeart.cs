@@ -39,8 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.moveSpeed += 0.1f;
             modPlayer.RottingHeartItem = Item;
             player.AddEffect<RottingHeartEaters>(Item);
-            if (modPlayer.RottingHeartCD > 0)
-                modPlayer.RottingHeartCD--;
+            player.IncrementCooldownTowards<RottingHeartEaters>(-1, 0);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
@@ -59,9 +58,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.WeaponUseTimer > 0 && modPlayer.RottingHeartCD <= 0 && !player.FargoSouls().PureHeart)
+            if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<RottingHeartEaters>() <= 0 && !player.FargoSouls().PureHeart)
             {
-                modPlayer.RottingHeartCD = 25;
+                player.SetCooldown<RottingHeartEaters>(25);
 
                 for (int i = 0; i < 300; i++) // 300 attempts
                 {

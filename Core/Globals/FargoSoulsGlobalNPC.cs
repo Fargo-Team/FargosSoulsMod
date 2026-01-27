@@ -309,7 +309,7 @@ namespace FargowiltasSouls.Core.Globals
                             npcForGrazeCD.GrazeCD = 30;
 
                             if (fargoPlayer.DeviGraze)
-                                SparklingAdoration.OnGraze(fargoPlayer, npc.damage);
+                                SparklingAdoration.OnGraze(Main.LocalPlayer, fargoPlayer, npc.damage);
                         }
                     }
                 }
@@ -1305,7 +1305,7 @@ namespace FargowiltasSouls.Core.Globals
                     divisor = 35;
                     mult = 1f;
                 }
-                modifiers.FlatBonusDamage += (int) (mult * modPlayer.EbonwoodCharge / divisor);
+                modifiers.FlatBonusDamage += (int) (mult * player.GetCooldown<EbonwoodEffect>() / divisor);
             }
 
             if (TimberArmorPen > 0)

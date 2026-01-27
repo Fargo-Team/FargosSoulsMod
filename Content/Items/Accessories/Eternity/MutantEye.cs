@@ -78,8 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(player.GetSource_Accessory(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<PhantasmalRing2>(), 0, 0f, Main.myPlayer);
             }
 
-            if (fargoPlayer.AbomWandCD > 0)
-                fargoPlayer.AbomWandCD--;
+            player.IncrementCooldownTowards<AbomWandCrit>(-1, 0);
         }
     }
     public class BombKeyEffect : AccessoryEffect

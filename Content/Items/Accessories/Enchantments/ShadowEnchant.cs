@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
 
                 //spawn for first time
-                if (currentOrbs == 0 && modPlayer.ShadowOrbRespawnTimer <= 0)
+                if (currentOrbs == 0 && player.GetCooldown<ShadowBalls>() <= 0)
                 {
                     float rotation = 2f * (float)Math.PI / max;
 
@@ -99,9 +99,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     }
                 }
                 //equipped somwthing that allows for more or less, respawn, only once every 10 seconds to prevent exploit
-                else if ((currentOrbs < max && modPlayer.ShadowOrbRespawnTimer <= 0) || currentOrbs > max)
+                else if ((currentOrbs < max && player.GetCooldown<ShadowBalls>() <= 0) || currentOrbs > max)
                 {
-                    modPlayer.ShadowOrbRespawnTimer = 60 * 10;
+                    player.SetCooldown<ShadowBalls>(600);
 
                     for (int i = 0; i < Main.maxProjectiles; i++)
                     {
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         Main.projectile[p].FargoSouls().CanSplit = false;
                     }
                 }
-                modPlayer.ShadowOrbRespawnTimer--;
+                player.IncrementCooldown<ShadowBalls>(-1);
             }
         }
     }

@@ -95,20 +95,24 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<VortexEnchant>();
         public override bool ExtraAttackEffect => true;
         public static int BaseDamage(Player player) => (int)((player.ForceEffect<VortexEffect>() ? 5400 : 3000) * player.ActualClassDamage(DamageClass.Ranged));
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<VortexEffect>(-1, 0);
+        }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.VortexCD <= 0 && player.Distance(target.Hitbox.ClosestPointInRect(player.Center)) > 450)
+            if (player.GetCooldown<VortexEffect>() <= 0 && player.Distance(target.Hitbox.ClosestPointInRect(player.Center)) > 450)
             {
                 bool force = modPlayer.ForceEffect<VortexEnchant>();
                 Vector2 velocity = player.DirectionTo(target.Center);
                 FargoSoulsUtil.NewProjectileDirectSafe(GetSource_EffectItem(player), player.Center, velocity, ModContent.ProjectileType<VortexLaser>(), BaseDamage(player), 0f, modPlayer.Player.whoAmI, 1f);
-                float cd = 10;
-                modPlayer.VortexCD = LumUtils.SecondsToFrames(cd);
+                float cd = 10 * 60;
+                player.SetCooldown<VortexEffect>(cd);
 
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("VortexEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "VortexEnchant").Value, new(0, 242, 170), 
-                        () => 1f - Main.LocalPlayer.FargoSouls().VortexCD / (float)LumUtils.SecondsToFrames(cd), activeFunction: player.HasEffect<VortexEffect>);
+                        () => 1f - Main.LocalPlayer.GetCooldown<VortexEffect>() / cd, activeFunction: player.HasEffect<VortexEffect>);
             }
         }
     }

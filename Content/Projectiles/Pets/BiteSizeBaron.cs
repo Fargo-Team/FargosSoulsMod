@@ -29,6 +29,8 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             return true;
         }
 
+        int realFrameCounter;
+        int realFrame;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -41,6 +43,14 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             {
                 Projectile.timeLeft = 2;
             }
+
+            if (++realFrameCounter > 5 * Projectile.MaxUpdates)
+            {
+                realFrameCounter = 0;
+                if (++realFrame >= Main.projFrames[Type])
+                    realFrame = 0;
+            }
+            Projectile.frame = realFrame;
         }
 
         public override bool PreDraw(ref Color lightColor)

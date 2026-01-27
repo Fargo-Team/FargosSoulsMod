@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 float denominator = 10f;
                 if (modPlayer.ForceEffect<MeteorEnchant>())
                     denominator = 6f;
-                modPlayer.MeteorCD -= player.velocity.Length() / denominator;
+                player.IncrementCooldown<MeteorEffect>(-player.velocity.Length() / denominator);
             }
         }
         public static int BaseDamage(Player player) => (int)((player.FargoSouls().ForceEffect<MeteorEnchant>() ? 160 : 45) * player.ActualClassDamage(DamageClass.Magic));
@@ -137,16 +137,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.MeteorCD > 0)
+            if (player.GetCooldown<MeteorEffect>() > 0)
                 return;
 
             bool forceEffect = modPlayer.ForceEffect<MeteorEnchant>();
-            modPlayer.MeteorCD = Cooldown;
+            player.SetCooldown<MeteorEffect>(Cooldown);
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("MeteorEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MeteorEnchant").Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f), 
-                
-                    () => 1f - Main.LocalPlayer.FargoSouls().MeteorCD / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>()); 
+                    () => 1f - Main.LocalPlayer.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>()); 
 
             Vector2 pos = new(player.Center.X + Main.rand.NextFloat(-1000, 1000), player.Center.Y - 1000);
             Vector2 vel = new(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(8, 12));

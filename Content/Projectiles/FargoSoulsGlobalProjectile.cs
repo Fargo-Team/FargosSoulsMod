@@ -385,7 +385,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (player.HasEffect<NebulaEffect>() && projectile.type != ModContent.ProjectileType<NebulaShot>())
             {
-                if (modPlayer.NebulaEnchCD <= 0)
+                if (player.GetCooldown<NebulaEffect>() <= 0)
                 {
                     if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                         && projectile != null && projectile.FargoSouls().ItemSource
@@ -400,7 +400,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         Projectile.NewProjectile(player.GetSource_FromThis(), projectile.Center, projectile.velocity, ModContent.ProjectileType<NebulaShot>(), damage, 1f, player.whoAmI, 0);
                         projectile.active = false;
-                        modPlayer.NebulaEnchCD = 3 * 60;
+                        player.SetCooldown<NebulaEffect>(3 * 60);
                     }
                 }
             }
@@ -515,7 +515,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (modPlayer.NinjaCounter >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
                 || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
@@ -534,7 +534,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 if (modPlayer.NinjaDecrementCD <= 0)
                 {
-                    modPlayer.NinjaCounter--;
+                    player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
                     modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
                 }
             }
@@ -554,7 +554,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.aiStyle == ProjAIStyleID.NightsEdge)
                 projectile.ownerHitCheckDistance *= projectile.scale;
 
-            if (player.HasEffect<ApprenticeSupport>() && !(modPlayer.ApprenticeItemCD > 0)) // only run when the Apprentice Shoot method runs
+            if (player.HasEffect<ApprenticeSupport>() && !(player.GetCooldown<ApprenticeSupport>() > 0)) // only run when the Apprentice Shoot method runs
             {
                 // crosscheck the projectile's source item to see if it matches the Apprentice Support weapon that spawned it
                 if (source is EntitySource_ItemUse_WithAmmo parent4 && parent4.Item is Item sItem && FargoSoulsPlayer.ApprenticeSupportItem is not null && sItem == FargoSoulsPlayer.ApprenticeSupportItem)
@@ -1082,7 +1082,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
                 case ProjAIStyleID.Bobber:
-                    if (Main.player[projectile.owner].FargoSouls().FishSoul1)
+                    if (Main.player[projectile.owner].FargoSouls().FishSoul2 && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
                         Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
@@ -1412,7 +1412,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             if (fargoPlayer.NekomiSet)
                                 NekomiHood.OnGraze(fargoPlayer, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
-                                SparklingAdoration.OnGraze(fargoPlayer, projectile.damage * 4);
+                                SparklingAdoration.OnGraze(player, fargoPlayer, projectile.damage * 4);
                         }
                     }
                 }
@@ -1605,7 +1605,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 target.immune[projectile.owner] = tempIframe;
             }
 
-            if (player.FargoSouls().PearlwoodCritDuration > 0 && hit.Crit)
+            if (player.GetCooldown<PearlwoodEffect>() > 0 && hit.Crit)
             {
                 //this needs to be done post crit 
                 int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;

@@ -73,8 +73,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<BeetleEffect>())
                 return;
             var modPlayer = player.FargoSouls();
-            if (modPlayer.BeetleAttackCD > 0)
-                modPlayer.BeetleAttackCD--;
+            player.IncrementCooldownTowards<BeetleEffect>(-1, 0);
             if (modPlayer.BeetleHitCD > 0)
                 modPlayer.BeetleHitCD--;
             //modPlayer.BeetleCharge;

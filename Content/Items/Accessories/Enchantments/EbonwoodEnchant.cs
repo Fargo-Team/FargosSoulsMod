@@ -70,8 +70,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.whoAmI != Main.myPlayer)
                 return;
 
-            if (modPlayer.EbonwoodCharge < 0)
-                modPlayer.EbonwoodCharge = 0;
+            if (player.GetCooldown<EbonwoodEffect>() < 0)
+                player.SetCooldown<EbonwoodEffect>(0);
 
             bool forceEffect = modPlayer.ForceEffect<EbonwoodEnchant>();
             float chargeCap = forceEffect ? 500 : 250;
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 decaySpeed /= 3;
             bool hasIncreased = false; // If charge has increased this frame
             int dist = ShadewoodEffect.Range(player, forceEffect);
-            float LCharge = modPlayer.EbonwoodCharge;
+            float LCharge = player.GetCooldown<EbonwoodEffect>();
 
             foreach (NPC npc in Main.npc.Where(n => n.active && !n.friendly && n.lifeMax > 10 && !n.dontTakeDamage && (n.damage > 0 || n.defDamage > 0)))
             {
@@ -89,25 +89,24 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 // npc is in aura
                 if (player.Distance(npcComparePoint) < dist && Collision.CanHitLine(player.Center, 0, 0, npcComparePoint, 0, 0))
                 {
-                    if (modPlayer.EbonwoodCharge < chargeCap)
-                        modPlayer.EbonwoodCharge += chargeSpeed;
+                    player.IncrementCooldownTowards<EbonwoodEffect>(chargeSpeed, chargeCap);
                     hasIncreased = true;
                     break;
                 }
             }
 
-            if (!hasIncreased && modPlayer.EbonwoodCharge > 0)
-                modPlayer.EbonwoodCharge -= decaySpeed;
+            if (!hasIncreased)
+                player.IncrementCooldownTowards<EbonwoodEffect>(-decaySpeed, 0);
 
             float endMult = forceEffect ? 1f : (4f / 5);
-            player.endurance += 0.01f * endMult * modPlayer.EbonwoodCharge / 50;
+            player.endurance += 0.01f * endMult * player.GetCooldown<EbonwoodEffect>() / 50;
 
             
             CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "EbonwoodEnchant").Value, EbonwoodEnchant.NameColor,
-                () => Main.LocalPlayer.FargoSouls().EbonwoodCharge / chargeCap, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
+                () => Main.LocalPlayer.GetCooldown<EbonwoodEffect>() / chargeCap, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
             
             // charge visual/sound effects
-            if (hasIncreased && modPlayer.EbonwoodCharge % (chargeCap / 5) == 0 && modPlayer.EbonwoodCharge != LCharge)
+            if (hasIncreased && player.GetCooldown<EbonwoodEffect>() % (chargeCap / 5) == 0 && player.GetCooldown<EbonwoodEffect>() != LCharge)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath55, player.Center);
                 for (int i = 0; i < 60; i++)

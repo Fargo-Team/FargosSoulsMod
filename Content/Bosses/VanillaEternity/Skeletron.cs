@@ -385,7 +385,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 frameCounter = 0;
             }
                 
-
             return result;
         }
         public override void SafePostAI(NPC npc)

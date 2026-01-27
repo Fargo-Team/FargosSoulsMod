@@ -41,8 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.moveSpeed += 0.1f;
             fargoPlayer.RottingHeartItem = Item;
             player.AddEffect<RottingHeartEaters>(Item);
-            if (fargoPlayer.RottingHeartCD > 0)
-                fargoPlayer.RottingHeartCD--;
+            player.IncrementCooldownTowards<RottingHeartEaters>(-1, 0);
 
             //gutted effect
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;

@@ -770,3 +770,8 @@ BabyEarthBuff: {
 	// DisplayName: Baby Earth
 	// Description: Baby Earth follows you
 }
+
+GelatinMinionBuff: {
+	// DisplayName: Gelatin Subject
+	// Description: The Gelatin Subject will fight for you
+}

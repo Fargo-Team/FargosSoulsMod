@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool PixieMinion;
         public bool BigBrainMinion;
         public bool DukeFishron;
+        public bool GelatinMinion;
 
         //mount
         public bool SquirrelMount;

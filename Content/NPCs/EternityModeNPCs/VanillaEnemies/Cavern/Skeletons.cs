@@ -31,6 +31,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public int AttackTimer;
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(AllSkeletons);
         public int HeldProjectile = -1;
+        public override void SetDefaults(NPC npc)
+        {
+            if (MeleeSkeletons.Contains(npc.type))
+            {
+                npc.lifeMax = (int)(npc.lifeMax * 1.35f);
+                npc.knockBackResist *= 0.6f;
+            }
+                
+        }
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
@@ -71,7 +80,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if (AttackTimer == 0 && npc.HasPlayerTarget && Main.player[npc.target] is Player targetable && targetable.Alive())
             {
                 Vector2 dif = targetable.Center - npc.Center;
-                if (Math.Abs(dif.Y) < npc.height * 1.75f && Math.Sign(dif.X) == npc.direction && dif.X < 200) // target
+                if (Math.Abs(dif.Y) < npc.height * 1.75f && Math.Sign(dif.X) == npc.direction && Math.Abs(dif.X) < 200) // target
                 {
                     AttackTimer = 1;
                     npc.netUpdate = true;

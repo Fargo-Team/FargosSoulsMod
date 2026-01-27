@@ -123,11 +123,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
                 if (owner.spriteDirection == 1)
                 {
-                    Projectile.Center = owner.Left + new Vector2(16, 3);
+                    Projectile.Center = owner.Left + new Vector2(12, 3);
                 }
                 else
                 {
-                    Projectile.Center = owner.Right + new Vector2(-16, 3);
+                    Projectile.Center = owner.Right + new Vector2(-12, 3);
                 }
                 Projectile.velocity = Vector2.Zero;
 
@@ -139,8 +139,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 //{
                 //    Projectile.rotation = MathHelper.ToRadians(315);
                 //}
-                float downAngle = owner.spriteDirection == 1 ? -20 : -20;
-                float upAngle = owner.spriteDirection == 1 ?  10: 10;
+                float downAngle = owner.spriteDirection == 1 ? -36 : -36;
+                float upAngle = owner.spriteDirection == 1 ?  -6: -6;
 
                 float lerpSpeed = 0.08f;
                 if (AttackTimer > 0)

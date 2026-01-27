@@ -768,6 +768,6 @@ BabyEarthBuff: {
 }
 
 GelatinMinionBuff: {
-	// DisplayName: Gelatin Minion Buff
-	// Description: Mods.FargowiltasSouls.Buffs.GelatinMinionBuff.Description
+	// DisplayName: Gelatin Subject
+	// Description: The Gelatin Subject will fight for you
 }

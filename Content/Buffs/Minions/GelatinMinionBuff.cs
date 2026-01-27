@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class GelatinMinionBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", "BrainMinionBuff");
+        public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Minions", "GelatinMinionBuff");
 
         public override void SetStaticDefaults()
         {

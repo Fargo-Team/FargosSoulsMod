@@ -14,9 +14,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
-    public class QueenSlimeStaff : SoulsItem
+    public class SlimeQueenScepter : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", "BrainStaff");
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
 
         public override void SetStaticDefaults()
         {
@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override void SetDefaults()
         {
             Item.mana = 10;
-            Item.damage = 60;
+            Item.damage = 45;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.shootSpeed = 1f;
             Item.shoot = ModContent.ProjectileType<GelatinMinion>();
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noMelee = true;
             Item.knockBack = 2f;
             Item.DamageType = DamageClass.Summon;
-            Item.value = 40000;
+            Item.value = Item.sellPrice(0, 10, 0, 0);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

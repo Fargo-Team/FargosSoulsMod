@@ -1123,6 +1123,9 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.WallofFlesh:
                     npcLoot.Add(BossDrop(ModContent.ItemType<FleshHand>()));
                     break;
+                case NPCID.QueenSlimeBoss:
+                    npcLoot.Add(BossDrop(ModContent.ItemType<SlimeQueenScepter>()));
+                    break;
 
                 case NPCID.TheDestroyer:
                     npcLoot.Add(BossDrop(ModContent.ItemType<ElectricWhip>()));

@@ -33,12 +33,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public int HeldProjectile = -1;
         public override void SetDefaults(NPC npc)
         {
-            if (MeleeSkeletons.Contains(npc.type))
+            bool skeletong = false;
+            for (int i = 0; i < MeleeSkeletons.Length; i++)
+            {
+                if (MeleeSkeletons[i] == npc.type)
+                {
+                    skeletong = true;
+                    break;
+                }
+            }
+
+            if (skeletong)
             {
                 npc.lifeMax = (int)(npc.lifeMax * 1.35f);
                 npc.knockBackResist *= 0.6f;
             }
-                
+
         }
         public override void OnFirstTick(NPC npc)
         {
@@ -125,7 +135,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         npc.netUpdate = true;
                         NetSync(npc);
                     }
-                    
+
                     return false;
                 }
             }

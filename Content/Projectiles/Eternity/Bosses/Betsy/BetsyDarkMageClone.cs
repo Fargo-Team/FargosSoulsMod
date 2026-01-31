@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition + afterImageOffset, frame, glowColor, 0, origin2, Projectile.scale, SpriteEffects.None);
             }
 
-            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * 0.7f, 0, origin2, Projectile.scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * 0.5f, 0, origin2, Projectile.scale, SpriteEffects.None);
 
             return false;
         }

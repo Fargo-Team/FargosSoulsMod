@@ -48,12 +48,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
             float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
             Color glowColorBase = AngryBones.weaponGlowColor((int)Projectile.localAI[0]);
-            if (Projectile.ai[2] > 0 || Projectile.ai[0] < 0)
+            bool attacking = Projectile.ai[2] > 0 || Projectile.ai[0] < 0;
+            float progress = attacking ? 1 : 0;
+            if (progress == 0)
+            {
+                progress = LumUtils.InverseLerp(SwingTime - AngryBones.TelegraphTime, SwingTime, Projectile.ai[1]);
+            }
+            if (progress > 0.025f)
             {
                 for (int j = 0; j < 12; j++)
                 {
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2;
-                    Color glowColor = glowColorBase with { A = 0 } * 0.7f * lightLevel;
+                    Color glowColor = glowColorBase with { A = 0 } * 0.7f * lightLevel * progress * 2f;
 
 
                     Main.EntitySpriteDraw(t.Value, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, SpriteEffects.None);
@@ -121,6 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             return false;
             return base.OnTileCollide(oldVelocity);
         }
+        public static int SwingTime => 200;
         public override void AI()
         {
 
@@ -162,7 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     if (target != null && target.active && !target.dead && Collision.CanHitLine(owner.Center, 1, 1, target.Center, 1, 1))
                     {
                         Projectile.ai[1]++;
-                        if (Projectile.ai[1] >= 200)
+                        if (Projectile.ai[1] >= SwingTime)
                         {
                             Projectile.ai[1] = 0;
                             Projectile.ai[2] = 1;

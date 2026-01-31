@@ -3,10 +3,12 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
@@ -31,6 +33,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public int AttackTimer;
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(AllSkeletons);
         public int HeldProjectile = -1;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write(AttackTimer);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            AttackTimer = binaryReader.ReadInt32();
+        }
         public override void SetDefaults(NPC npc)
         {
             bool skeletong = false;
@@ -107,7 +117,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 }
                 else if (Main.player[npc.target] is Player player && player.Alive())
                 {
-                    npc.knockBackResist = 0.15f;
+                    npc.knockBackResist = 0f;
                     npc.velocity.X *= 0.98f;
 
                     AttackTimer++;

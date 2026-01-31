@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection.Metadata.Ecma335;
 using Terraria;
@@ -15,6 +16,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 {
@@ -67,7 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             weightedRandom.Add(ModContent.ProjectileType<BoneSpear>(), 20);
             weightedRandom.Add(ModContent.ProjectileType<BoneFlail>(), 5);
             weightedRandom.Add(ModContent.ProjectileType<BoneShield>(), 15);
-            weightedRandom.Add(0, 30);
+            //weightedRandom.Add(0, 30);
 
 
             if (FargoSoulsUtil.HostCheck && HeldProjectile == -1)
@@ -78,11 +80,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
                     weightedRandom.Remove(weapon);
                 }
+                /*
                 if (WorldSavingSystem.MasochistModeReal)
                 {
                     int weapon2 = getRandomWeapon();
                     MasoHeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, weapon2, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
                 }
+                */
             }
             int getRandomWeapon()
             {
@@ -152,6 +156,105 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) => hitInfo.Null();
                 }
             }
+        }
+
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+        {
+            return false;
+        }
+        public int AttackTimer;
+        public static int TelegraphTime => 55;
+        public static int AttackTime => 18;
+        public static int EndlagTime => 20;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write(AttackTimer);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            AttackTimer = binaryReader.ReadInt32();
+        }
+        public override bool SafePreAI(NPC npc)
+        {
+            int weaponType = HeldProjectile == -1 || !Main.projectile[HeldProjectile].Alive() ? 0 : Main.projectile[HeldProjectile].type;
+
+            if (weaponType == 0)
+                return base.SafePreAI(npc);
+
+            bool properAttack = weaponType == ModContent.ProjectileType<BoneShield>() || weaponType == ModContent.ProjectileType<BoneSpear>();
+
+            npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
+
+            if (weaponType == ModContent.ProjectileType<BoneFlail>())
+            {
+                var weapon = Main.projectile[HeldProjectile];
+                if (weapon.ai[1] > BoneFlail.SwingTime - TelegraphTime || weapon.ai[2] > 0)
+                {
+                    npc.knockBackResist = 0f;
+                    npc.velocity.X *= 0.95f;
+                }
+            }
+
+
+            if (AttackTimer < 0) // cd
+                AttackTimer++;
+            if (properAttack && AttackTimer == 0 && npc.HasPlayerTarget && Main.player[npc.target] is Player targetable && targetable.Alive())
+            {
+                Vector2 dif = targetable.Center - npc.Center;
+                if (Math.Abs(dif.Y) < npc.height * 1.75f && Math.Sign(dif.X) == npc.direction && Math.Abs(dif.X) < 200) // target
+                {
+                    AttackTimer = 1;
+                    npc.netUpdate = true;
+                    NetSync(npc);
+                }
+            }
+            if (AttackTimer > 0)
+            {
+                if (!npc.HasPlayerTarget)
+                {
+                    AttackTimer = 0;
+                    npc.netUpdate = true;
+                    NetSync(npc);
+                }
+                else if (Main.player[npc.target] is Player player && player.Alive())
+                {
+                    npc.knockBackResist = 0f;
+                    npc.velocity.X *= 0.98f;
+
+                    AttackTimer++;
+
+                    if (AttackTimer < TelegraphTime)
+                    {
+                        npc.velocity.X *= 0.96f;
+                    }
+                    else if (AttackTimer == TelegraphTime + 3) // jump forward
+                    {
+                        float x = 5.75f;
+                        if (weaponType == ModContent.ProjectileType<BoneSpear>())
+                            x = 8.5f;
+                        npc.velocity = new(npc.direction * x, -4);
+                        SoundEngine.PlaySound(SoundID.Item1, npc.Center);
+                    }
+                    else if (AttackTimer < TelegraphTime + AttackTime) // attacking
+                    {
+
+                    }
+                    else if (AttackTimer < TelegraphTime + AttackTime + EndlagTime) // endlag
+                    {
+
+                    }
+                    else
+                    {
+                        AttackTimer = -90;
+                        npc.netUpdate = true;
+                        NetSync(npc);
+                    }
+
+                    return false;
+                }
+            }
+            return base.SafePreAI(npc);
+
         }
     }
 }

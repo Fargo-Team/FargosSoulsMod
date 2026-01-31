@@ -15,6 +15,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.Graphics;
 using System;
 using Terraria.Audio;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion
 {
@@ -34,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.tileCollide = false;
             Projectile.aiStyle = -1;
             Projectile.timeLeft = 300;
-            Projectile.scale = 1;
+            Projectile.scale = 0.05f;
             Projectile.hostile = true;
             
             base.SetDefaults();
@@ -42,11 +43,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 120);
-        }
-        public override void OnSpawn(IEntitySource source)
-        {
-            Projectile.scale = 0.05f;
-            base.OnSpawn(source);
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -64,8 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             _strip.DrawTrail();
             Main.pixelShader.CurrentTechnique.Passes[0].Apply();
 
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            Main.spriteBatch.PrepareForShaders();
 
             //recolor the fireball to purple from orange with dye shader
             ArmorShaderData shader2 = GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
@@ -75,26 +70,30 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Main.spriteBatch.Draw(t.Value, Projectile.Center - Main.screenPosition, source, lightColor, Projectile.rotation - MathHelper.PiOver2, new Vector2(source.Width/2, source.Height * 0.6f), Projectile.scale, SpriteEffects.None, 1);
 
             //disable dye shader
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            Main.spriteBatch.ResetToDefault();
             return false;
         }
         public override void AI()
         {
             //grow
-            if (Projectile.ai[0] < 60)
+            if (Projectile.ai[0] < 60 * Goblins.SorcererSpeedModifier)
             {
+                float scale = 1;
+                NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.GoblinSorcerer);
+                if (owner != null && owner.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0)
+                {
+                    scale = Goblins.SorcererBuffedModifier * 0.8f;
+                }
                 Vector2 center = Projectile.Center;
                 Projectile.width = Projectile.height = (int)(16 * Projectile.scale);
                 Projectile.ai[0]++;
-                float x = Projectile.ai[0] / 60;
-                Projectile.scale = MathHelper.Lerp(0, 1, 1 - MathF.Pow(1 - x, 3));
-                if (Projectile.scale > 1) Projectile.scale = 1;
+                float x = Projectile.ai[0] / (60 * Goblins.SorcererSpeedModifier);
+                Projectile.scale = MathHelper.Lerp(0, scale, 1 - MathF.Pow(1 - x, 3));
+                if (Projectile.scale > scale) Projectile.scale = scale;
                 Projectile.Center = center;
                 Vector2 dustPos = center + new Vector2(40, 0).RotatedByRandom(MathHelper.TwoPi);
                 Dust d = Dust.NewDustDirect(dustPos, 1, 1, DustID.ShadowbeamStaff, Scale: 0.8f);
                 d.velocity = dustPos.DirectionTo(Projectile.position)*8;
-                NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[1]);
                 if (owner != null)
                 {
                     Projectile.Center = owner.Top - new Vector2(0, 20);
@@ -105,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 }
             }
             //launch
-            if (Projectile.ai[0] == 60)
+            if (Projectile.ai[0] == (int)(60 * Goblins.SorcererSpeedModifier))
             {
                 int p = Player.FindClosest(Projectile.Center, 1, 1);
                 if (p >= 0)
@@ -119,17 +118,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Projectile.Center = center;
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.Center);
                 Projectile.ai[0]++;
-                if (Projectile.ai[1] >= 0)
-                {
-                    NPC n = Main.npc[(int)Projectile.ai[1]];
-                    if (n.active && n.type == NPCID.GoblinSorcerer)
-                    {
-                        n.localAI[0] = 10;
-                    }
-                }
+                Projectile.netUpdate = true;
+                
             }
             //home (slightly)
-            if (Projectile.ai[0] > 60)
+            if (Projectile.ai[0] > 60 * Goblins.SorcererSpeedModifier)
             {
                 Player player = FargoSoulsUtil.PlayerExists(Projectile.ai[2]);
                 if (player != null)
@@ -138,9 +131,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 }
             }
             //shrink
-            if (Projectile.timeLeft < 60)
+            if (Projectile.timeLeft < 60 * Goblins.SorcererSpeedModifier)
             {
-                float x = Projectile.timeLeft / 60f;
+                float x = Projectile.timeLeft / (60f * Goblins.SorcererSpeedModifier);
                 Projectile.scale = MathHelper.Lerp(0, 1, 1 - MathF.Pow(1 - x, 3));
                 Projectile.width = Projectile.height = (int)(16 * Projectile.scale);
             }

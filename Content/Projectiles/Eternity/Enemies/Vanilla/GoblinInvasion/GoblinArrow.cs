@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -69,6 +70,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             return base.OnTileCollide(oldVelocity);
         }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            if (Projectile.ai[1] == 1)
+            {
+                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 4 * 60);
+            }
+        }
         public float WidthFunction(float completionRatio)
         {
             float baseWidth = Projectile.width * 1.2f;
@@ -77,7 +85,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
 
         public Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Color.Gray * 0.5f, Color.LightGray * 0.5f, completionRatio) * 0.5f;
+            Color color = Color.Gray;
+            Color color2 = Color.LightGray;
+            if (Projectile.ai[1] == 1)
+            {
+                color = Color.MediumPurple;
+                color2 = Color.DarkViolet;
+            }
+            return Color.Lerp(color * 0.5f, color2 * 0.5f, completionRatio) * 0.5f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

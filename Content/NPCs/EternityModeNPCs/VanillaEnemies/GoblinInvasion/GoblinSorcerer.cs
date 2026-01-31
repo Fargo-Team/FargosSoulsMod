@@ -5,12 +5,15 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
+//copyright shipmans_agla 2026
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
 {
     public class GoblinSorcerer : Teleporters
@@ -25,24 +28,32 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public int npcTeleport = -1;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy) return true;
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
             int frame = 0;
-            if (npc.ai[0] > -100 && npc.ai[0] < 80) frame = 1;
             float rot = 0;
-            if (npc.localAI[0] > 0)
+            //arm up when charge orb
+            if (npc.localAI[0] > 10 * Goblins.SorcererSpeedModifier)
+            {
+                frame = 1;
+            }
+            //arm upper and rotate when orb throw
+            if (npc.localAI[0] > 0 && npc.localAI[0] <= (int)(10 * Goblins.SorcererSpeedModifier))
             {
                 frame = 2;
-                float x = 1 - (npc.localAI[0]) / 10;
+                float x = 1 - (npc.localAI[0]) / (10 * Goblins.SorcererSpeedModifier);
                 
                 rot = Utils.AngleLerp(0, MathHelper.ToRadians(15) * -npc.spriteDirection, -MathF.Pow(2 * x - 1, 2) + 1);
             }
+            //framing and rotating for picking up and throwing something
             if (npcTeleport >= 0)
             {
-                if (npc.ai[0] <= -140) frame = 1;
-                else if (npc.ai[0] <= 70) frame = 2;
-                if (npc.ai[0] > 40 && npc.ai[0] < 50)
+                
+                if (npc.ai[0] <= -140 * Goblins.SorcererSpeedModifier) frame = 1;
+                else if (npc.ai[0] <= 70 * Goblins.SorcererSpeedModifier) frame = 2;
+                if (npc.ai[0] > 40 * Goblins.SorcererSpeedModifier && npc.ai[0] < 50 * Goblins.SorcererSpeedModifier)
                 {
-                    float x = (npc.ai[0]-40) / 10;
+                    float x = (npc.ai[0]-40 * Goblins.SorcererSpeedModifier) / (10 * Goblins.SorcererSpeedModifier);
 
                     rot = Utils.AngleLerp(0, MathHelper.ToRadians(15) * -npc.spriteDirection, -MathF.Pow(2 * x - 1, 2) + 1);
                 }
@@ -53,8 +64,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 drawColor, npc.rotation + rot, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
         }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write7BitEncodedInt(npcTeleport);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            npcTeleport = binaryReader.Read7BitEncodedInt();
+        }
         public override bool SafePreAI(NPC npc)
         {
+            
             if (npc.collideY)
             {
                 npc.velocity.X *= 0.9f;
@@ -70,22 +90,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 Point targettilepos = target.Center.ToTileCoordinates();
                 Vector2 tile = Vector2.Zero;
                 npc.ai[0]++;
-                if (npc.ai[0] == 120)
+                //find a teleport spot
+                if (npc.ai[0] == (int)(120 * Goblins.SorcererSpeedModifier) && FargoSoulsUtil.HostCheck)
                 {
                     npcTeleport = -1;
                     npc.ai[0] = 0;
-                    if (/*Main.rand.NextBool(3)*/ true)
+                    // 1/6 teleport to an npc it can pick up
+                    if (Main.rand.NextBool(6))
                     {
                         int[] validNPCs = [ModContent.NPCType<GoblinFlag>(), ModContent.NPCType<GoblinBarrel>()];
                         for (int i = 0; i < Main.maxNPCs; i++)
                         {
                             NPC n = Main.npc[i];
-                            if (n.Alive() && validNPCs.Contains(n.type) /*&& Main.rand.NextBool()*/)
+                            if (n.Alive() && validNPCs.Contains(n.type))
                             {
                                 npcTeleport = n.whoAmI;
                                 npc.ai[2] = n.Bottom.X + n.width*0.5f*npc.spriteDirection;
                                 npc.ai[3] = n.Bottom.Y;
-                                npc.ai[0] = 120;
+                                npc.ai[0] = (int)(120 * Goblins.SorcererSpeedModifier);
                                 break;
                             }
                         }
@@ -94,73 +116,106 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         npc.ai[2] = tile.X*16;
                         npc.ai[3] = tile.Y*16;
-                        npc.ai[0] = 120;
+                        npc.ai[0] = (int)(120 * Goblins.SorcererSpeedModifier);
                     }
+                    npc.netUpdate = true;
                 }
-                if (npc.ai[0] == 125 && npc.ai[2] != 0 && npc.ai[3] != 0)
+                //tp
+                if (npc.ai[0] == (int)(125 * Goblins.SorcererSpeedModifier) && npc.ai[2] != 0 && npc.ai[3] != 0)
                 {
                     tpDust();
                     npc.Bottom = new Vector2(npc.ai[2], npc.ai[3]);
                     npc.ai[2] = 0;
                     npc.ai[3] = 0;
-                    npc.ai[0] = -200;
+                    npc.ai[0] = (int)(-200 * Goblins.SorcererSpeedModifier);
                     tpDust();
+                    npc.netUpdate = true;
                 }
+                //pick up npc
                 if (npcTeleport >= 0)
                 {
                     NPC n = Main.npc[npcTeleport];
                     if (!n.Alive())
                     {
                         npcTeleport = -1;
-                        npc.ai[0] = 60;
+                        npc.ai[0] = (int)(60 * Goblins.SorcererSpeedModifier);
                         return false;
                     }
-                    if (npc.ai[0] < -140)
+                    if (npc.ai[0] < -140 * Goblins.SorcererSpeedModifier)
                     {
-                        n.Center = Vector2.Lerp(n.Center, npc.Center - new Vector2(0, 30), 0.08f);
+                        if (n.type == ModContent.NPCType<GoblinFlag>())
+                        {
+                            n.ai[2] = 1;
+                            n.Bottom = Vector2.Lerp(n.Bottom, npc.Center, 0.08f);
+                            n.spriteDirection = npc.spriteDirection;
+                        }
+                        else 
+                            n.Center = Vector2.Lerp(n.Center, npc.Center - new Vector2(0, 30), 0.08f);
                         n.velocity = Vector2.Zero;
                     }
-                    if (npc.ai[0] == -150)
+                    //find spot to tp picked up npc to
+                    if (npc.ai[0] == -150 && FargoSoulsUtil.HostCheck)
                     {
                         if (npc.AI_AttemptToFindTeleportSpot(ref tile, targettilepos.X, targettilepos.Y))
                         {
                             npc.ai[2] = tile.X * 16;
                             npc.ai[3] = tile.Y * 16;
                         }
+                        npc.netUpdate = true;
                     }
-                    if (npc.ai[0] == -140)
+                    //tp itself and child
+                    if (npc.ai[0] == (int)(-140 * Goblins.SorcererSpeedModifier))
                     {
                         tpDust();
                         npc.Bottom = new Vector2(npc.ai[2], npc.ai[3]);
                         npc.ai[2] = 0;
                         npc.ai[3] = 0;
-                        n.Center = npc.Center - new Vector2(0, 30);
+                        if (n.type == ModContent.NPCType<GoblinFlag>())
+                            n.Bottom = npc.Center;
+                        else
+                            n.Center = npc.Center - new Vector2(0, 30);
                         tpDust();
-                    }if (npc.ai[0] > -140 && npc.ai[0] < -100)
+                        n.netUpdate = true;
+                        npc.netUpdate = true;
+                        
+                    }
+                    //stand still a moment
+                    if (npc.ai[0] > -140 * Goblins.SorcererSpeedModifier && npc.ai[0] < -100 * Goblins.SorcererSpeedModifier)
                     {
-                        n.Center = npc.Center - new Vector2(0, 30);
+                        if (n.type == ModContent.NPCType<GoblinFlag>())
+                            n.Bottom = npc.Center;
+                        else
+                            n.Center = npc.Center - new Vector2(0, 30);
                         n.velocity = Vector2.Zero;
                     }
-                    if (npc.ai[0] == -100)
+                    //throw child
+                    if (npc.ai[0] == (int)(-100 * Goblins.SorcererSpeedModifier))
                     {
-                        npc.ai[0] = 40;
+                        npc.ai[0] = (int)(40 * Goblins.SorcererSpeedModifier);
                         n.velocity = new Vector2(2 * -npc.direction, -2);
-                        
+                        if (n.type == ModContent.NPCType<GoblinFlag>())
+                            n.ai[2] = 1;
+                        n.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, npc.Center);
                     }
                 }
+                //shoot fireballs
                 else
                 {
-                    if (npc.ai[0] == -20)
+                    if (npc.ai[0] == (int)(-20 * Goblins.SorcererSpeedModifier))
                     {
+                        //used for visual
+                        npc.localAI[0] = (int)(70 * Goblins.SorcererSpeedModifier);
+
                         SoundEngine.PlaySound(SoundID.Item8, npc.Center);
-                        Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Top - new Vector2(0, 20), Vector2.Zero, ModContent.ProjectileType<ChaosBall>(), FargoSoulsUtil.ScaledProjectileDamage(20), 1, ai1: npc.whoAmI);
+                        if (FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Top - new Vector2(0, 20), Vector2.Zero, ModContent.ProjectileType<ChaosBall>(), FargoSoulsUtil.ScaledProjectileDamage((int)(25 * Goblins.SorcererBuffedModifier)), 1, ai1: npc.whoAmI);
                         npc.ai[1]++;
-                        npc.ai[0] = -100;
-                        if (npc.ai[1] >= 3)
+                        npc.ai[0] = (int)(-100 * Goblins.SorcererSpeedModifier);
+                        if (npc.ai[1] >= Goblins.SorcererProjCount)
                         {
                             npc.ai[1] = 0;
-                            npc.ai[0] = -20;
+                            npc.ai[0] = (int)(-20 * Goblins.SorcererSpeedModifier);
                         }
                     }
                 }

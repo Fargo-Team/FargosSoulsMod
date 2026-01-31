@@ -29,10 +29,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             return new NPCMatcher().MatchType(NPCID.GoblinPeon);
         }
         public bool spinning;
-        public override void OnFirstTick(NPC npc)
+        public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (spinning)
+            if (source is EntitySource_Parent parent && parent.Entity is NPC barrel && barrel.type == ModContent.NPCType<GoblinBarrel>())
             {
+                spinning = true;
                 npc.TargetClosest();
                 if (npc.HasValidTarget)
                 {
@@ -44,12 +45,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 npc.lifeMax /= 2;
                 npc.life = npc.lifeMax;
+                npc.netUpdate = true;
             }
+            else if (!NPC.AnyNPCs(ModContent.NPCType<GoblinFlag>()))
+            {
+                NPC.NewNPCDirect(npc.GetSource_FromAI(), npc.Center, ModContent.NPCType<GoblinFlag>(), ai0: npc.whoAmI);
+            }
+            base.OnSpawn(npc, source);
+        }
+        public override void OnFirstTick(NPC npc)
+        {
             
-            base.OnFirstTick(npc);
+
+                base.OnFirstTick(npc);
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy) return true;
             Asset<Texture2D> body = TextureAssets.Npc[npc.type];
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
@@ -73,8 +85,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     Gore.NewGoreDirect(npc.GetSource_FromAI(), npc.Bottom, new Vector2(2 * (Main.rand.NextBool() ? 1 : -1), 0), Main.rand.Next(11, 14));
                 }
                 Collision.HitTiles(npc.position, npc.velocity, npc.width, npc.height);
+                npc.netUpdate = true;
             }
-            return base.SafePreAI(npc);
+            if (!spinning)
+            {
+                FargoSoulsUtil.FighterAI(npc, Goblins.PeonSpeed, 8);
+            }
+            return false;
         }
     }
 }

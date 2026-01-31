@@ -12,6 +12,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -56,6 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                     Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size/2 - Main.screenPosition, null, color * (1 - i/5f), Projectile.oldRot[i], t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
                 }
             }
+            
             Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, t.Size()/2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
             return false;
         }
@@ -67,8 +69,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Projectile.width = 30;
                 Projectile.height = 30;
                 Projectile.tileCollide = false;
+                Projectile.netUpdate = true;
             }
-
             base.OnSpawn(source);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -121,33 +123,39 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                     Projectile.ai[0] = -1;
                 }
             }
+
             if (Projectile.ai[1] != 1)
             {
-                if (Projectile.ai[2] >= 3 && Projectile.ai[1] == 0)
+                if (Projectile.ai[2] >= Goblins.ThiefSwordDurability && Projectile.ai[1] == 0)
                 {
                     Projectile.Kill();
                 }
                 Projectile.timeLeft = 2;
                 if (Projectile.ai[0] == -1)
                 {
-                    
-                    Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.Length()*3);
+
+                    Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.Length() * 3);
                     Projectile.velocity.Y += 0.2f;
-                    if (Projectile.ai[1] == 0)
+                    if (Projectile.ai[1] == 0 && FargoSoulsUtil.HostCheck)
                     {
-                        
+
                         for (int i = 0; i < Main.npc.Length; i++)
                         {
                             NPC n = Main.npc[i];
                             if (n.Alive() && n.type == NPCID.GoblinThief && n.Distance(Projectile.Center) < 400 && n.GetGlobalNPC<GoblinThief>().HeldWeapon == -1 && n.GetGlobalNPC<GoblinThief>().PossibleWeapon == -1)
                             {
-                                
+
                                 n.GetGlobalNPC<GoblinThief>().PossibleWeapon = Projectile.whoAmI;
+                                n.netUpdate = true;
                                 break;
                             }
                         }
                     }
                 }
+            }
+            if (Main.invasionType != InvasionID.GoblinArmy)
+            {
+                Projectile.Kill();
             }
             base.AI();
         }

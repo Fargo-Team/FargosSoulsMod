@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -6,15 +7,18 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
 {
@@ -29,8 +33,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         int attackTimer = -180;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Asset<Texture2D> body = ModContent.Request<Texture2D>("FargowiltasSouls/Content/NPCs/EternityModeNPCs/VanillaEnemies/GoblinInvasion/GoblinArmless");
-            Asset<Texture2D> arm = ModContent.Request<Texture2D>("FargowiltasSouls/Content/NPCs/EternityModeNPCs/VanillaEnemies/GoblinInvasion/GoblinArm");
+            if (npc.IsABestiaryIconDummy) return true;
+            Asset<Texture2D> body = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArmless"));
+            Asset<Texture2D> arm = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm"));
             Asset<Texture2D> sword = TextureAssets.Gore[410];
             Main.instance.LoadGore(410);
 
@@ -66,29 +71,59 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: -1);
             base.OnKill(npc);
         }
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            if (!NPC.AnyNPCs(ModContent.NPCType<GoblinBarrel>()) && Main.rand.NextBool(3))
+            {
+                NPC.NewNPCDirect(npc.GetSource_FromAI(), npc.Center, ModContent.NPCType<GoblinBarrel>());
+            }
+            base.OnSpawn(npc, source);
+        }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write7BitEncodedInt(attackTimer);
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            attackTimer = binaryReader.Read7BitEncodedInt();
+        }
         public override bool SafePreAI(NPC npc)
         {
+            int windupTime = 40;
+            bool incremented = false;
             if (npc.HasValidTarget)
             {
                 Player target = Main.player[npc.target];
-                if (npc.Distance(target.Center) < 400 || attackTimer > -20)
+                if (npc.Distance(target.Center) < 400 || attackTimer > -windupTime)
                 {
+                    incremented = true;
                     attackTimer++;
                 }
             }
+            
             //dont stop in the middle of animation
-            else if (attackTimer > -20)
+            if (attackTimer > -windupTime && !incremented)
             {
                 attackTimer++;
             }
+            //windup
+            if (attackTimer > -windupTime && attackTimer < 0)
+            {
+                float x = (attackTimer + 40) / 40f;
+                armRotation = Utils.AngleLerp(MathHelper.ToRadians(-40), MathHelper.ToRadians(-160), x);
+                //swordRotation = MathHelper.ToRadians(130);
+            }
+            //swing down
             if (attackTimer > 0 && attackTimer < 30)
             {
+                
                 float x = attackTimer / 30f;
                 armRotation = Utils.AngleLerp(MathHelper.ToRadians(-160), MathHelper.ToRadians(-20), 1 - MathF.Pow(1 - x, 3));
                 swordRotation = MathHelper.ToRadians(130);
 
 
             }
+            //swing up
             if (attackTimer > 30 && attackTimer < 60)
             {
                 float x = (attackTimer-30) / 30f;
@@ -96,33 +131,48 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 swordRotation = MathHelper.ToRadians(-230);
                 
             }
+            //dash
             if (attackTimer == 0 || attackTimer == 30)
             {
                 if (npc.HasValidTarget)
                 {
                     npc.spriteDirection = npc.Center.X > Main.player[npc.target].Center.X ? -1 : 1;
                 }
-                npc.velocity.X = npc.spriteDirection * 14;
+                float speed = Goblins.WarriorDashSpeed;
+                if (npc.TryGetGlobalNPC(out Goblins goblin))
+                {
+                    if (goblin.BuffedTime > 0) speed = Goblins.WarriorDashSpeedBuffed;
+                }
+                npc.knockBackResist = 0;
+                npc.velocity.X = npc.spriteDirection * speed;
                 SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, npc.Center);
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: npc.whoAmI, ai1: 1);
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: npc.whoAmI, ai1: 1);
+                npc.netUpdate = true;
             }
+            //reset
             if (attackTimer == 60)
             {
-                armRotation = MathHelper.ToRadians(-20);
+                npc.knockBackResist = ContentSamples.NpcsByNetId[npc.type].knockBackResist / 10;
+                armRotation = MathHelper.ToRadians(-windupTime);
                 swordRotation = MathHelper.ToRadians(60);
                 attackTimer = -180;
+                npc.netUpdate = true;
             }
-            if (attackTimer > -20) {
+            //slow down
+            if (attackTimer > -windupTime) {
                 npc.velocity.X *= 0.95f;
                 FargoSoulsUtil.FighterAI(npc, Math.Abs(npc.velocity.X), 0, 0.07f);
-            }else
-                FargoSoulsUtil.FighterAI(npc, 4, 10, 0.2f);
-            if (attackTimer > -20)
+            }else //walk normal
+                FargoSoulsUtil.FighterAI(npc, Goblins.WarriorSpeed, 10, 0.2f);
+            //set direction
+            if (attackTimer > -windupTime)
             {
                 npc.spriteDirection = npc.velocity.X > 0 ? 1 : -1;
                 npc.direction = npc.spriteDirection;
             }
-            if (attackTimer % 3 == 0)
+            //kick barrels
+            if (attackTimer < -windupTime)
             {
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
@@ -132,6 +182,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         n.velocity = new Vector2(6 * npc.direction, -10);
                         npc.velocity = new Vector2(2 * -npc.direction, -2);
                         SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4], Volume = 0.2f }, npc.Center);
+                        n.netUpdate = true;
                     }
                 }
             }

@@ -102,13 +102,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         for (int i = 0; i < Main.maxNPCs; i++)
                         {
                             NPC n = Main.npc[i];
-                            if (n.Alive() && validNPCs.Contains(n.type))
+                            if (n.Alive())
                             {
-                                npcTeleport = n.whoAmI;
-                                npc.ai[2] = n.Bottom.X + n.width*0.5f*npc.spriteDirection;
-                                npc.ai[3] = n.Bottom.Y;
-                                npc.ai[0] = (int)(120 * Goblins.SorcererSpeedModifier);
-                                break;
+                                bool validNPC = false;
+                                for (int j = 0; j < validNPCs.Length; j++)
+                                {
+                                    if (validNPCs[j] == n.type)
+                                    {
+                                        validNPC = true;
+                                        break;
+                                    }
+                                }
+                                if (validNPC)
+                                {
+                                    npcTeleport = n.whoAmI;
+                                    npc.ai[2] = n.Bottom.X + n.width * 0.5f * npc.spriteDirection;
+                                    npc.ai[3] = n.Bottom.Y;
+                                    npc.ai[0] = (int)(120 * Goblins.SorcererSpeedModifier);
+                                    break;
+                                }
                             }
                         }
                     }

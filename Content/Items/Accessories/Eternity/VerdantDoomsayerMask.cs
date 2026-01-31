@@ -22,11 +22,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DiveEffect>(),
              AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -65,7 +60,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<ReverseManaFlowBuff>()] = true;
             player.buffImmune[ModContent.BuffType<AntisocialBuff>()] = true;
-            fargoPlayer.MoonChalice = true;
             //player.AddEffect<CultistMinionEffect>(Item);
 
         }

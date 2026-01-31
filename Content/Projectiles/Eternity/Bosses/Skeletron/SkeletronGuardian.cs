@@ -105,15 +105,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             }
             else //weak homing
             {
-                if (++Projectile.localAI[0] < 45)
-                    Projectile.velocity *= 1.08f;
+                if (++Projectile.localAI[0] < 52)
+                    Projectile.velocity *= 1.07f;
 
                 if (Projectile.localAI[0] < 65)
                 {
                     float rotation = Projectile.velocity.ToRotation();
                     Vector2 vel = Main.player[(int)Projectile.ai[1]].Center - Projectile.Center;
                     float targetAngle = vel.ToRotation();
-                    Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.065f));
+                    Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.055f));
                 }
             }
 
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 
         public override bool PreDraw(ref Color lightColor)

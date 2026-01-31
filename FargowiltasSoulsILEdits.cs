@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -74,6 +75,13 @@ namespace FargowiltasSouls
                 velocity = FargoSoulsUtil.PredictiveAim(startingPosition, targetPosition, targetVelocity, velocity.Length());
             }
             return velocity;
+        }
+        public static int NerfNebulaArmorCD(int CD, Projectile projectile)
+        {
+            if (CD != 30 || !projectile.owner.IsWithinBounds(Main.maxProjectiles) || !EmodeItemBalance.HasEmodeChange(Main.player[projectile.owner], ItemID.NebulaHelmet).AsSpan().Contains("NebulaSet"))
+                return CD;
+            
+            return CD * 4;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils_Souls
@@ -319,6 +327,14 @@ namespace FargowiltasSouls
         public static void Projectile_Damage_IL(ILContext context)
         {
             ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStfld<Player>("nebulaCD")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchLdfld<Player>('nebulaCD')");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(NerfNebulaArmorCD);
             if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Projectile>("arrow"))) // Go directly after the Projectile.arrow check
             {
                 FargowiltasSouls.Instance.Logger.Warn("Phantasm Arrow Rain fix failure on MatchLdfld<Projectile>('arrow')");

@@ -1,5 +1,6 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles.JungleMimic;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -67,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 {
                     if (player.GetCooldown<LeafStormEffect>() <= 0 && FargoSoulsUtil.HostCheck)
                     {
-                        int cd = modPlayer.PearlwoodCritDuration > 0 ? 4 : 16;
+                        int cd = player.GetCooldown<PearlwoodEffect>() > 0 ? 4 : 16;
                         player.SetCooldown<LeafStormEffect>(cd);
                         Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 26f;
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.26f);

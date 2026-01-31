@@ -18,8 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(7, 5));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
         }
 
         public override void SetDefaults()
@@ -42,8 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.moveSpeed += 0.1f;
             fargoPlayer.RottingHeartItem = Item;
             player.AddEffect<RottingHeartEaters>(Item);
-            if (fargoPlayer.RottingHeartCD > 0)
-                fargoPlayer.RottingHeartCD--;
+            player.IncrementCooldownTowards<RottingHeartEaters>(-1, 0);
 
             //gutted effect
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;

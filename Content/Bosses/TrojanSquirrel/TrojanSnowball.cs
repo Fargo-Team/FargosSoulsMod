@@ -91,9 +91,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Projectile.velocity.Y -= 0.12f;
             }
 
+            if (Projectile.wet)
+                Projectile.ai[0] = 50;
+
             if (++Projectile.ai[0] >= 50)
             {
-                Projectile.Opacity = MathHelper.Lerp(1, 0, ++Projectile.ai[1] * 0.03f);
+                Projectile.ai[1] += Projectile.wet ? 2 : 1;
+                Projectile.Opacity = MathHelper.Lerp(1, 0, Projectile.ai[1] * 0.03f);
                 if (Projectile.Opacity <= 0)
                 {
                     Projectile.Kill();
@@ -115,8 +119,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            float y = 1;
-            float x = 1;
+            float y = Projectile.scale;
+            float x = Projectile.scale;
             SpriteEffects effects = SpriteEffects.None;
             if (Projectile.ai[0] >= 50)
             {

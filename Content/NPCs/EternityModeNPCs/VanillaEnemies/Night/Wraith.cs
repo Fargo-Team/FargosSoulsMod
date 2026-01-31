@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         public override void AI(NPC npc)
         {
             base.AI(npc);
-            foreach (var x in Main.projectile.Where(x => x.friendly && !x.hostile && x.Alive() && x.damage > 0 && x.FargoSouls().DeletionImmuneRank == 0 && !x.FargoSouls().IsOnHitSource && !x.FargoSouls().IsAHeldProj))
+            foreach (var x in Main.projectile.Where(x => x.friendly && !x.hostile && x.Alive() && FargoSoulsUtil.CanDeleteProjectile(x) && !x.FargoSouls().IsOnHitSource && !x.FargoSouls().IsAHeldProj))
             {
                 if (Vector2.Distance(x.Center, npc.Center) <= 16 * 10 && x.velocity != Vector2.Zero)
                 {

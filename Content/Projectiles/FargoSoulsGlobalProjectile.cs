@@ -268,6 +268,52 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.aiStyle == ProjAIStyleID.Spear || projectile.aiStyle == ProjAIStyleID.ShortSword)
                 projectile.velocity *= scale;
         }
+
+        public static void FlaskLikeVisuals(Player player, Vector2 position, int width, int height, Vector2 velocity)
+        {
+            //since we want these to work on all weapons they cant be under normal flask methods i think
+            if (player.FargoSouls().Hexed && Main.rand.NextBool(3))
+            {
+                Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.HealingPlus, newColor: c, Alpha: 200);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
+            }
+
+            if (player.HasEffectEnchant<LeadEffect>() && Main.rand.NextBool(8))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.Lead, Alpha: 150);
+                d.noGravity = true;
+                d.fadeIn = 1.2f;
+                d.velocity *= 0.25f;
+            }
+
+            if (player.HasEffectEnchant<OrichalcumEffect>() && Main.rand.NextBool(4))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.PinkTorch, Alpha: 200);
+                d.velocity.Y -= 1f;
+                d.noGravity = true;
+            }
+
+            if (player.HasEffectEnchant<GoldEffect>() && Main.rand.NextBool(4))
+            {
+                //this is just vanilla gold flask
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.Enchanted_Gold, Alpha: 100, Scale: 1.1f);
+                d.noGravity = true;
+                d.velocity /= 2;
+            }
+
+            if (player.HasEffect<IvyVenomEffect>() && Main.rand.NextBool(4))
+            {
+                Dust d = Dust.NewDustDirect(position, width, height, DustID.DryadsWard, Alpha: 200);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+                d.fadeIn = 0.5f;
+                d.scale = 0.2f;
+            }
+        }
+
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
             if (WorldGen.generatingWorld)
@@ -339,7 +385,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (player.HasEffect<NebulaEffect>() && projectile.type != ModContent.ProjectileType<NebulaShot>())
             {
-                if (modPlayer.NebulaEnchCD <= 0)
+                if (player.GetCooldown<NebulaEffect>() <= 0)
                 {
                     if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                         && projectile != null && projectile.FargoSouls().ItemSource
@@ -354,7 +400,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         Projectile.NewProjectile(player.GetSource_FromThis(), projectile.Center, projectile.velocity, ModContent.ProjectileType<NebulaShot>(), damage, 1f, player.whoAmI, 0);
                         projectile.active = false;
-                        modPlayer.NebulaEnchCD = 3 * 60;
+                        player.SetCooldown<NebulaEffect>(3 * 60);
                     }
                 }
             }
@@ -469,7 +515,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (modPlayer.NinjaCounter >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
                 || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
@@ -488,7 +534,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 if (modPlayer.NinjaDecrementCD <= 0)
                 {
-                    modPlayer.NinjaCounter--;
+                    player.IncrementCooldownTowards<NinjaEffect>(-1, 0);
                     modPlayer.NinjaDecrementCD = FargoSoulsPlayer.NinjaDecrementMaxCD;
                 }
             }
@@ -508,7 +554,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.aiStyle == ProjAIStyleID.NightsEdge)
                 projectile.ownerHitCheckDistance *= projectile.scale;
 
-            if (player.HasEffect<ApprenticeSupport>() && !(modPlayer.ApprenticeItemCD > 0)) // only run when the Apprentice Shoot method runs
+            if (player.HasEffect<ApprenticeSupport>() && !(player.GetCooldown<ApprenticeSupport>() > 0)) // only run when the Apprentice Shoot method runs
             {
                 // crosscheck the projectile's source item to see if it matches the Apprentice Support weapon that spawned it
                 if (source is EntitySource_ItemUse_WithAmmo parent4 && parent4.Item is Item sItem && FargoSoulsPlayer.ApprenticeSupportItem is not null && sItem == FargoSoulsPlayer.ApprenticeSupportItem)
@@ -1035,6 +1081,14 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
+                case ProjAIStyleID.Bobber:
+                    if (Main.player[projectile.owner].FargoSouls().FishSoul2 && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
+                    {
+                        Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
+                        FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
+                        return false;
+                    }
+                    break;
             }
             return base.PreDraw(projectile, ref lightColor);
         }
@@ -1215,6 +1269,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
 
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
+            {
+                FlaskLikeVisuals(Main.player[projectile.owner], projectile.position, projectile.width, projectile.height, projectile.velocity);
+            }
+
             if (ChilledProj)
             {
                 int dustId = Dust.NewDust(projectile.position, projectile.width, projectile.height, DustID.Snow, projectile.velocity.X, projectile.velocity.Y, 100, default, 1f);
@@ -1282,6 +1342,14 @@ namespace FargowiltasSouls.Content.Projectiles
             }
         }
 
+        public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
+        {
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.DamageType != DamageClass.Default)
+            {
+                FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
+            }
+        }
+
         public override void PostAI(Projectile projectile)
         {
             HasRanPostAI = true;
@@ -1344,7 +1412,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             if (fargoPlayer.NekomiSet)
                                 NekomiHood.OnGraze(fargoPlayer, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
-                                SparklingAdoration.OnGraze(fargoPlayer, projectile.damage * 4);
+                                SparklingAdoration.OnGraze(player, fargoPlayer, projectile.damage * 4);
                         }
                     }
                 }
@@ -1537,7 +1605,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 target.immune[projectile.owner] = tempIframe;
             }
 
-            if (player.FargoSouls().PearlwoodCritDuration > 0 && hit.Crit)
+            if (player.GetCooldown<PearlwoodEffect>() > 0 && hit.Crit)
             {
                 //this needs to be done post crit 
                 int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;

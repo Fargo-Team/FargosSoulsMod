@@ -6,10 +6,11 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Shield)]
+    [AutoloadEquip(EquipType.Front)]
     public class ColossusSoul : BaseSoul
     {
 
@@ -24,7 +25,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetDefaults();
 
             Item.defense = 10;
-            Item.shieldSlot = 4;
         }
         public static readonly Color ItemColor = new(252, 59, 0);
         protected override Color? nameColor => ItemColor;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.CharmofMyths)
             .AddIngredient(ItemID.ShinyStone)
             .AddIngredient(ItemID.HandWarmer)
-            .AddTile<CrucibleCosmosSheet>()
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

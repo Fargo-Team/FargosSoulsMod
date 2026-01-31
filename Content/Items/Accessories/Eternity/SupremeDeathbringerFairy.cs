@@ -17,10 +17,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SupremeDashEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -71,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 //player.GetArmorPenetration(DamageClass.Generic) += 5;
 
             //necromantic brew
-            player.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
+            player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
             player.AddEffect<NecroBrewSpin>(Item);
             //player.AddEffect<SkeleMinionEffect>(Item);

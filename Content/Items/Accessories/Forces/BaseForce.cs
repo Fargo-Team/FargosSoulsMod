@@ -20,8 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemNoGravity[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.ItemNoGravity[Type] = true;            
         }
 
         public override void SetDefaults()

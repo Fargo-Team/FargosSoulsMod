@@ -62,7 +62,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     BuffID.Chilled,
                     BuffID.OnFire,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<LightningRodBuff>()
             ]);
@@ -309,8 +308,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }*/
 
                 //because this breaks the background???
-                if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
-                    CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);
+                /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
+                    CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);*/
 
                 if (!SkyManager.Instance["FargowiltasSouls:AbomBoss"].IsActive())
                     SkyManager.Instance.Activate("FargowiltasSouls:AbomBoss");
@@ -1812,7 +1811,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             npcLoot.Add(emodeRule);
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

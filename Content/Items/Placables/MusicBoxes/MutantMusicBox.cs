@@ -11,9 +11,7 @@ namespace FargowiltasSouls.Content.Items.Placables.MusicBoxes
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/MusicBoxes", Name);
         public override void SetStaticDefaults()
-        {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {           
 
             if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
             {

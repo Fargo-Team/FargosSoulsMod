@@ -13,10 +13,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class TheBigSting : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -63,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient(ModContent.ItemType<EnergizerBee>())
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

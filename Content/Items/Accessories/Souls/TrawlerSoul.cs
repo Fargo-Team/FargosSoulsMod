@@ -1,3 +1,4 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -9,6 +10,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
+    [AutoloadEquip(EquipType.Waist)]   
+    
     public class TrawlerSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -127,7 +130,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.GoldenFishingRod)
             //.AddIngredient(ItemID.GoldenCarp)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

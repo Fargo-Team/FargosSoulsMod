@@ -1,7 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,33 +13,34 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 {
     public class HostileHealingHeart : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
+        public override string Texture => FargoSoulsUtil.EmptyTexture;//FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Hostile Healing Heart");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.CanDistortWater[Type] = false;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 12;
-            Projectile.height = 12;
+            Projectile.width = 6;
+            Projectile.height = 6;
             Projectile.timeLeft = 600;
             Projectile.hostile = true;
             Projectile.tileCollide = false;
             Projectile.aiStyle = -1;
-            Projectile.extraUpdates = 1;
+            Projectile.extraUpdates = 2;
+            Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
 
-        public override bool? CanDamage()
-        {
-            return false;
-        }
+        public override bool? CanDamage() => false;
 
         public override void AI()
         {
+            int dusttype = DustID.VampireHeal;
+            Color color = Color.Red;
+
             if (--Projectile.ai[1] < 0)
             {
                 NPC n = FargoSoulsUtil.NPCExists(Projectile.ai[0]);
@@ -51,10 +56,21 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            n.life += Projectile.damage;
-                            n.HealEffect(Projectile.damage);
+                            int heal = (int)MathHelper.Max(Projectile.damage, 1);
+                            n.life += heal;
+                            n.HealEffect(heal);
                             if (n.life > n.lifeMax)
                                 n.life = n.lifeMax;
+                            if (!Main.dedServ)
+                                SoundEngine.PlaySound(SoundID.DD2_DarkMageHealImpact with {MaxInstances = 5}, Projectile.Center);
+
+                            for (int i = 0; i < 3; i++)
+                            {
+                                Particle p = new HeartParticle(n.Center + n.velocity, Main.rand.NextVector2Circular(10, 10), color, 2f, 30, true, color);
+                                p.Rotation += MathHelper.PiOver2;
+                                p.Spawn();
+                            }
+
                             Projectile.Kill();
                         }
                     }
@@ -63,6 +79,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 {
                     Projectile.Kill();
                 }
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, dusttype, Alpha: 100, Scale: 1.1f);
+                d.noGravity = true;
+                d.velocity *= 0f;
+                d.position -= Projectile.velocity / 3 * i;
             }
 
             for (int i = 0; i < 3; i++) //make up for real spectre bolt having 3 extraUpdates
@@ -76,12 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 15; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 4f;
-            }
+
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -89,7 +108,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             return new Color(255, lightColor.G, lightColor.B, lightColor.A) * Projectile.Opacity;
         }
 
-        public override bool PreDraw(ref Color lightColor)
+        /*public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
@@ -111,6 +130,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
-        }
+        }*/
     }
 }

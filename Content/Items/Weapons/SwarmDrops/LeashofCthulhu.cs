@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using Terraria;
@@ -12,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {           
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerEye"))
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

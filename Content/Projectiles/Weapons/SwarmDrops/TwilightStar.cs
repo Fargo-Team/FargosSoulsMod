@@ -36,6 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -93,13 +94,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         Movement(Main.MouseWorld);
                         Projectile.netUpdate = true;
+
+                        //sound when all stars are charged up
+                        if (timer == 28 && Main.projectile.Where(p => p.active && p.type == Type && p.ai[1] < 4 && p.owner == player.whoAmI).Count() == 9)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.5f }, Projectile.Center);
+                        }
                     }
                     break;
                 case 2: // prep to fire
                     if (timer > 3) // let unformed stars despawn
                     {
-                        // scale projectile count with star number
-                        ai0 = 2 * Main.projectile.Where(p => p.active && p.type == Type && p.ai[1] < 4).Count();
+                        ai0 = 6; // amount of stars to fire
 
                         timer = 0;
                         state = 3;
@@ -146,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         if (ai0 >= 0)
                         {
                             FargoSoulsUtil.DustRing(Projectile.Center, 20, DustID.HallowSpray, 3f);
-                            SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { Pitch = -0.5f, Volume = 3f, Variants = [0] }, Projectile.Center);
+                            SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { Pitch = -0.5f, Volume = 3f, Variants = [0], MaxInstances = 3 }, Projectile.Center);
                         }
 
                         if (timer > 30)
@@ -224,8 +230,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.spriteDirection = Projectile.velocity.X > 0 ? -1 : 1;
             Projectile.netUpdate = true;
         }
-
-        public override bool? CanHitNPC(NPC target) => state >= 4;
+        public override bool? CanDamage() => state >= 4;
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -253,12 +258,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
             }
 
-            SoundEngine.PlaySound(SoundID.NPCDeath7 with { Pitch = -0.2f }, Projectile.Center);
-            for (int i = 0; i < 20; i++)
+            if (timer > 5)
             {
-                new SmallSparkle(Projectile.Center, Main.rand.NextFloat(2, 5) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), tColor, Main.rand.NextFloat(0.2f, 0.6f), 24).Spawn();
+                SoundEngine.PlaySound(SoundID.NPCDeath7 with { Pitch = -0.2f }, Projectile.Center);
+                for (int i = 0; i < 20; i++)
+                {
+                    new SmallSparkle(Projectile.Center, Main.rand.NextFloat(2, 5) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), tColor, Main.rand.NextFloat(0.2f, 0.6f), 24).Spawn();
+                }
             }
         }
+
+        public override Color? GetAlpha(Color lightColor) => base.GetAlpha(Color.White);
 
         public override bool PreDraw(ref Color lightColor)
         {

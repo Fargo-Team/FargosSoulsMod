@@ -10,6 +10,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public override void Update(Player player, ref int buffIndex)
         {
             player.GetDamage(DamageClass.Generic) += 0.25f;
+            player.FargoSouls().BloodDrinker = true;
         }
 
         public override void Update(NPC npc, ref int buffIndex)

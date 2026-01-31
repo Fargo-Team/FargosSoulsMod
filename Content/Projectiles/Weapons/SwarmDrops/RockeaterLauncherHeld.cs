@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void SetDefaults()
         {
             Projectile.width = 102;
-            Projectile.height = 62;
+            Projectile.height = 56;
             Projectile.alpha = 0;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
@@ -32,6 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.hide = true;
             Projectile.ignoreWater = true;
+
+            Projectile.ContinuouslyUpdateDamageStats = true;
         }
         public float ShootTimer;
         public override bool? CanDamage() => false;
@@ -124,13 +126,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Player player = Main.player[Projectile.owner];
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D glowTexture = FargoAssets.GetTexture2D("Content/Items/Weapons/SwarmDrops", "EaterLauncher_glow").Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition + Vector2.UnitY * player.gfxOffY;
             float rot = Projectile.rotation + MathHelper.Pi;
             int direction = Main.player[Projectile.owner].direction;
             Rectangle frame = new(0, 0, texture.Width, texture.Height);
             SpriteEffects flip = direction == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             if (player.channel)
-                Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(12, player.direction > 0 ? 48 : 12), Projectile.scale, flip);
+            {
+                Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
+                Main.EntitySpriteDraw(glowTexture, drawPos, null, Color.White, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
+            }      
             return false;
         }
     }

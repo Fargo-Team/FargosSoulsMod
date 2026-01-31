@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         public static readonly SoundStyle PowerShotSound = new("FargowiltasSouls/Assets/Sounds/Weapons/Rustrifle_Powershot");
-        public override void SetStaticDefaults()
-        {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -63,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 type = ShotType;
                 damage *= 2;
-                damage = (int)(damage * (1 + player.ActualClassCrit(DamageClass.Ranged) / 100));
+                damage = (int)(damage * (1 + (player.ActualClassCrit(DamageClass.Ranged) + Item.crit) / 100));
             }
         }
         public override void ModifyWeaponCrit(Player player, ref float crit)

@@ -109,8 +109,8 @@ namespace FargowiltasSouls
 
             List<int> sacrificePreHM = [
                 // squrl
-                ItemType<TreeSword>(), 1,
-                ItemType<MountedAcornGun>(), 1,
+                ItemType<TreeChainsaw>(), 1,
+                ItemType<AcornCannon>(), 1,
                 ItemType<SnowballStaff>(), 1,
                 ItemType<KamikazeSquirrelStaff>(), 1,
 

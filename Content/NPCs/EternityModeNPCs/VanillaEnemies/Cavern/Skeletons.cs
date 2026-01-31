@@ -1,42 +1,68 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
     public class Skeletons : EModeNPCBehaviour
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            NPCID.Skeleton,
+        public static int[] MeleeSkeletons = [
+        NPCID.Skeleton,
             NPCID.HeadacheSkeleton,
             NPCID.MisassembledSkeleton,
             NPCID.PantlessSkeleton,
             NPCID.SkeletonTopHat,
             NPCID.SkeletonAstonaut,
             NPCID.SkeletonAlien,
-            NPCID.BoneThrowingSkeleton,
+            ];
+        public static int[] RangedSkeletons = [
+                        NPCID.BoneThrowingSkeleton,
             NPCID.BoneThrowingSkeleton2,
             NPCID.BoneThrowingSkeleton3,
-            NPCID.BoneThrowingSkeleton4
-        );
+            NPCID.BoneThrowingSkeleton
+            ];
+        public static int[] AllSkeletons = [.. MeleeSkeletons, .. RangedSkeletons];
+        public int AttackTimer;
+        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(AllSkeletons);
+        public int HeldProjectile = -1;
+        public override void SetDefaults(NPC npc)
+        {
+            bool skeletong = false;
+            for (int i = 0; i < MeleeSkeletons.Length; i++)
+            {
+                if (MeleeSkeletons[i] == npc.type)
+                {
+                    skeletong = true;
+                    break;
+                }
+            }
 
+            if (skeletong)
+            {
+                npc.lifeMax = (int)(npc.lifeMax * 1.35f);
+                npc.knockBackResist *= 0.6f;
+            }
+
+        }
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
 
-            switch (npc.type)
+            if (FargoSoulsUtil.HostCheck && HeldProjectile == -1)
             {
-                case NPCID.Skeleton: if (Main.rand.NextBool(5)) npc.Transform(NPCID.BoneThrowingSkeleton); break;
-                case NPCID.HeadacheSkeleton: if (Main.rand.NextBool(5)) npc.Transform(NPCID.BoneThrowingSkeleton2); break;
-                case NPCID.MisassembledSkeleton: if (Main.rand.NextBool(5)) npc.Transform(NPCID.BoneThrowingSkeleton3); break;
-                case NPCID.PantlessSkeleton: if (Main.rand.NextBool(5)) npc.Transform(NPCID.BoneThrowingSkeleton4); break;
-                default: break;
+                HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BoneSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
             }
         }
-
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+        {
+            return false;
+        }
         public override bool CheckDead(NPC npc)
         {
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
@@ -52,20 +78,68 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
-
-            if (FargoSoulsUtil.HostCheck)
+        }
+        public static int TelegraphTime => 40;
+        public static int AttackTime => 18;
+        public static int EndlagTime => 20;
+        public override bool SafePreAI(NPC npc)
+        {
+            npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
+            if (AttackTimer < 0) // cd
+                AttackTimer++;
+            if (AttackTimer == 0 && npc.HasPlayerTarget && Main.player[npc.target] is Player targetable && targetable.Alive())
             {
-                for (int i = 0; i < 10; i++)
+                Vector2 dif = targetable.Center - npc.Center;
+                if (Math.Abs(dif.Y) < npc.height * 1.75f && Math.Sign(dif.X) == npc.direction && Math.Abs(dif.X) < 200) // target
                 {
-                    Vector2 speed = new(Main.rand.Next(-50, 51), Main.rand.Next(-100, 1));
-                    speed.Normalize();
-                    speed *= Main.rand.NextFloat(3f, 6f);
-                    speed.Y -= Math.Abs(speed.X) * 0.2f;
-                    speed.Y -= 3f;
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ProjectileID.SkeletonBone, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                    AttackTimer = 1;
+                    npc.netUpdate = true;
+                    NetSync(npc);
                 }
             }
+            if (AttackTimer > 0)
+            {
+                if (!npc.HasPlayerTarget)
+                {
+                    AttackTimer = 0;
+                    npc.netUpdate = true;
+                    NetSync(npc);
+                }
+                else if (Main.player[npc.target] is Player player && player.Alive())
+                {
+                    npc.knockBackResist = 0.15f;
+                    npc.velocity.X *= 0.98f;
+
+                    AttackTimer++;
+
+                    if (AttackTimer < TelegraphTime)
+                    {
+                        npc.velocity.X *= 0.96f;
+                    }
+                    else if (AttackTimer == TelegraphTime + 3) // jump forward
+                    {
+                        npc.velocity = new(npc.direction * 5.75f, -4);
+                        SoundEngine.PlaySound(SoundID.Item1, npc.Center);
+                    }
+                    else if (AttackTimer < TelegraphTime + AttackTime) // attacking
+                    {
+
+                    }
+                    else if (AttackTimer < TelegraphTime + AttackTime + EndlagTime) // endlag
+                    {
+
+                    }
+                    else
+                    {
+                        AttackTimer = -90;
+                        npc.netUpdate = true;
+                        NetSync(npc);
+                    }
+
+                    return false;
+                }
+            }
+            return base.SafePreAI(npc);
         }
     }
 }

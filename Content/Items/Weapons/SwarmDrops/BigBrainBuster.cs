@@ -1,3 +1,4 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -13,10 +14,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-            ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 1;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        {            
+            ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 1;           
         }
 
         public override void SetDefaults()
@@ -78,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerBrain"))
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

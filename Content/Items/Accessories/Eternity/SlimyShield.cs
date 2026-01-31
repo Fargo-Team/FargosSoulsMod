@@ -14,10 +14,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -62,6 +58,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<SlimyShield>();
         public override bool ExtraAttackEffect => true;
         public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 8);
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<SlimyShieldEffect>(-1, 0);
+        }
     }
     public class PlatformFallthroughEffect : AccessoryEffect
     {
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (player.holdDownCardinalTimer[0] > 0 && modPlayer.FallthroughCD <= 0 || modPlayer.FallthroughCD > 8)
+            if (player.holdDownCardinalTimer[0] > 0 && player.GetCooldown<PlatformFallthroughEffect>() <= 0 || player.GetCooldown<PlatformFallthroughEffect>() > 8)
             {
                 if (modPlayer.FallthroughTimer < 2)
                     modPlayer.FallthroughTimer = 2;
@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     if (player.velocity.Y >= 0 && (IsPlatform(thisTile.TileType) || IsPlatform(bottomTile.TileType)))
                     {
                         //player.position.Y += 2;
-                        modPlayer.FallthroughCD = 8;
+                        player.SetCooldown<PlatformFallthroughEffect>(8);
                     }
                 }
 

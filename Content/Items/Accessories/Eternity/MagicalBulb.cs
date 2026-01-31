@@ -20,10 +20,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<BulbKeyEffect>()];
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -43,7 +39,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             player.buffImmune[BuffID.Venom] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
-            player.FargoSouls().MagicalBulb = true;
             player.AddEffect<BulbKeyEffect>(item);
             player.AddEffect<BulbRegenEffect>(item);
         }

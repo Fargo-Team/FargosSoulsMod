@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Relics;
 using FargowiltasSouls.Content.Items.Placables.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
@@ -47,7 +48,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                ModContent.BuffType<LethargicBuff>()
             ]);
         }
 
@@ -1383,7 +1383,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.LesserHealingPotion;
         }
@@ -1418,7 +1418,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<TrojanMask>(), 7));
 
-            rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TreeSword>(), ModContent.ItemType<MountedAcornGun>(), ModContent.ItemType<SnowballStaff>(), ModContent.ItemType<KamikazeSquirrelStaff>()));
+            rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TreeChainsaw>(), ModContent.ItemType<AcornCannon>(), ModContent.ItemType<SnowballStaff>(), ModContent.ItemType<KamikazeSquirrelStaff>()));
             rule.OnSuccess(ItemDropRule.OneFromOptions(1,
                 ItemID.Squirrel,
                 ItemID.SquirrelRed
@@ -1441,6 +1441,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<TrojanSquirrelBag>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TrojanSquirrelRelic>()));
+            npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<TrojanPet>(), 4));
         }
 
         public static int HeadIconIndex;

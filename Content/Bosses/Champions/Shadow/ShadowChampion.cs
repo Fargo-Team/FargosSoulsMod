@@ -42,7 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 BuffID.Chilled,
                 BuffID.OnFire,
                 BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -744,15 +743,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                target.AddBuff(BuffID.Blackout, 300);
-            }
+            target.AddBuff(BuffID.Blackout, 300);
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

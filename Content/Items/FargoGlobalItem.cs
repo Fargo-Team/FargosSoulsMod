@@ -61,8 +61,7 @@ namespace FargowiltasSouls.Content.Items
         {
             if (player.whoAmI == Main.myPlayer && player.HasEffect<IronEffect>())
             {
-                if (player.HasEffect<IronEquippedEffect>() || (item.type != ItemID.CopperCoin && item.type != ItemID.SilverCoin && item.type != ItemID.GoldCoin && item.type != ItemID.PlatinumCoin && item.type != ItemID.CandyApple && item.type != ItemID.SoulCake &&
-                    item.type != ItemID.Star && item.type != ItemID.CandyCane && item.type != ItemID.SugarPlum && item.type != ItemID.Heart && item.type != ItemID.ManaCloakStar))
+                if (player.HasEffect<IronEquippedEffect>() || (!ItemID.Sets.CommonCoin[item.type] && !ItemID.Sets.IsAPickup[item.type] && !ItemID.Sets.IgnoresEncumberingStone[item.type] && !ItemID.Sets.ItemsThatShouldNotBeInInventory[item.type]))
                 {
                     grabRange += IronEquippedEffect.GrabRangeBonus(player);
                 }
@@ -151,7 +150,7 @@ namespace FargowiltasSouls.Content.Items
                     if (item.type == ItemID.Mushroom)
                     {
                         player.AddBuff(ModContent.BuffType<MushroomPowerBuff>(), LumUtils.SecondsToFrames(20f));
-                        if (player.HasEffect<NatureSporeCloudEffect>())
+                        if (player.HasEffect<NatureEffect>())
                         {
                             player.FargoSouls().SnowEnchantBuildup += 120;
                         }
@@ -164,7 +163,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = false;
                     float mult = player.HasEffectEnchant<HallowEffect>() && player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f;
                     modPlayer.HallowHealTotal = player.GetHealLife(item) * mult;
-                    modPlayer.HallowHealTime = 600;
+                    player.SetCooldown<HallowEffect>(600);
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
@@ -327,61 +326,6 @@ namespace FargowiltasSouls.Content.Items
                 player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
             }
 
-            //            //critter attack timer
-            //            if (modPlayer.WoodEnchant && player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && item.makeNPC > 0)
-            //            {
-            //                if (modPlayer.CritterAttackTimer == 0)
-            //                {
-            //                    Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center);
-            //                    float damageMultiplier = player.GetDamage(DamageClass.Summon);
-
-            //                    int type = -1;
-            //                    int damage = 0;
-            //                    int attackCooldown = 0;
-
-            //                    switch (item.type)
-            //                    {
-            //                        //case ItemID.Bunny:
-            //                        //    type = ProjectileID.ExplosiveBunny;
-            //                        //    damage = 10;
-            //                        //    attackCooldown = 10;
-            //                        //    break;
-
-            //                        case ItemID.Bird:
-            //                            type = ModContent.ProjectileType<BirdProj>();
-            //                            damage = 15;
-            //                            attackCooldown = 15;
-            //                            break;
-
-            //                        case ItemID.BlueJay:
-            //                            type = ModContent.ProjectileType<BlueJayProj>();
-            //                            damage = 10;
-            //                            attackCooldown = 10;
-            //                            break;
-
-            //                        case ItemID.Cardinal:
-            //                            type = ModContent.ProjectileType<CardinalProj>();
-            //                            damage = 20;
-            //                            attackCooldown = 20;
-            //                            break;
-            //                    }
-
-            //                    if (type != -1)
-            //                    {
-            //                        Projectile.NewProjectile(player.Center, vel * 2f, type, damage, 2, player.whoAmI);
-            //                        modPlayer.CritterAttackTimer = attackCooldown;
-            //                    }
-
-
-            //                }
-
-
-
-
-
-            //                return false;
-            //            }
-
             if (item.type == ItemID.RodofDiscord && player.chaosState)
             {
                 player.FargoSouls().WasHurtBySomething = true; //with abom rebirth, die to chaos state
@@ -424,7 +368,7 @@ namespace FargowiltasSouls.Content.Items
 
         public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (player.FargoSouls().PearlwoodCritDuration > 0 && hit.Crit)
+            if (player.GetCooldown<PearlwoodEffect>() > 0 && hit.Crit)
             {
                 //this needs to be done post crit 
                 int rerolls = player.FargoSouls().ForceEffect<PearlwoodEnchant>() ? 2 : 1;
@@ -557,25 +501,18 @@ namespace FargowiltasSouls.Content.Items
             if (player.HasEffect<BeeEffect>() && !player.FargoSouls().TerrariaSoul && inUse)
             {
                 bool lifeForce = modPlayer.LifeForceActive;
-                if (modPlayer.BeeCD == 0)
+                if (player.IncrementCooldownTowards<BeeEffect>(-1, 0))
                 {
                     int force = lifeForce ? 1 : 0;
-                    int damage = player.ForceEffect<BeeEffect>() ? 44 : 10;
-                    if (lifeForce)
-                        damage = 222;
+                    int damage = lifeForce ? 222 : player.ForceEffect<BeeEffect>() ? 44 : 10;
                     Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<BeeEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<BeeFlower>(), damage, 0.5f, player.whoAmI, ai2: force);
-                    int cd = 50;
-                    if ((lifeForce))
-                        cd = 150;
-                    modPlayer.BeeCD = cd;
+                    player.SetCooldown<BeeEffect>(lifeForce ? 150 : 50);
                 }
-                if (modPlayer.BeeCD > 0)
-                    modPlayer.BeeCD--;
             }
 
             if (player.HasEffect<GelicWingSpikes>() && inUse)
             {
-                if (modPlayer.GelicCD == 0)
+                if (player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
                 {
                     int angle = (int)player.velocity.Y * -10;
                     if (angle > 80)
@@ -591,12 +528,10 @@ namespace FargowiltasSouls.Content.Items
                             Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<GelicWingSpikes>()), player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), GelicWingSpikes.BaseDamage(player), 5f, Main.myPlayer, ai2: ai2);
                         }
                     }
-                    modPlayer.GelicCD = 22;
+                    player.SetCooldown<GelicWingSpikes>(22);
                 }
-                if (modPlayer.GelicCD > 0)
-                    modPlayer.GelicCD--;
             }
-                return base.WingUpdate(wings, player, inUse);
+            return base.WingUpdate(wings, player, inUse);
         }
 
         public override void VerticalWingSpeeds(Item item, Player player, ref float ascentWhenFalling, ref float ascentWhenRising, ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float constantAscend)

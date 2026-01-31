@@ -60,8 +60,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
-            target.AddBuff(BuffID.Frostburn, 180);
+                FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Chilled, 180);
+            //FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Frostburn, 180);
         }
 
         public override void OnKill(int timeLeft)

@@ -15,10 +15,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -58,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage (Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffect<LithosphericEffect>())
+            if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().MasochistSoul)
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.CrystalSkullBuff>(), 5);
             else
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.PungentEyeballBuff>(), 5);

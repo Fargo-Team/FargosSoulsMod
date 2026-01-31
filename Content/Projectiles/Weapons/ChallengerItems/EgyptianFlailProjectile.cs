@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Assets.Sounds;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
@@ -94,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public void WhipExplosion(NPC target)
         {
-            SoundEngine.PlaySound(SoundID.Item103, target.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.8f}, target.Center);
             int dam = Projectile.damage * 3;
             Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<NekhakhaExplosion>(), dam, 4f, Projectile.owner);
 

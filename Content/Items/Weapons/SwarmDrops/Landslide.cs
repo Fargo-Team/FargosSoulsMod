@@ -12,10 +12,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class Landslide : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -31,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.value = Item.sellPrice(0, 25);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.mana = 24;
-            Item.UseSound = SoundID.Item21;
+            Item.UseSound = SoundID.Item69;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<GolemHeadProj>();
             Item.shootSpeed = 10f;

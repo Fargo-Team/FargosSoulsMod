@@ -20,9 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 18));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
         }
 
         public override void SetDefaults()
@@ -80,8 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 Projectile.NewProjectile(player.GetSource_Accessory(Item), player.Center, Vector2.Zero, ModContent.ProjectileType<PhantasmalRing2>(), 0, 0f, Main.myPlayer);
             }
 
-            if (fargoPlayer.AbomWandCD > 0)
-                fargoPlayer.AbomWandCD--;
+            player.IncrementCooldownTowards<AbomWandCrit>(-1, 0);
         }
     }
     public class BombKeyEffect : AccessoryEffect

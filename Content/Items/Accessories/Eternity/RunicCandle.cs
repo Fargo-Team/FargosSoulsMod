@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     public class RunicCandle : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
-        public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<RunicCandleEffect>()];
+        //public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<RunicCandleEffect>()];
         public override bool Eternity => true;
 
         public override int NumFrames => 5;
@@ -27,8 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 5));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+           
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -46,6 +45,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[BuffID.Suffocation] = true;
             //player.manaMagnet = true;
             player.manaFlower = true;
+            player.manaRegenBuff = true;
         }
         public override void UpdateInventory(Player player) => PassiveEffects(player);
 
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             PassiveEffects(player);
-            player.AddEffect<RunicCandleEffect>(Item);
+            //player.AddEffect<RunicCandleEffect>(Item);
         }
 
         public override bool AltFunctionUse(Player player)
@@ -74,13 +74,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     public class RunicCandleInactive : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
-        public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<RunicCandleEffect>()];
+        //public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<RunicCandleEffect>()];
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
         {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 0;
+            Item.ResearchUnlockCount = 0;
         }
 
         public override void SetDefaults()
@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             Effects(player);
-            player.AddEffect<RunicCandleEffect>(Item);
+            //player.AddEffect<RunicCandleEffect>(Item);
         }
 
         public override bool AltFunctionUse(Player player)
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.ReplaceItem(Item, ModContent.ItemType<RunicCandle>());
         }
     }
-    public class RunicCandleEffect : AccessoryEffect
+    /*public class RunicCandleEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
@@ -229,5 +229,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         #endregion
 
-    }
+    }*/
 }

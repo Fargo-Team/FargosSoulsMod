@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
                 target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
             }
-            target.AddBuff(BuffID.Bleeding, 300);
+            //target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public override bool PreDraw(ref Color lightColor)

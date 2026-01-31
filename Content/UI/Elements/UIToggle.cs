@@ -80,18 +80,18 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
 
 
-            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 8), Color.White);
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White);
 
             if (disabledByMinos)
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, 6), Color.Cyan);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), Color.Cyan);
             else if ((disabledByPresence && modPlayer.PresenceTogglerTimer <= 50) || disabledByGlobalToggle)
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, 6), toggled ? Color.White : Color.Gray);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), toggled ? Color.White : Color.Gray);
             else if (toggled)
             {
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, 4), Color.White);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
                 if (IsMouseHovering)
                 {
-                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, 4), Color.Yellow);
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
                
@@ -198,14 +198,14 @@ namespace FargowiltasSouls.Content.UI.Elements
                 modPlayer.Toggler_ExtraAttacksDisabled = !modPlayer.Toggler_ExtraAttacksDisabled;
             }
 
-            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 8), Color.White);
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White);
 
             if (modPlayer.Toggler_ExtraAttacksDisabled)
             {
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, 4), Color.White);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
                 if (IsMouseHovering)
                 {
-                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, 4), Color.Yellow);
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
 
@@ -246,10 +246,10 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             if (modPlayer.Toggler_MinionsDisabled)
             {
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, 4), Color.White);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
                 if (IsMouseHovering)
                 {
-                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, 4), Color.Yellow);
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
                 
@@ -291,10 +291,10 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             if (modPlayer.Toggler_ExtraJumpsDisabled)
             {
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, 4), Color.White);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
                 if (IsMouseHovering)
                 {
-                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, 4), Color.Yellow);
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
                 

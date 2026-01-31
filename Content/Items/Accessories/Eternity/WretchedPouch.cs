@@ -22,10 +22,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -70,9 +66,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem) // build up charges
             {
-                modPlayer.WretchedPouchCD += 1 * player.FargoSouls().CachedAttackSpeed;
+                player.IncrementCooldown<WretchedPouchEffect>(1 * player.FargoSouls().CachedAttackSpeed);
 
-                float charge = modPlayer.WretchedPouchCD / (float)MaxChargeTime;
+                float charge = player.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime;
                 charge = MathHelper.Clamp(charge, 0, 1);
                 int freq = 30 - (int)MathF.Round(29 * charge);
 
@@ -87,18 +83,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
                 if (player.whoAmI == Main.myPlayer)
                     CooldownBarManager.Activate("WretchedPouchCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "WretchedPouch").Value, Color.DarkMagenta, 
-                        () => Main.LocalPlayer.FargoSouls().WretchedPouchCD / (float)MaxChargeTime, true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
+                        () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
             }
             else
             {
                 // maximum charge: 8 seconds
-                float charge = modPlayer.WretchedPouchCD / (float)MaxChargeTime;
-                if (modPlayer.WretchedPouchCD > 0)
-                    modPlayer.WretchedPouchCD--;
+                float charge = player.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime;
                 if (charge < 0.2f)
                     return;
                 charge = MathHelper.Clamp(charge, 0, 1);
-                modPlayer.WretchedPouchCD = 0;
+                player.SetCooldown<WretchedPouchEffect>(0);
 
                 if (player.whoAmI == Main.myPlayer)
                 {

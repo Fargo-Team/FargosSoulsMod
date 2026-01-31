@@ -72,3 +72,23 @@ FiftyDeathToEternityBossAchievement: {
 	// FriendlyName: Capability Conundrum
 	// Description: Die fifty times to Eternity Mode bosses.
 }
+
+BanishedBaronAchievement: {
+	// FriendlyName: Back For Blood
+	// Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+}
+
+MasochistCompletionAchievement: {
+	// FriendlyName: Analgesia
+	// Description: Embrace Masochism.
+}
+
+EternityCompletionAchievement: {
+	// FriendlyName: Lemniscate
+	// Description: Embrace Eternity.
+}
+
+TrojanSquirrelAchievement: {
+	// FriendlyName: Smarter Than They Look
+	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of timbers from all over the land.
+}

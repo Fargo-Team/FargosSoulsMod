@@ -1,19 +1,17 @@
-﻿using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Tiles;
-using FargowiltasSouls.Content.WorldGeneration;
-using FargowiltasSouls.Core.Systems;
-using System;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.WorldGeneration;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class CoffinRoominator : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => true;
-        public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Consumables", Name);
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<CoffinSummon>();

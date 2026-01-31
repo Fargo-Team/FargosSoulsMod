@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
             if (IsPreHMBag)
                 ItemID.Sets.PreHardmodeLikeBossBag[Item.type] = true;
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public sealed override void SetDefaults()

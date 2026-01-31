@@ -45,10 +45,5 @@ namespace FargowiltasSouls.Content.Dusts
 
             return true;
         }
-
-        public override Color? GetAlpha(Dust dust, Color lightColor)
-        {
-            return base.GetAlpha(dust, lightColor);
-        }
     }
 }

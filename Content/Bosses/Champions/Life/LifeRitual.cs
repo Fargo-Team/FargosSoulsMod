@@ -58,8 +58,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            base.OnHitPlayer(target, info);
-
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override bool PreDraw(ref Color lightColor)

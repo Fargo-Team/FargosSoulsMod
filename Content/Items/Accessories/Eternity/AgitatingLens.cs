@@ -19,10 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>()];
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public override void SetDefaults()
         {
@@ -58,12 +55,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AgitatingLensCD++ >= 60)
+            if (player.IncrementCooldownTowards<AgitatingLensEffect>(1, 60))
             {
-                modPlayer.AgitatingLensCD = 60;
                 if ((Math.Abs(player.velocity.X) >= 5 || Math.Abs(player.velocity.Y) >= 5) && player.whoAmI == Main.myPlayer)
                 {
-                    modPlayer.AgitatingLensCD = 0;
+                    player.SetCooldown<AgitatingLensEffect>(0);
                     if (!modPlayer.SupremeDeathbringerFairy)
                         Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, player.velocity * 0.1f, ModContent.ProjectileType<BloodScytheFriendly>(), BaseDamage(player), 5f, player.whoAmI);
                     else if (modPlayer.IsDashingTimer == 0 && !modPlayer.SpecialDash)

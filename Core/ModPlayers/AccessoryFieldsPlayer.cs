@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool PixieMinion;
         public bool BigBrainMinion;
         public bool DukeFishron;
+        public bool GelatinMinion;
 
         //mount
         public bool SquirrelMount;
@@ -53,17 +54,18 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MutantSpawn;
         public bool BabyAbom;
         public bool PetsActive;
+        public bool Eridinis;
+        public bool BabyNature;
+        public bool MiniCoffin;
+        public bool MiniTrojanSquirrel;
+        public bool BabyEarth;
 
         #region enchantments
 
         // new forces
-        public int TerraProcCD;
-        public float CosmosMoonTimer;
         public int CosmosMoonCycle;
         public bool CosmosForce;
         public bool LifeForceActive;
-        public int TerrariaSoulProcCD;
-        public int AncientShadowCD;
         public float AncientShadowCounter;
         public NPC AncientShadowTarget;
 
@@ -71,58 +73,35 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         //force of timber
         public bool MahoganyCanUseDR;
-        public int MahoganyTimer;
-        public float EbonwoodCharge;
-        public float ShadewoodCharge;
         public bool WoodEnchantDiscount;
-        public int PearlwoodCritDuration;
-        public int PearlwoodManaCD;
         //force of terra
-        public int CopperProcCD;
         public bool GuardRaised;
         public int ParryDebuffImmuneTime;
-        public int ObsidianCD;
+        public int ShieldCooldownMax;
         public bool LavaWet;
         public float TinCritMax = 25;
         public float TinCrit = 0;
         public int TinProcCD;
         public bool TinCritBuffered;
-        public int TungstenCD;
-        public int AshwoodCD;
-        public int IronReductionDuration;
 
-        //force of cosmos
-        public float NebulaEnchCD = 3 * 60;
-        public float SolarEnchCharge = 0;
-        public float MeteorCD = 60;
-
-        public int ApprenticeItemCD;
-        public int CactusProcCD;
         public bool ChlorophyteEnchantActive = false;
         public bool MonkEnchantActive = false;
         public bool ShinobiEnchantActive = false;
-        public int monkTimer = 0;
-
-        public int PumpkinSpawnCD;
-        public int ShroomiteCD;
 
         public bool TitaniumDRBuff;
         public bool TitaniumCD;
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
 
-        public int ShadowOrbRespawnTimer;
-        public float NinjaCounter;
         public int NinjaDecrementCD;
         public static int NinjaDecrementMaxCD = 20;
 
         public Item PlatinumEffect;
-        public int PalladCounter;
         public float MythrilTimer;
         public int MythrilDelay;
         public int MythrilSoundCooldown;
         public int MythrilMaxTime => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 300 : 180 : 180;
-        public float MythrilMaxSpeedBonus => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 1.75f : 1.5f : 1.5f;
+        public float MythrilMaxSpeedBonus => Player.HasEffect<MythrilEffect>() ? Player.ForceEffect<MythrilEffect>() ? 2f : 1.75f : 1.75f;
 
         public bool GalacticMinionsDeactivated = false;
         public bool GalacticMinionsDeactivatedBuffer = false; // Needed to make sure the item effect is applied during the entirety of the update cycle, so it doesn't miss anything
@@ -130,19 +109,16 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int DeactivatedMinionEffectCount = 0;
 
         public int CrimsonRegenAmount;
-        public int CrimsonRegenTime;
 
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
         public int SnowEnchantBuildup;
-        public int GladiatorCD;
+        public int SnowDelay;
         public bool GoldEnchMoveCoins;
         public bool GoldShell;
         private int goldHP;
-        public int HallowHealTime;
         public float HallowHealTotal;
         public int HuntressStage;
-        public int HuntressCD;
         public int HuntressMissCD;
         public double AdamantiteSpread;
         public bool HeldItemAdamantiteValid;
@@ -150,13 +126,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool CanCobaltJump;
         public bool JustCobaltJumped;
-        public int CobaltCooldownTimer;
         public bool CobaltEnchantActive = false;
         public bool ApprenticeEnchantActive;
         public bool DarkArtistEnchantActive;
-        public int BeeCD;
-        public int ChloroTimer;
-        public int BeetleAttackCD;
         public int Beetles;
         public float BeetleCharge;
         public int BeetleHitCD;
@@ -166,18 +138,13 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int BorealDamage;
         public int PalmWoodForceCD;
         public bool CrystalEnchantActive = false;
-        public int CrystalDashFirstStrikeCD;
-        public int CoyoteTime;
 
         public int MonkDashing;
 
-        public int NecroCD;
         public Projectile CrystalSmokeBombProj = null;
         public bool FirstStrike;
-        public int SmokeBombCD;
         public bool CrystalAssassinDiagonal;
 
-        public int ShadowDashTimer;
         public int IFrameDashTimer;
         public bool IFrameDash;
         public int EarthTimer;
@@ -186,33 +153,23 @@ namespace FargowiltasSouls.Core.ModPlayers
         //public int RainCD;
         public int RainDRTimer;
 
-        public int RedRidingArrowCD;
-
         public int DashCD;
 
         public bool SnowVisual;
-        public int SpectreCD;
-        public int SpectreGhostTime;
         public bool MinionCrits;
-        public int SpiderCD;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;
-        public bool ChillSnowstorm;
-        public int chillLength;
 
         public int HallowRepelTime;
-        public int TurtleCounter;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
         public bool TurtleShellBroken;
         public bool ShellHide;
         public int ValhallaVerticalDashing;
-        public int VortexCD;
         public bool WizardEnchantActive;
         public bool WizardTooltips;
         public Item WizardedItem;
-
-        public int CritterAttackTimer;
+        public Item WizardBuffItem;
 
         public bool MiningImmunity;
 
@@ -239,8 +196,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FishSoul2;
         public bool TerrariaSoul;
         public bool VoidSoul;
-        public int HealTimer;
-        public int HurtTimer;
         public bool Eternity;
         public float TinEternityDamage;
 
@@ -250,30 +205,22 @@ namespace FargowiltasSouls.Core.ModPlayers
         //maso items
         public Item SlimyShieldItem;
         public bool SlimyShieldFalling;
-        public int FallthroughCD;
-        public int AgitatingLensCD;
         public bool BerserkedFromAgitation = false;
         public Item RottingHeartItem;
-        public int RottingHeartCD;
         public int GuttedHeartCD = 60; //should prevent spawning despite disabled toggle when loading into world
         public Item NecromanticBrewItem;
         public float NecromanticBrewRotation;
         public int IsDashingTimer;
         public bool DeerSinewNerf;
-        public int DeerSinewFreezeCD;
         public bool PureHeart;
         public bool PungentEyeballMinion;
         public bool CrystalSkullMinion;
-        public int WyvernBallsCD;
-        public bool FusedLens;
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
         public bool Supercharged;
         public bool TwinsInstall;
-        public bool SuperInstall;
         public bool Probes;
-        public bool MagicalBulb;
         public bool PlanterasChild;
         public bool CrystalSkull;
         public bool PungentEyeball;
@@ -283,22 +230,16 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BetsyDashing;
         public bool MutantAntibodies;
         public Item GravityGlobeEXItem;
-        public int AdditionalAttacksTimer;
-        public bool MoonChalice;
         public bool LunarCultist;
         public bool TrueEyes;
         public Item AbomWandItem;
-        public int AbomWandCD;
         public bool MasochistSoul;
-        public Item MasochistSoulItem;
         public bool MasochistHeart;
         public bool SandsofTime;
         public bool SecurityWallet;
-        public float WretchedPouchCD;
         public bool NymphsPerfume;
         public bool NymphsPerfumeRespawn;
         public int NymphsPerfumeRestoreLife;
-        public int NymphsPerfumeCD = 30;
         public bool RainbowSlime;
         public bool SkeletronArms;
         public bool CirnoGraze;
@@ -316,11 +257,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool DeviGraze;
         public bool Graze;
         public float GrazeRadius;
-        public int DeviGrazeCounter;
-        public int CirnoGrazeCounter;
         public double DeviGrazeBonus;
         public Item DevianttHeartItem;
-        public int DevianttHeartsCD;
         public Item MutantEyeItem;
         public bool MutantEyeVisual;
         public bool AbominableWandRevived;
@@ -329,7 +267,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
         public Item GelicWingsItem;
-        public int GelicCD;
 
         // consumable perma
         public bool MutantsDiscountCard;
@@ -365,6 +302,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool Smite;
         public bool Anticoagulation;
+        public bool BloodDrinker;
         public bool IvyVenom;
         public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT
@@ -374,7 +312,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WasAsocial;
         public bool HidePetToggle0 = true;
         public bool HidePetToggle1 = true;
-        public bool Defenseless;            //-30 defense, no damage reduction, cross necklace and knockback prevention effects disabled
+        public bool BoneFracture;
+        public bool Defenseless;
+        public int DefenselessLostDefense;
+        public int DefenseRecoveryTimer;
         public bool Rotting;                //inflicts DOT and almost every stat reduced
         public bool SqueakyToy;             //all attacks do one damage and make squeaky noises
         public bool Atrophied;              //melee speed and damage reduced. maybe Player cannot fire melee projectiles?
@@ -403,8 +344,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool[] MashPressed = new bool[4];
         public float MashCounter;
         public float FramesSinceLastMash;
-        public int StealingCooldown;
-        //public bool LihzahrdBlessing;
         public bool Berserked;
         public bool Stunned;
         public bool HaveCheckedAttackSpeed;
@@ -417,7 +356,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item SquirrelCharm;
         public bool OxygenTank;
 
-        public int DreadShellVulnerabilityTimer;
         public bool LanternGuarding;
         public int shieldTimer;
         public int shieldCD;

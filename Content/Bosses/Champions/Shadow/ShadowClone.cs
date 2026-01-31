@@ -120,12 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                target.AddBuff(BuffID.Blackout, 300);
-            }
+            target.AddBuff(BuffID.Blackout, 300);
         }
 
         public override Color? GetAlpha(Color lightColor)

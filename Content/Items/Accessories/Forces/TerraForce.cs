@@ -1,14 +1,16 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
@@ -74,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -98,8 +100,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.TerrariaSoul)
                 return;
-            if (modPlayer.TerraProcCD > 0)
-                modPlayer.TerraProcCD--;
+            player.IncrementCooldownTowards<TerraLightningEffect>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -118,7 +119,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.TerrariaSoul)
                 return;
-            if (modPlayer.TerraProcCD == 0 && player.HasEffect<CopperEffect>())
+            if (player.GetCooldown<TerraLightningEffect>() == 0 && player.HasEffect<CopperEffect>())
             {
                 int cdLength = 300;
 
@@ -148,7 +149,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     if (modPlayer.TinCrit >= 25)
                         modifier -= 0.4f;
                 }*/
-                modPlayer.TerraProcCD = (int)(cdLength * modifier);
+                player.SetCooldown<TerraLightningEffect>((int)(cdLength * modifier));
             }
         }
         public override void OnHurt(Player player, Player.HurtInfo info)
@@ -156,7 +157,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.TerrariaSoul)
                 return;
-            modPlayer.TerraProcCD = 300 * 2;
+            player.SetCooldown<TerraLightningEffect>(600);
         }
     }
 }

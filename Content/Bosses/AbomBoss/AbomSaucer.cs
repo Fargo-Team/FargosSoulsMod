@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mini Saucer");
             NPCID.Sets.TrailCacheLength[NPC.type] = 5;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
@@ -26,14 +25,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     BuffID.Chilled,
                     BuffID.OnFire,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
-                PortraitScale = 1f
+                Hide = true
             });
         }
 

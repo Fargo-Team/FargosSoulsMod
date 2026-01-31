@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,11 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 {
     public class CrystalBomb : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Crystal Bomb");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 30;
@@ -71,8 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
-            target.AddBuff(BuffID.Frostburn, 180);
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override void OnKill(int timeLeft)

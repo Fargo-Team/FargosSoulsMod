@@ -2,6 +2,9 @@
 using Fargowiltas.Content.Items.Vanity;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.PlayerDrawLayers;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -27,8 +30,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
         }
 
         public override void SetDefaults()
@@ -89,11 +91,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "MutantMask"))
-            .AddIngredient<AbomEnergy>(10)
-            .AddIngredient<EternalEnergy>(10)
-            .AddTile<CrucibleCosmosSheet>()
-
+            .AddIngredient(ModContent.ItemType<NekomiHood>())
+            .AddIngredient(ModContent.ItemType<GaiaHelmet>())
+            .AddIngredient(ModContent.ItemType<StyxCrown>())
+            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 8)
+            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
     }
@@ -101,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     {
         public override Header ToggleHeader => Header.GetHeader<MutantArmorHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternalFlame>();
-        //public override bool MinionEffect => true; no, abom is stronger than minos
+        public override bool MinionEffect => true;
         public override void PostUpdateEquips(Player player)
         {
             player.FargoSouls().AbomMinion = true;
@@ -113,6 +115,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     {
         public override Header ToggleHeader => Header.GetHeader<MutantArmorHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternalFlame>();
+        public override bool MinionEffect => true;
         public override void PostUpdateEquips(Player player)
         {
             player.FargoSouls().PhantasmalRing = true;

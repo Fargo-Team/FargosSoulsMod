@@ -18,10 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         private int delay;
         private bool lastLMouse = false;
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -67,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
             if (player.channel && player.ownedProjectileCounts[Item.shoot] < 1 && delay == 0)
             {
-                Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Ranged) * Item.damage), Item.knockBack, player.whoAmI);
+                Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, Item.shoot, Item.damage, Item.knockBack, player.whoAmI);
             }
         }
 
@@ -84,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddIngredient(ModContent.ItemType<EnergizerWorm>())
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

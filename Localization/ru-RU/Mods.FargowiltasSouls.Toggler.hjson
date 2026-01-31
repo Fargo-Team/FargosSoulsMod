@@ -55,7 +55,6 @@ SpiderEffect: Криты призывателя
 TurtleEffect: Черепаший панцирь
 TurtleSmashEffect: Разбитый панцирь
 // NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-NatureSporeCloudEffect: Споровые облака
 JungleDashCooldownEffect: Задержка рывков
 CrimsonEffect: Лечение
 RainUmbrellaEffect: Зонт

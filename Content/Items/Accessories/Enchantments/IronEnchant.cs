@@ -92,10 +92,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.IronReductionDuration > 0)
+            if (player.IncrementCooldownTowards<IronPickupEffect>(-1, 0))
             {
                 player.endurance += !player.HasEffectEnchant<IronPickupEffect>() ? 0.1f : player.ForceEffect<IronPickupEffect>() ? 0.28f : 0.14f;
-                modPlayer.IronReductionDuration--;
             }
         }
         public static void OnPickup(Player player)
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffect<IronPickupEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.IronReductionDuration = 60 * 5;
+            player.SetCooldown<IronPickupEffect>(60 * 5);
         }
 
     }

@@ -92,9 +92,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.ShroomiteCD > 0)
-                modPlayer.ShroomiteCD--;
+            player.IncrementCooldownTowards<ShroomiteShroomEffect>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
@@ -102,7 +100,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!HasEffectEnchant(player))
                 return;
 
-            if (modPlayer.ShroomiteCD > 0)
+            if (player.GetCooldown<ShroomiteShroomEffect>() > 0)
                 return;
 
             if (projectile != null && ((projectile.penetrate > 1 || projectile.penetrate < 0) && (projectile.maxPenetrate == projectile.penetrate) || projectile.type == ProjectileID.JackOLantern) && projectile.type != ModContent.ProjectileType<ShroomiteShroom>())
@@ -136,7 +134,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 p.velocity *= Main.rand.NextFloat(0.8f, 1.2f);
             }
 
-            modPlayer.ShroomiteCD = 20;
+            player.SetCooldown<ShroomiteShroomEffect>(20);
         }
     }
 }

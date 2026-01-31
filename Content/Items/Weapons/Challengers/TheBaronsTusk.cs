@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;
         }
 
@@ -98,7 +96,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 SoundEngine.PlaySound(SoundID.Item68, target.Center);
                 modifiers.FlatBonusDamage += 15 * Item.damage / 2.5f + (shrapnel * Item.damage / 6);
                 modifiers.SetCrit();
-                modifiers.CritDamage += 2f * player.ActualClassCrit(DamageClass.Melee) / 100f;
+                modifiers.CritDamage += 2f * (player.ActualClassCrit(DamageClass.Melee) + Item.crit) / 100f;
                 foreach (Projectile proj in embeddedShrapnel)
                 {
                     proj.ai[1] = 2;

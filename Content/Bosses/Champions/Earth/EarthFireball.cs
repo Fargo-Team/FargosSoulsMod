@@ -71,10 +71,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             //Projectile.timeLeft = 0;
 
             target.AddBuff(BuffID.OnFire, 120);
-
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                //target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
             }
         }
     }

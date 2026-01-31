@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
 using FargowiltasSouls.Core.Systems;
@@ -60,6 +61,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool TouhouBuff;
 
+        public bool DragonSupport;
+
+        public bool TigerFood;
+
         public bool dolvan;
         public int dolvanDeathTimer;
 
@@ -70,6 +75,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool AubreyFlower;
 
         public bool Ariyah;
+        public bool LizzyDragon;
 
         public override void SaveData(TagCompound tag)
         {
@@ -113,6 +119,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             Northstrider = false;
             RazorContainer = false;
             TouhouBuff = false;
+            DragonSupport = false;
+            TigerFood = false;
             dolvan = false;
             Dartslinger = false;
             Exertype = false;
@@ -122,11 +130,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             AubreyFlower = false;
             Ariyah = false;
+            LizzyDragon = false;
         }
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -231,6 +240,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 case "Ariyah":
                     Ariyah = true;
                     break;
+                case "lizzy":
+                    LizzyDragon = true;
+                    break;
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -322,6 +334,19 @@ namespace FargowiltasSouls.Core.ModPlayers
             modPlayer.CrystalAssassinDiagonal = true;
             modPlayer.HasDash = true;
         }
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        {
+            if (SoulConfig.Instance.PatreonDragon && attempt.inLava && attempt.CanFishInLava
+                && Main.hardMode && attempt.legendary && !attempt.crate && Main.rand.NextBool(6))
+            {
+                // 1/4 should be the chance to equalize with the other drops theoretically
+                // in testing i got way more of them than other drops though, so reduced to 1/6
+                itemDrop = ModContent.ItemType<DragonSupportStaff>();
+                return;
+            }
+        }
+
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (CompOrb && CompOrbDrainCooldown <= 0 && item.DamageType != DamageClass.Magic && item.DamageType != DamageClass.Summon)

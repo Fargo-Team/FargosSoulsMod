@@ -154,14 +154,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.GladiatorCD > 0)
-                modPlayer.GladiatorCD--;
+            player.IncrementCooldownTowards<GladiatorSpears>(-1, 0);
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (player.whoAmI == Main.myPlayer && modPlayer.GladiatorCD <= 0 && (projectile == null || projectile.type != ModContent.ProjectileType<GladiatorJavelin>()))
+            if (player.whoAmI == Main.myPlayer && player.GetCooldown<GladiatorSpears>() <= 0 && (projectile == null || projectile.type != ModContent.ProjectileType<GladiatorJavelin>()))
             {
                 bool force = modPlayer.ForceEffect<GladiatorEnchant>();
 
@@ -193,8 +191,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         Projectile.NewProjectile(player.GetSource_Accessory(effectItem), spawn, Vector2.Normalize(aim - spawn).RotatedByRandom(MathHelper.Pi / 20) * speed, ModContent.ProjectileType<GladiatorJavelin>(), (int)spearDamage, 4f, Main.myPlayer);
                     }
 
-                    modPlayer.GladiatorCD = 30;
-                    modPlayer.GladiatorCD = buff ? modPlayer.GladiatorCD : (int)Math.Round(modPlayer.GladiatorCD * 1.5f);
+                    player.SetCooldown<GladiatorSpears>(buff ? 30 : 45);
                 }
             }
         }

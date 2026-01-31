@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Relics;
 using FargowiltasSouls.Content.Items.Placables.Trophies;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
@@ -94,7 +95,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 BuffID.Confused,
 				BuffID.Chilled,
 				BuffID.Suffocation,
-				ModContent.BuffType<LethargicBuff>(),
 				ModContent.BuffType<TimeFrozenBuff>()
 			]);
 		}
@@ -331,7 +331,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], -1);
 		}
 
-		public override void BossLoot(ref string name, ref int potionType)
+		public override void BossLoot(ref int potionType)
 		{
 			potionType = ItemID.HealingPotion;
 		}
@@ -368,6 +368,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<CursedCoffinBag>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<CursedCoffinRelic>()));
+            npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<ToyScepter>(), 4));
         }
 		#endregion
 	}

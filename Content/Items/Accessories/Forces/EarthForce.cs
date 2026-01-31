@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -62,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
     }
@@ -102,6 +103,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 if (farg.EarthAdamantiteCharge < adamTime)
                     farg.EarthAdamantiteCharge++;
             }
+            if (farg.EarthTimer < EarthMaxCharge / 2)
+                farg.MythrilDelay = 0;
             if (!attacking || farg.EarthTimer == 0)
                 farg.EarthAdamantiteCharge = 0;
             if (player.whoAmI == Main.myPlayer)
@@ -112,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);
             
             if (player.HasEffect<MythrilEffect>())
-                farg.AttackSpeed *= MathHelper.Lerp(1, 2f, lerper);
+                farg.AttackSpeed *= MathHelper.Lerp(1, 2.25f, lerper);
 
             if (player.HasEffect<PalladiumHealing>())
                 player.lifeRegen += (int)MathHelper.Lerp(2, 8, lerper);

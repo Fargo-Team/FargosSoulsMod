@@ -13,8 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;            
         }
 
         public override void SetDefaults()

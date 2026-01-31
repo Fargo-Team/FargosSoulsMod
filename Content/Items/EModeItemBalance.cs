@@ -569,6 +569,12 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["VortexSet"];
                     return EModeChange.Nerf;
 
+                case ItemID.NebulaHelmet:
+                case ItemID.NebulaBreastplate:
+                case ItemID.NebulaLeggings:
+                    balanceTextKeys = ["NebulaSet"];
+                    return EModeChange.Nerf;
+
                 case ItemID.PossessedHatchet:
                     balanceTextKeys = ["PossessedHatchet"];
                     return EModeChange.ReworkBuff;
@@ -609,9 +615,9 @@ namespace FargowiltasSouls.Content.Items
                     balanceNumber = 1.3f;
                     return EModeChange.Buff;*/
 
-                case ItemID.Trimarang:
+                /*case ItemID.Trimarang:
                     balanceTextKeys = ["Trimarang"];
-                    return EModeChange.Buff;
+                    return EModeChange.Buff;*/
 
                 case ItemID.BatScepter:
                     balanceTextKeys = ["Damage"];

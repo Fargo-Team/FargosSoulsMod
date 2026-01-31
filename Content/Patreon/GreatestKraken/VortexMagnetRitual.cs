@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,15 +10,6 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
 {
     public class VortexMagnetRitual : PatreonModItem
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Vortex Ritual");
-            // Tooltip.SetDefault("'Power surges in your hand'");
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 111;
@@ -64,7 +56,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             .AddIngredient(ModContent.ItemType<CelestialRune>())
             //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerCultist"))
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

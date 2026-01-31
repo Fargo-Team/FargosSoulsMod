@@ -127,15 +127,5 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
             Projectile.position += new Vector2(14 * npc.spriteDirection, 28).RotatedBy(npc.rotation);
         }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-                target.AddBuff(BuffID.Poisoned, 300);
-            }
-        }
     }
 }

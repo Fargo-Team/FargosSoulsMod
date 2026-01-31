@@ -131,6 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.GoldenShowerHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.CursedFlameHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.Skull] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2OgreSmash] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2ExplosiveTrapT3Explosion] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.QueenSlimeGelAttack] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.BombSkeletronPrime] = true;
@@ -404,17 +405,17 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.FinalFractal: //zenith
-                    if (PerformSafetyChecks(projectile, ItemID.Zenith, out _, "ZenithHitRate") && !WorldSavingSystem.DownedMutant)
+                    if (PerformSafetyChecks(projectile, ItemID.Zenith, out _, "ZenithHitRate") && !WorldSavingSystem.DownedMutant && projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown == 15)
                     {
-                        projectile.usesLocalNPCImmunity = false;
+                        /*projectile.usesLocalNPCImmunity = false;
                         projectile.localNPCHitCooldown = 0;
 
-                        projectile.usesIDStaticNPCImmunity = true;
+                        projectile.usesIDStaticNPCImmunity = true;*/
                         if (WorldSavingSystem.DownedAbom)
-                            projectile.idStaticNPCHitCooldown = 3;
+                            projectile.localNPCHitCooldown = 30;
                         else
-                            projectile.idStaticNPCHitCooldown = 5;
-                    }
+                            projectile.localNPCHitCooldown = 50;
+                    }// originally 15 local
                     break;
 
                 case ProjectileID.FallingStar:
@@ -1592,13 +1593,13 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                case ProjectileID.Trimarang:
-                    if (PerformSafetyChecks(projectile, ItemID.Trimarang, out Player pl3, "Trimarang") && pl3.whoAmI == Main.myPlayer/* && projectile.ai[0] == 1f*/)
-                    {
-                        projectile.extraUpdates = 1;
-                        projectile.netUpdate = true;
-                    }
-                    break;
+                //case ProjectileID.Trimarang:
+                //    if (PerformSafetyChecks(projectile, ItemID.Trimarang, out Player pl3, "Trimarang") && pl3.whoAmI == Main.myPlayer/* && projectile.ai[0] == 1f*/)
+                //    {
+                //        projectile.extraUpdates = 1;
+                //        projectile.netUpdate = true;
+                //    }
+                //    break;
             }
         }
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
@@ -1936,7 +1937,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 case ProjectileID.DD2ExplosiveTrapT3Explosion:
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TimberChampion>())
-                        target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
+                        target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<TrojanSquirrel>())
                         FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.OnFire, 180);
                     break;
@@ -2028,7 +2029,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.Skull:
                     if (sourceNPC != null && sourceNPC.type == NPCID.SkeletronHead)
-                        target.AddBuff(ModContent.BuffType<LethargicBuff>(), 120);
+                        target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 120);
                     if (sourceNPC != null && sourceNPC.type == NPCID.DungeonGuardian)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
                     break;
@@ -2089,7 +2090,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.CultistBossFireBall:
-                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                        target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                     break;
 
                 case ProjectileID.CultistBossFireBallClone:
@@ -2216,7 +2217,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
 
                         if (sourceNPC.type == ModContent.NPCType<EarthChampion>())
-                            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+                            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
 
                         if (sourceNPC.type == ModContent.NPCType<TerraChampion>())
                         {
@@ -2238,7 +2239,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.NebulaLaser:
                 case ProjectileID.NebulaBolt:
                     target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
-                    target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
                     break;
 
                 case ProjectileID.StardustJellyfishSmall:
@@ -2336,7 +2337,8 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DD2OgreSmash:
-                    target.AddBuff(BuffID.BrokenArmor, 300);
+                    if (sourceNPC is NPC && (sourceNPC.type == NPCID.DD2OgreT2 || sourceNPC.type == NPCID.DD2OgreT3))
+                        target.AddBuff(BuffID.BrokenArmor, 300);
                     break;
 
                 case ProjectileID.DD2OgreStomp:
@@ -2417,21 +2419,21 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.ThornBall:
+                    {
+                        Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlantera>());
+                        var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlantera>()].Value;
+                        var drawPos = projectile.GetDrawPosition();
 
-                    Main.instance.LoadProjectile(ModContent.ProjectileType<DicerPlantera>());
-                    var tex = TextureAssets.Projectile[ModContent.ProjectileType<DicerPlantera>()].Value;
-                    var drawPos = projectile.GetDrawPosition();
-
-                    int frames = Main.projFrames[ModContent.ProjectileType<DicerPlantera>()];
-                    int sizeY = tex.Height / frames; //ypos of lower right corner of sprite to draw
-                    int frame = 0;
-                    int frameY = frame * sizeY;
-                    Rectangle rectangle = new(0, frameY, tex.Width, sizeY);
-                    Vector2 origin = rectangle.Size() / 2f;
-                    SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-                    Main.EntitySpriteDraw(tex, drawPos, rectangle, projectile.GetAlpha(lightColor),
-                            projectile.rotation, origin, projectile.scale, spriteEffects, 0);
-
+                        int frames = Main.projFrames[ModContent.ProjectileType<DicerPlantera>()];
+                        int sizeY = tex.Height / frames; //ypos of lower right corner of sprite to draw
+                        int frame = 0;
+                        int frameY = frame * sizeY;
+                        Rectangle rectangle = new(0, frameY, tex.Width, sizeY);
+                        Vector2 origin = rectangle.Size() / 2f;
+                        SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                        Main.EntitySpriteDraw(tex, drawPos, rectangle, projectile.GetAlpha(lightColor),
+                                projectile.rotation, origin, projectile.scale, spriteEffects, 0);
+                    }
                     return false;
 
                 case ProjectileID.QueenBeeStinger:
@@ -2441,6 +2443,27 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
                     break;
+
+                case ProjectileID.SkeletonBone:
+                    {
+                        Texture2D texture = projectile.GetTexture();
+                        Vector2 drawPos = projectile.GetDrawPosition();
+                        Rectangle frame = projectile.GetDefaultFrame();
+                        SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+
+                        Main.spriteBatch.UseBlendState(BlendState.Additive);
+                        for (int j = 0; j < 12; j++)
+                        {
+                            Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 1f * projectile.scale;
+                            Color glowColor = Color.White;
+
+                            Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, projectile.GetAlpha(glowColor) * 0.7f, projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
+                        }
+                        Main.spriteBatch.ResetToDefault();
+                        Main.EntitySpriteDraw(texture, drawPos, frame, projectile.GetAlpha(Color.White), projectile.rotation, frame.Size() / 2, projectile.scale, spriteEffects);
+                    }
+                    return false;
             }
             return base.PreDraw(projectile, ref lightColor);
         }

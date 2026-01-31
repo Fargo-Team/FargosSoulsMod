@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
@@ -14,10 +15,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     public class EridanusHat : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eridanus", Name);
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+
 
         public override void SetDefaults()
         {
@@ -182,7 +180,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
             .AddIngredient(ItemID.FragmentVortex, 5)
             .AddIngredient(ItemID.FragmentNebula, 5)
             .AddIngredient(ItemID.FragmentStardust, 5)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

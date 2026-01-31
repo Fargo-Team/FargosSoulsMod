@@ -40,14 +40,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         }
                         Frame = 6;
                     }
-                    if (npc.ai[3] % 9 == 3)
+                    if (npc.ai[3] % 9 == 2)
                         Frame = 5;
                 }
                 if (npc.ai[3] >= 60)
                 {
                     if (npc.ai[3] == 60) Frame = 7;
                     if (npc.ai[3] % 6 == 0) Frame++;
-                    if (Frame == 11)
+                    if (npc.ai[3] >= 126)
                     {
                         Shooting = false;
                         npc.ai[3] = 0;

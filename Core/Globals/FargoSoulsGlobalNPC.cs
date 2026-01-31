@@ -1,15 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -34,6 +31,11 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
@@ -67,7 +69,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool OriPoison;
         public bool EarthPoison;
         public int EarthDoTValue; //value to base Earth Poison DoT on.
-        public bool SBleed;
         //        public bool Shock;
         public bool Rotting;
         public bool LeadPoison;
@@ -75,8 +76,8 @@ namespace FargowiltasSouls.Core.Globals
         public bool Needled;
         public bool SolarFlare;
         public bool TimeFrozen;
-        public bool BlackInferno;
-        public bool HellFireMarked;
+        public bool SoulBurn;
+        public bool SoulBurnMarked;
         // public bool Corrupted;
         // public bool CorruptedForce;
         public bool Electrified;
@@ -93,10 +94,9 @@ namespace FargowiltasSouls.Core.Globals
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
+        public int SqueakyToyTimer;
         //        public bool Villain;
         public bool FlamesoftheUniverse;
-        public bool Lethargic;
-        public int LethargicCounter;
         //        public bool ExplosiveCritter = false;
         //        private int critterCounter = 120;
         public bool Sublimation;
@@ -144,14 +144,13 @@ namespace FargowiltasSouls.Core.Globals
         {
             BrokenArmor = false;
             TimeFrozen = false;
-            SBleed = false;
             // Shock = false;
             Rotting = false;
             LeadPoison = false;
             LeadPoisonSpread = false;
             SolarFlare = false;
-            BlackInferno = false;
-            HellFireMarked = false;
+            SoulBurn = false;
+            SoulBurnMarked = false;
             // Corrupted = false;
             // CorruptedForce = false;
             OriPoison = false;
@@ -247,33 +246,6 @@ namespace FargowiltasSouls.Core.Globals
                 FirstTick = true;
             }
 
-            if (Lethargic && ++LethargicCounter > 3)
-            {
-                LethargicCounter = 0;
-                retval = false;
-            }
-
-            //            if (ExplosiveCritter)
-            //            {
-            //                critterCounter--;
-
-            //                if (critterCounter <= 0)
-            //                {
-            //                    Player player = Main.player[npc.releaseOwner];
-            //                    FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            //                    int damage = 25;
-
-            //                    if (modPlayer.WoodForce || modPlayer.WizardEnchant)
-            //                    {
-            //                        damage *= 5;
-            //                    }
-
-            //                    Projectile.NewProjectile(npc.Center, Vector2.Zero, ModContent.ProjectileType<ExplosionSmall>(), modPlayer.HighestDamageTypeScaling(damage), 4, npc.releaseOwner);
-            //                    //gold critters make coin value go up of hit enemy, millions of other effects eeech
-            //                }
-
-            //            }
             if (SnowChilled)
             {
                 SnowChilledTimer--;
@@ -293,11 +265,12 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void PostAI(NPC npc)
         {
-
-            if (SnowChilled)
+            if (SnowChilled && Main.rand.NextBool(3))
             {
-                int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Snow, npc.velocity.X, npc.velocity.Y, 100, default, 1f);
-                Main.dust[dustId].noGravity = true;
+                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Snow, Alpha: 100, Scale: 0.5f);
+                d.noGravity = true;
+                d.velocity = new(Main.rand.NextFloat(-0.1f, 0.1f), Main.rand.NextFloat(0.2f, 1f));
+                d.fadeIn = 1;
             }
 
             if (TimberArmorPen > 0)
@@ -308,6 +281,9 @@ namespace FargowiltasSouls.Core.Globals
             SuffocationTimer += Suffocation ? 1 : -3;
             if (SuffocationTimer < 0)
                 SuffocationTimer = 0;
+
+            if (SqueakyToyTimer > 0)
+                SqueakyToyTimer--;
 
             if (!npc.friendly && npc.damage > 0
                 && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(WorldSavingSystem.EternityMode && npc.type is NPCID.TheHungry or NPCID.TheHungryII))
@@ -333,7 +309,7 @@ namespace FargowiltasSouls.Core.Globals
                             npcForGrazeCD.GrazeCD = 30;
 
                             if (fargoPlayer.DeviGraze)
-                                SparklingAdoration.OnGraze(fargoPlayer, npc.damage);
+                                SparklingAdoration.OnGraze(Main.LocalPlayer, fargoPlayer, npc.damage);
                         }
                     }
                 }
@@ -361,69 +337,100 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (LeadPoison)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(30))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Lead, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 1f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
+                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Lead, Alpha: 120, Scale: 0.2f);
+                    dust.noGravity = true;
+                    dust.fadeIn = 1.5f;
                 }
+                drawColor.R = (byte)(drawColor.R * 0.6f);
+                drawColor.G = (byte)(drawColor.G * 0.75f);
             }
 
-            /*
-            if (Corrupted || CorruptedForce)
+            if (Rotting)
             {
-                if (Main.rand.Next(8) < 9)
+                if (Main.rand.NextBool(2))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Shadowflame, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 10f;
+                    int dust = Dust.NewDust(npc.position + npc.velocity, npc.width, npc.height, DustID.CorruptGibs, npc.velocity.X * 0.1f, npc.velocity.Y * 0.1f, 0, default, 1.3f);
+                    Main.dust[dust].noGravity = !Main.rand.NextBool(4);
+                    Main.dust[dust].velocity.X *= 0.3f;
+                    Main.dust[dust].velocity.Y -= 0.5f;
                 }
             }
-            */
 
             if (OriPoison)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(3))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.PinkTorch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, 1f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ModContent.DustType<OrichalcumPoisonDust>(), Alpha: 255, Scale: Main.rand.NextFloat(1.2f, 1.8f));
+                    d.velocity.Y -= 2.8f;
+                    d.fadeIn = Main.rand.Next(50);
                 }
+                drawColor = Color.Lerp(Color.White, Color.Magenta, 0.4f);
+            }
+
+            if (EarthPoison)
+            {
+                Color cobalt = new(61, 164, 196);
+                Color mythril = new(157, 210, 144);
+                Color adam = new(221, 85, 125);
+                Color pallad = new(245, 172, 40);
+                Color orichal = new(235, 50, 145);
+                Color titanium = new(130, 140, 136);
+                if (Main.rand.NextBool(10) && !Main.gamePaused)
+                {
+                    Color co = Main.rand.NextFromList(cobalt, mythril, adam, pallad, orichal, titanium);
+                    co = Color.Lerp(Color.Black, co, 0.5f);
+                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2Circular(1, 1), co, 0.6f, 40, true, co);
+                    p.Rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                    p.Spawn();
+                }
+
+                //color that lerps between enchantment colors idk
+                float decider = Main.mouseTextColor - 190;
+                Color c = new();
+                if (decider <= 10)
+                    c = Color.Lerp(cobalt, mythril, decider / 10f);
+                else if (decider <= 20)
+                    c = Color.Lerp(mythril, adam, (decider - 10) / 10f);
+                else if (decider <= 30)
+                    c = Color.Lerp(adam, pallad, (decider - 20) / 10f);
+                else if (decider <= 40)
+                    c = Color.Lerp(pallad, orichal, (decider - 30) / 10f);
+                else if (decider <= 50)
+                    c = Color.Lerp(orichal, titanium, (decider - 40) / 10f);
+                else c = Color.Lerp(titanium, cobalt, (decider - 50) / 10f);
+
+                drawColor = Color.Lerp(Color.White, c, 0.5f);
+                Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, c.R/255f, c.G/255f, c.B/255f);
             }
 
             if (IvyVenom)
             {
-                drawColor = Color.Lerp(Color.White, Color.DarkOliveGreen, 0.5f);
-                int dust = 157;
-                int frequency = 4;
-                if (IvyVenomTime >= 420)
-                {
-                    dust = 107;
-                    frequency = 2;
-                }
+                int type = IvyVenomTime >= 420 ? DustID.JungleSpore : DustID.DryadsWard;
+                int frequency = IvyVenomTime >= 420 ? 4 : 8;
+                if (MagicalCurse) 
+                    frequency /= 2;
+
                 if (Main.rand.NextBool(frequency))
                 {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, dust);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 1f/frequency;
-                    Main.dust[d].scale = 4f/frequency;
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, type, Alpha: 100);
+                    d.noGravity = true;
+                    d.fadeIn = 1.5f;
+                    d.velocity *= 1f / frequency;
+                    d.scale = 4f / frequency;
+
+                    if (Main.rand.NextBool(3) && !Main.dedServ)
+                    {
+                        Gore l = Gore.NewGoreDirect(npc.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(npc.Hitbox), -npc.velocity, GoreID.TreeLeaf_Jungle);
+                        l.timeLeft = 1;
+                        l.alpha = 50;
+                        l.scale = 0.8f;
+                    }
                 }
+
+                drawColor.R = (byte)(drawColor.R * 0.7f);
+                drawColor.B = (byte)(drawColor.B * 0.9f);
             }
             if (Sublimation)
             {
@@ -436,96 +443,43 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (BlackInferno)
+            if (SoulBurn)
             {
                 if (Main.rand.Next(4) < 3)
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.SolarFlare, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.DungeonSpirit, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, Scale: 1.4f);
+                    d.noGravity = true;
+                    d.velocity.Y -= 2f;
+                    if (SoulBurnMarked)
                     {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
+                        d.scale *= 1.5f;
+                        d.velocity.Y *= 2f;
                     }
                 }
             }
 
-            if (HellFireMarked)
+            if (SoulBurnMarked)
             {
-                if (Main.rand.NextBool(3))
+                if (Main.rand.NextBool(3) && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(npc.position, npc.width, npc.height, DustID.SolarFlare, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, Scale: 4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-
-                    d.velocity *= 3;
+                    var metaball = ModContent.GetInstance<HellZoneMetaball>();
+                    Vector2 metaPos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
+                    metaball.CreateParticle(metaPos, Main.rand.NextVector2Circular(0.1f, 0.1f) * (SoulBurn ? 30 : 1), 50);
                 }
-            }
-
-            if (SBleed)
-            {
-                if (Main.rand.Next(4) < 3)
-                {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Blood, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].shader = GameShaders.Armor.GetSecondaryShader(56, Main.LocalPlayer);
-
-                    Dust d = Main.dust[dust];
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-                }
+                Lighting.AddLight(npc.Center, TorchID.Ice);
             }
 
             if (Suffocation)
                 drawColor = Colors.RarityPurple;
 
-            //            if (Villain)
-            //            {
-            //                if (Main.rand.Next(4) < 3)
-            //                {
-            //                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.AncientLight, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100);
-            //                    Main.dust[dust].noGravity = true;
-            //                    Main.dust[dust].velocity *= 1.8f;
-            //                    Dust expr_1CCF_cp_0 = Main.dust[dust];
-            //                    expr_1CCF_cp_0.velocity.Y = expr_1CCF_cp_0.velocity.Y - 0.5f;
-            //                    if (Main.rand.NextBool(4))
-            //                    {
-            //                        Main.dust[dust].noGravity = false;
-            //                        Main.dust[dust].scale *= 0.5f;
-            //                    }
-            //                }
-
-            //                Lighting.AddLight((int)(npc.position.X / 16f), (int)(npc.position.Y / 16f + 1f), 1f, 0.3f, 0.1f);
-            //            }
-
             if (Electrified)
             {
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(3))
                 {
-                    int dust = Dust.NewDust(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.8f;
-                    if (Main.rand.NextBool(3))
-                    {
-                        Main.dust[dust].noGravity = false;
-                        Main.dust[dust].scale *= 0.5f;
-                    }
+                    Dust d = Dust.NewDustDirect(new Vector2(npc.position.X - 2f, npc.position.Y - 2f), npc.width + 4, npc.height + 4, DustID.Electric, Alpha: 100, Scale: 0.5f);
+                    d.velocity *= 1.6f;
+                    d.velocity.Y -= 1f;
+                    d.position = Vector2.Lerp(d.position, npc.Center, 0.5f);
                 }
 
                 Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, 0.3f, 0.8f, 1.1f);
@@ -538,42 +492,33 @@ namespace FargowiltasSouls.Core.Globals
                 drawColor.B = (byte)(drawColor.B * 0.7f);
             }
 
-            if (CurseoftheMoon)
+            if (CurseoftheMoon || Sadism)
             {
-                int d = Dust.NewDust(npc.Center, 0, 0, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].scale += 0.5f;
-
-                if (Main.rand.Next(4) < 3)
+                if (Main.rand.NextBool(30))
                 {
-                    d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Vortex, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
+                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ModContent.DustType<MutantFangDust>(), Alpha: 255, Scale: 3f);
+                    float scale = Main.rand.NextFloat(1, 2);
+                    d.customData = npc;
+                    d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
+                    d.position = npc.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
+                    d.scale = scale;
                 }
-            }
 
-            if (Sadism)
-            {
-                if (Main.rand.NextBool(7))
-                {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.UltraBrightTorch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, Color.White, 4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 2f;
-                }
+                Lighting.AddLight(npc.Center, TorchID.UltraBright);
             }
 
             if (GodEater)
             {
-                if (Main.rand.NextBool(7))
+                //this is eternal armor themed instead of normal god eater visuals
+                if (Main.rand.NextBool(3) && !Main.gamePaused)
                 {
-                    int dust = Dust.NewDust(npc.position - new Vector2(2f, 2f), npc.width + 4, npc.height + 4, DustID.GemAmethyst, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, Color.White, 4f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.2f;
-                    Main.dust[dust].velocity.Y -= 0.15f;
+                    Color c = Color.Lerp(Color.HotPink, new(51, 255, 191), Main.rand.NextFloat());
+                    Particle p = new HexagonParticle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Vector2.Zero, c, Main.rand.NextFloat(0.5f, 0.9f), Main.rand.Next(30, 50), true, c);
+                    p.Rotation = Main.rand.NextBool() ? MathHelper.PiOver2 : 0;
+                    p.Velocity.Y -= Main.rand.NextFloat(1, 3);
+                    p.Spawn();
                 }
-                Lighting.AddLight(npc.position, 0.15f, 0.03f, 0.09f);
+                Lighting.AddLight(npc.Center, TorchID.Rainbow);
             }
 
             if (Chilled)
@@ -772,12 +717,12 @@ namespace FargowiltasSouls.Core.Globals
             }
 
             //100 dps
-            if (BlackInferno)
+            if (SoulBurn)
             {
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;
 
-                int hellfireMarkedMultiplier = HellFireMarked ? 10 : 1;
+                int hellfireMarkedMultiplier = SoulBurnMarked ? 10 : 1;
 
                 npc.lifeRegen -= 200 * hellfireMarkedMultiplier;
 
@@ -1080,6 +1025,15 @@ namespace FargowiltasSouls.Core.Globals
                 NecroEffect.NecroSpawnGraveEnemy(npc, player, modPlayer);
             }
 
+            if (player.heldProj > -1 && Main.projectile[player.heldProj] is Projectile chainsaw && chainsaw.TypeAlive<TreeChainsawProj>())
+            {
+                for (int i = 0; i < 14; i++)
+                {
+                    Projectile.NewProjectile(chainsaw.GetSource_FromThis(), chainsaw.Center + chainsaw.velocity.SafeNormalize(Vector2.Zero) * chainsaw.width / 2, chainsaw.velocity.SafeNormalize(Vector2.Zero).RotatedByRandom(MathHelper.TwoPi) * 16,
+                        ModContent.ProjectileType<TreeChainsawSplinter>(), chainsaw.damage, chainsaw.knockBack, chainsaw.owner);
+                }
+            }
+
             if (!lootMultiplierCheck)
             {
                 lootMultiplierCheck = true;
@@ -1168,6 +1122,9 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.WallofFlesh:
                     npcLoot.Add(BossDrop(ModContent.ItemType<FleshHand>()));
+                    break;
+                case NPCID.QueenSlimeBoss:
+                    npcLoot.Add(BossDrop(ModContent.ItemType<SlimeQueenScepter>()));
                     break;
 
                 case NPCID.TheDestroyer:
@@ -1351,7 +1308,7 @@ namespace FargowiltasSouls.Core.Globals
                     divisor = 35;
                     mult = 1f;
                 }
-                modifiers.FlatBonusDamage += (int) (mult * modPlayer.EbonwoodCharge / divisor);
+                modifiers.FlatBonusDamage += (int) (mult * player.GetCooldown<EbonwoodEffect>() / divisor);
             }
 
             if (TimberArmorPen > 0)

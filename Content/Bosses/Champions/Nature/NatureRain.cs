@@ -29,8 +29,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Wet, 300);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Frostburn, 300);
+            //if (WorldSavingSystem.EternityMode)
+                //target.AddBuff(BuffID.Frostburn, 300);
         }
     }
 }

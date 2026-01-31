@@ -15,10 +15,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
 
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -31,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
+            player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             player.FargoSouls().NecromanticBrewItem = Item;
             player.AddEffect<NecroBrewSpin>(Item);
             player.AddEffect<SkeleMinionEffect>(Item);

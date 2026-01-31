@@ -1,11 +1,11 @@
-﻿using Terraria.ModLoader;
-using Terraria.ID;
-using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
@@ -36,9 +36,21 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void HoldItem(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.EgyptianFlailCD <= 0 && modPlayer.EgyptianFlailCD % 3 == 0)
+            if (modPlayer.EgyptianFlailCD <= 0 && player.HandPosition != null)
             {
-                Dust.NewDust(player.Center, 2, 2, DustID.Shadowflame);
+                Dust d = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Shadowflame, Scale: 1.5f);
+                d.velocity *= 0f;
+                d.noGravity = true;
+                d.fadeIn = 1;
+                d.velocity += player.velocity;
+
+                if (Main.rand.NextBool(2))
+                {
+                    d.position += Utils.RandomVector2(Main.rand, -4f, 4f);
+                    d.scale += Main.rand.NextFloat();
+                }
+                else if (Main.rand.NextBool(2))
+                    d.velocity = Main.rand.NextVector2Circular(3, 3);
             }
         }
 

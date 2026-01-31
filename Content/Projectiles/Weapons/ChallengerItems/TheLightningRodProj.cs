@@ -24,14 +24,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void SetDefaults()
         {
-            Projectile.width = 132;
-            Projectile.height = 132;
+            Projectile.width = 142;
+            Projectile.height = 146;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.scale = 1.5f;
             Projectile.hide = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.alpha = 0;
@@ -83,9 +82,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             player.itemAnimation = 2; //15;
                                       //player.itemAnimationMax = 15;
 
-            const float maxRotation = MathHelper.Pi / 6.85f / 1.5f; //spin up to full speed
+            const float maxRotation = MathHelper.Pi / 6.85f / 1.1f; //spin up to full speed
             float modifier = maxRotation * (Projectile.ai[0] == 0 ? Math.Min(1f, Projectile.localAI[0] / 80f) : 1f);
-
+            
             if (Projectile.ai[0] == 0f) //while held
             {
                 Projectile.localAI[0] += player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().AttackSpeed - 1f;
@@ -103,7 +102,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
                 if (Projectile.localAI[0] > 40)
                 {
-                    Projectile.ai[1] = 1f;
+                    if (Projectile.ai[1] != 1)
+                        SoundEngine.PlaySound(SoundID.Item122, Projectile.Center);
+                    Projectile.ai[1] = 1f;   
                 }
 
                 if (Projectile.localAI[0] > 120) //time to throw
@@ -212,6 +213,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/ChallengerItems", "TheLightningRodProj_glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D outline = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/ChallengerItems", "TheLightningRodProj_outline", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
@@ -219,21 +222,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             if (Projectile.ai[1] != 0f)
             {
-                Color color26 = lightColor;
-                color26 = Projectile.GetAlpha(color26);
+                Color color26 = Color.SkyBlue;//lightColor;
+                //color26 = Projectile.GetAlpha(color26);
 
-                for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+                if (Projectile.ai[0] != 0)
                 {
-                    Color color27 = color26 * 0.5f;
-                    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Vector2 value4 = Projectile.oldPos[i];
-                    float num165 = Projectile.oldRot[i];
-                    Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                    for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+                    {
+                        Color color27 = color26 * 0.3f;
+                        color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                        Vector2 value4 = Projectile.oldPos[i];
+                        float num165 = Projectile.oldRot[i];
+                        Main.EntitySpriteDraw(outline, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                    }
                 }
+                Main.EntitySpriteDraw(outline, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
+                color26, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
-
+        
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
                 Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
+                Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+
             return false;
         }
     }

@@ -41,7 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                     BuffID.Chilled,
                     BuffID.OnFire,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -765,7 +764,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
                 target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
             }
-            target.AddBuff(BuffID.Bleeding, 300);
+            //target.AddBuff(BuffID.Bleeding, 300);
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -781,7 +780,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

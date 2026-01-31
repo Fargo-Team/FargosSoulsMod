@@ -81,7 +81,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             LithosphericCluster.ActiveEffect(player, Item);
 
             fargoPlayer.MasochistSoul = true;
-            fargoPlayer.MasochistSoulItem = Item;
 
             player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
 
@@ -143,8 +142,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //rotting heart
             fargoPlayer.RottingHeartItem = Item;
             //player.AddEffect<RottingHeartEaters>(Item);
-            if (fargoPlayer.RottingHeartCD > 0)
-                fargoPlayer.RottingHeartCD -= 2;
 
             //gutted heart
             player.AddEffect<GuttedHeartEffect>(Item);
@@ -192,7 +189,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[BuffID.CursedInferno] = true;
             player.buffImmune[BuffID.Ichor] = true;
             player.buffImmune[BuffID.Electrified] = true;
-            fargoPlayer.FusedLens = true;
             fargoPlayer.DubiousCircuitry = true;
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
@@ -205,7 +201,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //magical bulb
             player.buffImmune[BuffID.Venom] = true;
-            fargoPlayer.MagicalBulb = true;
             player.AddEffect<BulbKeyEffect>(Item);
             player.AddEffect<BulbRegenEffect>(Item);
 
@@ -238,7 +233,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //player.AddEffect<CelestialRuneAttacks>(Item);
 
             //verdant doomsayer
-            fargoPlayer.MoonChalice = true;
 
             //chalice of the moon
             player.buffImmune[BuffID.VortexDebuff] = true;
@@ -275,7 +269,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
             player.buffImmune[ModContent.BuffType<JammedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
+            player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             //player.buffImmune[ModContent.BuffType<LowGroundBuff>()] = true;
             player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;

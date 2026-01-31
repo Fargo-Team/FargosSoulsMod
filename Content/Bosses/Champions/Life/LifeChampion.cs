@@ -39,7 +39,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             [
                 BuffID.Chilled,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
                     ModContent.BuffType<HellFireMarkedBuff>(),
             ]);
 
@@ -725,10 +724,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             for (int i = 0; i < 3; i++)
             {
-                Vector2 origin = NPC.Center - new Vector2(300, 200) * NPC.scale;
-                int d = Dust.NewDust(origin, (int)(600 * NPC.scale), (int)(400 * NPC.scale), DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 4f;
+                Dust c = Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2Circular(100, 100), DustID.Firefly, Scale: 1.5f);
+                c.velocity *= 0.3f;
             }
 
             //NPC.rotation += (float)Math.PI * 2 / 90;
@@ -809,7 +806,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -833,7 +831,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

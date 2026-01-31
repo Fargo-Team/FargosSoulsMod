@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items
         public static List<int> Broadswords = [ ItemID.BluePhasesaber, ItemID.GreenPhasesaber, ItemID.PurplePhasesaber, ItemID.YellowPhasesaber, ItemID.OrangePhasesaber, ItemID.RedPhasesaber, ItemID.WhitePhasesaber,
             ItemID.NightsEdge, ItemID.Excalibur, ItemID.TrueExcalibur, ItemID.TrueNightsEdge, ItemID.TheHorsemansBlade, ItemID.TerraBlade, ItemID.LucyTheAxe];
 
-        public static int[] AllowedModdedSwords = { ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<TreeSword>(), ModContent.ItemType<SlimeRain>() };
+        public static int[] AllowedModdedSwords = { ModContent.ItemType<TheBaronsTusk>(), /*ModContent.ItemType<TreeSword>(),*/ ModContent.ItemType<SlimeRain>() };
         public static bool BroadswordRework(Item item)
         {
             if (!WorldSavingSystem.EternityMode)

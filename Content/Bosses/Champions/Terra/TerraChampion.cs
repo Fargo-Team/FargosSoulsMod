@@ -742,11 +742,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.OnFire, 600);
+            /*target.AddBuff(BuffID.OnFire, 600);
             if (WorldSavingSystem.EternityMode)
             {
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
-            }
+            }*/
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -762,7 +762,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

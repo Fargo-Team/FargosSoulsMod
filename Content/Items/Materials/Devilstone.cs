@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 30;
+            Item.ResearchUnlockCount = 30;
         }
 
         public override void SetDefaults()

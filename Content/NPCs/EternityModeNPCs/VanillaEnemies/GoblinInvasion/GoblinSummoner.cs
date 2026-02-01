@@ -321,7 +321,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 SoundEngine.PlaySound(SoundID.Item20, npc.Center);
                 Vector2 pos = npc.Center - new Vector2(0, 60);
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center) * 10, ModContent.ProjectileType<TentaclePortal>(), FargoSoulsUtil.ScaledProjectileDamage(100), 1, -1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center) * pos.Distance(target.Center)/18, ModContent.ProjectileType<TentaclePortal>(), FargoSoulsUtil.ScaledProjectileDamage(100), 1, -1);
             }
             if (AttackTimer == 60)
             {

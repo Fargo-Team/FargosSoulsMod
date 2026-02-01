@@ -433,6 +433,13 @@ ReleasedMutant: {
 	Introduction: 你早就听说过我了。至于你呢？不是，我才不关心你的名字呢。我只关心你有多少钱能买我的东西。
 }
 
+ReleasedAbom: {
+	// DisplayName: ???
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	// TalkToHim: Who are you?
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
 // BloodPuddle.DisplayName: Blood Puddle
 // SoulVortex.DisplayName: Soul Vortex
 // CactusMimic.DisplayName: Cactus Mimic
@@ -440,3 +447,4 @@ ReleasedMutant: {
 // TavernkeepPortal.DisplayName: Tavernkeep Portal
 // GoblinFlag.DisplayName: Goblin Flag
 // GoblinBarrel.DisplayName: Goblin Barrel
+// AbomCage.DisplayName: Caged Abominationn

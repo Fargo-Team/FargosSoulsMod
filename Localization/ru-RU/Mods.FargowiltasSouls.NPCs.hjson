@@ -394,6 +394,13 @@ ReleasedMutant: {
 	Introduction: Ты обо мне уже знаешь. А ты кто такой? Не надо имён. Надо знать, сколько денег ты потратишь на то, чем я торгую.
 }
 
+ReleasedAbom: {
+	// DisplayName: ???
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	// TalkToHim: Who are you?
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
 BloodPuddle.DisplayName: Кровавая лужица
 SoulVortex.DisplayName: Вихрь душ
 CactusMimic.DisplayName: Мимик-кактус
@@ -401,3 +408,4 @@ BowlingSpit.DisplayName: Комок слюней
 // TavernkeepPortal.DisplayName: Tavernkeep Portal
 // GoblinFlag.DisplayName: Goblin Flag
 // GoblinBarrel.DisplayName: Goblin Barrel
+// AbomCage.DisplayName: Caged Abominationn

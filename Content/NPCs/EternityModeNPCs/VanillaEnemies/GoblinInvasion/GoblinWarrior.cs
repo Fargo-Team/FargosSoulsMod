@@ -177,7 +177,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
                     NPC n = Main.npc[i];
-                    if (n.Alive() && n.type == ModContent.NPCType<GoblinBarrel>() && n.Hitbox.Intersects(npc.Hitbox))
+                    if (n.Alive() && (n.type == ModContent.NPCType<GoblinBarrel>() || n.type == ModContent.NPCType<AbomCage>()) && n.Hitbox.Intersects(npc.Hitbox))
                     {
                         n.velocity = new Vector2(6 * npc.direction, -10);
                         npc.velocity = new Vector2(2 * -npc.direction, -2);

@@ -61,6 +61,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         //2 hit sounds
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
+            if (npc.life <= 0)
             SoundEngine.PlaySound(SoundID.NPCDeath1);
             base.HitEffect(npc, hit);
         }
@@ -93,17 +94,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             base.OnKill(npc);
 
             
-            if (NPC.downedGoblins && !WorldSavingSystem.HaveForcedAbomFromGoblins)
-            {
-                WorldSavingSystem.HaveForcedAbomFromGoblins = true;
+            //if (NPC.downedGoblins && !WorldSavingSystem.HaveForcedAbomFromGoblins)
+            //{
+            //    WorldSavingSystem.HaveForcedAbomFromGoblins = true;
 
-                if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
-                {
-                    int p = Player.FindClosest(npc.Center, 0, 0);
-                    if (p != -1)
-                        NPC.SpawnOnPlayer(p, modNPC.Type);
-                }
-            }
+            //    if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+            //    {
+            //        int p = Player.FindClosest(npc.Center, 0, 0);
+            //        if (p != -1)
+            //            NPC.SpawnOnPlayer(p, modNPC.Type);
+            //    }
+            //}
         }
     }
 }

@@ -92,9 +92,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             return false;
         }
-        public override bool CheckActive()
+        public override void DrawBehind(int index)
         {
-            return Main.invasionType != InvasionID.GoblinArmy;
+            Main.instance.DrawCacheNPCsMoonMoon.Add(index);
+            //base.DrawBehind(index);
         }
         public override void AI()
         {
@@ -102,6 +103,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 NPC.TargetClosest();
             }
+            NPC.hide = true;
             //NPC.spriteDirection = 1;
             NPC owner = Main.npc[(int)NPC.ai[0]];
             //place flag if owner dead or close to player
@@ -138,10 +140,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         Main.npc[i].GetGlobalNPC<Goblins>().BuffedTime = 60;
                     }
                 }
+                
             }
             if (NPC.ai[2] == 1)
             {
-                
+
                 
                 NPC.noTileCollide = false;
                 if (NPC.collideY && Collision.SolidCollision(NPC.BottomLeft, NPC.width, 5, true))
@@ -153,8 +156,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         Gore.NewGore(NPC.GetSource_FromAI(), NPC.Bottom, Vector2.Zero, Main.rand.Next(11, 14));
                     }
                     NPC.ai[2] = 2;
+                    for (int i = (int)NPC.Bottom.X - 230; i < NPC.Bottom.X + 230; i += 16)
+                    {
+                        int y = LumUtils.FindGroundVertical(new Vector2(i, NPC.Bottom.Y).ToTileCoordinates()).Y;
+                        if (y > NPC.localAI[1] / 16)
+                        {
+                            
+                            NPC.localAI[1] = y*16+16;
+                            
+                        }
+                        //Dust.QuickDust((int)i / 16, y, Color.Red);
+
+                    }
                     NPC.localAI[0] = NPC.Bottom.X;
-                    NPC.localAI[1] = NPC.Bottom.Y;
+                    //NPC.localAI[1] = NPC.Bottom.Y;
                     NPC.netUpdate = true;
                 }
                 if (NPC.localAI[2] > 0) NPC.localAI[2]--;

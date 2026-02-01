@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     // 1/6 teleport to an npc it can pick up
                     if (Main.rand.NextBool(6))
                     {
-                        int[] validNPCs = [ModContent.NPCType<GoblinFlag>(), ModContent.NPCType<GoblinBarrel>()];
+                        int[] validNPCs = [ModContent.NPCType<GoblinFlag>(), ModContent.NPCType<GoblinBarrel>(), ModContent.NPCType<AbomCage>()];
                         for (int i = 0; i < Main.maxNPCs; i++)
                         {
                             NPC n = Main.npc[i];

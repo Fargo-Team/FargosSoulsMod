@@ -168,7 +168,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             float x = 1;
             if (currIndex >= lastIndex - 5)
             {
-                Main.NewText("yo");
                 x = 1 - (currIndex - (lastIndex-5)) / 4f;
             }
             float realPercent = (completionRatio * Projectile.oldPos.Length) / lastIndex;

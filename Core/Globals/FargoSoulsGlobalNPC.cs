@@ -253,7 +253,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (SnowChilledTimer <= 0)
                     SnowChilled = false;
 
-                if (SnowChilledTimer % 2 == 1)
+                if (SnowChilledTimer % 2 == 1 && npc.knockBackResist > 0)
                 {
                     npc.position = npc.oldPosition;
                     retval = false;

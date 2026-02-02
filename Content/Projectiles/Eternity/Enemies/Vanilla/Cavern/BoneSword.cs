@@ -39,36 +39,36 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            if (!((int)Projectile.ai[0]).IsWithinBounds(Main.maxNPCs) || Main.npc[(int)Projectile.ai[0]] == null || !Main.npc[(int)Projectile.ai[0]].active || !Skeletons.MeleeSkeletons.Contains(Main.npc[(int)Projectile.ai[0]].type))
-            {
+            //if (!((int)Projectile.ai[0]).IsWithinBounds(Main.maxNPCs) || Main.npc[(int)Projectile.ai[0]] == null || !Main.npc[(int)Projectile.ai[0]].active || !Skeletons.MeleeSkeletons.Contains(Main.npc[(int)Projectile.ai[0]].type))
+            //{
 
-                Projectile.ai[0] = -1;
-                return false;
-            }
-            Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            Vector2 origin = (Projectile.spriteDirection == -1 ? t.Size() : Vector2.UnitY * t.Height()) - Vector2.UnitY * 8;
-            lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
-            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+            //    Projectile.ai[0] = -1;
+            //    return false;
+            //}
+            //Asset<Texture2D> t = TextureAssets.Projectile[Type];
+            //Vector2 origin = (Projectile.spriteDirection == -1 ? t.Size() : Vector2.UnitY * t.Height()) - Vector2.UnitY * 8;
+            //lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
+            //float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
 
-            SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            Color glowColorBase = AngryBones.weaponGlowColor((int)Projectile.localAI[0]);
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, origin, 1, effects);
+            //SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            //Color glowColorBase = AngryBones.weaponGlowColor((int)Projectile.localAI[0]);
+            //Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, origin, 1, effects);
 
-            float fade = 30;
-            if (AttackTimer > 0 && AttackTimer < Skeletons.TelegraphTime + fade)
-            {
-                float progress = AttackTimer / Skeletons.TelegraphTime;
-                if (progress > 1)
-                    progress = 1 - (AttackTimer - Skeletons.TelegraphTime) / fade;
-                progress *= progress;
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
-                ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
-                shader3.Apply(Projectile, new Terraria.DataStructures.DrawData?());
+            //float fade = 30;
+            //if (AttackTimer > 0 && AttackTimer < Skeletons.TelegraphTime + fade)
+            //{
+            //    float progress = AttackTimer / Skeletons.TelegraphTime;
+            //    if (progress > 1)
+            //        progress = 1 - (AttackTimer - Skeletons.TelegraphTime) / fade;
+            //    progress *= progress;
+            //    Main.spriteBatch.UseBlendState(BlendState.Additive);
+            //    ArmorShaderData shader3 = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
+            //    shader3.Apply(Projectile, new Terraria.DataStructures.DrawData?());
 
-                Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor * progress * 2.5f, Projectile.rotation, origin, 1, effects);
+            //    Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor * progress * 2.5f, Projectile.rotation, origin, 1, effects);
 
-                Main.spriteBatch.ResetToDefault();
-            }
+            //    Main.spriteBatch.ResetToDefault();
+            //}
             return false;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -92,12 +92,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            float rotangle = Projectile.rotation - MathHelper.PiOver4;
-            if (Projectile.spriteDirection < 0)
-                rotangle -= MathHelper.PiOver2;
+            float rotangle = Projectile.rotation /*- MathHelper.PiOver4*/;
+            //if (Projectile.spriteDirection < 0)
+            //    rotangle -= MathHelper.PiOver2;
 
             float num6 = 0f;
-            if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center + rotangle.ToRotationVector2() * 80, 22f * Projectile.scale, ref num6))
+            
+            if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center + rotangle.ToRotationVector2() * 60, 22f * Projectile.scale, ref num6))
             {
                 return true;
             }
@@ -114,71 +115,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             else
             {
                 NPC owner = Main.npc[(int)Projectile.ai[0]];
-                Projectile.spriteDirection = owner.spriteDirection;
-                Projectile.localAI[0] = owner.type;
-                Projectile.timeLeft = 200;
+                Skeletons skele = owner.GetGlobalNPC<Skeletons>();
+                Vector2 armrot = skele.ArmRotation.ToRotationVector2();
+                armrot.Y *= owner.spriteDirection;
+                int frameNumber = (owner.frame.Y / owner.frame.Height);
+                int offx = -9;
+                if (owner.type == NPCID.SkeletonAstonaut) offx = -6;
+                Vector2 armpos = owner.Center + new Vector2(offx * owner.spriteDirection * owner.scale, -4 * owner.scale + (frameNumber % 5 == 0 ? 2 : 0));
+                Rectangle armSource = new Rectangle(0, 0, 16, 8);
+                Vector2 handPos = armpos + armrot.RotatedBy(owner.spriteDirection == -1 ? MathF.PI : 0) * armSource.Width * 0.6f * owner.scale;
 
-                if (owner.TryGetGlobalNPC(out Skeletons skele))
-                    AttackTimer = skele.AttackTimer;
-
-                if (owner.spriteDirection == 1)
-                {
-                    Projectile.Center = owner.Left + new Vector2(12, 3);
-                }
-                else
-                {
-                    Projectile.Center = owner.Right + new Vector2(-12, 3);
-                }
-                Projectile.velocity = Vector2.Zero;
-
-                //if (owner.spriteDirection == 1)
-                //{
-                //  Projectile.rotation = MathHelper.ToRadians(135);
-                //}
-                //else
-                //{
-                //    Projectile.rotation = MathHelper.ToRadians(315);
-                //}
-                float downAngle = owner.spriteDirection == 1 ? -36 : -36;
-                float upAngle = owner.spriteDirection == 1 ?  -6: -6;
-
-                float lerpSpeed = 0.08f;
-                if (AttackTimer > 0)
-                {
-                    lerpSpeed = 0.2f;
-                    float angle = upAngle;
-                    float startAngle = -80;
-                    float endAngle = 140;
-                    if (AttackTimer < Skeletons.TelegraphTime)
-                    {
-                        float progress = AttackTimer / Skeletons.TelegraphTime;
-                        progress = MathF.Sqrt(progress);
-                        angle = MathHelper.SmoothStep(angle, startAngle, progress);
-                    }
-                    else if (AttackTimer < Skeletons.TelegraphTime + Skeletons.AttackTime)
-                    {
-                        float progress = (AttackTimer - Skeletons.TelegraphTime) / Skeletons.AttackTime;
-                        angle = MathHelper.SmoothStep(startAngle, endAngle, progress);
-                    }
-
-                        downAngle = upAngle = angle;
-                }
-
-                //Main.NewText(owner.frame.Y);
-                if (owner.spriteDirection < 0)
-                {
-                    downAngle *= -1;
-                    upAngle *= -1;
-                }
-                    
-                if (owner.frame.Y >= 5 * owner.frame.Height && owner.frame.Y <= 7 * owner.frame.Height || owner.frame.Y >= 12 * owner.frame.Height && owner.frame.Y <= 14 * owner.frame.Height)
-                {
-                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(downAngle), lerpSpeed);
-                }
-                else
-                {
-                    Projectile.rotation = Projectile.rotation.AngleLerp(MathHelper.ToRadians(upAngle), lerpSpeed);
-                }
+                Projectile.Center = handPos;
+                Projectile.rotation = owner.rotation + armrot.ToRotation() + MathHelper.ToRadians(owner.spriteDirection == 1 ? 225 : 225+90) + Math.Abs(skele.SwordRotation) * owner.spriteDirection;
+                AttackTimer = skele.AttackTimer;
+                Projectile.timeLeft = 2;
             }
             base.AI();
         }

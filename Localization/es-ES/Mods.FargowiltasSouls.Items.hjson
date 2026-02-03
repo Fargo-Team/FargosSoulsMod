@@ -2749,11 +2749,11 @@ MoonBow: {
 }
 
 KamikazeSquirrelStaff: {
-	// DisplayName: Kamikaze Squirrel Staff
+	// DisplayName: Dynamite Squirrel Staff
 	/* Tooltip:
 		'''
-		Summons friendly squirrels to cuddle your foes
-		Right click to make them explode
+		Summons a improvised squirrel to fight for you
+		'Don't leave them unattended...'
 		''' */
 }
 

@@ -1235,7 +1235,7 @@ namespace FargowiltasSouls.Core.Globals
         // TODO: damageDone or hitInfo.Damage ?
         public void OnHitByEither(NPC npc, Player player, int damageDone)
         {
-            if (Anticoagulation && player.whoAmI == Main.myPlayer)
+            if (Anticoagulation && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<Bloodshed>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))
@@ -1245,7 +1245,7 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (Cursed && player.whoAmI == Main.myPlayer)
+            if (Cursed && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<DarkBall>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))

@@ -346,7 +346,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle rectangle = texture.Frame(2, Main.projFrames[Type], FrameX, Projectile.frame);
             Vector2 origin = rectangle.Size() / 2f;
-            Vector2 drawpos = Projectile.Center - Vector2.UnitY * 1 + Main.rand.NextVector2CircularEdge(1, 1);
+            Vector2 drawpos = Projectile.Center - Vector2.UnitY * 1;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Color c = lightColor;

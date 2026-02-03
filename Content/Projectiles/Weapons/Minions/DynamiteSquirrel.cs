@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
@@ -174,17 +175,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (!Latched)
             {
-                if (Projectile.ai[0] != 0 ) //flying
+                if (Projectile.ai[0] != 0) //flying
                 {
-                    Projectile.direction = Projectile.velocity.X.NonZeroSign();
-                    int num109 = 6;
-                    if (Main.rand.Next(4) == 0)
-                        num109 = 31;
+                    if (Math.Abs(Projectile.velocity.X) > 1)
+                        Projectile.direction = Projectile.velocity.X.NonZeroSign();
 
-                    int num110 = Dust.NewDust(new Vector2(Projectile.position.X + (float)(Projectile.width / 2) - 4f, Projectile.position.Y + (float)(Projectile.height / 2) - 4f) - Projectile.velocity, 10, 10, num109, (0f - Projectile.velocity.X) * 0.5f, Projectile.velocity.Y * 0.5f, Scale: 1.3f);
-                    Main.dust[num110].velocity.X = Main.dust[num110].velocity.X * 0.2f;
-                    Main.dust[num110].velocity.Y = Main.dust[num110].velocity.Y * 0.2f - 0.2f;
-                    Main.dust[num110].noGravity = true;
+                    Dust d = Dust.NewDustDirect(new Vector2(Projectile.position.X + (Projectile.width / 2) - 4f, Projectile.position.Y + (Projectile.height / 2) - 4f) - Projectile.velocity, 10, 10, Main.rand.NextBool(4) ? DustID.Smoke : DustID.Torch, (0f - Projectile.velocity.X) * 0.5f, Projectile.velocity.Y * 0.5f, Scale: 1.3f);
+                    d.velocity *= 0.2f;
+                    d.velocity.Y -= 0.2f;
+                    d.noGravity = true;
                     Projectile.rotation = Projectile.velocity.ToRotation() + (-Projectile.direction > 0 ? -MathHelper.Pi : MathHelper.TwoPi);
                 }
                 else Projectile.rotation = 0;

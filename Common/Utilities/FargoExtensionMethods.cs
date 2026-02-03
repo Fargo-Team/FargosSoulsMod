@@ -264,9 +264,9 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static float ActualClassDamage(this Player player, DamageClass damageClass)
             => player.GetTotalDamage(damageClass).Additive * player.GetTotalDamage(damageClass).Multiplicative;
-        public static bool IsWeapon(this Item item)
+        public static bool IsWeapon(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0))) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
         }
         public static bool IsWeaponWithDamageClass(this Item item)
         {

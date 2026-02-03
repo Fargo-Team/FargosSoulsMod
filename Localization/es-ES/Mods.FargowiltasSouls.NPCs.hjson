@@ -394,8 +394,18 @@ ReleasedMutant: {
 	// Introduction: You've already heard of me. But who are you? No, not your name, I don't really care. I'm asking how much money you're willing to spend on my wares.
 }
 
+ReleasedAbom: {
+	// DisplayName: ???
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	// TalkToHim: Who are you?
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
 // BloodPuddle.DisplayName: Blood Puddle
 // SoulVortex.DisplayName: Soul Vortex
 // CactusMimic.DisplayName: Cactus Mimic
 // BowlingSpit.DisplayName: Spit Ball
 // TavernkeepPortal.DisplayName: Tavernkeep Portal
+// GoblinFlag.DisplayName: Goblin Flag
+// GoblinBarrel.DisplayName: Goblin Barrel
+// AbomCage.DisplayName: Caged Abominationn

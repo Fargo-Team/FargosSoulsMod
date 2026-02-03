@@ -4000,3 +4000,13 @@ EarthRock: {
 		'The keepsake from the core itself!'
 		''' */
 }
+
+SlimeQueenScepter: {
+	// DisplayName: Slime Queen's Scepter
+	/* Tooltip:
+		'''
+		Summons a Gelatin Subject that follows your cursor
+		Rams into enemies close to your cursor
+		Shoots crystals at enemies far from your cursor
+		''' */
+}

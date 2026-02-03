@@ -946,5 +946,15 @@ AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
 // WriggleFly.DisplayName: Wriggle Fly
+// BoneSword.DisplayName: Bone Sword
+// GelatinMinion.DisplayName: Gelatin Subject
+// GelatinCrystalProj.DisplayName: Gelatin Crystal
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel

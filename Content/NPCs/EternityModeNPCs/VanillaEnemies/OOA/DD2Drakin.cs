@@ -28,6 +28,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public int Timer = -60;
         public int TimeStart = -1;
 
+        public override void SetDefaults(NPC entity)
+        {
+            base.SetDefaults(entity);
+
+            entity.lifeMax = (int)(entity.lifeMax * 0.7f);
+        }
+
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);

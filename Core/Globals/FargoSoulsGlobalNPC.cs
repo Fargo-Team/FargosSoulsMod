@@ -253,7 +253,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (SnowChilledTimer <= 0)
                     SnowChilled = false;
 
-                if (SnowChilledTimer % 2 == 1)
+                if (SnowChilledTimer % 2 == 1 && npc.knockBackResist > 0)
                 {
                     npc.position = npc.oldPosition;
                     retval = false;
@@ -1122,6 +1122,9 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.WallofFlesh:
                     npcLoot.Add(BossDrop(ModContent.ItemType<FleshHand>()));
+                    break;
+                case NPCID.QueenSlimeBoss:
+                    npcLoot.Add(BossDrop(ModContent.ItemType<SlimeQueenScepter>()));
                     break;
 
                 case NPCID.TheDestroyer:

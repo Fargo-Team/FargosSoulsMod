@@ -40,8 +40,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
             }
             Projectile.rotation += 0.8f;
-            if (++Projectile.localAI[1] < 90)
+            if (++Projectile.localAI[1] < 90 && Projectile.ai[0] == 0)
                 Projectile.velocity *= 1.045f;
+            if (Projectile.ai[0] == 1)
+            {
+                Projectile.velocity.Y += 0.2f;
+            }
             /*for (int i = 0; i < 6; i++)
             {
                 Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
@@ -86,7 +90,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && Projectile.ai[0] == 0)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
     }

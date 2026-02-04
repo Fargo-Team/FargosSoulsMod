@@ -398,12 +398,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 if (Jumping) //landing effects
                 {
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2]}, NPC.Bottom);
-                    for (int i = 0; i < 4; i++)
+                    for (int i = 0; i < 16; i++)
                     {
                         int side = i % 2 == 0 ? 1 : -1;
-                        float speed = Main.rand.NextFloat(4, 6);
+                        float speed = Main.rand.NextFloat(4, 24);
                         Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
-                        Gore gore = Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 10, vel, Main.rand.Next(11, 14), Scale: 2f);
+                        Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
+                        Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                        p.Spawn();
                     }
                     Jumping = false;
                 }
@@ -542,10 +544,17 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (NPC.localAI[0] % 10 == 0) //hermes boot clouds
                             {
                                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanFootstep") with {Variants = [1, 2, 3], Volume = 0.5f}, NPC.Bottom);
+                            }
+                            if (NPC.localAI[0] % 5 == 0)
+                            {
                                 Vector2 vel = (-NPC.velocity).RotatedByRandom(MathHelper.Pi / 11f);
                                 vel /= 2;
-                                //Gore gore = Gore.NewGoreDirect(player.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 10, vel, Main.rand.Next(11, 14), Scale: Main.rand.NextFloat(1.5f, 2f));
-                                //gore.timeLeft /= 2;
+
+                                Vector2 pos = NPC.Bottom - Vector2.UnitY * -5;
+                                if (NPC.velocity.X.NonZeroSign() < 0)
+                                    pos -= Vector2.UnitY * 30; // it's weird but trust me
+                                Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 60, 0.65f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                                p.Spawn();
                             }
 
                             float distance = NPC.Center.X - target.X;
@@ -784,14 +793,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJumpExplosive") with { Variants = [1, 2] }, NPC.Bottom);
                             }
-                            
 
-                            for (int i = 0; i < 4; i++)
+
+                            for (int i = 0; i < 12; i++)
                             {
                                 int side = i % 2 == 0 ? 1 : -1;
-                                float speed = Main.rand.NextFloat(4, 6);
+                                float speed = Main.rand.NextFloat(1, 2);
                                 Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
-                                Gore gore = Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 10, vel, Main.rand.Next(11, 14), Scale: 2f);
+                                Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
+                                Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 160, 0.65f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                                p.Spawn();
                             }
 
                             Jumping = true;

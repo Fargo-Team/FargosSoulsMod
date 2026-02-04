@@ -32,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 1200;
             Projectile.extraUpdates = 1;
+            Projectile.Opacity = 0f;
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -42,6 +43,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void AI()
         {
+            if (Projectile.Opacity < 1f)
+            {
+                Projectile.Opacity = 1f;
+                return;
+            }
+                
             //dust!
             Projectile.ai[1]++;
             int width = 3;   

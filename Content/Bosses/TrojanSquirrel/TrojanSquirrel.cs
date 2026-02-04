@@ -697,7 +697,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (NPC.ai[3] != 0f) //telegraphing jump
                         {
                             int dir = NPC.localAI[0] % 2 == 0 ? 1 : -1;
-                            int maxShake = 8;
+                            int maxShake = 3;
                             float shake = dir * maxShake * (NPC.localAI[0] / threshold);
                             NPC.position.X += shake;
 

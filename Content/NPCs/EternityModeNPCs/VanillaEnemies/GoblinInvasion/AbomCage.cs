@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -18,12 +19,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 {
     public class AbomCage : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", Name);
         public override void SetDefaults()
         {
             NPC.damage = 0;
             NPC.lifeMax = 1000;
-            NPC.width = 92;
-            NPC.height = 92;
+            NPC.width = 100;
+            NPC.height = 80;
             NPC.noTileCollide = false;
             NPC.noGravity = false;
             NPC.knockBackResist = 0;
@@ -186,6 +188,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (NPC.ai[0] >= time)
                 {
                     NPC.StrikeInstantKill();
+                    if (!Main.dedServ)
+                    {
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.TopLeft, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore1").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.TopRight, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore2").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore3").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore4").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.BottomRight, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore5").Type, NPC.scale);
+                    }
                     NPC.NewNPCDirect(NPC.GetSource_Death(), NPC.Center, ModContent.NPCType<ReleasedAbom>());
                 }
             }

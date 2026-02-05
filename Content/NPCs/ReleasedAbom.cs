@@ -16,7 +16,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasi
 
 namespace FargowiltasSouls.Content.NPCs
 {
-    //[AutoloadHead]
+    [AutoloadHead]
     public class ReleasedAbom : ModNPC
     {
         bool landsound = false;
@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs
                     NPC.ai[0] = 3;
                 }
             }
-            if (NPC.ai[0] == 4)
+            if (NPC.ai[0] == 3)
             {   
                 if (NPC.ai[1] >= 30)
                 {
@@ -221,9 +221,10 @@ namespace FargowiltasSouls.Content.NPCs
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Vector2 bluh = new Vector2(0, (float)Math.Sin(Main.GameUpdateCount / 90f * MathHelper.TwoPi) * 2f);
-            Texture2D QuestionMark = ModContent.Request<Texture2D>("FargowiltasSouls/Content/NPCs/ReleasedMutant_Head", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D QuestionMark = ModContent.Request<Texture2D>("FargowiltasSouls/Content/NPCs/ReleasedAbom_Head", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Rectangle rectangle = new(0, 0, QuestionMark.Width, QuestionMark.Height);
-            if (NPC.ai[0] == 2 && NPC.ai[1] >= 15)
+
+            if (NPC.ai[0] == 3 && NPC.ai[1] >= 15)
             {
                 float opacity = MathHelper.Lerp(0, 1f, ++questionmarkinterpolant * 0.08f);
                 if (opacity >= 1f)

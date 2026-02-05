@@ -656,6 +656,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!Player.HasEffect<ShadewoodEffect>())
                 Player.SetCooldown<ShadewoodEffect>(0);
 
+            Player.IncrementCooldownTowards<SupersonicDashEffect>(-1, 0);
+
             if (!Player.HasEffectEnchant<BeetleEffect>())
             {
                 Beetles = 0;

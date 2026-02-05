@@ -215,13 +215,13 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<MythrilEffect>(true);
             player.SetToggleValue<PalladiumEffect>(true);
             player.SetToggleValue<IronEffect>(true);
-            player.SetToggleValue<CthulhuShield>(true);
+            //player.SetToggleValue<CthulhuShield>(true);
             //player.SetToggleValue<Tin>(true);
             player.SetToggleValue<BeetleEffect>(true);
             player.SetToggleValue<SpiderEffect>(true);
             player.SetToggleValue<GoldToPiggy>(true);
             player.SetToggleValue<JungleDashEffect>(true);
-            player.SetToggleValue<SupersonicTabi>(true);
+            player.SetToggleValue<SupersonicDashEffect>(true);
             player.SetToggleValue<ValhallaDashEffect>(true);
             player.SetToggleValue<SquireMountJump>(true);
             player.SetToggleValue<SquireMountSpeed>(true);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -22,6 +23,7 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Terraria;
@@ -547,7 +549,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.blackBelt = false;
                 }
                 int denom = 6;
-                if (Main.rand.NextBool(denom))
+                //if (Main.rand.NextBool(denom))
                 {
                     Player.SetImmuneTimeForAllTypes(Player.longInvince ? 120 : 80);
                     if (Player.whoAmI == Main.myPlayer)
@@ -555,7 +557,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                         NetMessage.SendData(MessageID.Dodge, -1, -1, null, Player.whoAmI, 1f);
                     }
                     if (Player.HasEffect<HallowedPendantEffect>())
-                        HallowedPendantEffect.PendantRays(Player, FargoSoulsUtil.HighestDamageTypeScaling(Player, 800), 1200);
+                        HallowedPendantEffect.PendantRays(Player, FargoSoulsUtil.HighestDamageTypeScaling(Player, 800), 1200, true);
+
+                    SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot, Player.Center);
+                    for (int i = 0; i < 8; i++)
+                    {
+                        Vector2 velocity = 8 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 8 * i);
+                        Particle p = new SparkParticle(Player.Center + velocity, velocity, Color.Crimson, 1, 30);
+                        p.Spawn();
+                    }
+
                     return true;
                 }
             }

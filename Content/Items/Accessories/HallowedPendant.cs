@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
             if (EffectItem(player).type == ModContent.ItemType<HallowedPendant>())
                 PendantRays(player, (int)(BaseDamage(player) * ScaleDamage), 500);
         }
-        public static void PendantRays(Player player, int baseDamage, int maxDistance)
+        public static void PendantRays(Player player, int baseDamage, int maxDistance, bool superSonic = false)
         {
             List<NPC> enemies = Main.npc.Where(n => n.Alive() && n.CanBeChasedBy() && n.DistanceSQ(player.Center) < maxDistance * maxDistance && Collision.CanHitLine(player.Center, 0, 0, n.Center, 0, 0)).OrderBy(n => n.DistanceSQ(player.Center)).ToList();
             for (int i = 0; i < 4; i++)
@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
                 if (player.whoAmI == Main.myPlayer)
                 {
                     Vector2 vel = (npc.Center - player.Center) * maxDistance * 0.01f / 660;
-                    Projectile.NewProjectile(player.GetSource_EffectItem<HallowedPendantEffect>(), player.Center, vel, ModContent.ProjectileType<HallowRay>(), baseDamage, 1f, player.whoAmI);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<HallowedPendantEffect>(), player.Center, vel, ModContent.ProjectileType<HallowRay>(), baseDamage, 1f, player.whoAmI, superSonic ? 1 : 0);
                 }
             }
         }

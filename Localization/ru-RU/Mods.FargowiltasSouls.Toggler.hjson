@@ -174,7 +174,7 @@ FlightMasteryGravity: Усиленная гравитация
 // SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: Увеличенная скорость
 NoMomentum: Нет инерции
-SupersonicTabi: Рывок таби
+// SupersonicDashEffect: Supersonic Dash
 SupersonicClimbing: Альпинистский набор тигра
 SupersonicJumps: Прыжки
 SupersonicRocketBoots: Реактивные сапоги

@@ -316,6 +316,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 RunicRitualTime = 0;
             }*/
 
+            SquirrelMinion = false;
             BrainMinion = false;
             EaterMinion = false;
             PixieMinion = false;

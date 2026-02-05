@@ -630,7 +630,7 @@ SublimationBuff: {
 }
 
 CoffinTossBuff: {
-	// DisplayName: Coffin Toss Buff
+	// DisplayName: Coffin Toss
 	// Description: ""
 }
 
@@ -680,7 +680,7 @@ StardustBuff: {
 }
 
 AmbrosiaBuff: {
-	// DisplayName: Ambrosia Buff
+	// DisplayName: Ambrosia
 	// Description: +20% damage, +8% damage reduction, increased life regeneration
 }
 
@@ -769,6 +769,11 @@ MiniTrojanSquirrelBuff: {
 BabyEarthBuff: {
 	// DisplayName: Baby Earth
 	// Description: Baby Earth follows you
+}
+
+DynamiteSquirrelBuff: {
+	// DisplayName: Dynamite Squirrel
+	// Description: The dynamite squirrel will fight for you
 }
 
 GelatinMinionBuff: {

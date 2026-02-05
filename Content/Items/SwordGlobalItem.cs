@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            return (item.CountsAsClass(DamageClass.Melee) && item.IsWeapon() && item.useStyle == ItemUseStyleID.Swing && !item.noMelee && !item.noUseGraphic) || Broadswords.Contains(item.type);
+            return (item.CountsAsClass(DamageClass.Melee) && item.IsWeapon(false) && item.useStyle == ItemUseStyleID.Swing && !item.noMelee && !item.noUseGraphic) || Broadswords.Contains(item.type);
         }
         public override bool? UseItem(Item item, Player player)
         {

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
@@ -1461,5 +1462,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             });
         }
+        
     }
 }

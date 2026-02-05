@@ -186,7 +186,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             {
                 return false;
             }
-          
 
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.DestroyerScanTelegraph");
             shader.TrySetParameter("colorMult", 7.35f);

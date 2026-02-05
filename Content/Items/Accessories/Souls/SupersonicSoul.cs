@@ -204,7 +204,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                     Dust d = Dust.NewDustPerfect(player.Center, DustID.SparksMech, newColor: SupersonicSoul.ItemColor, Scale: 2.5f);
                     d.noGravity = true;
                     d.position += spinningpoint;
-                    d.velocity = -player.velocity / 2;
+                    d.velocity = -player.velocity / 3;
                     d.fadeIn = 3.5f;
                     d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                 }

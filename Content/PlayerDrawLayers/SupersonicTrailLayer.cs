@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -10,7 +12,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 {
     public class SupersonicTrailLayer : PlayerDrawLayer
     {
-        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) => drawInfo.drawPlayer.Alive() && drawInfo.shadow == 0 && drawInfo.drawPlayer.FargoSouls().SupersonicSoul && !drawInfo.drawPlayer.FargoSouls().DimensionSoul;
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) => drawInfo.drawPlayer.Alive() && drawInfo.shadow == 0 && drawInfo.drawPlayer.FargoSouls().SupersonicSoul 
+            && (!drawInfo.drawPlayer.FargoSouls().DimensionSoul || drawInfo.drawPlayer.GetCooldown<SupersonicDashEffect>() > 0);
 
         public override Position GetDefaultPosition() => new Between();
 

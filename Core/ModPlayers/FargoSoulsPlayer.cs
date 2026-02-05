@@ -316,6 +316,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 RunicRitualTime = 0;
             }*/
 
+            SquirrelMinion = false;
             BrainMinion = false;
             EaterMinion = false;
             PixieMinion = false;
@@ -889,7 +890,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
                 {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, 27, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
                     d.noGravity = true;
                     d.velocity *= 0.75f;
                     d.velocity.X *= 0.75f;

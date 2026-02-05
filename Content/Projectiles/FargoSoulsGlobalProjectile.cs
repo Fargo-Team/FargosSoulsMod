@@ -693,7 +693,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
 
                 //hook ai
-                if (player.HasEffect<MahoganyEffect>() && projectile.aiStyle == 7)
+                if (player.HasEffect<MahoganyEffect>() && projectile.aiStyle == ProjAIStyleID.Hook)
                 {
                     MahoganyEffect.MahoganyHookAI(projectile, modPlayer);
                 }
@@ -1370,11 +1370,9 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (player.HasEffect<TungstenEffect>() && TungstenScale == 1)
                     TungstenEffect.TungstenIncreaseProjSize(projectile, modPlayer, null);
                 */
-
                 if (player.HeldItem.IsWeapon() && (player.controlUseItem || player.controlUseTile))
                 {
                     modPlayer.WeaponUseTimer = Math.Max(modPlayer.WeaponUseTimer, 2);
-
                     modPlayer.TryAdditionalAttacks(projectile.damage, projectile.DamageType);
                     player.AccessoryEffects().TryAdditionalAttacks(projectile.damage, projectile.DamageType);
 

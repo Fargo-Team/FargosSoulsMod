@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
             Projectile.DamageType = DamageClass.Melee;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
-            Projectile.aiStyle = 15;
+            Projectile.aiStyle = ProjAIStyleID.Flail;
             
         }
         public override void PostAI()

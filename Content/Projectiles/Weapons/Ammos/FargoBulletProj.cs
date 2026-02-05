@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Ammos
         {
             Projectile.width = 12;
             Projectile.height = 12;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.penetrate = -1; //same as luminite

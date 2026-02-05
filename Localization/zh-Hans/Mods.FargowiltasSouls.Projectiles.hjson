@@ -49,7 +49,7 @@ FishNuke.DisplayName: 猪鲨核弹
 FishNukeExplosion.DisplayName: 猪鲨核弹
 FishStickProj.DisplayName: 鱼杖
 FishStickShark.DisplayName: 鲨鱼
-// RegurgitatorLaser.DisplayName: Regurgitator Laser
+// RegurgitatorLaser.DisplayName: Blood Laser
 GibExplosion.DisplayName: 爆炸
 // RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: 石巨人头
@@ -387,7 +387,6 @@ EridanusRitual.DisplayName: 月之仪式
 FlameburstMinion.DisplayName: 爆炸烈焰召唤物
 FriendRay.DisplayName: 爱心射线
 HallowSword.DisplayName: 泰拉棱镜
-KamikazeSquirrel.DisplayName: 神风松鼠
 LunarCultist.DisplayName: 拜月教邪教徒
 LunarCultistFireball.DisplayName: 火球
 LunarCultistIceMist.DisplayName: 冰雪雾
@@ -951,3 +950,12 @@ EmpressRitual.DisplayName: 女皇结界
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel

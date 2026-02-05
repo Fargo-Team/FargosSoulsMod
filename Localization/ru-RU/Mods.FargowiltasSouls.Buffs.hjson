@@ -771,6 +771,11 @@ BabyEarthBuff: {
 	Description: Дитя Земли следует за вами
 }
 
+DynamiteSquirrelBuff: {
+	// DisplayName: Dynamite Squirrel
+	// Description: The dynamite squirrel will fight for you
+}
+
 GelatinMinionBuff: {
 	// DisplayName: Gelatin Subject
 	// Description: The Gelatin Subject will fight for you

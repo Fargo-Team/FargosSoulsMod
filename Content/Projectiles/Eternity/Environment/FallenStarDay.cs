@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             Projectile.light = 0.9f;
             if (Main.rand.Next(20) == 0 || Main.tenthAnniversaryWorld && Main.rand.Next(15) == 0)
             {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 58, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 150, default, 1.2f);
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Enchanted_Pink, Projectile.velocity.X * 0.5f, Projectile.velocity.Y * 0.5f, 150, default, 1.2f);
             }
 
 
@@ -91,15 +91,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             }
             for (int num645 = 0; num645 < 7; num645++)
             {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 58, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, default, 0.8f);
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Enchanted_Pink, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, default, 0.8f);
             }
             for (float num646 = 0f; num646 < 1f; num646 += 0.125f)
             {
-                Dust.NewDustPerfect(Projectile.Center, 278, Vector2.UnitY.RotatedBy(num646 * ((float)Math.PI * 2f) + Main.rand.NextFloat() * 0.5f) * (4f + Main.rand.NextFloat() * 4f), 150, newColor8).noGravity = true;
+                Dust.NewDustPerfect(Projectile.Center, DustID.FireworksRGB, Vector2.UnitY.RotatedBy(num646 * ((float)Math.PI * 2f) + Main.rand.NextFloat() * 0.5f) * (4f + Main.rand.NextFloat() * 4f), 150, newColor8).noGravity = true;
             }
             for (float num647 = 0f; num647 < 1f; num647 += 0.25f)
             {
-                Dust.NewDustPerfect(Projectile.Center, 278, Vector2.UnitY.RotatedBy(num647 * ((float)Math.PI * 2f) + Main.rand.NextFloat() * 0.5f) * (2f + Main.rand.NextFloat() * 3f), 150, Color.Gold).noGravity = true;
+                Dust.NewDustPerfect(Projectile.Center, DustID.FireworksRGB, Vector2.UnitY.RotatedBy(num647 * ((float)Math.PI * 2f) + Main.rand.NextFloat() * 0.5f) * (2f + Main.rand.NextFloat() * 3f), 150, Color.Gold).noGravity = true;
             }
             Vector2 vector58 = new Vector2(Main.screenWidth, Main.screenHeight);
             if (Projectile.Hitbox.Intersects(Utils.CenteredRectangle(Main.screenPosition + vector58 / 2f, vector58 + new Vector2(400f))))
@@ -113,9 +113,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 
             int itemDrop = Item.NewItem(Projectile.GetSource_DropAsItem(), (int)Projectile.position.X, (int)Projectile.position.Y, Projectile.width, Projectile.height, ModContent.ItemType<FallenStarDayItem>());
 
-            if (Main.netMode == 1 && itemDrop >= 0)
+            if (Main.netMode == NetmodeID.MultiplayerClient && itemDrop >= 0)
             {
-                NetMessage.SendData(21, -1, -1, null, itemDrop, 1f);
+                NetMessage.SendData(MessageID.SyncItem, -1, -1, null, itemDrop, 1f);
             }
         }
 
@@ -125,7 +125,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             Rectangle rectangle6 = new Rectangle(0, 0, value20.Width, value20.Height);
             Vector2 origin9 = rectangle6.Size() / 2f;
             Color alpha3 = Projectile.GetAlpha(Color.White);
-            Texture2D value21 = TextureAssets.Extra[91].Value;
+            Texture2D value21 = TextureAssets.Extra[ExtrasID.FallingStar].Value;
             Rectangle value22 = value21.Frame();
             Vector2 origin10 = new Vector2(value22.Width / 2f, 10f);
             Vector2 vector34 = new Vector2(0f, Projectile.gfxOffY);

@@ -33,6 +33,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupersonicDodge;
 
         //        //minions
+        public bool SquirrelMinion;
         public bool BrainMinion;
         public bool EaterMinion;
         public bool PixieMinion;

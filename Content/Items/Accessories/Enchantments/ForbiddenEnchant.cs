@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Color color12 = player.GetImmuneAlphaPure(Lighting.GetColor((int)(drawInfo.Position.X + player.width * 0.5) / 16, (int)(drawInfo.Position.Y + player.height * 0.5) / 16, Color.White), drawInfo.shadow);
                 Color color21 = Color.Lerp(color12, value2: Color.White, 0.7f);
 
-                Texture2D texture2D2 = TextureAssets.Extra[74].Value;
+                Texture2D texture2D2 = TextureAssets.Extra[ExtrasID.ForbiddenSign].Value;
                 Texture2D texture = TextureAssets.GlowMask[217].Value;
                 bool flag8 = !player.setForbiddenCooldownLocked;
                 int num52 = (int)((player.miscCounter / 300f * 6.28318548f).ToRotationVector2().Y * 6f);

@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             AnimationType = NPCID.Squirrel;
 
-            NPC.aiStyle = 7;
+            NPC.aiStyle = NPCAIStyleID.Passive;
             AIType = NPCID.Squirrel;
             if (WorldSavingSystem.EternityMode)
             {

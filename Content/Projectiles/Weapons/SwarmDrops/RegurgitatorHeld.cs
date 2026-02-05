@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     if (Timer > -11)
                     {
                         int evilEyes = ModContent.ProjectileType<RegurgitatorEye>();
-                        if (player.ownedProjectileCounts[evilEyes] < 2 && FargoSoulsUtil.HostCheck)
+                        if (player.ownedProjectileCounts[evilEyes] < 2 && Main.myPlayer == Projectile.owner)
                         {
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), pcenter, Vector2.Zero, evilEyes, Projectile.originalDamage, Projectile.knockBack, player.whoAmI, 0, Projectile.whoAmI);
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), pcenter, Vector2.Zero, evilEyes, Projectile.originalDamage, Projectile.knockBack, player.whoAmI, 1, Projectile.whoAmI);

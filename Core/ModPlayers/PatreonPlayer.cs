@@ -288,12 +288,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     int num = (int)(pointPoisition.X / 16f);
                     int num2 = (int)(pointPoisition.Y / 16f);
-                    if ((Main.tile[num, num2].WallType == 87 && !NPC.downedPlantBoss && (Main.remixWorld || (double)num2 > Main.worldSurface)) || Collision.SolidCollision(pointPoisition, Player.width, Player.height))
+                    if ((Main.tile[num, num2].WallType == WallID.LihzahrdBrickUnsafe && !NPC.downedPlantBoss && (Main.remixWorld || (double)num2 > Main.worldSurface)) || Collision.SolidCollision(pointPoisition, Player.width, Player.height))
                     {
                         return;
                     }
                     Player.Teleport(pointPoisition, 1);
-                    NetMessage.SendData(65, -1, -1, null, 0, Player.whoAmI, pointPoisition.X, pointPoisition.Y, 1);
+                    NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, Player.whoAmI, pointPoisition.X, pointPoisition.Y, 1);
 
                     //draw dust from start to end pos
 

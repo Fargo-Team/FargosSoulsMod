@@ -2,6 +2,7 @@ using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.height = 800;
             Projectile.aiStyle = 0;
             Projectile.hostile = false;
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;

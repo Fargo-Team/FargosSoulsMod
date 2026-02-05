@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.width = 54; //sqrt(sprite width^2 / 2) since diagonal
             Projectile.height = 54;
             Projectile.aiStyle = 0;
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;

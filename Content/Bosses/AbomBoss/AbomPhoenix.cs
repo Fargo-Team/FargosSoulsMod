@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Bleeding, 240);
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && Projectile.ai[0] == 0)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
     }

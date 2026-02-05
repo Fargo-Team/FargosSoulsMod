@@ -57,13 +57,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override bool CanRightClick()
         {
-            return Main.LocalPlayer.FindAmmo([ItemID.Acorn]).type > 0 && Charge < MaxCharge;
+            return Main.LocalPlayer.FindAmmo([ItemID.Acorn]).type > ItemID.None && Charge < MaxCharge;
         }
         public override bool ConsumeItem(Player player) => false;
         public static void LoadChunk(Player player, Projectile gun = null)
         {
             Item ammo = Main.LocalPlayer.FindAmmo([ItemID.Acorn]);
-            if (ammo.type > 0 && player.ConsumeItem(ammo.type))
+            if (ammo.type > ItemID.None && player.ConsumeItem(ammo.type))
             {
                 if (!Main.dedServ && player.FargoSouls().WeaponUseTimer == 0)
                     SoundEngine.PlaySound(SoundID.Item64, player.Center);
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 gun.ai[2] = -1; //tells it no ammo exists
         }
         public override void RightClick(Player player) => LoadChunk(player);
-        public override bool CanUseItem(Player player) => (Charge > 0 || player.FindAmmo([ItemID.Acorn]).type > 0) && base.CanUseItem(player);
+        public override bool CanUseItem(Player player) => (Charge > 0 || player.FindAmmo([ItemID.Acorn]).type > ItemID.None) && base.CanUseItem(player);
         public override bool CanConsumeAmmo(Item ammo, Player player) => false; //dont eat ammo on holdout spawn
         public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {

@@ -387,7 +387,6 @@ EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
 HallowSword.DisplayName: СвятойМеч
-KamikazeSquirrel.DisplayName: Белка-камикадзе
 LunarCultist.DisplayName: Культист-лунатик
 LunarCultistFireball.DisplayName: Огненный шар
 LunarCultistIceMist.DisplayName: Ледяной туман
@@ -951,3 +950,12 @@ MeltedSnowPile.DisplayName: Кучка тающего снега
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel

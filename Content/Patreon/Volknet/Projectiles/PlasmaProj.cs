@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             Projectile.width = 5;
             Projectile.height = 5;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.SaucerLaser;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;

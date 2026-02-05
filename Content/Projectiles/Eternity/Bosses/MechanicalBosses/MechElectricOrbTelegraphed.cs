@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Masomode.Bosses.MechanicalBosses
                     oldRot, origin, scale, spriteEffects, 0);
             }
 
-            Asset<Texture2D> line = TextureAssets.Extra[178];
+            Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             float opacity = 0.55f;
             Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, color * opacity, Projectile.velocity.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(0.33f, Projectile.scale * 5), SpriteEffects.None);
 

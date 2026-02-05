@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.width = 30;
             Projectile.height = 30;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 14;
+            Projectile.aiStyle = ProjAIStyleID.GroundProjectile;
             AIType = ProjectileID.SpikyBallTrap;
             Projectile.penetrate = -1;
             Projectile.friendly = true;

@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (y < Main.worldSurface && y > 0 && x > 0 && x < Main.maxTilesX)
                 {
                     Tile tile = Framing.GetTileSafely(x, y);
-                    if (tile != null && tile.WallType == 0)
+                    if (tile != null && tile.WallType == WallID.None)
                     {
                         Lighting.AddLight(npc.Center, 0.5f, 0.5f, 0.5f);
                     }

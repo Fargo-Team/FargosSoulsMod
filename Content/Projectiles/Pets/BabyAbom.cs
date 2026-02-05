@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Projectile.height = 50;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             AIType = ProjectileID.BabyHornet;
             Projectile.netImportant = true;
             Projectile.friendly = true;

@@ -863,7 +863,7 @@ namespace FargowiltasSouls //lets everything access it without using
                     int num21 = Main.rand.Next(num14, num15);
                     if (!Main.tile[num20, num21].HasUnactuatedTile || !Main.tileSolid[Main.tile[num20, num21].TileType])
                     {
-                        if ((Main.wallHouse[Main.tile[num20, num21].WallType] && m < 999) || (Type == 50 && m < 500 && Main.tile[num21, num21].WallType > 0))
+                        if ((Main.wallHouse[Main.tile[num20, num21].WallType] && m < 999) || (Type == 50 && m < 500 && Main.tile[num21, num21].WallType > WallID.None))
                             continue;
 
                         for (int num22 = num21; num22 < Main.maxTilesY; num22++)
@@ -1027,7 +1027,7 @@ namespace FargowiltasSouls //lets everything access it without using
             if (player.head == 276)
                 vector2.X += 2.5f * (float)player.direction;
 
-            if (player.mount.Active && player.mount.Type == 52)
+            if (player.mount.Active && player.mount.Type == MountID.Wolf)
             {
                 vector2.X += 14f * (float)player.direction;
                 vector2.Y -= 2f * player.gravDir;

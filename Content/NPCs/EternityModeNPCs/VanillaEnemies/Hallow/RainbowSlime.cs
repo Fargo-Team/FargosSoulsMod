@@ -278,7 +278,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 {
                     int type = Main.rand.NextFromList(slimes.ToArray());
                     slimes.Remove(type);
-                    int spawn = NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, 1);
+                    int spawn = NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, NPCID.BlueSlime);
                     Main.npc[spawn].SetDefaults(type);
                     Main.npc[spawn].velocity = new Vector2(5 * i, -14);
                 }

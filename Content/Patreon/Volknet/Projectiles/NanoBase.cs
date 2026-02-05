@@ -186,7 +186,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                         {
                                             float f = Main.rand.NextFloat() * MathHelper.TwoPi;
                                             float num2 = Main.rand.NextFloat();
-                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), 157, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
+                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), DustID.ChlorophyteWeapon, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
                                             dust.scale = 0.9f;
                                             dust.fadeIn = 1.15f + num2 * 0.3f;
                                             dust.noGravity = true;

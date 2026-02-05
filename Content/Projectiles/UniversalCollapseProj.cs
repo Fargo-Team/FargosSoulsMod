@@ -4,6 +4,7 @@ using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             Projectile.width = 40;
             Projectile.height = 40;
-            Projectile.aiStyle = 16; //explosives AI
+            Projectile.aiStyle = ProjAIStyleID.Explosive; //explosives AI
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 2400;

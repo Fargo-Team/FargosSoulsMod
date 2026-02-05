@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
         {
             Projectile.width = 16;
             Projectile.height = 14;
-            Projectile.aiStyle = 14;
+            Projectile.aiStyle = ProjAIStyleID.GroundProjectile;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.timeLeft = 180;

@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                             //TODO: fix bug where having abigail and tiger at the same time randomly makes diverse minion counter to fucking die
                             if (p.type == ProjectileID.StormTigerGem)
                             {
-                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= 833 && g.type <= 835))
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= ProjectileID.StormTigerTier1 && g.type <= ProjectileID.StormTigerTier3))
                                 {
                                     range = g.Distance(pos);
                                     closestMinion = g;
@@ -191,7 +191,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                         {
                             if (p.type == ProjectileID.StormTigerGem)
                             {
-                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= 833 && g.type <= 835))
+                                foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= ProjectileID.StormTigerTier1 && g.type <= ProjectileID.StormTigerTier3))
                                 {
                                     range = g.Distance(pos);
                                     closestMinion = g;
@@ -247,7 +247,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     {
                         foreach (Projectile p in Main.ActiveProjectiles)
                         {
-                            if (p.owner == projectile.owner && p.type >= 625 && p.type <= 628)
+                            if (p.owner == projectile.owner && p.type >= ProjectileID.StardustDragon1 && p.type <= ProjectileID.StardustDragon4)
                             {
                                 p.GetGlobalProjectile(this).DragonBuffTime = DragonBuffTime;
                                 if (p.type == ProjectileID.StardustDragon1)

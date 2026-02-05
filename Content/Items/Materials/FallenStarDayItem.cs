@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Lighting.AddLight((int)((Item.position.X + (float)Item.width) / 16f), (int)((Item.position.Y + (float)(Item.height / 2)) / 16f), 0.8f, 0.7f, 0.1f);
             if (Item.timeSinceItemSpawned % 12 == 0)
             {
-                Dust dust = Dust.NewDustPerfect(Item.Center + new Vector2(0f, (float)Item.height * 0.2f) + Main.rand.NextVector2CircularEdge(Item.width, (float)Item.height * 0.6f) * (0.3f + Main.rand.NextFloat() * 0.5f), 228, new Vector2(0f, (0f - Main.rand.NextFloat()) * 0.3f - 1.5f), 127);
+                Dust dust = Dust.NewDustPerfect(Item.Center + new Vector2(0f, (float)Item.height * 0.2f) + Main.rand.NextVector2CircularEdge(Item.width, (float)Item.height * 0.6f) * (0.3f + Main.rand.NextFloat() * 0.5f), DustID.GoldFlame, new Vector2(0f, (0f - Main.rand.NextFloat()) * 0.3f - 1.5f), 127);
                 dust.scale = 0.5f;
                 dust.fadeIn = 1.1f;
                 dust.noGravity = true;

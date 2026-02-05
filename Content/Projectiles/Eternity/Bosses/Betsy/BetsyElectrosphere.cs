@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
         {
             Projectile.width = 80;
             Projectile.height = 80;
-            Projectile.aiStyle = 77;
+            Projectile.aiStyle = ProjAIStyleID.Electrosphere;
             Projectile.alpha = 255;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;

@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         for (int j = 0; j < 5; j++)
                         {
-                            Dust.NewDust(new Vector2(goreX, i), 32, 32, 5, (float)Main.rand.Next(-60, 61) * 0.1f, (float)Main.rand.Next(-60, 61) * 0.1f);
+                            Dust.NewDust(new Vector2(goreX, i), 32, 32, DustID.Blood, (float)Main.rand.Next(-60, 61) * 0.1f, (float)Main.rand.Next(-60, 61) * 0.1f);
                         }
                         Vector2 vel = new Vector2((float)Main.rand.Next(-80, 81) * 0.1f, (float)Main.rand.Next(-60, 21) * 0.1f);
                         vel.X -= 7 * direction; //so they dont fall in your way

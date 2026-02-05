@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                         Main.dust[index2].fadeIn = 1.4f;
                 }
             }
-            if (Main.rand.NextBool(12) && Projectile.type == 634)
+            if (Main.rand.NextBool(12) && Projectile.type == ProjectileID.NebulaBlaze1)
             {
                 Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.196349546313286).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
                 int index = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type2, 0.0f, 0.0f, 100, new Color(), 1f);
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
                 Main.dust[index].fadeIn = 0.9f;
                 Main.dust[index].noGravity = true;
             }
-            if (Main.rand.NextBool(3) && Projectile.type == 635)
+            if (Main.rand.NextBool(3) && Projectile.type == ProjectileID.NebulaBlaze2)
             {
                 Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.196349546313286).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
                 int index = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type2, 0.0f, 0.0f, 100, new Color(), 1f);
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             float Scale2 = 0.8f;
             float Scale3 = 2f;
             Vector2 vector2 = (Projectile.rotation - (float)Math.PI / 2).ToRotationVector2() * Projectile.velocity.Length() * Projectile.MaxUpdates;
-            if (Projectile.type == 635)
+            if (Projectile.type == ProjectileID.NebulaBlaze2)
             {
                 Type1 = 88;
                 Type2 = 88;
@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             for (int index1 = 0; index1 < 40; ++index1)
             {
                 int Type3 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
-                if (Projectile.type == 635)
+                if (Projectile.type == ProjectileID.NebulaBlaze2)
                     Type3 = Utils.SelectRandom(Main.rand, new int[3]
                     {
               242,

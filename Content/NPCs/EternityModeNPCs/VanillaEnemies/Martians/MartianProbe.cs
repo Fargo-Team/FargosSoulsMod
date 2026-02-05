@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Martians
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.MartianProbe);
         public override bool SafePreAI(NPC npc)
         {
-            if (!NPC.downedGolemBoss && npc.ai[0] == 2f && (npc.position.Y < -npc.height || npc.ai[1] >= 179f) && Main.netMode != 1)
+            if (!NPC.downedGolemBoss && npc.ai[0] == 2f && (npc.position.Y < -npc.height || npc.ai[1] >= 179f) && Main.netMode != NetmodeID.MultiplayerClient)
             {
                 Vector2 spawnpos = new(npc.Center.X, npc.Center.Y + 16 * 60);
                 FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnpos, NPCID.MartianSaucerCore);

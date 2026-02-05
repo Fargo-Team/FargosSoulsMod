@@ -693,7 +693,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
 
                 //hook ai
-                if (player.HasEffect<MahoganyEffect>() && projectile.aiStyle == 7)
+                if (player.HasEffect<MahoganyEffect>() && projectile.aiStyle == ProjAIStyleID.Hook)
                 {
                     MahoganyEffect.MahoganyHookAI(projectile, modPlayer);
                 }

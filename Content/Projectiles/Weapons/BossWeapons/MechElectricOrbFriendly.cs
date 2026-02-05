@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             for (int index = 0; index < num2; ++index)
             {
                 int Type = Main.rand.Next(16, 18);
-                if (Projectile.type == 503)
+                if (Projectile.type == ProjectileID.StarWrath)
                     Type = 16;
                 //if (!Main.dedServ)
                 //Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Type, 1f);

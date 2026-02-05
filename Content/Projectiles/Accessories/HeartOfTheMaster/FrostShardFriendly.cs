@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
         {
             Projectile.width = 10;
             Projectile.height = 10;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.FrostShard;
             Projectile.timeLeft = 360;
             Projectile.extraUpdates = 1;

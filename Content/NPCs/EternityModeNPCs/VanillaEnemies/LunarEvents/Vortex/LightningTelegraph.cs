@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Projectile.tileCollide = false;
             Projectile.timeLeft = 80;
             Projectile.scale = 1;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = 0;
         }
 

@@ -1285,7 +1285,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     WingFrame = 0;
                 }
 
-                Texture2D value = TextureAssets.Extra[185].Value;
+                Texture2D value = TextureAssets.Extra[ExtrasID.QueenSlimeWing].Value;
                 Rectangle rectangle = value.Frame(1, 4, 0, WingFrame);
                 float scale = 0.8f * npc.scale;
                 for (int i = 0; i < 2; i++)
@@ -1314,7 +1314,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     spriteBatch.Draw(value, vector, rectangle, originColor, npc.rotation + num2, origin, scale, effects, 0f);
                 }
             }
-            Texture2D value11 = TextureAssets.Extra[186].Value; // gem?
+            Texture2D value11 = TextureAssets.Extra[ExtrasID.QueenSlimeCrystalCore].Value; // gem?
             Microsoft.Xna.Framework.Rectangle rectangle4 = value11.Frame();
             Vector2 origin5 = rectangle4.Size() * new Vector2(0.5f, 0.5f);
             Vector2 vector16 = new Vector2(npc.Center.X, npc.Center.Y);
@@ -1423,7 +1423,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
             }
-            Texture2D value13 = TextureAssets.Extra[177].Value; // crown
+            Texture2D value13 = TextureAssets.Extra[ExtrasID.QueenSlimeCrown].Value; // crown
             rectangle3 = value13.Frame();
             origin4 = rectangle3.Size() * new Vector2(0.5f, 0.5f);
             position7 = new Vector2(npc.Center.X, npc.Top.Y - (float)rectangle3.Bottom + 44f);

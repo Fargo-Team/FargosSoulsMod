@@ -31,11 +31,14 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 float velocity = Math.Min(drawPlayer.velocity.Length(), 32) - (drawPlayer.velocity.Y == 0 ? 4 : 12);
                 if (velocity < 0) velocity = 0;
                 c *= MathHelper.Lerp(0, 1, velocity / 20);
+
                 List<DrawData> shadows = new();
                 for (int j = 0; j < drawInfo.DrawDataCache.Count; j++)
                 {
                     var value = drawInfo.DrawDataCache[j];
-                    value.position = drawInfo.DrawDataCache[j].position - drawPlayer.position + drawPlayer.oldPosition;
+                    value.position = drawInfo.DrawDataCache[j].position - drawPlayer.GetAdvancedShadow(i).Position + drawPlayer.GetAdvancedShadow(i + skip).Position;
+                    value.ignorePlayerRotation = true;
+                    value.rotation = drawPlayer.GetAdvancedShadow(i).Rotation;
                     value.shader = 108; //dye id for color only dye
                     value.color = c;
                     shadows.Add(value);

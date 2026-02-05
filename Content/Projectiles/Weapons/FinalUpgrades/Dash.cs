@@ -6,6 +6,7 @@ using System;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
@@ -93,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
                 if (Projectile.owner == Main.myPlayer) //delete hook
                 {
-                    foreach (Projectile hook in Main.projectile.Where(p => p.active && p.owner == Projectile.owner && p.aiStyle == 7))
+                    foreach (Projectile hook in Main.projectile.Where(p => p.active && p.owner == Projectile.owner && p.aiStyle == ProjAIStyleID.Hook))
                     {
                         hook.Kill();
                     }

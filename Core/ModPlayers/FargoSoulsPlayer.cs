@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ImmuneToDamage =>
             BetsyDashing ||
             GoldShell ||
-            SpectreGhostTime > 0;
+            Player.GetCooldown<SpectreEffect>() > 0;
 
         public bool IsStillHoldingInSameDirectionAsMovement
             => (Player.velocity.X > 0 && Player.controlRight)
@@ -309,13 +309,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 NekomiHitCD--;
             if (NekomiAttackReadyTimer > 0)
                 NekomiAttackReadyTimer--;
-            if (!Player.HasBuff<RunicRitualBuff>())
+            /*if (!Player.HasBuff<RunicRitualBuff>())
             {
                 RunicRitualManaGoal = 0;
                 RunicRitualManaStored = 0;
                 RunicRitualTime = 0;
-            }
+            }*/
 
+            SquirrelMinion = false;
             BrainMinion = false;
             EaterMinion = false;
             PixieMinion = false;
@@ -416,14 +417,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             PureHeart = false;
             PungentEyeballMinion = false;
             CrystalSkullMinion = false;
-            FusedLens = false;
             FusedLensCursed = false;
             FusedLensIchor = false;
             TwinsInstall = false;
             DubiousCircuitry = false;
             Supercharged = false;
             Probes = false;
-            MagicalBulb = false;
             PlanterasChild = false;
             CrystalSkull = false;
             PungentEyeball = false;
@@ -433,12 +432,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             BetsyDashing = false;
             MutantAntibodies = false;
             GravityGlobeEXItem = null;
-            MoonChalice = false;
             LunarCultist = false;
             TrueEyes = false;
             AbomWandItem = null;
             MasochistSoul = false;
-            MasochistSoulItem = null;
             MasochistHeart = false;
             SandsofTime = false;
             SecurityWallet = false;
@@ -463,7 +460,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantEyeVisual = false;
             AbomRebirth = false;
             WasHurtBySomething = false;
-            PrecisionSeal = false;
+            if (!Player.dead)
+                PrecisionSeal = false;
             GelicWingsItem = null;
 
             Ambrosia = false;
@@ -636,8 +634,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             RunicRitualManaStored = 0;
             RunicRitualTime = 0;
 
-            CirnoGrazeCounter = 0;
-
             //debuffs
             unstableCD = 0;
             lightningRodTimer = 0;
@@ -648,16 +644,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             FreezeTime = false;
             freezeLength = 0;
 
-            ChillSnowstorm = false;
-            chillLength = 0;
-
             SlimyShieldFalling = false;
-            RottingHeartCD = 60;
             GuttedHeartCD = 60;
             IsDashingTimer = 0;
             GroundPound = 0;
-            NymphsPerfumeCD = 30;
-            WretchedPouchCD = 0;
+            Player.SetCooldown<NymphPerfumeEffect>(30);
+            Player.SetCooldown<WretchedPouchEffect>(0);
 
 
             DeviGrazeBonus = 0;
@@ -767,11 +759,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
             {
-                if (NinjaCounter >= 1)
+                if (Player.IncrementCooldownTowards<NinjaEffect>(-1, 0))
                 {
                     //velocity *= 2f;
                     //knockback *= 2f;
-                    NinjaCounter--;
                     NinjaDecrementCD = NinjaDecrementMaxCD;
                 }
             }
@@ -780,7 +771,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())
             {
-                if (NinjaCounter >= 1)
+                if (Player.GetCooldown<NinjaEffect>() >= 1)
                 {
                     crit += Player.ForceEffect<NinjaEffect>() ? 30 : 16;
                 }
@@ -898,7 +889,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
                 {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, 27, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
+                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
                     d.noGravity = true;
                     d.velocity *= 0.75f;
                     d.velocity.X *= 0.75f;
@@ -1596,7 +1587,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void HideDrawLayers(PlayerDrawSet drawInfo)
         {
-            if (BetsyDashing || ShellHide && TurtleCounter >= 70 || GoldShell || SpectreGhostTime > 0)
+            if (BetsyDashing || ShellHide && Player.GetCooldown<TurtleEffect>() >= 70 || GoldShell || Player.GetCooldown<SpectreEffect>() > 0)
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {

@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
             Projectile.minion = true;
             Projectile.minionSlots = 2f;
             Projectile.penetrate = -1;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             Projectile.width = 38;
             Projectile.height = 40;
             AIType = ProjectileID.BabySlime;

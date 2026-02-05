@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -67,7 +68,10 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         Player Owner => Main.player[Projectile.owner];
 
         public ref float State => ref Projectile.ai[0];
-
+        public override void OnSpawn(IEntitySource source)
+        {
+            Projectile.position.Y -= 16; 
+        }
         public override void AI()
         {
             CheckRoutine(ModContent.BuffType<MiniTrojanSquirrelBuff>());

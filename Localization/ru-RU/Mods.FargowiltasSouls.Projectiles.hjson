@@ -89,7 +89,7 @@ PrimeLaser.DisplayName: Прайм лазер
 RazorbladeTyphoonFriendly.DisplayName: Бритвенный тайфун
 DiffractorBlasterHeld.DisplayName: Преломляющий бластер
 RetiDeathray.DisplayName: Блестящий луч смерти
-Retiglaive.DisplayName: Ретиглевия
+Retiglaive.DisplayName: Ретиглефа
 Retirang.DisplayName: Ретиранг
 SlimeBall.DisplayName: Шар слизи
 SlimeBallHoming.DisplayName: Шар слизи
@@ -104,7 +104,7 @@ SparklingLoveDeathray2.DisplayName: Луч любви
 SparklingLoveEnergyHeart.DisplayName: Энергичное сердце
 SparklingLoveHeart.DisplayName: Сердце друг
 SparklingLoveHeart2.DisplayName: Сердце друг
-Spazmaglaive.DisplayName: Спазмаглевия
+Spazmaglaive.DisplayName: Спазмаглефа
 SpazmaglaiveExplosion.DisplayName: Проклятый огонь
 Spazmarang.DisplayName: Спазмарагн
 Stinger.DisplayName: Жало
@@ -387,7 +387,6 @@ EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
 HallowSword.DisplayName: СвятойМеч
-KamikazeSquirrel.DisplayName: Белка-камикадзе
 LunarCultist.DisplayName: Культист-лунатик
 LunarCultistFireball.DisplayName: Огненный шар
 LunarCultistIceMist.DisplayName: Ледяной туман
@@ -944,3 +943,18 @@ GolemGib.DisplayName: Часть тела Голема
 Dingo.DisplayName: Динго
 AcornCannonHeld.DisplayName: Желудёвая пушка
 AcornLog.DisplayName: Бревно
+MeltingSnow.DisplayName: Тающий снег
+MeltedSnowPile.DisplayName: Кучка тающего снега
+// WriggleFly.DisplayName: Wriggle Fly
+// BoneSword.DisplayName: Bone Sword
+// GelatinMinion.DisplayName: Gelatin Subject
+// GelatinCrystalProj.DisplayName: Gelatin Crystal
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel

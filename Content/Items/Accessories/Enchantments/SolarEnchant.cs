@@ -79,27 +79,24 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
         public override int ToggleItemType => ModContent.ItemType<SolarEnchant>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SolarFlareEffect>() ? 5800 : 2900) * player.ActualClassDamage(DamageClass.Melee));
+        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SolarFlareEffect>() ? 4800 : 2900) * player.ActualClassDamage(DamageClass.Melee));
+        public const int Cooldown = 240;
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SolarEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "SolarEnchant").Value, SolarEnchant.NameColor, 
-                    () => Main.LocalPlayer.FargoSouls().SolarEnchCharge / 240, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
+                    () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / Cooldown, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
 
-            player.endurance += 0.2f * modPlayer.SolarEnchCharge / 240f;
+            player.endurance += 0.2f * player.GetCooldown<SolarFlareEffect>() / Cooldown;
             if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem)
             {
-                if (modPlayer.SolarEnchCharge < 240)
+                if (player.IncrementCooldownTowards<SolarFlareEffect>(1f, Cooldown) && !Main.dedServ && player.GetCooldown<SolarFlareEffect>() == Cooldown)
                 {
-                    modPlayer.SolarEnchCharge += 1;
-                    if (modPlayer.SolarEnchCharge == 240)
-                    {
-                        SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, player.Center);
-                    }
+                    SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, player.Center);
                 }
-                else
+                if (player.GetCooldown<SolarFlareEffect>() == Cooldown)
                 {
                     //Charged particles
                     float rotation = Main.rand.NextFloat(0, 2 * MathHelper.Pi);
@@ -108,22 +105,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     spark.Spawn();
                 }
             }
-            else if (modPlayer.SolarEnchCharge >= 240)
+            else if (player.GetCooldown<SolarFlareEffect>() >= Cooldown)
             {
-                SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with {Pitch = -0.6f, Volume = 0.8f}, player.Center);
+                if (!Main.dedServ)
+                    SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Pitch = -0.6f, Volume = 0.8f }, player.Center);
 
                 bool wizBoost = modPlayer.ForceEffect<SolarEnchant>();
                 int multiplier = wizBoost ? 2 : 1;
                 int speed = wizBoost ? 17 : 13;
 
-                Projectile.NewProjectile(player.GetSource_EffectItem<SolarFlareEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SolarEnchFlare>(), BaseDamage(player), 1f, player.whoAmI, ai2: speed);
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(player.GetSource_EffectItem<SolarFlareEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<SolarEnchFlare>(), BaseDamage(player), 1f, player.whoAmI, ai2: speed);
 
-                modPlayer.SolarEnchCharge = 0;
+                player.SetCooldown<SolarFlareEffect>(0);
             }
-            else if (modPlayer.SolarEnchCharge > 0)
-            {
-                modPlayer.SolarEnchCharge--;
-            }
+            else player.IncrementCooldownTowards<SolarFlareEffect>(-1, 0);
         }
     }
 }

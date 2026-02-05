@@ -86,10 +86,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             int increment = player.statLife - modPlayer.StatLifePrevious;
             if (increment > 0)
             {
-                modPlayer.PalladCounter += increment;
-                if (modPlayer.PalladCounter >= 80)
+                player.IncrementCooldown<PalladiumEffect>(increment);
+                if (player.GetCooldown<PalladiumEffect>() >= 80)
                 {
-                    modPlayer.PalladCounter -= 80;
+                    player.IncrementCooldownTowards<PalladiumEffect>(-80, 0);
                     if (player.whoAmI == Main.myPlayer && player.statLife < player.statLifeMax2)
                     {
                         Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PalladiumEffect>()), player.Center, -Vector2.UnitY, ModContent.ProjectileType<PalladOrb>(),

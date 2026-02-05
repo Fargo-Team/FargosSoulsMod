@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
             npc.damage = (int)(npc.damage * 1.15f);
-            npc.lifeMax = (int)(npc.lifeMax * 0.75f);
+            npc.lifeMax = (int)(npc.lifeMax * 0.85f);
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
             }
 
-            if (Phase == 4) // dg phase
+            if (Phase == 4 || Main.IsItDay()) // dg phase
             {
                 noArms = true;
             }
@@ -287,8 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.ai[1] == 1f && --BabyGuardianTimer < 0)
                 {
                     BabyGuardianTimer = BabyGuardianTimerRefresh(npc);
-
-                    if (P1State == 0)
+                    if (P1State == 0 && npc.ai[2] < 350) // skip the last one for fairer transition
                     {
 
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
@@ -356,7 +355,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.defense = 9999;
                 npc.damage = npc.defDamage * 15;
 
-                if (!Main.dayTime && !WorldSavingSystem.MasochistModeReal)
+                if (!Main.IsItDay() && !WorldSavingSystem.MasochistModeReal)
                 {
                     if (++DGSpeedRampup < 120)
                     {
@@ -364,7 +363,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
 
-                if (Main.dayTime && !Main.remixWorld)
+                if (Main.IsItDay())
                 {
                     npc.Transform(NPCID.DungeonGuardian);
                     //DGDaytime = true;
@@ -386,7 +385,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 frameCounter = 0;
             }
                 
-
             return result;
         }
         public override void SafePostAI(NPC npc)
@@ -997,11 +995,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void SafePostAI(NPC npc)
         {
-            if (Main.dayTime)
-                return;
 
             NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronHead);
-            if (head == null)
+            if (head == null || head.ai[1] == 2) // dead or dungeon guardian
                 return;
             var headAI = head.GetGlobalNPC<SkeletronHead>();
             Player player = Main.player[head.target];
@@ -1224,7 +1220,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     if (Timer == LungeWindup)
                     {
-                        storedVel = npc.SafeDirectionTo(player.Center) * 20;
+                        storedVel = npc.SafeDirectionTo(player.Center) * 17.75f;
                         float mod = WorldSavingSystem.MasochistModeReal ? 0.3f : 0.5f; // compensate for both hands punching
                         head.velocity += storedVel * mod;
                     }
@@ -1232,7 +1228,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (Timer < LungeWindup + 16)
                             storedVel = storedVel.RotateTowards(npc.SafeDirectionTo(player.Center).ToRotation(), 0.05f);
-                        storedVel *= 0.96f;
+                        storedVel *= 0.9675f;
                     }
                     if (Timer > LungeWindup + 20)
                     {

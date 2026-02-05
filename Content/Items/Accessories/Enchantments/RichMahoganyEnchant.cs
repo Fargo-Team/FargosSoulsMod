@@ -60,18 +60,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.grapCount > 0)
             {
-                modPlayer.MahoganyTimer = 0;
+                player.SetCooldown<MahoganyEffect>(0);
             }
             else //when not grapple, refresh DR
             {
-                if (modPlayer.MahoganyTimer >= 60)
+                if (player.GetCooldown<MahoganyEffect>() >= 60)
                 {
                     modPlayer.MahoganyCanUseDR = true;
                 }
-                else
-                    modPlayer.MahoganyTimer++;
+                else player.IncrementCooldown<MahoganyEffect>(1);
             }
-            if (modPlayer.MahoganyCanUseDR && modPlayer.MahoganyTimer < 60)
+            if (modPlayer.MahoganyCanUseDR && player.GetCooldown<MahoganyEffect>() < 60)
             {
                 player.endurance += forceEffect ? 0.3f : 0.1f;
                 player.noKnockback = true;

@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             Player player = drawInfo.drawPlayer;
 
-            if (Main.gameMenu)
+            if (Main.gameMenu || player.mount.Active)
                 player.FargoSouls().FlightSoulWingFrameX = 1;
 
             Rectangle frame = new((wingTexture.Width / 2) * player.FargoSouls().FlightSoulWingFrameX, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width / 2, wingTexture.Height / frameCount);

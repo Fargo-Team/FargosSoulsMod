@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.Kill();
             Vector2 pcenter = player.RotatedRelativePoint(player.MountedCenter);
 
-            Timer += 1; //TODO: refactor shoot conditionals so that this can work with attack speed
+            Timer += 1; //TODO: refactor timer and shoot conditionals so that this can work with attack speed
 
             //weird vanilla thing used by cbc which allows it to turn in place
             Vector2 directionToMouse = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY) - pcenter;
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 {
                     float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                     float mult = Main.rand.NextFloat(0.75f, 1.5f);
-                    Vector2 pos = player.HandPosition.Value + new Vector2(0, -5 * mult);
+                    Vector2 pos = Projectile.Center + Vector2.Normalize(Projectile.velocity) * 24 + new Vector2(0, -5 * mult);
                     for (int k = 0; k < 3; k++)
                     {
                         Dust b = Dust.NewDustPerfect(pos + 50 * mult * Vector2.UnitX.RotatedBy(randRot), ModContent.DustType<FleshHandDust>(), -5 * mult * Vector2.UnitX.RotatedBy(randRot), Alpha: 100, Scale: 1.5f);
@@ -181,6 +181,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             //save the cooldown from a hungry being made, dont want to be able to ignore it by releasing click
             if (Timer >= 100 && Timer < 150)
                 Main.player[Projectile.owner].SetDummyItemTime((int)Math.Abs(Timer - 150));
+
+            //also prevent spam clicking with the first laser
+            else if (Timer < 10)
+                Main.player[Projectile.owner].SetDummyItemTime((int)Math.Abs(Timer - 10));
         }
     }
 }

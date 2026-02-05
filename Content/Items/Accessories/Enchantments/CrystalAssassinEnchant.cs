@@ -40,12 +40,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.CrystalEnchantActive = true;
 
-            //cooldown
-            if (modPlayer.SmokeBombCD != 0)
-            {
-                modPlayer.SmokeBombCD--;
-            }
-
             player.AddEffect<CrystalAssassinDash>(item);
             player.AddEffect<CrystalDiagonalDash>(item);
         }
@@ -132,20 +126,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.FargoSouls().CrystalAssassinDiagonal)
             {
                 if (player.velocity.Y == 0)
-                    player.FargoSouls().CoyoteTime = 30;
-                if (player.FargoSouls().CoyoteTime > 0 && player.controlJump)
+                    player.SetCooldown<CrystalAssassinDash>(30);
+                if (player.GetCooldown<CrystalAssassinDash>() > 0 && player.controlJump)
                 {
-                    player.FargoSouls().CoyoteTime = 0;
+                    player.SetCooldown<CrystalAssassinDash>(0);
                     if (player.velocity.X > 0 || player.velocity.X < 0)
                     {
                         player.velocity.X = Math.Sign(player.velocity.X) * 30;
                         player.velocity.Y = -10;
-                        if (player.FargoSouls().CrystalDashFirstStrikeCD <= 0 && player.HasEffect<CrystalAssassinDash>())
-                        {
+                        if (player.HasEffect<CrystalAssassinDash>())
                             player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
-                            int cd = player.ForceEffect<CrystalDiagonalDash>() ? 5 : 10;
-                            player.FargoSouls().CrystalDashFirstStrikeCD = 0 * cd;
-                        }
                     }
                 }
             } 

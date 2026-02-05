@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     SlimyShieldFalling = false;
                     if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {
-                        if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>())
+                        if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
                             for (int i = 0; i < 3; i++)
@@ -147,6 +147,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                                 Vector2 dir = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
                                 Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), Player.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(10f, 14f), ModContent.ProjectileType<KingSlimeBallFriendly>(), SlimyShieldEffect.BaseDamage(Player), 1f, Main.myPlayer);
                             }
+                            Player.SetCooldown<SlimyShieldEffect>(20);
                         }
                     }
                 }
@@ -659,7 +660,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-        public void ShadowParryCounter()
+        public void ShadowParryCounter(bool dreadEffect)
         {
             SoundEngine.PlaySound(FargosSoundRegistry.CoffinBigShot, Player.Center);
             Vector2 spawnpos = Player.Center;
@@ -672,15 +673,19 @@ namespace FargowiltasSouls.Core.ModPlayers
                     break;
                 }
             }
-            for (int s = 0; s < 12; s++)
+
+            if (dreadEffect)
             {
-                Vector2 vel = Main.rand.NextFloat(7, 15) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
-                int p = Projectile.NewProjectile(Player.GetSource_EffectItem<LithosphericEffect>(), spawnpos, vel, ModContent.ProjectileType<LithoFlame>(), LithosphericEffect.BaseDamage(Player) / 2, 0, Player.whoAmI);
-            }
-            for (int i = 0; i < Main.maxNPCs; i++)
-            {
-                if (Main.npc[i].Distance(Player.Center) < 2500 && Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5 && !Main.npc[i].dontTakeDamage)
-                    Main.npc[i].AddBuff(BuffID.Cursed, 360);
+                for (int s = 0; s < 12; s++)
+                {
+                    Vector2 vel = Main.rand.NextFloat(7, 15) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                    int p = Projectile.NewProjectile(Player.GetSource_EffectItem<LithosphericEffect>(), spawnpos, vel, ModContent.ProjectileType<LithoFlame>(), LithosphericEffect.BaseDamage(Player) / 2, 0, Player.whoAmI);
+                }
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    if (Main.npc[i].Distance(Player.Center) < 2500 && Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5 && !Main.npc[i].dontTakeDamage)
+                        Main.npc[i].AddBuff(BuffID.Cursed, 360);
+                }
             }
         }
 
@@ -770,7 +775,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                         if (Player.HasEffect<TerraEffect>())
                         {
-                            TerraProcCD = 0;
+                            Player.SetCooldown<TerraLightningEffect>(0);
                             int targetID = FargoSoulsUtil.FindClosestHostileNPC(Player.Center, 1000, true, true);
                             if (Player.HasEffect<TinEffect>())
                             {
@@ -809,7 +814,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
                 else if (lithoEffect && perfectParry)
                 {
-                    ShadowParryCounter();
+                    ShadowParryCounter(dreadEffect);
                 }
 
                 if (pumpkingEffect && perfectParry)
@@ -872,7 +877,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (!MasochistSoul)
                 {
-                    DreadShellVulnerabilityTimer = 120;
+                    Player.SetCooldown<DreadShellEffect>(120);
                     if (!silverEffect && !pumpkingEffect)
                         Player.statDefense -= 20; // counteract vanilla raised shield defense
                 }

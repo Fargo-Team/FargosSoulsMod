@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Core.Systems
             {
             }
 
-            if (y >= Main.worldSurface || Main.tile[x, y].TileType != 53)
+            if (y >= Main.worldSurface || Main.tile[x, y].TileType != TileID.Sand)
             {
                 return false;
             }
@@ -260,7 +260,7 @@ namespace FargowiltasSouls.Core.Systems
             
             // Checks built into WorldGen::Pyramid
 
-            if (Main.tile[x, y].TileType == 151 || Main.tile[x, y].WallType == 151)
+            if (Main.tile[x, y].TileType == TileID.SandstoneBrick || Main.tile[x, y].WallType == WallID.PalmWood)
             {
                 return false;
             }

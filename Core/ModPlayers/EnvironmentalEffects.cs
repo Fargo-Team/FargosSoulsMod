@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                             int yPosition2 = (int)(y + i + playerPos.Y / 16.0f);
                             Tile tile2 = Main.tile[xPosition, yPosition2];
 
-                            if (tile2.TileType != 0)
+                            if (tile2.TileType != TileID.Dirt)
                             {
                                 fail = true;
                                 break;

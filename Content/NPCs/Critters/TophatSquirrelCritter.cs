@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.NPCs.Critters
             BannerItem = ModContent.ItemType<TophatSquirrelBanner>();
 
             AnimationType = NPCID.Squirrel;
-            NPC.aiStyle = 7;
+            NPC.aiStyle = NPCAIStyleID.Passive;
             AIType = NPCID.Squirrel;
 
             NPC.friendly = true;

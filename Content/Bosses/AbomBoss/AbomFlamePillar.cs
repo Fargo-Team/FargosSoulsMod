@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -243,6 +244,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             }
 
             Main.spriteBatch.ResetToDefault();
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (Projectile.ai[2] > 0)
+            {
+                maxTime = Projectile.ai[2];
+            }
+            base.OnSpawn(source);
         }
     }
 }

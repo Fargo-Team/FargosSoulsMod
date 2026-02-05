@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.width = 16;
             Projectile.height = 16;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             //Projectile.minion = true;
             Projectile.DamageType = DamageClass.Magic;

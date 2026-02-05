@@ -267,6 +267,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem("Gem"), ItemID.Diamond, ItemID.Amber, ItemID.Ruby, ItemID.Emerald, ItemID.Sapphire, ItemID.Topaz, ItemID.Amethyst);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGem", group);
 
+            // any fairy
+            group = new RecipeGroup(() => AnyItem("Fairy"), ItemID.FairyCritterBlue, ItemID.FairyCritterGreen, ItemID.FairyCritterPink);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyFairy", group);
+
             // any panic necklace
             group = new RecipeGroup(() => AnyItem(ItemID.PanicNecklace), ItemID.PanicNecklace, ItemID.SweetheartNecklace);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyPanicNecklace", group);

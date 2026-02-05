@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             Projectile.width = 48;
             Projectile.height = 48;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.JavelinFriendly;
             Projectile.friendly = true;
             Projectile.penetrate = 1;

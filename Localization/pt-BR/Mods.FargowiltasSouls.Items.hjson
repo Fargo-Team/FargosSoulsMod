@@ -1042,7 +1042,7 @@ LithosphericCluster: {
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
 		''' */
 	/* VanityTooltip:
@@ -1050,7 +1050,7 @@ LithosphericCluster: {
 		Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		[i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		[i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		[i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
+		[i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		''' */
 	/* RuminateTooltip:
 		'''
@@ -1064,7 +1064,7 @@ LithosphericCluster: {
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
 		''' */
 }
@@ -1083,7 +1083,7 @@ LithosphericClusterInactive: {
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
 		''' */
 	/* RuminateTooltip:
@@ -1098,7 +1098,7 @@ LithosphericClusterInactive: {
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
-		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed
+		    [i:FargowiltasSouls/RunicCandle] Automatically uses mana potions when needed and increases mana regeneration
 		'It pulses with vitality'
 		''' */
 }
@@ -1406,6 +1406,7 @@ RunicCandle: {
 		'''
 		Grants immunity to Suffocation
 		Automatically use mana potions when needed
+		Increases mana regeneration
 		''' */
 }
 
@@ -1413,15 +1414,17 @@ RunicCandleInactive: {
 	// DisplayName: Runic Candle (Inactive)
 	/* Tooltip:
 		'''
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
-		    Grants immunity to Suffocation
-		    Automatically use mana potions when needed
+		Works from inventory or vanity slots
+		Grants immunity to Suffocation
+		Automatically use mana potions when needed
+		Increases mana regeneration
 		'It burns with ephemeral soulflame'
 		''' */
 	/* VanityTooltip:
 		'''
 		Grants immunity to Suffocation
 		Automatically use mana potions when needed
+		Increases mana regeneration
 		''' */
 }
 
@@ -1870,7 +1873,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
-		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, automatically sends money to piggy bank and uses mana potions when needed
+		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
@@ -1881,7 +1884,7 @@ MasochistSoul: {
 	/* VanityTooltip:
 		'''
 		[i:FargowiltasSouls/BionomicCluster] You respawn faster and with more life
-		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, automatically sends money to piggy bank and uses mana potions when needed
+		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/HeartoftheMasochist] Grants most standard potion and station buffs
 		''' */
 }
@@ -2787,7 +2790,7 @@ TheSmallSting: {
 		Uses darts for ammo
 		50% chance to not consume ammo
 		Stingers will stick to enemies, hitting the same spot again will deal extra damage
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		'Repurposed from the abdomen of a defeated foe...'
 		''' */
 }
@@ -3062,7 +3065,7 @@ TheBigSting: {
 	/* Tooltip:
 		'''
 		Uses darts for ammo
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		66% chance to not consume ammo
 		'The reward for a mighty rematch...'
 		''' */
@@ -3489,7 +3492,7 @@ TheBiggestSting: {
 	/* Tooltip:
 		'''
 		Uses darts for ammo
-		Scales with your bee damage and knockback increases
+		Scales with your bee damage
 		66% chance to not consume ammo
 		'The Queen's unwavering swarm...'
 		''' */
@@ -3995,5 +3998,15 @@ EarthRock: {
 		'''
 		Summons Baby Earth
 		'The keepsake from the core itself!'
+		''' */
+}
+
+SlimeQueenScepter: {
+	// DisplayName: Slime Queen's Scepter
+	/* Tooltip:
+		'''
+		Summons a Gelatin Subject that follows your cursor
+		Rams into enemies close to your cursor
+		Shoots crystals at enemies far from your cursor
 		''' */
 }

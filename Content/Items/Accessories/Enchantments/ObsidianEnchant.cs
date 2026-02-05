@@ -59,8 +59,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), LavaWetTime);
             }
 
-            if (modPlayer.ObsidianCD > 0)
-                modPlayer.ObsidianCD--;
+            player.IncrementCooldownTowards<ObsidianEffect>(-1, 0);
 
             if (modPlayer.ForceEffect<ObsidianEnchant>() || AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet)
             {
@@ -111,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!HasEffectEnchant(player))
                 return;
-            if (player.FargoSouls().ObsidianCD == 0)
+            if (player.GetCooldown<ObsidianEffect>() == 0)
             {
                 float explosionDamage = baseDamage;
                 FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -126,7 +125,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 Projectile.NewProjectile(GetSource_EffectItem(player), target.Center, Vector2.Zero, ModContent.ProjectileType<ObsidianExplosion>(), (int)explosionDamage, 0, player.whoAmI);
 
-                modPlayer.ObsidianCD = 50;
+                player.SetCooldown<ObsidianEffect>(50);
             }
         }
     }

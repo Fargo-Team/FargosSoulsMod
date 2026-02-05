@@ -65,26 +65,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if ((player.controlLeft || player.controlRight) && !modPlayer.IsStandingStill && player.whoAmI == Main.myPlayer)
             {
-                if (modPlayer.PumpkinSpawnCD <= 0 && player.ownedProjectileCounts[ModContent.ProjectileType<GrowingPumpkin>()] < 10)
+                if (player.GetCooldown<PumpkinEffect>() <= 0 && player.ownedProjectileCounts[ModContent.ProjectileType<GrowingPumpkin>()] < 10)
                 {
                     int x = (int)player.Center.X / 16;
                     int y = (int)(player.position.Y + player.height - 1f) / 16;
 
                     //Main.tile[x, y] ??= new Tile();
 
-                    if (!Main.tile[x, y].HasTile && Main.tile[x, y].LiquidType == 0 && Main.tile[x, y + 1] != null && (WorldGen.SolidTile(x, y + 1) || Main.tile[x, y + 1].TileType == TileID.Platforms)
+                    if (!Main.tile[x, y].HasTile && Main.tile[x, y].LiquidType == LiquidID.Water && Main.tile[x, y + 1] != null && (WorldGen.SolidTile(x, y + 1) || Main.tile[x, y + 1].TileType == TileID.Platforms)
                         || modPlayer.ForceEffect<PumpkinEnchant>())
                     {
                         Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI);
-                        modPlayer.PumpkinSpawnCD = LumUtils.SecondsToFrames(7.5f);
+                        player.SetCooldown<PumpkinEffect>(7.5f * 60);
                     }
                 }
             }
 
-            if (modPlayer.PumpkinSpawnCD > 0)
-            {
-                modPlayer.PumpkinSpawnCD--;
-            }
+            player.IncrementCooldownTowards<PumpkinEffect>(-1, 0);
         }
     }
 

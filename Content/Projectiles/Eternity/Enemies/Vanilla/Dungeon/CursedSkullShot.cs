@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             SoundEngine.PlaySound(SoundID.Item8, new Vector2?(Projectile.Center), null);
             for (int num168 = 0; num168 < 40; num168++)
             {
-                int num169 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 181, 0f, 0f, 100, default(Color), 1f);
+                int num169 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.GiantCursedSkullBolt, 0f, 0f, 100, default(Color), 1f);
                 Main.dust[num169].velocity *= 3f;
                 Main.dust[num169].velocity += Projectile.velocity * 0.75f;
                 Main.dust[num169].scale *= 1.2f;

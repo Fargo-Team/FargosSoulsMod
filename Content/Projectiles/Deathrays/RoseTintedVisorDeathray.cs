@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner] is Player owner)
-                modifiers.CritDamage += 2 * owner.ActualClassCrit(DamageClass.Magic) / 100;
+                modifiers.CritDamage += 2 * (owner.ActualClassCrit(DamageClass.Magic) + Projectile.OriginalCritChance) / 100;
         }
         public override void AI()
         {

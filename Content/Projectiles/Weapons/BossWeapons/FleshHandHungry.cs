@@ -1,13 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -42,7 +42,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public Vector2 RandomHoverMain;
         public Vector2 RandomHoverSide;
         public Vector2 mousePos;
-
+        public List<VerletSegment> VerletChain;
+        public int ChainLength = 10;
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.WriteVector2(RandomHoverMain);
@@ -54,14 +55,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             RandomHoverMain = reader.ReadVector2();
             RandomHoverSide = reader.ReadVector2();
             mousePos = reader.ReadVector2();
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            SoundEngine.PlaySound(SoundID.NPCDeath13 with { Pitch = 0.3f, Volume = 0.66f}, Projectile.Center);
-
-            //random scale, needs to be set numbers or else it causes chain drawing to rarely crash
-            Projectile.scale *= Main.rand.NextFromList(0.9f, 0.95f, 1f, 1.05f, 1.1f);
         }
 
         public override void AI()
@@ -76,6 +69,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+            }
+
+            if (Projectile.ai[2] == 0)
+            {
+                //random scale, needs to be set numbers or else it causes chain drawing to rarely crash maybe???
+                Projectile.scale *= Main.rand.NextFromList(0.9f, 0.95f, 1f, 1.05f, 1.1f);
+                if (!Main.dedServ)
+                    SoundEngine.PlaySound(SoundID.NPCDeath13 with { Pitch = 0.3f, Volume = 0.66f }, Projectile.Center);
+                Projectile.ai[2] = 1;
             }
 
             Timer++;
@@ -117,8 +119,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.rotation = Projectile.DirectionTo(hand).ToRotation() - MathHelper.PiOver2;
                 Projectile.spriteDirection = Math.Sign(hand.X - Projectile.position.X);
 
-                if (Projectile.Center.Distance(owner.Center) > 1000)
-                    Projectile.Center = owner.Center;
+                if (Projectile.Center.Distance(owner.Center) > 600)
+                    Timer += 480; //snap if too far
 
                 if (Main.rand.NextBool(30))
                 {
@@ -160,6 +162,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                     else Projectile.Kill();
                 }
+
+                if (VerletChain == null || VerletChain.Count < ChainLength)
+                {
+                    VerletChain = new List<VerletSegment>(ChainLength);
+                    for (int i = 0; i < ChainLength; i++)
+                    {
+                        VerletSegment segment = new(Projectile.Center + Vector2.UnitY * i);
+                        VerletChain.Add(segment);
+                    }
+
+                    VerletChain[0].Locked = true;
+                    VerletChain[VerletChain.Count - 1].Locked = true;
+                }
+
+                VerletChain[0].oldPosition = VerletChain[0].Position;
+                VerletChain[0].Position = hand;
+                VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
+                VerletChain[VerletChain.Count - 1].Position = Projectile.Center + Projectile.velocity;
+                VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 1);
             }
             else //unchained
             {
@@ -171,6 +192,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * desiredFlySpeedInPixelsPerFrame;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
                 }
+                else Projectile.velocity *= 1.01f;
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
                 Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
@@ -200,7 +222,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnKill(int timeleft)
         {
-            Main.player[Projectile.owner].usedAegisFruit = false;
             for (int i = 0; i < 20; i++)
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, Scale: 2.5f);
@@ -223,16 +244,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public void ChainDust()
         {
-            Player owner = Main.player[Projectile.owner];
-            Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
-            for (int i = 0; i < Projectile.Distance(hand); i += (int)(TextureAssets.Chain12.Value.Height * Projectile.scale))
+            if (VerletChain != null)
             {
-                Vector2 pos = Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(hand));
-                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Alpha: 100, Scale: 1.7f);
-                if (!Main.rand.NextBool(3))
+                for (int i = 0; i <= VerletChain.Count - 1; i++)
                 {
-                    d.noGravity = true;
-                    d.scale = 2f;
+                    Vector2 position = VerletChain[i].Position;
+                    Dust d = Dust.NewDustPerfect(position + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Alpha: 100, Scale: 1.7f);
+                    if (!Main.rand.NextBool(3))
+                    {
+                        d.noGravity = true;
+                        d.scale = 2f;
+                    }
                 }
             }
         }
@@ -240,16 +262,34 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override bool PreDraw(ref Color lightColor)
         {
             Player owner = Main.player[Projectile.owner];
-            if (Projectile.ai[1] == 0 && owner.Alive() && owner.HandPosition.HasValue)
+            if (Projectile.ai[1] == 0 && owner.Alive() && VerletChain != null)
             {
-                Vector2 hand = owner.HandPosition.Value;
                 Texture2D chain = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/BossWeapons", "FleshHandHungryChain").Value;
-                float scale = Projectile.scale;
-                for (int i = 0; i < Projectile.Distance(hand); i += (int)(chain.Height * scale))
+                for (int i = 0; i <= VerletChain.Count - 1; i++)
                 {
-                    Vector2 pos = Projectile.Center + new Vector2(i, 0).RotatedBy(Projectile.AngleTo(hand));
-                    Color light = Lighting.GetColor(pos.ToTileCoordinates());
-                    Main.EntitySpriteDraw(chain, pos - Main.screenPosition, null, light, Projectile.AngleTo(hand) + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                    Vector2 position = VerletChain[i].Position;
+                    float rotation = i == VerletChain.Count - 1 ? VerletChain[i].Position.AngleFrom(VerletChain[i - 1].Position) : VerletChain[i].Position.AngleTo(VerletChain[i + 1].Position);
+                    Color light = Lighting.GetColor(position.ToTileCoordinates());
+                    Vector2 scale = new(Projectile.scale);
+                    Vector2 offset = Vector2.Zero;
+
+                    if (i != VerletChain.Count - 1)
+                    {
+                        float height = chain.Height * Projectile.scale;
+                        float emptyspace = VerletChain[i].Position.Distance(VerletChain[i + 1].Position) - height;
+                        if (i == 0)
+                            offset = (emptyspace + height) / height * (owner.channel ? 10 : 16) * Vector2.UnitX.RotatedBy(rotation);
+                        scale.Y *= ((emptyspace + height) / height) + .01f;
+                    }
+                    else
+                    {
+                        float height = chain.Height * Projectile.scale;
+                        float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
+                        offset = (emptyspace + height) / height * -10 * Vector2.UnitX.RotatedBy(rotation);
+                        scale.Y *= ((emptyspace + height) / height) + .01f;
+                    }
+
+                    Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
                 }
             }
             

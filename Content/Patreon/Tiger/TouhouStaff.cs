@@ -44,12 +44,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
 
         public override bool CanUseItem(Player player)
         {
-            float usedminionslots = 0;
-            var minions = Main.projectile.Where(x => x.minionSlots > 0 && x.owner == player.whoAmI && x.active);
-            foreach (Projectile minion in minions)
-                usedminionslots += minion.minionSlots;
-
-            if (usedminionslots < player.maxMinions)
+            if (player.slotsMinions < player.maxMinions)
             {
                 List<int> minionList = new List<int>();
                 minionList.Add(ModContent.ProjectileType<CirnoMinion>());
@@ -69,7 +64,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                     }
                 }
 
-                if (minionType == -1)
+                if (minionType == -1 && player.altFunctionUse != 2)
                 {
                     return false;
                 }
@@ -81,15 +76,9 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             player.AddBuff(ModContent.BuffType<TouhouHoardBuff>(), 2);
-
-
             Vector2 spawnPos = Main.MouseWorld;
-            float usedminionslots = 0;
-            var minions = Main.projectile.Where(x => x.minionSlots > 0 && x.owner == player.whoAmI && x.active);
-            foreach (Projectile minion in minions)
-                usedminionslots += minion.minionSlots;
 
-            if (usedminionslots < player.maxMinions)
+            if (player.slotsMinions < player.maxMinions)
             {
                 List<int> minionList = new List<int>();
                 minionList.Add(ModContent.ProjectileType<CirnoMinion>());
@@ -128,13 +117,15 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         {
             if (SoulConfig.Instance.PatreonTouhou)
             {
-
                 CreateRecipe()
+                .AddRecipeGroup(RecipeGroupID.IronBar, 10)
                 .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
-                .AddIngredient(ItemID.FlinxFur, 10)
+                .AddIngredient(ItemID.Leather, 3)
+                .AddRecipeGroup("FargowiltasSouls:AnyFairy", 5)
+                /*.AddIngredient(ItemID.FlinxFur, 10)
                 .AddIngredient(ItemID.ZebraSwallowtailButterfly, 10)//recipe group tm
                 .AddIngredient(ItemID.Firefly, 10)
-                .AddIngredient(ItemID.Feather, 10)
+                .AddIngredient(ItemID.Feather, 10)*/
                 .AddTile(TileID.Anvils)
                 .Register();
             }

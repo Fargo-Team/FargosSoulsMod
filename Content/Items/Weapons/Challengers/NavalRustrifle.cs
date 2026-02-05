@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 type = ShotType;
                 damage *= 2;
-                damage = (int)(damage * (1 + player.ActualClassCrit(DamageClass.Ranged) / 100));
+                damage = (int)(damage * (1 + (player.ActualClassCrit(DamageClass.Ranged) + Item.crit) / 100));
             }
         }
         public override void ModifyWeaponCrit(Player player, ref float crit)

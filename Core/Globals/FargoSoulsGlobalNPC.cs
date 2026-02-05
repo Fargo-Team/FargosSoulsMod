@@ -265,11 +265,12 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void PostAI(NPC npc)
         {
-
-            if (SnowChilled)
+            if (SnowChilled && Main.rand.NextBool(3))
             {
-                int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Snow, npc.velocity.X, npc.velocity.Y, 100, default, 1f);
-                Main.dust[dustId].noGravity = true;
+                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Snow, Alpha: 100, Scale: 0.5f);
+                d.noGravity = true;
+                d.velocity = new(Main.rand.NextFloat(-0.1f, 0.1f), Main.rand.NextFloat(0.2f, 1f));
+                d.fadeIn = 1;
             }
 
             if (TimberArmorPen > 0)
@@ -308,7 +309,7 @@ namespace FargowiltasSouls.Core.Globals
                             npcForGrazeCD.GrazeCD = 30;
 
                             if (fargoPlayer.DeviGraze)
-                                SparklingAdoration.OnGraze(fargoPlayer, npc.damage);
+                                SparklingAdoration.OnGraze(Main.LocalPlayer, fargoPlayer, npc.damage);
                         }
                     }
                 }
@@ -1122,6 +1123,9 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.WallofFlesh:
                     npcLoot.Add(BossDrop(ModContent.ItemType<FleshHand>()));
                     break;
+                case NPCID.QueenSlimeBoss:
+                    npcLoot.Add(BossDrop(ModContent.ItemType<SlimeQueenScepter>()));
+                    break;
 
                 case NPCID.TheDestroyer:
                     npcLoot.Add(BossDrop(ModContent.ItemType<ElectricWhip>()));
@@ -1234,7 +1238,7 @@ namespace FargowiltasSouls.Core.Globals
         // TODO: damageDone or hitInfo.Damage ?
         public void OnHitByEither(NPC npc, Player player, int damageDone)
         {
-            if (Anticoagulation && player.whoAmI == Main.myPlayer)
+            if (Anticoagulation && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<Bloodshed>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))
@@ -1244,7 +1248,7 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (Cursed && player.whoAmI == Main.myPlayer)
+            if (Cursed && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<DarkBall>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))
@@ -1304,7 +1308,7 @@ namespace FargowiltasSouls.Core.Globals
                     divisor = 35;
                     mult = 1f;
                 }
-                modifiers.FlatBonusDamage += (int) (mult * modPlayer.EbonwoodCharge / divisor);
+                modifiers.FlatBonusDamage += (int) (mult * player.GetCooldown<EbonwoodEffect>() / divisor);
             }
 
             if (TimberArmorPen > 0)

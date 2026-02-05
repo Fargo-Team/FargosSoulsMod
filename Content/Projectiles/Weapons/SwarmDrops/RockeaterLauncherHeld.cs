@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
@@ -13,6 +14,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.FargoSoulsSets;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -82,39 +84,54 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (player.ownedProjectileCounts[aura] <= 0)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, player.velocity, aura, 0, 0);
 
-                Vector2 velocity = Projectile.velocity * 24f;
-                Vector2 position = Projectile.Center + new Vector2(12, player.direction > 0 ? 22 : -22).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width * 0.9f;
+                Vector2 dir = Vector2.Normalize(Projectile.velocity);
+                Vector2 velocity = dir * 24f;
+                Vector2 position = Projectile.Center + new Vector2(12, Projectile.direction > 0 ? 14 : -14).RotatedBy(Projectile.rotation) + dir * Projectile.width * 0.62f;
 
-                if (FargoSoulsUtil.HostCheck)
+                ShootTimer += player.FargoSouls().AttackSpeed;
+                if (ShootTimer > 5 && canShoot)
                 {
-                    ShootTimer += player.FargoSouls().AttackSpeed;
-                    if (ShootTimer > 5 && canShoot)
+                    canShoot = false;
+                    SoundEngine.PlaySound(SoundID.Item156 with { Volume = 0.4f }, Projectile.Center);
+                    Projectile.velocity += new Vector2(6, 0).RotatedBy(Projectile.rotation);
+                    Item item = player.HeldItem;
+                    Dictionary<int, Item> Dict = ContentSamples.ItemsByType;
+                    if (player.PickAmmo(item, out int type, out _, out _, out _, out int usedAmmo) && Dict[usedAmmo].consumable && !player.IsAmmoFreeThisShot(item, Dict[usedAmmo], type))
                     {
-                        canShoot = false;
-                        SoundEngine.PlaySound(SoundID.Item156 with { Volume = 0.4f }, Projectile.Center);
-                        Projectile.velocity += new Vector2(6, 0).RotatedBy(Projectile.rotation);
-                        Item item = player.HeldItem;
-                        Dictionary<int, Item> Dict = ContentSamples.ItemsByType;
-                        if (player.PickAmmo(item, out int type, out _, out _, out _, out int usedAmmo) && Dict[usedAmmo].consumable && !player.IsAmmoFreeThisShot(item, Dict[usedAmmo], type))
+                        Item ammo = player.FindAmmo([usedAmmo]);
+                        CombinedHooks.OnConsumeAmmo(player, item, ammo);
+                        if (ammo.stack-- <= 0)
                         {
-                            Item ammo = player.FindAmmo([usedAmmo]);
-                            CombinedHooks.OnConsumeAmmo(player, item, ammo);
-                            if (ammo.stack-- <= 0)
-                            {
-                                ammo.active = false;
-                                ammo.TurnToAir();
-                            }
+                            ammo.active = false;
+                            ammo.TurnToAir();
                         }
-                        for (int i = 0; i < 3; i++)
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), position, velocity.RotatedByRandom(MathHelper.ToRadians(18)) * Main.rand.NextFloat(0.9f, 1.1f), ModContent.ProjectileType<EaterRocket>(), Projectile.damage, 6f);
+                    }
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Vector2 vel = velocity.RotatedByRandom(MathHelper.ToRadians(18)) * Main.rand.NextFloat(0.9f, 1.1f);
+                        if (Main.myPlayer == Projectile.owner)
+                        {
+                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), position, vel, ModContent.ProjectileType<EaterRocket>(), Projectile.damage, 6f);
+                        }
+
+                        for (int j = 0; j < 5; j++)
+                        {
+                            Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
+                            int lifetime = Main.rand.Next(16, 24);
+                            new SmokeParticle(position, player.velocity + vel * Main.rand.NextFloat(0.3f, 0.65f), color, lifetime, 0.5f, 0.02f, MathF.Tau / 4 + Main.rand.NextFloat(MathF.Tau / 4)).Spawn();
+                        }
+                        
                     }
 
-                    if (ShootTimer >= 20)
-                    {
-                        canShoot = true;
-                        ShootTimer = 0;
-                    }
                 }
+
+                if (ShootTimer >= 20)
+                {
+                    canShoot = true;
+                    ShootTimer = 0;
+                }
+
+
                 
             }
             else

@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             Projectile.localAI[2]++;
             Vector2 dir = -Vector2.UnitY;
 
-            Asset<Texture2D> line = TextureAssets.Extra[178];
+            Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             float opacity = LumUtils.Saturate(Projectile.localAI[2] / 60f);
             
             Main.EntitySpriteDraw(line.Value, Projectile.Center + Vector2.UnitY * 8 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.OrangeRed * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1.8f, Projectile.scale * 18), SpriteEffects.None);

@@ -75,8 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.SpiderCD > 0)
-                modPlayer.SpiderCD--;
+            player.IncrementCooldownTowards<SpiderEffect>(-1, 0);
             //minion crits
             if (player.HasEffectEnchant<SpiderEffect>())
                 modPlayer.MinionCrits = true;

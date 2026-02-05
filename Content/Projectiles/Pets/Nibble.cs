@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Vector2 drawoffset = 4 * Vector2.UnitY;
+            Vector2 drawoffset = 3.4f * Vector2.UnitY;
             if (shivering)
                 drawoffset.X += Main.rand.NextFloat(-1f, 1f);
 

@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -774,4 +774,9 @@ BabyEarthBuff: {
 GelatinMinionBuff: {
 	// DisplayName: Gelatin Subject
 	// Description: The Gelatin Subject will fight for you
+}
+
+BabyBaronBuff: {
+	// DisplayName: Baronet, The Banished One
+	// Description: Baronet follows you
 }

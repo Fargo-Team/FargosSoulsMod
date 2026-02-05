@@ -3940,3 +3940,12 @@ SlimeQueenScepter: {
 		Shoots crystals at enemies far from your cursor
 		'''
 }
+
+BiteSizeBait: {
+	DisplayName: Bite Size Bait
+	Tooltip:
+		'''
+		Summons Baronet, The Banished One
+		'The great warrior from the great Willbur's bloodline!'
+		'''
+}

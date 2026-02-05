@@ -549,7 +549,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.blackBelt = false;
                 }
                 int denom = 6;
-                //if (Main.rand.NextBool(denom))
+                if (Main.rand.NextBool(denom))
                 {
                     Player.SetImmuneTimeForAllTypes(Player.longInvince ? 120 : 80);
                     if (Player.whoAmI == Main.myPlayer)

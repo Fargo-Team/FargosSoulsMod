@@ -1,0 +1,36 @@
+﻿sampler baseTexture : register(s0);
+sampler noiseTexture : register(s1);
+
+float globalTime;
+float4 mainColor;
+
+float AddMesh(sampler tex, float2 uv, float2 speed, float mul)
+{
+    float cloudsSpeed = globalTime * 0.5;
+    return tex2D(tex, uv + speed * cloudsSpeed) * mul;
+}
+
+float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
+{
+    float time = globalTime * 0.85;
+    float distY = distance(uv.y, 0.05);
+    
+    float clouds = AddMesh(noiseTexture, uv, float2(0.15, -0.25), 0.25) + AddMesh(noiseTexture, uv, float2(0.05, -0.1), 0.95) + 
+    AddMesh(noiseTexture, uv, float2(0.15, -1), 0.6) + AddMesh(noiseTexture, uv, float2(-0.15, -0.25), 0.25);
+
+    float floored = floor(clouds / mainColor);
+    clouds = mul(clouds / mainColor, clouds) * 0.25;
+    
+    clouds *= smoothstep(0.45, 0, distY);
+    float4 color = tex2D(baseTexture, uv) * clouds;
+    
+    return color * mainColor;
+}
+
+technique Technique1
+{
+    pass AutoloadPass
+    {
+        PixelShader = compile ps_2_0 PixelShaderFunction();
+    }
+}

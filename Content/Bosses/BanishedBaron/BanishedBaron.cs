@@ -13,6 +13,7 @@ using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Luminance.Core.Sounds;
@@ -28,6 +29,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -417,6 +419,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         #region AI
         public override bool PreAI()
         {
+            EModeGlobalNPC.baronBoss = NPC.whoAmI;
+            HandleSky();
+
             /* baron ex (fake)
             for (int i = 0; i < 3; i++)
             {
@@ -2287,6 +2292,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 NPC.timeLeft = 600;
 
             return true;
+        }
+        void HandleSky()
+        {
+            string name = "FargowiltasSouls:BaronSky";
+
+            if (!SkyManager.Instance[name].IsActive())
+            {
+                SkyManager.Instance.Activate(name);
+            }
         }
         #endregion
     }

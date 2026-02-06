@@ -30,7 +30,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 BuffID.Chilled,
                 BuffID.OnFire,
                 BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>(),
                 ModContent.BuffType<LightningRodBuff>()
             ]);
 

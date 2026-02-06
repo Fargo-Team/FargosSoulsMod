@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
           //target.immune[Projectile.owner] = 8;
-            target.AddBuff(ModContent.BuffType<BlackInfernoBuff>(), 60);
+            target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
         }
 
         public override void OnKill(int timeLeft)
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
             for (int i = 0; i < 10; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height / 2, DustID.Hay, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 2f);
+                int d = Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height / 2, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
                 Main.dust[d].noGravity = true;
             }
         }

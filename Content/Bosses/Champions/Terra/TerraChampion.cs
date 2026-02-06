@@ -762,7 +762,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

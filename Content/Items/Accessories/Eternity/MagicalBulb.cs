@@ -39,7 +39,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             player.buffImmune[BuffID.Venom] = true;
             player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
-            player.FargoSouls().MagicalBulb = true;
             player.AddEffect<BulbKeyEffect>(item);
             player.AddEffect<BulbRegenEffect>(item);
         }

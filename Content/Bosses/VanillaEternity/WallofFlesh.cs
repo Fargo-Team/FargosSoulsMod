@@ -539,7 +539,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.buffImmune[BuffID.OnFire] = true;
             npc.buffImmune[BuffID.OnFire3] = true;
-            npc.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
         }
 
         public override bool SafePreAI(NPC npc)

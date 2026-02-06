@@ -49,9 +49,9 @@ FishNuke.DisplayName: Fish Nuke
 FishNukeExplosion.DisplayName: Fish Nuke
 FishStickProj.DisplayName: Fish Stick
 FishStickShark.DisplayName: Shark
-RegurgitatorLaser.DisplayName: Regurgitator Laser
+RegurgitatorLaser.DisplayName: Blood Laser
 GibExplosion.DisplayName: Explosion
-GolemGib.DisplayName: Golem Gibs
+RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: Golem Head
 HellBone.DisplayName: Hell Bone
 HellBonez.DisplayName: Hell Bonez
@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: The Penetrator
 PenetratorThrown.DisplayName: The Penetrator
 PenetratorWand.DisplayName: The Penetrator
 PenetratorSphereRing.DisplayName: Phantasmal Sphere
-Hungry.DisplayName: Hungry
-RegurgitatorHungry.DisplayName: Hungry
+FleshHandHungry.DisplayName: Hungry
+RegurgitatorEye.DisplayName: Hungry
 EyeleashFlail.DisplayName: Eyeleash Flail
 LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
 LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Whirlpool
 WhirlpoolBase.DisplayName: Whirlpool
 Acorn.DisplayName: Acorn
 RollingSnowball.DisplayName: Rolling Snowball
-Sprout.DisplayName: Sprout
-SproutingAcorn.DisplayName: Acorn
+MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Lightning Arc
 TheLightningRodProj.DisplayName: The Lightning Rod
 TrojanAcorn.DisplayName: Acorn
@@ -388,7 +387,6 @@ EridanusRitual.DisplayName: Lunar Ritual
 FlameburstMinion.DisplayName: Flameburst Minion
 FriendRay.DisplayName: Love Ray
 HallowSword.DisplayName: HallowSword
-KamikazeSquirrel.DisplayName: Kamikaze Squirrel
 LunarCultist.DisplayName: Lunar Cultist
 LunarCultistFireball.DisplayName: Fireball
 LunarCultistIceMist.DisplayName: Ice Mist
@@ -406,7 +404,7 @@ OpticRetinazer.DisplayName: Retinazer
 OpticSpazmatism.DisplayName: Spazmatism
 PalmTreeSentry.DisplayName: Palm Tree
 PhantasmalBoltTrueEye.DisplayName: Phantasmal Bolt
-PhantasmalDeathrayPungent.DisplayName: Divine Deathray
+PhantasmalDeathrayPungent.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Phantasmal Deathray
 PhantasmalRing.DisplayName: Phantasmal Ring
 PhantasmalRing2.DisplayName: Phantasmal Ring
@@ -416,7 +414,7 @@ PoisonSeedPlanterasChild.DisplayName: Poison Seed
 Probe1.DisplayName: Probe
 Probe2.DisplayName: Probe
 ProbeLaser.DisplayName: Probe Laser
-PungentEyeball.DisplayName: Pungent Eyeball
+PungentEyeball.DisplayName: Glooming Lantern
 RainbowSlime.DisplayName: Rainbow Slime
 RingDeathray.DisplayName: Phantasmal Deathray
 SaucerDeathray.DisplayName: Saucer Beam
@@ -683,7 +681,7 @@ ObsidianExplosion.DisplayName: Obsidian Explosion
 DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
 MagmawJaw.DisplayName: Magmaw Jaw
 MagmawHand.DisplayName: Magmaw Hand
-PungentEyeballMinion.DisplayName: Pungent Eyeball Minion
+PungentEyeballMinion.DisplayName: Glooming Lantern
 MinosPrime.DisplayName: Minos Prime
 RainLightning.DisplayName: Rain Lightning
 PlanteraTooth.DisplayName: Plantera Tooth
@@ -922,4 +920,41 @@ NatureSporeCloud.DisplayName: Nature Spore Cloud
 TerraBolt.DisplayName: Terra Bolt
 SniperLaser.DisplayName: Sniper Laser
 Landmine.DisplayName: Landmine
-CactusMineNeedle.DisplayName: Cactus Mine Needle
+CactusMineNeedle.DisplayName: Cactus Needle
+AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
+DragonSupportMinion.DisplayName: Tartarian Dragon
+DragonSupportFireball.DisplayName: Tartarian Fireball
+Eridinis.DisplayName: Eridinis
+BabyNature.DisplayName: Baby Nature
+MiniCoffin.DisplayName: Mini Coffin
+MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
+BabyEarth.DisplayName: Baby Earth
+ProbeLaserHostile.DisplayName: Death Laser
+Rambo.DisplayName: Rambo
+TreeChainsawProj.DisplayName: Tree Chainsaw
+TreeChainsawSplinter.DisplayName: Wooden Splinter
+FleshHandHeld.DisplayName: Flesh Hand
+FleshHandLaser.DisplayName: Hand Laser
+RegurgitatorHeld.DisplayName: Regurgitator
+RegurgitatorMass.DisplayName: Regurgitated Mass
+RockslideHeld.DisplayName: Rockslide
+RockslideSolarFragment.DisplayName: Solar Fragment
+GolemGib.DisplayName: Golem Gib
+Dingo.DisplayName: Dingo
+AcornCannonHeld.DisplayName: Acorn Cannon
+AcornLog.DisplayName: Acorn Log
+MeltingSnow.DisplayName: Melting Snow
+MeltedSnowPile.DisplayName: Melted Snow Pile
+WriggleFly.DisplayName: Wriggle Fly
+BoneSword.DisplayName: Bone Sword
+GelatinMinion.DisplayName: Gelatin Subject
+GelatinCrystalProj.DisplayName: Gelatin Crystal
+GoblinArrow.DisplayName: Wooden Arrow
+ChaosBall.DisplayName: Chaos Ball
+GoblinSword.DisplayName: Sword
+ChaosBallWarlock.DisplayName: Chaos Ball
+ShadowTentacle.DisplayName: Shadow Tentacle
+TentaclePortal.DisplayName: Tentacle Portal
+BorealSnowball.DisplayName: Boreal Snowball
+SquirrelScratch.DisplayName: Dynamite Squirrel
+DynamiteSquirrel.DisplayName: Dynamite Squirrel

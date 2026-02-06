@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         #region Standard
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = 7;
+            Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.TrailCacheLength[NPC.type] = 10;
             NPCID.Sets.TrailingMode[NPC.type] = 3;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -136,7 +136,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 BuffID.Confused,
                 BuffID.Chilled,
                 BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -307,7 +306,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], -1);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }
@@ -439,6 +438,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.direction = -1;
             //NPC.rotation = 30;
             //Phase = 2;
+
+            NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation();
             return;
             if (Phase == 2 && !startedThrusterLoop)
             {

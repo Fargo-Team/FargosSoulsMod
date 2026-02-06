@@ -51,12 +51,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
 
-                for (int i = 0; i < 50; i++)
+                /*for (int i = 0; i < 50; i++)
                 {
                     Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
                     int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
                     Main.dust[dust].noGravity = true;
-                }
+                }*/
             }
 
             Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
@@ -88,18 +88,17 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 50; i++)
+            /*for (int i = 0; i < 50; i++)
             {
                 Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
                 int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
-            }
+            }*/
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 120);
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
         }

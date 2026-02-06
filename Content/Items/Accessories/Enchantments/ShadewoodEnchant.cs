@@ -86,13 +86,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (npc.Alive() && npc.Hostile())
                 {
                     Vector2 npcComparePoint = FargoSoulsUtil.ClosestPointInHitbox(npc, player.Center);
-                    if (modPlayer.ShadewoodCharge >= 0 && player.Distance(npcComparePoint) < dist && (forceEffect || Collision.CanHitLine(player.Center, 0, 0, npcComparePoint, 0, 0)))
+                    if (player.GetCooldown<ShadewoodEffect>() >= 0 && player.Distance(npcComparePoint) < dist && (forceEffect || Collision.CanHitLine(player.Center, 0, 0, npcComparePoint, 0, 0)))
                     {
                         count++;
                         if (count < 10)
                         {
-                            modPlayer.ShadewoodCharge += 2f / (count);
-                            if (Main.rand.NextBool(count) && modPlayer.ShadewoodCharge < MaxCharge)
+                            player.IncrementCooldown<ShadewoodEffect>(2f / count);
+                            if (Main.rand.NextBool(count) && player.GetCooldown<ShadewoodEffect>() < MaxCharge)
                             {
                                 int d = Dust.NewDust(npc.position, npc.width, npc.height, ModContent.DustType<ShadewoodDust>(), Scale: 1.5f);
                                 Main.dust[d].customData = player;
@@ -102,11 +102,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
 
-            if (modPlayer.ShadewoodCharge < 0) //this is for a short cd period while the blood gut is out
-                modPlayer.ShadewoodCharge++;
-            if (modPlayer.ShadewoodCharge >= MaxCharge)
+            if (player.GetCooldown<ShadewoodEffect>() < 0) //this is for a short cd period while the blood gut is out
+                player.IncrementCooldownTowards<ShadewoodEffect>(1, 0);
+            if (player.GetCooldown<ShadewoodEffect>() >= MaxCharge)
             {
-                modPlayer.ShadewoodCharge = MaxCharge;
+                player.SetCooldown<ShadewoodEffect>(MaxCharge);
                 if (!MadeSound && !Main.dedServ)
                 {
                     SoundEngine.PlaySound(SoundID.Zombie25, player.Center);
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShadewoodEnchant").Value, Color.DarkRed,
-                    () => (int)(Main.LocalPlayer.FargoSouls().ShadewoodCharge) / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
+                    () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
             if (!MoltenAuraProj.CombinedAura(player))
             {
                 int visualProj = ModContent.ProjectileType<ShadewoodAuraProj>();
@@ -154,9 +154,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ShadewoodEnchant>();
-            if (modPlayer.ShadewoodCharge >= MaxCharge && (projectile == null || projectile.type != ModContent.ProjectileType<SuperBlood>()) && player.whoAmI == Main.myPlayer)
+            if (player.GetCooldown<ShadewoodEffect>() >= MaxCharge && (projectile == null || projectile.type != ModContent.ProjectileType<SuperBlood>()) && player.whoAmI == Main.myPlayer)
             {
-                modPlayer.ShadewoodCharge = -60;
+                player.SetCooldown<ShadewoodEffect>(-60);
 
                 Vector2 rot = player.DirectionTo(target.Center);
                 if (projectile != null && projectile.oldVelocity.Length() > 0)

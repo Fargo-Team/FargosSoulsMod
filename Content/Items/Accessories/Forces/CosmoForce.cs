@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -44,22 +45,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             player.AddEffect<StardustEffect>(Item);
             if (player.AddEffect<CosmoForceEffect>(Item))
                 player.AddEffect<CosmosMoonEffect>(Item);
-
-            if (!player.HasEffect<CosmoForceEffect>())
-            {
-                //meteor shower
-                MeteorEnchant.AddEffects(player, Item);
-                //solar shields
-                //player.AddEffect<SolarEffect>(Item);
-                player.AddEffect<SolarFlareEffect>(Item);
-                //stealth, voids, pet
-                VortexEnchant.AddEffects(player, Item);
-                //boosters
-                player.AddEffect<NebulaEffect>(Item);
-                //guardian and time freeze
-                player.AddEffect<StardustMinionEffect>(Item);
-                player.AddEffect<StardustEffect>(Item);
-            }
         }
 
         public override void AddRecipes()
@@ -70,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             recipe.AddIngredient(ModContent.ItemType<Eridanium>(), 5);
 
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -95,8 +80,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             {
                 if (!player.ItemTimeIsZero)
                 {
-                    modPlayer.CosmosMoonTimer += 2f * modPlayer.AttackSpeed;
-                    if (modPlayer.CosmosMoonTimer >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
+                    player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
+                    if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
                     {
 
                         NPC result = null;
@@ -130,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                                     (int)(mult * BaseDamage(player) / 2f), 0, player.whoAmI, ai0: npcid, ai1: side, ai2: mult);
                             }
 
-                            modPlayer.CosmosMoonTimer = 0;
+                            player.SetCooldown<CosmosMoonEffect>(0);
                             modPlayer.CosmosMoonCycle++;
                             modPlayer.CosmosMoonCycle %= 4;
                         }
@@ -142,12 +127,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             if (player.HeldItem != null && player.HeldItem.damage > 0 && (player.controlUseItem || !player.ItemTimeIsZero))
             {
-                modPlayer.CosmosMoonTimer += 2f * modPlayer.AttackSpeed;
+                player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
                 int moonCount = player.ownedProjectileCounts[ModContent.ProjectileType<CosmosForceMoon>()];
-                if (modPlayer.CosmosMoonTimer >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
+                if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
                 {
                     Projectile.NewProjectileDirect(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosForceMoon>(), BaseDamage(player), 1, player.whoAmI, MathHelper.Pi, ai2: modPlayer.CosmosMoonCycle);
-                    modPlayer.CosmosMoonTimer = 0;
+                    player.SetCooldown<CosmosMoonEffect>(0);
                     modPlayer.CosmosMoonCycle++;
                     modPlayer.CosmosMoonCycle %= 4;
                 }

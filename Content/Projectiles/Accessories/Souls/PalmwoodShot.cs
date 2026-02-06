@@ -43,12 +43,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 bool force = Main.player[Projectile.owner].ForceEffect<PalmwoodEffect>();
                 int size = force ? 3 : 1;
-                Vector2 offset = new(-20, -41);
+                Vector2 offset = force ? new(-20, -41) : Vector2.Zero;
                 Dust d = Dust.NewDustDirect(Projectile.position + offset, Projectile.width * size, Projectile.height * size, DustID.Plantera_Green);
                 d.position += Projectile.velocity * size;
                 d.velocity += Projectile.velocity / (force ? 2 : 4);
                 d.velocity = d.velocity.RotatedByRandom(MathHelper.Pi / (force ? 4 : 8));
-                d.noGravity = true;
+
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
             }
         }
 

@@ -1,14 +1,7 @@
-﻿using FargowiltasSouls.Content.Patreon.Sasha;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria;
-using Microsoft.Xna.Framework;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
@@ -21,19 +14,25 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Projectile.type] = 3;
-            Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Projectile.width = 31;
-            Projectile.height = 29;
+            Projectile.width = 60;
+            Projectile.height = 40;
+        }
+
+        public override void PostAI()
+        {
+            if (Main.rand.NextBool(6))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, Alpha: 100, Scale: 1.4f);
+                d.velocity *= 0.7f;
+                d.noGravity = true;
+                d.noLight = true;
+            }
         }
 
         public override void MinionAttack(Vector2 target)
@@ -41,10 +40,6 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                 Projectile.SafeDirectionTo(target) * 12, ModContent.ProjectileType<CirnoIceCube>(),
                 Projectile.damage, Projectile.knockBack, Projectile.owner);
-            //Projectile.ai[1] = Main.rand.NextFloat(10, 30);
-            //Projectile.netUpdate = true;
         }
-
-
     }
 }

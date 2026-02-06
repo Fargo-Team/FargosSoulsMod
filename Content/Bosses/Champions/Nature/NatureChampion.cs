@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Core.Globals;
@@ -65,7 +66,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 BuffID.Chilled,
                 BuffID.OnFire,
                 BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -732,7 +732,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }
@@ -749,6 +749,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<NatureForce>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<NatureChampionRelic>()));
+            npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<Minibrella>(), 4));
         }
 
         public Vector2 position, oldPosition;

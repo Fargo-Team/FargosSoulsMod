@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.height = 8;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.PhantasmalBolt;
             Projectile.penetrate = -1;
             Projectile.alpha = 0;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Asset<Texture2D> line = TextureAssets.Extra[178];
+            Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             float opacity = Projectile.Opacity * 0.75f;
             float lerper = Projectile.timeLeft / (75f * 4);
             float lineLength = MathHelper.SmoothStep(1f, 0f, lerper);

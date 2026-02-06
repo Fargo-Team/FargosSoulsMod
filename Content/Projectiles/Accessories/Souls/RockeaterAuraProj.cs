@@ -83,8 +83,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             Vector2 auraPos = Projectile.Center;
 
-            Color darkColor = Color.DarkMagenta;
-            Color mediumColor = Color.Magenta;
+            Color darkColor = Color.DarkOliveGreen;
+            Color mediumColor = Color.Green;
 
             float innerRadius = 300;
             float outerRadius = player.FargoSouls().RockeaterDistance;

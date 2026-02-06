@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
             Projectile.width = 38;
             Projectile.height = 40;
             Projectile.timeLeft *= 5;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             AIType = ProjectileID.BabySlime;
             Projectile.friendly = true;
             Projectile.minion = true;

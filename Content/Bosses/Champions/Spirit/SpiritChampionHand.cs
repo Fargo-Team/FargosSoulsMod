@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     BuffID.Chilled,
                     BuffID.OnFire,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
                     ModContent.BuffType<LightningRodBuff>()
             ]);
         }

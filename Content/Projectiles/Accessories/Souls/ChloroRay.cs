@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.CloneDefaults(ProjectileID.CrystalLeafShot);
             Projectile.DamageType = DamageClass.Generic;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = -1;
         }
         public override void AI()

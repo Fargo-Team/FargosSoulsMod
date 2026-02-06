@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             player.FargoSouls().Hexed = true;
 
             if (player.buffTime[buffIndex] < 2) // reset
-                player.FargoSouls().HexedInflictor = 0;
+                player.FargoSouls().HexedInflictor = -1;
         }
 
         public override bool ReApply(Player player, int time, int buffIndex)

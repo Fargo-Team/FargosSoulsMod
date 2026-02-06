@@ -51,7 +51,7 @@ FishStickProj.DisplayName: Рыбная палка
 FishStickShark.DisplayName: Акула
 RegurgitatorLaser.DisplayName: Красный лазер
 GibExplosion.DisplayName: Взрыв
-GolemGib.DisplayName: Части тела Голема
+RockslideRock.DisplayName: Валун ящщеров
 GolemHeadProj.DisplayName: Голова Голема
 HellBone.DisplayName: Адская кость
 HellBonez.DisplayName: Адские козте
@@ -72,8 +72,8 @@ PenetratorSpinThrown.DisplayName: Проникатель
 PenetratorThrown.DisplayName: Проникатель
 PenetratorWand.DisplayName: Проникатель
 PenetratorSphereRing.DisplayName: Фантазматическая сфера
-Hungry.DisplayName: Голодный
-RegurgitatorHungry.DisplayName: Голодный
+FleshHandHungry.DisplayName: Голодный
+RegurgitatorEye.DisplayName: Голодный
 EyeleashFlail.DisplayName: Булава-глаз
 LeashofCthulhuEyeProjectile.DisplayName: Глаз привязи
 LeashofCthulhuFlail.DisplayName: Булава Ктулху
@@ -89,7 +89,7 @@ PrimeLaser.DisplayName: Прайм лазер
 RazorbladeTyphoonFriendly.DisplayName: Бритвенный тайфун
 DiffractorBlasterHeld.DisplayName: Преломляющий бластер
 RetiDeathray.DisplayName: Блестящий луч смерти
-Retiglaive.DisplayName: Ретиглевия
+Retiglaive.DisplayName: Ретиглефа
 Retirang.DisplayName: Ретиранг
 SlimeBall.DisplayName: Шар слизи
 SlimeBallHoming.DisplayName: Шар слизи
@@ -104,7 +104,7 @@ SparklingLoveDeathray2.DisplayName: Луч любви
 SparklingLoveEnergyHeart.DisplayName: Энергичное сердце
 SparklingLoveHeart.DisplayName: Сердце друг
 SparklingLoveHeart2.DisplayName: Сердце друг
-Spazmaglaive.DisplayName: Спазмаглевия
+Spazmaglaive.DisplayName: Спазмаглефа
 SpazmaglaiveExplosion.DisplayName: Проклятый огонь
 Spazmarang.DisplayName: Спазмарагн
 Stinger.DisplayName: Жало
@@ -116,8 +116,7 @@ Whirlpool.DisplayName: Водоворот
 WhirlpoolBase.DisplayName: Водоворот
 Acorn.DisplayName: Жёлудь
 RollingSnowball.DisplayName: Катящийся снежок
-Sprout.DisplayName: Отросток
-SproutingAcorn.DisplayName: Жёлудь
+MiniAcorn.DisplayName: Жёлудь
 TheLightning.DisplayName: Молния
 TheLightningRodProj.DisplayName: Посох-громоотвод
 TrojanAcorn.DisplayName: Жёлудь
@@ -388,7 +387,6 @@ EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
 HallowSword.DisplayName: СвятойМеч
-KamikazeSquirrel.DisplayName: Белка-камикадзе
 LunarCultist.DisplayName: Культист-лунатик
 LunarCultistFireball.DisplayName: Огненный шар
 LunarCultistIceMist.DisplayName: Ледяной туман
@@ -416,7 +414,7 @@ PoisonSeedPlanterasChild.DisplayName: Ядовитое семя
 Probe1.DisplayName: Зонд
 Probe2.DisplayName: Зонд
 ProbeLaser.DisplayName: Лазер зонда
-PungentEyeball.DisplayName: Едкое глазное яблоко
+PungentEyeball.DisplayName: Мрачный фонарь
 RainbowSlime.DisplayName: Радужный слизень
 RingDeathray.DisplayName: Призрачный луч смерти
 SaucerDeathray.DisplayName: Луч тарелки
@@ -683,7 +681,7 @@ ObsidianExplosion.DisplayName: Обсидиановый взрыв
 DeviGuardianHarmless.DisplayName: Страж Деви безобидный
 MagmawJaw.DisplayName: Челюсть Магможора
 MagmawHand.DisplayName: Рука Магможора
-PungentEyeballMinion.DisplayName: Едкое глазное яблоко миньон
+PungentEyeballMinion.DisplayName: Мрачный фонарь
 MinosPrime.DisplayName: Минос Прайм
 RainLightning.DisplayName: Дождевая молния
 PlanteraTooth.DisplayName: Зуб Плантеры
@@ -922,4 +920,41 @@ NatureSporeCloud.DisplayName: Споровое облако
 TerraBolt.DisplayName: Терра-луч
 SniperLaser.DisplayName: Лазерный прицел
 Landmine.DisplayName: Мина
-// CactusMineNeedle.DisplayName: Cactus Mine Needle
+CactusMineNeedle.DisplayName: Кактусовая колючка
+AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
+DragonSupportMinion.DisplayName: Тартарийский дракон
+DragonSupportFireball.DisplayName: Тартарийский шар огня
+Eridinis.DisplayName: Минидан
+BabyNature.DisplayName: Дитя Природы
+MiniCoffin.DisplayName: Скромный Саркофаг
+MiniTrojanSquirrel.DisplayName: Миниатюрная троянская белка
+BabyEarth.DisplayName: Дитя Земли
+ProbeLaserHostile.DisplayName: Смертельный лазер
+Rambo.DisplayName: Рэмбо
+TreeChainsawProj.DisplayName: Деревянная бензопила
+TreeChainsawSplinter.DisplayName: Занона
+FleshHandHeld.DisplayName: Лазер плоти
+FleshHandLaser.DisplayName: Лазер из руки
+RegurgitatorHeld.DisplayName: Изрыгатель
+RegurgitatorMass.DisplayName: Масса Изрыгателя
+RockslideHeld.DisplayName: Обвал
+RockslideSolarFragment.DisplayName: Солнечный фрагмент
+GolemGib.DisplayName: Часть тела Голема
+Dingo.DisplayName: Динго
+AcornCannonHeld.DisplayName: Желудёвая пушка
+AcornLog.DisplayName: Бревно
+MeltingSnow.DisplayName: Тающий снег
+MeltedSnowPile.DisplayName: Кучка тающего снега
+// WriggleFly.DisplayName: Wriggle Fly
+// BoneSword.DisplayName: Bone Sword
+// GelatinMinion.DisplayName: Gelatin Subject
+// GelatinCrystalProj.DisplayName: Gelatin Crystal
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel

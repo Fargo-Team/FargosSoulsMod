@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Projectile.tileCollide = true;
             Projectile.timeLeft = 60 * 30;
             Projectile.scale = 1;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = 0;
         }
         int child = -1;

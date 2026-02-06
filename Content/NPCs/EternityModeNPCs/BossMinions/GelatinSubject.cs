@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public override void SetDefaults()
         {
             NPC.CloneDefaults(NPCID.QueenSlimeMinionPurple);
-            AIType = 0;
+            AIType = NPCID.None;
             NPC.aiStyle = -1;
 
             //because they will double dip on expert/master scaling otherwise

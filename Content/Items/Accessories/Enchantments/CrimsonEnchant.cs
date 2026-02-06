@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!HasEffectEnchant(player))
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CrimsonRegenTime > (modPlayer.ForceEffect<CrimsonEnchant>() ? 420 * 2 : 420))
+            if (player.GetCooldown<CrimsonEffect>() > (modPlayer.ForceEffect<CrimsonEnchant>() ? 420 * 2 : 420))
             { //if its force effect, end at 14 seconds instead of 7
                 player.ClearBuff(ModContent.BuffType<CrimsonRegenBuff>());
             }
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 FargoSoulsPlayer modPlayer = player.FargoSouls();
                 if (info.Damage < 10)
                     return; //ignore hits under 10 damage
-                modPlayer.CrimsonRegenTime = 0; //reset timer
+                player.SetCooldown<CrimsonEffect>(0); //reset timer
                 const float HealPercentage = 50f / 100f; //% of damage given back
                 float heal = (int)Math.Round(info.Damage * HealPercentage);
                 const int Softcap = 200;

@@ -89,12 +89,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
             //update item cd
-            if (modPlayer.ApprenticeItemCD > 0)
-            {
-                modPlayer.ApprenticeItemCD--;
-                if (modPlayer.ApprenticeItemCD > 0)
-                    return; // if cooldown still not up, return early
-            }
+            player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
+            if (player.GetCooldown<ApprenticeSupport>() > 0)
+                return; // if cooldown still not up, return early
 
             bool usedItem = false;
 
@@ -171,7 +168,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             if (!HasEffectEnchant(player))
                                 divisor = 10;
 
-                            modPlayer.ApprenticeItemCD = item2.useAnimation * divisor;
+                            player.SetCooldown<ApprenticeSupport>(item2.useAnimation * divisor);
 
                             if (item2.mana > 0)
                             {

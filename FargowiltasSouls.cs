@@ -503,7 +503,7 @@ namespace FargowiltasSouls
                     ModContent.BuffType<NeurotoxinBuff>(),
                     ModContent.BuffType<IvyVenomBuff>(),
                     ModContent.BuffType<JammedBuff>(),
-                    ModContent.BuffType<LethargicBuff>(),
+                    ModContent.BuffType<BoneFractureBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
                     //ModContent.BuffType<LowGroundBuff>(),
                     ModContent.BuffType<MarkedforDeathBuff>(),
@@ -527,7 +527,8 @@ namespace FargowiltasSouls
                     ModContent.BuffType<MutantPresenceBuff>(),
                     ModContent.BuffType<AbomRebirthBuff>(),
                     ModContent.BuffType<TimeFrozenBuff>(),
-                    ModContent.BuffType<TwinsInstallBuff>()
+                    ModContent.BuffType<TwinsInstallBuff>(),
+                    ModContent.BuffType<BleedingOutBuff>()
                 ];
                 DefenseReducingDebuffs =
                 [
@@ -609,7 +610,7 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderGeneral", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/OncomingMutant", false, setEmode);
+                BOBW.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderGeneral", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
 
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");

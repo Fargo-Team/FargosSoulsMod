@@ -320,8 +320,8 @@ namespace FargowiltasSouls
                     () => true,
                     [
                         ModContent.ItemType<TrojanSquirrelTrophy>(),
-                        ModContent.ItemType<TreeSword>(),
-                        ModContent.ItemType<MountedAcornGun>(),
+                        ModContent.ItemType<TreeChainsaw>(),
+                        ModContent.ItemType<AcornCannon>(),
                         ModContent.ItemType<SnowballStaff>(),
                         ModContent.ItemType<KamikazeSquirrelStaff>()
                     ],

@@ -76,7 +76,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            target.AddBuff(ModContent.BuffType<OriPoisonBuff>(), 60);
+            if (player.HasEffectEnchant<OrichalcumEffect>())
+                target.AddBuff(ModContent.BuffType<OriPoisonBuff>(), 60);
         }
     }
 }

@@ -19,15 +19,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Destroyer Head");
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 24;
-            Projectile.height = 24;
+            Projectile.width = 34;
+            Projectile.height = 16;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 300;
             Projectile.DamageType = DamageClass.Summon;
@@ -79,11 +78,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             int y6 = num214 * Projectile.frame;
             Color color25 = Projectile.GetAlpha(lightColor);
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),
-                color25, Projectile.rotation, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
-                Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                color25, Projectile.rotation - MathHelper.PiOver2, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
+                Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 0);
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),
-                Projectile.GetAlpha(Color.White), Projectile.rotation, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
-                Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+                Projectile.GetAlpha(Color.White), Projectile.rotation - MathHelper.PiOver2, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
+                Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 0);
             return false;
         }
 
@@ -141,7 +140,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             const int aislotHomingCooldown = 0;
             const int homingDelay = 30;
-            float desiredFlySpeedInPixelsPerFrame = 20 + modifier * 6;
+            float desiredFlySpeedInPixelsPerFrame = 20 + modifier * 12;
             float amountOfFramesToLerpBy = 60 + 40 - modifier * 12; // minimum of 1, please keep in full numbers even though it's a float!
 
             Projectile.ai[aislotHomingCooldown]++;
@@ -173,6 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             {
                 int g = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 2, ModContent.Find<ModGore>("FargowiltasSouls/DestroyerHeadGore").Type, Projectile.scale);
                 Main.gore[g].timeLeft = 20;
+                Main.gore[g].rotation = Projectile.rotation;
             }
             SoundEngine.PlaySound(SoundID.NPCDeath14, Projectile.Center);
         }

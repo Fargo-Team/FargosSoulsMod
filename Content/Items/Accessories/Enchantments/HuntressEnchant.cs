@@ -63,10 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.HuntressCD > 0)
-            {
-                modPlayer.HuntressCD--;
-            }
+            player.IncrementCooldownTowards<HuntressEffect>(-1, 0);
             if (modPlayer.HuntressMissCD > 0)
             {
                 modPlayer.HuntressMissCD--;
@@ -82,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 soulsProj.HuntressProj = 2;
                 bool redRiding = player.HasEffect<RedRidingHuntressEffect>();
 
-                if (modPlayer.HuntressCD == 0)
+                if (player.GetCooldown<HuntressEffect>() == 0)
                 {
                     modPlayer.HuntressStage++;
 
@@ -90,13 +87,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     {
                         modPlayer.HuntressStage = 10;
 
-                        if (player.HasEffect<RedRidingEffect>() && modPlayer.RedRidingArrowCD == 0)
+                        if (player.HasEffect<RedRidingEffect>() && player.GetCooldown<RedRidingEffect>() == 0)
                         {
                             RedRidingEffect.SpawnArrowRain(modPlayer.Player, target);
                         }
                     }
 
-                    modPlayer.HuntressCD = 30;
+                    player.SetCooldown<HuntressEffect>(30);
 
                     if (player.whoAmI == Main.myPlayer)
                     {

@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -148,9 +148,9 @@ MutantPresenceBuff: {
 	Description: Получаемое здоровье и радиус грэйза снижены, некоторые переключаемые эффекты выключены
 }
 
-BlackInfernoBuff: {
-	DisplayName: Тёмное инферно
-	Description: Mods.FargowiltasSouls.BuffDescription.BlackInfernoBuff
+SoulBurnBuff: {
+	DisplayName: Огонь душ
+	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {
@@ -159,12 +159,12 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	DisplayName: Отвратительная перезарядка
+	DisplayName: Перезарядка Стикс
 	Description: Вы пока не можете выдержать ещё одну атаку
 }
 
 AbomRebirthBuff: {
-	DisplayName: Отвратительное перерождение
+	DisplayName: Возрождение
 	Description: Вы не можете умереть не от прямых атак
 }
 
@@ -210,7 +210,8 @@ CurseoftheMoonBuff: {
 
 DefenselessBuff: {
 	DisplayName: Пробитие
-	Description: Ваше сопротивление урону снижено вдвое
+	Description: Получаемый урон снижает вашу защиту
+	// DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
@@ -257,9 +258,9 @@ JammedBuff: {
 	Description: Ваше стрелковое оружие неисправно
 }
 
-LethargicBuff: {
-	DisplayName: Вялость
-	Description: Ваше оружие медлительно
+BoneFractureBuff: {
+	DisplayName: Перелом
+	Description: Ваши руки стали вялыми
 }
 
 LightningRodBuff: {
@@ -275,17 +276,17 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: Заземление
-	Description: Нет крюка, не можете стоять на платформах или жидкостях
+	Description: Вы не можете пользоваться крюком, стоять на платформах или жидкостях
 }
 
 LowGroundEridanusBuff: {
 	DisplayName: Заземление
-	Description: Не можете стоять на платформах
+	Description: Вы не можете стоять на платформах
 }
 
 MarkedforDeathBuff: {
-	DisplayName: Помеченный смертью
-	Description: Просто не получай урона
+	DisplayName: Метка смерти
+	Description: Просто не получайте урона
 }
 
 MidasBuff: {
@@ -302,7 +303,7 @@ PoweroftheCosmosBuff: {
 	DisplayName: Силы Космоса
 	Description:
 		'''
-		Оружия, совпадающие с фазой Лунного лорда, наносят в 1,5 раза больше урона!
+		Оружия, совпадающие с фазой Лунного лорда, наносят в 1,75 раза больше урона!
 		Призываемые существа наносят половину урона, пока вы не держите призывательное оружие
 		'''
 	CombatText: x1,75 ед. {0} урона!
@@ -315,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
-	Description: Защитные характеристики и максимальное здоровье обрезаны
+	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
 	LifeUp: +5 макс. здоровья
 	LifeDown: -5 макс. здоровья
 }
@@ -437,8 +438,8 @@ PlanterasChildBuff: {
 }
 
 PungentEyeballBuff: {
-	DisplayName: Едкий глаз
-	Description: Едкий глаз защищает вас
+	DisplayName: Мрачный фонарь
+	Description: Мрачный фонарь защищает вас
 }
 
 RainbowSlimeBuff: {
@@ -693,7 +694,7 @@ TouhouHoardBuff: {
 	Description: Мифические существа сражаются за вас
 }
 
-BleedingOut: {
+BleedingOutBuff: {
 	DisplayName: Кровотечение
 	Description: Вы быстро кровоточите!
 }
@@ -733,4 +734,49 @@ RunicRitualBuff: {
 	Description: Вы заряжаете ману
 	ProgressiveDescription: Ваша следующая атака нанесёт x{0} урона
 	FailureText: Недостаточно маны
+}
+
+DragonSupportBuff: {
+	DisplayName: Та самая дракониха!
+	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
+}
+
+TigerFoodBuff: {
+	DisplayName: Рэмбо и Динго
+	Description: Друзья навсегда
+}
+
+EridinisBuff: {
+	DisplayName: Минидан
+	Description: Минидан следует за вами
+}
+
+BabyNatureBuff: {
+	DisplayName: Дитя Природы
+	Description: Дитя Природы следует за вами
+}
+
+MiniCoffinBuff: {
+	DisplayName: Скромный Саркофаг
+	Description: Миниатюрный Скверный Саркофаг следует за вами
+}
+
+MiniTrojanSquirrelBuff: {
+	DisplayName: Миниатюрная троянская белка
+	Description: Миниатюрная троянская белка следует за вами
+}
+
+BabyEarthBuff: {
+	DisplayName: Дитя Земли
+	Description: Дитя Земли следует за вами
+}
+
+DynamiteSquirrelBuff: {
+	// DisplayName: Dynamite Squirrel
+	// Description: The dynamite squirrel will fight for you
+}
+
+GelatinMinionBuff: {
+	// DisplayName: Gelatin Subject
+	// Description: The Gelatin Subject will fight for you
 }

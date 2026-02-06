@@ -97,6 +97,8 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
+
+            On_Projectile.GetLastPrismHue += GetLastPrismHue;
         }
 
         public void UnloadDetours()
@@ -142,6 +144,23 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
             On_WorldGen.MakeDungeon -= CheckBricks;
+
+            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
+        }
+
+        private float GetLastPrismHue(On_Projectile.orig_GetLastPrismHue orig, Projectile self, float laserIndex, ref float laserLuminance, ref float laserAlphaMultiplier)
+        {
+            float hue = orig(self, laserIndex, ref laserLuminance, ref laserAlphaMultiplier);
+            Player player = Main.player[self.owner];
+            PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
+
+            if (modPlayer.LizzyDragon)
+            {
+                //criddle
+                hue = 0.91f + (float)Math.Cos(Main.timeForVisualEffects / 180.0 * 6.2831854820251465) * 0.19f;
+            }
+
+            return hue;
         }
 
         private void SetSpawnPlayer(On_NPC.orig_SpawnOnPlayer orig, int plr, int Type)

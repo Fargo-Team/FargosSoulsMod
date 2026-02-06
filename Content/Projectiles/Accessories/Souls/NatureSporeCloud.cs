@@ -1,5 +1,4 @@
-﻿using System;
-using Fargowiltas.Common.Configs;
+﻿using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -10,6 +9,8 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -22,7 +23,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class NatureSporeCloud : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+        }
         public static int Duration => 240;
+        public int Target = -1;
         public override void SetDefaults()
         {
             Projectile.width = 80;
@@ -53,11 +59,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void OnSpawn(IEntitySource source)
         {
+            if (Target < 0)
+            {
+                NPC npc = Projectile.FindTargetWithinRange(450, false);
+                if (npc != null && npc.Alive())
+                {
+                    Target = npc.whoAmI;
+                    Projectile.netUpdate = true;
+                }
+            }
+
             float mult = 1 + BuildupMult;
             if (BuildupMult > 0)
             {
                 Projectile.position = Projectile.Center;
-                Projectile.scale *= 1 + BuildupMult * 0.5f;
+                Projectile.scale *= 1 + BuildupMult + 0.75f;
                 Projectile.width = (int)(Projectile.width * Projectile.scale);
                 Projectile.height = (int)(Projectile.height * Projectile.scale);
                 Projectile.Center = Projectile.position;
@@ -82,6 +98,30 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void AI()
         {
+            bool movement = false;
+            if (Target < 0) // has no target
+            {
+                NPC npc = Projectile.FindTargetWithinRange(450, false);
+                if (npc != null && npc.Alive())
+                {
+                    Target = npc.whoAmI;
+                    Projectile.netUpdate = true;
+                }
+            }
+            else
+            {
+                NPC npc = Main.npc[Target];
+                if (npc != null && npc.Alive())
+                {
+                    float modifier = 0.3f;
+                    Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, npc.Center, Projectile.velocity, modifier, modifier);
+                    movement = true;
+                }
+                else
+                    Target = -2;
+            }
+            if (!movement)
+                Projectile.velocity *= 0.94f;
             if (HealCooldown > 0) HealCooldown--;
             if (Timer++ < 10)
                 Radius = MathHelper.Lerp(Radius, 1.8f, 0.1f);
@@ -93,7 +133,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 if (Radius < 0f) Projectile.Kill();
             }
-            Projectile.velocity *= 0.94f;
 
             if (Main.rand.NextBool(6))
             {
@@ -183,6 +222,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             {
                 player.FargoSouls().RainDRTimer = 60;
             }
+        }
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(Target);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Target = reader.ReadInt16();
         }
     }
 }

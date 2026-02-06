@@ -1,16 +1,16 @@
-AeolusBootsAchievement: {
+﻿AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
 	Description: Заполучите ботинки Эола, апогей всей обуви.
 }
 
 LifelightAchievement: {
 	FriendlyName: Пронзатель небес
-	Description: Одержите победу над Жизнесветом, ярчайшим скопидомом освящения.
+	Description: Победите Жизнесвет, ярчайший скопидом освящения.
 }
 
 CursedCoffinAchievement: {
 	FriendlyName: Расхититель гробниц
-	Description: Одержите победу над Скверным Саркофагом, скоплением бесчисленного множества неупокоенных душ.
+	Description: Победите Скверный Саркофаг, скопление бесчисленного множества неупокоенных душ.
 }
 
 EnchantmentAchievement: {
@@ -30,12 +30,12 @@ SoulAchievement: {
 
 ChampionsAchievement: {
 	FriendlyName: Потрясение проигравшего
-	Description: Одержите победу над Эриданом и могучими чемпионами, уступающими ему.
+	Description: Победите Эридана и могучих чемпионов, уступающих ему.
 }
 
 FirstEternityBossAchievement: {
 	FriendlyName: Дорога долгая легка
-	Description: Одержите победу над своим первым боссом в режиме Вечность.
+	Description: Победите своего первого босса в режиме Вечность.
 }
 
 PenetratorAchievement: {
@@ -71,4 +71,24 @@ SuperAttackAchievement: {
 FiftyDeathToEternityBossAchievement: {
 	FriendlyName: Конфликт компетентности
 	Description: Умрите 50 раз, сражаясь с боссами режима Вечность.
+}
+
+BanishedBaronAchievement: {
+	FriendlyName: Он пришёл мстить
+	Description: Победите Бранного Барона, неидеальную пародию на акулу.
+}
+
+MasochistCompletionAchievement: {
+	FriendlyName: Обезбол
+	Description: Примите мазохизм.
+}
+
+EternityCompletionAchievement: {
+	FriendlyName: Бесконечность
+	Description: Примите вечность.
+}
+
+TrojanSquirrelAchievement: {
+	FriendlyName: Умнее, чем кажется
+	Description: Победите Троянскую белку, внушительную конструкцию, сделанную из дерева, собранного со всего света.
 }

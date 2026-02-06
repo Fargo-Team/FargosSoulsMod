@@ -15,33 +15,30 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             Main.projFrames[Projectile.type] = 3;
-            Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Projectile.width = 20;
-            Projectile.height = 16;
+            Projectile.width = 40;
+            Projectile.height = 40;
+        }
+
+        public override void PostAI()
+        {
+            if (Main.rand.NextBool(6))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Firefly, Alpha: 100, Scale: 1.4f);
+                d.velocity *= 0f;
+            }
         }
 
         //-wriggle shoots a swarm of bugs that do the bee projectile behavior 
         public override void MinionAttack(Vector2 target)
         {
             //spawn a ring of bugs
-            var projs = FargoSoulsUtil.XWay(4, Projectile.GetSource_FromThis(), Projectile.Center, ProjectileID.Bee, 3, Projectile.damage / 3, 0);
-            foreach (var p in projs)
-            {
-                p.DamageType = DamageClass.Summon;
-                p.usesIDStaticNPCImmunity = true;
-                p.idStaticNPCHitCooldown = 20;
-                p.FargoSouls().noInteractionWithNPCImmunityFrames = true;
-            }
+            FargoSoulsUtil.XWay(4, Projectile.GetSource_FromThis(), Projectile.Center, ModContent.ProjectileType<WriggleFly>(), 3, Projectile.damage / 3, 0);
         }
     }
 }

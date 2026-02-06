@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
-    public class RunicRitualBuff : ModBuff
+    /*public class RunicRitualBuff : ModBuff
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "PlaceholderBuff");
         public const float Radius = 360000f;
@@ -48,11 +48,11 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                     {
                         enemyCount ??= 0;
                         enemyCount++;
-                        int dust = Dust.NewDust(nPC.Center, 0, 0, ModContent.DustType<RitualDust>(), Scale: 0.75f);
+                        int dust = Dust.NewDust(nPC.Center, 0, 0, ModContent.DustType<RitualDust>(), Scale: 1.5f);
                         if (dust.IsWithinBounds(Main.maxDust))
                         {
                             Main.dust[dust].customData = player;
-                            Main.dust[dust].velocity = (player.Center - Main.dust[dust].position) / 8f;
+                            //Main.dust[dust].velocity = (player.Center - Main.dust[dust].position) / 8f;
                         }
                         if (enemyCount >= 10)
                             break;
@@ -121,5 +121,5 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             }
             return value;
         }
-    }
+    }*/
 }

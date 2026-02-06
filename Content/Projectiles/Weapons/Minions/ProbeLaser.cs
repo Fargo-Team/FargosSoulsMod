@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Projectile.width = 4;
             Projectile.height = 4;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.MiniRetinaLaser;
             Projectile.friendly = true;
             Projectile.penetrate = 1;

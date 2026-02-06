@@ -53,17 +53,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.localAI[1] = 50;
                 targetRotation = Projectile.velocity.ToRotation();
 
-                SoundEngine.PlaySound(SoundID.Item8, Projectile.position);
+                /*SoundEngine.PlaySound(SoundID.Item8, Projectile.position);
                 for (int i = 0; i < 3; ++i)
                 {
                     int index2 = Dust.NewDust(Projectile.position, (int)(Projectile.width * Projectile.scale), (int)(Projectile.height * Projectile.scale),
-                        DustID.Shadowflame, Projectile.velocity.X, Projectile.velocity.Y, 0, default, 2f);
+                        DustID.DungeonSpirit, Projectile.velocity.X, Projectile.velocity.Y, 0, default, 2f);
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].velocity = Projectile.SafeDirectionTo(Main.dust[index2].position);
                     Main.dust[index2].velocity *= -5f;
                     Main.dust[index2].velocity += Projectile.velocity / 2f;
                     Main.dust[index2].noLight = true;
-                }
+                }*/
             }
 
             float speed = Projectile.velocity.Length();
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
 
-            Lighting.AddLight(Projectile.Center, NPCID.Sets.MagicAuraColor[54].ToVector3());
+            Lighting.AddLight(Projectile.Center, TorchID.Ice);
 
             Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X < 0 ? -1 : 1;
             Projectile.rotation = Projectile.velocity.ToRotation();
@@ -141,15 +141,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-          //target.immune[Projectile.owner] = 8;
-            target.AddBuff(ModContent.BuffType<BlackInfernoBuff>(), 30);
+            target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 30);
         }
 
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath52 with { Volume = 0.5f, Pitch = 0.2f }, Projectile.Center);
 
-            for (int i = 0; i < 15; i++)
+            /*for (int i = 0; i < 15; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
                     Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
@@ -165,12 +164,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
                     Projectile.height, DustID.Shadowflame, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
-            }
+            }*/
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return Color.White * Projectile.Opacity;
+            return new Color(200, 200, 200, 0) * Projectile.Opacity;
         }
 
         public override bool PreDraw(ref Color lightColor)

@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     {
         public override Header ToggleHeader => Header.GetHeader<MutantArmorHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternalFlame>();
-        //public override bool MinionEffect => true; no, abom is stronger than minos
+        public override bool MinionEffect => true;
         public override void PostUpdateEquips(Player player)
         {
             player.FargoSouls().AbomMinion = true;
@@ -115,6 +115,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
     {
         public override Header ToggleHeader => Header.GetHeader<MutantArmorHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternalFlame>();
+        public override bool MinionEffect => true;
         public override void PostUpdateEquips(Player player)
         {
             player.FargoSouls().PhantasmalRing = true;

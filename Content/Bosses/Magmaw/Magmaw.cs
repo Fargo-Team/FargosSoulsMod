@@ -111,8 +111,6 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
                 BuffID.Suffocation,
                 BuffID.OnFire,
                 BuffID.OnFire3,
-                ModContent.BuffType<BlackInfernoBuff>(),
-                ModContent.BuffType<LethargicBuff>()
             ]);
             /*
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -289,7 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Magmaw], -1);
             NPC.SetEventFlagCleared(ref NPC.downedGolemBoss, 6);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }

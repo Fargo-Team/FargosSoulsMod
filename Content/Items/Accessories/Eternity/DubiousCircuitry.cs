@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            modPlayer.FusedLens = true;
             modPlayer.DubiousCircuitry = true;
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);

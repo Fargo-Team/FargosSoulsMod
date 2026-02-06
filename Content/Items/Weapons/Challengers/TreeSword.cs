@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class TreeSword : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
 
         public override void SetDefaults()

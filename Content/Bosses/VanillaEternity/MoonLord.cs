@@ -44,7 +44,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[ModContent.BuffType<LethargicBuff>()] = true;
             npc.buffImmune[BuffID.Suffocation] = true;
         }
         public bool IsItemValid(NPC npc, Player player, Item item)
@@ -968,7 +967,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     Vector2 vector232 = Utils.Vector2FromElipse(npc.localAI[0].ToRotationVector2(), vector229 * npc.localAI[1]);
                     Vector2 vector233 = Vector2.Normalize(v11) * 8f;
-                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X + vector232.X, npc.Center.Y + vector232.Y, vector233.X, vector233.Y, 462, 35, 0f, Main.myPlayer);
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X + vector232.X, npc.Center.Y + vector232.Y, vector233.X, vector233.Y, ProjectileID.PhantasmalBolt, 35, 0f, Main.myPlayer);
                 }
             }
             else if (npc.ai[0] == 2f)
@@ -1041,7 +1040,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             vec3 = Vector2.UnitY * -1f;
                         }
                         vec3 *= 4f;
-                        int num1296 = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X + vector234.X, npc.Center.Y + vector234.Y, vec3.X, vec3.Y, 454, 40, 0f, Main.myPlayer, 30f, npc.whoAmI);
+                        int num1296 = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X + vector234.X, npc.Center.Y + vector234.Y, vec3.X, vec3.Y, ProjectileID.PhantasmalSphere, 40, 0f, Main.myPlayer, 30f, npc.whoAmI);
                     }
                 }
                 else if (num1281 < 105f)
@@ -1056,7 +1055,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         for (int num1297 = 0; num1297 < 1000; num1297++)
                         {
                             Projectile projectile7 = Main.projectile[num1297];
-                            if (projectile7.active && projectile7.type == 454 && projectile7.ai[1] == (float)npc.whoAmI && projectile7.ai[0] != -1f)
+                            if (projectile7.active && projectile7.type == ProjectileID.PhantasmalSphere && projectile7.ai[1] == (float)npc.whoAmI && projectile7.ai[0] != -1f)
                             {
                                 Projectile projectile8 = projectile7;
                                 projectile8.velocity += npc.velocity;
@@ -1080,7 +1079,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     for (int num1298 = 0; num1298 < 1000; num1298++)
                     {
                         Projectile projectile9 = Main.projectile[num1298];
-                        if (projectile9.active && projectile9.type == 454 && projectile9.ai[1] == (float)npc.whoAmI && projectile9.ai[0] != -1f)
+                        if (projectile9.active && projectile9.type == ProjectileID.PhantasmalSphere && projectile9.ai[1] == (float)npc.whoAmI && projectile9.ai[0] != -1f)
                         {
                             projectile9.ai[0] = -1f;
                             projectile9.velocity = vector235;
@@ -1145,7 +1144,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 vector237 = npc.Center + Vector2.Normalize(vector236) * vector229.Length() * 0.4f;
                         Vector2 vector238 = Vector2.Normalize(vector236) * 8f;
                         float ai3 = ((float)Math.PI * 2f * (float)Main.rand.NextDouble() - (float)Math.PI) / 30f + (float)Math.PI / 180f * npc.ai[2];
-                        Projectile.NewProjectile(npc.GetSource_FromAI(), vector237.X, vector237.Y, vector238.X, vector238.Y, 452, 35, 0f, Main.myPlayer, 0f, ai3);
+                        Projectile.NewProjectile(npc.GetSource_FromAI(), vector237.X, vector237.Y, vector238.X, vector238.Y, ProjectileID.PhantasmalEye, 35, 0f, Main.myPlayer, 0f, ai3);
                     }
                 }
                 else
@@ -1234,7 +1233,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             
 
                         spinningpoint11 = spinningpoint11.RotatedBy((0f - deathrayDir) * ((float)Math.PI * 2f) / 6f);
-                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, spinningpoint11.X, spinningpoint11.Y, 455, 50, 0f, Main.myPlayer, deathrayDir * ((float)Math.PI * 2f) / 540f, npc.whoAmI);
+                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, spinningpoint11.X, spinningpoint11.Y, ProjectileID.PhantasmalDeathray, 50, 0f, Main.myPlayer, deathrayDir * ((float)Math.PI * 2f) / 540f, npc.whoAmI);
                         npc.ai[2] = (spinningpoint11.ToRotation() + (float)Math.PI * 3f) * deathrayDir;
                         npc.netUpdate = true;
                     }

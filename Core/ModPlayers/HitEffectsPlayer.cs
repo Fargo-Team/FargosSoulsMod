@@ -12,6 +12,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
+using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
@@ -26,6 +27,7 @@ using Mono.Cecil;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -51,7 +53,25 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
+            }
+
+            if (Hexed && HexedInflictor == target.whoAmI)
+            {
+                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                dust7.velocity.X /= 2f;
+                dust7.noGravity = true;
+                dust7.position.Y += 4f;
+                if (FargoSoulsUtil.CanDeleteProjectile(proj))
+                {
+                    proj.timeLeft = 0;
+                    proj.penetrate = 0;
+                }
             }
 
             ModifyHitNPCBoth(target, ref modifiers, proj.DamageType);
@@ -59,12 +79,15 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
         {
-
-
             if (SqueakyToy)
             {
                 modifiers.SetMaxDamage(1);
                 Squeak(target.Center, 0.4f);
+                if (!Main.dedServ && target.FargoSouls().SqueakyToyTimer <= 0)
+                {
+                    EmoteBubble.NewBubble(EmoteID.EmoteLaugh, new(target), 30);
+                    target.FargoSouls().SqueakyToyTimer = 30;
+                }
                 return;
             }
 
@@ -95,9 +118,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (MinionCrits && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
                     {
                         // summon spiderlings
-                        if (Player.whoAmI == Main.myPlayer && SpiderCD <= 0)
+                        if (Player.whoAmI == Main.myPlayer && Player.GetCooldown<SpiderEffect>() <= 0)
                         {
-                            SpiderCD = 30;
+                            Player.SetCooldown<SpiderEffect>(30);
                             Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
                             Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
                             Projectile.NewProjectile(Player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(Player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
@@ -132,7 +155,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
                     float ai1 = 30 + Main.rand.Next(30);
-                    Projectile.NewProjectile(target.GetSource_FromThis(), Player.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, speed, ModContent.ProjectileType<HostileHealingHeart>(), hitInfo.Damage / 5, 0f, Main.myPlayer, target.whoAmI, ai1);
+                    hitInfo.HideCombatText = true;
                     hitInfo.Null();
                     return;
                 }
@@ -213,10 +237,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 TitaniumEffect.TitaniumShards(this, Player);
             }
 
-            if (DevianttHeartItem != null && DevianttHeartsCD <= 0 && Player.HasEffect<DevianttHearts>()
+            if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
                 && (projectile == null || (projectile.type != ModContent.ProjectileType<FriendRay>() && projectile.type != ModContent.ProjectileType<FriendHeart>())))
             {
-                DevianttHeartsCD = 600;
+                Player.SetCooldown<DevianttHearts>(600);
 
                 if (Main.myPlayer == Player.whoAmI)
                 {
@@ -254,29 +278,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
             }
 
-
-            //            /*if (PalladEnchant && !TerrariaSoul && palladiumCD == 0 && !target.immortal && !Player.moonLeech)
-            //            {
-            //                int heal = damage / 10;
-
-            //                if ((EarthForce) && heal > 16)
-            //                    heal = 16;
-            //                else if (!EarthForce && !WizardEnchant && heal > 8)
-            //                    heal = 8;
-            //                else if (heal < 1)
-            //                    heal = 1;
-            //                Player.statLife += heal;
-            //                Player.HealEffect(heal);
-            //                palladiumCD = 240;
-            //            }*/
-
-            if (FusedLens)
-            {
-                if (FusedLensCursed)
-                    target.AddBuff(BuffID.CursedInferno, 120);
-                if (FusedLensIchor)
-                    target.AddBuff(BuffID.Ichor, 120);
-            }
+            if (FusedLensCursed)
+                target.AddBuff(BuffID.CursedInferno, 120);
+            if (FusedLensIchor)
+                target.AddBuff(BuffID.Ichor, 120);
 
             if (Supercharged)
             {
@@ -449,20 +454,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-            /*
-            if (ModContent.GetInstance<SoulConfig>().BigTossMode)
-            {
-                AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-
-                Vector2 attacker = default;
-                if (npc != null)
-                    attacker = npc.Center;
-                else if (proj != null)
-                    attacker = proj.Center;
-                if (attacker != default)
-                    Player.velocity = Vector2.Normalize(Player.Center - attacker) * 30 * 2;
-            }
-            */
         }
 
         public override bool CanBeHitByNPC(NPC npc, ref int CooldownSlot)
@@ -586,9 +577,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
             }
 
-            if (DeerSinewNerf && DeerSinewFreezeCD <= 0 && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
+            if (DeerSinewNerf && Player.GetCooldown<DeerSinewEffect>() <= 0 && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
             {
-                DeerSinewFreezeCD = 240;
+                Player.SetCooldown<DeerSinewEffect>(240);
                 FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Frozen, 10);
             }
 
@@ -610,35 +601,25 @@ namespace FargowiltasSouls.Core.ModPlayers
                     NekomiMeter = 0;
             }
 
-            /*if ((player.HasEffectEnchant<TurtleSmashEffect>() || player.FargoSouls().ShellHide) && !player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
-            {
-                int shelldmg = info.SourceDamage;
-                if (player.HasEffectEnchant<TurtleEffect>())
-                    TurtleShellHP -= shelldmg;
-                if (!Main.dedServ && player.FargoSouls().ShellHide)
-                {
-                    for (int j = 0; j < 6; j++)
-                    {
-                        if (shelldmg < 60)
-                            break;
-                        shelldmg -= 60;
-                        int i = j % 9;
-                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1) * Main.rand.NextFloat(4, 8);
-                        int type = i + 1;
-                        Gore.NewGore(player.GetSource_Accessory(player.EffectItem<TurtleEffect>()), pos, vel, ModContent.Find<ModGore>(Mod.Name, $"TurtleFragment{type}").Type, Main.rand.NextFloat(0.7f, 1.3f));
-                    }
-                }
-            }*/
-
             if (Defenseless)
             {
-                SoundEngine.PlaySound(SoundID.Item27, Player.Center);
+                int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);
+                DefenselessLostDefense += defenseloss;
+                DefenseRecoveryTimer = 0;
+
+                Rectangle pos = new(Player.Hitbox.X, Player.Hitbox.Y - 48, Player.Hitbox.Width, Player.Hitbox.Height);
+                CombatText.NewText(pos, Color.LightGray, Language.GetTextValue("Mods.FargowiltasSouls.Buffs.DefenselessBuff.DefenseLoss", defenseloss), true);
+
+                if (!Main.dedServ)
+                    SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f}, Player.Center);
                 for (int i = 0; i < 30; i++)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.t_SteampunkMetal, 0, 0, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 5f;
+                    //Color c = Main.rand.NextFromList(Color.LightSteelBlue);
+                    int type = Main.rand.NextFromList(DustID.Glass, DustID.Iron, DustID.Lead, DustID.FireflyHit, DustID.PortalBoltTrail);
+                    float scale = 0.7f * Main.rand.NextFloat(1, 1.5f);
+                    int d = Dust.NewDust(Player.position, Player.width, Player.height, type, Scale: scale);
+                    Main.dust[d].noGravity = !Main.rand.NextBool(3);
+                    Main.dust[d].velocity *= Main.rand.NextFloat(2, 5);
                 }
             }
 
@@ -648,7 +629,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (info.Damage > 1)
             {
                 DeviGrazeBonus = 0;
-                DeviGrazeCounter = 0;
+                player.SetCooldown<MasoGraze>(0);
             }
 
             if (Main.myPlayer == Player.whoAmI)

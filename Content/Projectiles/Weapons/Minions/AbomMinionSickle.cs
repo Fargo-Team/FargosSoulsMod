@@ -1,5 +1,8 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,19 +28,55 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
 
-            Projectile.timeLeft = 180;
+            Projectile.timeLeft = 60;
 
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 5;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 5;
+
+            Projectile.penetrate = 2;
 
             CooldownSlot = ImmunityCooldownID.General;
         }
 
+        public override void AI()
+        {
+            base.AI();
+
+            const int aislotHomingCooldown = 2;
+            const int homingDelay = 10;
+            const float desiredFlySpeedInPixelsPerFrame = 30;
+            const float amountOfFramesToLerpBy = 4; // minimum of 1, please keep in full numbers even though it's a float!
+
+            Projectile.ai[aislotHomingCooldown]++;
+            if (Projectile.ai[aislotHomingCooldown] > homingDelay)
+            {
+                Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
+
+                NPC n = FargoSoulsUtil.NPCExists(Projectile.ai[0]);
+                if (n.Alive())
+                {
+                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(n.Center) * desiredFlySpeedInPixelsPerFrame;
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
+                }
+                else
+                {
+                    Projectile.ai[0] = -1;
+                }
+            }
+        }
+
+        public override bool? CanDamage() => Projectile.ai[2] >= 10 ? base.CanDamage() : false;
+
         public override void OnHitPlayer(Player target, Player.HurtInfo info) { }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        public override void OnKill(int timeLeft)
         {
-            target.AddBuff(BuffID.ShadowFlame, 600);
+            Color yeller = Color.Yellow;
+            for (int i = 0; i < 2; i++)
+            {
+                Particle p = new SparkParticle(Projectile.Center, Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), yeller, Main.rand.NextFloat(0.6f, 1f), 50, true, Color.White);
+                p.Spawn();
+            }
         }
     }
 }

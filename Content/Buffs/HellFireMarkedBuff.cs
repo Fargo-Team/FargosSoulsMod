@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Buffs
 
         public override void Update(NPC npc, ref int buffIndex)
         {
-            npc.FargoSouls().HellFireMarked = true;
+            npc.FargoSouls().SoulBurnMarked = true;
         }
     }
 }

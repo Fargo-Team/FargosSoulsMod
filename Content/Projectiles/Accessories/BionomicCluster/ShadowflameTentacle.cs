@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
         {
             Projectile.width = 10;
             Projectile.height = 10;
-            Projectile.aiStyle = 91;
+            Projectile.aiStyle = ProjAIStyleID.ShadowFlame;
             AIType = ProjectileID.ShadowFlame;
             Projectile.alpha = 255;
             Projectile.friendly = true;
@@ -32,8 +32,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.ShadowFlame, 300);
-            if (Projectile.owner == Main.myPlayer)
-                Main.player[Projectile.owner].FargoSouls().WretchedPouchCD += 8;
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

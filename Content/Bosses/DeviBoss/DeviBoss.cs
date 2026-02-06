@@ -102,7 +102,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     BuffID.OnFire,
                     BuffID.Suffocation,
                     BuffID.Lovestruck,
-                    ModContent.BuffType<LethargicBuff>()
             ]);
         }
 
@@ -1807,7 +1806,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         {
                             float f = Main.rand.NextFloat() * 6.283185f;
                             float num2 = Main.rand.NextFloat();
-                            Dust dust = Dust.NewDustPerfect(NPC.Center + f.ToRotationVector2() * (110 + 600 * num2), 86, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
+                            Dust dust = Dust.NewDustPerfect(NPC.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.GemAmethyst, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
                             dust.scale = 0.9f;
                             dust.fadeIn = 1.15f + num2 * 0.3f;
                             //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
@@ -2255,7 +2254,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             npcLoot.Add(emodeRule);
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.HealingPotion;
         }

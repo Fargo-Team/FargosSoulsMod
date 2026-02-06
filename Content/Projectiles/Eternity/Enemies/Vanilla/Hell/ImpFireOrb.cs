@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
         {
             Projectile.CloneDefaults(ProjectileID.Fireball);
             Projectile.aiStyle = -1;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;

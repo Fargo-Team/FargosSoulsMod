@@ -39,7 +39,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             [
                 BuffID.Chilled,
                     BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
                     ModContent.BuffType<HellFireMarkedBuff>(),
             ]);
 
@@ -832,7 +831,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
           //target.immune[Projectile.owner] = 8;
-            target.AddBuff(ModContent.BuffType<BlackInfernoBuff>(), 60);
+            target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
         }
 
         public override void OnKill(int timeLeft)
@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             for (int i = 0; i < 20; i++)
             {
                 Vector2 pos = Projectile.position;
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
+                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 100, default, 1.5f);
                 Main.dust[dust].noGravity = true;
             }
         }
@@ -83,7 +83,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+
+                float scale = MathHelper.Lerp(Projectile.scale, Projectile.scale / 2, (float)i / Projectile.oldPos.Length);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);

@@ -835,7 +835,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (!Phase2 && ai_State == 0 && ai_ShotTimer < delay && LaserSide == 1)
             {
                 Color color = Color.DarkMagenta;
-                Asset<Texture2D> line = TextureAssets.Extra[178];
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = 0.6f * ai_ShotTimer / delay;
                 for (int i = -1; i <= 1; i += 2)
                 {

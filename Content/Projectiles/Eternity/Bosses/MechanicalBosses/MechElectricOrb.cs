@@ -162,6 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
                     target.AddBuff(BuffID.Ichor, 180);
                     break;
                 default: // prime
+                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 180);
                     break;
             }
         }

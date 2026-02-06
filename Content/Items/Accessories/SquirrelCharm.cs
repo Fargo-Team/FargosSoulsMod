@@ -9,6 +9,10 @@ namespace FargowiltasSouls.Content.Items.Accessories
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
 
+        public override void SetStaticDefaults()
+        {
+            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+        }
 
         public override void SetDefaults()
         {

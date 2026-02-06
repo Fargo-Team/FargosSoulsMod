@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.useTime = 40;
             Item.useAnimation = 40;
-            Item.UseSound = SoundID.Item8;
+            Item.UseSound = SoundID.Item20;
             Item.knockBack = 3;
             Item.damage = 20;
             Item.shootSpeed = 10;

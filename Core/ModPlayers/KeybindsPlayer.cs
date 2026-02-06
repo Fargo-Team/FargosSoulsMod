@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
-            bool stunned = GoldShell || SpectreGhostTime > 0 || Player.CCed || NoUsingItems > 0;
+            bool stunned = GoldShell || Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
             
             var keys = FargowiltasSouls.ActiveSkillKeys;
             for (int i = 0; i < keys.Length; i++)
@@ -131,9 +131,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             #region blocked by stuns
-
-            //if (FargowiltasSouls.SmokeBombKey.JustPressed && CrystalEnchantActive && SmokeBombCD == 0)
-            //    CrystalAssassinEnchant.SmokeBombKey(this);
 
             if (Player.HasEffect<FrigidGraspKeyEffect>())
             {

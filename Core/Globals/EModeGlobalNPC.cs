@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
@@ -15,8 +16,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
@@ -115,7 +119,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (y < Main.worldSurface && y > 0 && x > 0 && x < Main.maxTilesX)
                 {
                     Tile tile = Framing.GetTileSafely(x, y);
-                    if (tile != null && tile.WallType == 0)
+                    if (tile != null && tile.WallType == WallID.None)
                     {
                         Lighting.AddLight(npc.Center, 0.5f, 0.5f, 0.5f);
                     }
@@ -501,12 +505,12 @@ namespace FargowiltasSouls.Core.Globals
                                 if (NPC.downedMechBossAny && wallHackerSpawn)
                                     pool[NPCID.Probe] = 0.01f;
 
-                                if (NPC.downedPlantBoss)
+                                /*if (NPC.downedPlantBoss)
                                 {
                                     pool[NPCID.SkeletonSniper] = .005f;
                                     pool[NPCID.SkeletonCommando] = .005f;
                                     pool[NPCID.TacticalSkeleton] = .005f;
-                                }
+                                }*/
                             }
 
                             if (noInvasion && normalSpawn)
@@ -589,7 +593,7 @@ namespace FargowiltasSouls.Core.Globals
                         pool[NPCID.LeechHead] = .025f;
                         pool[NPCID.BlazingWheel] = .05f;
 
-                        if (NPC.downedPlantBoss)
+                        /*if (NPC.downedPlantBoss)
                         {
                             pool[NPCID.DiabolistRed] = .01f;
                             pool[NPCID.DiabolistWhite] = .01f;
@@ -597,7 +601,7 @@ namespace FargowiltasSouls.Core.Globals
                             pool[NPCID.NecromancerArmored] = .01f;
                             pool[NPCID.RaggedCaster] = .01f;
                             pool[NPCID.RaggedCasterOpenCoat] = .01f;
-                        }
+                        }*/
                     }
                     else if (sky && normalSpawn)
                     {
@@ -1320,8 +1324,61 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
         }*/
+        public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            switch (npc.type)
+            {
+                case NPCID.EaterofWorldsHead:
+                case NPCID.WallofFlesh:
+                case NPCID.SkeletronPrime:
+                case NPCID.TheDestroyer:
+                case NPCID.Golem:
+                case NPCID.MoonLordCore:
+                    NPCID.Sets.NPCBestiaryDrawOffset[npc.type] = NPCID.Sets.NPCBestiaryDrawOffset[npc.type] with { CustomTexturePath = null };
+                    break;
+            }
+        }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy && npc.type is NPCID.EaterofWorldsHead or NPCID.WallofFlesh or NPCID.SkeletronPrime or NPCID.TheDestroyer or NPCID.Golem or NPCID.MoonLordCore)
+            {
+                bool emode = WorldSavingSystem.EternityMode;
+                Vector2 position = new Vector2(0);
+                float scale = 1;
+                switch (npc.type)
+                {
+                    case NPCID.EaterofWorldsHead:
+                        position = new(40, 22);
+                        break;
+                    case NPCID.WallofFlesh:
+                        {
+                            position = emode ? new(20f, -98f) : new(85, 52);
+                            scale = emode ? 0.60f : 1.03f;
+                        }
+                        break;
+                    case NPCID.SkeletronPrime:
+                        position = new(92, 50);
+                        break;
+                    case NPCID.TheDestroyer:
+                        position = new(80, 20);
+                        break;
+                    case NPCID.Golem:
+                        position = emode ? new(67, 48) : new(67, 52);
+                        break;
+                    case NPCID.MoonLordCore:
+                        {
+                            position = new(110, 55f);
+                            scale = 0.8f;
+                        }
+                        break;
+
+                }
+
+                Texture2D texture = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{npc.type}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Texture2D vanillaTexture = Main.Assets.Request<Texture2D>($"Images/UI/Bestiary/NPCs/NPC_{npc.type}", AssetRequestMode.ImmediateLoad).Value;
+                spriteBatch.Draw(emode ? texture : vanillaTexture, npc.Center - position, null, Color.White, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
+                return false;
+            }
             if (!WorldSavingSystem.EternityMode)
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
@@ -1334,6 +1391,7 @@ namespace FargowiltasSouls.Core.Globals
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(type);
                 shader.Apply(npc, new Terraria.DataStructures.DrawData?());
             }
+            
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
 
@@ -1405,5 +1463,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             });
         }
+        
     }
 }

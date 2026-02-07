@@ -782,6 +782,6 @@ GelatinMinionBuff: {
 }
 
 BabyBaronBuff: {
-	DisplayName: Бароньет Бранный
-	Description: Бароньет следует за вами
+	DisplayName: Баронет Бранный
+	Description: Баронет следует за вами
 }

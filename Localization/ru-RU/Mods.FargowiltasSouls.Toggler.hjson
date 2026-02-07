@@ -1,4 +1,4 @@
-DisableAllAttackEffects: Отключить доп. атаки
+﻿DisableAllAttackEffects: Отключить доп. атаки
 DisableAllMinionEffects: Отключить миньонов
 DisableAllExtraJumpEffects: Крылья отключают прыжки
 DisabledByToggle: Выключено переключателем «{0}»
@@ -174,7 +174,7 @@ FlightMasteryGravity: Усиленная гравитация
 // SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: Увеличенная скорость
 NoMomentum: Нет инерции
-// SupersonicDashEffect: Supersonic Dash
+SupersonicDashEffect: Сверхзвуковой рывок
 SupersonicClimbing: Альпинистский набор тигра
 SupersonicJumps: Прыжки
 SupersonicRocketBoots: Реактивные сапоги

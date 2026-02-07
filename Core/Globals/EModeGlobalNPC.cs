@@ -99,10 +99,6 @@ namespace FargowiltasSouls.Core.Globals
             if (!WorldSavingSystem.EternityMode) return;
 
             npc.value = (int)(npc.value * 1.3);
-            if (!npc.boss && !npc.townNPC && !npc.CountsAsACritter && npc.life > 10 && !Main.masterMode && !LumUtils.AnyBosses())
-            {
-                npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.1f);
-            }
         }
 
         public override bool PreAI(NPC npc)

@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             //drawColor = Color.Lerp(drawColor, Color.LightSkyBlue with { A = 200 }, MathHelper.Lerp(0, 0.4f, BGEasing(BGAmount)));
             //drawColor *= 0.95f;
 
-            Vector2 off = ((npc.Center - Main.LocalPlayer.Center + new Vector2(0, 500)) * MathHelper.Lerp(0, -0.3f, BGEasing(BGAmount))) - Main.screenPosition;
+            Vector2 off = BGOffset(BGAmount, npc.Center) - Main.screenPosition;
 
             Vector2 flagpos = GetRelativePosition(npc, 94, -406);
             Vector2 smallsailpos1 = GetRelativePosition(npc, -144, -399);
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
         {
             return npc.Center + new Vector2(x * -npc.spriteDirection + (npc.spriteDirection == -1 ? 0 : 159), y).RotatedBy(npc.rotation) * npc.scale;
         }
-        private float BGEasing(float x)
+        private static float BGEasing(float x)
         {
             return x < 0.5 ? 4 * x * x * x : 1 - MathF.Pow(-2 * x + 2, 3) / 2;
         }
@@ -117,6 +117,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
                 NPC n = NPC.NewNPCDirect(npc.GetSource_FromAI(), npc.Center, NPCID.PirateShipCannon, npc.whoAmI, ai0: npc.whoAmI, ai1: i);
                 npc.ai[i] = n.whoAmI;
             }
+        }
+        public static Vector2 BGOffset(float BGAmount, Vector2 truePos)
+        {
+            float x = BGEasing(BGAmount);
+            return (truePos - Main.LocalPlayer.Center + new Vector2(0, 500)) * MathHelper.Lerp(0, -0.3f, x);
         }
         public float PartsFraming;
         public float BGTimer;

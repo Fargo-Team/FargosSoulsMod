@@ -1,4 +1,4 @@
-AbomBoss_April.DisplayName: Босс Джавиз
+﻿AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -396,16 +396,16 @@ ReleasedMutant: {
 
 ReleasedAbom: {
 	// DisplayName: ???
-	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
-	// TalkToHim: Who are you?
-	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+	Chat: В порядке ли я? Что? А, это была часть моего плана! Который кое из-за кого провалился! Ой, неважно.
+	TalkToHim: Кто ты?
+	Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
 BloodPuddle.DisplayName: Кровавая лужица
 SoulVortex.DisplayName: Вихрь душ
 CactusMimic.DisplayName: Мимик-кактус
 BowlingSpit.DisplayName: Комок слюней
-// TavernkeepPortal.DisplayName: Tavernkeep Portal
-// GoblinFlag.DisplayName: Goblin Flag
-// GoblinBarrel.DisplayName: Goblin Barrel
-// AbomCage.DisplayName: Caged Abominationn
+TavernkeepPortal.DisplayName: Портал Этернии
+GoblinFlag.DisplayName: Флаг гоблинов
+GoblinBarrel.DisplayName: Бочка с гоблинами
+AbomCage.DisplayName: Отвратт в клетке

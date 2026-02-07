@@ -1,4 +1,4 @@
-AbomDeathScythe.DisplayName: Коса Отвратта
+﻿AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -49,7 +49,7 @@ FishNuke.DisplayName: Ядерыбная бомба
 FishNukeExplosion.DisplayName: Ядерыбная бомба
 FishStickProj.DisplayName: Рыбная палка
 FishStickShark.DisplayName: Акула
-RegurgitatorLaser.DisplayName: Красный лазер
+RegurgitatorLaser.DisplayName: Кровавый лазер
 GibExplosion.DisplayName: Взрыв
 RockslideRock.DisplayName: Валун ящщеров
 GolemHeadProj.DisplayName: Голова Голема
@@ -945,18 +945,18 @@ AcornCannonHeld.DisplayName: Желудёвая пушка
 AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
-// WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
-// GelatinMinion.DisplayName: Gelatin Subject
-// GelatinCrystalProj.DisplayName: Gelatin Crystal
-// BabyBaron.DisplayName: Baby Baron
-// GoblinArrow.DisplayName: Wooden Arrow
-// ChaosBall.DisplayName: Chaos Ball
-// GoblinSword.DisplayName: Sword
-// ChaosBallWarlock.DisplayName: Chaos Ball
-// ShadowTentacle.DisplayName: Shadow Tentacle
-// TentaclePortal.DisplayName: Tentacle Portal
-// BorealSnowball.DisplayName: Boreal Snowball
-// SquirrelScratch.DisplayName: Dynamite Squirrel
-// DynamiteSquirrel.DisplayName: Dynamite Squirrel
+WriggleFly.DisplayName: Муха
+BoneSword.DisplayName: Костяной меч
+GelatinMinion.DisplayName: Желатиновый субъект
+GelatinCrystalProj.DisplayName: Желатиновый кристалл
+BabyBaron.DisplayName: Малыш Барон
+GoblinArrow.DisplayName: Деревянная стрела
+ChaosBall.DisplayName: Шар хаоса
+GoblinSword.DisplayName: Меч
+ChaosBallWarlock.DisplayName: Шар хаоса
+ShadowTentacle.DisplayName: Теневое щупальце
+TentaclePortal.DisplayName: Теневой портал
+BorealSnowball.DisplayName: Снежок
+SquirrelScratch.DisplayName: Белка с динамитом
+DynamiteSquirrel.DisplayName: Белка с динамитом
 // QueenSlimeFlash.DisplayName: Queen Slime Flash

@@ -1,4 +1,4 @@
-AdamantiteEnchant: {
+﻿AdamantiteEnchant: {
 	DisplayName: Зачарование адамантита
 	Tooltip:
 		'''
@@ -2711,7 +2711,7 @@ RockSlide: {
 }
 
 SlimeKingsSlasher: {
-	DisplayName: Катана Короля слизней
+	DisplayName: Катана слизневого короля
 	Tooltip:
 		'''
 		Наносит на 20% больше урона горящим врагам
@@ -2758,11 +2758,11 @@ MoonBow: {
 }
 
 KamikazeSquirrelStaff: {
-	DisplayName: Посох белки-камикадзе
+	DisplayName: Посох белки с динамитом
 	Tooltip:
 		'''
-		Призывает дружественных белок потискать ваших врагов
-		Нажмите ПКМ, чтобы подорвать их
+		Призывает импровизированную белку, сражающуюся за вас
+		«Не оставляйте их без присмотра...»
 		'''
 }
 
@@ -3966,20 +3966,20 @@ EarthRock: {
 }
 
 SlimeQueenScepter: {
-	// DisplayName: Slime Queen's Scepter
-	/* Tooltip:
+	DisplayName: Скипетр слизневой королевы
+	Tooltip:
 		'''
-		Summons a Gelatin Subject that follows your cursor
-		Rams into enemies close to your cursor
-		Shoots crystals at enemies far from your cursor
-		''' */
+		Призывает желатиновый субъект, следующий за вашим курсором
+		Таранит врагов, находящихся близко к вашему курсору
+		Стреляет кристаллами вго врагов, находящихся далеко
+		'''
 }
 
 BiteSizeBait: {
-	// DisplayName: Bite Size Bait
-	/* Tooltip:
+	DisplayName: Наживка на закуску
+	Tooltip:
 		'''
-		Summons Baronet, The Banished One
-		'The great warrior from the great Willbur's bloodline!'
-		''' */
+		Призывает Баронета Бранного
+		«Великий воин великого рода Вольбуров!»Ц
+		'''
 }

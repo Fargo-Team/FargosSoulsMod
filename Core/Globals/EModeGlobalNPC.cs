@@ -100,7 +100,16 @@ namespace FargowiltasSouls.Core.Globals
 
             npc.value = (int)(npc.value * 1.3);
         }
+        public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
+        {
+            if (!WorldSavingSystem.EternityMode) return;
 
+            if (WorldSavingSystem.MasochistModeReal) // un-stat-bloat-ening
+            {
+                npc.lifeMax = (int)(npc.lifeMax * 0.9f);
+                npc.damage = (int)(npc.damage * 0.9f);
+            }
+        }
         public override bool PreAI(NPC npc)
         {
             if (!WorldSavingSystem.EternityMode)

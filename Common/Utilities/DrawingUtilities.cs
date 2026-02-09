@@ -154,5 +154,30 @@ namespace FargowiltasSouls
             }
         }
         public static string EmptyTexture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+
+        public static Vector2 MonitorResOffset(Texture2D texture)
+        {
+            Vector2 drawOffset = Vector2.Zero;
+            float xScale = (float)Main.screenWidth / texture.Width;
+            float yScale = (float)Main.screenHeight / texture.Height;
+            float scale = xScale;
+
+            if (xScale != yScale)
+            {
+                if (yScale > xScale)
+                {
+                    scale = yScale;
+                    drawOffset.X -= (texture.Width * scale - Main.screenWidth) * 0.5f;
+                }
+                else
+                {
+                    drawOffset.Y -= (texture.Height * scale - Main.screenHeight) * 0.5f;
+                }
+            }
+
+            return drawOffset;
+        }
+
+        public static float MonitorResScale(Texture2D texture) => MonitorResOffset(texture).X;
     }
 }

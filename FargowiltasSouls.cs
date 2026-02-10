@@ -39,6 +39,7 @@ using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.ModSupport;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.ModCalls;
 using Microsoft.Xna.Framework;
@@ -72,6 +73,7 @@ namespace FargowiltasSouls
         public static Mod BOBW;
         public static Mod CalamityMod;
         public static Mod MusicDisplay;
+        public static Mod RedemptionMod;
 
 
         //internal static ModKeybind FreezeKey;
@@ -145,6 +147,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("FargoSeeds", out BOBW);
             ModLoader.TryGetMod("CalamityMod", out CalamityMod);
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
+            ModLoader.TryGetMod("Redemption", out RedemptionMod);
 
             TrojanSquirrel.LoadHeadIcon();
 
@@ -550,6 +553,8 @@ namespace FargowiltasSouls
                 FargoSets.NPCs.SwarmHealth[ModContent.NPCType<CrystalLeaf>()] = 80 * k;
 
                 BossChecklistCompatibility();
+
+                RedemptionSupport.MakeCalls();
 
                 //Mod bossHealthBar = ModLoader.GetMod("FKBossHealthBar");
                 //if (bossHealthBar != null)

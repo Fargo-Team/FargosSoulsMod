@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 groupSpawned = true;
 
             }
-            desiredDistance = Main.rand.NextFloat(540, 620);
+            desiredDistance = Main.rand.NextFloat(540, 720);
             npc.netUpdate = true;
             base.OnSpawn(npc, source);
         }
@@ -58,6 +58,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             }
             
                 base.OnFirstTick(npc);
+        }
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+        {
+            return false;
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -86,9 +90,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (npc.HasValidTarget)
             {
                 Player player = Main.player[npc.target];
+                bool colliding = false;
+                foreach (var other in Main.ActiveNPCs)
+                {
+                    if (other.type == npc.type && other.DistanceSQ(npc.Center) < npc.Size.LengthSquared() / 3 && npc.DistanceSQ(player.Center) < other.DistanceSQ(player.Center))
+                    {
+                        colliding = true;
+                        break;
+                    }
+                }
                 //guessed position arrows will start falling at, if they dont have line collision the archer cannot hit player from this position and should move
                 Vector2 lobPos = npc.Center + new Vector2(350 * npc.spriteDirection, -940);
-                if ((npc.Distance(player.Center) < desiredDistance || shootTimer > 0) && npc.collideY && Collision.CanHitLine(lobPos, 1, 1, player.Center, 1, 1))
+                if ((npc.Distance(player.Center) < desiredDistance || shootTimer > 0) && npc.collideY && Collision.CanHitLine(lobPos, 1, 1, player.Center, 1, 1) && !colliding)
                 {
                     shootTimer++;
                     npc.direction = npc.spriteDirection = npc.Center.X > player.Center.X ? -1 : 1;

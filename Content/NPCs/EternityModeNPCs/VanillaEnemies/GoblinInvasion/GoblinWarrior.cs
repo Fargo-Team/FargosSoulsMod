@@ -15,6 +15,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
@@ -31,6 +32,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         float armRotation = MathHelper.ToRadians(-20);
         float swordRotation = MathHelper.ToRadians(60);
         int attackTimer = -180;
+        public static readonly int windupTime = 40;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy) return true;
@@ -59,12 +61,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
             spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor, npc.rotation + armrot.ToRotation() + Math.Abs(swordRotation)*npc.spriteDirection, handOrigin, npc.scale, swordEffects, 1);
+            if (attackTimer > -windupTime && attackTimer < 0)
+            {
+                float x = (attackTimer + 40) / 40f;
+                spriteBatch.PrepareForShaders();
+                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
+                shader.Apply();
+                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor * x * 0.6f, npc.rotation + armrot.ToRotation() + Math.Abs(swordRotation) * npc.spriteDirection, handOrigin, npc.scale, swordEffects, 1);
+                spriteBatch.ResetToDefault();
+
+            }
             spriteBatch.Draw(arm.Value, armPos - Main.screenPosition , null, drawColor, npc.rotation + armrot.ToRotation(), new Vector2(arm.Width()/2, 0), npc.scale, effects, 1);
             return false;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
+            return attackTimer > 0 && attackTimer < 60;
         }
         public override void OnKill(NPC npc)
         {
@@ -89,7 +101,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override bool SafePreAI(NPC npc)
         {
-            int windupTime = 40;
             bool incremented = false;
             if (npc.HasValidTarget)
             {
@@ -160,10 +171,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 npc.netUpdate = true;
             }
             //slow down
-            if (attackTimer > -windupTime) {
+            if (attackTimer > -windupTime)
+            {
                 npc.velocity.X *= 0.95f;
                 FargoSoulsUtil.FighterAI(npc, Math.Abs(npc.velocity.X), 0, 0.07f);
-            }else //walk normal
+            }
+            else //walk normal
                 FargoSoulsUtil.FighterAI(npc, Goblins.WarriorSpeed, 10, 0.2f);
             //set direction
             if (attackTimer > -windupTime)

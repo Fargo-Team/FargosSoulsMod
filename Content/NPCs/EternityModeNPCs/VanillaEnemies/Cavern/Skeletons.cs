@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
             if (skeletong)
             {
-                npc.lifeMax = (int)(npc.lifeMax * 1.35f);
+                npc.lifeMax = (int)(npc.lifeMax * 1.5f);
                 npc.knockBackResist *= 0.6f;
             }
 

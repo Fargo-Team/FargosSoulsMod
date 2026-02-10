@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.height = 24;
             Projectile.aiStyle = 0;
             Projectile.hostile = false;
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;

@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.accessory = true;
             Item.defense = 12;
             Item.value = 5000000;
-            Item.rare = -12;
+            Item.rare = ItemRarityID.Expert;
             Item.expert = true;
 
             Item.useStyle = ItemUseStyleID.HoldUp;

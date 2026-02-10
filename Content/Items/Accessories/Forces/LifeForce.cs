@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
@@ -24,6 +25,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<BeetleEnchant>()
             ];
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
         }

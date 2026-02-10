@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (spawn)
             {
-                Asset<Texture2D> line = TextureAssets.Extra[178];
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = Projectile.Opacity;
                 Main.EntitySpriteDraw(line.Value, origin - Main.screenPosition + new Vector2(0, Projectile.gfxOffY),
                     null, new Color(150, 255, 25) * opacity, Projectile.rotation,

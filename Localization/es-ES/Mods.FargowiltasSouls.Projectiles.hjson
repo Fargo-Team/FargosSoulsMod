@@ -49,7 +49,7 @@
 // FishNukeExplosion.DisplayName: Fish Nuke
 // FishStickProj.DisplayName: Fish Stick
 // FishStickShark.DisplayName: Shark
-// RegurgitatorLaser.DisplayName: Regurgitator Laser
+// RegurgitatorLaser.DisplayName: Blood Laser
 // GibExplosion.DisplayName: Explosion
 // RockslideRock.DisplayName: Lihzahrd Boulder
 // GolemHeadProj.DisplayName: Golem Head
@@ -387,7 +387,6 @@
 // FlameburstMinion.DisplayName: Flameburst Minion
 // FriendRay.DisplayName: Love Ray
 // HallowSword.DisplayName: HallowSword
-// KamikazeSquirrel.DisplayName: Kamikaze Squirrel
 // LunarCultist.DisplayName: Lunar Cultist
 // LunarCultistFireball.DisplayName: Fireball
 // LunarCultistIceMist.DisplayName: Ice Mist
@@ -947,3 +946,17 @@
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile
 // WriggleFly.DisplayName: Wriggle Fly
+// BoneSword.DisplayName: Bone Sword
+// GelatinMinion.DisplayName: Gelatin Subject
+// GelatinCrystalProj.DisplayName: Gelatin Crystal
+// BabyBaron.DisplayName: Baby Baron
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel
+// QueenSlimeFlash.DisplayName: Queen Slime Flash

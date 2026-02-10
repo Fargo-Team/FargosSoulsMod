@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffectEnchant<TitaniumEffect>())
                 return;
 
-            player.AddBuff(306, 600, true, false);
+            player.AddBuff(BuffID.TitaniumStorm, 600, true, false);
             if (player.ownedProjectileCounts[ProjectileID.TitaniumStormShard] < 20 && player.titaniumStormCooldown == 0)
             {
                 int sh = Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<TitaniumEffect>()), player.Center, Vector2.Zero, ProjectileID.TitaniumStormShard, BaseDamage(player), 15f, player.whoAmI, 0f, 0f);

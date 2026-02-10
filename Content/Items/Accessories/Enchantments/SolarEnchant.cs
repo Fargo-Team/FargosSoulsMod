@@ -79,24 +79,24 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
         public override int ToggleItemType => ModContent.ItemType<SolarEnchant>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SolarFlareEffect>() ? 5800 : 2900) * player.ActualClassDamage(DamageClass.Melee));
+        public static int BaseDamage(Player player) => (int)((player.ForceEffect<SolarFlareEffect>() ? 4800 : 2900) * player.ActualClassDamage(DamageClass.Melee));
+        public const int Cooldown = 240;
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SolarEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "SolarEnchant").Value, SolarEnchant.NameColor, 
-                    () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / 240, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
+                    () => Main.LocalPlayer.GetCooldown<SolarFlareEffect>() / Cooldown, true, activeFunction: () => player.HasEffect<SolarFlareEffect>());
 
-            player.endurance += 0.2f * player.GetCooldown<SolarFlareEffect>() / 240f;
+            player.endurance += 0.2f * player.GetCooldown<SolarFlareEffect>() / Cooldown;
             if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem)
             {
-                player.IncrementCooldownTowards<SolarFlareEffect>(1, 240);
-                if (player.GetCooldown<SolarFlareEffect>() == 239 && !Main.dedServ)
+                if (player.IncrementCooldownTowards<SolarFlareEffect>(1f, Cooldown) && !Main.dedServ && player.GetCooldown<SolarFlareEffect>() == Cooldown)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, player.Center);
                 }
-                if (player.GetCooldown<SolarFlareEffect>() == 240)
+                if (player.GetCooldown<SolarFlareEffect>() == Cooldown)
                 {
                     //Charged particles
                     float rotation = Main.rand.NextFloat(0, 2 * MathHelper.Pi);
@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     spark.Spawn();
                 }
             }
-            else if (player.GetCooldown<SolarFlareEffect>() >= 240)
+            else if (player.GetCooldown<SolarFlareEffect>() >= Cooldown)
             {
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFlameBreath with { Pitch = -0.6f, Volume = 0.8f }, player.Center);

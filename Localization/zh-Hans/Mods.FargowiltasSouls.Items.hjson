@@ -4054,3 +4054,22 @@ EarthRock: {
 		'The keepsake from the core itself!'
 		''' */
 }
+
+SlimeQueenScepter: {
+	// DisplayName: Slime Queen's Scepter
+	/* Tooltip:
+		'''
+		Summons a Gelatin Subject that follows your cursor
+		Rams into enemies close to your cursor
+		Shoots crystals at enemies far from your cursor
+		''' */
+}
+
+BiteSizeBait: {
+	// DisplayName: Bite Size Bait
+	/* Tooltip:
+		'''
+		Summons Baronet, The Banished One
+		'The great warrior from the great Willbur's bloodline!'
+		''' */
+}

@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             NPC.width = 40;
             NPC.height = 40;
-            NPC.aiStyle = 43;
+            NPC.aiStyle = NPCAIStyleID.QueenBee;
             AIType = NPCID.QueenBee;
             NPC.damage = 35;
             NPC.defense = 8;

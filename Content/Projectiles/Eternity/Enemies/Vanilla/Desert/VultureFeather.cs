@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.HarpyFeather);
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.hostile = true;
             Projectile.friendly = false;
             Projectile.timeLeft = 600;

@@ -766,3 +766,18 @@ BabyEarthBuff: {
 	// DisplayName: Baby Earth
 	// Description: Baby Earth follows you
 }
+
+DynamiteSquirrelBuff: {
+	// DisplayName: Dynamite Squirrel
+	// Description: The dynamite squirrel will fight for you
+}
+
+GelatinMinionBuff: {
+	// DisplayName: Gelatin Subject
+	// Description: The Gelatin Subject will fight for you
+}
+
+BabyBaronBuff: {
+	// DisplayName: Baronet, The Banished One
+	// Description: Baronet follows you
+}

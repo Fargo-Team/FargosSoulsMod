@@ -33,11 +33,13 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SupersonicDodge;
 
         //        //minions
+        public bool SquirrelMinion;
         public bool BrainMinion;
         public bool EaterMinion;
         public bool PixieMinion;
         public bool BigBrainMinion;
         public bool DukeFishron;
+        public bool GelatinMinion;
 
         //mount
         public bool SquirrelMount;
@@ -58,6 +60,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MiniCoffin;
         public bool MiniTrojanSquirrel;
         public bool BabyEarth;
+        public bool BabyBaron;
 
         #region enchantments
 

@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
 
             for (int num505 = 0; num505 < 5; num505++)
             {
-                Dust d = Dust.NewDustDirect(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 40, Alpha: 100);
+                Dust d = Dust.NewDustDirect(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.JunglePlants, Alpha: 100);
                 d.velocity += Projectile.velocity / 2;
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;

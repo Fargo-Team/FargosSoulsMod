@@ -1123,6 +1123,9 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.WallofFlesh:
                     npcLoot.Add(BossDrop(ModContent.ItemType<FleshHand>()));
                     break;
+                case NPCID.QueenSlimeBoss:
+                    npcLoot.Add(BossDrop(ModContent.ItemType<SlimeQueenScepter>()));
+                    break;
 
                 case NPCID.TheDestroyer:
                     npcLoot.Add(BossDrop(ModContent.ItemType<ElectricWhip>()));
@@ -1235,7 +1238,7 @@ namespace FargowiltasSouls.Core.Globals
         // TODO: damageDone or hitInfo.Damage ?
         public void OnHitByEither(NPC npc, Player player, int damageDone)
         {
-            if (Anticoagulation && player.whoAmI == Main.myPlayer)
+            if (Anticoagulation && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<Bloodshed>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))
@@ -1245,7 +1248,7 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (Cursed && player.whoAmI == Main.myPlayer)
+            if (Cursed && player.whoAmI == Main.myPlayer && player.HasEffect<DreadShellEffect>())
             {
                 int type = ModContent.ProjectileType<DarkBall>();
                 if (Main.rand.NextBool(player.ownedProjectileCounts[type] + 2))

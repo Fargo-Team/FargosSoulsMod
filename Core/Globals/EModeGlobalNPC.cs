@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
@@ -98,12 +99,17 @@ namespace FargowiltasSouls.Core.Globals
             if (!WorldSavingSystem.EternityMode) return;
 
             npc.value = (int)(npc.value * 1.3);
-            if (!npc.boss && !npc.townNPC && !npc.CountsAsACritter && npc.life > 10 && !Main.masterMode && !LumUtils.AnyBosses())
+        }
+        public override void ApplyDifficultyAndPlayerScaling(NPC npc, int numPlayers, float balance, float bossAdjustment)
+        {
+            if (!WorldSavingSystem.EternityMode) return;
+
+            if (WorldSavingSystem.MasochistModeReal) // un-stat-bloat-ening
             {
-                npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.1f);
+                npc.lifeMax = (int)(npc.lifeMax * 0.9f);
+                npc.damage = (int)(npc.damage * 0.9f);
             }
         }
-
         public override bool PreAI(NPC npc)
         {
             if (!WorldSavingSystem.EternityMode)
@@ -117,7 +123,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (y < Main.worldSurface && y > 0 && x > 0 && x < Main.maxTilesX)
                 {
                     Tile tile = Framing.GetTileSafely(x, y);
-                    if (tile != null && tile.WallType == 0)
+                    if (tile != null && tile.WallType == WallID.None)
                     {
                         Lighting.AddLight(npc.Center, 0.5f, 0.5f, 0.5f);
                     }
@@ -1461,5 +1467,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             });
         }
+        
     }
 }

@@ -1321,7 +1321,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             ResetState(npc);
             if (AvailableStates.Count == 0)
             {
-                int max = 8; //InPhase2 ? 9 : 8;
+                int max = InPhase2 ? 9 : 8;
                 for (int i = 5; i <= max; i++)
                 {
                     if (PreviousState != i)

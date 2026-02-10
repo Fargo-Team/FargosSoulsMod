@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.height = 18;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.timeLeft = 240;

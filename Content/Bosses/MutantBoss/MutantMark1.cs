@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (WorldSavingSystem.MasochistModeReal && (Variant != 0 || !Main.getGoodWorld))
             {
-                Asset<Texture2D> line = TextureAssets.Extra[178];
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = 1f;
                 Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Cyan * opacity, Projectile.velocity.ToRotation(), new Vector2(0, line.Height() * 0.5f), 
                     new Vector2(0.4f, Projectile.scale * 7), SpriteEffects.None);

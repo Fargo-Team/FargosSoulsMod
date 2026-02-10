@@ -49,7 +49,7 @@ FishNuke.DisplayName: Ядерыбная бомба
 FishNukeExplosion.DisplayName: Ядерыбная бомба
 FishStickProj.DisplayName: Рыбная палка
 FishStickShark.DisplayName: Акула
-RegurgitatorLaser.DisplayName: Красный лазер
+RegurgitatorLaser.DisplayName: Кровавый лазер
 GibExplosion.DisplayName: Взрыв
 RockslideRock.DisplayName: Валун ящщеров
 GolemHeadProj.DisplayName: Голова Голема
@@ -387,7 +387,6 @@ EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
 HallowSword.DisplayName: СвятойМеч
-KamikazeSquirrel.DisplayName: Белка-камикадзе
 LunarCultist.DisplayName: Культист-лунатик
 LunarCultistFireball.DisplayName: Огненный шар
 LunarCultistIceMist.DisplayName: Ледяной туман
@@ -946,4 +945,18 @@ AcornCannonHeld.DisplayName: Желудёвая пушка
 AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
-// WriggleFly.DisplayName: Wriggle Fly
+WriggleFly.DisplayName: Муха
+BoneSword.DisplayName: Костяной меч
+GelatinMinion.DisplayName: Желатиновый субъект
+GelatinCrystalProj.DisplayName: Желатиновый кристалл
+BabyBaron.DisplayName: Малыш Барон
+GoblinArrow.DisplayName: Деревянная стрела
+ChaosBall.DisplayName: Шар хаоса
+GoblinSword.DisplayName: Меч
+ChaosBallWarlock.DisplayName: Шар хаоса
+ShadowTentacle.DisplayName: Теневое щупальце
+TentaclePortal.DisplayName: Теневой портал
+BorealSnowball.DisplayName: Снежок
+SquirrelScratch.DisplayName: Белка с динамитом
+DynamiteSquirrel.DisplayName: Белка с динамитом
+// QueenSlimeFlash.DisplayName: Queen Slime Flash

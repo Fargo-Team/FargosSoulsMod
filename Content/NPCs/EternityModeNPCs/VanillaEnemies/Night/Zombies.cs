@@ -92,12 +92,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 if (npc.wet)
                 {
                     //slime ai
-                    npc.aiStyle = 1;
+                    npc.aiStyle = NPCAIStyleID.Slime;
                 }
                 else
                 {
                     //zombie ai
-                    npc.aiStyle = 3;
+                    npc.aiStyle = NPCAIStyleID.Fighter;
                 }
             }
 

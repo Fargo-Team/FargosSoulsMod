@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             Projectile.width = 40;
             Projectile.height = 40;
-            Projectile.aiStyle = 16; //explosives AI
+            Projectile.aiStyle = ProjAIStyleID.Explosive; //explosives AI
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 1000;

@@ -5,6 +5,8 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -125,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.25, MidpointRounding.ToEven);
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
 
             StompTimer = -360;
             NPC = npc;
@@ -793,6 +795,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f}, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + QueenSlimeFlash.Offset(NPC), Vector2.Zero, ModContent.ProjectileType<QueenSlimeFlash>(), 0, 0, Main.myPlayer, NPC.whoAmI);
                         for (int i = 0; i < MaxSubjects; i++)
                         {
                             int j = i - (MaxSubjects / 2);
@@ -1018,6 +1021,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f }, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + QueenSlimeFlash.Offset(NPC), Vector2.Zero, ModContent.ProjectileType<QueenSlimeFlash>(), 0, 0, Main.myPlayer, NPC.whoAmI);
                     for (int i = 0; i < MaxSubjects; i++)
                     {
                         int j = i - (MaxSubjects / 2);
@@ -1285,7 +1289,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     WingFrame = 0;
                 }
 
-                Texture2D value = TextureAssets.Extra[185].Value;
+                Texture2D value = TextureAssets.Extra[ExtrasID.QueenSlimeWing].Value;
                 Rectangle rectangle = value.Frame(1, 4, 0, WingFrame);
                 float scale = 0.8f * npc.scale;
                 for (int i = 0; i < 2; i++)
@@ -1314,7 +1318,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     spriteBatch.Draw(value, vector, rectangle, originColor, npc.rotation + num2, origin, scale, effects, 0f);
                 }
             }
-            Texture2D value11 = TextureAssets.Extra[186].Value; // gem?
+            Texture2D value11 = TextureAssets.Extra[ExtrasID.QueenSlimeCrystalCore].Value; // gem?
             Microsoft.Xna.Framework.Rectangle rectangle4 = value11.Frame();
             Vector2 origin5 = rectangle4.Size() * new Vector2(0.5f, 0.5f);
             Vector2 vector16 = new Vector2(npc.Center.X, npc.Center.Y);
@@ -1392,11 +1396,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (!npc.IsABestiaryIconDummy)
             {
                 Main.spriteBatch.UseBlendState(BlendState.Additive);
-                if (NPC.scale < 1)
+                float glow = 6f - 3f * npc.scale;
+                if (NPC.scale < 0.95f)
                 {
+                    // gem glow
                     for (int j = 0; j < 12; j++)
                     {
-                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;
+                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * glow;
                         Color glowColor = Color.Purple;
                         spriteBatch.Draw(value11, vector16 + afterimageOffset, rectangle4, glowColor, npc.rotation, origin5, 1f, spriteEffects ^ SpriteEffects.FlipHorizontally, 0f);
                     }
@@ -1423,7 +1429,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
             }
-            Texture2D value13 = TextureAssets.Extra[177].Value; // crown
+            Texture2D value13 = TextureAssets.Extra[ExtrasID.QueenSlimeCrown].Value; // crown
             rectangle3 = value13.Frame();
             origin4 = rectangle3.Size() * new Vector2(0.5f, 0.5f);
             position7 = new Vector2(npc.Center.X, npc.Top.Y - (float)rectangle3.Bottom + 44f);

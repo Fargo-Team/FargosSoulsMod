@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
         {
             Projectile.width = 16;
             Projectile.height = 14;
-            Projectile.aiStyle = 14;
+            Projectile.aiStyle = ProjAIStyleID.GroundProjectile;
             Projectile.hostile = true;
             Projectile.timeLeft = 120;
         }

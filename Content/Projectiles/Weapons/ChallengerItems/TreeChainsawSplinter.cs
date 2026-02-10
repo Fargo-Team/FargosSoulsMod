@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public override void SetDefaults()
         {
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.width = 12;
             Projectile.height = 12;
             Projectile.friendly = true;

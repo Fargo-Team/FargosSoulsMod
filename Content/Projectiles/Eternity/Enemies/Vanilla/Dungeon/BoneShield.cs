@@ -24,6 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 {
     public class BoneShield : ModProjectile
     {
+        public ref float AttackTimer => ref Projectile.ai[2];
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", Name);
         public override void SetDefaults()
         {
@@ -50,13 +51,21 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             {
                 effects = SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
             }
-            for (int j = 0; j < 12; j++)
+            float fade = 30;
+            if (AttackTimer > 0 && AttackTimer < AngryBones.TelegraphTime + fade)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2;
-                Color glowColor = glowColorBase with { A = 0 } * 0.7f * lightLevel;
+                float progress = AttackTimer / AngryBones.TelegraphTime;
+                if (progress > 1)
+                    progress = 1 - (AttackTimer - AngryBones.TelegraphTime) / fade;
+                progress *= progress;
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2;
+                    Color glowColor = glowColorBase with { A = 0 } * 0.7f * lightLevel * progress * 2f;
 
 
-                Main.EntitySpriteDraw(t.Value, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
+                    Main.EntitySpriteDraw(t.Value, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, t.Size() / 2, Projectile.scale, effects);
+                }
             }
             Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, t.Size() / 2, 1, effects);
             if (Projectile.ai[0] >= 0)
@@ -66,7 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             //Projectile.hide = true;
             return false;
         }
-
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             behindNPCs.Add(index);
@@ -109,11 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
         public override bool CanHitPlayer(Player target)
         {
-            if (Projectile.ai[0] >= 0)
-            {
-                return false;
-            }
-            return base.CanHitPlayer(target);
+            return AttackTimer > AngryBones.TelegraphTime && AttackTimer < AngryBones.TelegraphTime + AngryBones.AttackTime ? base.CanHitPlayer(target) : false;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -166,6 +170,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 NPC owner = Main.npc[(int)Projectile.ai[0]];
                 Projectile.localAI[0] = owner.type;
                 owner.knockBackResist = 0;
+                if (owner.TryGetGlobalNPC(out AngryBones skele))
+                    AttackTimer = skele.AttackTimer;
+
                 Projectile.tileCollide = false;
                 Projectile.timeLeft = 200;
                 if (owner.spriteDirection == 1)

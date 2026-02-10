@@ -10,7 +10,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class Blender : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
-
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.Yoyo[Item.type] = true;
+        }
         public override void SetDefaults()
         {
             Item.useStyle = ItemUseStyleID.Shoot;

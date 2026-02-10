@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 float num608 = 0.104719758f;
                 float num609 = Projectile.width / 5f;
-                if (Projectile.type == 386) num609 *= 2f;
+                if (Projectile.type == ProjectileID.Cthulunado) num609 *= 2f;
                 float num610 = (float)(Math.Cos(num608 * -(double)Projectile.ai[0]) - 0.5) * num609;
                 Projectile.position.X = Projectile.position.X - num610 * -(float)Projectile.direction;
                 Projectile.ai[0] -= 1f;

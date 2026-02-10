@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
             Projectile.DamageType = DamageClass.Melee;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = false;
-            AIType = 88;
+            AIType = ProjectileID.PurpleLaser;
             Projectile.timeLeft = 120;
         }
 

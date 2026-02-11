@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
     {
         public override void SetDefaults()
         {
-            Item.damage = 111;
+            Item.damage = 144;
             Item.DamageType = DamageClass.Magic;
             Item.useTime = 16;
             Item.useAnimation = 16;

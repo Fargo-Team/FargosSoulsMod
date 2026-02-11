@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
         public override int ToggleItemType => ModContent.ItemType<VortexEnchant>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<VortexEffect>() ? 5400 : 3000) * player.ActualClassDamage(DamageClass.Ranged));
+        public static int BaseDamage(Player player) => (int)((player.ForceEffect<VortexEffect>() ? 6000 : 3000) * player.ActualClassDamage(DamageClass.Ranged));
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<VortexEffect>(-1, 0);

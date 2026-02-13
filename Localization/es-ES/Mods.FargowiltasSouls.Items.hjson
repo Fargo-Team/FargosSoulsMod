@@ -2796,7 +2796,7 @@ Penetrator: {
 	/* Tooltip:
 		'''
 		Has different attacks when using <left> or <right>
-		Has different attacks when used while holding <up>, <down>, or both
+		Has different attacks when used while holding up, down, or both
 		'The reward for embracing eternity...'
 		''' */
 }

@@ -33,14 +33,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int HeadFrameY;
         private int HeadFrameType;
         private int HeadFrameCounter;
-        private Tuple<int, int> HeadFrameMax = new(8, 10);
+        private const int HeadFrameMax = 10;
         #endregion
 
         #region Engine Variables
         private Rectangle EngineFrame;
         private int EngineFrameType;
         private int EngineFrameCounter;
-        private Tuple<int, int> EngineFrameMax = new(0, 7);
+        private const int EngineFrameMax = 7;
         #endregion
 
         #region Thruster Variables
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int ThrusterFrameY;
         private int ThrusterFrameType;
         private int ThrusterFrameCounter;
-        private Tuple<int, int> ThrustersFrameMax = new(7, 5);
+        private const int ThrustersFrameMax = 5;
 
         public class ThrusterAnimationID
         {
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int WingFrameY;
         private int WingFrameType;
         private int WingFrameCounter;
-        private Tuple<int, int> WingFrameMax = new(9, 14);
+        private const int WingFrameMax = 14;
 
         public class WingAnimationID
         {
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int BackWingFrameY;
         private int BackWingFrameType;
         private int BackWingFrameCounter;
-        private Tuple<int, int> BackWingFrameMax = new(9, 7);
+        private const int BackWingFrameMax = 7;
         #endregion
 
         #region Willbur Variables
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int WillburFrameY;
         private int WillburFrameType;
         private int WillburFrameCounter;
-        private Tuple<int, int> WillburFrameMax = new(8, 9);
+        private const int WillburFrameMax = 9;
 
         public class WillburAnimationID
         {
@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (ThrusterFrameCounter >= 7)
                         {
                             ThrusterFrameCounter = 0;
-                            if (++ThrusterFrameY >= ThrustersFrameMax.Item2 - 1)
+                            if (++ThrusterFrameY >= ThrustersFrameMax - 1)
                                 ThrusterFrameY = 1;
                         }
                     }
@@ -285,7 +285,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             ThrusterFrameCounter = 0;
                             ThrusterFrameY++;
                         }
-                        if (ThrusterFrameY >= ThrustersFrameMax.Item2 - 3)
+                        if (ThrusterFrameY >= ThrustersFrameMax - 3)
                             ThrusterFrameY = 0;
 
                     }
@@ -312,7 +312,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (WingFrameCounter >= 7)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                            if (++WingFrameY >= WingFrameMax - 10)
                                 WingFrameY = 2;
                         }
 
@@ -327,7 +327,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             WingFrameCounter = 0;
                             WingFrameY++;
                         }
-                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                        if (WingFrameY >= WingFrameMax - 12)
                             WingFrameY = 0;
                     }
                     break;
@@ -351,7 +351,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (WingFrameCounter >= 7)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                            if (++WingFrameY >= WingFrameMax - 10)
                                 WingFrameY = 2;
                         }
                         //Main.NewText(WingFrameY);
@@ -367,7 +367,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             WingFrameCounter = 0;
                             WingFrameY++;
                         }
-                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                        if (WingFrameY >= WingFrameMax - 12)
                             WingFrameY = 0;
                     }
                     break;
@@ -391,7 +391,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (WingFrameCounter >= 7)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                            if (++WingFrameY >= WingFrameMax - 10)
                                 WingFrameY = 2;
                         }
                         //Main.NewText(WingFrameY);
@@ -407,7 +407,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             WingFrameCounter = 0;
                             WingFrameY++;
                         }
-                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                        if (WingFrameY >= WingFrameMax - 12)
                             WingFrameY = 0;
                     }
                     break;
@@ -432,7 +432,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (BackWingFrameCounter >= 7)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                            if (++BackWingFrameY >= BackWingFrameMax - 3)
                                 BackWingFrameY = 1;
                         }
                     }
@@ -446,7 +446,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
-                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        if (BackWingFrameY >= BackWingFrameMax - 5)
                         {
                             BackWingFrameY = 0;
                         }
@@ -469,7 +469,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (BackWingFrameCounter >= 7)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                            if (++BackWingFrameY >= BackWingFrameMax - 3)
                                 BackWingFrameY = 1;
                         }
                     }
@@ -483,7 +483,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
-                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        if (BackWingFrameY >= BackWingFrameMax - 5)
                         {
                             BackWingFrameY = 0;
                         }
@@ -506,7 +506,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (BackWingFrameCounter >= 7)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                            if (++BackWingFrameY >= BackWingFrameMax - 3)
                                 BackWingFrameY = 1;
                         }
                     }
@@ -520,7 +520,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
-                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        if (BackWingFrameY >= BackWingFrameMax - 5)
                         {
                             BackWingFrameY = 0;
                         }
@@ -546,8 +546,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (WillburFrameCounter >= 12)
                         {
                             WillburFrameCounter = 0;
-                            if (++WillburFrameY >= WillburFrameMax.Item2 - 4)
-                                WillburFrameY = WillburFrameMax.Item2 - 4;
+                            if (++WillburFrameY >= WillburFrameMax - 4)
+                                WillburFrameY = WillburFrameMax - 4;
                         }
                     }
                     break;
@@ -555,7 +555,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 2;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                        if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {
@@ -568,7 +568,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 3;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                        if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {
@@ -581,7 +581,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 4;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                        if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {
@@ -594,7 +594,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 5;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                        if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {
@@ -607,7 +607,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 6;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2 - 3)
+                        if (WillburFrameY >= WillburFrameMax - 3)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {
@@ -620,7 +620,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 7;
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax.Item2)
+                        if (WillburFrameY >= WillburFrameMax)
                             WillburFrameY = 0;
                         if (WillburFrameCounter >= 12)
                         {

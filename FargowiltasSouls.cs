@@ -336,6 +336,8 @@ namespace FargowiltasSouls
 
         public static void DropDevianttsGift(Player player)
         {
+            Item.NewItem(null, player.Center, ModContent.ItemType<DevianttStarterBag>());
+            /*
             Item.NewItem(null, player.Center, ItemID.SilverPickaxe);
             Item.NewItem(null, player.Center, ItemID.SilverAxe);
             Item.NewItem(null, player.Center, ItemID.SilverHammer);
@@ -408,7 +410,7 @@ namespace FargowiltasSouls
                     if (Main.netMode != NetmodeID.SinglePlayer)
                         NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
-            }
+            }*/
         }
 
         //bool sheet

@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 BaronHead = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead", AssetRequestMode.AsyncLoad).Asset;
                 BaronEngine = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines", AssetRequestMode.AsyncLoad).Asset;
-                BaronThrusters = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad).Asset;
+                BaronThruster = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad).Asset;
                 Willbur = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWillbur", AssetRequestMode.AsyncLoad).Asset;
                 BaronWings = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings", AssetRequestMode.AsyncLoad).Asset;
                 BaronWingsBack = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack", AssetRequestMode.AsyncLoad).Asset;
@@ -437,12 +437,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             NPC.hide = false;
             NPC.alpha = 0;
-            //NPC.rotation = 0;
+            NPC.rotation = 0;
             NPC.direction = -1;
             //NPC.velocity *= 0;
             //Phase = 2;
 
-            NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation(); //- MathHelper.Pi;
+            WingFrameType = WingAnimationID.Still;
+            ThrustersFrameType = ThrusterAnimationID.Still;
+            BackWingFrameType = WingAnimationID.Still;
+            WillburFrameType = WillburAnimationID.Fin;
+
+            //NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation(); //- MathHelper.Pi;
             return;
             if (Phase == 2 && !startedThrusterLoop)
             {
@@ -1422,13 +1427,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer == 60 && FargoSoulsUtil.HostCheck)
             {
-                AnimationSpeed = 2f;
+                //AnimationSpeed = 2f;
                 int variant = Main.rand.Next(2);
                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Vector2.UnitY * ((NPC.height / 2) + 24), Vector2.Zero, ModContent.ProjectileType<BaronWhirlpool>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, MaxWhirlpools, variant);
             }
             if (Timer >= 60 * 8)
             {
-                AnimationSpeed = 1f;
+                //AnimationSpeed = 1f;
                 NPC.noTileCollide = false; //this is probably automatically set in AI anyway but just to make sure
                 NPC.velocity = Vector2.Zero;
                 StateReset();

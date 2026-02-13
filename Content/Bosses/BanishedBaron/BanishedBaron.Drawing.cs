@@ -17,45 +17,108 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
     public partial class BanishedBaron : ModNPC
     {
-        public static Asset<Texture2D> BaronHead;
-        public static Asset<Texture2D> BaronEngine;
-        public static Asset<Texture2D> Willbur;
-        public static Asset<Texture2D> BaronThrusters;
-        public static Asset<Texture2D> BaronWings;
-        public static Asset<Texture2D> BaronWingsBack;
+        private static Asset<Texture2D> BaronHead;
+        private static Asset<Texture2D> BaronEngine;
+        private static Asset<Texture2D> Willbur;
+        private static Asset<Texture2D> BaronThruster;
+        private static Asset<Texture2D> BaronWings;
+        private static Asset<Texture2D> BaronWingsBack;
 
-        public Rectangle HeadFrame;
-        public int HeadFrameType;
-        public int HeadFrameCounter;
-        public const int HeadFrameMax = 10;
+        // Tuples are used to store Max Frames for parts of Baron's body.
+        // Frame X uses Item 1 and Frame Y uses Item 2 here.
 
-        public Rectangle EngineFrame;
-        public int EngineFrameType;
-        public int EngineFrameCounter;
-        public const int EngineFrameMax = 7;
+        #region Head Variables
+        private Rectangle HeadFrame;
+        private int HeadFrameX;
+        private int HeadFrameY;
+        private int HeadFrameType;
+        private int HeadFrameCounter;
+        private Tuple<int, int> HeadFrameMax = new(8, 10);
+        #endregion
 
-        public Rectangle ThrustersFrame;
-        public int ThrustersFrameType;
-        public int ThrustersFrameCounter;
-        public const int ThrustersFrameMax = 5;
+        #region Engine Variables
+        private Rectangle EngineFrame;
+        private int EngineFrameType;
+        private int EngineFrameCounter;
+        private Tuple<int, int> EngineFrameMax = new(0, 7);
+        #endregion
 
-        public Rectangle WingFrame;
-        public int WingFrameType;
-        public int WingFrameCounter;
-        public const int WingFrameMax = 10;
+        #region Thruster Variables
+        private Rectangle ThrusterFrame;
+        private int ThrusterFrameX;
+        private int ThrusterFrameY;
+        private int ThrusterFrameType;
+        private int ThrusterFrameCounter;
+        private Tuple<int, int> ThrustersFrameMax = new(7, 5);
 
-        public Rectangle BackWingFrame;
-        public int BackWingFrameType;
-        public int BackWingFrameCounter;
-        public const int BackWingFrameMax = 7;
+        public class ThrusterAnimationID
+        {
+            public const int Still = 0;
+            public const int Spinning = 1;
+            public const int FastSpinning = 2;
+        }
+        #endregion
 
-        public Rectangle WillburFrame;
-        public int WillburFrameType;
-        public int WillburFrameCounter;
-        public const int WillburFrameMax = 9;
+        #region Wing Variables
+        private Rectangle WingFrame;
+        private int WingFrameX;
+        private int WingFrameY;
+        private int WingFrameType;
+        private int WingFrameCounter;
+        private Tuple<int, int> WingFrameMax = new(9, 14);
+
+        public class WingAnimationID
+        {
+            public const int Still = 0;
+            public const int Spinning = 1;
+            public const int FastSpinning = 2;
+
+            public const int StillUp = 3;
+            public const int SpinningUp = 4;
+            public const int FastSpinningUp = 5;
+
+            public const int StillDown = 6;
+            public const int SpinningDown = 7;
+            public const int FastSpinningDown = 8;
+
+            public const int PhaseTransition = 9;
+            public const int Thruster = 10;
+        }
+        #endregion
+
+        #region Wing (Backside) Variables
+        private Rectangle BackWingFrame;
+        private int BackWingFrameX;
+        private int BackWingFrameY;
+        private int BackWingFrameType;
+        private int BackWingFrameCounter;
+        private Tuple<int, int> BackWingFrameMax = new(9, 7);
+        #endregion
+
+        #region Willbur Variables
+        private Rectangle WillburFrame;
+        private int WillburFrameX;
+        private int WillburFrameY;
+        private int WillburFrameType;
+        private int WillburFrameCounter;
+        private Tuple<int, int> WillburFrameMax = new(8, 9);
+
+        public class WillburAnimationID
+        {
+            public const int Fin = 0;
+            public const int PhaseTransition = 1;
+            public const int Idle = 2;
+            public const int Angry = 3;
+            public const int Worried = 4;
+            public const int Happy = 5;
+            public const int LookBackAndForth = 6;
+            public const int Stare = 7;
+        }
+        #endregion
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
+        {   
+
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
@@ -85,17 +148,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Vector2 engineOffset = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
 
-            ThrustersFrame = new(0, 0, 78, 70);
+            ThrusterFrame = new(78 * ThrusterFrameX, 70 * ThrusterFrameY, 78, 70);
             Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
 
             //Thrusters
             spriteBatch.Draw(
-                texture: BaronThrusters.Value,
+                texture: BaronThruster.Value,
                 position: bodyPos + thrusterOffset.RotatedBy(rot),
-                sourceRectangle: ThrustersFrame,
+                sourceRectangle: ThrusterFrame,
                 color: color,
                 rotation: rot,
-                origin: ThrustersFrame.Size() / 2,
+                origin: ThrusterFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
@@ -126,7 +189,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            BackWingFrame = new(0, 0, 36, 64);
+            BackWingFrame = new(36 * BackWingFrameX, 64 * BackWingFrameY, 36, 64);
             Vector2 backWingOffset = -(new Vector2(-63, 0) * NPC.direction) - new Vector2(0, -9);
 
             //Back Wings
@@ -141,7 +204,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            WillburFrame = new(0, 0, 36, 32);
+            WillburFrame = new(36 * WillburFrameX, 32 * WillburFrameY, 36, 32);
             Vector2 willburOffset = -(new Vector2(7,0) * NPC.direction) - new Vector2(0, 49);
 
             //Willbur
@@ -156,7 +219,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            WingFrame = new(0, 0, 100, 68);
+            WingFrame = new(100 * WingFrameX, 68 * WingFrameY, 100, 68);
             Vector2 wingOffset = -(new Vector2(69, 0) * NPC.direction) + new Vector2(0, 25);
 
             //Wings
@@ -188,6 +251,388 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             return false;
         }
 
+        public override void FindFrame(int frameHeight)
+        {
+            #region Thruster Animation
+            switch (ThrusterFrameType)
+            {
+                case ThrusterAnimationID.Still:
+                    {
+                        ThrusterFrameX = ThrusterFrameY = 0;
+                        ThrusterFrameCounter = 0;
+                    }
+                    break;
+                case ThrusterAnimationID.Spinning:
+                    {
+                        ThrusterFrameX = 0;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameY <= 1)
+                            ThrusterFrameY = 1;
+                        if (ThrusterFrameCounter >= 7)
+                        {
+                            ThrusterFrameCounter = 0;
+                            if (++ThrusterFrameY >= ThrustersFrameMax.Item2 - 1)
+                                ThrusterFrameY = 1;
+                        }
+                    }
+                    break;
+                case ThrusterAnimationID.FastSpinning:
+                    {
+                        ThrusterFrameX = 1;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 7)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax.Item2 - 3)
+                            ThrusterFrameY = 0;
+
+                    }
+                    break;
+
+            }
+            #endregion
+
+            #region Front Wing Animation
+            switch (WingFrameType)
+            {
+                case WingAnimationID.Still:
+                    {
+                        WingFrameX = WingFrameY = 0;
+                        WingFrameCounter = 0;
+                    }
+                    break;
+                case WingAnimationID.Spinning:
+                    {
+                        WingFrameX = 0;
+                        ++WingFrameCounter;
+                        if (WingFrameY <= 1)
+                            WingFrameY = 2;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                                WingFrameY = 2;
+                        }
+
+                    }
+                    break;
+                case WingAnimationID.FastSpinning:
+                    {
+                        WingFrameX = 1;
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            WingFrameY++;
+                        }
+                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                            WingFrameY = 0;
+                    }
+                    break;
+
+                case WingAnimationID.StillUp:
+                    {
+
+                        WingFrameX = 2;
+                        WingFrameY = 0;
+                        WingFrameCounter = 0;
+
+                    }
+                    break;
+
+                case WingAnimationID.SpinningUp:
+                    {
+                        WingFrameX = 2;
+                        ++WingFrameCounter;
+                        if (WingFrameY <= 1)
+                            WingFrameY = 2;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                                WingFrameY = 2;
+                        }
+                        //Main.NewText(WingFrameY);
+
+                    }
+                    break;
+                case WingAnimationID.FastSpinningUp:
+                    {
+                        WingFrameX = 3;
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            WingFrameY++;
+                        }
+                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                            WingFrameY = 0;
+                    }
+                    break;
+
+                case WingAnimationID.StillDown:
+                    {
+
+                        WingFrameX = 4;
+                        WingFrameY = 0;
+                        WingFrameCounter = 0;
+
+                    }
+                    break;
+
+                case WingAnimationID.SpinningDown:
+                    {
+                        WingFrameX = 4;
+                        ++WingFrameCounter;
+                        if (WingFrameY <= 1)
+                            WingFrameY = 2;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            if (++WingFrameY >= WingFrameMax.Item2 - 10)
+                                WingFrameY = 2;
+                        }
+                        //Main.NewText(WingFrameY);
+
+                    }
+                    break;
+                case WingAnimationID.FastSpinningDown:
+                    {
+                        WingFrameX = 5;
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 7)
+                        {
+                            WingFrameCounter = 0;
+                            WingFrameY++;
+                        }
+                        if (WingFrameY >= WingFrameMax.Item2 - 12)
+                            WingFrameY = 0;
+                    }
+                    break;
+            }
+            #endregion
+
+            #region Back Wing Animation
+            switch (BackWingFrameType)
+            {
+                case WingAnimationID.Still:
+                    {
+                        BackWingFrameX = BackWingFrameY = 0;
+                        BackWingFrameCounter = 0;
+                    }
+                    break;
+                case WingAnimationID.Spinning:
+                    {
+                        BackWingFrameX = 0;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameY <= 1)
+                            BackWingFrameY = 1;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                                BackWingFrameY = 1;
+                        }
+                    }
+                    break;
+                case WingAnimationID.FastSpinning:
+                    {
+                        BackWingFrameX = 1;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;
+                        }
+                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        {
+                            BackWingFrameY = 0;
+                        }
+                    }
+                    break;
+
+                case WingAnimationID.StillUp:
+                    {
+                        BackWingFrameX = 2;
+                        BackWingFrameY = 0;
+                        BackWingFrameCounter = 0;
+                    }
+                    break;
+                case WingAnimationID.SpinningUp:
+                    {
+                        BackWingFrameX = 2;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameY <= 1)
+                            BackWingFrameY = 1;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                                BackWingFrameY = 1;
+                        }
+                    }
+                    break;
+                case WingAnimationID.FastSpinningUp:
+                    {
+                        BackWingFrameX = 3;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;
+                        }
+                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        {
+                            BackWingFrameY = 0;
+                        }
+                    }
+                    break;
+
+                case WingAnimationID.StillDown:
+                    {
+                        BackWingFrameX = 4;
+                        BackWingFrameY = 0;
+                        BackWingFrameCounter = 0;
+                    }
+                    break;
+                case WingAnimationID.SpinningDown:
+                    {
+                        BackWingFrameX = 4;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameY <= 1)
+                            BackWingFrameY = 1;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            if (++BackWingFrameY >= BackWingFrameMax.Item2 - 3)
+                                BackWingFrameY = 1;
+                        }
+                    }
+                    break;
+                case WingAnimationID.FastSpinningDown:
+                    {
+                        BackWingFrameX = 5;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 7)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;
+                        }
+                        if (BackWingFrameY >= BackWingFrameMax.Item2 - 5)
+                        {
+                            BackWingFrameY = 0;
+                        }
+                    }
+                    break;
+            }
+            #endregion
+
+            #region Willbur Animation
+            switch (WillburFrameType)
+            {
+                case WillburAnimationID.Fin:
+                    {
+                        WillburFrameX = WillburFrameY = 0;
+                        WillburFrameCounter = 0;
+                    }
+                    break;
+                case WillburAnimationID.PhaseTransition:
+                    {
+                        WillburFrameX = 1;
+                        ++WillburFrameCounter;
+                        Main.NewText(WillburFrameY);
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            if (++WillburFrameY >= WillburFrameMax.Item2 - 4)
+                                WillburFrameY = WillburFrameMax.Item2 - 4;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.Idle:
+                    {
+                        WillburFrameX = 2;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.Angry:
+                    {
+                        WillburFrameX = 3;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.Worried:
+                    {
+                        WillburFrameX = 4;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.Happy:
+                    {
+                        WillburFrameX = 5;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2 - 6)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.LookBackAndForth:
+                    {
+                        WillburFrameX = 6;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2 - 3)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+                case WillburAnimationID.Stare:
+                    {
+                        WillburFrameX = 7;
+                        ++WillburFrameCounter;
+                        if (WillburFrameY >= WillburFrameMax.Item2)
+                            WillburFrameY = 0;
+                        if (WillburFrameCounter >= 12)
+                        {
+                            WillburFrameCounter = 0;
+                            WillburFrameY++;
+                        }
+                    }
+                    break;
+            }
+            #endregion
+        }
+        /*
         float AnimationSpeed = 1f;
         public override void FindFrame(int frameHeight)
         {
@@ -244,6 +689,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 NPC.frame.Y = frameHeight * 9;
             }
-        }
+        }*/
     }
 }

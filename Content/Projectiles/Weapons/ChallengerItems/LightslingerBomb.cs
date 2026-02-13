@@ -72,7 +72,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.Resize(200, 200);
             Projectile.ResetLocalNPCHitImmunity();
             Projectile.numHits = 0;
-            Projectile.Damage();
+
+            if (Projectile.owner == Main.myPlayer)
+                Projectile.Damage();
 
             for (int j = 0; j < 32; j++)
             {
@@ -98,35 +100,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            /*Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = Color.HotPink * Projectile.Opacity * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
-            Main.spriteBatch.ResetToDefault();*/
-
-
             Vector2 pos = Projectile.Center;
             if (Projectile.timeLeft < 20)
             {
                 float interpolant = 1f - (Projectile.timeLeft / 20f);
                 pos += Main.rand.NextVector2Circular(10, 10) * interpolant;
             }
-
             FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.White, drawPos: pos);
-
             return false;
         }
 

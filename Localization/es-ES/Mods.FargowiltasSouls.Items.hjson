@@ -3971,3 +3971,8 @@ BiteSizeBait: {
 		'The great warrior from the great Willbur's bloodline!'
 		''' */
 }
+
+DevianttStarterBag: {
+	// DisplayName: Deviantt Starter Bag
+	// Tooltip: ""
+}

@@ -1,4 +1,4 @@
-﻿AdamantiteEnchant: {
+AdamantiteEnchant: {
 	DisplayName: Зачарование адамантита
 	Tooltip:
 		'''
@@ -3982,4 +3982,9 @@ BiteSizeBait: {
 		Призывает Баронета Бранного
 		«Великий воин великого рода Вольбуров!»Ц
 		'''
+}
+
+DevianttStarterBag: {
+	// DisplayName: Deviantt Starter Bag
+	// Tooltip: ""
 }

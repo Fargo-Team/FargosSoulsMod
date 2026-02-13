@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public static Asset<Texture2D> Willbur;
         public static Asset<Texture2D> BaronThrusters;
         public static Asset<Texture2D> BaronWings;
+        public static Asset<Texture2D> BaronWingsBack;
 
         public Rectangle HeadFrame;
         public int HeadFrameType;
@@ -42,6 +43,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public int WingFrameType;
         public int WingFrameCounter;
         public const int WingFrameMax = 10;
+
+        public Rectangle BackWingFrame;
+        public int BackWingFrameType;
+        public int BackWingFrameCounter;
+        public const int BackWingFrameMax = 7;
 
         public Rectangle WillburFrame;
         public int WillburFrameType;
@@ -120,6 +126,21 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
+            BackWingFrame = new(0, 0, 36, 64);
+            Vector2 backWingOffset = -(new Vector2(-32, 0) * NPC.direction) + new Vector2(0, 20);
+
+            //Back Wings
+            spriteBatch.Draw(
+                texture: BaronWingsBack.Value,
+                position: bodyPos + backWingOffset.RotatedBy(rot),
+                sourceRectangle: BackWingFrame,
+                color: color,
+                rotation: rot,
+                origin: NPC.frame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
             WillburFrame = new(0, 0, 36, 32);
             Vector2 willburOffset = -(new Vector2(7,0) * NPC.direction) - new Vector2(0, 49);
 
@@ -135,8 +156,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            WingFrame = new(0, 0, 82, 64);
-            Vector2 wingOffset = -(new Vector2(60, 0) * NPC.direction) + new Vector2(0, 23);
+            WingFrame = new(0, 0, 100, 68);
+            Vector2 wingOffset = -(new Vector2(69, 0) * NPC.direction) + new Vector2(0, 25);
 
             //Wings
             spriteBatch.Draw(

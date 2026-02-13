@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
                 CustomTexturePath = $"FargowiltasSouls/Assets/Textures/Content/Bosses/BanishedBaron/{Name}_Still",
-                Position = new Vector2(16 * 4.5f, 16 * 0.8f),
+                Position = new Vector2(16 * 4.4f, 16 * 0.7f),
             });
 
             if (!Main.dedServ)
@@ -152,6 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 BaronThrusters = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad).Asset;
                 Willbur = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWillbur", AssetRequestMode.AsyncLoad).Asset;
                 BaronWings = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings", AssetRequestMode.AsyncLoad).Asset;
+                BaronWingsBack = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack", AssetRequestMode.AsyncLoad).Asset;
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -441,7 +442,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //NPC.rotation = 30;
             //Phase = 2;
 
-            NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation();
+            NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation(); //- MathHelper.Pi;
             return;
             if (Phase == 2 && !startedThrusterLoop)
             {

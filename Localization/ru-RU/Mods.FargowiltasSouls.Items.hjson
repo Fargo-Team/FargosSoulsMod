@@ -3985,6 +3985,11 @@ BiteSizeBait: {
 }
 
 DevianttStarterBag: {
-	// DisplayName: Deviantt Starter Bag
-	// Tooltip: ""
+	// DisplayName: Deviantt's Gift
+	/* Tooltip:
+		'''
+		Contains useful starter gear
+		{$CommonItemTooltip.RightClickToOpen}
+		'How'd I get these things? Magic.'
+		''' */
 }

@@ -780,3 +780,8 @@ GelatinMinionBuff: {
 	DisplayName: Gelatin Subject
 	Description: The Gelatin Subject will fight for you
 }
+
+BabyBaronBuff: {
+	DisplayName: Baronet, The Banished One
+	Description: Baronet follows you
+}

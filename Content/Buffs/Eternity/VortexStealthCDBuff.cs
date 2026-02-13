@@ -8,8 +8,8 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
     public class VortexStealthCDBuff : ModBuff
     {   
         //if changing this, remember to update localization and vice versa
-        public const int STEALTH_UPTIME = 600;
-        public const int STEALTH_DOWNTIME = 900;
+        public static int STEALTH_UPTIME => 420;
+        public static int STEALTH_DOWNTIME => 1080;
 
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Eternity", Name);
         public override void SetStaticDefaults()

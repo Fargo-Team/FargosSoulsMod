@@ -174,7 +174,7 @@ FlightMasteryGravity: 增加重力
 SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: 提高基础奔跑速度
 NoMomentum: 不计算动量
-SupersonicTabi: 分趾厚底袜冲刺
+// SupersonicDashEffect: Supersonic Dash
 SupersonicClimbing: 猛虎攀爬装备
 SupersonicJumps: 超音速之魂五段跳
 SupersonicRocketBoots: 超音速之魂火箭靴

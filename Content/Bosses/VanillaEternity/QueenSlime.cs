@@ -5,6 +5,8 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -125,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.25, MidpointRounding.ToEven);
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
 
             StompTimer = -360;
             NPC = npc;
@@ -793,6 +795,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f}, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + QueenSlimeFlash.Offset(NPC), Vector2.Zero, ModContent.ProjectileType<QueenSlimeFlash>(), 0, 0, Main.myPlayer, NPC.whoAmI);
                         for (int i = 0; i < MaxSubjects; i++)
                         {
                             int j = i - (MaxSubjects / 2);
@@ -1018,6 +1021,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f }, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + QueenSlimeFlash.Offset(NPC), Vector2.Zero, ModContent.ProjectileType<QueenSlimeFlash>(), 0, 0, Main.myPlayer, NPC.whoAmI);
                     for (int i = 0; i < MaxSubjects; i++)
                     {
                         int j = i - (MaxSubjects / 2);
@@ -1392,11 +1396,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (!npc.IsABestiaryIconDummy)
             {
                 Main.spriteBatch.UseBlendState(BlendState.Additive);
-                if (NPC.scale < 1)
+                float glow = 6f - 3f * npc.scale;
+                if (NPC.scale < 0.95f)
                 {
+                    // gem glow
                     for (int j = 0; j < 12; j++)
                     {
-                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;
+                        Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * glow;
                         Color glowColor = Color.Purple;
                         spriteBatch.Draw(value11, vector16 + afterimageOffset, rectangle4, glowColor, npc.rotation, origin5, 1f, spriteEffects ^ SpriteEffects.FlipHorizontally, 0f);
                     }

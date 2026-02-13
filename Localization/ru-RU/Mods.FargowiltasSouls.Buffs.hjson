@@ -630,7 +630,7 @@ SublimationBuff: {
 }
 
 CoffinTossBuff: {
-	DisplayName: Бафф броска Саркофага
+	DisplayName: Бросок Саркофага
 	Description: ""
 }
 
@@ -772,11 +772,16 @@ BabyEarthBuff: {
 }
 
 DynamiteSquirrelBuff: {
-	// DisplayName: Dynamite Squirrel
-	// Description: The dynamite squirrel will fight for you
+	DisplayName: Белка с динамитом
+	Description: Белка с динамитом сражается на вашей стороне
 }
 
 GelatinMinionBuff: {
-	// DisplayName: Gelatin Subject
-	// Description: The Gelatin Subject will fight for you
+	DisplayName: Желатиновый субъект
+	Description: Желатиновый субъект сражается на вашей стороне
+}
+
+BabyBaronBuff: {
+	DisplayName: Баронет Бранный
+	Description: Баронет следует за вами
 }

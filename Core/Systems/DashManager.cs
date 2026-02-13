@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Reflection;
@@ -14,6 +15,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             None,
             Shadow,
+            Supersonic,
             Valhalla,
             Monk,
             Jungle,
@@ -50,6 +52,10 @@ namespace FargowiltasSouls.Core.Systems
             {
                 ValhallaDashEffect.AddDash(player);
             }
+            if (player.HasEffect<SupersonicDashEffect>())
+            {
+                SupersonicDashEffect.AddDash(player);
+            }
             if (player.HasEffect<ShadowForceDashEffect>())
             {
                 ShadowForceDashEffect.AddDash(player);
@@ -80,6 +86,11 @@ namespace FargowiltasSouls.Core.Systems
                         case DashType.Shadow:
                             {
                                 ShadowForceDashEffect.ShadowDash(Player, dir);
+                            }
+                            break;
+                        case DashType.Supersonic:
+                            {
+                                SupersonicDashEffect.SupersonicDash(Player, dir);
                             }
                             break;
                         case DashType.Monk:
@@ -114,6 +125,11 @@ namespace FargowiltasSouls.Core.Systems
             {
                 switch (modPlayer.FargoDash)
                 {
+                    case DashType.Supersonic:
+                        {
+                            SupersonicDashEffect.WhileDashing(Player);
+                        }
+                        break;
                     case DashType.Crystal:
                         {
                             CrystalAssassinDash.WhileDashing(Player);

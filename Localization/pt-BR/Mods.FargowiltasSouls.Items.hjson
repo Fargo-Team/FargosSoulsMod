@@ -23,7 +23,7 @@ AncientHallowEnchant: {
 	/* Tooltip:
 		'''
 		Summons a Terraprisma familiar that follows the direction of your mouse
-		Press Right Click to slash with the sword
+		Press <right> to slash with the sword
 		Slashing enemy projectiles reflects them back at the enemy
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
 		'Have you power enough to wield me?'
@@ -1038,7 +1038,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1060,7 +1060,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1079,7 +1079,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1094,7 +1094,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -2810,7 +2810,7 @@ MoonBow: {
 		'''
 		Wooden arrows turn into Luminite bolts
 		Arrows create portals that fire Luminite bolts
-		Hold right click to gather power
+		Hold <right> to gather power
 		Release at the right time to temporarily receive a lunar blessing
 		When blessed, drastically increased attack speed and altered arrow gravity
 		66% chance to save ammo
@@ -2832,7 +2832,7 @@ AcornCannon: {
 	/* Tooltip:
 		'''
 		Uses Acorns for ammo
-		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		<right> in inventory to grind an Acorn for ammunition, providing 25 shots each
 		Attempting to fire also grinds an Acorn if necessary
 		Releasing after firing 5 shots fires a piercing log, consuming 5 shots
 		''' */
@@ -3262,7 +3262,7 @@ AnglerEnchant: {
 
 LifelightBag: {
 	// DisplayName: Treasure Bag (Lifelight)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 LifelightMasterPet: {
@@ -3274,7 +3274,7 @@ LifeRevitalizer: {
 	// DisplayName: Life Revitalizer
 	/* Tooltip:
 		'''
-		Right click tile to set your spawn point
+		<right> tile to set your spawn point
 		No housing required
 		''' */
 }
@@ -3343,7 +3343,7 @@ Lightslinger: {
 	/* Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press Right Click to fire a lightbomb
+		After hitting 40 shots, press <right> to fire a lightbomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3359,7 +3359,7 @@ PrismaRegalia: {
 		'''
 		Hold to charge
 		Deals extra damage based on how much the spear is extended on hit
-		Right Click to rapidly stab with the spear
+		<right> to rapidly stab with the spear
 		Reduced size benefit from Tungsten Enchantment
 		'The radiant power of a foe's pure essence...'
 		''' */
@@ -3406,7 +3406,7 @@ DecrepitAirstrikeRemote: {
 
 BanishedBaronBag: {
 	// DisplayName: Treasure Bag (Banished Baron)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 RustedOxygenTank: {
@@ -3414,7 +3414,7 @@ RustedOxygenTank: {
 	/* Tooltip:
 		'''
 		Works while in the inventory
-		Right click to disable
+		<right> to disable
 		You count as wet outside water
 		Grants floaty water movement outside of liquid
 		Increased movement speed while in any liquid
@@ -3466,7 +3466,7 @@ RustedOxygenTankInactive: {
 	/* Tooltip:
 		'''
 		Works while in the inventory
-		Effects are currently inactive, Right click to reactivate
+		Effects are currently inactive, <right> to reactivate
 		You count as wet outside water
 		Grants floaty water movement outside of liquid
 		Increased movement speed while in any liquid
@@ -3478,7 +3478,7 @@ EaterLauncherJr: {
 	// DisplayName: The Blastbiter
 	/* Tooltip:
 		'''
-		Right Click in inventory to load a Rotten Chunk for ammunition
+		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires a chunk of rotted flesh
@@ -3642,7 +3642,7 @@ SpiritLongbow: {
 
 CursedCoffinBag: {
 	// DisplayName: Treasure Bag (Cursed Coffin)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 CursedCoffinRelic: {
@@ -3659,8 +3659,8 @@ UmbraRegalia: {
 	// DisplayName: Umbra Regalia
 	/* Tooltip:
 		'''
-		Hold Left Click to charge a spear toss
-		Right Click to rapidly stab with the spear and steal life
+		Hold <left> to charge a spear toss
+		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
 		''' */
@@ -4008,5 +4008,24 @@ SlimeQueenScepter: {
 		Summons a Gelatin Subject that follows your cursor
 		Rams into enemies close to your cursor
 		Shoots crystals at enemies far from your cursor
+		''' */
+}
+
+BiteSizeBait: {
+	// DisplayName: Bite Size Bait
+	/* Tooltip:
+		'''
+		Summons Baronet, The Banished One
+		'The great warrior from the great Willbur's bloodline!'
+		''' */
+}
+
+DevianttStarterBag: {
+	// DisplayName: Deviantt's Gift
+	/* Tooltip:
+		'''
+		Contains useful starter gear
+		{$CommonItemTooltip.RightClickToOpen}
+		'How'd I get these things? Magic.'
 		''' */
 }

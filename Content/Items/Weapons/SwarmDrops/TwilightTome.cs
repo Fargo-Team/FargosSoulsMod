@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void SetDefaults()
         {
             Item.noMelee = true;
-            Item.damage = 600;
+            Item.damage = 610;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 40;
             Item.rare = ItemRarityID.Purple;

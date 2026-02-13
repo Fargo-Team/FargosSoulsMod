@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetDefaults()
         {
             NPC.damage = 30;
-            NPC.lifeMax = 1000;
+            NPC.lifeMax = 350;
             NPC.width = 10;
             NPC.height = 250;
             NPC.noTileCollide = true;
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (NPC.localAI[2] < 60) NPC.localAI[2]++;
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    if (Goblins.GoblinTypes.Contains(Main.npc[i].type) && Main.npc[i].active && NPC.Bottom.Distance(Main.npc[i].Center) < 200)
+                    if (Goblins.GoblinTypes.Contains(Main.npc[i].type) && Main.npc[i].active && NPC.Bottom.Distance(Main.npc[i].Center) < 300)
                     {
 
                         Main.npc[i].GetGlobalNPC<Goblins>().BuffedTime = 60;

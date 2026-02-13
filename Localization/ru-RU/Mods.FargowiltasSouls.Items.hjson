@@ -2711,7 +2711,7 @@ RockSlide: {
 }
 
 SlimeKingsSlasher: {
-	DisplayName: Катана Короля слизней
+	DisplayName: Катана слизневого короля
 	Tooltip:
 		'''
 		Наносит на 20% больше урона горящим врагам
@@ -2758,11 +2758,11 @@ MoonBow: {
 }
 
 KamikazeSquirrelStaff: {
-	DisplayName: Посох белки-камикадзе
+	DisplayName: Посох белки с динамитом
 	Tooltip:
 		'''
-		Призывает дружественных белок потискать ваших врагов
-		Нажмите ПКМ, чтобы подорвать их
+		Призывает импровизированную белку, сражающуюся за вас
+		«Не оставляйте их без присмотра...»
 		'''
 }
 
@@ -3966,11 +3966,30 @@ EarthRock: {
 }
 
 SlimeQueenScepter: {
-	// DisplayName: Slime Queen's Scepter
+	DisplayName: Скипетр слизневой королевы
+	Tooltip:
+		'''
+		Призывает желатиновый субъект, следующий за вашим курсором
+		Таранит врагов, находящихся близко к вашему курсору
+		Стреляет кристаллами вго врагов, находящихся далеко
+		'''
+}
+
+BiteSizeBait: {
+	DisplayName: Наживка на закуску
+	Tooltip:
+		'''
+		Призывает Баронета Бранного
+		«Великий воин великого рода Вольбуров!»Ц
+		'''
+}
+
+DevianttStarterBag: {
+	// DisplayName: Deviantt's Gift
 	/* Tooltip:
 		'''
-		Summons a Gelatin Subject that follows your cursor
-		Rams into enemies close to your cursor
-		Shoots crystals at enemies far from your cursor
+		Contains useful starter gear
+		{$CommonItemTooltip.RightClickToOpen}
+		'How'd I get these things? Magic.'
 		''' */
 }

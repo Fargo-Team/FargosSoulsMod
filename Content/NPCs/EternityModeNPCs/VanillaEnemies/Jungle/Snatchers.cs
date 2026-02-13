@@ -416,7 +416,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             if (AttackTimer == 60)
             {
-                npc.velocity = npc.DirectionTo(target.Center) * sizeFactor * 1.8f;
+                npc.velocity = npc.DirectionTo(target.Center) * sizeFactor * 1.66f;
             }
             if (AttackTimer > 70 && AttackTimer <= 90)
             {
@@ -447,7 +447,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             if (AttackTimer == 30)
             {
-                npc.velocity = npc.DirectionTo(target.Center) * sizeFactor * 1.3f;
+                npc.velocity = npc.DirectionTo(target.Center) * sizeFactor * 1.2f;
             }
             if (AttackTimer > 40 && AttackTimer <= 60)
             {

@@ -339,6 +339,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             MiniCoffin = false;
             MiniTrojanSquirrel = false;
             BabyEarth = false;
+            BabyBaron = false;
 
             //            #region enchantments 
             PetsActive = true;

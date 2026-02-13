@@ -1,34 +1,27 @@
-﻿using Fargowiltas;
-using FargowiltasSouls.Common;
+﻿using System;
+using System.Linq;
+using System.Reflection;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Patreon.ParadoxWolf;
-using FargowiltasSouls.Content.PlayerDrawLayers;
-using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -86,6 +79,8 @@ namespace FargowiltasSouls
             On_Player.QuickHeal_GetItemToUse += QuickHeal_GetItemToUse;
             On_Player.GrappleMovement += DontDismountOnGrappleLand;
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
+            On_Player.SpawnFastRunParticles += HermesBootVisuals;
+            On_Player.RocketBootVisuals += RocketBootVisuals;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
@@ -99,6 +94,8 @@ namespace FargowiltasSouls
             On_WorldGen.MakeDungeon += CheckBricks;
 
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
+
+            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
         }
 
         public void UnloadDetours()
@@ -133,6 +130,8 @@ namespace FargowiltasSouls
             On_Player.QuickHeal_GetItemToUse -= QuickHeal_GetItemToUse;
             On_Player.GrappleMovement -= DontDismountOnGrappleLand;
             On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
+            On_Player.SpawnFastRunParticles -= HermesBootVisuals;
+            On_Player.RocketBootVisuals -= RocketBootVisuals;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
@@ -146,6 +145,37 @@ namespace FargowiltasSouls
             On_WorldGen.MakeDungeon -= CheckBricks;
 
             On_Projectile.GetLastPrismHue -= GetLastPrismHue;
+            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+        }
+
+        private Color On_Projectile_GetFairyQueenWeaponsColor(On_Projectile.orig_GetFairyQueenWeaponsColor orig, Projectile self, float alphaChannelMultiplier, float lerpToWhite, float? rawHueOverride)
+        {
+            Player player = Main.player[self.owner];
+            PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
+
+            if (modPlayer.LizzyDragon)
+            {
+                //Alchemystics - red,pink,purple
+                float num = self.ai[1];
+                float num2 = (num + 0.5f) % 1f;
+                num2 = MathHelper.Lerp(0.74f, 0.96f, Utils.Turn01ToCyclic010(num2));
+                float luminosity = 0.6f;
+                alphaChannelMultiplier = MathHelper.Lerp(alphaChannelMultiplier, 0.6f, 0.5f);
+
+                float saturation = 1f;
+                Color color4 = Main.hslToRgb(num2, saturation, luminosity);
+                color4 *= self.Opacity;
+
+                if (lerpToWhite != 0f)
+                {
+                    color4 = Color.Lerp(color4, Color.White, lerpToWhite);
+                }
+                color4.A = (byte)((float)(int)color4.A * alphaChannelMultiplier);
+
+                return color4;
+            }
+
+            return orig(self, alphaChannelMultiplier, lerpToWhite, rawHueOverride);
         }
 
         private float GetLastPrismHue(On_Projectile.orig_GetLastPrismHue orig, Projectile self, float laserIndex, ref float laserLuminance, ref float laserAlphaMultiplier)
@@ -637,6 +667,66 @@ namespace FargowiltasSouls
             }
             orig(self, npc);
         }
+
+        private void HermesBootVisuals(On_Player.orig_SpawnFastRunParticles orig, Player self)
+        {
+            if (self.HasEffect<RunSpeed>())
+            {
+                int num = self.gravDir == -1f ? -self.height : 0;
+
+                if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
+                {
+                    SoundEngine.PlaySound(self.hermesStepSound.Style, self.position);
+                    self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
+                }
+
+                Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
+                e.noGravity = true;
+                e.velocity.X = e.velocity.X * 0.2f;
+                e.velocity.Y = e.velocity.Y * 0.2f;
+                e.scale += Main.rand.Next(-5, 3) * 0.1f;
+                e.color = SupersonicSoul.ItemColor;
+                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+
+                Dust d = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y + (float)self.height + (float)num), self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
+                d.velocity.X = d.velocity.X * 0.2f;
+                d.velocity.Y = -1.5f - Main.rand.NextFloat() * 0.5f;
+                d.fadeIn = 3.5f;
+                d.noGravity = true;
+                d.color = SupersonicSoul.ItemColor;
+                d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+
+                return;
+            }
+            orig(self);
+        }
+
+        private void RocketBootVisuals(On_Player.orig_RocketBootVisuals orig, Player self)
+        {
+            if (self.HasEffect<SupersonicRocketBoots>())
+            {
+                int offsetY = self.gravDir == -1f ? 4 : self.height;
+                for (int i = 0; i < 2; i++)
+                {
+                    int num2 = (i == 0) ? 2 : (-2);
+                    Vector2 vector = new Vector2((float)(-num2) - self.velocity.X * 0.3f, 2f * self.gravDir - self.velocity.Y * 0.3f);
+                    Rectangle r = (i != 0) ? new Rectangle((int)self.position.X + self.width - 4, (int)self.position.Y + offsetY - 10, 8, 8) : new Rectangle((int)self.position.X - 4, (int)self.position.Y + offsetY - 10, 8, 8);
+                    if (self.direction == -1)
+                        r.X -= 4;
+
+                    Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, DustID.SparksMech, Scale: 3f);
+                    d.color = SupersonicSoul.ItemColor;
+                    d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+                    d.velocity += vector;
+                    d.fadeIn = 3.5f;
+                }
+
+                return;
+            }
+
+            orig(self);
+        }
+
         public double IgnorePlayerImmunityCooldowns(On_Player.orig_Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float orig, Player self, PlayerDeathReason damageSource, int Damage, int hitDirection, out Player.HurtInfo info, bool pvp, bool quiet, int cooldownCounter, bool dodgeable, float armorPenetration, float scalingArmorPenetration, float knockback)
         {
             var value = orig(self, damageSource, Damage, hitDirection, out info, pvp, quiet, cooldownCounter, dodgeable, armorPenetration, scalingArmorPenetration, knockback);

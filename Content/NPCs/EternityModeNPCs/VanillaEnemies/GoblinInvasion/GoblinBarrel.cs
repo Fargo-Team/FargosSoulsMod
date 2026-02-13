@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetDefaults()
         {
             NPC.damage = 0;
-            NPC.lifeMax = 500;
+            NPC.lifeMax = 300;
             NPC.width = 30;
             NPC.height = 30;
             NPC.noTileCollide = false;

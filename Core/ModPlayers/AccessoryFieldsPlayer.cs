@@ -60,6 +60,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MiniCoffin;
         public bool MiniTrojanSquirrel;
         public bool BabyEarth;
+        public bool BabyBaron;
 
         #region enchantments
 

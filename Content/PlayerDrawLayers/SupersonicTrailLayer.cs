@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.PlayerDrawLayers
+{
+    public class SupersonicTrailLayer : PlayerDrawLayer
+    {
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) => drawInfo.drawPlayer.Alive() && drawInfo.shadow == 0 && drawInfo.drawPlayer.FargoSouls().SupersonicSoul 
+            && (!drawInfo.drawPlayer.FargoSouls().DimensionSoul || drawInfo.drawPlayer.GetCooldown<SupersonicDashEffect>() > 0);
+
+        public override Position GetDefaultPosition() => new Between();
+
+        protected override void Draw(ref PlayerDrawSet drawInfo)
+        {
+            Player drawPlayer = drawInfo.drawPlayer;
+
+            int totalShadows = 4;
+            int skip = 1;
+            for (int i = totalShadows - totalShadows % skip; i > 0; i -= skip)
+            {
+                Color c = new(238, 0, 69);
+                c *= MathHelper.Lerp(0f, 0.3f, i / (float)totalShadows);
+
+                float velocity = Math.Min(drawPlayer.velocity.Length(), 32) - (drawPlayer.velocity.Y == 0 ? 4 : 12);
+                if (velocity < 0) velocity = 0;
+                c *= MathHelper.Lerp(0, 1, velocity / 20);
+
+                List<DrawData> shadows = new();
+                for (int j = 0; j < drawInfo.DrawDataCache.Count; j++)
+                {
+                    var value = drawInfo.DrawDataCache[j];
+                    value.position = drawInfo.DrawDataCache[j].position - drawPlayer.GetAdvancedShadow(i).Position + drawPlayer.GetAdvancedShadow(i + skip).Position;
+                    value.ignorePlayerRotation = true;
+                    value.rotation = drawPlayer.GetAdvancedShadow(i).Rotation;
+                    value.shader = 108; //dye id for color only dye
+                    value.color = c;
+                    shadows.Add(value);
+                }
+                drawInfo.DrawDataCache.InsertRange(0, shadows);
+            }
+        }
+    }
+}

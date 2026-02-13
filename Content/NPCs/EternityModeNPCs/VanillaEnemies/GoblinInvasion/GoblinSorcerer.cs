@@ -72,6 +72,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             npcTeleport = binaryReader.Read7BitEncodedInt();
         }
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+        {
+            return false;
+        }
         public override bool SafePreAI(NPC npc)
         {
             

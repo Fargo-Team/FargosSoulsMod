@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 layerDepth: 0f);
 
             BackWingFrame = new(0, 0, 36, 64);
-            Vector2 backWingOffset = -(new Vector2(-32, 0) * NPC.direction) + new Vector2(0, 20);
+            Vector2 backWingOffset = -(new Vector2(-63, 0) * NPC.direction) - new Vector2(0, -9);
 
             //Back Wings
             spriteBatch.Draw(
@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 sourceRectangle: BackWingFrame,
                 color: color,
                 rotation: rot,
-                origin: NPC.frame.Size() / 2,
+                origin: BackWingFrame.Size() / 2,
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);

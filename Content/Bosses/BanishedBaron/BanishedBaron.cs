@@ -364,12 +364,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (NPC.life <= 0)
             {
                 ScreenShakeSystem.StartShake(15, shakeStrengthDissipationIncrement: 15f / 60);
-                for (int i = 1; i <= 4; i++)
+                for (int i = 1; i <= 7; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
                     float vel = NPC.velocity.Length();
-                    float spd = Main.rand.NextFloat(vel * 1.25f, vel * 1.6f);
-                    if (!Main.dedServ)
+                    float spd = Main.rand.NextFloat(vel * 1.25f, vel * 1.3f);
+                    if (!Main.dedServ && i != 5)
                         Gore.NewGore(NPC.GetSource_FromThis(), pos, -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2) * spd, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
                 }
 
@@ -437,9 +437,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             NPC.hide = false;
             NPC.alpha = 0;
-            NPC.rotation = 0;
+            //NPC.rotation = 0;
             NPC.direction = -1;
-            //NPC.rotation = 30;
+            //NPC.velocity *= 0;
             //Phase = 2;
 
             NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation(); //- MathHelper.Pi;
@@ -764,7 +764,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Vector2 propellerPos = NPC.Center - NPC.rotation.ToRotationVector2() * (NPC.width * 0.25f);
                 if (!Main.dedServ)
                 {
-                    Gore g = Gore.NewGorePerfect(NPC.GetSource_FromThis(), propellerPos, -NPC.rotation.ToRotationVector2() * 4, ModContent.Find<ModGore>(Mod.Name, $"BaronGorePropeller").Type);
+                    Gore g = Gore.NewGorePerfect(NPC.GetSource_FromThis(), propellerPos, -NPC.rotation.ToRotationVector2() * 4, ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore5").Type);
                     g.light = 1f;
                 }
 

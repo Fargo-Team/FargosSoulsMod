@@ -24,9 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private static Asset<Texture2D> BaronWings;
         private static Asset<Texture2D> BaronWingsBack;
 
-        // Tuples are used to store Max Frames for parts of Baron's body.
-        // Frame X uses Item 1 and Frame Y uses Item 2 here.
-
         #region Head Variables
         private Rectangle HeadFrame;
         private int HeadFrameX;

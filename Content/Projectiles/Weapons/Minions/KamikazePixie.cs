@@ -66,16 +66,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
 
             Player player = Main.player[Projectile.owner];
-
-            if (player.dead) player.FargoSouls().PixieMinion = false;
-            if (player.FargoSouls().PixieMinion) Projectile.timeLeft = 2;
-
-            if (player.whoAmI == Main.myPlayer && (!player.active || player.dead || player.ghost))
-            {
-                Projectile.Kill();
-                return;
-            }
-
             if (Projectile.ai[1] == 0)
             {
                 Projectile.ai[0] = -1;
@@ -165,6 +155,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     FlyToward(player.Top + new Vector2(0, -48));
                 }
                 #endregion
+            }
+
+            if (player.dead) player.FargoSouls().PixieMinion = false;
+            if (player.FargoSouls().PixieMinion) Projectile.timeLeft = 2;
+
+            if (player.whoAmI == Main.myPlayer && (!player.active || player.dead || player.ghost))
+            {
+                Projectile.Kill();
+                return;
             }
 
             if (++Projectile.frameCounter >= 4)

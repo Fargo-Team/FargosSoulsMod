@@ -369,7 +369,20 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
 
         public override void FindFrame(int frameHeight)
-        {
+        {   
+            // Body Animation.
+            if (Phase == 2)
+            {
+                NPC.frameCounter++;
+                if (NPC.frameCounter >= 5)
+                {
+                    NPC.frameCounter = 0;
+                    NPC.frame.Y += frameHeight;
+                    if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[Type])
+                        NPC.frame.Y = frameHeight * (Main.npcFrameCount[Type] - 1);
+                }
+            }
+
             #region Thruster Animation
             switch (ThrusterFrameType)
             {

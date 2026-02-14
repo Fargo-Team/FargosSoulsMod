@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override void SetDefaults()
         {
-            Item.damage = 12;
+            Item.damage = 17;
             Item.DamageType = DamageClass.Melee;
             Item.width = 36;
             Item.height = 36;

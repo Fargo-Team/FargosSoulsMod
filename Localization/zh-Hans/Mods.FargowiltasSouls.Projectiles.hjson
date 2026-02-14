@@ -632,7 +632,7 @@ PrismaRegaliaStar.DisplayName: 追踪之星
 CrystallineCongregationProj.DisplayName: 水晶球
 EnchantedLifebladeProjectile.DisplayName: 附魔蕴生之剑
 LightslingerBomb.DisplayName: 光之炸弹
-LightslingerBombshot.DisplayName: 曙光子弹
+// ExpixiveShot.DisplayName: Light Wave
 LightslingerShot.DisplayName: 曙光子弹
 SpiritArrow.DisplayName: 心灵之箭
 SpiritArrowFlame.DisplayName: 心灵焰火
@@ -960,3 +960,4 @@ EmpressRitual.DisplayName: 女皇结界
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
+// CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held

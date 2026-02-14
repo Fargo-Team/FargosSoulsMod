@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
 
-    public class LightslingerBombshot : ModProjectile
+    public class ExpixiveShot : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeProjSmall");
         public override void SetStaticDefaults()

@@ -84,8 +84,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             {
                 if (player.channel) //holding
                 {
-                    Timer += player.FargoSouls().AttackSpeed;
-                    if (Timer >= player.HeldItem.useTime) //preferred over itemanimationmax to account for dynamic changes in attack speed via timers
+                    Timer++;
+                    if (Timer >= player.itemAnimationMax)
                     {
                         if (AcornCannon.Charge <= 0 && player.whoAmI == Main.myPlayer)
                         {
@@ -123,14 +123,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                                     Shoot(true, player);
                             }
                             else Shoot(true, player);
-                            Timer = -player.HeldItem.useTime * 2;
+                            Timer = -player.itemAnimationMax * 2;
                         }
-                        else Timer -= player.HeldItem.useTime;
+                        else Timer -= player.itemAnimationMax;
                     }
-                        Timer += player.FargoSouls().AttackSpeed;
-                        endlag = true;
-                        if (Timer >= 0)
-                            Projectile.Kill();
+                    Timer++;
+                    endlag = true;
+                    if (Timer >= 0)
+                        Projectile.Kill();
                 }
 
                 if (RotationTimer > 0)
@@ -183,12 +183,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon with { Volume = 0.6f }, Projectile.Center);
                 RotationTimer = 5;
             }
+
+            //reset itemanimaitionmax to help account for dynamic changes in attack speed
+            player.ApplyItemAnimation(player.HeldItem); 
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
             Player player = Main.player[Projectile.owner];
-            if (player.Alive())
+            if (player != null && player.Alive())
             {
                 Texture2D texture = TextureAssets.Projectile[Type].Value;
                 Vector2 drawPos = Projectile.Center - Main.screenPosition + Vector2.UnitY * player.gfxOffY;

@@ -632,7 +632,7 @@ PrismaRegaliaStar.DisplayName: Star
 CrystallineCongregationProj.DisplayName: Crystal Ball
 EnchantedLifebladeProjectile.DisplayName: Enchanted Lifeblade
 LightslingerBomb.DisplayName: Light Bomb
-LightslingerBombshot.DisplayName: Light Shot
+ExpixiveShot.DisplayName: Light Wave
 LightslingerShot.DisplayName: Light Shot
 SpiritArrow.DisplayName: Spirit Arrow
 SpiritArrowFlame.DisplayName: Spirit Flame
@@ -960,3 +960,4 @@ BorealSnowball.DisplayName: Boreal Snowball
 SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
 QueenSlimeFlash.DisplayName: Queen Slime Flash
+CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held

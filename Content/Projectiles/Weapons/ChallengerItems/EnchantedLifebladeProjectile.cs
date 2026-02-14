@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -44,18 +45,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         const int ProjSpriteHeight = 74;
         public override void AI()
         {
-
-
             const int SpinTime = 15 + 1;
             const int ChargeTime = 15;
             const int ChargeSpeed = 30;
 
-            if (Projectile.frameCounter > 4)
+            if (Projectile.frameCounter++ >= 4)
             {
-                Projectile.frame %= Main.projFrames[Type];
                 Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
             }
-            Projectile.frameCounter++;
 
             //for a duration, stays in place and spins around
             //after timer, dash towards mouse and then reset timer and spin again
@@ -65,25 +63,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             if (Main.myPlayer == Projectile.owner)
             {
-                if (Projectile.ai[1] < 5) //number of charges        //if (player.channel && !player.noItems && !player.CCed) for if only one sword
+                if (Projectile.ai[1] < 5) //number of charges
                 {
-
-                    //if (player.inventory[player.selectedItem].shoot == Projectile.type)
-                    //{
                     if (Projectile.ai[0] == 0)
                     {
-                        //Position = vector * Math.Min((Main.MouseWorld - player.Center).Length(), 450); move dependent on player variant
-                        //Projectile.position = player.Center + (vector * Math.Min((Main.MouseWorld - player.Center).Length(), 450)); //move independently variant
-                        //for (int i = 0; i < 30; i++)
-                        //{
-                        //    int index3 = Dust.NewDust(Projectile.Center - new Vector2(ProjSpriteWidth / 2, ProjSpriteWidth / 2), ProjSpriteWidth, ProjSpriteWidth, DustID.PurpleCrystalShard,
-                        //        Projectile.velocity.X, Projectile.velocity.Y, 100, default, 1f);
-                        //    Main.dust[index3].noGravity = true;
-                        //}
-
-                        //SoundEngine.PlaySound(SoundID.Item9, Projectile.Center);
-                        //Projectile.friendly = false;
-
                         Projectile.ai[0] = SpinTime;
                     }
                     if (Projectile.ai[0] == SpinTime)
@@ -94,54 +77,42 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         if (AimDir.HasNaNs())
                             AimDir = Vector2.UnitX * player.direction;
                         AimDir = AimDir.RotatedByRandom(MathHelper.ToRadians(10));
-                        SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash, player.Center + Position);
+                        SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash with { MaxInstances = 4 }, player.Center + Position);
                     }
                     if (Projectile.ai[0] >= SpinTime)
                     {
-                        //Position = Position + (AimDir * ChargeSpeed); move dependent on player variant
                         Projectile.velocity = AimDir * ChargeSpeed; //move independently variant
                         Projectile.friendly = true;
+
+                        new SparkParticle(Projectile.Center, -Projectile.velocity * 0.01f, Color.DeepPink, 1, 10, true, Color.Pink).Spawn();
                     }
                     if (Projectile.ai[0] == SpinTime + ChargeTime)
                     {
                         if (Projectile.ai[1] != 4)
                             Projectile.velocity = Vector2.Zero; //move independently
-                        for (int i = 0; i < 30; i++)
-                        {
-                            int index4 = Dust.NewDust(Projectile.Center - new Vector2(ProjSpriteWidth / 2, ProjSpriteWidth / 2), ProjSpriteWidth, ProjSpriteWidth, DustID.PurpleCrystalShard,
-                                Projectile.velocity.X, Projectile.velocity.Y, 100, default, 1f);
-                            Main.dust[index4].noGravity = true;
-                        }
                         Projectile.ai[0] = 1;
                         Projectile.ai[1]++; //number of charges
                     }
-
-                    //dust marker at aim position so you know the max range
-                    //int index2 = Dust.NewDust(player.Center + vector * Math.Min((Main.MouseWorld - player.Center).Length(), 450), 0, 0, DustID.PurpleCrystalShard,
-                    //    0, 0, 100, default, 1f);
-                    //Main.dust[index2].noGravity = true;
-                    //Main.dust[index2].velocity.X *= 0f;
-                    //Main.dust[index2].velocity.Y *= 0f;
-                    //}
-
-
                 }
                 else //if no longer holding, die
                 {
-                    SoundEngine.PlaySound(SoundID.NPCDeath3, Projectile.Center);
-
+                    for (int i = 0; i < 10; i++)
+                    {
+                        Dust d = Dust.NewDustDirect(Projectile.Center - new Vector2(ProjSpriteWidth / 2, ProjSpriteWidth / 2), ProjSpriteWidth, ProjSpriteWidth, DustID.CrystalPulse2, Scale: 1.4f);
+                        d.velocity = Main.rand.NextVector2CircularEdge(4, 4) + (Projectile.velocity / 10);
+                        d.fadeIn = 0.5f;
+                        d.noGravity = true;
+                    }
                     Projectile.Kill();
                 }
             }
-            //Projectile.velocity = Position + new Vector2(-Projectile.width / 2, -Projectile.height / 2); move dependent on player variant
-            //Projectile.position = player.Center; move dependent on player variant
             DrawOffsetX = -(ProjSpriteWidth - Projectile.width);
 
 
             //rotation
             if (Projectile.ai[0] < SpinTime)
             {
-                Projectile.rotation += MathHelper.ToRadians(360 / 10);
+                Projectile.rotation += MathHelper.ToRadians(360 / 15) * Projectile.direction;
             }
             if (Projectile.ai[0] == SpinTime)
             {
@@ -149,10 +120,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
 
             player.ChangeDir(Aim.X < 0 ? -1 : 1);
-            //player.heldProj = Projectile.whoAmI; for if only one sword
-            //player.itemTime = 20; for if only one sword
-            //player.itemAnimation = 20; for if only one sword
-            //player.itemRotation = (float)Math.Atan2((double)(Projectile.velocity.Y * (float)Projectile.direction), (double)(Projectile.velocity.X * (float)Projectile.direction));
 
             Tile tile = Framing.GetTileSafely(Projectile.Center);
             if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
@@ -160,7 +127,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             Projectile.ai[0]++;
 
+        }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (hit.Damage > 2)
+            {
+                for (int j = -1; j <= 1; j += 2)
+                {
+                    for (int i = 0; i <= 4; i++)
+                    {
+                        new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(8, 8), Color.DeepPink, 0.25f, 45, true).Spawn();
+                    }
+                }
+            }
         }
 
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;

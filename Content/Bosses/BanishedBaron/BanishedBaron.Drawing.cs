@@ -18,11 +18,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     public partial class BanishedBaron : ModNPC
     {
         private static Asset<Texture2D> BaronHead;
+        private static Asset<Texture2D> BaronHead_Glow;
+        private static Asset<Texture2D> BaronHead_Glow2;
         private static Asset<Texture2D> BaronEngine;
+        private static Asset<Texture2D> BaronEngine_Glow;
         private static Asset<Texture2D> Willbur;
         private static Asset<Texture2D> BaronThruster;
+        private static Asset<Texture2D> BaronThruster_Glow;
         private static Asset<Texture2D> BaronWings;
+        private static Asset<Texture2D> BaronWings_Glow;
         private static Asset<Texture2D> BaronWingsBack;
+        private static Asset<Texture2D> BaronWingsBack_Glow;
 
         #region Head Variables
         private Rectangle HeadFrame;
@@ -31,13 +37,40 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int HeadFrameType;
         private int HeadFrameCounter;
         private const int HeadFrameMax = 10;
+
+        public enum HeadAnimationID
+        {
+            Still = 0,
+            LaserPrep = 1,
+            LaserLoop = 2,
+
+            Nuke = 3,
+            Mines = 4,
+            ClosingMouth = 5,
+            Roar = 6,
+            Inactive = 7
+        }
         #endregion
 
         #region Engine Variables
         private Rectangle EngineFrame;
+        private int EngineFrameX;
+        private int EngineFrameY;
         private int EngineFrameType;
         private int EngineFrameCounter;
         private const int EngineFrameMax = 7;
+
+        public enum EngineAnimationID
+        {
+            Still = 0,
+            MissingPlate = 1,
+            PhaseTransition = 2,
+            ThrusterLoop = 3,
+            FastThrusterLoop = 4,
+            InactiveThrusters = 5,
+            DownThrusters = 6,
+            UpThrusters = 7
+        }
         #endregion
 
         #region Thruster Variables
@@ -48,11 +81,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int ThrusterFrameCounter;
         private const int ThrustersFrameMax = 5;
 
-        public class ThrusterAnimationID
+        public enum ThrusterAnimationID
         {
-            public const int Still = 0;
-            public const int Spinning = 1;
-            public const int FastSpinning = 2;
+            Still = 0,
+            Spinning = 1,
+            FastSpinning = 2,
+
+            PhaseTransition = 3,
+            InactiveThruster = 4,
+            ThrusterLoop = 5,
+            FastThrusterLoop = 6,
+
+            DownThrusterTransition = 7,
+            DownThrusterLoop = 8,
         }
         #endregion
 
@@ -64,22 +105,24 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int WingFrameCounter;
         private const int WingFrameMax = 14;
 
-        public class WingAnimationID
+        public enum WingAnimationID
         {
-            public const int Still = 0;
-            public const int Spinning = 1;
-            public const int FastSpinning = 2;
+            Still = 0,
+            Spinning = 1,
+            FastSpinning = 2,
 
-            public const int StillUp = 3;
-            public const int SpinningUp = 4;
-            public const int FastSpinningUp = 5;
+            StillUp = 3,
+            SpinningUp = 4,
+            FastSpinningUp = 5,
 
-            public const int StillDown = 6;
-            public const int SpinningDown = 7;
-            public const int FastSpinningDown = 8;
+            StillDown = 6,
+            SpinningDown = 7,
+            FastSpinningDown = 8,
 
-            public const int PhaseTransition = 9;
-            public const int Thruster = 10;
+            PhaseTransition = 9,
+            InactiveThruster = 10,
+            ThrusterLoop = 11,
+            FastThrusterLoop = 12
         }
         #endregion
 
@@ -100,16 +143,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int WillburFrameCounter;
         private const int WillburFrameMax = 9;
 
-        public class WillburAnimationID
+        public enum WillburAnimationID
         {
-            public const int Fin = 0;
-            public const int PhaseTransition = 1;
-            public const int Idle = 2;
-            public const int Angry = 3;
-            public const int Worried = 4;
-            public const int Happy = 5;
-            public const int LookBackAndForth = 6;
-            public const int Stare = 7;
+            Fin = 0,
+            PhaseTransition = 1,
+            Idle = 2,
+            Angry = 3,
+            Worried = 4,
+            Happy = 5,
+            LookBackAndForth = 6,
+            Stare = 7
         }
         #endregion
 
@@ -143,7 +186,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 oldGlow.Draw(spriteBatch);
             }*/
 
+            // ORIGINAL
             Vector2 engineOffset = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
+
+            // FOR TESTING
+            //Vector2 engineOffset = -(new Vector2(180, 0) * NPC.direction) - new Vector2(0, 23);
 
             ThrusterFrame = new(78 * ThrusterFrameX, 70 * ThrusterFrameY, 78, 70);
             Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
@@ -160,7 +207,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            EngineFrame = new(0, 0, 128, 108);
+            
+            spriteBatch.Draw(
+                texture: BaronThruster_Glow.Value,
+                position: bodyPos + thrusterOffset.RotatedBy(rot),
+                sourceRectangle: ThrusterFrame,
+                color: ThrusterFrameType == (int)ThrusterAnimationID.Spinning? Color.White * 0.5f : Color.White,
+                rotation: rot,
+                origin: ThrusterFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            EngineFrame = new(128 * EngineFrameX, 108 * EngineFrameY, 128, 108);
 
             //Engine
             spriteBatch.Draw(
@@ -168,6 +227,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 position: bodyPos + engineOffset.RotatedBy(rot),
                 sourceRectangle: EngineFrame,
                 color: color,
+                rotation: rot,
+                origin: EngineFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            spriteBatch.Draw(
+                texture: BaronEngine_Glow.Value,
+                position: bodyPos + engineOffset.RotatedBy(rot),
+                sourceRectangle: EngineFrame,
+                color: Color.White,
                 rotation: rot,
                 origin: EngineFrame.Size() / 2,
                 scale: NPC.scale,
@@ -195,6 +265,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 position: bodyPos + backWingOffset.RotatedBy(rot),
                 sourceRectangle: BackWingFrame,
                 color: color,
+                rotation: rot,
+                origin: BackWingFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            float WingGlowMaskOpacity = 1;
+            if (WingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
+                WingGlowMaskOpacity = 0.5f;
+            if (BackWingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
+                WingGlowMaskOpacity = 0.5f;
+
+            spriteBatch.Draw(
+                texture: BaronWingsBack_Glow.Value,
+                position: bodyPos + backWingOffset.RotatedBy(rot),
+                sourceRectangle: BackWingFrame,
+                color: Color.White * WingGlowMaskOpacity,
                 rotation: rot,
                 origin: BackWingFrame.Size() / 2,
                 scale: NPC.scale,
@@ -230,9 +317,20 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
-             
-            HeadFrame = new(0, 0, 68, 112);
-            Vector2 headOffset = (new Vector2(27, 0) * NPC.direction) - new Vector2(0, -7);
+
+            spriteBatch.Draw(
+                texture: BaronWings_Glow.Value,
+                position: bodyPos + wingOffset.RotatedBy(rot),
+                sourceRectangle: WingFrame,
+                color: Color.White * WingGlowMaskOpacity,
+                rotation: rot,
+                origin: WingFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            HeadFrame = new(92 * HeadFrameX, 112 * HeadFrameY, 92, 112);
+            Vector2 headOffset = (new Vector2(15, 0) * NPC.direction) - new Vector2(0, -7);
 
             //Head
             spriteBatch.Draw(
@@ -240,6 +338,28 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 position: bodyPos + headOffset.RotatedBy(rot),
                 sourceRectangle: HeadFrame,
                 color: color,
+                rotation: rot,
+                origin: HeadFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            spriteBatch.Draw(
+                texture: BaronHead_Glow.Value,
+                position: bodyPos + headOffset.RotatedBy(rot),
+                sourceRectangle: HeadFrame,
+                color: Color.White,
+                rotation: rot,
+                origin: HeadFrame.Size() / 2,
+                scale: NPC.scale,
+                effects: flip,
+                layerDepth: 0f);
+
+            spriteBatch.Draw(
+                texture: BaronHead_Glow2.Value,
+                position: bodyPos + headOffset.RotatedBy(rot),
+                sourceRectangle: HeadFrame,
+                color: Color.White * 0.3f,
                 rotation: rot,
                 origin: HeadFrame.Size() / 2,
                 scale: NPC.scale,
@@ -253,31 +373,32 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #region Thruster Animation
             switch (ThrusterFrameType)
             {
-                case ThrusterAnimationID.Still:
+                case (int)ThrusterAnimationID.Still:
                     {
                         ThrusterFrameX = ThrusterFrameY = 0;
                         ThrusterFrameCounter = 0;
                     }
                     break;
-                case ThrusterAnimationID.Spinning:
+                case (int)ThrusterAnimationID.Spinning:
                     {
                         ThrusterFrameX = 0;
                         ++ThrusterFrameCounter;
                         if (ThrusterFrameY <= 1)
                             ThrusterFrameY = 1;
-                        if (ThrusterFrameCounter >= 7)
+                        if (ThrusterFrameCounter >= 5)
                         {
                             ThrusterFrameCounter = 0;
-                            if (++ThrusterFrameY >= ThrustersFrameMax - 1)
-                                ThrusterFrameY = 1;
+                            ThrusterFrameY++;
                         }
+                        if (ThrusterFrameY >= ThrustersFrameMax - 1)
+                            ThrusterFrameY = 1;
                     }
                     break;
-                case ThrusterAnimationID.FastSpinning:
+                case (int)ThrusterAnimationID.FastSpinning:
                     {
                         ThrusterFrameX = 1;
                         ++ThrusterFrameCounter;
-                        if (ThrusterFrameCounter >= 7)
+                        if (ThrusterFrameCounter >= 5)
                         {
                             ThrusterFrameCounter = 0;
                             ThrusterFrameY++;
@@ -288,38 +409,123 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                     break;
 
+                case (int)ThrusterAnimationID.PhaseTransition:
+                    {
+                        ThrusterFrameX = 2;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 5)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax)
+                            ThrusterFrameY = ThrustersFrameMax - 1;
+                    }
+                    break;
+
+                case (int)ThrusterAnimationID.InactiveThruster:
+                    {
+                        ThrusterFrameX = 3;
+                        ThrusterFrameY = 0;
+                        ThrusterFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)ThrusterAnimationID.ThrusterLoop:
+                    {
+                        ThrusterFrameX = 3;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 5)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax - 1)
+                            ThrusterFrameY = 1;
+                    }
+                    break;
+
+                case (int)ThrusterAnimationID.FastThrusterLoop:
+                    {
+                        ThrusterFrameX = 4;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 5)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax - 3)
+                            ThrusterFrameY = 0;
+                    }
+                    break;
+
+                case (int)ThrusterAnimationID.DownThrusterTransition:
+                    {
+                       
+                        if (ThrusterFrameX != 5)
+                        {
+                            ThrusterFrameX = 5;
+                            ThrusterFrameY = 0;
+                        }
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 5)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax - 3)
+                            ThrusterFrameY = ThrustersFrameMax - 4;
+                    }
+                    break;
+
+                case (int)ThrusterAnimationID.DownThrusterLoop:
+                    {
+                        ThrusterFrameX = 6;
+                        ++ThrusterFrameCounter;
+                        if (ThrusterFrameCounter >= 5)
+                        {
+                            ThrusterFrameCounter = 0;
+                            ThrusterFrameY++;
+                        }
+                        if (ThrusterFrameY >= ThrustersFrameMax - 3)
+                            ThrusterFrameY = 0;
+                    }
+                    break;
+
+
             }
             #endregion
 
             #region Front Wing Animation
             switch (WingFrameType)
             {
-                case WingAnimationID.Still:
+                case (int)WingAnimationID.Still:
                     {
                         WingFrameX = WingFrameY = 0;
                         WingFrameCounter = 0;
                     }
                     break;
-                case WingAnimationID.Spinning:
+                case (int)WingAnimationID.Spinning:
                     {
                         WingFrameX = 0;
                         ++WingFrameCounter;
                         if (WingFrameY <= 1)
                             WingFrameY = 2;
-                        if (WingFrameCounter >= 7)
+                        if (WingFrameCounter >= 5)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax - 10)
-                                WingFrameY = 2;
+                            WingFrameY++;
                         }
+                        if (WingFrameY >= WingFrameMax - 10)
+                            WingFrameY = 1;
 
                     }
                     break;
-                case WingAnimationID.FastSpinning:
+                case (int)WingAnimationID.FastSpinning:
                     {
                         WingFrameX = 1;
                         ++WingFrameCounter;
-                        if (WingFrameCounter >= 7)
+                        if (WingFrameCounter >= 5)
                         {
                             WingFrameCounter = 0;
                             WingFrameY++;
@@ -329,7 +535,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                     break;
 
-                case WingAnimationID.StillUp:
+                case (int)WingAnimationID.StillUp:
                     {
 
                         WingFrameX = 2;
@@ -339,27 +545,27 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                     break;
 
-                case WingAnimationID.SpinningUp:
+                case (int)WingAnimationID.SpinningUp:
                     {
                         WingFrameX = 2;
                         ++WingFrameCounter;
                         if (WingFrameY <= 1)
                             WingFrameY = 2;
-                        if (WingFrameCounter >= 7)
+                        if (WingFrameCounter >= 5)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax - 10)
-                                WingFrameY = 2;
+                            WingFrameY++;
                         }
-                        //Main.NewText(WingFrameY);
+                        if (WingFrameY >= WingFrameMax - 10)
+                            WingFrameY = 1;
 
                     }
                     break;
-                case WingAnimationID.FastSpinningUp:
+                case (int)WingAnimationID.FastSpinningUp:
                     {
                         WingFrameX = 3;
                         ++WingFrameCounter;
-                        if (WingFrameCounter >= 7)
+                        if (WingFrameCounter >= 5)
                         {
                             WingFrameCounter = 0;
                             WingFrameY++;
@@ -369,7 +575,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                     break;
 
-                case WingAnimationID.StillDown:
+                case (int)WingAnimationID.StillDown:
                     {
 
                         WingFrameX = 4;
@@ -379,32 +585,93 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                     break;
 
-                case WingAnimationID.SpinningDown:
+                case (int)WingAnimationID.SpinningDown:
                     {
                         WingFrameX = 4;
                         ++WingFrameCounter;
                         if (WingFrameY <= 1)
                             WingFrameY = 2;
-                        if (WingFrameCounter >= 7)
+                        if (WingFrameCounter >= 5)
                         {
                             WingFrameCounter = 0;
-                            if (++WingFrameY >= WingFrameMax - 10)
-                                WingFrameY = 2;
+                            WingFrameY++;
                         }
-                        //Main.NewText(WingFrameY);
+                        if (WingFrameY >= WingFrameMax - 10)
+                            WingFrameY = 1;
 
                     }
                     break;
-                case WingAnimationID.FastSpinningDown:
+                case (int)WingAnimationID.FastSpinningDown:
                     {
                         WingFrameX = 5;
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 5)
+                        {
+                            WingFrameCounter = 0;
+                            WingFrameY++;
+                        }
+                        if (WingFrameY >= WingFrameMax - 12)
+                            WingFrameY = 0;
+                    }
+                    break;
+
+                case (int)WingAnimationID.PhaseTransition:
+                    {                           
+                        if (WingFrameX != 6 && WingFrameX != 7)
+                        {
+                            WingFrameX = 6;
+                            WingFrameY = 0;
+                        }
+
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 5)
+                        {
+                            WingFrameCounter = 0;
+                            ++WingFrameY;
+                            if (WingFrameY >= WingFrameMax && WingFrameX == 6)
+                            {
+                                WingFrameY = 0;
+                                WingFrameX = 7;
+                            }
+                            if (WingFrameY >= WingFrameMax - 12 && WingFrameX == 7)
+                                WingFrameY = WingFrameMax - 13;
+                        }
+                    }
+                    break;
+
+                case (int)WingAnimationID.InactiveThruster:
+                    {
+                        WingFrameX = 7;
+                        WingFrameY = 1;
+                        WingFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)WingAnimationID.ThrusterLoop:
+                    {
+                        WingFrameX = 7;
+                        if (WingFrameY <= 1)
+                            WingFrameY = 2;
                         ++WingFrameCounter;
                         if (WingFrameCounter >= 7)
                         {
                             WingFrameCounter = 0;
                             WingFrameY++;
                         }
-                        if (WingFrameY >= WingFrameMax - 12)
+                        if (WingFrameY >= WingFrameMax - 9)
+                            WingFrameY = 2;
+                    }
+                    break;
+                case (int)WingAnimationID.FastThrusterLoop:
+                    {
+                        WingFrameX = 8;
+                        ++WingFrameCounter;
+                        if (WingFrameCounter >= 5)
+                        {
+                            WingFrameCounter = 0;
+                            WingFrameY++;
+                        }
+                        if (WingFrameY >= WingFrameMax - 12) 
                             WingFrameY = 0;
                     }
                     break;
@@ -414,113 +681,179 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #region Back Wing Animation
             switch (BackWingFrameType)
             {
-                case WingAnimationID.Still:
+                case (int)WingAnimationID.Still:
                     {
                         BackWingFrameX = BackWingFrameY = 0;
                         BackWingFrameCounter = 0;
                     }
                     break;
-                case WingAnimationID.Spinning:
+                case (int)WingAnimationID.Spinning:
                     {
                         BackWingFrameX = 0;
                         ++BackWingFrameCounter;
                         if (BackWingFrameY <= 1)
                             BackWingFrameY = 1;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax - 3)
-                                BackWingFrameY = 1;
+                            BackWingFrameY++;
+
                         }
+                        if (BackWingFrameY >= BackWingFrameMax - 3)
+                            BackWingFrameY = 1;
                     }
                     break;
-                case WingAnimationID.FastSpinning:
+                case (int)WingAnimationID.FastSpinning:
                     {
                         BackWingFrameX = 1;
                         ++BackWingFrameCounter;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
-                        {
                             BackWingFrameY = 0;
-                        }
+                        
                     }
                     break;
 
-                case WingAnimationID.StillUp:
+                case (int)WingAnimationID.StillUp:
                     {
                         BackWingFrameX = 2;
                         BackWingFrameY = 0;
                         BackWingFrameCounter = 0;
                     }
                     break;
-                case WingAnimationID.SpinningUp:
+                case (int)WingAnimationID.SpinningUp:
                     {
                         BackWingFrameX = 2;
                         ++BackWingFrameCounter;
                         if (BackWingFrameY <= 1)
                             BackWingFrameY = 1;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax - 3)
-                                BackWingFrameY = 1;
+                            BackWingFrameY++;
                         }
+                        if (BackWingFrameY >= BackWingFrameMax - 3)
+                            BackWingFrameY = 1;
                     }
                     break;
-                case WingAnimationID.FastSpinningUp:
+                case (int)WingAnimationID.FastSpinningUp:
                     {
                         BackWingFrameX = 3;
                         ++BackWingFrameCounter;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
-                        {
                             BackWingFrameY = 0;
-                        }
+                        
                     }
                     break;
 
-                case WingAnimationID.StillDown:
+                case (int)WingAnimationID.StillDown:
                     {
                         BackWingFrameX = 4;
                         BackWingFrameY = 0;
                         BackWingFrameCounter = 0;
                     }
                     break;
-                case WingAnimationID.SpinningDown:
+                case (int)WingAnimationID.SpinningDown:
                     {
                         BackWingFrameX = 4;
                         ++BackWingFrameCounter;
                         if (BackWingFrameY <= 1)
                             BackWingFrameY = 1;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
-                            if (++BackWingFrameY >= BackWingFrameMax - 3)
-                                BackWingFrameY = 1;
+                            BackWingFrameY++;
                         }
+                        if (BackWingFrameY >= BackWingFrameMax - 3)
+                            BackWingFrameY = 1;
                     }
                     break;
-                case WingAnimationID.FastSpinningDown:
+                case (int)WingAnimationID.FastSpinningDown:
                     {
                         BackWingFrameX = 5;
                         ++BackWingFrameCounter;
-                        if (BackWingFrameCounter >= 7)
+                        if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
                             BackWingFrameY++;
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
+                            BackWingFrameY = 0;
+                        
+                    }
+                    break;
+
+                case (int)WingAnimationID.PhaseTransition:
+                    {
+                        if (BackWingFrameX != 6 && BackWingFrameX != 7)
                         {
+                            BackWingFrameX = 6;
                             BackWingFrameY = 0;
                         }
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 5)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;
+                            if (BackWingFrameY >= BackWingFrameMax && BackWingFrameX == 6)
+                            {
+                                BackWingFrameX = 7;
+                                BackWingFrameY = 0;                            
+                            }
+
+                            if (BackWingFrameY >= BackWingFrameMax - 5 && BackWingFrameX == 7)
+                                BackWingFrameY = BackWingFrameMax - 6;
+
+                        }
+                    }
+                    break;
+
+                case (int)WingAnimationID.InactiveThruster:
+                    {
+                        BackWingFrameX = 7;
+                        BackWingFrameY = 1;
+                        BackWingFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)WingAnimationID.ThrusterLoop:
+                    {
+                        if (BackWingFrameX != 7)
+                        {
+                            BackWingFrameX = 7;
+                            BackWingFrameY = 2;
+                        }
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 5)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;
+                        }
+                        if (BackWingFrameY >= BackWingFrameMax - 2)
+                            BackWingFrameY = BackWingFrameMax - 5;
+                    }
+                    break;
+
+                case (int)WingAnimationID.FastThrusterLoop:
+                    {
+                        BackWingFrameX = 8;
+                        ++BackWingFrameCounter;
+                        if (BackWingFrameCounter >= 5)
+                        {
+                            BackWingFrameCounter = 0;
+                            BackWingFrameY++;   
+                        }
+                        if (BackWingFrameY >= BackWingFrameMax - 5)
+                            BackWingFrameY = 0;
                     }
                     break;
             }
@@ -529,101 +862,336 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #region Willbur Animation
             switch (WillburFrameType)
             {
-                case WillburAnimationID.Fin:
+                case (int)WillburAnimationID.Fin:
                     {
                         WillburFrameX = WillburFrameY = 0;
                         WillburFrameCounter = 0;
                     }
                     break;
-                case WillburAnimationID.PhaseTransition:
+                case (int)WillburAnimationID.PhaseTransition:
                     {
                         WillburFrameX = 1;
                         ++WillburFrameCounter;
-                        Main.NewText(WillburFrameY);
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
-                            if (++WillburFrameY >= WillburFrameMax - 4)
-                                WillburFrameY = WillburFrameMax - 4;
+                            WillburFrameY++;
                         }
+                        if (WillburFrameY >= WillburFrameMax - 4)
+                            WillburFrameY = WillburFrameMax - 4;
                     }
                     break;
-                case WillburAnimationID.Idle:
+                case (int)WillburAnimationID.Idle:
                     {
                         WillburFrameX = 2;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
                     }
                     break;
-                case WillburAnimationID.Angry:
+                case (int)WillburAnimationID.Angry:
                     {
                         WillburFrameX = 3;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
                     }
                     break;
-                case WillburAnimationID.Worried:
+                case (int)WillburAnimationID.Worried:
                     {
                         WillburFrameX = 4;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
                     }
                     break;
-                case WillburAnimationID.Happy:
+                case (int)WillburAnimationID.Happy:
                     {
                         WillburFrameX = 5;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax - 6)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
                     }
                     break;
-                case WillburAnimationID.LookBackAndForth:
+                case (int)WillburAnimationID.LookBackAndForth:
                     {
                         WillburFrameX = 6;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax - 3)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
                     }
                     break;
-                case WillburAnimationID.Stare:
+                case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
                         ++WillburFrameCounter;
                         if (WillburFrameY >= WillburFrameMax)
                             WillburFrameY = 0;
-                        if (WillburFrameCounter >= 12)
+                        if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
+                    }
+                    break;
+            }
+            #endregion
+
+            #region Engine Animation
+            switch (EngineFrameType)
+            {
+                case (int)EngineAnimationID.Still:
+                    {
+                        EngineFrameX = EngineFrameY = 0;
+                        EngineFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)EngineAnimationID.MissingPlate:
+                    {
+                        EngineFrameX = 0;
+                        EngineFrameY = 1;
+                        EngineFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)EngineAnimationID.PhaseTransition:
+                    {
+                        if (EngineFrameX == 0)
+                            EngineFrameX = 1;
+                        ++EngineFrameCounter;
+                        if (EngineFrameCounter >= 5)
+                        {
+                            EngineFrameCounter = 0;
+                            ++EngineFrameY;
+
+                            if (EngineFrameY >= EngineFrameMax - 2  && EngineFrameX == 1)
+                            {
+                                EngineFrameY = 0;
+                                EngineFrameX = 2;
+                            }
+
+                            if (EngineFrameY >= EngineFrameMax && EngineFrameX == 2)
+                                EngineFrameY = EngineFrameMax - 1;
+                                
+                        }
+                    }
+                    break;
+
+                case (int)EngineAnimationID.ThrusterLoop:
+                    {
+                        EngineFrameX = 3;
+
+                        ++EngineFrameCounter;
+                        if (EngineFrameCounter >= 5)
+                        {
+                            EngineFrameCounter = 0;
+                            ++EngineFrameY;
+                        }
+                        if (EngineFrameY >= EngineFrameMax - 4)
+                            EngineFrameY = 0;
+                    }
+                    break;
+
+                case (int)EngineAnimationID.FastThrusterLoop:
+                    {
+                        EngineFrameX = 4;
+                        ++EngineFrameCounter;
+                        if (EngineFrameCounter >= 5)
+                        {
+                            EngineFrameCounter = 0;
+                            ++EngineFrameY;
+                        }
+                        if (EngineFrameY >= EngineFrameMax - 5)
+                            EngineFrameY = 0;
+                    }
+                    break;
+
+                case (int)EngineAnimationID.InactiveThrusters:
+                    {
+                        EngineFrameX = 5;
+                        EngineFrameY = 0;
+                        EngineFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)EngineAnimationID.DownThrusters:
+                    {
+                        EngineFrameX = 6;
+                        ++EngineFrameCounter;
+                        if (EngineFrameCounter >= 5)
+                        {
+                            EngineFrameCounter = 0;
+                            ++EngineFrameY;
+                        }
+                        if (EngineFrameY >= EngineFrameMax - 5)
+                            EngineFrameY = 0;
+                    }
+                    break;
+                case (int)EngineAnimationID.UpThrusters:
+                    {
+                        EngineFrameX = 7;
+                        ++EngineFrameCounter;
+                        if (EngineFrameCounter >= 5)
+                        {
+                            EngineFrameCounter = 0;
+                            ++EngineFrameY;
+                        }
+                        if (EngineFrameY >= EngineFrameMax - 5)
+                            EngineFrameY = 0;
+                    }
+                    break;
+            }
+            #endregion
+
+            #region Head Animation
+            switch (HeadFrameType)
+            {
+                case (int)HeadAnimationID.Still:
+                    {
+                        HeadFrameX = HeadFrameY = 0;
+                        HeadFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.LaserPrep:
+                    {
+                        if (HeadFrameX != 1)
+                        {
+                            HeadFrameX = 1;
+                            HeadFrameY = 0;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax - 3)
+                            HeadFrameY = HeadFrameMax - 4;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.LaserLoop:
+                    {
+                        if (HeadFrameX != 2)
+                        {
+                            HeadFrameX = 2;
+                            HeadFrameY = 0;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax - 8)
+                            HeadFrameY = 0;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.Nuke:
+                    {
+                        if (HeadFrameX != 3)
+                        {
+                            HeadFrameX = 3;
+                            HeadFrameY = 0;                      
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax - 3)
+                            HeadFrameY = HeadFrameMax - 4;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.Mines:
+                    {
+                        if (HeadFrameX != 4)
+                        {
+                            HeadFrameX = 4;
+                            HeadFrameY = 0;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax - 7)
+                            HeadFrameY = 0;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.ClosingMouth:
+                    {
+                        if (HeadFrameX != 5)
+                        {
+                            HeadFrameX = 5;
+                            HeadFrameY = 0;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax - 3)
+                            HeadFrameY = HeadFrameMax - 4;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.Roar:
+                    {
+                        if (HeadFrameX != 6)
+                        {
+                            HeadFrameX = 6;
+                            HeadFrameY = 0;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY++;
+                        }
+                        if (HeadFrameY >= HeadFrameMax)
+                            HeadFrameY = HeadFrameMax - 1;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.Inactive:
+                    {
+                        HeadFrameX = 7;
+                        HeadFrameY = 0;
+                        HeadFrameCounter = 0;
                     }
                     break;
             }

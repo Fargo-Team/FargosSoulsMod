@@ -148,11 +148,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (!Main.dedServ)
             {
                 BaronHead = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead", AssetRequestMode.AsyncLoad).Asset;
+                BaronHead_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead_glow", AssetRequestMode.AsyncLoad).Asset;
+                BaronHead_Glow2 = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronHead_glow2", AssetRequestMode.AsyncLoad).Asset;
                 BaronEngine = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines", AssetRequestMode.AsyncLoad).Asset;
+                BaronEngine_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronEngines_glow", AssetRequestMode.AsyncLoad).Asset;
                 BaronThruster = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters", AssetRequestMode.AsyncLoad).Asset;
+                BaronThruster_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronThrusters_glow", AssetRequestMode.AsyncLoad).Asset;
                 Willbur = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWillbur", AssetRequestMode.AsyncLoad).Asset;
                 BaronWings = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings", AssetRequestMode.AsyncLoad).Asset;
+                BaronWings_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWings_glow", AssetRequestMode.AsyncLoad).Asset;
                 BaronWingsBack = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack", AssetRequestMode.AsyncLoad).Asset;
+                BaronWingsBack_Glow = FargoAssets.GetTexture2D("Content/Bosses/BanishedBaron", "BaronWingsBack_glow", AssetRequestMode.AsyncLoad).Asset;
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -441,11 +447,24 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.direction = -1;
             //NPC.velocity *= 0;
             //Phase = 2;
+             
+            WingFrameType = (int)WingAnimationID.Spinning;
+            ThrusterFrameType = (int)ThrusterAnimationID.Spinning;
+            BackWingFrameType = (int)WingAnimationID.Spinning;
+            WillburFrameType = (int)WillburAnimationID.Idle;
+            EngineFrameType = (int)EngineAnimationID.Still;
+            HeadFrameType = (int)HeadAnimationID.Still;
 
-            WingFrameType = WingAnimationID.Still;
-            ThrustersFrameType = ThrusterAnimationID.Still;
-            BackWingFrameType = WingAnimationID.Still;
-            WillburFrameType = WillburAnimationID.Fin;
+            /*
+            if (++NPC.ai[1] >= 90)
+            {
+                NPC.ai[0]++;
+                NPC.ai[1] = 0;
+                if (NPC.ai[0] > (int)HeadAnimationID.Inactive)
+                    NPC.ai[0] = 0;
+            }
+            HeadFrameType = (int)NPC.ai[0];
+            */
 
             //NPC.rotation = NPC.DirectionTo(Main.LocalPlayer.Center).ToRotation(); //- MathHelper.Pi;
             return;

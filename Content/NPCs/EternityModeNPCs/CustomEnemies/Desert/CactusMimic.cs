@@ -100,6 +100,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             Main.instance.DrawCacheNPCsMoonMoon.Add(index);
             base.DrawBehind(index);
         }
+
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height * 3);
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> t = TextureAssets.Npc[Type];

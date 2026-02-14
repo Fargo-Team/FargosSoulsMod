@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
 
-    public class LightslingerBombshot : ModProjectile
+    public class ExpixiveShot : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeProjSmall");
         public override void SetStaticDefaults()
@@ -32,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.penetrate = 1;
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
+            Projectile.alpha = 255;
         }
 
         public override void AI()
@@ -43,6 +44,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Projectile.Kill();
             }
             Projectile.ai[0] += 1f;
+
+            if (Projectile.alpha > 0)
+                Projectile.alpha -= 50;
         }
 
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;

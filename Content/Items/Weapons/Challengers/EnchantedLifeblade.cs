@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.noUseGraphic = true;
             Item.noMelee = true;
             //Item.channel = true;
-
+            Item.UseSound = SoundID.Item1;
             Item.rare = ItemRarityID.LightPurple;
             Item.value = Item.sellPrice(0, 10, 0, 0);
             Item.shoot = ModContent.ProjectileType<EnchantedLifebladeProjectile>();

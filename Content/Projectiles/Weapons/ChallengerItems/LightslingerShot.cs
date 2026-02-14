@@ -1,9 +1,9 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Security.Policy;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -20,41 +20,62 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public override void SetDefaults()
         {
-            Projectile.width = 8;
-            Projectile.height = 8;
-            Projectile.aiStyle = 0;
-            Projectile.hostile = false;
+            Projectile.width = Projectile.height = 8;
             Projectile.friendly = true;
-            AIType = ProjectileID.Bullet;
-            Projectile.penetrate = 1;
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
             Projectile.extraUpdates = 1;
             Projectile.DamageType = DamageClass.Ranged;
+            Projectile.timeLeft = 600;
         }
+
+        public float RotationSpeed = 0.1f;
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (Projectile.ai[1] != 0)
+            {
+                Projectile.tileCollide = false;
+                Projectile.extraUpdates = 0;
+                Projectile.penetrate = 5;
+                Projectile.usesIDStaticNPCImmunity = true;
+                Projectile.idStaticNPCHitCooldown = 3;
+                Projectile.timeLeft = (int)Math.Round(MathHelper.TwoPi / RotationSpeed);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.PinkTorch);
+                    d.velocity = Projectile.velocity;
+                    d.noGravity = true;
+                }
+            }
+            else
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.FireworkFountain_Pink);
+                d.velocity = Projectile.velocity * Main.rand.NextFloat(0.1f, 0.2f);
+            }
+        }
+
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) //line collision
         {
             float collisionPoint = 0f;
             if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center - Projectile.velocity, Projectile.width, ref collisionPoint))
             {
-                /*for (int i = 0; i < 10; i++)
-                {
-                    Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst);
-                }*/
                 return true;
             }
-            return false;
+            return base.Colliding(projHitbox, targetHitbox);
         }
 
         public override void AI()
         {
-            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2f;
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
-            if (Projectile.ai[0] > 600f)
+            if (Projectile.ai[1] != 0) //is from a bomb
             {
-                Projectile.Kill();
+                Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] * 0.1f);
             }
-            Projectile.ai[0] += 1f;
+
+            Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.PinkTorch, Vector2.Zero, 200);
+            d.noGravity = true;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -66,10 +87,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 5; i++)
+            if (Projectile.ai[1] == 0)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
+                for (int i = 0; i < 3; i++)
+                {
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.PinkTorch, Scale: 1.2f);
+                    d.velocity *= 2;
+                    if (!Main.rand.NextBool(3))
+                    {
+                        d.noGravity = true;
+                        d.scale *= 1.7f;
+                    }
+                }
+            }
+            else
+            {
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.PinkTorch, Projectile.velocity / 10, 200, Scale: 2);
+                d.noGravity = true;
             }
         }
 

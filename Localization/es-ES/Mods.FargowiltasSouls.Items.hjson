@@ -26,7 +26,7 @@ AncientHallowEnchant: {
 	/* Tooltip:
 		'''
 		Summons a Terraprisma familiar that follows the direction of your mouse
-		Press Right Click to slash with the sword
+		Press <right> to slash with the sword
 		Slashing enemy projectiles reflects them back at the enemy
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
 		'Have you power enough to wield me?'
@@ -758,7 +758,7 @@ BoxofGizmos: {
 		'''
 		Use to box up accessories with passive effects in your inventory (won't box favorited items)
 		Boxed accessories continue to grant their passive effects
-		Right click to unbox accessories
+		<right> to unbox accessories
 		''' */
 	// Contains: "[c/00FFFF:Contains:]"
 	// Storable: "[i:FargowiltasSouls/BoxofGizmos] [c/AAAAAA:Can be stored in Box of Gizmos]"
@@ -1004,7 +1004,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1026,7 +1026,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects also work passively from inventory or vanity slots (right click to disable in inventory):]
+		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1045,7 +1045,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -1060,7 +1060,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
 		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
-		[c/00FFFF:Following effects are currently disabled in inventory (right click to enable):]
+		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
 		    [i:FargowiltasSouls/WyvernFeather] Stabilizes gravity in space and liquids
 		    [i:FargowiltasSouls/SecurityWallet] Automatically sends money to piggy bank and reduces reforge cost by 50%
@@ -2100,27 +2100,27 @@ StyxLeggings: {
 
 AbomBag: {
 	// DisplayName: Treasure Bag (Abominationn)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 CosmosBag: {
 	// DisplayName: Treasure Bag (Eridanus)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 DeviBag: {
 	// DisplayName: Treasure Bag (Deviantt)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 MutantBag: {
 	// DisplayName: Treasure Bag (Mutant)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 TrojanSquirrelBag: {
 	// DisplayName: Treasure Bag (Trojan Squirrel)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 DeerSinew: {
@@ -2173,7 +2173,7 @@ OrdinaryCarrot: {
 		'''
 		Increases night vision
 		[c/00FFFF:Permanent toggleable effect once consumed:]
-		Right click to increase view range (toggled off by default)
+		<right> to increase view range (toggled off by default)
 		{$CommonItemTooltip.MajorStats}
 		'Plucked from the face of a defeated foe'
 		''' */
@@ -2581,7 +2581,7 @@ SigilOfChampions: {
 		'''
 		Summons the Champions
 		Summons vary depending on time and biome
-		Right click to check for possible summons
+		<right> to check for possible summons
 		Not consumed on use
 		''' */
 
@@ -2656,7 +2656,7 @@ FishStick: {
 	// DisplayName: Fish Stick
 	/* Tooltip:
 		'''
-		Right click to deploy a typhoon
+		<right> to deploy a typhoon
 		The typhoon fires sharks when you attack
 		Sharks ignore 20 points of enemy Defense
 		'The carcass of a defeated foe shoved violently on a stick...'
@@ -2728,7 +2728,7 @@ TwinRangs: {
 	/* Tooltip:
 		'''
 		Left click to throw a Spazmarang that rapidly tears enemies apart
-		Right click to throw a Retirang that fires lasers towards the nearest enemy
+		<right> to throw a Retirang that fires lasers towards the nearest enemy
 		Only 3 Retirangs can exist at any given time
 		'The compressed forms of defeated foes...'
 		''' */
@@ -2740,7 +2740,7 @@ MoonBow: {
 		'''
 		Wooden arrows turn into Luminite bolts
 		Arrows create portals that fire Luminite bolts
-		Hold right click to gather power
+		Hold <right> to gather power
 		Release at the right time to temporarily receive a lunar blessing
 		When blessed, drastically increased attack speed and altered arrow gravity
 		66% chance to save ammo
@@ -2762,7 +2762,7 @@ AcornCannon: {
 	/* Tooltip:
 		'''
 		Uses Acorns for ammo
-		Right Click in inventory to grind an Acorn for ammunition, providing 25 shots each
+		<right> in inventory to grind an Acorn for ammunition, providing 25 shots each
 		Attempting to fire also grinds an Acorn if necessary
 		Releasing after firing 5 shots fires a piercing log, consuming 5 shots
 		''' */
@@ -2795,7 +2795,7 @@ Penetrator: {
 	// DisplayName: The Penetrator
 	/* Tooltip:
 		'''
-		Has different attacks when using left or right click
+		Has different attacks when using <left> or <right>
 		Has different attacks when used while holding up, down, or both
 		'The reward for embracing eternity...'
 		''' */
@@ -2819,8 +2819,8 @@ SparklingLove: {
 	// DisplayName: Sparkling Love
 	/* Tooltip:
 		'''
-		Right click to summon the soul of Deviantt
-		Right click pattern becomes denser with up to 12 empty minion slots
+		<right> to summon the soul of Deviantt
+		<right> pattern becomes denser with up to 12 empty minion slots
 		'The soul-consuming demon axe of love and justice from a defeated foe...'
 		''' */
 }
@@ -2829,7 +2829,7 @@ StyxGazer: {
 	// DisplayName: Styx Gazer
 	/* Tooltip:
 		'''
-		Right click to wield a blade of infernal magic
+		<right> to wield a blade of infernal magic
 		'The blazing scythe wand sword destruction ray of a defeated foe...'
 		''' */
 }
@@ -2924,7 +2924,7 @@ GeminiGlaives: {
 	/* Tooltip:
 		'''
 		Left click to throw 3 Spazmaglaives that rapidly tear enemies apart
-		Right click to throw 3 Retiglaives that rapidly fire lasers at the cursor
+		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
 		Alternating clicks will enhance attacks
 		'The compressed forms of defeated foes...'
 		''' */
@@ -2952,7 +2952,7 @@ HellZone: {
 		Uses bones for ammo
 		80% chance to not consume ammo
 		Left click attack inflicts Soul Burn
-		Right click to fire a skull that marks enemies
+		<right> to fire a skull that marks enemies
 		Marked enemies take 5x damage over time from Soul Burn
 		'The reward for a mighty rematch...'
 		''' */
@@ -3015,8 +3015,8 @@ ForgorGift: {
 		'''
 		[c/ff0000:Debug item]
 		Resets vanilla and Souls mod invasion/boss flags, INCLUDING hardmode (Wall of Flesh downed flag)
-		Right click allows getting a new gift from Deviantt, resets credit/discount card, resets your emode slot, rabies vaccine, sinew dash, etc.
-		Right click on the item in inventory to reset Mutant phase 1 skip
+		<right> allows getting a new gift from Deviantt, resets credit/discount card, resets your emode slot, rabies vaccine, sinew dash, etc.
+		<right> on the item in inventory to reset Mutant phase 1 skip
 		''' */
 	// Message: Flags reset successfully
 }
@@ -3054,8 +3054,8 @@ MasochistReal: {
 	/* Tooltip:
 		'''
 		[c/ff0000:Debug item]
-		Left click: Toggles session ability to play Maso
-		Right click: Toggles world ability to play Maso
+		<left>: Toggles session ability to play Maso
+		<right>: Toggles world ability to play Maso
 		''' */
 	// WorldState: "world is currently maso: "
 	// VarWorld: "world: "
@@ -3168,7 +3168,7 @@ MissDrakovisFishingPole: {
 	// DisplayName: Miss Drakovi's Fishing Pole
 	/* Tooltip:
 		'''
-		Right click to cycle through options of attack
+		<right> to cycle through options of attack
 		Every damage type has one
 		''' */
 }
@@ -3187,7 +3187,7 @@ NanoCore: {
 	/* Tooltip:
 		'''
 		When holding this, 7 nano units will appear and construct weapons
-		Left click to attack and right click to switch weapons
+		Left click to attack and <right> to switch weapons
 		'The science sits in our side.'
 		''' */
 }
@@ -3214,7 +3214,7 @@ AnglerEnchant: {
 
 LifelightBag: {
 	// DisplayName: Treasure Bag (Lifelight)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 LifelightMasterPet: {
@@ -3226,7 +3226,7 @@ LifeRevitalizer: {
 	// DisplayName: Life Revitalizer
 	/* Tooltip:
 		'''
-		Right click tile to set your spawn point
+		<right> tile to set your spawn point
 		No housing required
 		''' */
 }
@@ -3275,8 +3275,8 @@ CrystallineCongregation: {
 	// DisplayName: Crystalline Congregation
 	/* Tooltip:
 		'''
-		Summon up to 30 crystal balls near your mouse cursor that home towards you 
-		 Release the button to send them towards your cursor
+		Summon up to 30 crystals near your mouse cursor that home towards you 
+		Release the button to send them towards your cursor
 		''' */
 }
 
@@ -3295,7 +3295,7 @@ Lightslinger: {
 	/* Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press Right Click to fire a lightbomb
+		After hitting 40 shots, press <right> to fire a lightbomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3311,7 +3311,7 @@ PrismaRegalia: {
 		'''
 		Hold to charge
 		Deals extra damage based on how much the spear is extended on hit
-		Right Click to rapidly stab with the spear
+		<right> to rapidly stab with the spear
 		Reduced size benefit from Tungsten Enchantment
 		'The radiant power of a foe's pure essence...'
 		''' */
@@ -3358,7 +3358,7 @@ DecrepitAirstrikeRemote: {
 
 BanishedBaronBag: {
 	// DisplayName: Treasure Bag (Banished Baron)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 RustedOxygenTank: {
@@ -3366,7 +3366,7 @@ RustedOxygenTank: {
 	/* Tooltip:
 		'''
 		Works while in the inventory
-		Right click to disable
+		<right> to disable
 		You count as wet outside water
 		Grants floaty water movement outside of liquid
 		Increased movement speed while in any liquid
@@ -3418,7 +3418,7 @@ RustedOxygenTankInactive: {
 	/* Tooltip:
 		'''
 		Works while in the inventory
-		Effects are currently inactive, Right click to reactivate
+		Effects are currently inactive, <right> to reactivate
 		You count as wet outside water
 		Grants floaty water movement outside of liquid
 		Increased movement speed while in any liquid
@@ -3430,7 +3430,7 @@ EaterLauncherJr: {
 	// DisplayName: The Blastbiter
 	/* Tooltip:
 		'''
-		Right Click in inventory to load a Rotten Chunk for ammunition
+		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires a chunk of rotted flesh
@@ -3594,7 +3594,7 @@ SpiritLongbow: {
 
 CursedCoffinBag: {
 	// DisplayName: Treasure Bag (Cursed Coffin)
-	// Tooltip: Right Click to open
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 CursedCoffinRelic: {
@@ -3611,8 +3611,8 @@ UmbraRegalia: {
 	// DisplayName: Umbra Regalia
 	/* Tooltip:
 		'''
-		Hold Left Click to charge a spear toss
-		Right Click to rapidly stab with the spear and steal life
+		Hold <left> to charge a spear toss
+		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
 		''' */
@@ -3969,5 +3969,15 @@ BiteSizeBait: {
 		'''
 		Summons Baronet, The Banished One
 		'The great warrior from the great Willbur's bloodline!'
+		''' */
+}
+
+DevianttStarterBag: {
+	// DisplayName: Deviantt's Gift
+	/* Tooltip:
+		'''
+		Contains useful starter gear
+		{$CommonItemTooltip.RightClickToOpen}
+		'How'd I get these things? Magic.'
 		''' */
 }

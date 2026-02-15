@@ -3536,9 +3536,13 @@ GravityTestItem: {
 	// Tooltip: ""
 }
 
-CoffinSummon: {
-	// DisplayName: Urn of Souls
-	// Tooltip: Open in the deep pyramid chamber to awaken the ancient coffin
+CursedArtifact: {
+	// DisplayName: Cursed Artifact
+	/* Tooltip:
+		'''
+		Left click to resummon a dormant Cursed Coffin
+		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		''' */
 }
 
 // Dummy Item
@@ -3586,13 +3590,9 @@ VortexBooster: {
 	// Deactivate: -{0}% crit
 }
 
-CoffinRoominator: {
-	// DisplayName: Coffin Roominator
-	/* Tooltip:
-		'''
-		Spawns a Cursed Coffin room on your cursor
-		Overrides existing Cursed Coffin rooms
-		''' */
+CursedUrn: {
+	// DisplayName: Cursed Urn
+	// Tooltip: Spawns a Vagrant Soul when hit
 }
 
 GildedSceptre: {

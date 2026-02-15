@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Content.Items
                 { ModContent.ItemType<SquirrelCoatofArms>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel] },
                 { ItemID.SlimeCrown, () => NPC.downedSlimeKing },
                 { ItemID.SuspiciousLookingEye, () => NPC.downedBoss1 },
-                { ModContent.ItemType<CoffinSummon>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
+                //{ ModContent.ItemType<CursedArtifact>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
                 { ItemID.WormFood, () => WorldSavingSystem.DownedEater },
                 { ItemID.BloodySpine, () =>WorldSavingSystem.DownedBrain },
                 { ItemID.Abeemination, () => NPC.downedQueenBee },

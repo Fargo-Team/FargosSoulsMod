@@ -136,9 +136,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (!NPC.dontTakeDamage)
             {
                 Point pos = UrnCenter.ToTileCoordinates();
-                if (Main.tile[pos.X, pos.Y].TileType == ModContent.TileType<CursedUrn>())
+                if (Main.tile[pos.X, pos.Y].TileType == ModContent.TileType<CursedUrnTile>())
                 {
-                    WorldGen.KillTile(pos.X, pos.Y);
+                    if (FargoSoulsUtil.HostCheck)
+                        WorldGen.KillTile(pos.X, pos.Y);
                     SoundEngine.PlaySound(SoundID.Shatter, UrnCenter);
                 }
 
@@ -148,8 +149,24 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = (int)States.GoToCoffin;
                 NPC.netUpdate = true;
 
-                if (WorldSavingSystem.VagrantSoulCount < 3)
+                if (WorldSavingSystem.VagrantSoulCount < 4)
                     WorldSavingSystem.VagrantSoulCount += 1;
+
+                string txt = WorldSavingSystem.VagrantSoulCount switch 
+                { 
+                    1 => "1",
+                    2 => "2",
+                    3 => "3",
+                    _ => "" 
+                };
+
+                if (txt != "")
+                {
+                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.VagrantSoul{txt}", new Color(175, 75, 255));
+                }
+
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.WorldData);
             }
 
             return false;
@@ -195,6 +212,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (NPC.Distance(desiredPos) < 24)
                 {
                     NPC.active = false;
+                    SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     return;
                 }
                 return;
@@ -225,8 +243,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Projectiles();
                     break;
                 case States.GoToCoffin:
-                    Vector2 desiredPos = CoffinArena.Center.ToWorldCoordinates();
+                    Vector2 desiredPos;
+                    if (WorldSavingSystem.VagrantSoulCount >= 4)
+                        desiredPos = new Vector2(NPC.Center.X, 0);
+                    else
+                        desiredPos = CoffinArena.Center.ToWorldCoordinates();
                     NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
+                    NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
                     if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)
                     {
                         NPC.active = false;

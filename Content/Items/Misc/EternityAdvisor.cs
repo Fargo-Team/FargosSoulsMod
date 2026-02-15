@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
             else if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin])
             {
-                summonType = ModContent.ItemType<CoffinSummon>();
+                summonType = ModContent.ItemType<CursedArtifact>();
                 build += GetBuildText(
                     Main.rand.Next(new int[] { ItemID.SpectreBoots, ItemID.LightningBoots, ItemID.FrostsparkBoots }),
                     Main.rand.Next(new int[] { ItemID.EoCShield, ModContent.ItemType<JungleEnchant>() })

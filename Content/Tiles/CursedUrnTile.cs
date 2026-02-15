@@ -1,22 +1,26 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Tiles
 {
-    public class CursedUrn : ModTile
+    public class CursedUrnTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", "CursedUrn");
         public override void SetStaticDefaults()
@@ -25,6 +29,8 @@ namespace FargowiltasSouls.Content.Tiles
             Main.tileObsidianKill[Type] = true;
             Main.tileNoAttach[Type] = true;
 
+            Main.tileLighted[Type] = true;
+
             TileID.Sets.PreventsTileRemovalIfOnTopOfIt[Type] = true;
             TileID.Sets.PreventsTileHammeringIfOnTopOfIt[Type] = true;
             TileID.Sets.PreventsTileReplaceIfOnTopOfIt[Type] = true;
@@ -32,7 +38,6 @@ namespace FargowiltasSouls.Content.Tiles
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style2xX);
             TileObjectData.newTile.LavaDeath = false;
-            TileObjectData.newTile.Direction = Terraria.Enums.TileObjectDirection.PlaceLeft;
 
             AnimationFrameHeight = 54;
 
@@ -46,6 +51,17 @@ namespace FargowiltasSouls.Content.Tiles
         {
             if (fail)
                 SpawnSoul(i, j);
+
+            if (!fail)
+            {
+                for (int it = 0; it < 3; it++)
+                {
+                    var metaball = ModContent.GetInstance<CoffinMetaball>();
+                    Vector2 pos = new Vector2(i * 16, j * 16) + Main.rand.NextVector2Square(16, 16);
+                    metaball.CreateParticle(pos, Main.rand.NextVector2Circular(0.8f, 0.8f), 24, extraInfo1: -0.04f);
+                }
+            }
+
             base.KillTile(i, j, ref fail, ref effectOnly, ref noItem);
         }
         public override bool RightClick(int i, int j)
@@ -78,7 +94,7 @@ namespace FargowiltasSouls.Content.Tiles
             if (FargoSoulsGlobalNPC.vagrantSoul > 0 && Main.npc[FargoSoulsGlobalNPC.vagrantSoul].ModNPC is VagrantSoul soul)
             {
                 Point soulPos = soul.UrnCenter.ToTileCoordinates();
-                if (Math.Abs(soulPos.X - i) < 3 || Math.Abs(soulPos.Y - j) < 3)
+                if ((soulPos.X == i || soulPos.X == i - 1) && (soulPos.Y == j || soulPos.Y == j + 1 || soulPos.Y == j - 1))
                     animate = false;
             }
             if (animate)
@@ -101,19 +117,27 @@ namespace FargowiltasSouls.Content.Tiles
             
         }
         public override bool IsTileSpelunkable(int i, int j) => true;
-        public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings) => true;
         public override bool CanExplode(int i, int j) => false;
 
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
-            r = 224f / 255;
-            g = 196f / 255;
-            b = 252f / 255;
+            r = 0.2f;
+            g = 0f;
+            b = 0.3f;
         }
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
-            return [];
+            int potion = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion]);
+            int gem = Main.rand.NextFromCollection([ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond]);
+            int coolItem = Main.rand.NextFromCollection([ItemID.AncientChisel, ItemID.ThunderSpear, ItemID.ThunderStaff, ItemID.SandBoots]);
+
+            return [
+                new Item(potion, Main.rand.Next(5, 9)),
+                new Item(ItemID.LesserHealingPotion, Main.rand.Next(5, 9)),
+                new Item(gem, Main.rand.Next(5, 9)),
+                new Item(coolItem)
+                ];
         }
     }
 }

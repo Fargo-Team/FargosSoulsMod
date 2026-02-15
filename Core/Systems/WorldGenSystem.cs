@@ -72,11 +72,12 @@ namespace FargowiltasSouls.Core.Systems
         }
         public static bool TryPlacingUrns()
         {
+            int urnAmount = 6 + WorldGen.GetWorldSize() * 2; // 6/8/10 for small/medium/large
             int tries = 0;
             int successes = 0;
             do
             {
-                if (successes >= 7)
+                if (successes >= urnAmount)
                     return true;
                 int i = WorldGen.genRand.Next(GenVars.UndergroundDesertLocation.Left, GenVars.UndergroundDesertLocation.Right);
                 
@@ -139,9 +140,9 @@ namespace FargowiltasSouls.Core.Systems
                 }
                 if (good)
                 {
-                    WorldGen.PlaceTile(point.X, point.Y - 1, ModContent.TileType<CursedUrn>(), false, true);
+                    WorldGen.PlaceTile(point.X, point.Y - 1, ModContent.TileType<CursedUrnTile>(), false, true);
                     Tile checkTile = Framing.GetTileSafely(point.X, point.Y - 1);
-                    if (checkTile.TileType == ModContent.TileType<CursedUrn>()) // succeeded!
+                    if (checkTile.TileType == ModContent.TileType<CursedUrnTile>()) // succeeded!
                         successes++;
                 }
                 

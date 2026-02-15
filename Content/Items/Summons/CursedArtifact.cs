@@ -14,14 +14,12 @@ using FargowiltasSouls.Content.Tiles;
 namespace FargowiltasSouls.Content.Items.Summons
 {
 
-    public class CoffinSummon : SoulsItem
+    public class CursedArtifact : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            Item.ResearchUnlockCount = 5;
-
-            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<CoffinRoominator>();
+            Item.ResearchUnlockCount = 1;
         }
 
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
@@ -37,6 +35,8 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.consumable = true;
             Item.maxStack = Item.CommonMaxStack;
             Item.noUseGraphic = false;
+
+            Item.value = Item.sellPrice(0, 0, 50);
         }
 
         public override void AddRecipes()
@@ -51,46 +51,34 @@ namespace FargowiltasSouls.Content.Items.Summons
                 .Register();
         }
 
+        public override bool AltFunctionUse(Player player) => true;
         public override bool CanUseItem(Player player)
         {
+
             return true;
-            if (CoffinArena.Rectangle.Contains(player.Center.ToTileCoordinates()))// && (Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight))
-                return !NPC.AnyNPCs(NPCType<CursedCoffin>());
-            return false;
+        }
+        public override bool ConsumeItem(Player player)
+        {
+            return player.altFunctionUse == 2;
         }
 
         public override bool? UseItem(Player player)
         {
-            if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>())) // no dormant coffin, just summon the boss
+            if (player.altFunctionUse == 2)
+            {
+                Point topCenter = Main.MouseWorld.ToTileCoordinates();
+                CoffinArena.Place(topCenter);
+                CoffinArena.PlaceOpening(topCenter);
+                return true;
+            }
+            if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>())) 
             {
                 Vector2 coffinArenaCenter = CoffinArena.Center.ToWorldCoordinates();
                 SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, coffinArenaCenter);
-                int n = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffin>());
-                if (n.IsWithinBounds(Main.maxNPCs))
-                {
-                    if (Main.npc[n].ModNPC is CursedCoffin coffin)
-                        coffin.LockVector1 = coffinArenaCenter;
-                    Main.npc[n].netUpdate = true;
-                }
+                int n = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
                 return true;
             }
-
-            // else: dormant coffin exists, turn it into boss
-
-            for (int i = 0; i < Main.maxNPCs; i++)
-            {
-                NPC npc = Main.npc[i];
-                if (npc.TypeAlive<CursedCoffinInactive>())
-                {
-                    npc.Transform(ModContent.NPCType<CursedCoffin>());
-                    SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, npc.Center);
-                    if (npc.ModNPC is CursedCoffin coffin)
-                        coffin.LockVector1 = npc.Center + Vector2.UnitY * 16;
-                    npc.velocity.Y = -8f;
-                    npc.netUpdate = true;
-                }
-            }
-            return true;
+            return false;
         }
     }
 }

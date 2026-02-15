@@ -8,6 +8,8 @@ using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Assets.Textures;
+using Terraria.DataStructures;
+using FargowiltasSouls.Content.Tiles;
 
 namespace FargowiltasSouls.Content.Items.Summons
 {
@@ -51,6 +53,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool CanUseItem(Player player)
         {
+            return true;
             if (CoffinArena.Rectangle.Contains(player.Center.ToTileCoordinates()))// && (Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight))
                 return !NPC.AnyNPCs(NPCType<CursedCoffin>());
             return false;

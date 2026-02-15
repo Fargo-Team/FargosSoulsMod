@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 Skeletons skele = owner.GetGlobalNPC<Skeletons>();
                 Vector2 armrot = skele.ArmRotation.ToRotationVector2();
                 armrot.Y *= owner.spriteDirection;
-                int frameNumber = (owner.frame.Y / owner.frame.Height);
+                int frameNumber = owner.frame.Height > 0 ? owner.frame.Y / owner.frame.Height : 0;
                 int offx = -9;
                 if (owner.type == NPCID.SkeletonAstonaut) offx = -6;
                 Vector2 armpos = owner.Center + new Vector2(offx * owner.spriteDirection * owner.scale, -4 * owner.scale + (frameNumber % 5 == 0 ? 2 : 0));

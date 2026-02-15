@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -32,7 +33,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.light = 1;
             Projectile.timeLeft = 60 * 3;
         }
-
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_Parent parent && parent.Entity is NPC npc && npc.ModNPC is VagrantSoul soul)
+            {
+                Projectile.tileCollide = false;
+                Projectile.light = 0;
+            }
+        }
         public override void AI()
         {
             if (Projectile.localAI[0] < 12)
@@ -78,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             */
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
 
             return false;

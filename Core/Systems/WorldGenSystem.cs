@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Tiles;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Generation;
@@ -69,6 +70,86 @@ namespace FargowiltasSouls.Core.Systems
 
             return false;
         }
+        public static bool TryPlacingUrns()
+        {
+            int tries = 0;
+            int successes = 0;
+            do
+            {
+                if (successes >= 7)
+                    return true;
+                int i = WorldGen.genRand.Next(GenVars.UndergroundDesertLocation.Left, GenVars.UndergroundDesertLocation.Right);
+                
+                int j = WorldGen.genRand.Next((int)(Main.worldSurface), (int)(GenVars.UndergroundDesertLocation.Bottom));
+                Point point = new(i, j);
+
+                // drill until we find surface
+                for (int it = 0; it <= 10; it++)
+                {
+                    Tile tile = Framing.GetTileSafely(point.X, point.Y);
+                    Tile tileAbove = Framing.GetTileSafely(point.X, point.Y - 1);
+                    if (tile.HasUnactuatedTile) // in ground
+                    {
+                        if (tileAbove.HasUnactuatedTile)
+                            point.Y -= 1; // go up
+                        else
+                            break; // good
+                    }
+                    else // in air
+                    {
+                        point.Y += 1; // go down
+                    }
+                }
+
+                // check for good conditions
+                bool CheckGroundTile(int x, int y)
+                {
+                    Tile tile = Framing.GetTileSafely(x, y);
+                    if (WorldGen.SolidOrSlopedTile(tile) && (tile.TileType == TileID.Sand || tile.TileType == TileID.HardenedSand || tile.TileType == TileID.Sandstone || tile.TileType == TileID.FossilOre))
+                        return true;
+                    return false;
+                }
+                bool CheckAirTile(int x, int y)
+                {
+                    Tile tile = Framing.GetTileSafely(x, y);
+                    if (!tile.HasTile)
+                        return true;
+                    return false;
+                }
+                bool good = true;
+                for (int xOffset = 0; xOffset <= 1; xOffset++)
+                {
+                    good &= CheckGroundTile(point.X + xOffset, point.Y);
+                    if (good)
+                    {
+                        Tile tileToUnslope = Main.tile[point.X + xOffset, point.Y];
+                        tileToUnslope.Slope = 0;
+                    }
+                        
+                    for (int yOffset = 1; yOffset <= 3; yOffset++)
+                    {
+                        good &= CheckAirTile(point.X + xOffset, point.Y - yOffset);
+                        if (good)
+                            WorldGen.KillTile(point.X + xOffset, point.Y - yOffset);
+                        else
+                            break;
+                    }
+                    if (!good)
+                        break;
+                }
+                if (good)
+                {
+                    WorldGen.PlaceTile(point.X, point.Y - 1, ModContent.TileType<CursedUrn>(), false, true);
+                    Tile checkTile = Framing.GetTileSafely(point.X, point.Y - 1);
+                    if (checkTile.TileType == ModContent.TileType<CursedUrn>()) // succeeded!
+                        successes++;
+                }
+                
+
+
+            } while (tries <= 20000);
+            return false;
+        }
         public override void PostWorldGen()
         {
             /*WorldGen.PlaceTile(Main.spawnTileX - 1, Main.spawnTileY, TileID.GrayBrick, false, true);
@@ -79,6 +160,7 @@ namespace FargowiltasSouls.Core.Systems
             Main.tile[Main.spawnTileX + 1, Main.spawnTileY].slope(0);
             WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY - 1, ModContent.Find<ModTile>("Fargowiltas", "RegalStatueSheet"), false, true);*/
 
+            TryPlacingUrns();
 
             int positionX = Main.spawnTileX - 1; //offset by dimensions of statue
             int positionY = Main.spawnTileY - 4;

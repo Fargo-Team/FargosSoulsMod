@@ -56,7 +56,8 @@ namespace FargowiltasSouls.Core.Systems
         private static bool wOFDroppedDeviGift2;
         private static bool shiftingSandEvent;
         private static bool haveForcedMutantFromKS;
-        public static bool tavernkeepPortalEvent;
+        private static int vagrantSoulCount;
+        private static bool tavernkeepPortalEvent;
 
         public static bool QueueEnableEternityMode;
 
@@ -67,6 +68,8 @@ namespace FargowiltasSouls.Core.Systems
         public static bool DownedAnyBoss { get => downedAnyBoss; set => downedAnyBoss = value; }
 
         public static int SkipMutantP1 { get => skipMutantP1; set => skipMutantP1 = value; }
+
+
 
         public static bool WOFDroppedDeviGift2 { get => wOFDroppedDeviGift2; set => wOFDroppedDeviGift2 = value; }
 
@@ -106,6 +109,8 @@ namespace FargowiltasSouls.Core.Systems
         
         public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value;}
 
+        public static int VagrantSoulCount { get => vagrantSoulCount; set => vagrantSoulCount = value; }
+
         public static bool PlacedMutantStatue;
 
         public static string DungeonBrickType = "B";
@@ -136,6 +141,7 @@ namespace FargowiltasSouls.Core.Systems
             HaveForcedMutantFromKS = false;
             tavernkeepPortalEvent = false;
             SkipMutantP1 = 0;
+            VagrantSoulCount = 0;
 
             ReceivedTerraStorage = false;
             SpawnedDevi = false;
@@ -231,6 +237,7 @@ namespace FargowiltasSouls.Core.Systems
             tag.Add("dungeonColor", DungeonBrickType);
             tag.Add("downed", downed);
             tag.Add("mutantP1", SkipMutantP1);
+            tag.Add("VagrantSoulCount", VagrantSoulCount);
             tag.Add("CoffinArenaCenterX", CoffinArenaCenter.X);
             tag.Add("CoffinArenaCenterY", CoffinArenaCenter.Y);
             tag.Add("IceGolemTimer", WorldUpdatingSystem.IceGolemTimer);
@@ -269,6 +276,8 @@ namespace FargowiltasSouls.Core.Systems
 
             if (tag.ContainsKey("mutantP1"))
                 SkipMutantP1 = tag.GetAsInt("mutantP1");
+            if (tag.ContainsKey("VagrantSoulCount"))
+                VagrantSoulCount = tag.GetAsInt("VagrantSoulCount");
             int coffinX = 0;
             if (tag.ContainsKey("CoffinArenaCenterX"))
                 coffinX = tag.GetAsInt("CoffinArenaCenterX");
@@ -291,6 +300,7 @@ namespace FargowiltasSouls.Core.Systems
         public override void NetReceive(BinaryReader reader)
         {
             SkipMutantP1 = reader.ReadInt32();
+            VagrantSoulCount = reader.ReadInt32();
 
             BitsByte flags = reader.ReadByte();
             DownedBetsy = flags[0];
@@ -339,6 +349,7 @@ namespace FargowiltasSouls.Core.Systems
         public override void NetSend(BinaryWriter writer)
         {
             writer.Write(SkipMutantP1);
+            writer.Write(VagrantSoulCount);
 
             writer.Write(new BitsByte
             {

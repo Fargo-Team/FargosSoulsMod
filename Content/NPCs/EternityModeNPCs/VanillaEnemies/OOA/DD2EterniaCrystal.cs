@@ -13,6 +13,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public int InvulTimer;
 
+        public int BetsyTimer = 0;
+
         public override void SetStaticDefaults()
         {
             NPCID.Sets.ImmuneToAllBuffs[NPCID.DD2EterniaCrystal] = true;
@@ -21,6 +23,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public override void AI(NPC npc)
         {
             base.AI(npc);
+
+            if (DD2Event.OngoingDifficulty == 3 && EModeDD2Event.IsFinalWave() && !DD2Event.EnemySpawningIsOnHold && !NPC.AnyNPCs(NPCID.DD2Betsy) && !DD2Event.WonThisRun && !DD2Event.LostThisRun)
+            {
+                if (BetsyTimer++ > 60)
+                {
+                    npc.HideStrikeDamage = true;
+                    npc.SimpleStrikeNPC(2 * npc.lifeMax, 1);
+                    BetsyTimer = 0;
+                }
+            }
+            else
+            {
+                BetsyTimer = 0;
+            }
 
         }
 

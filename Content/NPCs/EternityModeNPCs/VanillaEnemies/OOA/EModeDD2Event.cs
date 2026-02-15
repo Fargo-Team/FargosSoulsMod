@@ -126,7 +126,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 case 3:
                     return orig(wave, Difficulty_3_EMode_GetWaveText(wave));
             }
-            // TODO: Add Correct Text
 
             return orig(wave, npcIds);
         }

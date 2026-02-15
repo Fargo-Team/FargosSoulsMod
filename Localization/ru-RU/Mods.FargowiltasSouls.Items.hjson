@@ -1,4 +1,4 @@
-AdamantiteEnchant: {
+﻿AdamantiteEnchant: {
 	DisplayName: Зачарование адамантита
 	Tooltip:
 		'''
@@ -3286,7 +3286,7 @@ CrystallineCongregation: {
 	DisplayName: Кристаллическое скопление
 	Tooltip:
 		'''
-		Призывает вплоть до 30 кристальных шаров рядом с вашим курсором, наводящихся на вас
+		Призывает вплоть до 30 кристаллов рядом с вашим курсором, наводящихся на вас
 		Отпустите кнопку, чтобы отправить их к вашему курсору
 		'''
 }
@@ -3985,11 +3985,11 @@ BiteSizeBait: {
 }
 
 DevianttStarterBag: {
-	// DisplayName: Deviantt's Gift
-	/* Tooltip:
+	DisplayName: Дар Девиантт
+	Tooltip:
 		'''
-		Contains useful starter gear
+		Содержит различные полезные вещи для начала
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
-		''' */
+		«Откуда у меня это всё? Наколдовала!»
+		'''
 }

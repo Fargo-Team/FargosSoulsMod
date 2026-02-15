@@ -1,4 +1,4 @@
-AdamantiteEnchant: {
+﻿AdamantiteEnchant: {
 	DisplayName: Зачарование адамантита
 	Tooltip:
 		'''
@@ -3286,7 +3286,7 @@ CrystallineCongregation: {
 	DisplayName: Кристаллическое скопление
 	Tooltip:
 		'''
-		Призывает вплоть до 30 кристальных шаров рядом с вашим курсором, наводящихся на вас
+		Призывает вплоть до 30 кристаллов рядом с вашим курсором, наводящихся на вас
 		Отпустите кнопку, чтобы отправить их к вашему курсору
 		'''
 }
@@ -3499,9 +3499,13 @@ GravityTestItem: {
 	Tooltip: ""
 }
 
-CoffinSummon: {
-	DisplayName: Урна душ
-	Tooltip: Откройте в глубоко расположенной комнате пирамиды, чтобы пробудить древний саркофаг
+CursedArtifact: {
+	// DisplayName: Cursed Artifact
+	/* Tooltip:
+		'''
+		Left click to resummon a dormant Cursed Coffin
+		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		''' */
 }
 
 // Dummy Item
@@ -3549,13 +3553,9 @@ VortexBooster: {
 	Deactivate: -{0}% шанс крит. удара
 }
 
-CoffinRoominator: {
-	DisplayName: Саркофаго-комнато-инатор
-	Tooltip:
-		'''
-		Строит арену для Скверного Саркофага на месте вашего курсора
-		Эта арена будет стоять в приоритете выше уже существующих в мире арен
-		'''
+CursedUrn: {
+	// DisplayName: Cursed Urn
+	// Tooltip: Spawns a Vagrant Soul when hit
 }
 
 GildedSceptre: {
@@ -3985,11 +3985,11 @@ BiteSizeBait: {
 }
 
 DevianttStarterBag: {
-	// DisplayName: Deviantt's Gift
-	/* Tooltip:
+	DisplayName: Дар Девиантт
+	Tooltip:
 		'''
-		Contains useful starter gear
+		Содержит различные полезные вещи для начала
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
-		''' */
+		«Откуда у меня это всё? Наколдовала!»
+		'''
 }

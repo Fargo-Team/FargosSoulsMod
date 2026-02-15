@@ -3589,9 +3589,13 @@ GravityTestItem: {
 	Tooltip: ""
 }
 
-CoffinSummon: {
-	DisplayName: 灵魂瓮
-	Tooltip: 在金字塔深处的密室中打开，唤醒古老棺椁中的神秘存在
+CursedArtifact: {
+	// DisplayName: Cursed Artifact
+	/* Tooltip:
+		'''
+		Left click to resummon a dormant Cursed Coffin
+		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		''' */
 }
 
 // Dummy Item
@@ -3639,13 +3643,9 @@ VortexBooster: {
 	Deactivate: -{0}% 暴击率
 }
 
-CoffinRoominator: {
-	DisplayName: 棺材停放密室
-	Tooltip:
-		'''
-		在你的光标处生成一个咒缚灵棺停放密室
-		覆盖现有的咒缚灵棺房间
-		'''
+CursedUrn: {
+	// DisplayName: Cursed Urn
+	// Tooltip: Spawns a Vagrant Soul when hit
 }
 
 GildedSceptre: {

@@ -242,7 +242,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		{
             if (Timer == 2)
             {
-                EModeUtils.DropSummon(NPC, ModContent.ItemType<CoffinSummon>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], ref droppedSummon, WorldSavingSystem.EternityMode);
+                
             }
 			if (Timer >= 0)
 			{

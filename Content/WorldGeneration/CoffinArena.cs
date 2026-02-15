@@ -171,16 +171,14 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 dir = Math.Sign(PyramidGenSystem.PyramidLocation.X - arenaTopCenter.X);
             for (int pY = -1; pY < 5; pY++)
             {
-                for (int pX = -1; pX < 150; pX++) // Start at 1 to drill the wall and not stop inside the arena
+                for (int pX = -1; pX < 4; pX++) // Start at 1 to drill the wall and not stop inside the arena
                 {
                     int extraX = dir == 1 ? 1 : 0; // Needed because it's uncentered! Width is even.
 
                     Point point = new(arenaTopCenter.X + dir * ((Width / 2) + pX + extraX), arenaBottom - pY);
                     Tile tile = Main.tile[point.X, point.Y];
-                    if (!tile.HasTile || tile.TileType != TileID.SandstoneBrick)
-                        break;
                     WorldGen.KillTile(point.X, point.Y);
-                    //WorldGen.KillWall(point.X, point.Y);
+      
                 }
             }
         }

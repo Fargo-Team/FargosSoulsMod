@@ -326,7 +326,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Awoken by using [i:FargowiltasSouls/CoffinSummon] in a special chamber in the Pyramid
+		SpawnInfo: Defeat 3 Vagrant Souls and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
@@ -409,3 +409,4 @@ TavernkeepPortal.DisplayName: Tavernkeep Portal
 GoblinFlag.DisplayName: Goblin Flag
 GoblinBarrel.DisplayName: Goblin Barrel
 AbomCage.DisplayName: Caged Abominationn
+VagrantSoul.DisplayName: Vagrant Soul

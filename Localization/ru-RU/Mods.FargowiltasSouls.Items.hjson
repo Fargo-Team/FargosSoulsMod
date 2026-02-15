@@ -1,4 +1,4 @@
-AdamantiteEnchant: {
+﻿AdamantiteEnchant: {
 	DisplayName: Зачарование адамантита
 	Tooltip:
 		'''
@@ -3985,11 +3985,11 @@ BiteSizeBait: {
 }
 
 DevianttStarterBag: {
-	// DisplayName: Deviantt's Gift
-	/* Tooltip:
+	DisplayName: Дар Девиантт
+	Tooltip:
 		'''
-		Contains useful starter gear
+		Содержит различные полезные вещи для начала
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
-		''' */
+		«Откуда у меня это всё? Наколдовала!»
+		'''
 }

@@ -1332,10 +1332,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (FargoSoulsUtil.HostCheck)
             {
-                /*
-                Main.NewText("DEBUG");
-                State = (int)States.WindVortex;
-                */
+                
+                //Main.NewText("DEBUG");
+                //State = (int)States.LightningAura;
+               
                 State = (int)Main.rand.NextFromCollection(AvailableStates);
                 AvailableStates.Remove((States)State);
                 

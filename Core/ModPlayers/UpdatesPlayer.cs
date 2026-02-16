@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -18,11 +17,14 @@ using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -297,7 +299,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
             }
 
-            if (StyxSet)
+
+            if (StyxCharge)
             {
                 Player.accDreamCatcher = true; //dps counter is on
 
@@ -313,6 +316,28 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
 
                     //if (Player.getDPS() == 0) Main.NewText("bug! styx timer ran with 0 dps, show this to terry");
+                }
+
+                int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
+                if (StyxMeter > StyxCrown.METER_THRESHOLD)
+                {
+                    StyxMeter -= StyxCrown.METER_THRESHOLD;
+                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] < StyxCrown.MAX_SCYTHES)
+                    {
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, scytheType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[scytheType], -1f);
+                        if (++Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
+                        {
+                            if (!Main.dedServ && StyxSet) // only play max charge sfx with armor
+                                SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, Player.Center);
+                        }
+                    }
+                }
+
+                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
+                {
+                    StyxMeter = 0;
+                    StyxTimer = 0;
+                    StyxAttackReadyTimer = SuperAttackMaxWindow;
                 }
             }
             else

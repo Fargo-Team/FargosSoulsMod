@@ -302,6 +302,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             EridanusSet = false;
             GaiaSet = false;
             StyxSet = false;
+            StyxCharge = false;
             if (StyxAttackReadyTimer > 0)
                 StyxAttackReadyTimer--;
             NekomiSet = false;
@@ -457,6 +458,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Graze = false;
             GrazeRadius = 100f;
             DevianttHeartItem = null;
+            BurningDesire = false;
             MutantEyeItem = null;
             MutantEyeVisual = false;
             AbomRebirth = false;

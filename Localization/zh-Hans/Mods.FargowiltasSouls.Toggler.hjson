@@ -110,7 +110,6 @@ SinisterIconDropsEffect: 战利品掉落
 MasoGraze: 擦弹
 MasoGrazeRing: 擦弹范围可视化
 DevianttHearts: 追踪红心攻击
-AbomWandCrit: 幽灵憎恶攻击
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 SlimyShieldEffect: 凝胶球
 PlatformFallthroughEffect: 下落直穿平台

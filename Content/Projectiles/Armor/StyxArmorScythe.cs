@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
 
             Player player = Main.player[Projectile.owner];
 
-            if (!Projectile.friendly || Projectile.hostile || !player.active || player.dead || player.ghost || !player.FargoSouls().StyxSet)
+            if (!Projectile.friendly || Projectile.hostile || !player.active || player.dead || player.ghost || !player.FargoSouls().StyxCharge)
             {
                 Projectile.Kill();
                 return;
@@ -114,14 +114,25 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item71, Projectile.Center);
+            Player player = Main.player[Projectile.owner];
 
-            for (int i = 0; i < 20; i++)
+            if (!Projectile.friendly || Projectile.hostile || !player.active || player.dead || player.ghost || !player.FargoSouls().StyxCharge)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, Scale: 2f);
-                Main.dust[d].velocity *= 6f;
-                Main.dust[d].noGravity = true;
+                return;
             }
+
+            if (player.FargoSouls().StyxSet)
+            {
+                SoundEngine.PlaySound(SoundID.Item71, Projectile.Center);
+
+                for (int i = 0; i < 20; i++)
+                {
+                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PurpleCrystalShard, Scale: 2f);
+                    Main.dust[d].velocity *= 6f;
+                    Main.dust[d].noGravity = true;
+                }
+            }
+            
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -131,6 +142,15 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
 
         public override bool PreDraw(ref Color lightColor)
         {
+            Player player = Main.player[Projectile.owner];
+
+            if (!Projectile.friendly || Projectile.hostile || !player.active || player.dead || player.ghost || !player.FargoSouls().StyxCharge)
+            {
+                return false;
+            }
+            if (!player.FargoSouls().StyxSet)
+                return false;
+
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw

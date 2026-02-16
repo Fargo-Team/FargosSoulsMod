@@ -922,10 +922,8 @@ AbominableWand: {
 	/* Tooltip:
 		'''
 		Grants immunity to Abominable Fang and Abominable Presence
-		Sparkling Adoration graze builds twice as fast
-		20% increased graze bonus damage cap
-		Spectral Abominationn periodically manifests to support your critical hits
-		With Styx armor, charges energy when grazing
+		Attack enemies to charge Styx Energy
+		Taking damage consumes some Styx Energy, reducing damage taken by up to 20%
 		You can endure any attack and survive with 1 life
 		Endurance recovers when you reach full life again
 		'Great for powering up massive attacks... and the dead!'
@@ -1579,9 +1577,8 @@ SparklingAdoration: {
 		'''
 		Grants immunity to Fake Hearts
 		Creates a graze ring around you
-		Enemy projectiles that touch the graze ring increase charge
-		Charge increases your damage by up to 1.25x
-		Charge decreases over time and is fully lost on hit
+		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .01x, up to 1.25x
+		Bonus decreases over time and is fully lost on hit
 		Your attacks periodically summon life-draining hearts
 		'With all of your emotion!'
 		''' */
@@ -3979,5 +3976,18 @@ DevianttStarterBag: {
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
 		'How'd I get these things? Magic.'
+		''' */
+}
+
+BurningDesire: {
+	// DisplayName: Burning Desire
+	/* Tooltip:
+		'''
+		Grants immunity to Fake Hearts
+		Creates a graze ring around you
+		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .02x, up to 1.3x
+		Grazing also grants Styx Energy if Anabasis Cell or Styx Armor is equipped
+		Bonus decreases over time and is fully lost on hit
+		Your attacks periodically summon life-draining hearts
 		''' */
 }

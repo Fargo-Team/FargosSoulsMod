@@ -226,7 +226,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return baseDamage;
             }
 
-            if (StyxSet)
+            if (StyxCharge)
             {
                 StyxMeter += (int)(hitInfo.Damage * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DealDamage));
                 if (StyxTimer <= 0 && target.Hostile())
@@ -252,7 +252,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Vector2 spawnPos = Player.Center + offset.RotatedBy(Math.PI / 7 * i);
                         Vector2 speed = Vector2.Normalize(Main.MouseWorld - spawnPos);
 
-                        int baseHeartDamage = AbomWandItem == null ? 15 : 170;
+                        int baseHeartDamage = BurningDesire ? 170 : 15;
                         //heartDamage = (int)(heartDamage * Player.ActualClassDamage(DamageClass.Summon));
 
                         float ai1 = (Main.MouseWorld - spawnPos).Length() / 17;
@@ -510,7 +510,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 SoundEngine.PlaySound(SoundID.Item148 with { Volume = 2f }, Player.Center);
             }
 
-            if (StyxSet && !ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxArmorScythe>()] > 0)
+            if (StyxCharge && !ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxArmorScythe>()] > 0)
             {
                 modifiers.ModifyHurtInfo += (ref Player.HurtInfo hurtInfo) =>
                 {
@@ -532,7 +532,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
 
                     // should not go below 1 due to math so no hacking here
-                    hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
+                    if (AbomWandItem != null)
+                        hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
                 };
             }
         }

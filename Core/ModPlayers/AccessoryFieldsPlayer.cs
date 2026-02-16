@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EridanusTimer;
         public bool GaiaSet;
         public bool GaiaOffense;
+        public bool StyxCharge;
         public bool StyxSet;
         public int StyxMeter;
         public int StyxTimer;
@@ -261,6 +262,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float GrazeRadius;
         public double DeviGrazeBonus;
         public Item DevianttHeartItem;
+        public bool BurningDesire;
         public Item MutantEyeItem;
         public bool MutantEyeVisual;
         public bool AbominableWandRevived;

@@ -535,12 +535,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantFang)
                 DamageOverTime(100, true);
 
-            if (MutantPresence)
-            {
-                //if (Player.lifeRegen > 5)
-                //    Player.lifeRegen = 5;
-            }
-
             if (FlamesoftheUniverse)
                 DamageOverTime(50, true);
 

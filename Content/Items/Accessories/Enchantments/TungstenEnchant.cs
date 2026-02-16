@@ -86,7 +86,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override bool ExtraAttackEffect => true;
-        public override bool MutantsPresenceAffects => true;
         public override void PostUpdateMiscEffects(Player player)
         {
             player.IncrementCooldownTowards<TungstenShockwaveEffect>(-1, 0);

@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             FargoSoulsPlayer localModPlayer = Main.LocalPlayer.FargoSouls();
 
-            if (player.whoAmI == Main.myPlayer && (player.dead || !player.HasEffect<WillEffect>() || !player.HasEffect<GladiatorBanner>() || player.FargoSouls().MutantPresence))
+            if (player.whoAmI == Main.myPlayer && (player.dead || !player.HasEffect<WillEffect>() || !player.HasEffect<GladiatorBanner>()))
             {
                 Projectile.Kill();
                 return;

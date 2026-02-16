@@ -4001,7 +4001,7 @@ BurningDesire: {
 		Grants immunity to Fake Hearts
 		Creates a graze ring around you
 		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .02x, up to 1.3x
-		Grazing also grants Styx Energy if Anabasis Cell or Styx Armor is equipped
+		Grazing also grants Styx Energy when Anabasis Cell or Styx Armor is equipped
 		Bonus decreases over time and is fully lost on hit
 		Your attacks periodically summon life-draining hearts
 		''' */

@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Mutant Presence
-	Description: Reduces healing received and graze radius, disables certain accessory effects
+	Description: Reduces healing received and graze radius, disables dodges and most accessory minions
 }
 
 SoulBurnBuff: {

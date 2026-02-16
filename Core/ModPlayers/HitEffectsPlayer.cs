@@ -497,7 +497,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Main.rand.NextBool(chanceDenominator))
                 {
-                    Squeak(Player.Center, 0.4f);
+                    if (!MasochistSoul)
+                        Squeak(Player.Center, 0.4f);
                     modifiers.SetMaxDamage(1);
                 }
             }

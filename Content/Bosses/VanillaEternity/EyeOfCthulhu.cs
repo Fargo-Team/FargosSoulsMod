@@ -403,7 +403,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 vel = (Forward * 3).RotatedByRandom(MathHelper.PiOver2 * 0.19f);
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyGore>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                     }
                         
                 }
@@ -512,7 +512,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             for (int i = -1; i < 1; i++)
                             {
                                 Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.7f);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyGore>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                             }
                         }
                     }
@@ -695,7 +695,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Timer++;
             if (Timer < prepTime + startupTime) // positioning
             {
-                DefaultRotation(rotLerp: 0.22f);
+                DefaultRotation(direction: NPC.DirectionTo(targetCenter - Vector2.UnitY * 100), rotLerp: 0.22f);
 
                 Vector2 startPos = targetCenter - NPC.HorizontalDirectionTo(targetCenter) * Vector2.UnitX * 400 - Vector2.UnitY * 400;
                 float speed = 2f;
@@ -714,7 +714,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             for (int i = -1; i < 6; i++)
                             {
                                 Vector2 vel = (Forward * Main.rand.NextFloat(0.5f, 8f)).RotatedBy(MathHelper.PiOver2 * 0.49f * MathF.Sin(i + rand * 0.73f));
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyGore>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                             }
                         }
                     }

@@ -160,6 +160,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<LithosphericCluster>();
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().MasochistSoul ? 300 : 70);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().SoulofTheMaster ? 300 : 70);
     }
 }

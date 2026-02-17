@@ -39,9 +39,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Player Player = player;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             //instacatch
-            modPlayer.FishSoul1 = true;
+            modPlayer.AnglerEnchant = true;
             //extra lures
-            modPlayer.FishSoul2 = true;
+            modPlayer.TrawlerSoul = true;
 
             //tackle bag
             Player.fishingSkill += 60;

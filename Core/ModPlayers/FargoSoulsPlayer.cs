@@ -393,8 +393,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             UniverseSoulBuffer = false;
             UniverseCore = false;
-            FishSoul1 = false;
-            FishSoul2 = false;
+            AnglerEnchant = false;
+            TrawlerSoul = false;
             TerrariaSoul = false;
             VoidSoul = false;
             Eternity = false;
@@ -433,12 +433,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             BetsysHeartItem = null;
             BetsyDashing = false;
             MutantAntibodies = false;
-            GravityGlobeEXItem = null;
+            ChaliceofTheMoonItem = null;
             LunarCultist = false;
             TrueEyes = false;
-            AbomWandItem = null;
-            MasochistSoul = false;
-            MasochistHeart = false;
+            AnabasisCellItem = null;
+            SoulofTheMaster = false;
+            HeartofTheMaster = false;
             SandsofTime = false;
             SecurityWallet = false;
             NymphsPerfume = false;
@@ -452,7 +452,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantSetBonusItem = null;
             AbomMinion = false;
             PhantasmalRing = false;
-            TwinsEX = false;
+            OmniscienceMinion = false;
             TimsConcoction = false;
             DeviGraze = false;
             Graze = false;
@@ -624,7 +624,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             WingTimeModifier = 1f;
             FreeEaterSummon = true;
 
-            AbominableWandRevived = false;
+            AnabasisCellRevived = false;
 
             EridanusTimer = 0;
             StyxMeter = 0;
@@ -1276,10 +1276,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     retVal = false;
                 }
 
-                if (Player.whoAmI == Main.myPlayer && retVal && AbomWandItem != null && !AbominableWandRevived)
+                if (Player.whoAmI == Main.myPlayer && retVal && AnabasisCellItem != null && !AnabasisCellRevived)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.StyxRevive, Player.Center);
-                    AbominableWandRevived = true;
+                    AnabasisCellRevived = true;
                     int heal = 1;
                     Player.statLife = heal;
                     Player.HealEffect(heal);
@@ -1294,7 +1294,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     retVal = false;
                     for (int i = 0; i < 24; i++)
                     {
-                        Projectile.NewProjectile(Player.GetSource_Accessory(AbomWandItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
+                        Projectile.NewProjectile(Player.GetSource_Accessory(AnabasisCellItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
                             ModContent.ProjectileType<StyxArmorScythe2>(), 0, 10f, Main.myPlayer, -60 - Main.rand.Next(60), -1);
                     }
                 }

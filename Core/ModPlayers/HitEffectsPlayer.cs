@@ -497,7 +497,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Main.rand.NextBool(chanceDenominator))
                 {
-                    if (!MasochistSoul)
+                    if (!SoulofTheMaster)
                         Squeak(Player.Center, 0.4f);
                     modifiers.SetMaxDamage(1);
                 }
@@ -533,7 +533,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
 
                     // should not go below 1 due to math so no hacking here
-                    if (AbomWandItem != null)
+                    if (AnabasisCellItem != null)
                         hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
                 };
             }

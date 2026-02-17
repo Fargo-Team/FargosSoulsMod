@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
             player.GetDamage(DamageClass.Generic) += 0.08f;
             player.GetCritChance(DamageClass.Generic) += 8;
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.endurance += 0.04f;
 
             //pumpking's cape
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //player.buffImmune[BuffID.ChaosState] = true;
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //precision seal

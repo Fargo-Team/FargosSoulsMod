@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (RabiesVaccine)
                 Player.buffImmune[BuffID.Rabies] = true;
 
-            if (AbomWandItem != null)
+            if (AnabasisCellItem != null)
                 AbomWandUpdate();
 
             if (DevianttHeartItem != null)
@@ -605,7 +605,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (MasochistHeart) // remove regular minion toggle once galactic toggle is available
+            if (HeartofTheMaster) // remove regular minion toggle once galactic toggle is available
                 Toggler_MinionsDisabled = false;
 
             if (GalacticMinionsDeactivated)

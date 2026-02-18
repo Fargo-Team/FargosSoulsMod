@@ -673,7 +673,7 @@ TungstenEnchant: {
 		Increases melee weapon size by 50% and whip range by 20%
 		Your attacks cause a shockwave with huge knockback
 		2.5 second cooldown
-		'Bigger is always better'
+		'Become fully accustomed to the intensity of it's density'
 		''' */
 }
 
@@ -816,7 +816,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Grants powerful wings and effects of Hive Pack
 		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/CactusEnchant][i:FargowiltasSouls/BeetleEnchant] Flying leaves behind flowers that can hurt enemies, or refresh your flight time and massively buff you if you collect them
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place to enter a shell and resist damage for one hit
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
 	/* RuminateTooltip:
 		'''
@@ -828,7 +828,7 @@ LifeForce: {
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
 	// VanityTooltip: Passive cactuses become harmless
 }
@@ -899,7 +899,7 @@ TimberForce: {
 		[i:FargowiltasSouls/RichMahoganyEnchant] All grappling hooks shoot, pull, and retract 2x as fast
 		[i:FargowiltasSouls/WoodEnchant] Bestiary and banner entries complete faster
 		[i:FargowiltasSouls/WoodEnchant] You gain a shop discount based on bestiary completion (works in inventory and vanity)
-		'Extremely rigid'
+		'It reeks of wood glue'
 		''' */
 }
 
@@ -1125,7 +1125,7 @@ Deerclawps: {
 		Grants immunity to Slow and Frozen
 		Dashing leaves a trail of ice spikes, pointed towards the closest enemy if airborne
 		Reduces damage taken by 20% while dashing
-		'The trimmed nails of a defeated foe'
+		'Clipping and clopping, here comes a stomping!'
 		''' */
 }
 
@@ -1172,7 +1172,7 @@ FrigidGrasp: {
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'A torn off limb composed of ancient ice'
+		'I... I don't know that spell'
 		''' */
 }
 
@@ -1247,7 +1247,7 @@ GuttedHeart: {
 		Creepers hover around you blocking some damage
 		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
 		Creepers briefly inflict Ichor on hit
-		'Once beating in the mind of a defeated foe'
+		'Creepers? Aw man!'
 		''' */
 }
 
@@ -1285,7 +1285,7 @@ IceQueensShield: {
 		'''
 		Grants immunity to Frozen
 		Increases damage reduction by 5%
-		'The royal symbol of a defeated foe'
+		'Must.. not.. lick it..'
 		''' */
 }
 
@@ -1380,7 +1380,7 @@ NecromanticBrew: {
 		Grants immunity to Bone Fracture
 		Increases speed when dashing by 20%
 		Summons 2 Skeletron arms to whack enemies
-		'The bone-growing solution of a defeated foe'
+		'The curse and I reached an armistice'
 		''' */
 }
 
@@ -1467,7 +1467,7 @@ QueenStinger: {
 		Grants immunity to Swarming
 		Honey buff increases your armor penetration by 7
 		Bees and weak Hornets become friendly
-		'Ripped right off of a defeated foe'
+		'It emits a sickeningly sweet scent'
 		''' */
 }
 
@@ -1478,7 +1478,7 @@ ReinforcedPlating: {
 		Grants immunity to knockback and Defenseless
 		Reduces damage taken by 4%
 		Further increases defense and damage reduction while afflicted with a debuff
-		'The sturdiest piece of a defeated foe'
+		'Knock on metal'
 		''' */
 }
 
@@ -1567,7 +1567,7 @@ SlimyShield: {
 		Hold down to fall through platforms
 		When you land after a jump, slime will spout upwards from your body
 		Slime inflicts Slimed, increasing fire debuff damage
-		'Torn from the innards of a defeated foe'
+		'It wobbles with every movement'
 		''' */
 }
 
@@ -1590,7 +1590,7 @@ SqueakyToy: {
 		'''
 		Grants immunity to Squeaky Toy
 		Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
-		'The beloved toy of a defeated foe...?'
+		'Squeak!'
 		''' */
 }
 
@@ -1631,7 +1631,7 @@ WretchedPouch: {
 		Grants immunity to Shadowflame
 		While attacking, builds up shadowflame charge but reduces damage reduction by up to 10%
 		Stop attacking to consume shadowflame charge, releasing a burst of shadowflame tentacles
-		'The accursed incendiary powder of a defeated foe'
+		'Filled to the brim with occult ash'
 		''' */
 }
 
@@ -1642,7 +1642,7 @@ WyvernFeather: {
 		Grants immunity to Clipped Wings
 		While airborne, you periodically shed feathers that refresh flight time and double jumps on pickup
 		Stabilizes gravity in space and liquids (works from inventory or vanity slots)
-		'Warm to the touch'
+		'Light as a kilogram of steel'
 		''' */
 	// VanityTooltip: Stabilizes gravity in space and in liquids
 }

@@ -848,7 +848,7 @@ LifeForce: {
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
 	// VanityTooltip: Passive cactuses become harmless
 }
@@ -1226,7 +1226,7 @@ FrigidGrasp: {
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'A torn off limb composed of ancient ice'
+		'I... I don't know that spell'
 		''' */
 }
 

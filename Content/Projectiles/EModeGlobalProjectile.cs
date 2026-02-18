@@ -1685,7 +1685,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.RainbowCrystalExplosion:
                     if (PerformSafetyChecks(projectile, ItemID.RainbowCrystalStaff, out _, "Damage"))
                     {
-                        modifiers.SourceDamage *= 0.6f;
+                        modifiers.SourceDamage *= 0.4f;
                     }
                     break;
 

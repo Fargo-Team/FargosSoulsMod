@@ -1,10 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             for (int i = 0; i < 3; i++)
             {
                 Vector2 vel = (Item.shootSpeed + Main.rand.Next(-2, 2)) * Vector2.Normalize(Main.MouseWorld - player.itemLocation).RotatedByRandom(MathHelper.Pi / 14);
-                int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Melee) * Item.damage / 3f), Item.knockBack, player.whoAmI);
+                int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, Item.shoot, damage / 3, knockback, player.whoAmI);
             }
             return false;
         } 
@@ -93,7 +93,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                     netMessage.Send();
                 }
 
-                SoundEngine.PlaySound(SoundID.Item68, target.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath37 with { Pitch = 0.5f }, target.Center);
+                SoundEngine.PlaySound(SoundID.Item167, target.Center);
+
                 modifiers.FlatBonusDamage += 15 * Item.damage / 2.5f + (shrapnel * Item.damage / 6);
                 modifiers.SetCrit();
                 modifiers.CritDamage += 2f * (player.ActualClassCrit(DamageClass.Melee) + Item.crit) / 100f;

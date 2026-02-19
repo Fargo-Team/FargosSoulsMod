@@ -3306,7 +3306,6 @@ TheBaronsTusk: {
 		Hitting enemies that have more than 15 embedded shrapnel with the tusk rips it out
 		The rip deals a large chunk of damage and is guaranteed to critically strike
 		Cannot crit normally, but special crit damage scales with your crit chance
-		Shrapnel is also ripped out when the enemy dies
 		'''
 }
 

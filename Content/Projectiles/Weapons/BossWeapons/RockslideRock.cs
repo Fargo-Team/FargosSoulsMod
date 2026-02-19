@@ -169,7 +169,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             book.ai[0] = owner.itemAnimationMax + 1;
                         else owner.SetDummyItemTime(owner.itemAnimationMax);
                     }
-                    else Projectile.Kill();
+                    else
+                    {
+                        Projectile.Kill();
+                        book?.Kill();
+                    }
                 }
                 else
                 {

@@ -369,7 +369,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumDRBuff = false;
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
-
+            MoltenAmplified = false;
 
 
             //            #endregion

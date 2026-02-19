@@ -168,6 +168,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool FreezeTime;
         public int freezeLength;
 
+        public bool MoltenAmplified;
+
         public int HallowRepelTime;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
         public bool TurtleShellBroken;

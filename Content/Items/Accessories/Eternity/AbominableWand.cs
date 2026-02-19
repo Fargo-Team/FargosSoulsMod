@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<Buffs.Boss.AbomFangBuff>()] = true;
             player.buffImmune[ModContent.BuffType<Buffs.Boss.AbomPresenceBuff>()] = true;
 
-            player.FargoSouls().AbomWandItem = Item;
+            player.FargoSouls().AnabasisCellItem = Item;
             player.FargoSouls().StyxCharge = true;
         }
     }

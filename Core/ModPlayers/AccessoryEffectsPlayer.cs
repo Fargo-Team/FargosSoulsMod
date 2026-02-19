@@ -566,11 +566,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void AbomWandUpdate()
         {
-            if (AbominableWandRevived) //has been revived already
+            if (AnabasisCellRevived) //has been revived already
             {
                 if (Player.statLife >= Player.statLifeMax2 && Player.statLife >= 400) //can revive again
                 {
-                    AbominableWandRevived = false;
+                    AnabasisCellRevived = false;
 
                     SoundEngine.PlaySound(SoundID.Item28, Player.Center);
 
@@ -875,7 +875,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (dreadEffect) // should still apply in litho
             {
-                if (!MasochistSoul)
+                if (!SoulofTheMaster)
                 {
                     Player.SetCooldown<DreadShellEffect>(120);
                     if (!silverEffect && !pumpkingEffect)

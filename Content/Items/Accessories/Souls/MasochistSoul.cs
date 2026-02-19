@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             BionomicCluster.ActiveEffect(player, Item);
             LithosphericCluster.ActiveEffect(player, Item);
 
-            fargoPlayer.MasochistSoul = true;
+            fargoPlayer.SoulofTheMaster = true;
 
             player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
 
@@ -237,12 +237,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //chalice of the moon
             player.buffImmune[BuffID.VortexDebuff] = true;
             //player.buffImmune[BuffID.ChaosState] = true;
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             player.AddEffect<ChalicePotionEffect>(Item);
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //heart of master
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.buffImmune[BuffID.MoonLeech] = true;
 
             //precision seal

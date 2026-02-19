@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
 
                 int visualProj = ModContent.ProjectileType<PungentAuraProj>();
-                if (player.ownedProjectileCounts[visualProj] <= 0 && !player.FargoSouls().MasochistSoul)
+                if (player.ownedProjectileCounts[visualProj] <= 0 && !player.FargoSouls().SoulofTheMaster)
                 {
                     Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
                 }

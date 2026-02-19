@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => (int)(24 * player.ActualClassDamage(DamageClass.Melee));
         public static void DeerclawpsAttack(Player player, Vector2 pos)
         {
-            if (player.whoAmI == Main.myPlayer && player.timeSinceLastDashStarted % (player.FargoSouls().MasochistSoul ? 3 : 2) == 0)
+            if (player.whoAmI == Main.myPlayer && player.timeSinceLastDashStarted % (player.FargoSouls().SoulofTheMaster ? 3 : 2) == 0)
             {
                 Vector2 vel = 16f * -Vector2.UnitY.RotatedByRandom(MathHelper.ToRadians(30));
                 int type = ProjectileID.DeerclopsIceSpike;
@@ -67,9 +67,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 if (player.FargoSouls().SupremeDeathbringerFairy)
                 {
                     type = ProjectileID.SharpTears;
-                    dmg = SupremeDashEffect.BaseDamage(player) * (player.FargoSouls().MasochistSoul ? 10 : 1);
+                    dmg = SupremeDashEffect.BaseDamage(player) * (player.FargoSouls().SoulofTheMaster ? 10 : 1);
                 }
-                if (player.FargoSouls().MasochistSoul)
+                if (player.FargoSouls().SoulofTheMaster)
                     ai1 += 0.5f;
                 if (player.velocity.Y == 0)
                     Projectile.NewProjectile(player.GetSource_EffectItem<DeerclawpsEffect>(), pos, vel, type, dmg, 4f, Main.myPlayer, ai0, ai1);

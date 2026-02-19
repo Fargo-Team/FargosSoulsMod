@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.FargoSouls().FishSoul1 = true;
+            player.FargoSouls().AnglerEnchant = true;
             player.fishingSkill += 10;
 
             //tackle bag

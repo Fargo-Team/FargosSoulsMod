@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public bool IsItemValid(NPC npc, Player player, Item item)
         {
-            if (player.FargoSouls().GravityGlobeEXItem != null)
+            if (player.FargoSouls().ChaliceofTheMoonItem != null)
                 return true;
             ClassState masoStateML = GetVulnerabilityState(npc);
             if (item.CountsAsClass(DamageClass.Melee) && masoStateML > ClassState.Melee && masoStateML < ClassState.All)
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public bool IsProjectileValid(NPC npc, Projectile projectile)
         {
-            if (Main.player[projectile.owner].FargoSouls().GravityGlobeEXItem != null)
+            if (Main.player[projectile.owner].FargoSouls().ChaliceofTheMoonItem != null)
                 return true;
             switch (GetVulnerabilityState(npc))
             {

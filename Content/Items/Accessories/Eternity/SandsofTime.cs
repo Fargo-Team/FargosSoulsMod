@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.GetDamage(DamageClass.Generic) += 0.04f;
             ActiveEffects(player);
         }
-        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.MasochistSoul ? 60 : 60 * 5;
+        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.SoulofTheMaster ? 60 : 60 * 5;
         public static void Use(Player player)
         {
             var modPlayer = player.FargoSouls();

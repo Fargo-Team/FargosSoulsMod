@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 charge = MathHelper.Clamp(charge, 0, 1);
                 int freq = 30 - (int)MathF.Round(29 * charge);
 
-                if (!modPlayer.MasochistSoul)
+                if (!modPlayer.SoulofTheMaster)
                     player.endurance -= 0.1f * charge;
 
                 if (Main.GameUpdateCount % freq == 0)

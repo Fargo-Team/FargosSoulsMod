@@ -542,9 +542,9 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.bobber && CanSplit && source is EntitySource_ItemUse)
             {
                 int splitCount = 0;
-                if (modPlayer.FishSoul2)
+                if (modPlayer.TrawlerSoul)
                     splitCount = 11;
-                else if (modPlayer.FishSoul1 && modPlayer.ForceEffect<AnglerEnchant>())
+                else if (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>())
                     splitCount = 6;
                 if (player.whoAmI == Main.myPlayer && splitCount > 0)
                     SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
@@ -1082,7 +1082,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
                 case ProjAIStyleID.Bobber:
-                    if (Main.player[projectile.owner].FargoSouls().FishSoul2 && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
+                    if (Main.player[projectile.owner].FargoSouls().TrawlerSoul && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
                         Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
@@ -1283,7 +1283,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.position -= projectile.velocity * 0.5f;
             }
 
-            if (projectile.bobber && modPlayer.FishSoul1)
+            if (projectile.bobber && modPlayer.AnglerEnchant)
             {
                 //ai0 = in water, localai1 = counter up to catching an item
                 if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < 655)

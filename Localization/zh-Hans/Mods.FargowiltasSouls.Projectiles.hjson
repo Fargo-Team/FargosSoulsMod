@@ -946,7 +946,6 @@ EmpressRitual.DisplayName: 女皇结界
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile
 // WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
@@ -962,3 +961,4 @@ EmpressRitual.DisplayName: 女皇结界
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
 // BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword

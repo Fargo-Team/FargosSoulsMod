@@ -1,16 +1,12 @@
-﻿using System;
-using System.Linq;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
@@ -25,7 +21,8 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using Mono.Cecil;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -33,7 +30,6 @@ using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 using static FargowiltasSouls.FargowiltasSouls;
 
 namespace FargowiltasSouls.Core.ModPlayers
@@ -112,9 +108,23 @@ namespace FargowiltasSouls.Core.ModPlayers
                 modifiers.CritDamage -= (modifiers.CritDamage.Additive - 1) * (1 - crit);
             }
 
+            // Used for Cosmic Core's supercrits
+            void DoSupercrit(ref NPC.HitInfo hitInfo)
+            {
+                hitInfo.Damage *= 2;
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 240);
+                SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.7f }, target.Center);
+                // Modify this for a different supercrit text color
+                Color SuperCritColor = new(r: 200, g: 100, b: 255, alpha: 255);
+                if (target.active && target.life > 0 && !hitInfo.HideCombatText && !hitInfo.InstantKill && target.lifeMax > 1 && !target.HideStrikeDamage)
+                {
+                    hitInfo.HideCombatText = true;
+                    CombatText.NewText(new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height), SuperCritColor, $"{hitInfo.Damage}!");
+                }
+            }
+
             modifiers.ModifyHitInfo += (ref NPC.HitInfo hitInfo) =>
             {
-
                 if (hitInfo.Crit)
                 {
                     if (MinionCrits && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
@@ -133,9 +143,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         float crit = Player.ActualClassCrit(damageClass) / 2;
                         if (Main.rand.NextFloat(100) < crit) //supercrit
                         {
-                            hitInfo.Damage *= 2;
-                            target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 240);
-                            SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.7f }, target.Center);
+                            DoSupercrit(ref hitInfo);
                         }
                     }
 
@@ -145,11 +153,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
                 {
                     float crit = Player.GetTotalCritChance(damageClass) / 2;
-                    if (Main.rand.NextFloat(100) < crit)
+                    if (Main.rand.NextFloat(100) < crit) // "supercrit"
                     {
-                        hitInfo.Damage *= 2;
-                        target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 240);
-                        SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.7f }, target.Center);
+                        DoSupercrit(ref hitInfo);
                     }
                 }
 
@@ -497,7 +503,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Main.rand.NextBool(chanceDenominator))
                 {
-                    if (!MasochistSoul)
+                    if (!SoulofTheMaster)
                         Squeak(Player.Center, 0.4f);
                     modifiers.SetMaxDamage(1);
                 }
@@ -533,7 +539,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
 
                     // should not go below 1 due to math so no hacking here
-                    if (AbomWandItem != null)
+                    if (AnabasisCellItem != null)
                         hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
                 };
             }
@@ -624,7 +630,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 CombatText.NewText(pos, Color.LightGray, Language.GetTextValue("Mods.FargowiltasSouls.Buffs.DefenselessBuff.DefenseLoss", defenseloss), true);
 
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f}, Player.Center);
+                    SoundEngine.PlaySound(SoundID.Item27 with { PitchVariance = 0.6f }, Player.Center);
                 for (int i = 0; i < 30; i++)
                 {
                     //Color c = Main.rand.NextFromList(Color.LightSteelBlue);

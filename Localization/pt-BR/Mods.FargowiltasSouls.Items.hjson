@@ -671,7 +671,7 @@ TungstenEnchant: {
 		Increases melee weapon size by 50% and whip range by 20%
 		Your attacks cause a shockwave with huge knockback
 		2.5 second cooldown
-		'Bigger is always better'
+		'Become fully accustomed to the intensity of it's density'
 		''' */
 }
 
@@ -837,7 +837,7 @@ LifeForce: {
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
 	// VanityTooltip: Passive cactuses become harmless
 }
@@ -1215,7 +1215,7 @@ FrigidGrasp: {
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'A torn off limb composed of ancient ice'
+		'I... I don't know that spell'
 		''' */
 }
 
@@ -1291,7 +1291,7 @@ GuttedHeart: {
 		Creepers hover around you blocking some damage
 		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
 		Creepers briefly inflict Ichor on hit
-		'Once beating in the mind of a defeated foe'
+		'Creepers? Aw man!'
 		''' */
 }
 

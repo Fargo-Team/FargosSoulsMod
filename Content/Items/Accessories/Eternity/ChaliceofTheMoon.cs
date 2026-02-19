@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
 
-            player.FargoSouls().GravityGlobeEXItem = Item;
+            player.FargoSouls().ChaliceofTheMoonItem = Item;
             player.FargoSouls().WingTimeModifier += 1f;
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)

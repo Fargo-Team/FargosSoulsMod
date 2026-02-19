@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 
         public override void Update(Player player, ref int buffIndex)
         {
-            if (player.FargoSouls().AbominableWandRevived)
+            if (player.FargoSouls().AnabasisCellRevived)
                 player.buffTime[buffIndex] = 2;
         }
     }

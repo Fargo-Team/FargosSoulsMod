@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
 
             Player player = Main.player[Projectile.owner];
-            if (player.active && !player.dead && player.FargoSouls().TwinsEX)
+            if (player.active && !player.dead && player.FargoSouls().OmniscienceMinion)
                 Projectile.timeLeft = 2;
 
             bool collide = true;

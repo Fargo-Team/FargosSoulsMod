@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Nerf;
                 case ItemID.RainbowCrystalStaff:
                     balanceTextKeys = ["Damage"];
-                    balanceNumber = 0.6f;
+                    balanceNumber = 0.4f;
                     return EModeChange.Nerf;
 
                 case ItemID.Shroomerang:

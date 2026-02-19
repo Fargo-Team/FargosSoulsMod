@@ -326,7 +326,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     if (Vector2.Distance(Main.MouseWorld, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, Main.MouseWorld)) < 80)
                     {
-                        if (modPlayer.MasochistSoul) PureGazeTime = PungentGazeBuff.MAX_TIME;
+                        if (modPlayer.SoulofTheMaster) PureGazeTime = PungentGazeBuff.MAX_TIME;
                         else PureGazeTime ++;
                     }
                     else if (PureGazeTime >= 3) PureGazeTime -= 3;

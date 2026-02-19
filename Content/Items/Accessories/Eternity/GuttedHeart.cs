@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                         int multiplier = 1;
                         if (modPlayer.PureHeart)
                             multiplier = 2;
-                        if (modPlayer.MasochistSoul)
+                        if (modPlayer.SoulofTheMaster)
                             multiplier = 5;
                         if (Main.netMode == NetmodeID.SinglePlayer)
                         {

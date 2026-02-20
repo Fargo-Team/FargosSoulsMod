@@ -280,7 +280,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //bionomic cluster
         public bool SandsofTime;
         public bool NymphsPerfume;
-        public bool NymphsPerfumeRespawn;
         public int NymphsPerfumeRestoreLife;
         public bool RainbowSlime;
         public bool TimsConcoction;

@@ -1221,7 +1221,7 @@ namespace FargowiltasSouls.Core.Globals
                 WoodCompletionEffect.WoodCheckDead(modPlayer, npc);
             }
 
-            if (Needled && npc.Enemy()) //super dummy
+            if (Needled && npc.Hostile()) //super dummy
             {
                 CactusEffect.CactusProc(npc, player);
             }

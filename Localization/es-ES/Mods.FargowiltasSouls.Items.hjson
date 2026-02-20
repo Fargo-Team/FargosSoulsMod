@@ -151,7 +151,7 @@ CrimsonEnchant: {
 	// DisplayName: Crimson Enchantment
 	/* Tooltip:
 		'''
-		While you don't have Potion Sickness, your attacks steal a small amount of life from enemies
+		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
 		'The blood of your enemy is your rebirth'
 		''' */
 }

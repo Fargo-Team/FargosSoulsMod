@@ -517,32 +517,42 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float speedScale = 2f - NPC.GetLifePercent();
             Timer += speedScale;
         }
+        private int explosionTelegraphTime => WorldSavingSystem.MasochistModeReal ? 35 : 70;
         public void Explosion()
         {
-            int telegraphTime = 70;
-            int explosionTime = 70;
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                telegraphTime /= 2;
-                explosionTime /= 2;
-            }
+            int explosionTime = WorldSavingSystem.MasochistModeReal ? 35 : 70;
             if (Timer == 0)
             {
-                Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, telegraphTime, true, Color.Transparent);
-                p.Spawn();
+                //Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, explosionTelegraphTime, true, Color.Transparent);
+                //p.Spawn();
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), NPC.Center);
             }
-            if (Timer == telegraphTime)
+            if (Timer == explosionTelegraphTime)
             {
                 ExplosionProjectiles();
             }
-            if (Timer >= telegraphTime + explosionTime)
+            if (Timer >= explosionTelegraphTime + explosionTime)
             {
                 ResetToJumps();
                 ExplosionCD = PhaseTwo ? 1 : 2;
                 return;
             }
             Timer++;
+        }
+        public void ExplosionProjectiles()
+        {
+            SoundEngine.PlaySound(SoundID.Item167, NPC.Center);
+            int halfBlobs = 6;
+            if (FargoSoulsUtil.HostCheck)
+            {
+                for (int i = -halfBlobs; i <= halfBlobs; i++)
+                {
+                    Vector2 dir = -Vector2.UnitY.RotatedBy(MathHelper.PiOver2 * 0.6f * i / halfBlobs);
+                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.07f);
+
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
+                }
+            }
         }
         public void Jumpies()
         {
@@ -614,21 +624,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetToJumps();
                     ExplosionCD = PhaseTwo ? 1 : 2;
                     return;
-                }
-            }
-        }
-        public void ExplosionProjectiles()
-        {
-            SoundEngine.PlaySound(SoundID.Item167, NPC.Center);
-            int halfBlobs = 6;
-            if (FargoSoulsUtil.HostCheck)
-            {
-                for (int i = -halfBlobs; i <= halfBlobs; i++)
-                {
-                    Vector2 dir = -Vector2.UnitY.RotatedBy(MathHelper.PiOver2 * 0.6f * i / halfBlobs);
-                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.07f);
-
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
                 }
             }
         }
@@ -833,7 +828,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             StretchX = MathHelper.Lerp(StretchX, xStretch, 0.3f);
             if (StretchX > 0)
                 scale.X *= 1 - StretchX * 0.42f;
-            
+
+            if (State == (int)States.Explosion)
+            {
+                Vector2 explosionScale = new(0.6f, 2f);
+                Vector2 explosionScale2 = new(1.2f, 0.5f);
+                int punchTime = 8;
+                if (Timer < explosionTelegraphTime - punchTime)
+                {
+                    scale = Vector2.Lerp(scale, explosionScale, MathF.Pow(Timer / (explosionTelegraphTime - punchTime), 0.4f));
+                }
+                else if (Timer < explosionTelegraphTime)
+                {
+                    scale = Vector2.Lerp(explosionScale, explosionScale2, MathF.Pow((Timer - (explosionTelegraphTime - punchTime)) / punchTime, 2f));
+                }
+                else
+                {
+                    scale = Vector2.Lerp(explosionScale2, scale, LumUtils.Saturate(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f)));
+                }
+            }
             var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor /*with { A = 200 }*/, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (resprite)
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);

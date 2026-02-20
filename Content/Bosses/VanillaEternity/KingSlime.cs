@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public ref float State => ref NPC.ai[1];
         public ref float Phase => ref NPC.ai[2];
         public ref float Timer => ref NPC.ai[3];
+        public int JumpiesCD;
         public int TeleportCD;
         public int ExplosionCD;
         public float Stretch;
@@ -59,28 +60,35 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             JumpCycle,
             Burst,
             Teleport,
-            Explosion
+            Explosion,
+            Jumpies
         };
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(DeathTimer);
+            binaryWriter.Write(JumpiesCD);
             binaryWriter.Write(TeleportCD);
             binaryWriter.Write(ExplosionCD);
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 binaryWriter.Write(CustomAI[i]);
             }
-            
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             DeathTimer = binaryReader.ReadInt32();
+            JumpiesCD = binaryReader.ReadInt32();
             TeleportCD = binaryReader.ReadInt32();
             ExplosionCD = binaryReader.ReadInt32();
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 CustomAI[i] = binaryReader.ReadSingle();
             }
+        }
+        public override void SetDefaults(NPC npc)
+        {
+            // base damage is 40
+            npc.damage = 35;
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -199,6 +207,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.Explosion:
                     Explosion();
+                    break;
+                case States.Jumpies:
+                    Jumpies();
                     break;
             }
             if (npc.velocity.Y < 0)
@@ -528,10 +539,83 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Timer >= telegraphTime + explosionTime)
             {
                 ResetToJumps();
-                ExplosionCD = 2;
+                ExplosionCD = PhaseTwo ? 1 : 2;
                 return;
             }
             Timer++;
+        }
+        public void Jumpies()
+        {
+            float up = 12;
+
+            ref float counter = ref CustomAI[1];
+            if (JumpWindup())
+                return;
+
+            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            if (Timer == 0) // before jump
+            {
+                if (NPC.velocity.Y == 0) // grounded
+                {
+                    int side = 16; // base jump values
+                    NPC.velocity.X = -xDir * side * 0.5f;
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    NPC.netUpdate = true;
+                }
+            }
+            else if (Timer == 1) // during jump
+            {
+                float threshold = 400;
+                float distanceFactor = MathF.Abs(Target.Center.X - NPC.Center.X) / threshold;
+                float accel = 0.35f;
+                if (NPC.velocity.X.NonZeroSign() != xDir || distanceFactor > 1)
+                    NPC.velocity.X += xDir * accel;
+                else
+                    NPC.velocity.X += xDir * accel * distanceFactor;
+                int cap = 14;
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -cap, cap);
+                NPC.noGravity = NPC.velocity.Y > 0;
+                if (NPC.velocity.Y == 0)
+                {
+                    //NPC.velocity.X = 0;
+                    Timer = 2;
+                    NPC.netUpdate = true;
+                }
+                else
+                {
+                    if (Math.Abs(NPC.velocity.Y) < 3)
+                        NPC.velocity.Y += 0.4f;
+                    else if (NPC.velocity.Y < 18)
+                        NPC.velocity.Y += 1;
+                }
+
+            }
+            else // after jump
+            {
+                if (counter < 4)
+                {
+                    counter++;
+                    SoundEngine.PlaySound(SoundID.Item154, NPC.position);
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    return;
+                }
+                NPC.velocity.X = 0;
+                Timer++;
+                float delay = 25;
+                if (WorldSavingSystem.MasochistModeReal)
+                {
+                    delay -= 10;
+                }
+                delay += NPC.GetLifePercent() * 25;
+                if (Timer > delay)
+                {
+                    ResetToJumps();
+                    ExplosionCD = PhaseTwo ? 1 : 2;
+                    return;
+                }
+            }
         }
         public void ExplosionProjectiles()
         {
@@ -595,16 +679,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetState();
                     State = (int)States.Explosion;
                 }
-                return;
             }
-            if (ExplosionCD > 0)
+            else
             {
-                ExplosionCD--;
+                if (ExplosionCD > 0)
+                {
+                    ExplosionCD--;
+                }
+                else if (Main.rand.NextBool(3))
+                {
+                    ResetState();
+                    State = (int)States.Explosion;
+                }
             }
-            else if (Main.rand.NextBool(3))
+
+            if (State == (int)States.Explosion && PhaseTwo)
             {
-                ResetState();
-                State = (int)States.Explosion;
+                if (JumpiesCD == 0)
+                    JumpiesCD++;
+                else
+                {
+                    State = (int)States.Jumpies;
+                    JumpiesCD = 0;
+                }
             }
         }
         public override bool? CanFallThroughPlatforms(NPC npc)

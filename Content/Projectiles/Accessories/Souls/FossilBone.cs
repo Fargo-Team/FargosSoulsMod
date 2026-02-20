@@ -23,31 +23,34 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void AI()
         {
-            Player player = Main.player[Projectile.owner];
 
             Projectile.rotation += 0.2f;
 
             bool slowdown = true;
             if (++Projectile.localAI[2] > 90f)
             {
-                if (player.active && !player.dead && !player.ghost)
+                foreach (var player in Main.ActivePlayers)
                 {
-                    int distance = player.HasEffect<IronEquippedEffect>() ? 80 + (IronEquippedEffect.GrabRangeBonus(player) / 2) : 80;
-                    if (player.Distance(Projectile.Center) < distance)
+                    if (player.Alive())
                     {
-                        slowdown = false;
-                        Projectile.velocity = Projectile.SafeDirectionTo(player.Center) * 9f;
-                        Projectile.timeLeft++;
-
-                        if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox))
+                        int distance = player.HasEffect<IronEquippedEffect>() ? 80 + (IronEquippedEffect.GrabRangeBonus(player) / 2) : 80;
+                        if (player.Distance(Projectile.Center) < distance)
                         {
-                            player.FargoSouls().HealPlayer(15);
-                            Projectile.Kill();
-                            FargoGlobalItem.OnRetrievePickup(player);
-                            return;
+                            slowdown = false;
+                            Projectile.velocity = Projectile.SafeDirectionTo(player.Center) * 9f;
+                            Projectile.timeLeft++;
+
+                            if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox))
+                            {
+                                player.FargoSouls().HealPlayer(15);
+                                Projectile.Kill();
+                                FargoGlobalItem.OnRetrievePickup(player);
+                                return;
+                            }
                         }
                     }
                 }
+               
             }
 
             if (slowdown)

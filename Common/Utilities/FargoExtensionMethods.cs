@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -271,6 +272,11 @@ namespace FargowiltasSouls //lets everything access it without using
         public static bool IsWeaponWithDamageClass(this Item item)
         {
             return (item.damage > 0 && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
+        }
+
+        public static bool Enemy(this NPC npc)
+        {
+            return npc.lifeMax > 10 && !npc.townNPC && npc.lifeMax != int.MaxValue;
         }
         /// <summary>
         /// Lower bound is 0 and inclusive, cap is exclusive

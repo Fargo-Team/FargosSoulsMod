@@ -115,8 +115,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DeactivatedMinionEffectCount = 0;
 
-        public int CrimsonRegenAmount;
-
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
         public int SnowEnchantBuildup;

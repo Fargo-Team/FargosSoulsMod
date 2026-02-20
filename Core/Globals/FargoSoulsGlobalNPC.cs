@@ -1221,7 +1221,7 @@ namespace FargowiltasSouls.Core.Globals
                 WoodCompletionEffect.WoodCheckDead(modPlayer, npc);
             }
 
-            if (Needled && npc.lifeMax > 10 && !npc.townNPC && npc.lifeMax != int.MaxValue) //super dummy
+            if (Needled && npc.Enemy()) //super dummy
             {
                 CactusEffect.CactusProc(npc, player);
             }

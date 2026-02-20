@@ -151,9 +151,7 @@ CrimsonEnchant: {
 	DisplayName: Crimson Enchantment
 	Tooltip:
 		'''
-		After taking a hit, if you avoid getting hit for 7 seconds, you get 50% of the health back
-		If you take another hit before you heal, the heal is cancelled
-		Does not affect hits dealing less than 10 damage
+		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
 		'The blood of your enemy is your rebirth'
 		'''
 }

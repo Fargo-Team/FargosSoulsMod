@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             for (int i = 0; i < 3; i++)
             {
                 Vector2 vel = (Item.shootSpeed + Main.rand.Next(-2, 2)) * Vector2.Normalize(Main.MouseWorld - player.itemLocation).RotatedByRandom(MathHelper.Pi / 14);
-                int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, Item.shoot, damage / 3, knockback, player.whoAmI);
+                int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, type, damage / 3, knockback, player.whoAmI);
             }
             return false;
         } 

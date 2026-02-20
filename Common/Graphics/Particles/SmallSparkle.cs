@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 		{
 			Opacity = Utils.GetLerpValue(Lifetime, Lifetime - FadeTime, Time, true);
 			Velocity *= 0.99f;
+            Rotation += RotationSpeed;
 		}
 
 		public override void Draw(SpriteBatch spriteBatch)

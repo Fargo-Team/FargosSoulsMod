@@ -5,7 +5,6 @@ using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -31,8 +30,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.knockBack = 6;
             Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
-            //Item.UseSound = SoundID.Item40;
-            Item.shoot = ModContent.ProjectileType<RoseTintedVisorDeathray>(); //guns just have this, don't ask
+            Item.shoot = ModContent.ProjectileType<RoseTintedVisorDeathray>();
             Item.shootSpeed = 3f;
             Item.channel = true;
             Item.noUseGraphic = true;
@@ -54,9 +52,19 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
         public override void HoldItem(Player player)
         {
+            Vector2 pos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(8 * player.direction, player.gravDir * -10);
+            Lighting.AddLight(pos + player.velocity, TorchID.Pink);
+
+            if (player.itemAnimation > 0)
+            {
+                float armrot = MathHelper.Lerp(120, 180, MathHelper.Clamp((float)player.itemAnimation / player.itemAnimationMax, 0.75f, 1));
+                if (Charges >= 6) armrot = 165;
+                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, MathHelper.ToRadians(armrot) * player.direction);
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, MathHelper.ToRadians(200) * player.direction);
+            }
+
             if (Charges == 6)
             {
-                Vector2 pos = (player.gravDir > 0 ? player.Top + Vector2.UnitY * 7 : player.Bottom - Vector2.UnitY * 7);
                 Particle p = new SmallSparkle(pos, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(2, 5), Color.DeepPink, 1f, 10,
                     Main.rand.NextFloat(MathHelper.TwoPi), Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
                 p.Spawn();
@@ -66,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 for (int i = 0; i < Charges; i++)
                 {
                     Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center).RotatedByRandom(MathHelper.Pi / 32) * Item.shootSpeed;
-                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Top + Vector2.UnitY * 8, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
+                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), pos with { X = player.MountedCenter.X}, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
                     player.velocity -= vel * 0.8f;
                 }
                 if (Charges >= 6)
@@ -83,8 +91,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             if (Charges < 6)
             {
-                SoundEngine.PlaySound(SoundID.Item25 with { Pitch = -0.5f + (Charges / 6f) }, player.Center);
+                SoundEngine.PlaySound(SoundID.Item75 with { Pitch = -0.5f + (Charges / 6f) }, player.Center);
                 Charges++;
+
+                Vector2 pos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(-5 * player.direction, player.gravDir * -14);
+                for (int i = 0; i < 4; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(pos - player.velocity, DustID.AncientLight, -Vector2.UnitY * i * player.gravDir, newColor: Color.Pink, Scale: 2f - (i * 0.2f));
+                    d.noGravity = true;
+                    d.customData = player;
+                }
             }
             return false;
         }

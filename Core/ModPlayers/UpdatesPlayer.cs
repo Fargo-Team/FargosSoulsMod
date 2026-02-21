@@ -6,6 +6,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
@@ -280,6 +281,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (!IsStillHoldingInSameDirectionAsMovement)
                     Player.runSlowdown += 0.2f;
+            }
+
+            if (Player.HasBuff<GladiatorBuff>())
+            {
+                float stats = 0.08f;
+                if (ForceEffect<GladiatorEnchant>())
+                    stats = 0.16f;
+                //player.GetDamage(DamageClass.Generic) += stats;
+                Player.endurance += stats;
+                Player.noKnockback = true;
             }
 
             if (!Player.HasEffect<StardustEffect>())

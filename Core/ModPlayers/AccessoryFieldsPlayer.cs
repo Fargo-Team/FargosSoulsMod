@@ -115,8 +115,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DeactivatedMinionEffectCount = 0;
 
-        public int CrimsonRegenAmount;
-
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
         public int SnowEnchantBuildup;
@@ -282,7 +280,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //bionomic cluster
         public bool SandsofTime;
         public bool NymphsPerfume;
-        public bool NymphsPerfumeRespawn;
         public int NymphsPerfumeRestoreLife;
         public bool RainbowSlime;
         public bool TimsConcoction;

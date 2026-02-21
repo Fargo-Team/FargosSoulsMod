@@ -387,9 +387,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Movement(pos, maxSpeed: maxSpeed, speedMultiplier: speed);
 
                 float rotationSpeed = MathHelper.Lerp(0, 0.53f, Timer / transitionTime);
-                int phaser = 3;
+                int phaser = 4;
                 if (WorldSavingSystem.MasochistModeReal)
-                    phaser = 2;
+                    phaser = 3;
                 if (Timer >= 20 && Timer % 20 == 0)
                 {
                     if (Phase < 2)
@@ -509,7 +509,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            for (int i = -1; i < 1; i++)
+                            for (int i = -1; i <= 1; i++)
                             {
                                 Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.7f);
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyGore>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
@@ -568,12 +568,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
-                        Projectile[] projs = FargoSoulsUtil.XWay(XAmount, NPC.GetSource_FromThis(), NPC.Center, ModContent.ProjectileType<BloodScythe>(), 1.5f, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
-                        float rot = Main.rand.NextFloat(MathF.Tau);
-                        foreach (var p in projs)
-                            p.velocity = p.velocity.RotatedBy(rot);
+                        SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            for (int i = -1; i <= 1; i++)
+                            {
+                                Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.7f);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyGore>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
+                            }
+                        }
                     }
                 }
                 else

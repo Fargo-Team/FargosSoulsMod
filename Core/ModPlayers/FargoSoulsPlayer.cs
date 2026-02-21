@@ -442,7 +442,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             SandsofTime = false;
             SecurityWallet = false;
             NymphsPerfume = false;
-            NymphsPerfumeRespawn = false;
             RainbowSlime = false;
             SkeletronArms = false;
             CirnoGraze = false;
@@ -577,7 +576,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void OnRespawn()
         {
-            if (NymphsPerfumeRespawn)
+            if (WorldSavingSystem.EternityMode)
                 NymphsPerfumeRestoreLife = 6;
         }
         public override void ModifyScreenPosition()
@@ -591,12 +590,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void UpdateDead()
         {
             bool wasSandsOfTime = SandsofTime;
-            bool wasNymphsPerfumeRespawn = NymphsPerfumeRespawn;
 
             ResetEffects();
 
             SandsofTime = wasSandsOfTime;
-            NymphsPerfumeRespawn = wasNymphsPerfumeRespawn;
 
             DevianttIntroduction = false;
 

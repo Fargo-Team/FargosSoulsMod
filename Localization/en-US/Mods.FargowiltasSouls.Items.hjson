@@ -1476,7 +1476,7 @@ ReinforcedPlating: {
 		Grants immunity to knockback and Defenseless
 		Reduces damage taken by 4%
 		Further increases defense and damage reduction while afflicted with a debuff
-		'Knock on metal'
+		'Not as heavy as you'd think'
 		'''
 }
 
@@ -1629,7 +1629,7 @@ WretchedPouch: {
 		Grants immunity to Shadowflame
 		While attacking, builds up shadowflame charge but reduces damage reduction by up to 10%
 		Stop attacking to consume shadowflame charge, releasing a burst of shadowflame tentacles
-		'Filled to the brim with occult ash'
+		'Don't breath it in!'
 		'''
 }
 
@@ -2148,7 +2148,7 @@ OrdinaryCarrot: {
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		<right> to increase view range (toggled off by default)
 		{$CommonItemTooltip.MajorStats}
-		'Plucked from the face of a defeated foe'
+		'Gotcha nose!'
 		'''
 }
 

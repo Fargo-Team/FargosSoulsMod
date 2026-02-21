@@ -962,4 +962,5 @@ QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
 BloodyGore.DisplayName: Bloody Gore
 SwordHitbox.DisplayName: Sword
-SlimeBloodsplosion.DisplayName: Slime Bloodsplosion
+HazardCircle.DisplayName: Hazard Circle
+SlimeBloodsplosion.DisplayName: Slime Explosion

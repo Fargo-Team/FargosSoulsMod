@@ -621,7 +621,7 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            int shrapnel = 0;
+            /*int shrapnel = 0;
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
                 Projectile proj = Main.projectile[i];
@@ -641,7 +641,7 @@ namespace FargowiltasSouls.Core.Globals
                 Color color = Color.Red;
                 float ringScale = npc.scale / 3f;
                 spriteBatch.Draw(texture, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, npc.rotation, origin2, ringScale, SpriteEffects.None, 0);
-            }
+            }*/
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override Color? GetAlpha(NPC npc, Color drawColor)

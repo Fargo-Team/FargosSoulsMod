@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                         if (p.aiStyle == ProjAIStyleID.DesertTigerBall)
                         {
                             //im glad these dont store their normal minion in any of their ai arrays :)
-                            //TODO: fix bug where having abigail and tiger at the same time randomly makes diverse minion counter to fucking die
+                            //TODO: fix bug where having abigail and tiger at the same time randomly causes diverse minion counter to fucking die
                             if (p.type == ProjectileID.StormTigerGem)
                             {
                                 foreach (Projectile g in Main.projectile.Where(g => g.active && g.type >= ProjectileID.StormTigerTier1 && g.type <= ProjectileID.StormTigerTier3))

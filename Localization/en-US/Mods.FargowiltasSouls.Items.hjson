@@ -1,3 +1,7 @@
+NoUpgrade: No upgrade
+Active: Active
+Inactive: Inactive
+
 AdamantiteEnchant: {
 	DisplayName: Adamantite Enchantment
 	Tooltip:
@@ -8,6 +12,7 @@ AdamantiteEnchant: {
 		Only works on weapons that directly fire projectiles
 		'Chaos'
 		'''
+	WizardEffect: Speed bonus increased to 33%
 }
 
 AncientCobaltEnchant: {
@@ -19,6 +24,7 @@ AncientCobaltEnchant: {
 		Hold down to fall faster
 		'Ancient Kobold'
 		'''
+	WizardEffect: Increased jump height, explosion damage, and size
 }
 
 AncientHallowEnchant: {
@@ -31,6 +37,7 @@ AncientHallowEnchant: {
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
 		'Have you power enough to wield me?'
 		'''
+	WizardEffect: Sword damage increased, projectile damage cap increased to 200
 }
 
 AncientShadowEnchant: {
@@ -42,6 +49,7 @@ AncientShadowEnchant: {
 		4 second cooldown 
 		'But what if it could get darker than dark?'
 		'''
+	WizardEffect: Increased damage
 }
 
 ApprenticeEnchant: {
@@ -53,6 +61,7 @@ ApprenticeEnchant: {
 		Consumables are consumed, mana is spent, and ammo is selected
 		'A long way to perfection'
 		'''
+	WizardEffect: Secondary weapon frequency increased to 1/4
 }
 
 AshWoodEnchant: {
@@ -64,6 +73,7 @@ AshWoodEnchant: {
 		Provides 3 seconds of immunity to lava and reduces damage from touching lava
 		'You're telling me this isn't wood?'
 		'''
+	WizardEffect: Reduced fireball cooldown, increased damage softcap
 }
 
 BeeEnchant: {
@@ -77,6 +87,7 @@ BeeEnchant: {
 		[i:HiveBackpack] Effects of Hive Pack
 		'According to all known laws of aviation, there is no way a bee should be able to fly'
 		'''
+	WizardEffect: Increased wing strength and bee swarm damage
 }
 
 BeetleEnchant: {
@@ -88,6 +99,7 @@ BeetleEnchant: {
 		3 beetles die when taking damage
 		'The unseen life of dung courses through your veins'
 		'''
+	WizardEffect: Beetle cap increased to 9, increased buildup speed
 }
 
 BorealWoodEnchant: {
@@ -97,6 +109,7 @@ BorealWoodEnchant: {
 		Attacks will periodically be accompanied by 3 snowballs
 		'The cooler wood'
 		'''
+	WizardEffect: Increased snowball count to 6, reduced cooldown and increased damage softcap
 }
 
 CactusEnchant: {
@@ -108,6 +121,7 @@ CactusEnchant: {
 		Passive cactuses become harmless
 		'It's the quenchiest!'
 		'''
+	WizardEffect: Needle damage, amount, and range increased
 }
 
 ChlorophyteEnchant: {
@@ -122,6 +136,7 @@ ChlorophyteEnchant: {
 		[i:213] Increases alchemy plant collection
 		'The jungle's essence crystallizes around you'
 		'''
+	WizardEffect: Increased dash speed and energy damage
 }
 
 CobaltEnchant: {
@@ -134,6 +149,7 @@ CobaltEnchant: {
 		Hold down to fall faster
 		'I can't believe it's not Palladium'
 		'''
+	WizardEffect: Increased explosion damage
 }
 
 CopperEnchant: {
@@ -145,6 +161,7 @@ CopperEnchant: {
 		5 second cooldown, decreasing faster on critical strikes or hits on wet enemies
 		'And his music was electric'
 		'''
+	WizardEffect: Arc count increased to 8, lightning damage increased
 }
 
 CrimsonEnchant: {
@@ -154,6 +171,7 @@ CrimsonEnchant: {
 		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
 		'The blood of your enemy is your rebirth'
 		'''
+	WizardEffect: Increased movement speed and lifesteal
 }
 
 CrystalAssassinEnchant: {
@@ -166,6 +184,7 @@ CrystalAssassinEnchant: {
 		First Strike causes your next attack to guarantee a critical strike
 		'Reach for the summit'
 		'''
+	WizardEffect: Reduced dash cooldown
 }
 
 DarkArtistEnchant: {
@@ -177,6 +196,7 @@ DarkArtistEnchant: {
 		Summons a Flameburst that will also fire homing flamebursts while you attack
 		'The shadows hold more than they seem'
 		'''
+	WizardEffect: Secondary weapon frequency increased to 1/4
 }
 
 EbonwoodEnchant: {
@@ -188,11 +208,13 @@ EbonwoodEnchant: {
 		Corruption causes attacks to deal up to 3 flat extra damage and grants up to 4% damage reduction
 		'Untapped potential'
 		'''
+	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 10% respectively
 }
 
 ForbiddenEnchant: {
 	DisplayName: Forbidden Enchantment
 	Tooltip: "'Walk like an Egyptian'"
+	WizardEffect: Cooldown decreased to 10 seconds, damage increased
 }
 
 FossilEnchant: {
@@ -204,6 +226,7 @@ FossilEnchant: {
 		Upon reaching zero health, you will revive with 50 health and spawn several bones
 		'Beyond a forgotten age'
 		'''
+	WizardEffect: Revive health increased to 200 and revive bone count doubled
 }
 
 FrostEnchant: {
@@ -215,6 +238,7 @@ FrostEnchant: {
 		The mist aggressively follows the closest enemy
 		'Let's coat the world in a deep freeze'
 		'''
+	WizardEffect: Increased damage
 }
 
 GladiatorEnchant: {
@@ -225,6 +249,7 @@ GladiatorEnchant: {
 		Spear rain is stronger while close to the Gladiator Banner
 		'Are you not entertained?'
 		'''
+	WizardEffect: Doubled damage reduction and spear rain damage
 }
 
 GoldEnchant: {
@@ -234,6 +259,7 @@ GoldEnchant: {
 		Your attacks inflict Midas
 		'Gold makes the world go round'
 		'''
+	WizardEffect: Increased shell duration
 }
 
 HallowEnchant: {
@@ -246,6 +272,7 @@ HallowEnchant: {
 		'Hit me with your best shot'
 		'''
 	OverTime: over time
+	WizardEffect: Increased potion heal bonus from 40% to 70%, doubled repel duration, increased damage
 }
 
 HuntressEnchant: {
@@ -258,6 +285,7 @@ HuntressEnchant: {
 		Homing and minion shots do not benefit from stacks
 		'Accuracy brings power'
 		'''
+	WizardEffect: Flat damage increased to 5, stack reduction on misses decreased to 3
 }
 
 IronEnchant: {
@@ -277,6 +305,7 @@ IronEnchant: {
 		Your reforges always grant a great prefix for +50% cost
 		Increases item grab range
 		'''
+	WizardEffect: Increases grab range, increases damage reduction to 28%
 }
 
 JungleEnchant: {
@@ -290,6 +319,7 @@ JungleEnchant: {
 		[i:213] Increases alchemy plant collection
 		'The wrath of the jungle dwells within'
 		'''
+	WizardEffect: Increased dash speed and spore damage
 }
 
 LeadEnchant: {
@@ -301,6 +331,7 @@ LeadEnchant: {
 		Lead Poisoning deals damage over time and spreads to nearby enemies
 		'Not recommended for eating'
 		'''
+	WizardEffect: Lead Poisoning damage increased, DoT resistance increased to 60%
 }
 
 MeteorEnchant: {
@@ -312,6 +343,7 @@ MeteorEnchant: {
 		[i:Magiluminescence] Effects of Magiluminescence
 		'Drop a draco on 'em'
 		'''
+	WizardEffect: Increased meteor damage, size, and frequency
 }
 
 MinerEnchant: {
@@ -324,6 +356,7 @@ MinerEnchant: {
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
 		'The planet trembles with each swing of your pick'
 		'''
+	WizardEffect: Increased mining speed
 }
 
 MoltenEnchant: {
@@ -335,6 +368,7 @@ MoltenEnchant: {
 		+15% damage while any enemy is ignited
 		'They shall know the fury of hell' 
 		'''
+	WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
 }
 
 MonkEnchant: {
@@ -347,6 +381,7 @@ MonkEnchant: {
 		Dash cooldown is longer than normal dashes
 		'Return to Monk'
 		'''
+	WizardEffect: Increased dash damage
 }
 
 MythrilEnchant: {
@@ -357,6 +392,7 @@ MythrilEnchant: {
 		Bonus ends after attacking for 3 seconds and rebuilds over 5 seconds
 		'You feel the knowledge of your weapons seep into your mind'
 		'''
+	WizardEffect: Max attack speed bonus increased and lasts longer
 }
 
 NebulaEnchant: {
@@ -368,6 +404,7 @@ NebulaEnchant: {
 		3 second cooldown
 		'The pillars of creation have shined upon you'
 		'''
+	WizardEffect: Nebula shots deal increased damage and spawn 2 nebula boosters
 }
 
 NecroEnchant: {
@@ -380,6 +417,7 @@ NecroEnchant: {
 		Bosses will drop a bone pile every 10% of their health lost, dealing 2.5% of the bosses max health
 		'Welcome to the bone zone'
 		'''
+	WizardEffect: Graves have increased size, float, and slightly home in on you when you're close
 }
 
 NinjaEnchant: {
@@ -390,6 +428,7 @@ NinjaEnchant: {
 		Your attacks consume 1 stealth, gaining 2x velocity and knockback, and +16% critical strike chance
 		'Wait for when the moment is right'
 		'''
+	WizardEffect: Crit chance increased to 30%, maximum player speed where effect activates increased
 }
 
 ObsidianEnchant: {
@@ -401,6 +440,7 @@ ObsidianEnchant: {
 		While afflicted with a debuff or lava wet, your attacks spawn fire explosions
 		'The earth calls'
 		'''
+	WizardEffect: Grants explosions at all times, explosions deal more damage while under a debuff or lava wet
 }
 
 OrichalcumEnchant: {
@@ -411,6 +451,7 @@ OrichalcumEnchant: {
 		Your attacks inflict Orichalcum Poison for a short duration
 		'Nature blesses you'
 		'''
+	WizardEffect: Debuff damage further increased to 150%
 }
 
 PalladiumEnchant: {
@@ -421,11 +462,13 @@ PalladiumEnchant: {
 		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
 		'You feel your wounds slowly healing'
 		'''
+	WizardEffect: Increased orb damage, increased lifesteal to 15
 }
 
 PalmWoodEnchant: {
 	DisplayName: Palm Wood Enchantment
 	Tooltip: "'Alarmingly calm'"
+	WizardEffect: Palm tree attack speed, damage, and size increased
 }
 
 PearlwoodEnchant: {
@@ -437,6 +480,7 @@ PearlwoodEnchant: {
 		Your attacks occasionally spawn mana pickups on hit
 		'Too little, too late…'
 		'''
+	WizardEffect: Your crits reroll twice, increased star damage
 }
 
 PlatinumEnchant: {
@@ -446,6 +490,7 @@ PlatinumEnchant: {
 		20% chance for non-boss enemies to drop loot 4 more times when defeated by you
 		'Its value is immeasurable'
 		'''
+	WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
 }
 
 PumpkinEnchant: {
@@ -457,6 +502,7 @@ PumpkinEnchant: {
 		Enemies that touch them will destroy them and take damage
 		'Your sudden pumpkin craving will never be satisfied'
 		'''
+	WizardEffect: Pumpkins can grow while flying, heal for twice as much and deal more damage
 }
 
 RainEnchant: {
@@ -471,6 +517,7 @@ RainEnchant: {
 		'Come again some other day'
 		'''
 	VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
+	WizardEffect: Umbrella can block up to 400 damage and reflected damage is tripled
 }
 
 RedRidingEnchant: {
@@ -486,6 +533,7 @@ RedRidingEnchant: {
 		Homing and minion shots do not benefit from stacks
 		'Big Bad Red Riding Hood'
 		'''
+	WizardEffect: Decreased arrow rain cooldown and increased damage
 }
 
 RichMahoganyEnchant: {
@@ -497,6 +545,7 @@ RichMahoganyEnchant: {
 		Launching into an enemy with a grapple deals high damage and knockback on contact, scaling with launch speed
 		'Guaranteed to keep you hooked'
 		'''
+	WizardEffect: Hooks pull 2x as fast, damage reduction and launch damage tripled
 }
 
 ShadewoodEnchant: {
@@ -508,6 +557,7 @@ ShadewoodEnchant: {
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
 		'''
+	WizardEffect: Aura size and blood damage increased, causes an additional ichor puncture
 }
 
 ShadowEnchant: {
@@ -518,6 +568,7 @@ ShadowEnchant: {
 		Attacking a Shadow Orb will cause it to release a burst of homing shadow energy
 		'You feel your body slip into the deepest of shadows'
 		'''
+	WizardEffect: Increased Shadow Orb count
 }
 
 ShinobiEnchant: {
@@ -531,6 +582,7 @@ ShinobiEnchant: {
 		Dashing into any wall teleports you to the next opening
 		'Village Hidden in the Wall'
 		'''
+	WizardEffect: Increased dash damage
 }
 
 ShroomiteEnchant: {
@@ -543,6 +595,7 @@ ShroomiteEnchant: {
 		'Made with real shrooms!'
 		'''
 	AndMushroomPower: and grants the Mushroom Power buff
+	WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and count increased
 }
 
 SilverEnchant: {
@@ -553,6 +606,7 @@ SilverEnchant: {
 		Reduces shield guard cooldown
 		'Reflection'
 		'''
+	WizardEffect: Parrying blocks up to 200 damage, Parry Boost duration tripled
 }
 
 SnowEnchant: {
@@ -563,6 +617,7 @@ SnowEnchant: {
 		Mist size and damage is built up over time while far from enemies, faster while not attacking
 		'It's Burning Cold Outside'
 		'''
+	WizardEffect: Increased damage
 }
 
 SolarEnchant: {
@@ -575,6 +630,7 @@ SolarEnchant: {
 		Solar bursts inflict the Solar Flare debuff
 		'Too hot to handle'
 		'''
+	WizardEffect: Increased solar burst damage and radius
 }
 
 SpectreEnchant: {
@@ -587,6 +643,7 @@ SpectreEnchant: {
 		As a ghost you are immune, faster, have infinite flight time and can't attack, lasting for 5 seconds
 		'Their lifeforce will be their undoing'
 		'''
+	WizardEffect: Revive health increased to 200, revive spirit count doubled, spirit damage doubled
 }
 
 SpiderEnchant: {
@@ -598,11 +655,13 @@ SpiderEnchant: {
 		Instead of dealing extra damage, summon weapon crits spawn spiderlings, which can crit
 		'Arachnophobia is punishable by arachnid induced death'
 		'''
+	WizardEffect: 7% extra critical strike chance, increased spiderling damage
 }
 
 SpookyEnchant: {
 	DisplayName: Spooky Enchantment
 	Tooltip: "'Melting souls since 1902'"
+	WizardEffect: Decreased cooldown, increased scythe size and damage
 }
 
 SquireEnchant: {
@@ -615,6 +674,7 @@ SquireEnchant: {
 		Increases the effectiveness of healing sources by 10%
 		'Squire, will you hurry?'
 		'''
+	WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
 }
 
 StardustEnchant: {
@@ -624,6 +684,7 @@ StardustEnchant: {
 		A stardust guardian will protect you from nearby enemies
 		'The power of the Stand is yours'
 		'''
+	WizardEffect: Timestop cooldown decreased to 75 seconds
 }
 
 TikiEnchant: {
@@ -636,6 +697,7 @@ TikiEnchant: {
 		In Eternity Mode, whips can benefit from melee speed again
 		'Aku Aku!'
 		'''
+	WizardEffect: Bonus whip range increased to 40%, projectile damage bonus increased to 1.25x
 }
 
 TinEnchant: {
@@ -649,6 +711,7 @@ TinEnchant: {
 		'''
 	CritUp: +{0}% crit
 	CritReset: -{0}% crit
+	WizardEffect: Greatly reduced proc cooldown, max bonus increased to 35%
 }
 
 TitaniumEnchant: {
@@ -662,6 +725,7 @@ TitaniumEnchant: {
 		This has a cooldown of 15 seconds, during which you cannot gain shards
 		'Who needs a dodge when you're indestructible'
 		'''
+	WizardEffect: Titanium Shield duration increased and maximum damage reduction increased by 10%
 }
 
 TungstenEnchant: {
@@ -673,6 +737,7 @@ TungstenEnchant: {
 		2.5 second cooldown
 		'Become fully accustomed to the intensity of it's density'
 		'''
+	WizardEffect: Shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {
@@ -687,6 +752,7 @@ TurtleEnchant: {
 		While shelled, projectiles and contact damage are reflected for 500% damage
 		'You suddenly have the urge to hide in a shell'
 		'''
+	WizardEffect: Increased shelled damage reduction to 80% and Shell Smash duration to 30 seconds
 }
 
 ValhallaKnightEnchant: {
@@ -699,6 +765,7 @@ ValhallaKnightEnchant: {
 		Increases the effectiveness of healing sources by 15%
 		'Valhalla calls'
 		'''
+	WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
 }
 
 VortexEnchant: {
@@ -709,6 +776,7 @@ VortexEnchant: {
 		10 second cooldown
 		'Tear into reality'
 		'''
+	WizardEffect: Laser damage increased
 }
 
 WizardEnchant: {
@@ -719,6 +787,7 @@ WizardEnchant: {
 		Upgraded effects are stated in the description
 		'We love casting spells'
 		'''
+	WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -731,6 +800,7 @@ WoodEnchant: {
 		'Shopkeepers hate this trick'
 		Humble beginnings…
 		'''
+	WizardEffect: Bestiary and banner multiplier increased to 5
 }
 
 SquirrelCharm: {
@@ -1474,7 +1544,7 @@ ReinforcedPlating: {
 		Grants immunity to knockback and Defenseless
 		Reduces damage taken by 4%
 		Further increases defense and damage reduction while afflicted with a debuff
-		'Knock on metal'
+		'Not as heavy as you'd think'
 		'''
 }
 
@@ -1627,7 +1697,7 @@ WretchedPouch: {
 		Grants immunity to Shadowflame
 		While attacking, builds up shadowflame charge but reduces damage reduction by up to 10%
 		Stop attacking to consume shadowflame charge, releasing a burst of shadowflame tentacles
-		'Filled to the brim with occult ash'
+		'Don't breath it in!'
 		'''
 }
 
@@ -2146,7 +2216,7 @@ OrdinaryCarrot: {
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		<right> to increase view range (toggled off by default)
 		{$CommonItemTooltip.MajorStats}
-		'Plucked from the face of a defeated foe'
+		'Gotcha nose!'
 		'''
 }
 
@@ -3171,6 +3241,7 @@ AnglerEnchant: {
 		Increases fishing power by 20, allows fishing in lava and bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		'''
+	WizardEffect: All fishing rods have 5 extra lures
 }
 
 LifelightBag: {
@@ -3292,7 +3363,6 @@ TheBaronsTusk: {
 		Hitting enemies that have more than 15 embedded shrapnel with the tusk rips it out
 		The rip deals a large chunk of damage and is guaranteed to critically strike
 		Cannot crit normally, but special crit damage scales with your crit chance
-		Shrapnel is also ripped out when the enemy dies
 		'''
 }
 
@@ -3428,7 +3498,7 @@ OncomingMutantItem: {
 }
 
 Extra: {
-	StarlightTungsten: 0.75x damage when used with Tungsten Enchantment
+	StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	DefensePrefixMaxLife: +{0} max life
 	ViolentPrefix: +{0}% attack speed
 	EternityItem: Eternity

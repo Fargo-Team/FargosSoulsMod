@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, type, damage, knockback, player.whoAmI, i == 0 ? 0 : 1, ai2: player.maxTurrets); //ai0 sets first turret as the real one
             }
-            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<GlowRingHollow>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 30);
+            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<HazardCircle>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 60);
             player.UpdateMaxTurrets();
             return false;
         }

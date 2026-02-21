@@ -3583,7 +3583,7 @@ OncomingMutantItem: {
 }
 
 Extra: {
-	// StarlightTungsten: 0.75x damage when used with Tungsten Enchantment
+	// StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	// DefensePrefixMaxLife: +{0} max life
 	// ViolentPrefix: +{0}% attack speed
 	EternityItem: Eternidade

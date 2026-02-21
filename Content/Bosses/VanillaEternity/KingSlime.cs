@@ -800,7 +800,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
             
-            spriteBatch.Draw(TextureAssets.Ninja.Value, new Vector2(npc.position.X - screenPos.X + npc.width / 2f + ninjaOffset.X, npc.position.Y - screenPos.Y + npc.height / 2f + ninjaOffset.Y), new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
             
             // We have to manually set drawing to immediate mode when rendering
             // the NPC normally.  Bestiary icons don't have this requirement.
@@ -833,14 +833,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 Vector2 explosionScale = new(0.6f, 2f);
                 Vector2 explosionScale2 = new(1.2f, 0.5f);
-                int punchTime = 8;
+                int punchTime = 24;
                 if (Timer < explosionTelegraphTime - punchTime)
                 {
                     scale = Vector2.Lerp(scale, explosionScale, MathF.Pow(Timer / (explosionTelegraphTime - punchTime), 0.4f));
                 }
                 else if (Timer < explosionTelegraphTime)
                 {
-                    scale = Vector2.Lerp(explosionScale, explosionScale2, MathF.Pow((Timer - (explosionTelegraphTime - punchTime)) / punchTime, 2f));
+                    scale = Vector2.Lerp(explosionScale, explosionScale2, MathF.Pow((Timer - (explosionTelegraphTime - punchTime)) / punchTime, 5f));
                 }
                 else
                 {
@@ -871,7 +871,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             };
 
             var spriteEffects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            center.Y += npc.gfxOffY - (70f - yOffset) * scale.Y;
+            center.Y += npc.gfxOffY - (78f - yOffset) * scale.Y;
 
             float crownUp = 30 * StretchX;
             spriteBatch.UseBlendState(BlendState.Additive);
@@ -884,7 +884,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * P2Visuals * npc.scale;
                     Color color = Color.Red;
 
-                    spriteBatch.Draw(crownTexture, center + afterimageOffset- screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+                    spriteBatch.Draw(crownTexture, center + afterimageOffset - screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
                 }
             }
             spriteBatch.ResetToDefault();

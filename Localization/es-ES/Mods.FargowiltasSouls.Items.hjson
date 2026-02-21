@@ -151,7 +151,7 @@ CrimsonEnchant: {
 	// DisplayName: Crimson Enchantment
 	/* Tooltip:
 		'''
-		While you don't have Potion Sickness, your attacks steal a small amount of life from enemies
+		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
 		'The blood of your enemy is your rebirth'
 		''' */
 }
@@ -974,7 +974,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
-		[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster (works from inventory or vanity slots)
+		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster"
@@ -985,7 +985,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
-		[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster (works from inventory or vanity slots)
+		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
 		''' */
 }
@@ -1387,7 +1387,6 @@ NymphsPerfume: {
 	/* Tooltip:
 		'''
 		Grants immunity to Hexed
-		You respawn with more life (works from inventory or vanity slots)
 		Attacks produce lifestealing hearts occasionally
 		'The scent is somewhat overpowering'
 		''' */
@@ -3023,18 +3022,8 @@ Masochist: {
 		[c/00FFFF:Enables Eternity Mode: A new mode above Expert for Terraria veterans. The intended Fargo experience.]
 		World must be in Expert Mode
 		Enables Masochist Mode if world is in Master Mode or above
-		Features include:
-
-		-Reworks bosses and enemies, making them stronger
-		-Enables Master Mode drops
-		-New Eternity-exclusive item drops
-		-Deviantt provides a starter pack and progress-based advice
-		-Improves base stats
-		-Player damage reduction is now scaled to emulate multiplicative scaling: 
-		 Every additional 15% DR reduces damage by 15% compared to the previous value, instead of being additive
-		-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs unless in Masochist Mode
-		-Changes the functionality and strength of certain items
-		-In Masochist Mode multiplayer, each player can only respawn once per bossfight (can be toggled)
+		{$Mods.FargowiltasSouls.UI.ExpandedFeatures}
+		{$Mods.FargowiltasSouls.UI.MasochistMultiplayer}
 
 		Cannot be used while a boss is alive
 		[i:1612][c/00ff00:Recommended to use Fargo's Mutant Mod Debuff Display (in config)]

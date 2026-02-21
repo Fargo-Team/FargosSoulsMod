@@ -2,19 +2,20 @@
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Patreon.Sasha
 {
     public class MissDrakovisFishingPole : PatreonModItem
     {
-        private int mode = 1;
-
-        int modeSwitchCD;
-
+        private int ItemMode;
+        private readonly string modeString = "FargowiltasSouls_MDFP_ItemMode";
         public override void SetDefaults()
         {
             Item.damage = 360;
@@ -23,31 +24,59 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             Item.value = Item.sellPrice(0, 15);
             Item.rare = ItemRarityID.Red;
             Item.autoReuse = true;
+            Item.noMelee = true;
 
             SetUpItem();
         }
+        public override bool? PrefixChance(int pre, UnifiedRandom rand) => false;
 
         public override Vector2? HoldoutOffset()
         {
             return new Vector2(-8, -8);
         }
 
-        public override bool AltFunctionUse(Player player)
+        public override bool? CanAutoReuseItem(Player player)
         {
-            return modeSwitchCD <= 0;
-        }
-
-        public override void HoldItem(Player player)
-        {
-            if (modeSwitchCD > 0)
-                modeSwitchCD--;
+            bool? val = base.CanAutoReuseItem(player);
+            if (player.altFunctionUse == 2)
+            {
+                val = false;
+            }
+            return val;
         }
 
         public override bool NeedsAmmo(Player player)
         {
             // Fixes a bug where having no ammo in the ranged mode prevents
             // switching.
-            return player.altFunctionUse != 2;
+            return player.altFunctionUse != 2 && ItemMode == 1;
+        }
+        public override bool CanConsumeAmmo(Item ammo, Player player)
+        {
+            return ItemMode == 1 && Main.rand.NextBool();
+        }
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (player.altFunctionUse == 2 || ItemMode != 2)
+            {
+                reduce = 0;
+                mult = 0;
+            }
+        }
+
+        public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
+        {
+            // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
+        }
+
+        public override float UseSpeedMultiplier(Player player)
+        {
+            var val = base.UseSpeedMultiplier(player);
+            if (player.altFunctionUse == 2)
+            {
+                val *= 2; // Make sure it swaps fast
+            }
+            return val;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -55,24 +84,18 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             //right click
             if (player.altFunctionUse == 2)
             {
-                if (++mode > 4)
-                    mode = 1;
-
-                SetUpItem();
-
-                modeSwitchCD = Item.useTime;
                 return false;
             }
 
-            switch (mode)
+            switch (ItemMode)
             {
                 //melee
-                case 1:
+                case 0:
                     Projectile.NewProjectile(source, position, velocity, type, (int)(damage * 0.75), knockback, player.whoAmI, 0f, 1f);
                     break;
 
                 //range
-                case 2:
+                case 1:
                     {
                         Vector2 speed = velocity;
 
@@ -92,11 +115,11 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                             }
                         }
 
-                        for (int i = 0; i < Main.maxNPCs; i++) //shoot an extra bullet at every nearby enemy
+                        foreach (NPC npc in Main.ActiveNPCs) //shoot an extra bullet at every nearby enemy
                         {
-                            if (Main.npc[i].active && Main.npc[i].CanBeChasedBy() && player.Distance(Main.npc[i].Center) < 1000f)
+                            if (npc.active && npc.CanBeChasedBy() && player.Distance(npc.Center) < 1000f)
                             {
-                                Vector2 bulletSpeed = 2f * speed.Length() * player.SafeDirectionTo(Main.npc[i].Center);
+                                Vector2 bulletSpeed = 2f * speed.Length() * player.SafeDirectionTo(npc.Center);
                                 Projectile.NewProjectile(source, position, bulletSpeed, type, damage / 2, knockback, player.whoAmI);
 
                                 for (int j = 0; j < 3; j++)
@@ -111,7 +134,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     break;
 
                 //magic
-                case 3:
+                case 2:
                     {
                         Vector2 speed = velocity;
                         for (int i = -2; i <= 2; i++)
@@ -124,111 +147,129 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     break;
 
                 //summon
-                case 4:
-                    FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, (int)(Item.damage / 2 / 3), knockback, player.whoAmI);
+                case 3:
+                    player.AddBuff(Item.buffType, 2);
+                    FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, Item.damage / 6, knockback, player.whoAmI);
                     break;
 
-                //throwing
-                default:
-                    for (int i = 0; i < 10; i++)
-                    {
-                        Projectile.NewProjectile(source, position, 4f * new Vector2(velocity.X + Main.rand.Next(-2, 2), velocity.Y + Main.rand.Next(-2, 2)), type, damage, knockback, player.whoAmI);
-                    }
-                    break;
+                    //throwing
+                    /*default:
+                        for (int i = 0; i < 10; i++)
+                        {
+                            Projectile.NewProjectile(source, position, 4f * new Vector2(velocity.X + Main.rand.Next(-2, 2), velocity.Y + Main.rand.Next(-2, 2)), type, damage, knockback, player.whoAmI);
+                        }
+                        break;*/
             }
 
             return false;
         }
 
-        private void SetUpItem()
+        public override bool AltFunctionUse(Player player)
         {
-            ResetDamageType();
+            ref int mode = ref ItemMode;
+            mode++;
+            mode %= 4;
+            SetUpItem(mode);
+            return true;
+        }
 
+        private void SetUpItem(int mode = 0)
+        {
             switch (mode)
             {
                 //melee
-                case 1:
+                case 0:
                     Item.DamageType = DamageClass.Melee;
                     Item.shoot = ModContent.ProjectileType<PufferRang>();
+                    Item.useAmmo = AmmoID.None;
+                    Item.mana = 0;
+                    Item.buffType = 0;
 
                     Item.useStyle = ItemUseStyleID.Swing;
-                    Item.useTime = 12;
-                    Item.useAnimation = 12;
+                    Item.useTime = Item.useAnimation = 12;
                     Item.UseSound = SoundID.Item1;
-                    Item.knockBack = 6;
-                    Item.noMelee = true;
+                    Item.knockBack = 6f;
                     Item.shootSpeed = 15f;
                     break;
 
                 //range
-                case 2:
+                case 1:
                     Item.DamageType = DamageClass.Ranged;
                     Item.shoot = ProjectileID.Bullet;
-
-                    Item.knockBack = 6.5f;
-                    Item.useStyle = ItemUseStyleID.Shoot;
-                    Item.useAnimation = 65;
-                    Item.useTime = 65;
                     Item.useAmmo = AmmoID.Bullet;
+                    Item.mana = 0;
+                    Item.buffType = 0;
+
+                    Item.useStyle = ItemUseStyleID.Shoot;
+                    Item.useTime = Item.useAnimation = 65;
                     Item.UseSound = SoundID.Item36;
+                    Item.knockBack = 6.5f;
                     Item.shootSpeed = 12f;
-                    Item.noMelee = true;
                     break;
 
                 //magic
-                case 3:
+                case 2:
                     Item.DamageType = DamageClass.Magic;
-                    Item.mana = 45;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
+                    Item.useAmmo = AmmoID.None;
+                    Item.mana = 45;
+                    Item.buffType = 0;
 
-                    Item.knockBack = 3f;
                     Item.useStyle = ItemUseStyleID.Shoot;
-                    Item.useAnimation = 25;
-                    Item.useTime = 25;
+                    Item.useTime = Item.useAnimation = 25;
                     Item.UseSound = SoundID.Item85;
+                    Item.knockBack = 3f;
                     Item.shootSpeed = 30f;
-                    Item.noMelee = true;
                     break;
 
                 //minion
-                case 4:
+                case 3:
                     Item.DamageType = DamageClass.Summon;
-                    Item.mana = 10;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
-
-                    Item.useTime = 36;
-                    Item.useAnimation = 36;
-                    Item.useStyle = ItemUseStyleID.Swing;
-                    Item.noMelee = true;
-                    Item.knockBack = 3;
-                    Item.UseSound = SoundID.Item44;
-                    Item.shootSpeed = 10f;
+                    Item.useAmmo = AmmoID.None;
+                    Item.mana = 0;
                     Item.buffType = ModContent.BuffType<FishMinionBuff>();
-                    Item.buffTime = 3600;
-                    Item.autoReuse = true;
-                    break;
-
-                //throwing
-                case 5:
-                    Item.DamageType = DamageClass.Throwing;
-                    Item.shoot = ModContent.ProjectileType<SpikyLure>();
 
                     Item.useStyle = ItemUseStyleID.Swing;
-                    Item.shootSpeed = 5f;
-                    Item.knockBack = 1f;
-                    Item.UseSound = SoundID.Item1;
-                    Item.useAnimation = 15;
-                    Item.useTime = 15;
-                    Item.noMelee = true;
+                    Item.useTime = Item.useAnimation = 15;
+                    Item.UseSound = SoundID.Item44;
+                    Item.knockBack = 3f;
+                    Item.shootSpeed = 10f;
                     break;
+
+                    //throwing
+                    /*case 4:
+                        Item.DamageType = DamageClass.Throwing;
+                        Item.shoot = ModContent.ProjectileType<SpikyLure>();
+
+                        Item.useStyle = ItemUseStyleID.Swing;
+                        Item.shootSpeed = 5f;
+                        Item.knockBack = 1f;
+                        Item.UseSound = SoundID.Item1;
+                        Item.useAnimation = 15;
+                        Item.useTime = 15;
+                        break;*/
             }
         }
 
-        private void ResetDamageType()
+        public override void NetSend(BinaryWriter writer)
         {
-            Item.DamageType = DamageClass.Generic;
-            Item.mana = 0;
-            Item.useAmmo = AmmoID.None;
+            writer.Write((byte)ItemMode);
+        }
+
+        public override void NetReceive(BinaryReader reader)
+        {
+            ItemMode = reader.ReadByte();
+        }
+
+        public override void SaveData(TagCompound tag)
+        {
+            tag.Add(modeString, ItemMode);
+        }
+        public override void LoadData(TagCompound tag)
+        {
+            if (tag.ContainsKey(modeString) && tag[modeString] is int mode)
+                ItemMode = mode;
         }
 
         public override void AddRecipes()

@@ -31,7 +31,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static void PassiveEffects(Player player, Item item)
         {
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            fargoPlayer.NymphsPerfumeRespawn = true;
         }
         public static void ActiveEffects(Player player, Item item)
         {

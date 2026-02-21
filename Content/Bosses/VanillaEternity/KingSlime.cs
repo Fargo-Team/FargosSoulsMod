@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public ref float State => ref NPC.ai[1];
         public ref float Phase => ref NPC.ai[2];
         public ref float Timer => ref NPC.ai[3];
+        public int JumpiesCD;
         public int TeleportCD;
         public int ExplosionCD;
         public float Stretch;
@@ -59,28 +60,35 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             JumpCycle,
             Burst,
             Teleport,
-            Explosion
+            Explosion,
+            Jumpies
         };
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(DeathTimer);
+            binaryWriter.Write(JumpiesCD);
             binaryWriter.Write(TeleportCD);
             binaryWriter.Write(ExplosionCD);
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 binaryWriter.Write(CustomAI[i]);
             }
-            
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             DeathTimer = binaryReader.ReadInt32();
+            JumpiesCD = binaryReader.ReadInt32();
             TeleportCD = binaryReader.ReadInt32();
             ExplosionCD = binaryReader.ReadInt32();
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 CustomAI[i] = binaryReader.ReadSingle();
             }
+        }
+        public override void SetDefaults(NPC npc)
+        {
+            // base damage is 40
+            npc.damage = 35;
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -199,6 +207,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.Explosion:
                     Explosion();
+                    break;
+                case States.Jumpies:
+                    Jumpies();
                     break;
             }
             if (npc.velocity.Y < 0)
@@ -506,29 +517,24 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float speedScale = 2f - NPC.GetLifePercent();
             Timer += speedScale;
         }
+        private int explosionTelegraphTime => WorldSavingSystem.MasochistModeReal ? 35 : 70;
         public void Explosion()
         {
-            int telegraphTime = 70;
-            int explosionTime = 70;
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                telegraphTime /= 2;
-                explosionTime /= 2;
-            }
+            int explosionTime = WorldSavingSystem.MasochistModeReal ? 35 : 70;
             if (Timer == 0)
             {
-                Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, telegraphTime, true, Color.Transparent);
-                p.Spawn();
+                //Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, explosionTelegraphTime, true, Color.Transparent);
+                //p.Spawn();
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), NPC.Center);
             }
-            if (Timer == telegraphTime)
+            if (Timer == explosionTelegraphTime)
             {
                 ExplosionProjectiles();
             }
-            if (Timer >= telegraphTime + explosionTime)
+            if (Timer >= explosionTelegraphTime + explosionTime)
             {
                 ResetToJumps();
-                ExplosionCD = 2;
+                ExplosionCD = PhaseTwo ? 1 : 2;
                 return;
             }
             Timer++;
@@ -545,6 +551,79 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.07f);
 
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
+                }
+            }
+        }
+        public void Jumpies()
+        {
+            float up = 12;
+
+            ref float counter = ref CustomAI[1];
+            if (JumpWindup())
+                return;
+
+            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            if (Timer == 0) // before jump
+            {
+                if (NPC.velocity.Y == 0) // grounded
+                {
+                    int side = 16; // base jump values
+                    NPC.velocity.X = -xDir * side * 0.5f;
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    NPC.netUpdate = true;
+                }
+            }
+            else if (Timer == 1) // during jump
+            {
+                float threshold = 400;
+                float distanceFactor = MathF.Abs(Target.Center.X - NPC.Center.X) / threshold;
+                float accel = 0.35f;
+                if (NPC.velocity.X.NonZeroSign() != xDir || distanceFactor > 1)
+                    NPC.velocity.X += xDir * accel;
+                else
+                    NPC.velocity.X += xDir * accel * distanceFactor;
+                int cap = 14;
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -cap, cap);
+                NPC.noGravity = NPC.velocity.Y > 0;
+                if (NPC.velocity.Y == 0)
+                {
+                    //NPC.velocity.X = 0;
+                    Timer = 2;
+                    NPC.netUpdate = true;
+                }
+                else
+                {
+                    if (Math.Abs(NPC.velocity.Y) < 3)
+                        NPC.velocity.Y += 0.4f;
+                    else if (NPC.velocity.Y < 18)
+                        NPC.velocity.Y += 1;
+                }
+
+            }
+            else // after jump
+            {
+                if (counter < 4)
+                {
+                    counter++;
+                    SoundEngine.PlaySound(SoundID.Item154, NPC.position);
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    return;
+                }
+                NPC.velocity.X = 0;
+                Timer++;
+                float delay = 25;
+                if (WorldSavingSystem.MasochistModeReal)
+                {
+                    delay -= 10;
+                }
+                delay += NPC.GetLifePercent() * 25;
+                if (Timer > delay)
+                {
+                    ResetToJumps();
+                    ExplosionCD = PhaseTwo ? 1 : 2;
+                    return;
                 }
             }
         }
@@ -595,16 +674,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetState();
                     State = (int)States.Explosion;
                 }
-                return;
             }
-            if (ExplosionCD > 0)
+            else
             {
-                ExplosionCD--;
+                if (ExplosionCD > 0)
+                {
+                    ExplosionCD--;
+                }
+                else if (Main.rand.NextBool(3))
+                {
+                    ResetState();
+                    State = (int)States.Explosion;
+                }
             }
-            else if (Main.rand.NextBool(3))
+
+            if (State == (int)States.Explosion && PhaseTwo)
             {
-                ResetState();
-                State = (int)States.Explosion;
+                if (JumpiesCD == 0)
+                    JumpiesCD++;
+                else
+                {
+                    State = (int)States.Jumpies;
+                    JumpiesCD = 0;
+                }
             }
         }
         public override bool? CanFallThroughPlatforms(NPC npc)
@@ -708,7 +800,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
             
-            spriteBatch.Draw(TextureAssets.Ninja.Value, new Vector2(npc.position.X - screenPos.X + npc.width / 2f + ninjaOffset.X, npc.position.Y - screenPos.Y + npc.height / 2f + ninjaOffset.Y), new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
             
             // We have to manually set drawing to immediate mode when rendering
             // the NPC normally.  Bestiary icons don't have this requirement.
@@ -736,7 +828,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             StretchX = MathHelper.Lerp(StretchX, xStretch, 0.3f);
             if (StretchX > 0)
                 scale.X *= 1 - StretchX * 0.42f;
-            
+
+            if (State == (int)States.Explosion)
+            {
+                Vector2 explosionScale = new(0.6f, 2f);
+                Vector2 explosionScale2 = new(1.2f, 0.5f);
+                int punchTime = 24;
+                if (Timer < explosionTelegraphTime - punchTime)
+                {
+                    scale = Vector2.Lerp(scale, explosionScale, MathF.Pow(Timer / (explosionTelegraphTime - punchTime), 0.4f));
+                }
+                else if (Timer < explosionTelegraphTime)
+                {
+                    scale = Vector2.Lerp(explosionScale, explosionScale2, MathF.Pow((Timer - (explosionTelegraphTime - punchTime)) / punchTime, 5f));
+                }
+                else
+                {
+                    scale = Vector2.Lerp(explosionScale2, scale, LumUtils.Saturate(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f)));
+                }
+            }
             var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor /*with { A = 200 }*/, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (resprite)
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);
@@ -761,7 +871,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             };
 
             var spriteEffects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            center.Y += npc.gfxOffY - (70f - yOffset) * scale.Y;
+            center.Y += npc.gfxOffY - (78f - yOffset) * scale.Y;
 
             float crownUp = 30 * StretchX;
             spriteBatch.UseBlendState(BlendState.Additive);
@@ -774,7 +884,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * P2Visuals * npc.scale;
                     Color color = Color.Red;
 
-                    spriteBatch.Draw(crownTexture, center + afterimageOffset- screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+                    spriteBatch.Draw(crownTexture, center + afterimageOffset - screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
                 }
             }
             spriteBatch.ResetToDefault();

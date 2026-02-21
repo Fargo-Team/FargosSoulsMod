@@ -114,10 +114,9 @@ SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.Disp
 SlimyShieldEffect: 凝胶球
 PlatformFallthroughEffect: 下落直穿平台
 SlimeFallEffect: 提高下落速度
-AgitatingLensEffect: 鲜血镰刀
 AgitatingLensInstall: 狂暴负载
-SkeleMinionEffect: 骷髅王手臂
 NecroBrewSpin: 骷髅王旋转冲刺
+SkeleMinionEffect: 骷髅王手臂
 DeerclawpsEffect: 冲刺留下冰刺
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: 蒂姆的秘药

@@ -1,4 +1,4 @@
-﻿DisableAllAttackEffects: Отключить доп. атаки
+DisableAllAttackEffects: Отключить доп. атаки
 DisableAllMinionEffects: Отключить миньонов
 DisableAllExtraJumpEffects: Крылья отключают прыжки
 DisabledByToggle: Выключено переключателем «{0}»
@@ -114,10 +114,9 @@ DevianttHearts: Сердца при атаке
 SlimyShieldEffect: Слизневые шары
 PlatformFallthroughEffect: Падение через платформы
 SlimeFallEffect: Увелич. скорость падения
-AgitatingLensEffect: Косы при рывках
 AgitatingLensInstall: Установка свирепости
-SkeleMinionEffect: Прислужники-руки
 NecroBrewSpin: Крутящийся рывок
+SkeleMinionEffect: Прислужники-руки
 DeerclawpsEffect: След из шипов при рывке
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: Смесь Тима

@@ -949,7 +949,7 @@ AgitatingLens: {
 	/* Tooltip:
 		'''
 		Grants immunity to non-self inflicted Berserked
-		While dashing or running quickly you will create a trail of demon scythes
+		Increases speed when dashing by 20%
 		Debuff Install berserks you, massively increasing movement and attack speed, massively lowering defenses, and you cannot stop attacking or moving
 		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
 		'The irritable remnant of a defeated foe'
@@ -1376,8 +1376,7 @@ NecromanticBrew: {
 	/* Tooltip:
 		'''
 		Grants immunity to Bone Fracture
-		Increases speed when dashing by 20%
-		Summons 2 Skeletron arms to whack enemies
+		Summons Skeletron arms to whack enemies
 		'The curse and I reached an armistice'
 		''' */
 }
@@ -1596,16 +1595,16 @@ SupremeDeathbringerFairy: {
 	/* Tooltip:
 		'''
 		Grants immunity to various earlygame enemy debuffs (hold [c/FF3399:{0}] to view all)
-		Greatly increases [i:FargowiltasSouls/NecromanticBrew] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
-		[i:FargowiltasSouls/SlimyShield][i:FargowiltasSouls/AgitatingLens] While moving, create a trail of bloody slime
+		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to whack enemies, causing slime explosions on hit
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
 		''' */
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/NecromanticBrew] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
-		[i:FargowiltasSouls/SlimyShield][i:FargowiltasSouls/AgitatingLens] While moving, create a trail of bloody slime
+		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to whack enemies, causing slime explosions on hit
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
 		''' */
@@ -1802,7 +1801,7 @@ MasochistSoul: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/SinisterIcon] Enemies and bosses drop twice as much loot, increases spawn rate
-		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing and quick movement creates trails of blood
+		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing
 		[i:FargowiltasSouls/BionomicCluster] Attacks occasionally produce lifestealing hearts, enemy attacks have a chance to squeak and enemies drop potions
 		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
@@ -1812,7 +1811,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
 		[i:FargowiltasSouls/HeartoftheMasochist] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/PureHeart] creepers to block damage, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
+		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/PureHeart] creepers to block damage, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
 		'Embrace mastery, embrace eternity'
 		''' */
 	/* VanityTooltip:

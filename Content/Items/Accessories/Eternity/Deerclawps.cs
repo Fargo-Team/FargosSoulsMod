@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage(Player player) => (int)(24 * player.ActualClassDamage(DamageClass.Melee));
         public static void DeerclawpsAttack(Player player, Vector2 pos)
         {
-            if (player.whoAmI == Main.myPlayer && player.timeSinceLastDashStarted % (player.FargoSouls().SoulofTheMaster ? 3 : 2) == 0)
+            if (player.whoAmI == Main.myPlayer && player.miscCounter % 5 == 0)
             {
                 Vector2 vel = 16f * -Vector2.UnitY.RotatedByRandom(MathHelper.ToRadians(30));
                 int type = ProjectileID.DeerclopsIceSpike;

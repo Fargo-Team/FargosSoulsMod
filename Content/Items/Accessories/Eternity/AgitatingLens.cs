@@ -34,44 +34,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
 
-            player.AddEffect<AgitatingLensEffect>(Item);
             player.AddEffect<AgitatingLensInstall>(Item);
             player.AddEffect<DebuffInstallKeyEffect>(Item);
-        }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Magic;
-            tooltipColor = null;
-            scaling = null;
-            return AgitatingLensEffect.BaseDamage(Main.LocalPlayer);
-        }
-    }
-    public class AgitatingLensEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
-        public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)(18 * player.ActualClassDamage(DamageClass.Magic));
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (!player.IncrementCooldownTowards<AgitatingLensEffect>(1, 60))
-            {
-                player.SetCooldown<AgitatingLensEffect>(0);
-                if ((Math.Abs(player.velocity.X) >= 5 || Math.Abs(player.velocity.Y) >= 5) && player.whoAmI == Main.myPlayer)
-                {
-                    if (!modPlayer.SupremeDeathbringerFairy)
-                        Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, player.velocity * 0.1f, ModContent.ProjectileType<BloodScytheFriendly>(), BaseDamage(player), 5f, player.whoAmI);
-                    else if (modPlayer.IsDashingTimer == 0 && !modPlayer.SpecialDash)
-                    {
-                        for (int i = 0; i < Main.rand.Next(1, 3); i++)
-                        {
-                            Vector2 vel = -player.velocity + new Vector2(Main.rand.NextFloat(-1, 1), Main.rand.NextFloat(-6, -4));
-                            Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, vel, ModContent.ProjectileType<KingSlimeBallFriendly>(), SupremeDashEffect.BaseDamage(player), 5f, player.whoAmI, ai2: 1);
-                        }
-                    }
-                }
-            }
+            player.AddEffect<NecroBrewSpin>(Item);
         }
     }
     public class AgitatingLensInstall : AccessoryEffect

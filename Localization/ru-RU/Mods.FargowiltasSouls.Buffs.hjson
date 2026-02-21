@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -784,4 +784,9 @@ GelatinMinionBuff: {
 BabyBaronBuff: {
 	DisplayName: Баронет Бранный
 	Description: Баронет следует за вами
+}
+
+DeerSinewBuff: {
+	// DisplayName: Deer Sinew Buff
+	// Description: Mods.FargowiltasSouls.Buffs.DeerSinewBuff.Description
 }

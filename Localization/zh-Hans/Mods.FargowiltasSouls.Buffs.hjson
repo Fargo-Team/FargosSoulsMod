@@ -781,3 +781,8 @@ BabyBaronBuff: {
 	// DisplayName: Baronet, The Banished One
 	// Description: Baronet follows you
 }
+
+DeerSinewBuff: {
+	// DisplayName: Deer Sinew Buff
+	// Description: Mods.FargowiltasSouls.Buffs.DeerSinewBuff.Description
+}

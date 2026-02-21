@@ -114,10 +114,9 @@
 // SlimyShieldEffect: Slimy Balls
 // PlatformFallthroughEffect: Fall Through Platforms
 // SlimeFallEffect: Increased Fall Speed
-// AgitatingLensEffect: Scythes When Dashing
 // AgitatingLensInstall: Berserker Install
+// NecroBrewSpin: Increased Dash Speed
 // SkeleMinionEffect: Skeletron Arms Minion
-// NecroBrewSpin: Skeletron Spin Dash
 // DeerclawpsEffect: Deerclawps Spike Dash Trail
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 // TimsConcoctionEffect: Tim's Concoction

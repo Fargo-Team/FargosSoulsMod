@@ -172,8 +172,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (DeerSinewNerf)
             {
-                float ratio = Math.Min(Player.velocity.Length() / 20f, 1f);
-                modifiers.FinalDamage *= MathHelper.Lerp(1f, 0.85f, ratio);
+                modifiers.FinalDamage *= 0.9f;
             }
 
             if (FirstStrike)
@@ -596,10 +595,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
             }
 
-            if (DeerSinewNerf && Player.GetCooldown<DeerSinewEffect>() <= 0 && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
+            if (DeerSinewNerf && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
             {
-                Player.SetCooldown<DeerSinewEffect>(240);
-                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Frozen, 10);
+                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Slow, (int)(60 * 2.5f));
             }
 
             if (NekomiSet && NekomiHitCD <= 0 && info.Damage > 10)

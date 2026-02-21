@@ -417,7 +417,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.IncrementCooldownTowards<SpecialDashEffect>(1, LumUtils.SecondsToFrames(7));
             }
-
             if (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null)
                 OnLandingEffects();
 
@@ -468,7 +467,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #endregion dashes
 
-            if (NecromanticBrewItem != null && IsInADashState && Player.HasEffect<NecroBrewSpin>())
+            if (IsInADashState && Player.HasEffect<NecroBrewSpin>())
             {
                 //if (NecromanticBrewRotation == 0)
                 //{

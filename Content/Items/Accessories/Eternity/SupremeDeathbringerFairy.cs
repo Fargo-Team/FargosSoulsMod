@@ -47,7 +47,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
             //player.GetDamage(DamageClass.Generic) += 0.1f;
-            player.AddEffect<AgitatingLensEffect>(Item);
             player.AddEffect<AgitatingLensInstall>(Item);
             //player.AddEffect<DebuffInstallKeyEffect>(Item);
 
@@ -70,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
             player.AddEffect<NecroBrewSpin>(Item);
-            //player.AddEffect<SkeleMinionEffect>(Item);
+            player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps
             player.buffImmune[BuffID.Slow] = true;

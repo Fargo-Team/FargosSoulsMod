@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
@@ -65,6 +66,18 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             //}
 
         }
+        public override void MeleeEffects(Player player, Rectangle hitbox)
+        {
+            if (Main.rand.NextBool(20))
+            {
+                Dust d = Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(hitbox), DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
+            }
+        }
         public override void ModifyWeaponCrit(Player player, ref float crit)
         {
             crit = 0;
@@ -80,6 +93,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                     foreach (Projectile proj in embeddedShrapnel)
                     {
                         proj.ai[1] = 2;
+                        for (int i = 0; i <= 4; i++)
+                        {
+                            new RectangleParticle(target.Center, proj.rotation.ToRotationVector2() * 15 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, 0.25f, 45, true, false).Spawn();
+                        }
                         proj.netUpdate = true;
                     }
                 }

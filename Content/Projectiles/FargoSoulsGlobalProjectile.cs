@@ -34,7 +34,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -246,7 +245,13 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             float scale = 1f;
             if (player.HasEffect<TungstenEffect>())
+            {
                 scale += TungstenEffect.TungstenIncreaseProjSize(projectile, player.FargoSouls(), source);
+
+                //tne and terra blade shots set scale to melee sword size in vanilla, this circumvents that
+                if (projectile.type == ProjectileID.TerraBlade2Shot || projectile.type == ProjectileID.TrueNightsEdge)
+                    projectile.ai[2] -= TungstenEffect.TungstenIncreaseWeaponSize() - 1;
+            }
 
             if (WorldSavingSystem.EternityMode && projectile.type == ProjectileID.PalladiumPike)
                 scale += 0.4f;
@@ -1540,8 +1545,8 @@ namespace FargowiltasSouls.Content.Projectiles
             Player player = Main.player[projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-                modifiers.SourceDamage *= 0.75f;
+            //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
+                //modifiers.SourceDamage *= 0.75f;
 
             if (TikiTagged)
             {

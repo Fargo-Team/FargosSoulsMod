@@ -487,11 +487,6 @@ ShellSmashBuff: {
 	Description: Скорость передвижения и атаки резко увеличены
 }
 
-CrimsonRegenBuff: {
-	DisplayName: Багряное исцеление
-	Description: Ваша жизненная сила накапливается
-}
-
 FirstStrikeBuff: {
 	DisplayName: Первый удар
 	Description: Ваша следующая атака будет усилена
@@ -787,6 +782,13 @@ BabyBaronBuff: {
 }
 
 DeerSinewBuff: {
-	// DisplayName: Deer Sinew Buff
-	// Description: Mods.FargowiltasSouls.Buffs.DeerSinewBuff.Description
+	// DisplayName: Deer Sinew
+	/* Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		''' */
 }

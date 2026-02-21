@@ -483,11 +483,6 @@ ShellSmashBuff: {
 	Description: 暂时无法缩壳
 }
 
-CrimsonRegenBuff: {
-	DisplayName: 猩红治愈
-	Description: 你上次的伤口即将恢复
-}
-
 FirstStrikeBuff: {
 	DisplayName: 先发制人
 	Description: 你的下一次攻击将会得到增强
@@ -783,6 +778,13 @@ BabyBaronBuff: {
 }
 
 DeerSinewBuff: {
-	// DisplayName: Deer Sinew Buff
-	// Description: Mods.FargowiltasSouls.Buffs.DeerSinewBuff.Description
+	// DisplayName: Deer Sinew
+	/* Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		''' */
 }

@@ -2193,8 +2193,8 @@ DeerSinew: {
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		Allows the ability to dash without a dash accessory
 		Double tap a direction
-		Taking damage may briefly freeze you
-		Deal less damage as your speed increases, down to 0.85x at max
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
 		All effects negated if toggled off or another dash is already in use
 		'Cold but twitching'
 		''' */

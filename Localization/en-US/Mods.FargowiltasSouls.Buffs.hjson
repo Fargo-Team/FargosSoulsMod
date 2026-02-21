@@ -783,7 +783,7 @@ BabyBaronBuff: {
 
 DeerSinewBuff: {
 	DisplayName: Deer Sinew
-	Description: 
+	Description:
 		'''
 		Allows the ability to dash without a dash accessory
 		Double tap a direction

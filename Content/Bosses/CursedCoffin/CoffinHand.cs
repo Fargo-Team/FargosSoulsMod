@@ -120,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
-            Main.NewText(Projectile.frame);
 
             NPC owner = Main.npc[(int)Projectile.ai[0]];
             if (!owner.TypeAlive<CursedCoffin>())

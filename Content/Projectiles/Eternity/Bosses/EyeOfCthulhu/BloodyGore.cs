@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 Projectile.velocity *= 1.03f;
 
             if (Projectile.hostile)
-                Projectile.velocity.Y += 0.04f;
+                Projectile.velocity.Y += 0.03f;
 
             //for (int i = 0; i < 3; i++)
             //{

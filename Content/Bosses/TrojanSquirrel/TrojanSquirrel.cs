@@ -1430,7 +1430,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<TrojanMask>(), 7));
 
-            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<Squirrelwood>(), 1, 50, 50));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LivingWoodPlanks>(), 1, 50, 50));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TreeChainsaw>(), ModContent.ItemType<AcornCannon>(), ModContent.ItemType<SnowballStaff>(), ModContent.ItemType<KamikazeSquirrelStaff>()));
             rule.OnSuccess(ItemDropRule.OneFromOptions(1,

@@ -135,7 +135,7 @@ ProbeMinionEffect: 探测器召唤物
 // RemoteLightningEffect: Lightning Strike
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: 迷你噬魂者
-GuttedHeartMinions: 飞眼怪
+// GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: 明胶尖刺
 GelicWingJump: 明胶羽翼跳跃
 PungentEyeballCursor: 易伤区域光标

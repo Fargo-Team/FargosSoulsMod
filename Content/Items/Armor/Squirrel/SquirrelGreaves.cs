@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<Squirrelwood>(25)
+            .AddIngredient<LivingWoodPlanks>(25)
             .AddRecipeGroup(RecipeGroupID.IronBar, 12)
             .AddTile(TileID.Anvils)
 

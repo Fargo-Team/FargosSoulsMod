@@ -4041,7 +4041,10 @@ SquirrelHelmet: {
 	Tooltip: ""
 }
 
-Squirrelwood: {
-	DisplayName: Squirrelwood
-	Tooltip: ""
+LivingWoodPlanks: {
+	DisplayName: Living Wood Planks
+	Tooltip: 
+		'''
+		'Mass-produced for machine use'
+		'''
 }

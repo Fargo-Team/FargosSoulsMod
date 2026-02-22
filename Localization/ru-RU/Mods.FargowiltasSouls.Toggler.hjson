@@ -135,7 +135,7 @@ ProbeMinionEffect: Прислужник дрон
 RemoteLightningEffect: Удары молний
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Маленькие пожиратели
-GuttedHeartMinions: Щит из ползунов
+// GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: Гелеподобные шипы
 GelicWingJump: Гелеподобный прыжок
 PungentEyeballCursor: Едкий курсор

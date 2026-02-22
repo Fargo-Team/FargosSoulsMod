@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         }
     }
     #endregion
+
     #region EridanusArmor
     public class EridanusHelmetGlow : PlayerDrawLayer
     {
@@ -161,6 +162,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         }
     }
     #endregion
+
     #region Squirrel Armor
     public class SquirrelTail : PlayerDrawLayer
     {
@@ -187,6 +189,9 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -2 : 2, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelTail").Value;
             Rectangle rect = new(0, texture.Height / 4 * fargoplayer.ArmorTailFrame, texture.Width, texture.Height / 4);
+
+            if (player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
+                shoulderPosition.Y += -2 * player.gravDir;
 
             if (!player.isDisplayDollOrInanimate && (player.velocity != Vector2.Zero || !player.ItemTimeIsZero))
             {
@@ -228,7 +233,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (drawInfo.shadow != 0)
                 return false;
 
-            if (player.body != EquipLoader.GetEquipSlot(Mod, "NekomiHoodie", EquipType.Body))
+            if (player.legs != EquipLoader.GetEquipSlot(Mod, "NekomiLeggings", EquipType.Legs))
                 return false;
 
             return true;

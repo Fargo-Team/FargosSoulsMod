@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -1410,13 +1411,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (!(Player.armor[1].type != ModContent.ItemType<StyxChestplate>() && Player.armor[11].type != ModContent.ItemType<StyxChestplate>()))
+            if (Player.body == EquipLoader.GetEquipSlot(Mod, "StyxChestplate", EquipType.Body))
             {
                 drawInfo.bodyGlowMask = ModContent.ItemType<StyxChestplate>();
                 drawInfo.bodyGlowColor = Color.White;
                 drawInfo.armGlowColor = Color.White;
             }
-            if (!(Player.armor[1].type != ModContent.ItemType<EridanusBattleplate>() && Player.armor[11].type != ModContent.ItemType<EridanusBattleplate>()))
+            if (Player.body == EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
             {
                 drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
                 drawInfo.bodyGlowColor = Color.White;
@@ -1426,6 +1427,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Berserked && drawInfo.shadow == 0f)
             {
                 drawInfo.colorEyes = Color.Red;
+            }
+
+            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
+            {
+                drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
+                Player.headPosition += new Vector2(0, -2) * Player.gravDir;
             }
         }
 

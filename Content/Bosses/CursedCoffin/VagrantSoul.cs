@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     if (WorldSavingSystem.VagrantSoulCount >= 4)
                         desiredPos = new Vector2(NPC.Center.X, 0);
                     else
-                        desiredPos = CoffinArena.Center.ToWorldCoordinates();
+                        desiredPos = CoffinArena.FightCenter;
                     NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
                     if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)

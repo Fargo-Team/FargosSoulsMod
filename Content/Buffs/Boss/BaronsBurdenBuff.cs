@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -14,6 +16,8 @@ namespace FargowiltasSouls.Content.Buffs.Boss
             Main.buffNoTimeDisplay[Type] = true;
 
             Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+
+            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)

@@ -81,25 +81,5 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture = Projectile.GetTexture();
-            Vector2 drawPos = Projectile.GetDrawPosition();
-            Rectangle frame = Projectile.GetDefaultFrame();
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = Color.White;
-
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-            }
-            Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-            return false;
-        }
     }
 }

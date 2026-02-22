@@ -83,8 +83,12 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float RustRifleReloadZonePos = 0;
         public float RustRifleTimer = 0;
 
-        public int NekomiFrameCounter;
-        public int NekomiFrame;
+        public int ArmorTailFrameCounter;
+        public int ArmorTailFrame;
+
+        public int SquirrelRunTimer;
+        public int SquirrelJumpTimer;
+        public int OldRunDirection;
 
         public int EternalFrameCounter;
         public int EternalFrame;

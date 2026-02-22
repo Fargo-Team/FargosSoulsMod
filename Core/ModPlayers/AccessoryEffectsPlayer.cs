@@ -137,7 +137,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.velocity.Y == 0f)
                 {
                     SlimyShieldFalling = false;
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
+                    SquirrelJumpTimer = 0;
+                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0 && (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null))
                     {
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {

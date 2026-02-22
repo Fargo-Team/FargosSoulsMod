@@ -1,3 +1,8 @@
+/* Squirrel:
+	'''
+	Hold UP while grounded to charge up your jump
+	Increased speed after running in the same direction for 3 seconds
+	''' */
 Nekomi:
 	'''
 	Увеличивает урон и шанс критического удара класса взятого оружия на 7%

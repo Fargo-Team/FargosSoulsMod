@@ -4025,3 +4025,23 @@ BurningDesire: {
 		Your attacks periodically summon life-draining hearts
 		'''
 }
+
+SquirrelBreastplate: {
+	DisplayName: Squirrel Breastplate
+	Tooltip: ""
+}
+
+SquirrelGreaves: {
+	DisplayName: Squirrel Greaves
+	Tooltip: ""
+}
+
+SquirrelHelmet: {
+	DisplayName: Squirrel Helmet
+	Tooltip: ""
+}
+
+Squirrelwood: {
+	DisplayName: Squirrelwood
+	Tooltip: ""
+}

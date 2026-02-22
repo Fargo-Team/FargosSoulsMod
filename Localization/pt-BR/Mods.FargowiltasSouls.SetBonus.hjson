@@ -1,3 +1,8 @@
+/* Squirrel:
+	'''
+	Hold UP while grounded to charge up your jump
+	Increased speed after running in the same direction for 3 seconds
+	''' */
 Nekomi:
 	'''
 	7% de aumento nos danos e na chance de acerto crítico da sua classe de armas atual

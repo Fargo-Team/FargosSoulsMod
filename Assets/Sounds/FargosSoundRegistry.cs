@@ -24,6 +24,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle NekomiCharge = new(SoundsPath + "NekomiCharge");
         public static readonly SoundStyle StyxCharge = new(SoundsPath + "StyxCharge");
 
+        public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
+
         // revives
         public static readonly SoundStyle FossilRevive = new(AccessoriesPath + "FossilRevive");
         public static readonly SoundStyle SpectreRevive = new(AccessoriesPath + "SpectreRevive");

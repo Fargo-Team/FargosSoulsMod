@@ -417,8 +417,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.IncrementCooldownTowards<SpecialDashEffect>(1, LumUtils.SecondsToFrames(7));
             }
-            if (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null)
-                OnLandingEffects();
+            OnLandingEffects();
 
             if (noDodge)
             {

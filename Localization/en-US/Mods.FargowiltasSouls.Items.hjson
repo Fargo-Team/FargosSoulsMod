@@ -4043,8 +4043,5 @@ SquirrelHelmet: {
 
 LivingWoodPlanks: {
 	DisplayName: Living Wood Planks
-	Tooltip: 
-		'''
-		'Mass-produced for machine use'
-		'''
+	Tooltip: "'Mass-produced for machine use'"
 }

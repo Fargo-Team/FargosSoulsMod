@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.whipRangeMultiplier += 0.2f;
         }
         public const float SizeMult = 1.5f;
-        public static float TungstenIncreaseWeaponSize()
+        public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc
         {
             return SizeMult;
         }

@@ -32,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         {
             Projectile.CloneDefaults(ProjectileID.DemonSickle);
             Projectile.aiStyle = -1;
+            Projectile.width = Projectile.height = 24;
             Projectile.hostile = true;
             Projectile.friendly = false;
             Projectile.DamageType = DamageClass.Generic;

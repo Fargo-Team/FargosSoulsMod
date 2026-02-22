@@ -220,7 +220,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 if (player.HasEffect<TungstenEffect>())
                 {
-                    scale *= TungstenEffect.TungstenIncreaseWeaponSize();
+                    scale *= TungstenEffect.TungstenIncreaseWeaponSize(modPlayer);
                     if (item.type == ItemID.TheAxe && player.name.ToLower().Contains("gonk"))
                         scale *= 2.5f;
                 }

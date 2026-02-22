@@ -250,7 +250,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 //tne and terra blade shots set scale to melee sword size in vanilla, this circumvents that
                 if (projectile.type == ProjectileID.TerraBlade2Shot || projectile.type == ProjectileID.TrueNightsEdge)
-                    projectile.ai[2] -= TungstenEffect.TungstenIncreaseWeaponSize() - 1;
+                    projectile.ai[2] -= TungstenEffect.TungstenIncreaseWeaponSize(player.FargoSouls()) - 1;
             }
 
             if (WorldSavingSystem.EternityMode && projectile.type == ProjectileID.PalladiumPike)

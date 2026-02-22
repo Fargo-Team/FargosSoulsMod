@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -32,6 +33,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;           
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()

@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
@@ -16,6 +17,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SupremeDashEffect>()];
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
+        }
 
 
         public override void SetDefaults()

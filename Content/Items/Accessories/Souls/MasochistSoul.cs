@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -37,6 +38,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
         }
 
         public override void SetDefaults()

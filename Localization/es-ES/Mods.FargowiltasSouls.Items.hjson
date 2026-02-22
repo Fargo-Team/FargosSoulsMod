@@ -735,7 +735,7 @@ TungstenEnchant: {
 		Increases melee weapon size by 50% and whip range by 20%
 		Your attacks cause a shockwave with huge knockback
 		2.5 second cooldown
-		'Become fully accustomed to the intensity of it's density'
+		'Become fully accustomed to the intensity of its density'
 		''' */
 	// WizardEffect: Shockwaves are 3x as large and frequent
 }

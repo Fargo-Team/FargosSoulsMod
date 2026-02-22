@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -17,6 +18,8 @@ namespace FargowiltasSouls.Content.Items.Materials
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;
             Item.ResearchUnlockCount = 30;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.NotDupableFromDupable;
         }
 
         public override void SetDefaults()

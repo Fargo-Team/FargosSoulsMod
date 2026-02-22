@@ -3,6 +3,7 @@ global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
 using Fargowiltas;
+using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
@@ -549,9 +550,9 @@ namespace FargowiltasSouls
                 ];
 
                 const int k = 1000;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<RoyalSubject>()] = 5100;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<GelatinSubject>()] = 10 * k;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<CrystalLeaf>()] = 80 * k;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<RoyalSubject>()] = 5100;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<GelatinSubject>()] = 10 * k;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<CrystalLeaf>()] = 80 * k;
 
                 BossChecklistCompatibility();
 

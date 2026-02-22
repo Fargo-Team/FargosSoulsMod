@@ -4027,17 +4027,17 @@ BurningDesire: {
 }
 
 SquirrelBreastplate: {
-	DisplayName: Squirrel Breastplate
+	DisplayName: Squirreltech Breastplate
 	Tooltip: ""
 }
 
 SquirrelGreaves: {
-	DisplayName: Squirrel Greaves
+	DisplayName: Squirreltech Greaves
 	Tooltip: ""
 }
 
 SquirrelHelmet: {
-	DisplayName: Squirrel Helmet
+	DisplayName: Squirreltech Helmet
 	Tooltip: ""
 }
 

@@ -519,7 +519,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			Vector2 maskCenter = MaskCenter();
 
             Vector2 desiredPos = CoffinArena.FightCenter;
-            Movement(desiredPos, 0.1f, 14, 5, 0.08f, 20);
+            Movement(desiredPos, 0.5f, 14, 5, 0.08f, 20);
 			float dist = NPC.Distance(desiredPos);
 			if (dist > 50)
 				Timer = -1;
@@ -845,14 +845,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		#region Help Methods
 		public void HoverSound() => SoundEngine.PlaySound(SoundID.Item24 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew, Pitch = -0.5f, Volume = 10f }, NPC.Center);
 
-		public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
-		{
-			if (NPC.Distance(pos) > slowdown)
-				NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * maxSpeed, accel);
-			else
-				NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * lowspeed, decel);
-		}
-		public bool Targeting()
+        public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
+        {
+            accel = accel * 5;
+            decel = decel * 5;
+            float resistance = NPC.velocity.Length() * accel / (maxSpeed);
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, pos, NPC.velocity, accel - resistance, decel + resistance);
+        }
+        public bool Targeting()
 		{
 			Player player = Main.player[NPC.target];
 			//Targeting

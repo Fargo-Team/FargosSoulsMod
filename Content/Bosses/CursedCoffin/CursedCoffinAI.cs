@@ -100,6 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Main.NewText(states);
             */
             //Defaults
+            Closing = false;
             NPC.defense = NPC.defDefense;
             if (Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
                 NPC.defense += 15;
@@ -240,6 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.Opening)]
 		public void Opening()
 		{
+            NPC.Opacity = 1;
             if (Timer == 2)
             {
                 
@@ -340,6 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			}
 			else
 			{
+                Closing = true;
 				if (++NPC.frameCounter % 60 == 59)
 					Frame--;
 			}
@@ -374,6 +377,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else
             {
+                Closing = true;
                 if (++NPC.frameCounter % 30 == 29)
                     Frame--;
             }
@@ -388,6 +392,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             HoverSound();
             const int PrepTime = 70;
 
+            Closing = true;
             if (++NPC.frameCounter % 10 == 9 && Frame > 0)
                 Frame--;
 
@@ -692,6 +697,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 int delay = 45;
                 if (WorldSavingSystem.MasochistModeReal)
                     delay -= 5;
+                Closing = true;
 				if (++NPC.frameCounter % delay == delay - 1 && Frame > 0)
 					Frame--;
 			}
@@ -828,6 +834,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			else
 			{
 				NPC.velocity *= 0.96f;
+                Closing = true;
 				if (++NPC.frameCounter % 30 == 29 && Frame > 0)
 					Frame--;
                 NPC.rotation *= 0.95f;
@@ -864,6 +871,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     else
                     {
+                        Closing = true;
                         if (++NPC.frameCounter % 6 == 5)
                             if (Frame > 0)
                                 Frame--;

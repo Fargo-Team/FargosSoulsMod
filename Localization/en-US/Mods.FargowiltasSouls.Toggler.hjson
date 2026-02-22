@@ -135,7 +135,7 @@ ProbeMinionEffect: Probes Minion
 RemoteLightningEffect: Lightning Strike
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Tiny Eaters
-GuttedHeartMinions: Creeper Shield
+GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: Gelic Spikes
 GelicWingJump: Gelic Jump
 PungentEyeballCursor: Pungent Eye Cursor

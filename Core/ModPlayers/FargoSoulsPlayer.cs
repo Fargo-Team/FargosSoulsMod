@@ -1585,11 +1585,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //            }
         //        }
 
-        public override void PostNurseHeal(NPC nurse, int health, bool removeDebuffs, int price)
-        {
-            if (Player.HasEffect<GuttedHeartMinions>())
-                GuttedHeartMinions.NurseHeal(Player);
-        }
 
         public int frameCounter = 0;
         public int frameSnow = 1;

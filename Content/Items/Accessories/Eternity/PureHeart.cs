@@ -47,7 +47,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
             player.statLifeMax2 += player.statLifeMax / 10;
             player.AddEffect<GuttedHeartEffect>(Item);
-            player.AddEffect<GuttedHeartMinions>(Item);
 
             //gelic effect
             player.FargoSouls().GelicWingsItem = Item;

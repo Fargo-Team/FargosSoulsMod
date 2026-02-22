@@ -20,7 +20,6 @@ using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.Critters;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.Accessories;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
@@ -1273,15 +1272,6 @@ namespace FargowiltasSouls.Core.Globals
             if (TimeFrozen)
                 return false;
             return true;
-        }
-
-        public override void ModifyHitNPC(NPC npc, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            Player player = Main.player[Main.myPlayer];
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (target.type == ModContent.NPCType<CreeperGutted>())
-                modifiers.FinalDamage /= 20;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)

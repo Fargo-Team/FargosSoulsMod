@@ -26,7 +26,6 @@ using FargowiltasSouls.Content.Items.Dyes;
 using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.NPCs;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.Accessories;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
@@ -677,10 +676,8 @@ namespace FargowiltasSouls
 
         internal enum PacketID : byte
         {
-            RequestGuttedCreeper,
             RequestPearlwoodStar,
             SyncCultistDamageCounterToServer,
-            RequestCreeperHeal,
             RequestDeviGift,
             //SyncEModeNPC,
             SpawnFishronEX,
@@ -714,20 +711,6 @@ namespace FargowiltasSouls
             {
                 switch ((PacketID)data)
                 {
-                    case PacketID.RequestGuttedCreeper: //server side spawning creepers
-                        if (Main.netMode == NetmodeID.Server)
-                        {
-                            byte p = reader.ReadByte();
-                            int multiplier = reader.ReadByte();
-                            int n = NPC.NewNPC(NPC.GetBossSpawnSource(p), (int)Main.player[p].Center.X, (int)Main.player[p].Center.Y, ModContent.NPCType<CreeperGutted>(), 0,
-                                p, 0f, multiplier, 0);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity = Vector2.UnitX.RotatedByRandom(2 * Math.PI) * 8;
-                                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                        }
-                        break;
 
                     case PacketID.RequestPearlwoodStar: //client to server
                         if (Main.netMode == NetmodeID.Server)
@@ -750,25 +733,6 @@ namespace FargowiltasSouls
                             cultist.MinionDamageCounter += reader.ReadInt32();
                         }
                         break;
-
-                    case PacketID.RequestCreeperHeal: //refresh creeper
-                        if (Main.netMode != NetmodeID.SinglePlayer)
-                        {
-                            byte player = reader.ReadByte();
-                            NPC creeper = Main.npc[reader.ReadByte()];
-                            if (creeper.active && creeper.type == ModContent.NPCType<CreeperGutted>() && creeper.ai[0] == player)
-                            {
-                                int damage = creeper.lifeMax - creeper.life;
-                                creeper.life = creeper.lifeMax;
-                                if (damage > 0)
-                                    CombatText.NewText(creeper.Hitbox, CombatText.HealLife, damage);
-                                if (Main.netMode == NetmodeID.Server)
-                                    creeper.netUpdate = true;
-                            }
-                        }
-                        break;
-
-
 
                     case PacketID.RequestDeviGift: //devi gifts
                         if (Main.netMode == NetmodeID.Server)

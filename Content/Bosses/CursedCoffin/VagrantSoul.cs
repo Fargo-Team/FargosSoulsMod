@@ -144,6 +144,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 }
 
                 NPC.life = 1;
+                NPC.damage = 0;
                 NPC.active = true;
                 NPC.dontTakeDamage = true;
                 State = (int)States.GoToCoffin;

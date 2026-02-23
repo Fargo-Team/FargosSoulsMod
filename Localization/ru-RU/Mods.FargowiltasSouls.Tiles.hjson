@@ -1,4 +1,4 @@
-FMMBanner.MapEntry: Знамя
+﻿FMMBanner.MapEntry: Знамя
 MutantStatue.MapEntry: Статуя Мутанта
 MutantStatueGift.MapEntry: Статуя Мутанта
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
@@ -7,5 +7,5 @@ LifeRevitalizerPlaced.MapEntry: Восстановитель жизни
 ChampionMusicBoxSheet.MapEntry: Музыкальная шкатулка
 MutantMusicBoxSheet.MapEntry: Музыкальная шкатулка
 CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирпич
-// CursedUrn.MapEntry: Cursed Urn
+CursedUrn.MapEntry: Скверная урна
 CursedUrnTile.MapEntry: Скверная урна

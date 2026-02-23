@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Присутствие Мутанта
-	Description: Получаемое здоровье и радиус грэйза снижены, некоторые переключаемые эффекты выключены
+	Description: Получаемое здоровье и радиус грэйза снижены, некоторые уклонения и миньоны отключены
 }
 
 SoulBurnBuff: {
@@ -782,13 +782,13 @@ BabyBaronBuff: {
 }
 
 DeerSinewBuff: {
-	// DisplayName: Deer Sinew
-	/* Description:
+	DisplayName: Оленье сухожилие
+	Description:
 		'''
-		Allows the ability to dash without a dash accessory
-		Double tap a direction
-		Taking damage briefly Slows you
-		Your damage is reduced to 0.9x
-		All effects negated if toggled off or another dash is already in use
-		''' */
+		Позволяет совершать рывок без предназначенных для этого аксессуаров
+		Для этого дважды нажмите клавишу передвижения
+		При получении урона вы ненадолго замедляетесь
+		Вы наносите в 0,9 раза меньше урона
+		Перечисленные эффекты аннулируются, если предмёт отключён или используется другой рывок
+		'''
 }

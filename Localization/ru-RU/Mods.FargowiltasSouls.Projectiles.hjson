@@ -1,4 +1,4 @@
-AbomDeathScythe.DisplayName: Коса Отвратта
+﻿AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -960,7 +960,7 @@ SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
-// BloodyGore.DisplayName: Bloody Gore
-// SwordHitbox.DisplayName: Sword
+BloodyGore.DisplayName: Кровавые останки
+SwordHitbox.DisplayName: Меч
 // HazardCircle.DisplayName: Hazard Circle
 // SlimeBloodsplosion.DisplayName: Slime Explosion

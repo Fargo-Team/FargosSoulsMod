@@ -1,4 +1,4 @@
-DisableAllAttackEffects: Отключить доп. атаки
+﻿DisableAllAttackEffects: Отключить доп. атаки
 DisableAllMinionEffects: Отключить миньонов
 DisableAllExtraJumpEffects: Крылья отключают прыжки
 DisabledByToggle: Выключено переключателем «{0}»
@@ -115,7 +115,7 @@ SlimyShieldEffect: Слизневые шары
 PlatformFallthroughEffect: Падение через платформы
 SlimeFallEffect: Увелич. скорость падения
 AgitatingLensInstall: Установка свирепости
-NecroBrewSpin: Крутящийся рывок
+NecroBrewSpin: Увелич. скорость рывков
 SkeleMinionEffect: Прислужники-руки
 DeerclawpsEffect: След из шипов при рывке
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
@@ -135,7 +135,7 @@ ProbeMinionEffect: Прислужник дрон
 RemoteLightningEffect: Удары молний
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Маленькие пожиратели
-// GuttedHeartEffect: Creeper Shield
+GuttedHeartEffect: Щит из зрящих
 GelicWingSpikes: Гелеподобные шипы
 GelicWingJump: Гелеподобный прыжок
 PungentEyeballCursor: Едкий курсор

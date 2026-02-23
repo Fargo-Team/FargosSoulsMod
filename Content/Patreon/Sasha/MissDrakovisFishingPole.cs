@@ -14,11 +14,13 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 {
     public class MissDrakovisFishingPole : PatreonModItem
     {
-        private int ItemMode;
+        // Which class mode this item is currently in
+        internal int ItemMode = 0;
+        // The string to save this item's current mode between sessions. DO NOT MODIFY THIS IF YOU DON'T KNOW WHAT YOU'RE DOING!
         private readonly string modeString = "FargowiltasSouls_MDFP_ItemMode";
         public override void SetDefaults()
         {
-            Item.damage = 360;
+            Item.damage = 400;
             Item.width = 24;
             Item.height = 28;
             Item.value = Item.sellPrice(0, 15);
@@ -26,7 +28,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             Item.autoReuse = true;
             Item.noMelee = true;
 
-            SetUpItem();
+            SetUpItem(ItemMode);
         }
         public override bool? PrefixChance(int pre, UnifiedRandom rand) => false;
 
@@ -66,6 +68,32 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
+            switch (ItemMode)
+            {
+                case 0: // melee
+                    {
+                        damage *= 0.7f;
+                    }
+                    break;
+
+                case 1: // ranged
+                    {
+                        damage *= 1.3f; // buff ranged mode for now until rework is done
+                    }
+                    break;
+
+                case 2: // magic
+                    {
+                        damage *= 0.45f;
+                    }
+                    break;
+
+                case 3: // summoner
+                    {
+                        damage *= 0.3f;
+                    }
+                    break;
+            }
             // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
         }
 
@@ -91,7 +119,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 //melee
                 case 0:
-                    Projectile.NewProjectile(source, position, velocity, type, (int)(damage * 0.75), knockback, player.whoAmI, 0f, 1f);
+                    Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, 0f, 1f);
                     break;
 
                 //range
@@ -99,14 +127,16 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     {
                         Vector2 speed = velocity;
 
-                        int numBullets = Main.rand.NextBool() ? 5 : 4;
-                        for (int num130 = 0; num130 < numBullets; num130++) //shotgun blast
+                        //int numBullets = Main.rand.NextBool() ? 5 : 4;
+                        for (int num130 = -2; num130 <= 2; num130++) //shotgun blast
                         {
+                            float modifier = 1f - 0.75f / 2f * Math.Abs(num130);
+                            Projectile.NewProjectile(source, position, modifier * speed.RotatedBy(MathHelper.ToRadians(9) * num130), ModContent.ProjectileType<Bubble>(), damage, knockback, player.whoAmI, ai2: type);
+
+
                             Vector2 bulletSpeed = speed * Main.rand.NextFloat(0.95f, 1.05f);
                             bulletSpeed.X += Main.rand.NextFloat(-1f, 1f);
                             bulletSpeed.Y += Main.rand.NextFloat(-1f, 1f);
-                            Projectile.NewProjectile(source, position, bulletSpeed, type, damage, knockback, player.whoAmI);
-
                             for (int i = 0; i < 3; i++)
                             {
                                 Dust d = Dust.NewDustPerfect(position, DustID.ShimmerTorch, (bulletSpeed + player.velocity).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(0.5f, 1), Scale: Main.rand.NextFloat(1.5f, 3f));
@@ -115,7 +145,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                             }
                         }
 
-                        foreach (NPC npc in Main.ActiveNPCs) //shoot an extra bullet at every nearby enemy
+                        /*foreach (NPC npc in Main.ActiveNPCs) //shoot an extra bullet at every nearby enemy
                         {
                             if (npc.active && npc.CanBeChasedBy() && player.Distance(npc.Center) < 1000f)
                             {
@@ -129,7 +159,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                                     d.fadeIn = 1f;
                                 }
                             }
-                        }
+                        }*/
                     }
                     break;
 
@@ -141,15 +171,19 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                         {
                             float modifier = 1f - 0.75f / 2f * Math.Abs(i);
                             Projectile.NewProjectile(source, position, modifier * speed.RotatedBy(MathHelper.ToRadians(9) * i),
-                                type, damage / 2, knockback, player.whoAmI);
+                                type, damage, knockback, player.whoAmI);
                         }
                     }
                     break;
 
                 //summon
                 case 3:
-                    player.AddBuff(Item.buffType, 2);
-                    FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, Item.damage / 6, knockback, player.whoAmI);
+                    {
+                        player.AddBuff(Item.buffType, 2);
+                        StatModifier statModifier = new(1f, 1f);
+                        CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+                        FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, (int)statModifier.ApplyTo(Item.damage), knockback, player.whoAmI);
+                    }
                     break;
 
                     //throwing
@@ -173,7 +207,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             return true;
         }
 
-        private void SetUpItem(int mode = 0)
+        private void SetUpItem(int mode)
         {
             switch (mode)
             {
@@ -186,24 +220,24 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.buffType = 0;
 
                     Item.useStyle = ItemUseStyleID.Swing;
-                    Item.useTime = Item.useAnimation = 12;
+                    Item.useTime = Item.useAnimation = 15;
                     Item.UseSound = SoundID.Item1;
-                    Item.knockBack = 6f;
-                    Item.shootSpeed = 15f;
+                    Item.knockBack = 6.9f;
+                    Item.shootSpeed = 16f;
                     break;
 
                 //range
                 case 1:
                     Item.DamageType = DamageClass.Ranged;
-                    Item.shoot = ProjectileID.Bullet;
+                    Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.Bullet;
                     Item.mana = 0;
                     Item.buffType = 0;
 
                     Item.useStyle = ItemUseStyleID.Shoot;
-                    Item.useTime = Item.useAnimation = 65;
+                    Item.useTime = Item.useAnimation = 60;
                     Item.UseSound = SoundID.Item36;
-                    Item.knockBack = 6.5f;
+                    Item.knockBack = 7.45f;
                     Item.shootSpeed = 12f;
                     break;
 
@@ -218,7 +252,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.useStyle = ItemUseStyleID.Shoot;
                     Item.useTime = Item.useAnimation = 25;
                     Item.UseSound = SoundID.Item85;
-                    Item.knockBack = 3f;
+                    Item.knockBack = 3.45f;
                     Item.shootSpeed = 30f;
                     break;
 
@@ -233,7 +267,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.useStyle = ItemUseStyleID.Swing;
                     Item.useTime = Item.useAnimation = 15;
                     Item.UseSound = SoundID.Item44;
-                    Item.knockBack = 3f;
+                    Item.knockBack = 3.45f;
                     Item.shootSpeed = 10f;
                     break;
 
@@ -268,8 +302,8 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
         }
         public override void LoadData(TagCompound tag)
         {
-            if (tag.ContainsKey(modeString) && tag[modeString] is int mode)
-                ItemMode = mode;
+            ItemMode = tag.Get<int>(modeString);
+            SetUpItem(ItemMode);
         }
 
         public override void AddRecipes()

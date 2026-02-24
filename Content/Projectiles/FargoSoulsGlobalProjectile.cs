@@ -1349,7 +1349,8 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
         {
-            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.DamageType != DamageClass.Default)
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
             {
                 FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
             }

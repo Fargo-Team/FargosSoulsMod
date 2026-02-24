@@ -1,12 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System.Collections.Generic;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -36,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             player.AddEffect<AgitatingLensInstall>(Item);
             player.AddEffect<DebuffInstallKeyEffect>(Item);
-            player.AddEffect<NecroBrewSpin>(Item);
+            player.AddEffect<LensDashBoost>(Item);
         }
     }
     public class AgitatingLensInstall : AccessoryEffect
@@ -56,5 +52,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 return;
             player.FargoSouls().DebuffInstallKey();
         }
+    }
+    public class LensDashBoost : AccessoryEffect
+    {
+        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
+        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
     }
 }

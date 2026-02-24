@@ -1019,7 +1019,7 @@ AgitatingLens: {
 	/* Tooltip:
 		'''
 		Grants immunity to non-self inflicted Berserked
-		Increases speed when dashing by 20%
+		Increases dash speed and length by 20%
 		Debuff Install berserks you, massively increasing movement and attack speed, massively lowering defenses, and you cannot stop attacking or moving
 		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
 		'The irritable remnant of a defeated foe'

@@ -225,7 +225,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BerserkedFromAgitation = false;
         public Item QueenStingerItem;
         public Item NecromanticBrewItem;
-        public float NecromanticBrewRotation;        
         public bool SkeletronArms;
         public bool SupremeDeathbringerFairy;
 

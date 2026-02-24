@@ -870,26 +870,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
-            //            if (squireReduceIframes && (SquireEnchant || ValhallaEnchant))
-            //            {
-            //                if (Main.rand.NextBool(3))
-            //                {
-            //                    float scale = ValhallaEnchant ? 2f : 1.5f;
-            //                    int type = ValhallaEnchant ? 87 : 91;
-            //                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, type, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 87, default(Color), scale);
-            //                    Main.dust[dust].noGravity = true;
-            //                    Main.dust[dust].velocity *= 1.8f;
-            //                    Main.dust[dust].velocity.Y -= 0.5f;
-            //                    if (Main.rand.NextBool(4))
-            //                    {
-            //                        Main.dust[dust].noGravity = false;
-            //                        Main.dust[dust].scale *= 0.5f;
-            //                    }
-            //                    Main.PlayerDrawDust.Add(dust);
-            //                }
-            //                fullBright = true;
-            //            }
-
             if (Shadowflame)
             {
                 if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
@@ -965,12 +945,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Berserked)
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(5) && !Main.gamePaused)
                 {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.RedTorch, Scale: 2f);
-                    d.noGravity = true;
-                    d.noLight = true;
-                    drawInfo.DustCache.Add(d.dustIndex);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox with { Height = Player.height / 2 });
+                    Vector2 vel = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(4, 6) * -Player.gravDir);
+                    Particle p = new SparkParticle(pos, vel, Color.DarkRed, 0.25f, 45, false);
+                    p.RotationSpeed = -vel.X;
+                    p.Spawn();
                 }
             }
 
@@ -1597,10 +1578,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    //if (layer.Mod == null) //Only hide vanilla layers, optional. Does not hide modded layers added as Between or Multiple, but will hide layers marked as Before/After regardless
-                    //{
-                    layer.Hide();
-                    //}
+                    if (!GoldShell || (layer.FullName != "FargowiltasSouls/GoldShellDrawLayer" && Player.GetCooldown<GoldKeyEffect>() > 30))
+                        layer.Hide();
                 }
             }
             else if (SpecialDash)

@@ -38,7 +38,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Velocity *= 0.95f;
 			Scale *= 0.95f;
 			Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio);
-		}
+
+            if (RotationSpeed != 0)
+                Velocity = Velocity.RotateTowards(Velocity.ToRotation() + RotationSpeed, 0.02f);
+        }
 
 		public override void Draw(SpriteBatch spriteBatch)
 		{

@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
+            player.AddEffect<LensDashBoost>(Item);
             player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps

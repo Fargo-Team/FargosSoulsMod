@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //necromantic brew
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
+            player.AddEffect<LensDashBoost>(Item);
 
             //deerclawps
             player.buffImmune[BuffID.Slow] = true;

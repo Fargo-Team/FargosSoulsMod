@@ -23,9 +23,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 			UseBloom = useBloom;
 			bloomColor ??= Color.White;
 			BloomColor = bloomColor.Value;
-		}
+            Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
+        }
 
-		public override void Update()
+        public override void Update()
 		{
 			// Shrink, fade, and slow over time.
 			Velocity *= 0.95f;

@@ -115,7 +115,7 @@ SlimyShieldEffect: 凝胶球
 PlatformFallthroughEffect: 下落直穿平台
 SlimeFallEffect: 提高下落速度
 AgitatingLensInstall: 狂暴负载
-NecroBrewSpin: 骷髅王旋转冲刺
+LensDashBoost: 骷髅王旋转冲刺
 SkeleMinionEffect: 骷髅王手臂
 DeerclawpsEffect: 冲刺留下冰刺
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"

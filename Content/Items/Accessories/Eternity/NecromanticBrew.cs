@@ -40,11 +40,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             return (int)(SkeleMinionEffect.BaseDamage(Main.LocalPlayer) * Main.LocalPlayer.ActualClassDamage(DamageClass.Summon));
         }
     }
-    public class NecroBrewSpin : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
-    }
     public class SkeleMinionEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();

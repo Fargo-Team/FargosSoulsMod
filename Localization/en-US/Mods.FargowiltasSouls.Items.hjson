@@ -836,9 +836,10 @@ UniverseCore: {
 	DisplayName: Cosmic Core
 	Tooltip:
 		'''
+		Grants immunity to Flames of the Universe
 		Your critical strikes can critically strike
 		The chance of this is equal to 1/2 of your critical strike chance (only counts up to 100%)
-		These supercrits deal double damage and inflict Flames of the Cosmos
+		These supercrits deal double damage and inflict Flames of the Universe
 		'Bursting with ultra-high-energy cosmic rays'
 		'''
 }

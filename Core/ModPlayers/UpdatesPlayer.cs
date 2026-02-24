@@ -262,7 +262,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (ConcentratedRainbowMatter)
             {
-                Player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
                 

@@ -1,4 +1,5 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Linq;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -15,17 +16,14 @@ using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -95,6 +93,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (GoldShell)
                 GoldUpdate();
+            else Player.IncrementCooldownTowards<GoldKeyEffect>(-1, 0);
 
             //horizontal dash
             if (MonkDashing > 0)
@@ -435,12 +434,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (PrecisionSealNoDashNoJump)
             {
                 Player.dashType = 0;
-                /*Player.GetJumpState(ExtraJump.CloudInABottle).Disable();
-                Player.GetJumpState(ExtraJump.SandstormInABottle).Disable();
-                Player.GetJumpState(ExtraJump.BlizzardInABottle).Disable();
-                Player.GetJumpState(ExtraJump.FartInAJar).Disable();
-                Player.GetJumpState(ExtraJump.TsunamiInABottle).Disable();
-                Player.GetJumpState(ExtraJump.UnicornMount).Disable();*/
                 Player.ConsumeAllExtraJumps();
                 JungleJumping = false;
                 DashCD = 2;
@@ -466,31 +459,24 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #endregion dashes
 
-            if (IsInADashState && Player.HasEffect<NecroBrewSpin>())
+            if (IsInADashState && Player.HasEffect<LensDashBoost>())
             {
-                //if (NecromanticBrewRotation == 0)
-                //{
-                //    NecromanticBrewRotation = 0.001f;
-                //    Player.velocity.X *= 1.1f;
-                //}
-
                 float dashSpeedBoost = 0.2f * Player.velocity.X;
                 Player.position.X += dashSpeedBoost;
                 if (Collision.SolidCollision(Player.position, Player.width, Player.height))
                     Player.position.X -= dashSpeedBoost;
 
-                //Collision.StepUp(ref Player.position, ref Player.velocity, Player.width, Player.height, ref Player.stepSpeed, ref Player.gfxOffY, (int)Player.gravDir, Player.controlUp);
-
-                Player.noKnockback = true;
-
-                NecromanticBrewRotation += 0.6f * Math.Sign(Player.velocity.X == 0 ? Player.direction : Player.velocity.X);
-                Player.fullRotation = NecromanticBrewRotation;
-                Player.fullRotationOrigin = Player.Center - Player.position;
-            }
-            else if (NecromanticBrewRotation != 0)
-            {
-                Player.fullRotation = 0f;
-                NecromanticBrewRotation = 0f;
+                if (Player.miscCounter % 2 == 0)
+                {
+                    Vector2 pos = Player.Center + new Vector2(16 * Player.direction, Main.rand.NextFloat(-3, 3)) + Player.velocity;
+                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * 1.5f * Main.rand.NextFloatDirection() * Main.rand.NextFloat(0.5f, 1));
+                    Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
+                    float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+                    Color c = Color.Lerp(Color.DarkRed, Color.White, 0.25f) * lightLevel;
+                    Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
+                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.direction;
+                    p.Spawn();
+                }
             }
             if (Player.FargoSouls().Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();
@@ -589,6 +575,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.lifeRegen < 0)
             {
                 LeadEffect.ProcessLeadEffectLifeRegen(Player);
+
+                if (GoldShell)
+                    Player.lifeRegen = 0;
             }
 
             //placed here so it runs after our modded dots

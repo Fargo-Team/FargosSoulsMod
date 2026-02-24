@@ -70,6 +70,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Player.immune = true;
             Player.immuneTime = 90;
+            Player.immuneNoBlink = true;
             Player.hurtCooldowns[0] = 90;
             Player.hurtCooldowns[1] = 90;
             Player.stealth = 1;
@@ -78,11 +79,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.statLife < goldHP)
                 Player.statLife = goldHP;
 
-            if (Player.ownedProjectileCounts[ModContent.ProjectileType<GoldShellProj>()] <= 0)
-                Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GoldShellProj>(), 0, 0, Main.myPlayer);
+            Player.IncrementCooldownTowards<GoldKeyEffect>(1, 40);
         }
 
-        
+
         public bool JungleJumping = false;
 
 

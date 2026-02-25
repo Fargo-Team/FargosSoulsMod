@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
+using Fargowiltas.Common.Systems.Collections;
 
 namespace FargowiltasSouls
 {
@@ -136,9 +137,9 @@ namespace FargowiltasSouls
             var sacrifice = sacrificePreHM.Concat(sacrificeHM).ToList();
 
             for (int i = 0; i < sacrificeHM.Count; i += 2)
-                FargoSets.Items.HardmodeSacrifice[sacrificeHM[i]] = true;
+                FargoItemSets.HardmodeSacrifice[sacrificeHM[i]] = true;
             for (int i = 0; i < sacrifice.Count; i += 2)
-                FargoSets.Items.SacrificeCountDefault[sacrifice[i]] = sacrifice[i + 1];
+                FargoItemSets.SacrificeCountDefault[sacrifice[i]] = sacrifice[i + 1];
 
             #endregion
             #region Projectiles

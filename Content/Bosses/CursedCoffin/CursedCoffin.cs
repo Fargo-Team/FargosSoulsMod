@@ -42,6 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		public int MashTimer = 15;
 
 		public int Frame = 0;
+        public bool Closing = false;
 
 		public Vector2 LockVector1 = Vector2.Zero;
 
@@ -84,7 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #region Standard
         public override void SetStaticDefaults()
 		{
-			Main.npcFrameCount[NPC.type] = 4;
+			Main.npcFrameCount[NPC.type] = 5;
 			NPCID.Sets.TrailCacheLength[NPC.type] = 18; //decrease later if not needed
 			NPCID.Sets.TrailingMode[NPC.type] = 1;
 			NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -133,6 +134,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 			NPC.value = Item.buyPrice(0, 2);
 
+            if (!NPC.IsABestiaryIconDummy)
+                NPC.Opacity = 0f;
         }
         public override bool ModifyCollisionData(Rectangle victimHitbox, ref int immunityCooldownSlot, ref MultipliableFloat damageMultiplier, ref Rectangle npcHitbox)
         {
@@ -258,7 +261,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 		public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 		{
-			if (NPC.IsABestiaryIconDummy)
+            if (NPC.Opacity == 0)
+                return false;
+
+            Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
+            Texture2D backTexture = ModContent.Request<Texture2D>(Texture + "_Back").Value;
+            Vector2 drawPos = NPC.Center - screenPos;
+            SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            Vector2 origin = NPC.frame.Size() / 2;
+
+            if (NPC.IsABestiaryIconDummy)
             {
                 if (Main.getGoodWorld)
                 {
@@ -266,23 +278,22 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     spriteBatch.Draw(whitecoffin, NPC.position - screenPos, null, NPC.GetAlpha(drawColor), 0f, Vector2.Zero, NPC.scale, SpriteEffects.None, 0f);
                     return false;
                 }
-                return true;
+                drawPos += new Vector2(0, 30);
+                spriteBatch.Draw(backTexture, drawPos, null, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+                spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+
+                return false;
             }
 				
             if (DrawcodeOpacity < 1f)
                 DrawcodeOpacity += 0.025f;
 
-            Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-			Vector2 drawPos = NPC.Center - screenPos;
-			SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-			Vector2 origin = new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
 
             for (int i = 0; i < (ExtraTrail ? NPCID.Sets.TrailCacheLength[NPC.type] : NPCID.Sets.TrailCacheLength[NPC.type] / 4); i++)
             {
                 Vector2 value4 = NPC.oldPos[i];
                 int oldFrame = Frame;
-                Rectangle oldRectangle = new(0, oldFrame * bodytexture.Height / Main.npcFrameCount[NPC.type], bodytexture.Width, bodytexture.Height / Main.npcFrameCount[NPC.type]);
-                DrawData oldGlow = new(bodytexture, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(oldRectangle), GlowColor * (0.5f / i) * DrawcodeOpacity, NPC.rotation, origin, NPC.scale, spriteEffects, 0);
+                DrawData oldGlow = new(backTexture, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), null, GlowColor * (0.5f / i) * DrawcodeOpacity, NPC.rotation, origin, NPC.scale, spriteEffects, 0);
                 GameShaders.Misc["LCWingShader"].UseColor(Color.Blue).UseSecondaryColor(Color.Black);
                 GameShaders.Misc["LCWingShader"].Apply(oldGlow);
                 oldGlow.Draw(spriteBatch);
@@ -297,33 +308,23 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     Vector2 afterimageOffset = (MathHelper.TwoPi * (j + spinOffset) / 12f).ToRotationVector2() * magnitude * NPC.scale;
                     Color glowColor = GlowColor;
 
-                    spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, glowColor * DrawcodeOpacity, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+                    spriteBatch.Draw(backTexture, drawPos + afterimageOffset, null, glowColor * DrawcodeOpacity, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
                 }
             }
 
+            spriteBatch.Draw(backTexture, drawPos, null, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
-
-            if (!spirit)
-            {
-                float shakeFactor = 1;
-                if (StateMachine.StateStack.Count != 0 && StateMachine.CurrentState.Identifier == BehaviorStates.PhaseTransition)
-                    shakeFactor = 3 + 5 * (Timer / 60);
-                Texture2D glowTexture = ModContent.Request<Texture2D>(Texture + "_MaskGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Color glowColor = GlowColor;
-                int glowTimer = (int)(Main.GlobalTimeWrappedHourly * 60) % 60;
-                DrawData oldGlow = new(glowTexture, drawPos + Main.rand.NextVector2Circular(shakeFactor, shakeFactor), NPC.frame, glowColor * DrawcodeOpacity * (0.75f + 0.25f * MathF.Sin(MathF.Tau * glowTimer / 60f)), NPC.rotation, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, spriteEffects, 0);
-                GameShaders.Misc["LCWingShader"].UseColor(Color.Purple).UseSecondaryColor(Color.Black);
-                GameShaders.Misc["LCWingShader"].Apply(oldGlow);
-                oldGlow.Draw(spriteBatch);
-            }
 
             return false;
 		}
-
 		public override void FindFrame(int frameHeight)
 		{
 			NPC.spriteDirection = NPC.direction;
-			NPC.frame.Y = frameHeight * Frame;
+            int width = 228;
+            NPC.frame.Width = width / 2;
+            NPC.frame.X = Closing ? width / 2 : 0;
+            int frame = Closing ? 5 - Frame : Frame;
+			NPC.frame.Y = frameHeight * frame;
 		}
 
 		public override void OnKill()
@@ -348,7 +349,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<CoffinMask>(), 7));
 
-            //rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SoulLantern>()));
 
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<SisypheanFist>(), ModContent.ItemType<SpiritLongbow>(), ModContent.ItemType<GildedSceptre>(), ModContent.ItemType<EgyptianFlail>()));
             // gems

@@ -310,7 +310,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                                 scale.Y *= (emptyspace + height) / height + .05f;
                             }
 
-                            Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                            SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                            if (Main.GameUpdateCount % 30 < 15)
+                                pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                            Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, pulse);
                         }
                     }
                 }

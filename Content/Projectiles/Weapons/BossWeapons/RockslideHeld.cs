@@ -6,7 +6,6 @@ using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -100,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 //dust
                 Projectile p = Main.projectile.FirstOrDefault(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI, null);
-                if (p != null)
+                if (p != null && owner.CheckMana(owner.HeldItem))
                 {
                     shakeAmount = p.ai[1] - 4f;
                     if ((p.ai[1] < 5 && Main.rand.NextBool(2)) || Main.rand.NextBool(5))

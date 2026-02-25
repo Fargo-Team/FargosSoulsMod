@@ -34,7 +34,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -246,7 +245,13 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             float scale = 1f;
             if (player.HasEffect<TungstenEffect>())
+            {
                 scale += TungstenEffect.TungstenIncreaseProjSize(projectile, player.FargoSouls(), source);
+
+                //tne and terra blade shots set scale to melee sword size in vanilla, this circumvents that
+                if (projectile.type == ProjectileID.TerraBlade2Shot || projectile.type == ProjectileID.TrueNightsEdge)
+                    projectile.ai[2] -= TungstenEffect.TungstenIncreaseWeaponSize(player.FargoSouls()) - 1;
+            }
 
             if (WorldSavingSystem.EternityMode && projectile.type == ProjectileID.PalladiumPike)
                 scale += 0.4f;
@@ -542,9 +547,9 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.bobber && CanSplit && source is EntitySource_ItemUse)
             {
                 int splitCount = 0;
-                if (modPlayer.FishSoul2)
+                if (modPlayer.TrawlerSoul)
                     splitCount = 11;
-                else if (modPlayer.FishSoul1 && modPlayer.ForceEffect<AnglerEnchant>())
+                else if (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>())
                     splitCount = 6;
                 if (player.whoAmI == Main.myPlayer && splitCount > 0)
                     SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
@@ -1082,7 +1087,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
                 case ProjAIStyleID.Bobber:
-                    if (Main.player[projectile.owner].FargoSouls().FishSoul2 && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
+                    if (Main.player[projectile.owner].FargoSouls().TrawlerSoul && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
                         Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "TrawlerSoulBobber").Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));
@@ -1283,7 +1288,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.position -= projectile.velocity * 0.5f;
             }
 
-            if (projectile.bobber && modPlayer.FishSoul1)
+            if (projectile.bobber && modPlayer.AnglerEnchant)
             {
                 //ai0 = in water, localai1 = counter up to catching an item
                 if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < 655)
@@ -1344,7 +1349,8 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
         {
-            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.DamageType != DamageClass.Default)
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
             {
                 FlaskLikeVisuals(Main.player[projectile.owner], boxPosition, boxWidth, boxHeight, projectile.velocity);
             }
@@ -1540,8 +1546,8 @@ namespace FargowiltasSouls.Content.Projectiles
             Player player = Main.player[projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-                modifiers.SourceDamage *= 0.75f;
+            //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
+                //modifiers.SourceDamage *= 0.75f;
 
             if (TikiTagged)
             {

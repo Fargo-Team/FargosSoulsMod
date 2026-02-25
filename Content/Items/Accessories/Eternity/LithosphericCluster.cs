@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Consumables;
@@ -29,6 +30,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true; //intentionally not set for inactive version            
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()
@@ -160,6 +163,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<LithosphericCluster>();
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().MasochistSoul ? 300 : 70);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().SoulofTheMaster ? 300 : 70);
     }
 }

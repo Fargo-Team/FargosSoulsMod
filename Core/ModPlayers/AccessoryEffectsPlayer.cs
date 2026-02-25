@@ -70,6 +70,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Player.immune = true;
             Player.immuneTime = 90;
+            Player.immuneNoBlink = true;
             Player.hurtCooldowns[0] = 90;
             Player.hurtCooldowns[1] = 90;
             Player.stealth = 1;
@@ -78,11 +79,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.statLife < goldHP)
                 Player.statLife = goldHP;
 
-            if (Player.ownedProjectileCounts[ModContent.ProjectileType<GoldShellProj>()] <= 0)
-                Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GoldShellProj>(), 0, 0, Main.myPlayer);
+            Player.IncrementCooldownTowards<GoldKeyEffect>(1, 40);
         }
 
-        
+
         public bool JungleJumping = false;
 
 
@@ -137,7 +137,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.velocity.Y == 0f)
                 {
                     SlimyShieldFalling = false;
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
+                    SquirrelJumpTimer = 0;
+                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0 && (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null))
                     {
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
@@ -566,11 +567,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void AbomWandUpdate()
         {
-            if (AbominableWandRevived) //has been revived already
+            if (AnabasisCellRevived) //has been revived already
             {
                 if (Player.statLife >= Player.statLifeMax2 && Player.statLife >= 400) //can revive again
                 {
-                    AbominableWandRevived = false;
+                    AnabasisCellRevived = false;
 
                     SoundEngine.PlaySound(SoundID.Item28, Player.Center);
 
@@ -875,7 +876,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (dreadEffect) // should still apply in litho
             {
-                if (!MasochistSoul)
+                if (!SoulofTheMaster)
                 {
                     Player.SetCooldown<DreadShellEffect>(120);
                     if (!silverEffect && !pumpkingEffect)

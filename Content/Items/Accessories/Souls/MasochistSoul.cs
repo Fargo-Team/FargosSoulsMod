@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -37,6 +38,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
         }
 
         public override void SetDefaults()
@@ -80,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             BionomicCluster.ActiveEffect(player, Item);
             LithosphericCluster.ActiveEffect(player, Item);
 
-            fargoPlayer.MasochistSoul = true;
+            fargoPlayer.SoulofTheMaster = true;
 
             player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
 
@@ -124,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //necromantic brew
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
+            player.AddEffect<LensDashBoost>(Item);
 
             //deerclawps
             player.buffImmune[BuffID.Slow] = true;
@@ -145,7 +148,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //gutted heart
             player.AddEffect<GuttedHeartEffect>(Item);
-            player.AddEffect<GuttedHeartMinions>(Item);
             //fargoPlayer.GuttedHeartCD -= 2; //faster spawns
 
             //gelic wings
@@ -237,12 +239,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //chalice of the moon
             player.buffImmune[BuffID.VortexDebuff] = true;
             //player.buffImmune[BuffID.ChaosState] = true;
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             player.AddEffect<ChalicePotionEffect>(Item);
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //heart of master
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.buffImmune[BuffID.MoonLeech] = true;
 
             //precision seal

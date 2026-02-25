@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             const float rotationModifier = 0.12f;
             const float chargeTime = 360f;
 
-            if (player.FargoSouls().MasochistSoul && Projectile.localAI[0] >= chargeTime - 1) //release ray instantly in sotm
+            if (player.FargoSouls().SoulofTheMaster && Projectile.localAI[0] >= chargeTime - 1) //release ray instantly in sotm
             {
                 Projectile.localAI[1] = 120f;
                 Projectile.localAI[0] = 0;
@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 if (Projectile.localAI[1] == 0)
                 {
                     Projectile.localAI[0] += 1f * player.FargoSouls().CachedAttackSpeed;
-                    if (player.whoAmI == Main.myPlayer && !player.FargoSouls().MasochistSoul)
+                    if (player.whoAmI == Main.myPlayer && !player.FargoSouls().SoulofTheMaster)
                         CooldownBarManager.Activate("FleshLumpMinionCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "LithosphericCluster").Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
                 }
                 if (Projectile.localAI[0] == chargeTime)

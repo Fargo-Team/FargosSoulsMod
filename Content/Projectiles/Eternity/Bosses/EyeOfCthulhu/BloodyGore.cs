@@ -10,20 +10,21 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 {
-    public class BloodyTeeth : ModProjectile, IPixelatedPrimitiveRenderer
+    public class BloodyGore : ModProjectile
     {
         public ref float randomize => ref Projectile.ai[0];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraToothSmall");
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyGore");
 
         public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailingMode[Type] = 1;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.TrailCacheLength[Type] = 7;
         }
 
@@ -31,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         {
             Projectile.CloneDefaults(ProjectileID.DemonSickle);
             Projectile.aiStyle = -1;
+            Projectile.width = Projectile.height = 24;
             Projectile.hostile = true;
             Projectile.friendly = false;
             Projectile.DamageType = DamageClass.Generic;
@@ -38,16 +40,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             CooldownSlot = ImmunityCooldownID.General;
 
             Projectile.tileCollide = true;
+            Projectile.Opacity = 1f;
 
             randomize = 0;
         }
 
         public override void AI()
         {
-            Projectile.rotation = Projectile.velocity != Vector2.Zero ? Projectile.velocity.ToRotation() + MathHelper.PiOver2 : Projectile.rotation;
+            Projectile.rotation += Projectile.velocity.X / 60f;
 
             if (Projectile.velocity.LengthSquared() < 9 * 9)
                 Projectile.velocity *= 1.03f;
+
+            if (Projectile.hostile)
+                Projectile.velocity.Y += 0.03f;
 
             //for (int i = 0; i < 3; i++)
             //{
@@ -77,24 +83,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
             return false;
         }
 
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width * 0.6f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(recolor ? Color.Teal : Color.DarkRed, Color.Transparent, completionRatio) * 0.7f;
-        }
-
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoAssets.FadedStreak.Value.SetTexture1();
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
-        }
-
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;
@@ -104,12 +92,38 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         {
             if (randomize == 0)
             {
-                randomize += Main.rand.Next(1, 4);
+                randomize += Main.rand.Next(0, 4); // 0 1 2 3
                 Projectile.netUpdate = true;
             }
-            Texture2D texture = recolor ? FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraToothSmall").Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", "PlanteraToothVanillaSmall").Value;
+            string num = randomize == 0 ? "" : randomize.ToString();
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyGore" + num).Value;
+            var drawPos = Projectile.GetDrawPosition();
+            var rectangle = Projectile.GetDefaultFrame();
+            var spriteEffects = SpriteEffects.None;
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: texture);
+            if (Projectile.hostile)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                Color glowColor = (recolor ? Color.Cyan : Color.Red) * Projectile.Opacity * 0.45f;
+                for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
+                {
+                    Color trailColor = glowColor * 0.85f;
+                    trailColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                    Vector2 value4 = Projectile.oldPos[i];
+                    float num165 = Projectile.oldRot[i];
+                    Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), rectangle, trailColor, num165, rectangle.Size() / 2, Projectile.scale, spriteEffects, 0);
+                }
+
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
+                    Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, rectangle, glowColor, Projectile.rotation, rectangle.Size() / 2, Projectile.scale, spriteEffects, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
+            }
+
+
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, rectangle.Size() / 2, Projectile.scale, spriteEffects, 0);
             return false;
         }
 

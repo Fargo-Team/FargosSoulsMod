@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -32,6 +33,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;           
             FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()
@@ -63,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
             player.GetDamage(DamageClass.Generic) += 0.08f;
             player.GetCritChance(DamageClass.Generic) += 8;
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.endurance += 0.04f;
 
             //pumpking's cape
@@ -98,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //player.buffImmune[BuffID.ChaosState] = true;
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //precision seal

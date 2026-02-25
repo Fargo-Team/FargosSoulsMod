@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             ChaseAccel = 12f;
             Inertia = 20f;
             ShootSpeed = 20f;
-            ShootCool = 45;
+            //ShootCool = 45f; // back to 90f for visual clarity
             ViewDist = 900;
             SpacingMult = 2f;
         }

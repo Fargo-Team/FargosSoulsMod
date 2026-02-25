@@ -55,6 +55,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => Header.GetHeader<BionomicHeader>();
         public override int ToggleItemType => ModContent.ItemType<SqueakyToy>();
-        public override bool MutantsPresenceAffects => true;
     }
 }

@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: 禁戒风暴
 FossilBone.DisplayName: 化石骨头
 FrostIcicle.DisplayName: 寒霜冰锥
 GladiatorJavelin.DisplayName: 标枪
-GoldShellProj.DisplayName: 黄金壳
 GrowingPumpkin.DisplayName: 南瓜
 IronParry.DisplayName: 铁魔石格挡
 MegaFlameburst.DisplayName: 超级爆炸烈焰
@@ -946,7 +945,6 @@ EmpressRitual.DisplayName: 女皇结界
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile
 // WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
@@ -961,4 +959,7 @@ EmpressRitual.DisplayName: 女皇结界
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
-// BloodyTeeth.DisplayName: Bloody Teeth
+// BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword
+// HazardCircle.DisplayName: Hazard Circle
+// SlimeBloodsplosion.DisplayName: Slime Explosion

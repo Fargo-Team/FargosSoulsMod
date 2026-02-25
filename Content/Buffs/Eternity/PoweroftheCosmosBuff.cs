@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -14,6 +15,8 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             Main.buffNoTimeDisplay[Type] = true;
 
             Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+
+            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
         }
     }
 }

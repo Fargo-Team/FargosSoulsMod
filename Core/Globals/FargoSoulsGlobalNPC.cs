@@ -20,7 +20,6 @@ using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.Critters;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.Accessories;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
@@ -326,7 +325,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     if (Vector2.Distance(Main.MouseWorld, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, Main.MouseWorld)) < 80)
                     {
-                        if (modPlayer.MasochistSoul) PureGazeTime = PungentGazeBuff.MAX_TIME;
+                        if (modPlayer.SoulofTheMaster) PureGazeTime = PungentGazeBuff.MAX_TIME;
                         else PureGazeTime ++;
                     }
                     else if (PureGazeTime >= 3) PureGazeTime -= 3;
@@ -621,7 +620,7 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            int shrapnel = 0;
+            /*int shrapnel = 0;
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
                 Projectile proj = Main.projectile[i];
@@ -641,7 +640,7 @@ namespace FargowiltasSouls.Core.Globals
                 Color color = Color.Red;
                 float ringScale = npc.scale / 3f;
                 spriteBatch.Draw(texture, npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, npc.rotation, origin2, ringScale, SpriteEffects.None, 0);
-            }
+            }*/
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override Color? GetAlpha(NPC npc, Color drawColor)
@@ -1221,7 +1220,7 @@ namespace FargowiltasSouls.Core.Globals
                 WoodCompletionEffect.WoodCheckDead(modPlayer, npc);
             }
 
-            if (Needled && npc.lifeMax > 10 && !npc.townNPC && npc.lifeMax != int.MaxValue) //super dummy
+            if (Needled && npc.Hostile()) //super dummy
             {
                 CactusEffect.CactusProc(npc, player);
             }
@@ -1273,15 +1272,6 @@ namespace FargowiltasSouls.Core.Globals
             if (TimeFrozen)
                 return false;
             return true;
-        }
-
-        public override void ModifyHitNPC(NPC npc, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            Player player = Main.player[Main.myPlayer];
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (target.type == ModContent.NPCType<CreeperGutted>())
-                modifiers.FinalDamage /= 20;
         }
 
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)

@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 2;
@@ -37,6 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Projectile.Opacity = 0.2f;
         }
+        public int FrameX = 0;
         public ref float Timer => ref Projectile.localAI[0];
         public ref float RotDir => ref Projectile.localAI[1];
         public ref float State => ref Projectile.ai[1];
@@ -49,12 +49,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             writer.Write(RotDir);
             writer.Write(Timer);
             writer.Write(TargetPlayer);
+            writer.Write(FrameX);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             RotDir = reader.ReadSingle();
             Timer = reader.ReadSingle();
             TargetPlayer = reader.ReadInt32();
+            FrameX = reader.ReadInt32();
         }
         
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
@@ -62,7 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (target.HasBuff<GrabbedBuff>())
                 return;
             target.buffImmune[ModContent.BuffType<CoffinTossBuff>()] = true;
-            Projectile.frame = 1;
+            FrameX = 1;
             Timer = 0;
             if (State == 44)
                 State = 66;
@@ -111,6 +113,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Projectile.Opacity = (float)Utils.Lerp(Projectile.Opacity, 1, 0.1f);
             Projectile.scale = (float)Utils.Lerp(Projectile.scale, 1f, 0.1f);
+
+            if (++Projectile.frameCounter >= 4)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+            }
 
             NPC owner = Main.npc[(int)Projectile.ai[0]];
             if (!owner.TypeAlive<CursedCoffin>())
@@ -208,7 +217,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             State = 101;
                             owner.netUpdate = true;
                             victim.AddBuff(ModContent.BuffType<CoffinTossBuff>(), 100);
-                            Vector2 arenaCenter = CoffinArena.Center.ToWorldCoordinates();
+                            Vector2 arenaCenter = CoffinArena.FightCenter;
                             int sign = Math.Sign(arenaCenter.DirectionTo(target.Center).X);
                             if (sign != 1 && sign != -1)
                                 sign = Main.rand.NextBool() ? 1 : -1;
@@ -222,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             if (WorldSavingSystem.MasochistModeReal) // practically inescapable on maso
                                 mashCap += 666;
 
-                            Vector2 arenaCenter = CoffinArena.Center.ToWorldCoordinates();
+                            Vector2 arenaCenter = CoffinArena.FightCenter;
                             bool releaseAtCenter = State == 66 && Projectile.Distance(arenaCenter) < 100;
 
                             if (victim.Alive() && (Projectile.Distance(victim.Center) < 160 || victim.whoAmI != Main.myPlayer) && victim.FargoSouls().MashCounter < mashCap && !releaseAtCenter)
@@ -272,7 +281,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = new((texture2D13.Width / 2) * FrameX, y3, texture2D13.Width / 2, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width - Projectile.width) / 2;
 

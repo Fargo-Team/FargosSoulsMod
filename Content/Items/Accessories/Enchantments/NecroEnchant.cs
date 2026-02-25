@@ -55,7 +55,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<NecroEnchant>();
         public override bool ExtraAttackEffect => true;
-        public override bool MutantsPresenceAffects => true;
         public static void NecroSpawnGraveEnemy(NPC npc, Player player, FargoSoulsPlayer modPlayer)
         {
             if (player.FargoSouls().TerrariaSoul)

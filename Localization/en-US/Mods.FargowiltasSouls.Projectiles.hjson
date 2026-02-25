@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Forbidden Tornado
 FossilBone.DisplayName: Fossil Bone
 FrostIcicle.DisplayName: Frost Icicle
 GladiatorJavelin.DisplayName: Javelin
-GoldShellProj.DisplayName: Gold Shell
 GrowingPumpkin.DisplayName: Pumpkin
 IronParry.DisplayName: Iron Parry
 MegaFlameburst.DisplayName: Mega Flameburst
@@ -946,7 +945,6 @@ AcornLog.DisplayName: Acorn Log
 MeltingSnow.DisplayName: Melting Snow
 MeltedSnowPile.DisplayName: Melted Snow Pile
 WriggleFly.DisplayName: Wriggle Fly
-BoneSword.DisplayName: Bone Sword
 GelatinMinion.DisplayName: Gelatin Subject
 GelatinCrystalProj.DisplayName: Gelatin Crystal
 BabyBaron.DisplayName: Baby Baron
@@ -961,4 +959,7 @@ SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
 QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
-BloodyTeeth.DisplayName: Bloody Teeth
+BloodyGore.DisplayName: Bloody Gore
+SwordHitbox.DisplayName: Sword
+HazardCircle.DisplayName: Hazard Circle
+SlimeBloodsplosion.DisplayName: Slime Explosion

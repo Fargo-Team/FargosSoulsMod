@@ -78,7 +78,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<ForbiddenEnchant>();
         public override bool ActiveSkill => true;
-        public override bool MutantsPresenceAffects => true;
         public static int Cooldown(Player player) => player.ForceEffect<ForbiddenEffect>() ? 60 * 10 : 60 * 18;
         public static int BaseDamage(Player player) => (int)((player.ForceEffect<ForbiddenEffect>() ? 30 : 20) * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
         public override void PostUpdateEquips(Player player)

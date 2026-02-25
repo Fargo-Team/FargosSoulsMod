@@ -173,7 +173,6 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<DevianttHearts>(false);
             player.SetToggleValue<MasoAeolusFlower>(false);
             player.SetToggleValue<SlimyShieldEffect>(false);
-            player.SetToggleValue<AgitatingLensEffect>(false);
             player.SetToggleValue<SkeleMinionEffect>(false);
             player.SetToggleValue<MasoCarrotEffect>(false);
             player.SetToggleValue<NymphPerfumeEffect>(false);

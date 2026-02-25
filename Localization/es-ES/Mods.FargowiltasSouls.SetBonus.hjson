@@ -1,3 +1,8 @@
+/* Squirrel:
+	'''
+	Hold UP while grounded to charge up your jump
+	Increased speed after running in the same direction for 3 seconds
+	''' */
 /* Nekomi:
 	'''
 	7% increased damage and critical strike chance for your current weapon class
@@ -37,9 +42,9 @@
 /* Styx:
 	'''
 	20% increased damage for your current weapon class
-	Attack enemies to charge energy
-	Reduces damage taken at the cost of some energy
-	Double tap {0} to release energy as homing scythes
+	Attack enemies to charge Styx Energy
+	Taking damage consumes some Styx Energy
+	Double tap {0} to release Styx Energy as homing scythes
 	Brandish a blade of infernal magic when fully charged
 	''' */
 /* Mutant:

@@ -81,7 +81,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<LifeHeader>();
         public override int ToggleItemType => ModContent.ItemType<TurtleEnchant>();
-        public override bool MutantsPresenceAffects => true;
 
         public const float TurtleShellMaxHP = 500;
         public override void PostUpdateEquips(Player player)

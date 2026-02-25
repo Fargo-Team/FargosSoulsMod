@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -83,8 +84,12 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float RustRifleReloadZonePos = 0;
         public float RustRifleTimer = 0;
 
-        public int NekomiFrameCounter;
-        public int NekomiFrame;
+        public int ArmorTailFrameCounter;
+        public int ArmorTailFrame;
+
+        public int SquirrelRunTimer;
+        public int SquirrelJumpTimer;
+        public int OldRunDirection;
 
         public int EternalFrameCounter;
         public int EternalFrame;
@@ -302,6 +307,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             EridanusSet = false;
             GaiaSet = false;
             StyxSet = false;
+            StyxCharge = false;
             if (StyxAttackReadyTimer > 0)
                 StyxAttackReadyTimer--;
             NekomiSet = false;
@@ -368,7 +374,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumDRBuff = false;
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
-
+            MoltenAmplified = false;
 
 
             //            #endregion
@@ -392,8 +398,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             UniverseSoulBuffer = false;
             UniverseCore = false;
-            FishSoul1 = false;
-            FishSoul2 = false;
+            AnglerEnchant = false;
+            TrawlerSoul = false;
             TerrariaSoul = false;
             VoidSoul = false;
             Eternity = false;
@@ -432,16 +438,15 @@ namespace FargowiltasSouls.Core.ModPlayers
             BetsysHeartItem = null;
             BetsyDashing = false;
             MutantAntibodies = false;
-            GravityGlobeEXItem = null;
+            ChaliceofTheMoonItem = null;
             LunarCultist = false;
             TrueEyes = false;
-            AbomWandItem = null;
-            MasochistSoul = false;
-            MasochistHeart = false;
+            AnabasisCellItem = null;
+            SoulofTheMaster = false;
+            HeartofTheMaster = false;
             SandsofTime = false;
             SecurityWallet = false;
             NymphsPerfume = false;
-            NymphsPerfumeRespawn = false;
             RainbowSlime = false;
             SkeletronArms = false;
             CirnoGraze = false;
@@ -451,12 +456,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             MutantSetBonusItem = null;
             AbomMinion = false;
             PhantasmalRing = false;
-            TwinsEX = false;
+            OmniscienceMinion = false;
             TimsConcoction = false;
             DeviGraze = false;
             Graze = false;
             GrazeRadius = 100f;
             DevianttHeartItem = null;
+            BurningDesire = false;
             MutantEyeItem = null;
             MutantEyeVisual = false;
             AbomRebirth = false;
@@ -575,7 +581,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void OnRespawn()
         {
-            if (NymphsPerfumeRespawn)
+            if (WorldSavingSystem.EternityMode)
                 NymphsPerfumeRestoreLife = 6;
         }
         public override void ModifyScreenPosition()
@@ -589,12 +595,10 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void UpdateDead()
         {
             bool wasSandsOfTime = SandsofTime;
-            bool wasNymphsPerfumeRespawn = NymphsPerfumeRespawn;
 
             ResetEffects();
 
             SandsofTime = wasSandsOfTime;
-            NymphsPerfumeRespawn = wasNymphsPerfumeRespawn;
 
             DevianttIntroduction = false;
 
@@ -622,7 +626,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             WingTimeModifier = 1f;
             FreeEaterSummon = true;
 
-            AbominableWandRevived = false;
+            AnabasisCellRevived = false;
 
             EridanusTimer = 0;
             StyxMeter = 0;
@@ -866,26 +870,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
-            //            if (squireReduceIframes && (SquireEnchant || ValhallaEnchant))
-            //            {
-            //                if (Main.rand.NextBool(3))
-            //                {
-            //                    float scale = ValhallaEnchant ? 2f : 1.5f;
-            //                    int type = ValhallaEnchant ? 87 : 91;
-            //                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, type, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 87, default(Color), scale);
-            //                    Main.dust[dust].noGravity = true;
-            //                    Main.dust[dust].velocity *= 1.8f;
-            //                    Main.dust[dust].velocity.Y -= 0.5f;
-            //                    if (Main.rand.NextBool(4))
-            //                    {
-            //                        Main.dust[dust].noGravity = false;
-            //                        Main.dust[dust].scale *= 0.5f;
-            //                    }
-            //                    Main.PlayerDrawDust.Add(dust);
-            //                }
-            //                fullBright = true;
-            //            }
-
             if (Shadowflame)
             {
                 if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
@@ -961,12 +945,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Berserked)
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                if (drawInfo.shadow == 0f && Main.rand.NextBool(5) && !Main.gamePaused)
                 {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.RedTorch, Scale: 2f);
-                    d.noGravity = true;
-                    d.noLight = true;
-                    drawInfo.DustCache.Add(d.dustIndex);
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox with { Height = Player.height / 2 });
+                    Vector2 vel = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(4, 6) * -Player.gravDir);
+                    Particle p = new SparkParticle(pos, vel, Color.DarkRed, 0.25f, 45, false);
+                    p.RotationSpeed = -vel.X;
+                    p.Spawn();
                 }
             }
 
@@ -1274,10 +1259,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     retVal = false;
                 }
 
-                if (Player.whoAmI == Main.myPlayer && retVal && AbomWandItem != null && !AbominableWandRevived)
+                if (Player.whoAmI == Main.myPlayer && retVal && AnabasisCellItem != null && !AnabasisCellRevived)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.StyxRevive, Player.Center);
-                    AbominableWandRevived = true;
+                    AnabasisCellRevived = true;
                     int heal = 1;
                     Player.statLife = heal;
                     Player.HealEffect(heal);
@@ -1292,7 +1277,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     retVal = false;
                     for (int i = 0; i < 24; i++)
                     {
-                        Projectile.NewProjectile(Player.GetSource_Accessory(AbomWandItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
+                        Projectile.NewProjectile(Player.GetSource_Accessory(AnabasisCellItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
                             ModContent.ProjectileType<StyxArmorScythe2>(), 0, 10f, Main.myPlayer, -60 - Main.rand.Next(60), -1);
                     }
                 }
@@ -1407,13 +1392,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            if (!(Player.armor[1].type != ModContent.ItemType<StyxChestplate>() && Player.armor[11].type != ModContent.ItemType<StyxChestplate>()))
+            if (Player.body == EquipLoader.GetEquipSlot(Mod, "StyxChestplate", EquipType.Body))
             {
                 drawInfo.bodyGlowMask = ModContent.ItemType<StyxChestplate>();
                 drawInfo.bodyGlowColor = Color.White;
                 drawInfo.armGlowColor = Color.White;
             }
-            if (!(Player.armor[1].type != ModContent.ItemType<EridanusBattleplate>() && Player.armor[11].type != ModContent.ItemType<EridanusBattleplate>()))
+            if (Player.body == EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
             {
                 drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
                 drawInfo.bodyGlowColor = Color.White;
@@ -1423,6 +1408,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Berserked && drawInfo.shadow == 0f)
             {
                 drawInfo.colorEyes = Color.Red;
+            }
+
+            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
+            {
+                drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
+                Player.headPosition += new Vector2(0, -2) * Player.gravDir;
             }
         }
 
@@ -1575,11 +1566,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //            }
         //        }
 
-        public override void PostNurseHeal(NPC nurse, int health, bool removeDebuffs, int price)
-        {
-            if (Player.HasEffect<GuttedHeartMinions>())
-                GuttedHeartMinions.NurseHeal(Player);
-        }
 
         public int frameCounter = 0;
         public int frameSnow = 1;
@@ -1592,10 +1578,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
-                    //if (layer.Mod == null) //Only hide vanilla layers, optional. Does not hide modded layers added as Between or Multiple, but will hide layers marked as Before/After regardless
-                    //{
-                    layer.Hide();
-                    //}
+                    if (!GoldShell || (layer.FullName != "FargowiltasSouls/GoldShellDrawLayer" && Player.GetCooldown<GoldKeyEffect>() > 30))
+                        layer.Hide();
                 }
             }
             else if (SpecialDash)

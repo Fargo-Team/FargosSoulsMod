@@ -211,6 +211,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
     internal class AdvisorPortraitFrame : UIElement
     {
+        int photoTimer;
+        int photoIndex;
+        List<AdvisorPortraitPhoto> photos;
         public BestiaryEntry Entry { get; private set; }
         AdvisorEntry advEntry;
 
@@ -259,14 +262,18 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     Color = (backgroundOverlayColor.HasValue ? backgroundOverlayColor.Value : Color.Lerp(Color.White, portraitColor, 0.5f))
                 });
             }
-            var element = new AdvisorPortraitPhoto(entry, advEntry.IsUnlocked());
+            var element = new AdvisorPortraitPhoto(entry, advEntry.IsUnlocked()) { shouldDraw = true };
+            photos = [element];
+            photoTimer = 0;
+            photoIndex = 0;
             uIElement.Append(element);
             if (advEntry.IsUnlocked())
             {
                 foreach (var alt in advEntry.AltNPCTypes)
                 {
                     Main.NewText(alt);
-                    var altPhoto = new AdvisorPortraitPhoto(BestiaryDatabaseNPCsPopulator.FindEntryByNPCID(alt), advEntry.IsUnlocked());
+                    var altPhoto = new AdvisorPortraitPhoto(BestiaryDatabaseNPCsPopulator.FindEntryByNPCID(alt), advEntry.IsUnlocked()) { shouldDraw = false };
+                    photos.Add(altPhoto);
                     uIElement.Append(altPhoto);
                 }
             }
@@ -282,12 +289,26 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 IgnoresMouseInteraction = true
             });
         }
+
+        public override void Update(GameTime gameTime)
+        {
+            base.Update(gameTime);
+
+            if (++photoTimer % 120 == 0)
+            {
+                photos[photoIndex].shouldDraw = false;
+                if (++photoIndex >= photos.Count)
+                    photoIndex = 0;
+                photos[photoIndex].shouldDraw = true;
+            }
+        }
     }
 
     internal class AdvisorPortraitPhoto : UIElement
     {
         private BestiaryEntry _entry;
         bool unlocked;
+        public bool shouldDraw = false;
         private BestiaryUICollectionInfo _collectionInfo;
 
         public AdvisorPortraitPhoto(BestiaryEntry entry, bool unlocked)
@@ -320,6 +341,8 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         Asset<Texture2D> lockedIcon = Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Icon_Locked");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
+            if (!shouldDraw) return;
+
             CalculatedStyle dimensions = base.GetDimensions();
             if (unlocked)
             {

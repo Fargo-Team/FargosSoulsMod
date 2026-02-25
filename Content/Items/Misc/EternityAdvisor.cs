@@ -708,11 +708,12 @@ namespace FargowiltasSouls.Content.Items.Misc
         {
             if (player.ItemTimeIsZero)
             {
+                
                 FargoUIManager.Open<EModeAdvisorUI>();
-                return true;
-                GetBossHelp(out string dialogue, player);
-                if (player.whoAmI == Main.myPlayer)
-                    Main.NewText(dialogue);
+
+                //GetBossHelp(out string dialogue, player);
+                //if (player.whoAmI == Main.myPlayer)
+                //    Main.NewText(dialogue);
 
                 SoundEngine.PlaySound(SoundID.Meowmere, player.Center);
             }

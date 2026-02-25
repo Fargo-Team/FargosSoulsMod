@@ -344,7 +344,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool IvyVenom;
         public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT
-        public bool FlamesoftheUniverse;    //activates various vanilla debuffs
+        public bool FlamesoftheCosmos;    //activates various vanilla debuffs
         public int StatLifePrevious = -1;   //used for mutantNibble
         public bool Asocial;                //disables minions, disables pets
         public bool WasAsocial;

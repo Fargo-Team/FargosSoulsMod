@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Core.Globals
         public bool Fused;
         public int SqueakyToyTimer;
         //        public bool Villain;
-        public bool FlamesoftheUniverse;
+        public bool FlamesoftheCosmos;
         //        public bool ExplosiveCritter = false;
         //        private int critterCounter = 120;
         public bool Sublimation;
@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Core.Globals
             MoltenAmplify = false;
             Anticoagulation = false;
             BloodDrinker = false;
-            FlamesoftheUniverse = false;
+            FlamesoftheCosmos = false;
             MagicalCurse = false;
             IvyVenom = false;
             PungentGazeTime = 0;
@@ -540,14 +540,22 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (FlamesoftheUniverse)
+            if (FlamesoftheCosmos)
             {
-                if (!Main.rand.NextBool(3))
+                if (!Main.gamePaused)
                 {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Scorpion, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, new Color(50 * Main.rand.Next(6) + 5, 50 * Main.rand.Next(6) + 5, 50 * Main.rand.Next(6) + 5, 0), 2.5f);
-                    Main.dust[d].velocity.Y -= 1;
-                    Main.dust[d].velocity *= 1.5f;
-                    Main.dust[d].noGravity = true;
+                    if (Main.rand.NextBool(8))
+                    {
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox);
+                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                    }
+
+                    if (Main.rand.NextBool(8))
+                    {
+                        var metaball = ModContent.GetInstance<CosmosMetaball>();
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(npc.Hitbox) + npc.velocity;
+                        metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 2, 30, -Main.rand.NextFloat() / 12);
+                    }
                 }
             }
 
@@ -857,7 +865,7 @@ namespace FargowiltasSouls.Core.Globals
                     damage = 5;
             }
 
-            if (FlamesoftheUniverse)
+            if (FlamesoftheCosmos)
             {
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;

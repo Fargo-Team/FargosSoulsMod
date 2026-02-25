@@ -1,0 +1,209 @@
+TrojanEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: ""
+}
+
+KingSlimeEntry: {
+	// EntryName: "{$NPCName.KingSlime}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+EyeOfCthulhuEntry: {
+	// EntryName: "{$NPCName.EyeofCthulhu}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+CursedCoffinEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+BrainOfCthulhuEntry: {
+	// EntryName: "{$NPCName.BrainofCthulhu}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+EaterOfWorldsEntry: {
+	// EntryName: "{$NPCName.EaterofWorldsHead}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+QueenBeeEntry: {
+	// EntryName: "{$NPCName.QueenBee}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+DeerclopsEntry: {
+	// EntryName: "{$NPCName.Deerclops}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+DevianttEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+SkeletronEntry: {
+	// EntryName: "{$NPCName.SkeletronHead}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+WallOfFleshEntry: {
+	// EntryName: "{$NPCName.WallofFlesh}"
+	// SummonMethod: ""
+	// DeviTip: ""
+}
+
+AbominationnEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+BanishedBaronEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+BetsyEntry: {
+	// EntryName: "{$NPCName.DD2Betsy}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+DestroyerEntry: {
+	// EntryName: "{$NPCName.TheDestroyer}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+DukeFishronEntry: {
+	// EntryName: "{$NPCName.DukeFishron}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+EmpressOfLightEntry: {
+	// EntryName: "{$NPCName.HallowBoss}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+EridanusEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+GolemEntry: {
+	// EntryName: "{$NPCName.Golem}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+LifelightEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+LunaticCultistEntry: {
+	// EntryName: "{$NPCName.CultistBoss}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+MoonLordEntry: {
+	// EntryName: "{$NPCName.MoonLordHead}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+MutantEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+PlanteraEntry: {
+	// EntryName: "{$NPCName.Plantera}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+QueenSlimeEntry: {
+	// EntryName: "{$NPCName.QueenSlimeBoss}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+SkeletronPrimeEntry: {
+	// EntryName: "{$NPCName.SkeletronPrime}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+TwinsEntry: {
+	// EntryName: The Twins
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+EarthChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+LifeChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+NatureChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+ShadowChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+SpiritChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+TerraChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+TimberChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}
+
+WillChampionEntry: {
+	// EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
+	// DeviTip: ""
+	// SummonMethod: None
+}

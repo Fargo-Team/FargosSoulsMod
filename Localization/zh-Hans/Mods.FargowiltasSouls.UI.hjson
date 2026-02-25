@@ -80,3 +80,27 @@ NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能�
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+
+EModeAdvisor: {
+	// Summon: Summon Method
+	// NoneText: No Recommendations
+	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	// NotUnlockedDevi_0: Um, let's come back to this one later!
+	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	// NotUnlockedDevi_2: This one's a problem for future you!
+	// NotUnlockedDevi_3: I'll get back to you later on this one...
+	// DeviPoke_0: Hey!
+	// DeviPoke_1: Quit it!
+	// DeviPoke_2: Stop!
+	// DeviPoke_3: Knock it off!
+	// EqualEntry: Can be fought interchangeably with:
+}
+
+Categories: {
+	// Movement: Movement
+	// Combat: Combat
+	// Melee: Melee
+	// Ranged: Ranged
+	// Magic: Magic
+	// Summon: Summoner
+}

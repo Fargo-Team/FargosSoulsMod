@@ -13,10 +13,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public class CoffinRandomStuff : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
-        public const int Frames = 7;
+        public const int Frames = 9;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = Frames;
@@ -38,8 +37,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public static float Gravity(float objectType) => 
             objectType switch
             {
-                5 => 0.15f, // vase
-                6 => 0.17f, // bone
+                5 or 6 or 7 => 0.15f, // vase
+                8 => 0.17f, // bone
                 _ => 0.2f // gem
             };
         public override void OnSpawn(IEntitySource source)
@@ -48,8 +47,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = ObjectType switch
             {
-                5 => 28,
-                6 => 16,
+                5 or 6 or 7 => 28,
+                8 => 16,
                 _ => 32
             };
             Projectile.Center = Projectile.position;
@@ -70,30 +69,32 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity.Y += Gravity(ObjectType);
             Projectile.tileCollide = Projectile.Center.Y > StartHeight;
             Projectile.frame = (int)ObjectType;
+            //Main.NewText(ObjectType);
         }
         public override void OnKill(int timeLeft)
         {
             switch (ObjectType)
             {
-                case 5:
+                case 5 or 6 or 7:
                     if (!Main.dedServ)
                     {
+                        Main.NewText(ObjectType);
                         SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
                         for (int i = -1; i < 2; i++)
                         {
                             if (Main.rand.NextBool(2))
                             {
-                                int p = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new(1.5f * i, -2), 52 + i);
+                                int p = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new(1.5f * i, -2), 218 + i);
                                 if (p.IsWithinBounds(Main.maxGore))
                                     Main.gore[p].timeLeft = 1;
                             }
-                            int c = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CopperCoin, Scale: 0.8f);
+                            int c = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.DesertPot, Scale: 0.8f);
                             if (c.IsWithinBounds(Main.maxDust))
                                 Main.dust[c].velocity /= 2;
                         }
                     }
                     break;
-                case 6:
+                case 8:
                     if (!Main.dedServ)
                     {
                         SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);

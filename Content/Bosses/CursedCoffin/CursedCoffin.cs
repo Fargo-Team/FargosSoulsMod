@@ -231,10 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 		#region Overrides
 		public override void HitEffect(NPC.HitInfo hit)
-		{
-			//TODO: gore
-
-			
+		{		
             if (NPC.life <= 0)
             {
                 
@@ -323,7 +320,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             int width = 228;
             NPC.frame.Width = width / 2;
             NPC.frame.X = Closing ? width / 2 : 0;
-            int frame = Closing ? 5 - Frame : Frame;
+            int frame = Closing ? 4 - Frame : Frame;
 			NPC.frame.Y = frameHeight * frame;
 		}
 

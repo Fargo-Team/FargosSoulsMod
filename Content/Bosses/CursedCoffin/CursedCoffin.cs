@@ -237,14 +237,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			
             if (NPC.life <= 0)
             {
-                /*
+                
                 for (int i = 1; i <= 4; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
                     if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
                 }
-                */
+                
                 for (int i = 0; i < 100; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);

@@ -69,7 +69,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity.Y += Gravity(ObjectType);
             Projectile.tileCollide = Projectile.Center.Y > StartHeight;
             Projectile.frame = (int)ObjectType;
-            //Main.NewText(ObjectType);
         }
         public override void OnKill(int timeLeft)
         {
@@ -78,7 +77,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 case 5 or 6 or 7:
                     if (!Main.dedServ)
                     {
-                        Main.NewText(ObjectType);
                         SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
                         for (int i = -1; i < 2; i++)
                         {

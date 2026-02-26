@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.BossBars;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories;
@@ -12,6 +13,8 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json;
+using ReLogic.Content;
 using System;
 using System.IO;
 using System.Linq;
@@ -29,8 +32,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     [AutoloadBossHead]
     public partial class CursedCoffin : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public const bool Enabled = true;
         public override bool IsLoadingEnabled(Mod mod) => Enabled;
+
+        private static Asset<Texture2D> BackTexture;
 
         #region Variables
         float DrawcodeOpacity = 0f;
@@ -98,6 +104,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				BuffID.Suffocation,
 				ModContent.BuffType<TimeFrozenBuff>()
 			]);
+
+            if (!Main.dedServ)
+                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back").Asset;
 		}
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 		{
@@ -262,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 return false;
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            Texture2D backTexture = ModContent.Request<Texture2D>(Texture + "_Back").Value;
+            Texture2D backTexture = BackTexture.Value;
             Vector2 drawPos = NPC.Center - screenPos;
             SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = NPC.frame.Size() / 2;

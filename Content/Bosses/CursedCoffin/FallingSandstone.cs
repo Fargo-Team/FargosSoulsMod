@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -10,6 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class FallingSandstone : ModProjectile
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 1;

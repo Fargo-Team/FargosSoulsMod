@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             float range = 16000;
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || FargoSoulsGlobalProjectile.VanillaMinionsThatArentFriendly.Contains(p.type)))
+                if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || p.ModProjectile == null))
                 {
                     if (!DiverseMinionItemIDs.Contains(p.FargoSouls().SourceItemType))
                         DiverseMinionItemIDs.Add(p.FargoSouls().SourceItemType);
@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             {
                 foreach (Projectile p in Main.ActiveProjectiles)
                 {
-                    if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || FargoSoulsGlobalProjectile.VanillaMinionsThatArentFriendly.Contains(p.type)) && p.Distance(pos) < (range * (p.sentry ? 0.5f : 1f)))
+                    if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || p.ModProjectile == null) && p.Distance(pos) < (range * (p.sentry ? 0.5f : 1f)))
                     {
                         if (p.aiStyle == ProjAIStyleID.DesertTigerBall) //yes this part has to run again
                         {

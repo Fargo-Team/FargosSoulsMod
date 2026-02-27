@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             d.noGravity = true;
             d.velocity *= 2 * Projectile.scale;
 
-            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.minionSlots > 0 || p.sentry || FargoSoulsGlobalProjectile.VanillaMinionsThatArentFriendly.Contains(p.type) ||
+            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.friendly || p.ModProjectile == null) && (p.minionSlots > 0 || p.sentry ||
             (p.type >= ProjectileID.StormTigerTier1 && p.type <= ProjectileID.StormTigerTier3) || p.type == ProjectileID.AbigailMinion) && p.type != ModContent.ProjectileType<DragonSupportMinion>() && p.aiStyle != ProjAIStyleID.DesertTigerBall))
             {
                 if (p.Hitbox.Intersects(Projectile.Hitbox) && !PassedMinions.Contains(p.whoAmI))

@@ -364,7 +364,7 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             Projectile? sourceProj = null;
 
-            if (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere)
+            if (projectile.friendly || VanillaMinionsThatArentFriendly.Contains(projectile.type) || projectile.aiStyle == ProjAIStyleID.MagnetSphere)
             {
                 if (FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source))
                 {

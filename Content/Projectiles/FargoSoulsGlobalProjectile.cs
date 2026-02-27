@@ -133,6 +133,27 @@ namespace FargowiltasSouls.Content.Projectiles
             ProjAIStyleID.ForwardStab,
             ProjAIStyleID.ShortSword
         ];
+
+        /// <summary>
+        /// List of vanilla minions that are not marked as Projectile.friendly
+        /// </summary>
+        internal static readonly HashSet<int> VanillaMinionsThatArentFriendly =
+        [
+            ProjectileID.Pygmy,
+            ProjectileID.Pygmy2,
+            ProjectileID.Pygmy3,
+            ProjectileID.Pygmy4,
+            ProjectileID.BabySlime,
+            ProjectileID.Raven,
+            ProjectileID.Hornet,
+            ProjectileID.FlyingImp,
+            ProjectileID.VenomSpider,
+            ProjectileID.JumperSpider,
+            ProjectileID.DangerousSpider,
+            ProjectileID.OneEyedPirate,
+            ProjectileID.SoulscourgePirate,
+            ProjectileID.PirateCaptain
+        ];
         public override void SetStaticDefaults()
         {
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2ExplosiveTrapT3Explosion] = true;

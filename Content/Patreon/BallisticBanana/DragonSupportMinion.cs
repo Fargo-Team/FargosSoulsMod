@@ -17,7 +17,10 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;
+            Main.projPet[Type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
         }
 
         public override void SetDefaults()

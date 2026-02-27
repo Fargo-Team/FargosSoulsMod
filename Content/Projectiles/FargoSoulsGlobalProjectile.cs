@@ -415,7 +415,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                         && projectile != null && projectile.FargoSouls().ItemSource
-                        && projectile.whoAmI != player.heldProj
+                        && FargoSoulsUtil.GetProjectileByIdentity(player.whoAmI, projectile.identity) != player.heldProj
                         && projectile.aiStyle != ProjAIStyleID.NightsEdge // fancy sword swings like excalibur
                         && !projectile.minion && !projectile.sentry)
                     {

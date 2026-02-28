@@ -83,10 +83,15 @@ namespace FargowiltasSouls.Content.Projectiles
         /// <param name="itemType"></param>
         /// <param name="player"></param>
         /// <returns></returns>
-        private bool PerformSafetyChecks(Projectile projectile, int itemType, out Player player, string str)
+        internal bool PerformSafetyChecks(Projectile projectile, int itemType, out Player player, string str)
         {
+            if (!projectile.owner.IsWithinBounds(Main.maxPlayers))
+            {
+                player = null;
+                return false;
+            }
             player = Main.player[projectile.owner];
-            return projectile.owner.IsWithinBounds(Main.maxPlayers) && SourceItemType == itemType && EmodeItemBalance.HasEmodeChange(player, SourceItemType).Contains(str);
+            return player.active && SourceItemType == itemType && EmodeItemBalance.HasEmodeChange(player, SourceItemType).Contains(str);
         }
 
         public override void SetStaticDefaults()
@@ -892,6 +897,23 @@ namespace FargowiltasSouls.Content.Projectiles
 
             switch (projectile.type)
             {
+                case ProjectileID.Pygmy:
+                case ProjectileID.Pygmy2:
+                case ProjectileID.Pygmy3:
+                case ProjectileID.Pygmy4:
+                    if (PerformSafetyChecks(projectile, ItemID.PygmyStaff, out _, "ImprovedGroundMinion"))
+                    {
+                        ILEditUtils_Souls.GroundedMinionShouldFallThrough(projectile, 800);
+                    }
+                    break;
+                case ProjectileID.VenomSpider:
+                case ProjectileID.JumperSpider:
+                case ProjectileID.DangerousSpider:
+                    if (PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion"))
+                    {
+                        ILEditUtils_Souls.GroundedMinionShouldFallThrough(projectile, 700);
+                    }
+                    break;
                 case ProjectileID.ZapinatorLaser:
                     if (projectile.owner.IsWithinBounds(Main.maxPlayers))
                         switch (SourceItemType)
@@ -1590,13 +1612,13 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                //case ProjectileID.Trimarang:
-                //    if (PerformSafetyChecks(projectile, ItemID.Trimarang, out Player pl3, "Trimarang") && pl3.whoAmI == Main.myPlayer/* && projectile.ai[0] == 1f*/)
-                //    {
-                //        projectile.extraUpdates = 1;
-                //        projectile.netUpdate = true;
-                //    }
-                //    break;
+                    //case ProjectileID.Trimarang:
+                    //    if (PerformSafetyChecks(projectile, ItemID.Trimarang, out Player pl3, "Trimarang") && pl3.whoAmI == Main.myPlayer/* && projectile.ai[0] == 1f*/)
+                    //    {
+                    //        projectile.extraUpdates = 1;
+                    //        projectile.netUpdate = true;
+                    //    }
+                    //    break;
             }
         }
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
@@ -2101,7 +2123,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.CultistBossFireBall:
-                        target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                     break;
 
                 case ProjectileID.CultistBossFireBallClone:

@@ -492,7 +492,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (GrabDamage)
                 Player.lifeRegen -= WorldSavingSystem.MasochistModeReal ? 30 : 20;
 
-            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false)
+            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false, bool fireDebuff = false)
             {
                 if (Player.lifeRegen > 0)
                     Player.lifeRegen = 0;
@@ -501,7 +501,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.lifeRegen = 0;
 
                 Player.lifeRegenTime = 0;
-                Player.lifeRegen -= badLifeRegen;
+                if (!fireDebuff || !Player.HasEffect<AshWoodEffect>())
+                {
+                    Player.lifeRegen -= (Oiled && fireDebuff) ? badLifeRegen * 2 : badLifeRegen;
+                }
             }
 
             if (Shadowflame)
@@ -551,11 +554,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.onFire2) regen += 24;
                 if (Player.burned) regen += 60;
 
-                if (Shadowflame) regen += 16;
-                if (Daybroken) regen += 30;
-                if (FlamesoftheCosmos) regen += 50;
-
-                if (regen > 0)
+                if (regen != 0)
                 {
                     if (Player.HasEffect<AshWoodEffect>())
                     {

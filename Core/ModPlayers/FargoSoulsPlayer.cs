@@ -1289,6 +1289,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             //killed by damage over time
+            //no need to add new debuffs here, effectively unused due to emode preventing death from DoT
             if (damage == 10.0 && hitDirection == 0 && damageSource.SourceOtherIndex == 8)
             {
                 //if (Anticoagulation)

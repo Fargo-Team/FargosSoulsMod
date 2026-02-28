@@ -1824,6 +1824,20 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                     }
                     break;
+                case ProjectileID.AdamantiteGlaive:
+                    if (PerformSafetyChecks(projectile, ItemID.AdamantiteGlaive, out Player pl3, "AdamantiteWeapons"))
+                    {
+                        var ePlayer = pl3.Eternity();
+                        if (ePlayer.WeaponHitCounter < 1)
+                        {
+                            ePlayer.WeaponHitCounter += 1;
+                            ePlayer.AdamantiteWeaponSpeed += 60;
+                        }
+
+                        if (ePlayer.AdamantiteWeaponSpeed > EModeGlobalItem.AdamantiteBuildupMax)
+                            ePlayer.AdamantiteWeaponSpeed = EModeGlobalItem.AdamantiteBuildupMax;
+                    }
+                    break;
                 case ProjectileID.IceBolt: //Ice Blade projectile
                     if (PerformSafetyChecks(projectile, ItemID.IceBlade, out _, "IceBladeFrostburn"))
                     {
@@ -1845,11 +1859,11 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
                 case ProjectileID.TopazBolt:
-                    if (PerformSafetyChecks(projectile, ItemID.TopazStaff, out Player pl3, "TopazStaff"))
+                    if (PerformSafetyChecks(projectile, ItemID.TopazStaff, out Player pl4, "TopazStaff"))
                     {
                         if (hit.Crit)
                         {
-                            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(pl3.GetSource_OnHit(target), projectile.Center, Vector2.Zero, ModContent.ProjectileType<TopazBoltExplosion>(), hit.SourceDamage, 0f, Main.myPlayer);
+                            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(pl4.GetSource_OnHit(target), projectile.Center, Vector2.Zero, ModContent.ProjectileType<TopazBoltExplosion>(), hit.SourceDamage, 0f, Main.myPlayer);
                         }
                     }
                     break;

@@ -1,8 +1,9 @@
-﻿using System;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Projectiles;
+using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -16,7 +17,10 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 8;
+            Main.projPet[Type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
         }
 
         public override void SetDefaults()
@@ -138,7 +142,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             float range = 16000;
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if ((p.minionSlots > 0 || p.sentry) && p.type != Type)
+                if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || p.ModProjectile == null))
                 {
                     if (!DiverseMinionItemIDs.Contains(p.FargoSouls().SourceItemType))
                         DiverseMinionItemIDs.Add(p.FargoSouls().SourceItemType);
@@ -185,7 +189,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             {
                 foreach (Projectile p in Main.ActiveProjectiles)
                 {
-                    if ((p.minionSlots > 0 || p.sentry) && p.type != Type && p.Distance(pos) < (range * (p.sentry ? 0.5f : 1f)))
+                    if ((p.minionSlots > 0 || p.sentry) && p.type != Type && (p.friendly || p.ModProjectile == null) && p.Distance(pos) < (range * (p.sentry ? 0.5f : 1f)))
                     {
                         if (p.aiStyle == ProjAIStyleID.DesertTigerBall) //yes this part has to run again
                         {

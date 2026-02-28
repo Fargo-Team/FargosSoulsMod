@@ -37,6 +37,7 @@ using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
@@ -192,6 +193,7 @@ namespace FargowiltasSouls
 
             ToggleLoader.Load();
             FargoUIManager.LoadUI();
+            AdvisorCategoryManager.SetupCategories();
 
             if (Main.netMode != NetmodeID.Server)
             {

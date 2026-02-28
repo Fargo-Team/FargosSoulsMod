@@ -133,6 +133,27 @@ namespace FargowiltasSouls.Content.Projectiles
             ProjAIStyleID.ForwardStab,
             ProjAIStyleID.ShortSword
         ];
+
+        /// <summary>
+        /// List of vanilla minions that are not marked as Projectile.friendly
+        /// </summary>
+        internal static readonly HashSet<int> VanillaMinionsThatArentFriendly =
+        [
+            ProjectileID.Pygmy,
+            ProjectileID.Pygmy2,
+            ProjectileID.Pygmy3,
+            ProjectileID.Pygmy4,
+            ProjectileID.BabySlime,
+            ProjectileID.Raven,
+            ProjectileID.Hornet,
+            ProjectileID.FlyingImp,
+            ProjectileID.VenomSpider,
+            ProjectileID.JumperSpider,
+            ProjectileID.DangerousSpider,
+            ProjectileID.OneEyedPirate,
+            ProjectileID.SoulscourgePirate,
+            ProjectileID.PirateCaptain
+        ];
         public override void SetStaticDefaults()
         {
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DD2ExplosiveTrapT3Explosion] = true;
@@ -343,7 +364,7 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             Projectile? sourceProj = null;
 
-            if (projectile.friendly || FargoSoulsUtil.IsSummonDamage(projectile, false, false) || projectile.aiStyle == ProjAIStyleID.MagnetSphere)
+            if (projectile.friendly || (projectile.ModProjectile == null && FargoSoulsUtil.IsSummonDamage(projectile, false, false)) || projectile.aiStyle == ProjAIStyleID.MagnetSphere)
             {
                 if (FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source))
                 {
@@ -394,7 +415,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                         && projectile != null && projectile.FargoSouls().ItemSource
-                        && projectile.whoAmI != player.heldProj
+                        && FargoSoulsUtil.GetProjectileByIdentity(player.whoAmI, projectile.identity) != player.heldProj
                         && projectile.aiStyle != ProjAIStyleID.NightsEdge // fancy sword swings like excalibur
                         && !projectile.minion && !projectile.sentry)
                     {

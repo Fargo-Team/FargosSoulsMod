@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.BossBars;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories;
@@ -12,6 +13,8 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json;
+using ReLogic.Content;
 using System;
 using System.IO;
 using System.Linq;
@@ -29,8 +32,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     [AutoloadBossHead]
     public partial class CursedCoffin : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public const bool Enabled = true;
         public override bool IsLoadingEnabled(Mod mod) => Enabled;
+
+        private static Asset<Texture2D> BackTexture;
 
         #region Variables
         float DrawcodeOpacity = 0f;
@@ -98,6 +104,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				BuffID.Suffocation,
 				ModContent.BuffType<TimeFrozenBuff>()
 			]);
+
+            if (!Main.dedServ)
+                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back").Asset;
 		}
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 		{
@@ -231,20 +240,17 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 		#region Overrides
 		public override void HitEffect(NPC.HitInfo hit)
-		{
-			//TODO: gore
-
-			
+		{		
             if (NPC.life <= 0)
             {
-                /*
+                
                 for (int i = 1; i <= 4; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
                     if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
                 }
-                */
+                
                 for (int i = 0; i < 100; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);
@@ -265,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 return false;
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            Texture2D backTexture = ModContent.Request<Texture2D>(Texture + "_Back").Value;
+            Texture2D backTexture = BackTexture.Value;
             Vector2 drawPos = NPC.Center - screenPos;
             SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = NPC.frame.Size() / 2;
@@ -323,7 +329,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             int width = 228;
             NPC.frame.Width = width / 2;
             NPC.frame.X = Closing ? width / 2 : 0;
-            int frame = Closing ? 5 - Frame : Frame;
+            int frame = Closing ? 4 - Frame : Frame;
 			NPC.frame.Y = frameHeight * frame;
 		}
 

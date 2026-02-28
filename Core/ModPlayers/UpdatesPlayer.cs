@@ -156,8 +156,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-           
-            
         }
 
         public override void PostUpdate()
@@ -195,7 +193,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-
         public override void PostUpdateBuffs()
         {
             if (Berserked && !Player.CCed)
@@ -205,7 +202,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.controlUseItem = true;
                     Player.releaseUseItem = true;
                 }
-                
+
             }
             if (LowGround)
             {
@@ -258,13 +255,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
-                
+
 
             if (ConcentratedRainbowMatter)
             {
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
-                
+
 
             if (NoMomentum && !Player.mount.Active)
             {
@@ -539,7 +536,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 DamageOverTime(200, true);
 
             //if (Anticoagulation)
-                //DamageOverTime(4, true);
+            //DamageOverTime(4, true);
 
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);
@@ -766,7 +763,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 EgyptianFlailCD--;
                 if (EgyptianFlailCD == 0)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, Player.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, Player.Center);
 
                     if (Player.HandPosition != null)
                     {
@@ -774,7 +771,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             float val = Main.rand.NextFloat(2, 12);
                             float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                            Vector2 pos = Player.HandPosition.Value + val*10 * Vector2.UnitX.RotatedBy(randRot);
+                            Vector2 pos = Player.HandPosition.Value + val * 10 * Vector2.UnitX.RotatedBy(randRot);
                             Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
                             d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
                             d.noGravity = true;

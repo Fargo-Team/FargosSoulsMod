@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Tiles;
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class VagrantSoul : ModNPC
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinDarkSouls";
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables

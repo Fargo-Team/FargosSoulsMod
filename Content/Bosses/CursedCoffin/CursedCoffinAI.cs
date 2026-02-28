@@ -598,7 +598,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 						Point tile = projPos.ToTileCoordinates();
 						for (int safety = 0; safety < 100; safety++)
 						{
-							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && Main.tile[tile.X, tile.Y].TileType == TileID.SandstoneBrick)
+							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && Main.tile[tile.X, tile.Y].TileType is TileID.SmoothSandstone or TileID.GoldBrick)
 								break;
 							tile.Y -= 1;
                         }
@@ -793,8 +793,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				{
 					RandomProj = Main.rand.Next(3) switch
 					{
-						1 => 5,
-						2 => 6,
+						1 => Main.rand.Next(5, 8),
+						2 => 8,
 						_ => Main.rand.Next(5)
 					};
 					NPC.netUpdate = true;
@@ -803,8 +803,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				{
 					SoundStyle sound = RandomProj switch
 					{
-						5 => SoundID.Item106,
-						6 => SoundID.NPCHit2,
+						5 or 6 or 7 => SoundID.Item106,
+						8 => SoundID.NPCHit2,
 						_ => SoundID.Item101
 					};
 					SoundEngine.PlaySound(sound, NPC.Center);

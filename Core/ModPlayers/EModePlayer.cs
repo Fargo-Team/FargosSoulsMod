@@ -27,7 +27,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int TorchGodTimer;
         public int ShorterDebuffsTimer;
         public int MythrilHalberdTimer;
-        public int CobaltHitCounter;
+        public int WeaponHitCounter;
+        public int AdamantiteWeaponSpeed;
+        public int TitaniumWeaponSpeed;
         public int CrossNecklaceTimer;
         public int PalladiumHealTimer;
         private int WeaponUseTimer => Player.FargoSouls().WeaponUseTimer;
@@ -239,6 +241,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Projectile.NewProjectile(Player.GetSource_Misc("TorchGod"), Main.rand.NextVector2FromRectangle(Player.Hitbox), Vector2.Zero, ModContent.ProjectileType<TorchGodFlame>(), 20, 0f, Main.myPlayer, ai0, ai1);
             }
 
+            if (AdamantiteWeaponSpeed > 0)
+                AdamantiteWeaponSpeed--;
+            if (TitaniumWeaponSpeed > 0)
+                TitaniumWeaponSpeed--;
         }
 
         public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)/* tModPorter If you don't need the Projectile, consider using ModifyHitNPC instead */
@@ -306,7 +312,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             base.ModifyHurt(ref modifiers);
         }
-
+        public override void OnHurt(Player.HurtInfo info)
+        {
+            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumWeapon"))
+            {
+                TitaniumWeaponSpeed = 60 * 4;
+            }
+        }
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
             if (!WorldSavingSystem.EternityMode)

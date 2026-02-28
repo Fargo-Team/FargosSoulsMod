@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override void SetDefaults()
         {
-            Item.damage = 85;
+            Item.damage = 200;
             Item.DamageType = DamageClass.Summon;
             Item.mana = 10;
             Item.width = 26;

@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public class CoffinRandomStuff : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
-        public const int Frames = 9;
+        public const int Frames = 11;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.timeLeft = 60 * 6;
+            Projectile.width = Projectile.height = 28;
         }
         public ref float ObjectType => ref Projectile.ai[0];
         public ref float StartHeight => ref Projectile.ai[1];
@@ -38,19 +39,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             objectType switch
             {
                 5 or 6 or 7 => 0.15f, // vase
-                8 => 0.17f, // bone
+                >=8 => 0.17f, // bone
                 _ => 0.2f // gem
             };
         public override void OnSpawn(IEntitySource source)
         {
             StartHeight = Projectile.Center.Y;
             Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = ObjectType switch
-            {
-                5 or 6 or 7 => 28,
-                8 => 16,
-                _ => 32
-            };
             Projectile.Center = Projectile.position;
         }
         public override void AI()
@@ -92,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         }
                     }
                     break;
-                case 8:
+                case >=8:
                     if (!Main.dedServ)
                     {
                         SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
@@ -142,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             for (int j = 0; j < 12; j++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f *  Projectile.scale;
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() *  Projectile.scale;
                 Color glowColor = CoffinDarkSouls.GlowColor;
 
 

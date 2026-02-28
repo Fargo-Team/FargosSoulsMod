@@ -285,7 +285,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new((texture2D13.Width / 2) * FrameX, y3, texture2D13.Width / 2, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width - Projectile.width) / 2;
+            Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width / 2 - Projectile.width) / 2;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 

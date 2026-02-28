@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             if (WorldGen.SolidTile(tile) && !WorldGen.SolidTile(tileUnder))
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60));
+                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60), NPC.whoAmI, Main.rand.Next(0, 8));
                                 break;
                             }
                         }
@@ -616,7 +616,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 						
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80));
+                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80), NPC.whoAmI, Main.rand.Next(0, 8));
 
                     }
 
@@ -794,7 +794,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 					RandomProj = Main.rand.Next(3) switch
 					{
 						1 => Main.rand.Next(5, 8),
-						2 => 8,
+						2 => Main.rand.Next(8, 11),
 						_ => Main.rand.Next(5)
 					};
 					NPC.netUpdate = true;
@@ -804,7 +804,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 					SoundStyle sound = RandomProj switch
 					{
 						5 or 6 or 7 => SoundID.Item106,
-						8 => SoundID.NPCHit2,
+						>=8 => SoundID.NPCHit2,
 						_ => SoundID.Item101
 					};
 					SoundEngine.PlaySound(sound, NPC.Center);

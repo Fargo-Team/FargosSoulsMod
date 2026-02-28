@@ -500,7 +500,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Nerf;
 
                 case ItemID.PygmyStaff:
-                    balanceTextKeys = ["PygmyStaff"];
+                    balanceTextKeys = ["PygmyStaff", "ImprovedGroundMinion"];
                     return EModeChange.Buff;
 
                 case ItemID.RocketLauncher:
@@ -629,6 +629,16 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.DD2FlameburstTowerT3Popper:
                     balanceTextKeys = ["FlameburstSentry"];
                     return EModeChange.ReworkBuff;
+
+                case ItemID.SpiderStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    return EModeChange.Buff;
+                case ItemID.PirateStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    return EModeChange.Buff;
+                case ItemID.VampireFrogStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    return EModeChange.Buff;
 
                 default:
                     if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)

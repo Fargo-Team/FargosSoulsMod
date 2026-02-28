@@ -156,8 +156,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-           
-            
         }
 
         public override void PostUpdate()
@@ -195,7 +193,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-
         public override void PostUpdateBuffs()
         {
             if (Berserked && !Player.CCed)
@@ -205,7 +202,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.controlUseItem = true;
                     Player.releaseUseItem = true;
                 }
-                
+
             }
             if (LowGround)
             {
@@ -258,14 +255,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
-                
+
 
             if (ConcentratedRainbowMatter)
             {
-                Player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
-                
+
 
             if (NoMomentum && !Player.mount.Active)
             {
@@ -496,7 +492,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (GrabDamage)
                 Player.lifeRegen -= WorldSavingSystem.MasochistModeReal ? 30 : 20;
 
-            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false)
+            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false, bool fireDebuff = false)
             {
                 if (Player.lifeRegen > 0)
                     Player.lifeRegen = 0;
@@ -505,7 +501,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.lifeRegen = 0;
 
                 Player.lifeRegenTime = 0;
-                Player.lifeRegen -= badLifeRegen;
+                if (!fireDebuff || !Player.HasEffect<AshWoodEffect>())
+                {
+                    Player.lifeRegen -= (Oiled && fireDebuff) ? badLifeRegen * 2 : badLifeRegen;
+                }
             }
 
             if (Shadowflame)
@@ -530,7 +529,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantFang)
                 DamageOverTime(100, true);
 
-            if (FlamesoftheUniverse)
+            if (FlamesoftheCosmos)
                 DamageOverTime(50, true);
 
             if (IvyVenom && !Player.venom)
@@ -540,7 +539,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 DamageOverTime(200, true);
 
             //if (Anticoagulation)
-                //DamageOverTime(4, true);
+            //DamageOverTime(4, true);
 
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);
@@ -555,11 +554,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.onFire2) regen += 24;
                 if (Player.burned) regen += 60;
 
-                if (Shadowflame) regen += 16;
-                if (Daybroken) regen += 30;
-                if (FlamesoftheUniverse) regen += 50;
-
-                if (regen > 0)
+                if (regen != 0)
                 {
                     if (Player.HasEffect<AshWoodEffect>())
                     {
@@ -767,7 +762,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 EgyptianFlailCD--;
                 if (EgyptianFlailCD == 0)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, Player.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, Player.Center);
 
                     if (Player.HandPosition != null)
                     {
@@ -775,7 +770,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             float val = Main.rand.NextFloat(2, 12);
                             float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                            Vector2 pos = Player.HandPosition.Value + val*10 * Vector2.UnitX.RotatedBy(randRot);
+                            Vector2 pos = Player.HandPosition.Value + val * 10 * Vector2.UnitX.RotatedBy(randRot);
                             Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
                             d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
                             d.noGravity = true;

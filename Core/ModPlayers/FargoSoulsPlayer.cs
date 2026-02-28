@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -495,7 +496,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Anticoagulation = false;
             BloodDrinker = false;
             GodEater = false;
-            FlamesoftheUniverse = false;
+            FlamesoftheCosmos = false;
             IvyVenom = false;
             Neurotoxin = false;
             Asocial = false;
@@ -1071,25 +1072,29 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Lighting.AddLight(Player.Center, TorchID.Purple);
             }
 
-            if (FlamesoftheUniverse)
+            if (FlamesoftheCosmos)
             {
-                /*drawInfo.drawPlayer.onFire = true;
-                drawInfo.drawPlayer.onFire2 = true;
-                drawInfo.drawPlayer.onFrostBurn = true;
-                drawInfo.drawPlayer.ichor = true;
-                drawInfo.drawPlayer.burned = true;*/
-                if (Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+                if (!Main.gamePaused && drawInfo.shadow == 0)
                 {
-                    int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.VilePowder, Player.velocity.X * 0.2f, Player.velocity.Y * 0.2f, 100, new Color(50 * Main.rand.Next(6) + 5, 50 * Main.rand.Next(6) + 5, 50 * Main.rand.Next(6) + 5), 2.5f);
-                    Main.dust[d].velocity.Y -= 1;
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].noGravity = true;
-                    drawInfo.DustCache.Add(d);
+                    if (Main.rand.NextBool(5))
+                    {
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
+                        new FlameParticle(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30).Spawn();
+                    }
+
+                    if (Main.rand.NextBool(5))
+                    {
+                        var metaball = ModContent.GetInstance<CosmosMetaball>();
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
+                        metaball.CreateParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 2, 30, -Main.rand.NextFloat() / 12);
+                    }
                 }
+
                 fullBright = true;
+                Lighting.AddLight(Player.Center, TorchID.Rainbow);
             }
 
-            if (CurseoftheMoon || MutantFang)
+            if ((CurseoftheMoon || MutantFang) && drawInfo.shadow == 0f)
             {
                 if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
                 {
@@ -1284,6 +1289,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             //killed by damage over time
+            //no need to add new debuffs here, effectively unused due to emode preventing death from DoT
             if (damage == 10.0 && hitDirection == 0 && damageSource.SourceOtherIndex == 8)
             {
                 //if (Anticoagulation)
@@ -1304,7 +1310,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Daybroken)
                     damageSource = PlayerDeathReason.ByOther(8);
 
-                if (GodEater || FlamesoftheUniverse || CurseoftheMoon || MutantFang)
+                if (GodEater || FlamesoftheCosmos || CurseoftheMoon || MutantFang)
                     damageSource = DeathByLocalization("DivineWrath");
             }
 

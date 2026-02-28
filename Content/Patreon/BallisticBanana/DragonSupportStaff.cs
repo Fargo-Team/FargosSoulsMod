@@ -37,12 +37,19 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             Item.rare = ItemRarityID.Lime;
         }
 
+        public override bool CanUseItem(Player player)
+        {
+            if (player.ownedProjectileCounts[Item.shoot] > 0)
+                return false;
+            return base.CanUseItem(player);
+        }
+
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.ownedProjectileCounts[type] > 0)
-                return false;
             player.AddBuff(Item.buffType, 2);
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, (int)statModifier.ApplyTo(Item.damage), knockback);
             return false;
         }
     }

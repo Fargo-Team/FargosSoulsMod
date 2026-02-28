@@ -1,20 +1,22 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
-using Terraria.ID;
-using Terraria;
-using Terraria.ModLoader;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Boss;
-using System.IO;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinHand : ModProjectile
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;

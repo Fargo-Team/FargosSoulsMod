@@ -15,15 +15,12 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 
         public override void Update(Player player, ref int buffIndex)
         {
-            //activates various vanilla debuffs
-            player.FargoSouls().FlamesoftheUniverse = true;
-            player.ichor = true;
+            player.FargoSouls().FlamesoftheCosmos = true;
         }
 
         public override void Update(NPC npc, ref int buffIndex)
         {
-            npc.FargoSouls().FlamesoftheUniverse = true;
-            npc.ichor = true;
+            npc.FargoSouls().FlamesoftheCosmos = true;
         }
     }
 }

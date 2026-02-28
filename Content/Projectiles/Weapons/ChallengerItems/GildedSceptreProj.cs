@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class GildedSceptreProj : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinWaveShot";
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinWaveShot");
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;

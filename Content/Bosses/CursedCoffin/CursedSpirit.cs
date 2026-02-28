@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -21,6 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class CursedSpirit : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
@@ -50,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #region Standard
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = 9;
+            Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.TrailCacheLength[NPC.type] = 20;
             NPCID.Sets.TrailingMode[NPC.type] = 3;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
@@ -596,21 +598,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         void LerpScale(float target, float speed = 0.15f) => NPC.scale = (float)Utils.Lerp(NPC.scale, target, speed);
         #endregion
         #region Overrides
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            //TODO: gore
-            /*
-            if (NPC.life <= 0)
-            {
-                for (int i = 1; i <= 4; i++)
-                {
-                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
-                }
-            }
-            */
-        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
@@ -680,7 +667,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.frame.Y = frameHeight * Frame;
             NPC.frame.Width = 120;
 
-            if (SlowChargeStates.Contains(State))
+            if (BittenPlayer != -1)
+                NPC.frame.X = 240;
+            else if (SlowChargeStates.Contains(State))
                 NPC.frame.X = 120;
             else
                 NPC.frame.X = 0;

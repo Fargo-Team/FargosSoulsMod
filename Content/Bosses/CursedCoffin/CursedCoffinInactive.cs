@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.WorldGeneration;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,6 +13,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public partial class CursedCoffinInactive : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         public override void SetStaticDefaults()

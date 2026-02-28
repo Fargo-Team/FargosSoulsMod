@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void OnSpawn(IEntitySource source)
         {   
-            // run a 1/4 chance to reroll brick variant if its a golden brick on spawn
+            // run a 1/4 chance to reroll brick variant if its a golden brick on spawn\
             // to make it rarer.
             if ((int)Frame == 7 && Main.rand.NextBool(4))
                 Frame = Main.rand.Next(8);
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     break;
             }
 
-            if (!Main.dedServ)
+            if (!Main.dedServ && Projectile.frame != 7)
             {
                 int a = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Top, -Projectile.velocity * 0.05f, ModContent.Find<ModGore>(Mod.Name, $"BrickGore{goreType}").Type, Projectile.scale);
                 int b = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Top, -Projectile.velocity * 0.05f, ModContent.Find<ModGore>(Mod.Name, $"BrickGore{goreType + 1}").Type, Projectile.scale);

@@ -41,9 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Eridanus, Champion of Cosmos");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "厄里达诺斯, 宇宙英灵");
-
             Main.npcFrameCount[NPC.type] = 9;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -1896,10 +1893,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-                target.AddBuff(BuffID.Electrified, 300);
-                //target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 300);
-                //target.AddBuff(BuffID.Frostburn, 300);
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             }
         }
 

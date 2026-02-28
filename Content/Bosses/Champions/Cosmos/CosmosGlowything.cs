@@ -8,12 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosGlowything : ModProjectile
     {
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Cosmic Invader");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 18;

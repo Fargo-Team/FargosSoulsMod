@@ -133,7 +133,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             base.OnHitPlayer(target, info);
-            target.AddBuff(BuffID.Electrified, 360);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
 
         public override bool PreDraw(ref Color lightColor)

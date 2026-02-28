@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Bolt");
             Main.projFrames[Projectile.type] = 5;
         }
 
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
 
         public override Color? GetAlpha(Color lightColor)

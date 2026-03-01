@@ -1,4 +1,4 @@
-TrojanEntry: {
+﻿TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
 	// DeviTip: ""
 	// SummonMethod: ""
@@ -89,7 +89,7 @@ SkeletronPrimeEntry: {
 }
 
 TwinsEntry: {
-	// EntryName: The Twins
+	EntryName: Близнецы
 	// DeviTip: ""
 	// SummonMethod: ""
 }

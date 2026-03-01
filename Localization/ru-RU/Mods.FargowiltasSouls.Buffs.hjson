@@ -215,7 +215,7 @@ DefenselessBuff: {
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Пламя Космоса
+	DisplayName: Пламя вселенной
 	Description: Сами небеса судят вас
 }
 

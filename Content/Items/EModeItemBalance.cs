@@ -842,8 +842,8 @@ namespace FargowiltasSouls.Content.Items
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {
-                if (!Main.LocalPlayer.HasEffect<TikiEffect>())
-                    ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");
+                /*if (!Main.LocalPlayer.HasEffect<TikiEffect>())
+                    ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
             if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)

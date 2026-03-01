@@ -26,5 +26,6 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new After("GET_TERRASPARK_BOOTS");
+        public override Position GetAdvisorPosition() => new After("PHOTOSYNTHESIS");
     }
 }

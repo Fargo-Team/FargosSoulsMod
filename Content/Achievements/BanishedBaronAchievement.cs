@@ -25,5 +25,6 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new After("HEAD_IN_THE_CLOUDS");
+        public override Position GetAdvisorPosition() => new After("HEAD_IN_THE_CLOUDS");
     }
 }

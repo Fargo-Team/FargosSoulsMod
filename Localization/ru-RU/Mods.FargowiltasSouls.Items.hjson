@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -3492,17 +3492,17 @@ RustedOxygenTankInactive: {
 		'''
 }
 
-EaterLauncherJr: {
-	DisplayName: Бластер-кусака
-	Tooltip:
+Blastbiter: {
+	// DisplayName: The Blastbiter
+	/* Tooltip:
 		'''
-		ПКМ в инвентаре, чтобы зарядить гниль как боеприпасы
-		Попытка выстрелить также по необходимости заряжает гниль
-		Каждая единица гнили заряжает 100 выстрелов, до 1000 максимум
-		Стреляет кусками гнилой плоти
-		Наносит увеличенный урон по врагам, находящимся вне радиуса оружия
-		«Гниющие останки побеждённого врага...»
-		'''
+		<right> in inventory to load a Rotten Chunk for ammunition
+		Attempting to fire also loads a Rotten Chunk if necessary
+		Each Rotten Chunk provides 100 rounds, up to 1000
+		Fires a chunk of rotted flesh
+		Increased damage to enemies outside the given radius
+		'The rotting remains of a defeated foe...'
+		''' */
 }
 
 TheBiggestSting: {

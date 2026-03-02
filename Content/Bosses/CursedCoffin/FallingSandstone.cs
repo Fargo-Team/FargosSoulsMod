@@ -79,11 +79,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             // bricks that land on coffin shatter immediately and deal a tiny bit of damage;
             NPC npc = FargoSoulsUtil.NPCExists((int)Owner, ModContent.NPCType<CursedCoffin>());
-            if (Projectile.Hitbox.Intersects(npc.Hitbox) && Projectile.velocity.Y !>= 0 && !hasBounced)
+            if (npc.Alive())
             {
-                SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
-                npc.SimpleStrikeNPC(8, 0, false, 0, null, true, 0, true);
-                Projectile.Kill();
+                if (Projectile.Hitbox.Intersects(npc.Hitbox) && Projectile.velocity.Y! >= 0 && !hasBounced)
+                {
+                    SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
+                    npc.SimpleStrikeNPC(8, 0, false, 0, null, true, 0, true);
+                    Projectile.Kill();
+                }
             }
 
             Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1, 0.05f);

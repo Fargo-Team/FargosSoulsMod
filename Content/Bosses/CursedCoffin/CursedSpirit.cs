@@ -277,11 +277,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     NPC.velocity *= 0.2f;
                     victim.velocity = Vector2.Zero;
                     victim.Center = Vector2.Lerp(victim.Center, NPC.Center, 0.1f);
+                    victim.FargoSouls().IsGrabbedBySpirit = true;
                 }
                 else // escaped
                 {
                     BittenPlayer = -1;
                     BiteTimer = -90; //cooldown
+                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, victim.Center);
 
                     // dash away otherwise it's bullshit
                     NPC.velocity = -NPC.SafeDirectionTo(victim.Center) * 12;
@@ -289,6 +291,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     victim.immuneTime = Math.Max(victim.immuneTime, 30);
                     victim.hurtCooldowns[0] = Math.Max(victim.hurtCooldowns[0], 30);
                     victim.hurtCooldowns[1] = Math.Max(victim.hurtCooldowns[1], 30);
+                    victim.FargoSouls().IsGrabbedBySpirit = false;
 
                     NPC.netUpdate = true;
                     Timer = 0;

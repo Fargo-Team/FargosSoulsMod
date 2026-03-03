@@ -14,7 +14,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.FargoSoulsSets;
 using static log4net.Appender.ColoredConsoleAppender;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls

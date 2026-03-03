@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Items;
@@ -201,7 +202,7 @@ namespace FargowiltasSouls
 
         private int AllowSouls(On_ItemSlot.orig_PickItemMovementAction orig, Item[] inv, int context, int slot, Item checkItem)
         {
-            bool shouldAllow = (context == -10 || context == -11) && LoaderManager.Get<AccessorySlotLoader>().ModSlotCheck(checkItem, slot, context) && FargoSoulsSets.Items.AllowedSoulItemExceptions[checkItem.type];
+            bool shouldAllow = (context == -10 || context == -11) && LoaderManager.Get<AccessorySlotLoader>().ModSlotCheck(checkItem, slot, context) && SoulsItemSets.AllowedSoulItemExceptions[checkItem.type];
 
             if (!WorldSavingSystem.EternityMode)
                 return orig(inv, context, slot, checkItem);
@@ -306,7 +307,7 @@ namespace FargowiltasSouls
                     || modPlayer.MonkDashing > 0
                     || modPlayer.TitaniumDRBuff)
                 && modPlayer.TurtleShellHP > 0
-                && FargoSoulsSets.Buffs.Debuffs[type])
+                && SoulsBuffSets.Debuffs[type])
             {
                 return; //doing it this way so that debuffs previously had are retained, but existing debuffs also cannot be extended by reapplying
             }
@@ -788,7 +789,7 @@ namespace FargowiltasSouls
         }
         public static void MakeCommonTilesEasierToBreak(Orig_PickPowerCheck orig, Tile target, int pickPower, ref int damage)
         {
-            if (!Main.getGoodWorld && WorldSavingSystem.EternityMode && FargoSoulsSets.Tiles.CommonTiles[target.TileType])
+            if (!Main.getGoodWorld && WorldSavingSystem.EternityMode && SoulsTileSets.CommonTiles[target.TileType])
             {
                 damage *= 2;
             }

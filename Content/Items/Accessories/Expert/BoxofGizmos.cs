@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -22,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;
 
         public bool IsItemGizmoStorable(Item item) {
-            if (item.favorited || (!FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
+            if (item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
                 return false;
 
             foreach (Item i in storedItems)
@@ -150,7 +151,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             base.ModifyTooltips(item, tooltips);
 
-            if (FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type])
+            if (SoulsItemSets.HasPassiveInventoryEffects[item.type])
             {
                 TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
                 tooltips.Add(line);

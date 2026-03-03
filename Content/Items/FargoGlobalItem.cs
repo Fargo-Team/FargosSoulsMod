@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -575,7 +576,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            int craftsInto = FargoSoulsSets.Items.MaterialOfImportantItem[item.type];
+            int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
             if (craftsInto > 0)
             {
                 if (tooltips.TryFindTooltipLine("Material", out var materialLine))

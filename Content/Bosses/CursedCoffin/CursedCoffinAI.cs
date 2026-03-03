@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -598,7 +599,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 						Point tile = projPos.ToTileCoordinates();
 						for (int safety = 0; safety < 100; safety++)
 						{
-							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && Main.tile[tile.X, tile.Y].TileType is TileID.SmoothSandstone or TileID.GoldBrick)
+							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && SoulsTileSets.AllowedTilesForCoffinBrickfall[Main.tile[tile.X, tile.Y].TileType])
 								break;
 							tile.Y -= 1;
                         }

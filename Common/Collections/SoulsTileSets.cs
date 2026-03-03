@@ -19,6 +19,13 @@ namespace FargowiltasSouls.Common.Collections
                 TileID.Marble,
                 TileID.Granite
             );
+
+        public static bool[] AllowedTilesForCoffinBrickfall = TileFactory.CreateBoolSet(false,
+                TileID.SmoothSandstone,
+                TileID.GoldBrick,
+                TileID.SandstoneBrick,
+                TileID.SandStoneSlab
+            );
     }
 
     public class SoulsTileSystem : ModSystem

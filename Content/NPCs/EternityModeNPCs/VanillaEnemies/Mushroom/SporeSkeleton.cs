@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                         float x = (1 - AttackTimer / (float)TelegraphTime);
                         armRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(170), MathHelper.PiOver2 + MathHelper.ToRadians(140), MathF.Pow(1 - x, 3));
                     }
-                    else if (AttackTimer == TelegraphTime + 3)
+                    else if (AttackTimer == TelegraphTime + 30)
                     {
                         SoundEngine.PlaySound(SoundID.Item1, npc.Center);
                     }
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                         if (!HitGround)
                         {
                             Point tile = (npc.Bottom + new Vector2(0, 1)).ToTileCoordinates() + new Point(3 * npc.spriteDirection, 0);
-                            if (Collision.SolidCollision(tile.ToWorldCoordinates(), 1, 1, true))
+                            if (WorldGen.SolidTile2(tile.X, tile.Y))
                             {
                                 Vector2 pos = tile.ToWorldCoordinates() - Vector2.UnitY * 16;
                                 npc.velocity.Y -= 10;

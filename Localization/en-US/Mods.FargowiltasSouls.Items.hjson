@@ -1171,7 +1171,6 @@ ConcentratedRainbowMatter: {
 		'''
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		Automatically use healing potions when needed
-		Grants immunity to Flames of the Universe
 		'Taste the rainbow'
 		'''
 }

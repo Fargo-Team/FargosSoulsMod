@@ -44,9 +44,14 @@ namespace FargowiltasSouls.Core.Globals
         /// <param name="npc"></param>
         /// <param name="spriteBatch"></param>
         /// <param name="drawColor"></param>
-        /// <param name="whiteTelegraph"> 0-1 strength to overlay white on the sword</param>
-        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0)
+        /// <param name="whiteTelegraph"> 0-1 strength to overlay a color on the sword</param>
+        /// <param name="swordColor"></param>
+        /// <param name="telegraphColor"></param>
+        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, Color? swordColor = null, Color? telegraphColor = null)
         {
+            swordColor ??= drawColor;
+            telegraphColor ??= Color.White;
+
             Asset<Texture2D> arm = ModContent.Request<Texture2D>(armTexture);
             Asset<Texture2D> sword = ModContent.Request<Texture2D>(swordTexture);
             //vanilla does frames by the actual y pos on the texture (this assumes vanilla frame finding)
@@ -72,15 +77,14 @@ namespace FargowiltasSouls.Core.Globals
             else if (flipSword) swordEffects = SpriteEffects.None;
             if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
 
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
+            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, swordColor.Value, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
             if (whiteTelegraph > 0)
             {
                 spriteBatch.PrepareForShaders();
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
+                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(telegraphColor.Value);
                 shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor * whiteTelegraph, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
+                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
                 spriteBatch.ResetToDefault();
-
             }
             
             spriteBatch.Draw(arm.Value, armPos - Main.screenPosition, source, drawColor, npc.rotation + armrot, new Vector2(npc.spriteDirection == -1 ? source.Width-2 : 2, source.Height/2), npc.scale, effects, 1);

@@ -89,22 +89,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             return false;
         }
-        public override bool CheckDead(NPC npc)
-        {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
-            {
-                npc.life = 0;
-                npc.HitEffect();
-                return false;
-            }
 
-            return base.CheckDead(npc);
-        }
-
-        public override void OnKill(NPC npc)
-        {
-            base.OnKill(npc);
-        }
         public static int TelegraphTime => 40;
         public static int AttackTime => 38;
         public static int EndlagTime => 20;

@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -24,6 +25,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {           
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
 
         public override void SetDefaults()

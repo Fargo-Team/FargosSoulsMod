@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
@@ -35,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 5, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void UpdateInventory(Player player)

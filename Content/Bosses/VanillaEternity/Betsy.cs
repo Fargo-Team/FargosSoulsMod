@@ -9,6 +9,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
+using Humanizer;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -1270,6 +1271,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float accel = traction;
             float decel = traction;
             float resistance = npc.velocity.Length() * accel / maxSpeed;
+            if (npc.velocity.Length() < 0.1f) // breaks if too slow
+                npc.velocity = Vector2.UnitX * 0.1f;
             npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, target, npc.velocity, accel - resistance, decel + resistance);
             npc.rotation = npc.direction * npc.velocity.Y * 0.015f;
         }

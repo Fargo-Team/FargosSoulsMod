@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -185,7 +186,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public override void SafeModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
         {
             if (!FargoSoulsUtil.IsSummonDamage(projectile)
-            && !FargoSoulsSets.Projectiles.PierceResistImmune[projectile.type]
+            && !SoulsProjectileSets.PierceResistImmune[projectile.type]
             && !EModeGlobalProjectile.PierceResistImmuneAiStyles.Contains(projectile.aiStyle)
             && !projectile.FargoSouls().IsAHeldProj)
             {

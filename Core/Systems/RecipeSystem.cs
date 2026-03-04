@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -312,10 +313,10 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     recipe.DisableDecraft();
                     foreach (var item in recipe.requiredItem)
-                        FargoSoulsSets.Items.MaterialOfImportantItem[item.type] = recipe.createItem.type;
+                        SoulsItemSets.MaterialOfImportantItem[item.type] = recipe.createItem.type;
                     foreach (var i in recipe.acceptedGroups)
                         foreach (var itemType in RecipeGroup.recipeGroups[i].ValidItems)
-                            FargoSoulsSets.Items.MaterialOfImportantItem[itemType] = recipe.createItem.type;
+                            SoulsItemSets.MaterialOfImportantItem[itemType] = recipe.createItem.type;
                 }
                     
 

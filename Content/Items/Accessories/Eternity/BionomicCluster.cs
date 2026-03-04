@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {        
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
@@ -13,6 +14,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     public class KamikazeSquirrelStaff : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
 
         public override void SetDefaults()
         {

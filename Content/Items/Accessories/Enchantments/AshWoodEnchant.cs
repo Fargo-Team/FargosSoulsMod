@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -91,7 +92,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             for (int i = 0; i < Player.MaxBuffs; i++)
             {
                 int type = player.buffType[i];
-                if (type > 0 && Main.debuff[type] && FargoSoulsSets.Buffs.Debuffs[type])
+                if (type > 0 && Main.debuff[type] && SoulsBuffSets.Debuffs[type])
                 {
                     return true;
                 }

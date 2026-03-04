@@ -69,28 +69,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             }
         }
 
-        private CalculatedStyle GetDimensionsBasedOnParentDimensions(UIElement child, CalculatedStyle parentDimensions)
-        {
-            Main.NewText($"start: {child.Width.Pixels}");
-            CalculatedStyle result = default(CalculatedStyle);
-            result.X = child.Left.GetValue(parentDimensions.Width) + parentDimensions.X;
-            result.Y = child.Top.GetValue(parentDimensions.Height) + parentDimensions.Y;
-            Main.NewText($"container: {parentDimensions.Width}");
-            Main.NewText($"minPixels: {child.MinWidth.Pixels}, minPrecent: {child.MinWidth.Precent}");
-            float value = child.MinWidth.GetValue(parentDimensions.Width);
-            float value2 = child.MaxWidth.GetValue(parentDimensions.Width);
-            Main.NewText($"min: {value}, max: {value2}");
-            float value3 = child.MinHeight.GetValue(parentDimensions.Height);
-            float value4 = child.MaxHeight.GetValue(parentDimensions.Height);
-            result.Width = MathHelper.Clamp(child.Width.GetValue(parentDimensions.Width), value, value2);
-            result.Height = MathHelper.Clamp(child.Height.GetValue(parentDimensions.Height), value3, value4);
-            result.Width += child.MarginLeft + child.MarginRight;
-            result.Height += child.MarginTop + child.MarginBottom;
-            result.X += parentDimensions.Width * child.HAlign - result.Width * child.HAlign;
-            result.Y += parentDimensions.Height * child.VAlign - result.Height * child.VAlign;
-            return result;
-        }
-
 
 
         private UIElement ProvideUIElement(BestiaryUICollectionInfo info)
@@ -271,7 +249,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             {
                 foreach (var alt in advEntry.AltNPCTypes)
                 {
-                    Main.NewText(alt);
                     var altPhoto = new AdvisorPortraitPhoto(BestiaryDatabaseNPCsPopulator.FindEntryByNPCID(alt), advEntry.IsUnlocked()) { shouldDraw = false };
                     photos.Add(altPhoto);
                     uIElement.Append(altPhoto);

@@ -1,4 +1,4 @@
-Nerf: "[c/ff0000:Режим Вечность: ]"
+﻿Nerf: "[c/ff0000:Режим Вечность: ]"
 Buff: "[c/00ff00:Режим Вечность: ]"
 Neutral: "[c/ffff00:Режим Вечность: ]"
 Damage: Урон снижен на {0}%
@@ -79,5 +79,6 @@ AntiSpam: Удерживаемые снаряды наносят удары ча
 Tipsy: Уменьшение защиты дебаффа «Опьянение» увеличено на 2 ед. защиты
 SkyFracture: Скорость снарядов увеличена
 FlameburstSentry: Точность снарядов улучшена, теперь больше стреляет по врагам в воздухе
-// TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
-// AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+TitaniumWeapon: Получение урона даёт +25% к скорости атаки на 4 секунды
+AdamantiteWeapon: Каждое попадание даёт +5% к скорости атаки, до 25%, снижается со временем
+ImprovedGroundMinion: Устойчивость на платформах при преследовании врага улучшена

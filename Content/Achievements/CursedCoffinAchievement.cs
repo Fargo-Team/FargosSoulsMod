@@ -24,5 +24,7 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new Before("WORM_FODDER");
+        public override Position GetAdvisorPosition() => new After("SMASHING_POPPET");
+
     }
 }

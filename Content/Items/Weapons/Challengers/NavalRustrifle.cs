@@ -1,7 +1,8 @@
-using System;
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -16,6 +17,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         public static readonly SoundStyle PowerShotSound = new("FargowiltasSouls/Assets/Sounds/Weapons/Rustrifle_Powershot");
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
         public override void SetDefaults()
         {
             Item.damage = 116;

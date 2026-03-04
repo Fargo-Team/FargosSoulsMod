@@ -13,7 +13,8 @@ using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
-    public class EaterLauncherJr : SoulsItem
+    [LegacyName("EaterLauncherJr")]
+    public class Blastbiter : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()

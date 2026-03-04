@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Terraria;
@@ -14,6 +15,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsChainsaw[Type] = true; //does not actually affect stats for modded items
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
         public override void SetDefaults()
         {

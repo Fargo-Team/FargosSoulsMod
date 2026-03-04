@@ -106,6 +106,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool DevianttIntroduction = false;
 
         public bool SpawnedCoffinGhost = false;
+        public bool IsGrabbedBySpirit = false;
+        public int BandageFrameCounter;
+        public int BandageFrame;
         public bool Grappled = false;
 
         public float LockedMana = 0;
@@ -303,6 +306,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Player.Alive())
                 SpawnedCoffinGhost = false;
+
+            IsGrabbedBySpirit = false;
 
             QueenStingerItem = null;
             EridanusSet = false;
@@ -1598,6 +1603,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
+
+            if (drawInfo.drawPlayer.FargoSouls().IsGrabbedBySpirit)
+            {
+                foreach (var layer in PlayerDrawLayerLoader.Layers)
+                {
+                    if (layer.FullName != "FargowiltasSouls/BandagedPlayerLayer")
+                        layer.Hide();
+                }
+            }
+                
 
             if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
             {

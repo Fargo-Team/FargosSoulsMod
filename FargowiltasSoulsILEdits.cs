@@ -85,7 +85,7 @@ namespace FargowiltasSouls
         }
         public static void GroundedMinionShouldFallThrough(Projectile projectile, int startAttackRange)
         {
-            if (projectile.minionSlots == 0)
+            if (projectile.minionSlots == 0 || !projectile.decidesManualFallThrough)
                 return;
             var globalProj = projectile.Eternity();
             if (!globalProj.PerformSafetyChecks(projectile, globalProj.SourceItemType, out _, "ImprovedGroundMinion"))

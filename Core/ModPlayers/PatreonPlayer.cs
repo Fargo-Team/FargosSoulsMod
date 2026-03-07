@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 case "lizzy":
                     LizzyDragon = true;
                     break;
-                case "closet"
+                case "closet":
                     Closet = true;
                     break;
             }

@@ -694,7 +694,6 @@ TikiEnchant: {
 		Summoner whips scale with your strongest class instead
 		+20% whip range
 		Whip your minions or projectiles to empower them for 1.15x damage on their next hit
-		In Eternity Mode, whips can benefit from melee speed again
 		'Aku Aku!'
 		''' */
 	// WizardEffect: Bonus whip range increased to 40%, projectile damage bonus increased to 1.25x

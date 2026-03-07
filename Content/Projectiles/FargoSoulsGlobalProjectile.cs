@@ -1321,7 +1321,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 && player.HasEffect<TikiEffect>())
             {
                 foreach (Projectile p in Main.projectile.Where(p => p.active
-                    && ((p.friendly && p.owner == Main.myPlayer) || FargoSoulsUtil.IsSummonDamage(p, true, false))
+                    && ((p.friendly && p.owner == player.whoAmI) || FargoSoulsUtil.IsSummonDamage(p, true, false))
                     && !p.hostile && !p.npcProj && !p.trap
                     && p.owner.IsWithinBounds(Main.maxPlayers)
                     && Main.player[p.owner] is Player player2

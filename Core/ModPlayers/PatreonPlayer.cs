@@ -11,6 +11,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -25,57 +26,43 @@ namespace FargowiltasSouls.Core.ModPlayers
 {
     public class PatreonPlayer : ModPlayer
     {
+        #region Name Effects
         public bool Gittle;
-        public bool RoombaPet;
-
         public bool Sasha;
-        public bool FishMinion;
-
-        public bool CompOrb;
-        public int CompOrbDrainCooldown;
-
         public bool ManliestDove;
-        public bool DovePet;
-
         public bool Cat;
-        public bool KingSlimeMinion;
-
-        public bool WolfDashing;
-
-        public bool PiranhaPlantMode;
-
         public bool JojoTheGamer;
-        public bool PrimeMinion;
-
         public bool Eight3One;
-
-        public bool Crimetroid;
-        public bool ROB;
-
-        public bool ChibiiRemii;
-
         public bool Northstrider;
-
-        public bool RazorContainer;
-        public int RazorCD;
-
-        public bool TouhouBuff;
-
-        public bool DragonSupport;
-
-        public bool TigerFood;
-
         public bool dolvan;
         public int dolvanDeathTimer;
-
-        public bool Dartslinger;
-
         public bool Exertype;
-
         public bool AubreyFlower;
-
         public bool Ariyah;
         public bool LizzyDragon;
+        public bool Closet;
+        #endregion
+
+        #region Items
+        public bool RoombaPet;
+        public bool FishMinion;
+        public bool CompOrb;
+        public int CompOrbDrainCooldown;
+        public bool DovePet;
+        public bool KingSlimeMinion;
+        public bool WolfDashing;
+        public bool PiranhaPlantMode;
+        public bool PrimeMinion;
+        public bool Crimetroid;
+        public bool ROB;
+        public bool ChibiiRemii;
+        public bool RazorContainer;
+        public int RazorCD;
+        public bool TouhouBuff;
+        public bool DragonSupport;
+        public bool TigerFood;
+        public bool Dartslinger;
+        #endregion
 
         public override void SaveData(TagCompound tag)
         {
@@ -135,7 +122,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -242,6 +229,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     break;
                 case "lizzy":
                     LizzyDragon = true;
+                    break;
+                case "closet"
+                    Closet = true;
                     break;
             }
 

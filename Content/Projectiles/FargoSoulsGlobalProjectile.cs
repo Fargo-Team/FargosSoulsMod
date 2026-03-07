@@ -1329,7 +1329,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     && !ProjectileID.Sets.IsAWhip[p.type]
                     && projectile.Colliding(projectile.Hitbox, p.Hitbox)))
                 {
-                    if (p.FargoSouls().TikiTagged == 0)
+                    if (p.FargoSouls().TikiTagged == 0 && projectile.owner == Main.myPlayer)
                     {
                         SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
                         for (int i = 0; i < 8; i++)

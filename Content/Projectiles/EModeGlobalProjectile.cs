@@ -337,7 +337,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (PerformSafetyChecks(projectile, ItemID.PygmyStaff, out _, "ImprovedGroundMinion"))
                     {
                         projectile.decidesManualFallThrough = true;
-                        projectile.netUpdate = true;
                     }
                     break;
                 case ProjectileID.VenomSpider:
@@ -346,7 +345,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion"))
                     {
                         projectile.decidesManualFallThrough = true;
-                        projectile.netUpdate = true;
                     }
                     break;
 

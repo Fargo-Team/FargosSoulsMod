@@ -238,12 +238,16 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             base.SendExtraAI(projectile, bitWriter, binaryWriter);
             binaryWriter.Write(Jammed);
+            binaryWriter.Write(projectile.decidesManualFallThrough);
+            binaryWriter.Write(projectile.shouldFallThrough);
         }
 
         public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(projectile, bitReader, binaryReader);
             Jammed = binaryReader.ReadBoolean();
+            projectile.decidesManualFallThrough = binaryReader.ReadBoolean();
+            projectile.shouldFallThrough = binaryReader.ReadBoolean();
         }
 
 
@@ -323,6 +327,26 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.usesLocalNPCImmunity = true;
                         projectile.localNPCHitCooldown = -1;
                         projectile.penetrate = 2;
+                    }
+                    break;
+
+                case ProjectileID.Pygmy:
+                case ProjectileID.Pygmy2:
+                case ProjectileID.Pygmy3:
+                case ProjectileID.Pygmy4:
+                    if (PerformSafetyChecks(projectile, ItemID.PygmyStaff, out _, "ImprovedGroundMinion"))
+                    {
+                        projectile.decidesManualFallThrough = true;
+                        projectile.netUpdate = true;
+                    }
+                    break;
+                case ProjectileID.VenomSpider:
+                case ProjectileID.JumperSpider:
+                case ProjectileID.DangerousSpider:
+                    if (PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion"))
+                    {
+                        projectile.decidesManualFallThrough = true;
+                        projectile.netUpdate = true;
                     }
                     break;
 
@@ -913,6 +937,17 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         ILEditUtils_Souls.GroundedMinionShouldFallThrough(projectile, 700);
                     }
+                    break;
+                case ProjectileID.OneEyedPirate:
+                case ProjectileID.SoulscourgePirate:
+                case ProjectileID.PirateCaptain:
+                    /*if (PerformSafetyChecks(projectile, ItemID.PirateStaff, out _, "CanDamageMidair"))
+                    {
+                        if (projectile.frame >= 8 && projectile.frame <= 10)
+                        {
+                            projectile.friendly = true;
+                        }
+                    }*/
                     break;
                 case ProjectileID.ZapinatorLaser:
                     if (projectile.owner.IsWithinBounds(Main.maxPlayers))

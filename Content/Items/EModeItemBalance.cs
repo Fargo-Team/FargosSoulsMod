@@ -634,7 +634,7 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["ImprovedGroundMinion"];
                     return EModeChange.Buff;
                 case ItemID.PirateStaff:
-                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    balanceTextKeys = ["ImprovedGroundMinion"/*, "CanDamageMidair"*/];
                     return EModeChange.Buff;
                 case ItemID.VampireFrogStaff:
                     balanceTextKeys = ["ImprovedGroundMinion"];

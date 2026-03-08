@@ -39,18 +39,6 @@ namespace FargowiltasSouls.Content.Rarities
 
             Utils.DrawBorderStringFourWay(sb, font, text, position.X + xOffset, position.Y + yOffset, BorderColor, BorderColor, origin, scale.X);
             Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, InsideColor, Color.Black, origin, scale.X);
-            /*
-            for (int i = 0; i < text.Length; i++)
-            {
-                string realText = text.Substring(i, 1);
-
-                Vector2 textSize = ChatManager.GetStringSize(font, realText, scale);
-
-                float yOffset = position.Y + (float)Math.Sin(Main.GlobalTimeWrappedHourly * 3 + i) * 3;
-                Utils.DrawBorderStringFourWay(sb, font, realText, position.X, yOffset, InsideColor, BorderColor, origin, scale.X);
-                position.X += textSize.X + scale.X;
-            }
-            */
         }
     }
 }

@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 32;
             Item.height = 54;
             Item.accessory = true;
-            Item.rare = ModContent.RarityType<EternityRarity>();
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 7);
             //Item.defense = 8;
         }

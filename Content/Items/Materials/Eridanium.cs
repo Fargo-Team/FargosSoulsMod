@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override void SetDefaults()
         {
             Item.maxStack = Item.CommonMaxStack;
-            Item.rare = ModContent.RarityType<CosmosRarity>();
+            Item.rare = ModContent.RarityType<EridanusRarity>();
             Item.width = 12;
             Item.height = 12;
             Item.value = Item.sellPrice(0, 5, 0, 0);

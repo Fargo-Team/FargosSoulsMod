@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ModContent.RarityType<CosmosRarity>();
+            Item.rare = ModContent.RarityType<EridanusRarity>();
             Item.value = Item.sellPrice(0, 14);
             Item.defense = 20;
         }

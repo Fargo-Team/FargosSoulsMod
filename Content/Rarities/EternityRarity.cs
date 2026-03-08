@@ -32,7 +32,6 @@ namespace FargowiltasSouls.Content.Rarities
             float xOffset = (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2);
 
             Color electricblue = new(125, 249, 255);
-            Color midnightblue = new(25, 25, 112);
 
             InsideColor = Color.Lerp(electricblue, Color.Turquoise, sin);
             BorderColor = Color.Lerp(Color.Cyan, Color.CornflowerBlue, sin);

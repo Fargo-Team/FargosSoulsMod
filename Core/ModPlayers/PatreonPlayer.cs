@@ -41,6 +41,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool Ariyah;
         public bool LizzyDragon;
         public bool Closet;
+        public bool RunkeyMonkeyy;
         #endregion
 
         #region Items
@@ -122,7 +123,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -233,6 +234,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 case "closet":
                     Closet = true;
                     break;
+                case "RunkeyMonkeyy":
+                    RunkeyMonkeyy = true;
+                    break;
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -294,6 +298,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
         }
+
+        public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<Item>> itemsByMod, bool mediumCoreDeath)
+        {
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            {
+                itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.CopperShortsword);
+                itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.IronShortsword);
+                itemsByMod["Terraria"].Insert(0, new Item(ItemID.BladeofGrass));
+            }
+        }
+
         public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
         {
             //post update does not run before this, do not check patreon bools it wont work
@@ -315,6 +330,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 yield return new Item(ItemID.PartyHairDye);
                 yield return new Item(ItemID.PumpkingPetItem);
                 yield return new Item(ItemID.HandOfCreation);
+            }
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            {
+                yield return new Item(ItemID.Grasshopper, 3000);
             }
         }
         public static void AddDash_Eight3One(Player player)
@@ -543,6 +562,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 damage *= 1.15f;
             }
             base.ModifyWeaponDamage(item, ref damage);
+
+            if (RunkeyMonkeyy && item.type == ItemID.BladeofGrass)
+            {
+                damage *= 1.1f;
+            }
+
         }
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)

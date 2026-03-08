@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Rarities
 {
     public class ZenithRarity : ModRarity, IRarityTextRenderer
     {
-        public override Color RarityColor => InsideColor;
+        public override Color RarityColor => Color.Gray;
         public static Color InsideColor { get; private set; }
         public static Color BorderColor { get; private set; }
         void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)

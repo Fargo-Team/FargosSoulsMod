@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -48,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetDefaults();
 
             Item.value = 5000000;
-            Item.rare = ItemRarityID.Expert;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.useAnimation = 20;
             Item.useTime = 20;
             Item.autoReuse = true;
@@ -57,8 +58,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.useTurn = true;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
         }
-        public static readonly Color ItemColor = new(255, 51, 153, 0);
-        protected override Color? nameColor => ItemColor;
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
         public override void UseItemFrame(Player player) => SandsofTime.Use(player);
         public override bool? UseItem(Player player) => true;

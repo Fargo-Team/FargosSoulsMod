@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
@@ -15,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override void SetDefaults()
         {
             Item.maxStack = Item.CommonMaxStack;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.width = 12;
             Item.height = 12;
             Item.value = Item.sellPrice(0, 5, 0, 0);

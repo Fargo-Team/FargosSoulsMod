@@ -1712,7 +1712,7 @@ WyvernFeather: {
 }
 
 ZephyrBoots: {
-	DisplayName: Zephyr Boots
+	DisplayName: Zephyrus Boots
 	Tooltip:
 		'''
 		Allows flight, super fast running, and extra mobility on ice

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -28,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 32;
             Item.height = 54;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 7);
             //Item.defense = 8;
         }

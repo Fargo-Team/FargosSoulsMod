@@ -45,6 +45,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             this.ExcludeFromBestiary();
             base.SetStaticDefaults();
         }
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (NPC.life <= 0)
+            {
+                //may have gotten overly conscious about how this gore looks
+                for (int i = -1; i <= 1; i += 2)
+                {
+                    for (int j = -1; j <= 1; j += 2)
+                    {
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.Center + new Vector2(i,j)*10, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "GoblinBarrelGore3").Type);
+                    }
+                }
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "GoblinBarrelGore1").Type);
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "GoblinBarrelGore2").Type);
+            }
+            base.HitEffect(hit);
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Asset<Texture2D> t = TextureAssets.Npc[Type];

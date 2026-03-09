@@ -946,7 +946,6 @@ AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
 WriggleFly.DisplayName: Муха
-BoneSword.DisplayName: Костяной меч
 GelatinMinion.DisplayName: Желатиновый субъект
 GelatinCrystalProj.DisplayName: Желатиновый кристалл
 BabyBaron.DisplayName: Малыш Барон
@@ -962,4 +961,6 @@ DynamiteSquirrel.DisplayName: Белка с динамитом
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
 // BloodyGore.DisplayName: Bloody Gore
-// SwordHitbox.DisplayName: Sword Hitbox
+// SwordHitbox.DisplayName: Sword
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab

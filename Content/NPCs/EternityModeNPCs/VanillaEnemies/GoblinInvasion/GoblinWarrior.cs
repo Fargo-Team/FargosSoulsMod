@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void OnKill(NPC npc)
         {
-            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: -1);
+            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
             base.OnKill(npc);
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -136,9 +136,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     npc.spriteDirection = npc.Center.X > Main.player[npc.target].Center.X ? -1 : 1;
                 }
                 float speed = Goblins.WarriorDashSpeed;
-                if (npc.TryGetGlobalNPC(out Goblins goblin))
+                if (FargoSoulsUtil.HostCheck && npc.TryGetGlobalNPC(out Goblins goblin))
                 {
-                    if (goblin.BuffedTime > 0) speed = Goblins.WarriorDashSpeedBuffed;
+                    if (goblin.BuffedTime > 0 && attackTimer == 30) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + new Vector2(20 * npc.spriteDirection, 0), new Vector2(10*npc.spriteDirection, 0), ModContent.ProjectileType<ShadowflameSlash>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
                 }
                 npc.knockBackResist = 0;
                 npc.velocity.X = npc.spriteDirection * speed;

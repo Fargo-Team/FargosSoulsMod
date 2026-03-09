@@ -39,6 +39,10 @@ namespace FargowiltasSouls.Core.Globals
         /// </summary>
         public bool flipSword = false;
         /// <summary>
+        /// how far in the spot it tries to center on the hand is
+        /// </summary>
+        public int swordHandleIndent = 4;
+        /// <summary>
         /// draw the stuff
         /// </summary>
         /// <param name="npc"></param>
@@ -65,7 +69,7 @@ namespace FargowiltasSouls.Core.Globals
             Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X *npc.scale * npc.spriteDirection, ShoulderOffset.Y*npc.scale + (upShoulder ? 2 : 0));
             Vector2 handPos = armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
 
-            Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? 4 : sword.Size().X - 4, swordOriginSide.Y == -1 ? 4 : sword.Size().Y - 4);
+            Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? swordHandleIndent : sword.Size().X - swordHandleIndent, swordOriginSide.Y == -1 ? swordHandleIndent : sword.Size().Y - swordHandleIndent);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             SpriteEffects swordEffects = effects;
             if (flipSword && effects == SpriteEffects.None) swordEffects = SpriteEffects.FlipHorizontally;

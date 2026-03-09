@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.damage = 610;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 40;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.width = 44;
             Item.height = 48;
             Item.useTime = 45;

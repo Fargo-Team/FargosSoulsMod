@@ -775,7 +775,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public float StretchX = 0;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
+        {  
             NPC = npc;
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
 
@@ -889,7 +889,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             spriteBatch.ResetToDefault();
             
+            if (!npc.IsABestiaryIconDummy)
             spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+            else
+            spriteBatch.Draw(crownTexture, (npc.Top + new Vector2(0, yOffset + npc.gfxOffY) - screenPos) * Main.UIScale, null, drawColor, 0f, crownTexture.Size() / 2f, 1f * Main.UIScale, spriteEffects, 0f);
             return false;
         }
 

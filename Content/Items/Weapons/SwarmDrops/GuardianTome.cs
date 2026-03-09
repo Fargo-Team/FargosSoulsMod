@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noMelee = true;
             Item.knockBack = 2;
             Item.value = Item.sellPrice(0, 70);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.mana = 100;
             Item.UseSound = SoundID.Item21;
             Item.autoReuse = true;

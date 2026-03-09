@@ -23,9 +23,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         }
 
 
-        public static readonly Color ItemColor = new(56, 134, 255);
-        protected override Color? nameColor => ItemColor;
-
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             AddEffects(player, Item);

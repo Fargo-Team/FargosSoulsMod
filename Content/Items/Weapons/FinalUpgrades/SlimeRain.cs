@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -25,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.DamageType = DamageClass.Melee;
             Item.knockBack = 6;
             Item.value = Item.sellPrice(1);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.UseSound = SoundID.Item34;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<SlimeRainBall>();

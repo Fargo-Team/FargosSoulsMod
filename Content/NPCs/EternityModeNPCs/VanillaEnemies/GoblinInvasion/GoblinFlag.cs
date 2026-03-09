@@ -165,8 +165,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             }
             if (Main.invasionType != InvasionID.GoblinArmy)
             {
-                //NPC.StrikeInstantKill();
-                //return;
+                NPC.StrikeInstantKill();
+                return;
             }
             NPC.hide = true;
             //NPC.spriteDirection = 1;

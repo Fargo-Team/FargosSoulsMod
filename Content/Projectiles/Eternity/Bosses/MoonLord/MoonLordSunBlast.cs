@@ -147,7 +147,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             }
             else
             {
-                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+                if (WorldSavingSystem.EternityMode)
+                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
                 target.AddBuff(BuffID.OnFire, 300);
             }
         }

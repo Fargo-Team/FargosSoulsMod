@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -138,8 +139,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.BrokenArmor, 300);
-            target.AddBuff(BuffID.OnFire, 300);
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             Projectile.timeLeft = 0;
         }
 

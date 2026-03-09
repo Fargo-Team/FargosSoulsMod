@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Forbidden Tornado
 FossilBone.DisplayName: Fossil Bone
 FrostIcicle.DisplayName: Frost Icicle
 GladiatorJavelin.DisplayName: Javelin
-GoldShellProj.DisplayName: Gold Shell
 GrowingPumpkin.DisplayName: Pumpkin
 IronParry.DisplayName: Iron Parry
 MegaFlameburst.DisplayName: Mega Flameburst
@@ -962,5 +961,7 @@ QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
 BloodyGore.DisplayName: Bloody Gore
 SwordHitbox.DisplayName: Sword
+HazardCircle.DisplayName: Hazard Circle
+SlimeBloodsplosion.DisplayName: Slime Explosion
 ShadowflameSlash.DisplayName: Shadowflame Slash
 ShadowflameStab.DisplayName: Shadowflame Stab

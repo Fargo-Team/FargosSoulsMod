@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -15,6 +16,8 @@ namespace FargowiltasSouls.Content.Items.Materials
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Type] = true;
             Item.ResearchUnlockCount = 30;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.NotDupableFromDupable;
         }
 
         public override void SetDefaults()

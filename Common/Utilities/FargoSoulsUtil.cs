@@ -1076,14 +1076,14 @@ namespace FargowiltasSouls //lets everything access it without using
             sampleBomb.ExplodeTiles(compareSpot, radius, minI, maxI, minJ, maxJ, wallSplode);
         }
 
-        public static Vector2   SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
+        public static Vector2 SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
         {
             Vector2 dif = destination - position;
 
             if (dif == Vector2.Zero)
                 return Vector2.Zero;
 
-            if (velocity.Length() < 0.1f)
+            if (velocity == Vector2.Zero)
                 velocity = Vector2.UnitX * 0.1f;
 
             // Project velocity onto difference
@@ -1099,10 +1099,10 @@ namespace FargowiltasSouls //lets everything access it without using
                 velocity += vProjN * (float)SmartAccel1D(dif.Length(), vProj.Length(), accel, decel);
             else
                 velocity -= vProjN * decel;
-
             // perpendicular to target
             velocity -= Math.Min(decel, vOrth.Length()) * vOrth.SafeNormalize(Vector2.Zero);
-
+            if (velocity == Vector2.Zero)
+                velocity = b * accel;
             return velocity;
         }
 
@@ -1324,7 +1324,7 @@ namespace FargowiltasSouls //lets everything access it without using
                     return;
                 }
             }
-            if (npc.velocity.Y >= 0f && (npc.type != 580 || npc.directionY != 1))
+            if (npc.velocity.Y >= 0f && (npc.type != NPCID.WalkingAntlion || npc.directionY != 1))
             {
                 int num184 = 0;
                 if (npc.velocity.X < 0f)
@@ -1356,7 +1356,7 @@ namespace FargowiltasSouls //lets everything access it without using
                         {
                             float num188 = vector36.Y + (float)npc.height - num187;
                             float num189 = 16.1f;
-                            if (npc.type == 163 || npc.type == 164 || npc.type == 236 || npc.type == 239 || npc.type == 530)
+                            if (npc.type == NPCID.BlackRecluse || npc.type == NPCID.WallCreeper || npc.type == NPCID.JungleCreeper || npc.type == NPCID.BloodCrawler || npc.type == NPCID.DesertScorpionWalk)
                             {
                                 num189 += 8f;
                             }
@@ -1383,7 +1383,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 int num191 = (int)((npc.position.Y + (float)npc.height - 15f) / 16f);
 
 
-                if (Main.tile[num190, num191 - 1].HasUnactuatedTile && (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]) || Main.tile[num190, num191 - 1].TileType == 388) && hitDoors)
+                if (Main.tile[num190, num191 - 1].HasUnactuatedTile && (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]) || Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed) && hitDoors)
                 {
                     npc.ai[2] += 1f;
                     npc.ai[3] = 0f;
@@ -1396,7 +1396,7 @@ namespace FargowiltasSouls //lets everything access it without using
                         }
                         npc.velocity.X = 0.5f * (float)(-(float)npc.direction);
                         int num192 = 5;
-                        if (Main.tile[num190, num191 - 1].TileType == 388)
+                        if (Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed)
                         {
                             num192 = 2;
                         }
@@ -1409,7 +1409,7 @@ namespace FargowiltasSouls //lets everything access it without using
                             npc.ai[1] = 10f;
                         }
                         WorldGen.KillTile(num190, num191 - 1, true, false, false);
-                        if ((Main.netMode != 1 || !flag25) && flag25 && Main.netMode != 1)
+                        if ((Main.netMode != NetmodeID.MultiplayerClient || !flag25) && flag25 && Main.netMode != NetmodeID.MultiplayerClient)
                         {
 
                             if (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]))
@@ -1420,12 +1420,12 @@ namespace FargowiltasSouls //lets everything access it without using
                                     npc.ai[3] = (float)oneSecond;
                                     npc.netUpdate = true;
                                 }
-                                if (Main.netMode == 2 && flag26)
+                                if (Main.netMode == NetmodeID.Server && flag26)
                                 {
-                                    NetMessage.SendData(19, -1, -1, null, 0, (float)num190, (float)(num191 - 1), (float)npc.direction, 0, 0, 0);
+                                    NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, (float)num190, (float)(num191 - 1), (float)npc.direction, 0, 0, 0);
                                 }
                             }
-                            if (Main.tile[num190, num191 - 1].TileType == 388)
+                            if (Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed)
                             {
                                 bool flag27 = WorldGen.ShiftTallGate(num190, num191 - 1, false, false);
                                 if (!flag27)
@@ -1433,9 +1433,9 @@ namespace FargowiltasSouls //lets everything access it without using
                                     npc.ai[3] = (float)oneSecond;
                                     npc.netUpdate = true;
                                 }
-                                if (Main.netMode == 2 && flag27)
+                                if (Main.netMode == NetmodeID.Server && flag27)
                                 {
-                                    NetMessage.SendData(19, -1, -1, null, 4, (float)num190, (float)(num191 - 1), 0f, 0, 0, 0);
+                                    NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 4, (float)num190, (float)(num191 - 1), 0f, 0, 0, 0);
                                 }
                             }
 

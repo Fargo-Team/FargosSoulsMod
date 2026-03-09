@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return;
             }
             Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<PungentEyeballCursor>())
+            if (!player.Alive() || !player.HasEffect<PungentEyeballCursor>() || player.FargoSouls().SoulofTheMaster)
             {
                 Projectile.Kill();
                 return;
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             }
             Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<PungentEyeballCursor>())
+            if (!player.Alive() || !player.HasEffect<PungentEyeballCursor>() || player.FargoSouls().SoulofTheMaster)
             {
                 Projectile.Kill();
                 return false;

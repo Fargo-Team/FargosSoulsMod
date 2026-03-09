@@ -1,8 +1,9 @@
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,13 +13,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public const int MaxMinionSlots = 16;
+        public int MotherIdentity => Main.projectile.First(p => p.active && p.type == Type && p.owner == Projectile.owner).identity;
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            Main.projFrames[Type] = 4;
+            Main.projPet[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         }
 
         public override void SetDefaults()
@@ -39,12 +42,52 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.localNPCHitCooldown = -1;
         }
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            int index = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MotherIdentity, Type);
+            if (index == -1)
+            {
+                Projectile.Kill();
+                return;
+            }
+            else
+            {
+                Projectile mB = Main.projectile[index];
+                Projectile.position = mB.position;
+                Projectile.width = mB.width;
+                Projectile.height = mB.height;
+                Projectile.scale = mB.scale;
+                Projectile.friendly = false;
+            }
+        }
+
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (player.dead) modPlayer.BigBrainMinion = false;
             if (modPlayer.BigBrainMinion) Projectile.timeLeft = 2;
+
+            Projectile.friendly = true;
+            if (MotherIdentity != Projectile.identity)
+            {
+                int index = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, MotherIdentity, Type);
+                if (index == -1)
+                {
+                    Projectile.Kill();
+                    return;
+                }
+                else
+                {
+                    Projectile mB = Main.projectile[index];
+                    Projectile.position = mB.position;
+                    Projectile.width = mB.width;
+                    Projectile.height = mB.height;
+                    Projectile.scale = mB.scale;
+                    Projectile.friendly = false;
+                    return;
+                }
+            }
 
             Projectile.frameCounter++;
             if (Projectile.frameCounter >= 8)
@@ -53,9 +96,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.frame = (Projectile.frame + 1) % 4;
             }
 
-            float slotsModifier = MaxMinionSlots / 7f * Math.Min(Projectile.minionSlots / MaxMinionSlots, 1f);
+            float count = 0;
+            foreach (Projectile brain in Main.ActiveProjectiles)
+            {
+                if (brain.type == Type && brain.owner == Projectile.owner)
+                    count++;
+            }
 
-            NPC targetnpc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, center: Main.player[Projectile.owner].MountedCenter));
+            float slotsModifier = MaxMinionSlots / 7f * Math.Min(count / MaxMinionSlots, 1f);
+
+            NPC targetnpc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, center: player.MountedCenter));
             bool targetting = targetnpc != null; //targetting code, prioritize targetted npcs, then look for closest if none is found
 
             float spinModifier = 0.1f + 0.3f * slotsModifier;
@@ -66,7 +116,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             float oldScale = Projectile.scale;
             Projectile.scale = 0.75f + 0.5f * slotsModifier;
-
             Projectile.position = Projectile.Center;
             Projectile.width = (int)(Projectile.width * Projectile.scale / oldScale);
             Projectile.height = (int)(Projectile.height * Projectile.scale / oldScale);
@@ -74,7 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (targetting)
             {
-                float frequency = 60f / Projectile.minionSlots;
+                float frequency = 60f / count;
                 if (++Projectile.localAI[0] > frequency)
                 {
                     Projectile.localAI[0] = 0;
@@ -88,7 +137,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         //Vector2 spawnpos = targetnpc.Center + Main.rand.NextVector2CircularEdge(150, 150);
                         //Projectile.NewProjectile(spawnpos, speed * Vector2.Normalize(targetnpc.Center - spawnpos), type, damage, Projectile.knockBack, Projectile.owner, Projectile.scale);
 
-                        Vector2 spawnFromMe = Main.player[Projectile.owner].Center + (Projectile.Center - Main.player[Projectile.owner].Center).RotatedBy(MathHelper.TwoPi / 4 * Main.rand.Next(4));
+                        Vector2 spawnFromMe = player.Center + (Projectile.Center - player.Center).RotatedBy(MathHelper.TwoPi / 4 * Main.rand.Next(4));
                         Vector2 vel = speed * Vector2.Normalize(targetnpc.Center + targetnpc.velocity * 15 - spawnFromMe);
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnFromMe, vel, type, damage, Projectile.knockBack, Projectile.owner, Projectile.scale);
                     }
@@ -98,6 +147,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.Center = player.Center + new Vector2(0, (200 + Projectile.alpha) * Projectile.scale).RotatedBy(Projectile.ai[1] + Projectile.ai[0] / MathHelper.TwoPi);
         }
 
+        public override bool MinionContactDamage() => MotherIdentity == Projectile.identity;
+        public override bool? CanDamage() => MotherIdentity == Projectile.identity;
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.SourceDamage *= Projectile.scale;
@@ -125,17 +176,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int frameheight = texture.Height / Main.projFrames[Projectile.type];
-            Rectangle rectangle = new(0, Projectile.frame * frameheight, texture.Width, frameheight);
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, rectangle.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
+            if (MotherIdentity != Projectile.identity)
+                return false;
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             for (int i = 1; i <= 3; i++)
             {
                 Player player = Main.player[Projectile.owner];
                 Vector2 newCenter = player.Center + new Vector2(0, (200 + Projectile.alpha) * Projectile.scale).RotatedBy(i * MathHelper.PiOver2 + Projectile.ai[1] + Projectile.ai[0] / MathHelper.TwoPi);
                 Color newcolor = lightColor * Projectile.Opacity * Projectile.Opacity * Projectile.Opacity * (Main.mouseTextColor / 255f);
 
-                Main.EntitySpriteDraw(texture, newCenter - Main.screenPosition, new Rectangle?(rectangle), newcolor, Projectile.rotation, rectangle.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
+                FargoSoulsUtil.GenericProjectileDraw(Projectile, newcolor, drawPos: newCenter);
             }
             return false;
         }

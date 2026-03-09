@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.accessory = true;
             Item.defense = 12;
             Item.value = 5000000;
-            Item.rare = ItemRarityID.Expert;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.expert = true;
 
             Item.useStyle = ItemUseStyleID.HoldUp;

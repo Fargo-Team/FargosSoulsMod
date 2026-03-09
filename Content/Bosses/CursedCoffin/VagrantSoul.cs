@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Tiles;
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class VagrantSoul : ModNPC
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinDarkSouls";
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables
@@ -144,6 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 }
 
                 NPC.life = 1;
+                NPC.damage = 0;
                 NPC.active = true;
                 NPC.dontTakeDamage = true;
                 State = (int)States.GoToCoffin;
@@ -247,7 +249,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     if (WorldSavingSystem.VagrantSoulCount >= 4)
                         desiredPos = new Vector2(NPC.Center.X, 0);
                     else
-                        desiredPos = CoffinArena.Center.ToWorldCoordinates();
+                        desiredPos = CoffinArena.FightCenter;
                     NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, desiredPos, NPC.velocity, 0.5f, 0.5f);
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
                     if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)

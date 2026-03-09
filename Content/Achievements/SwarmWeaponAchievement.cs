@@ -47,5 +47,6 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
+        public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
     }
 }

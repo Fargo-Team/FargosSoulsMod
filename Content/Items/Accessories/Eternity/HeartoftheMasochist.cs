@@ -1,8 +1,11 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using System.Collections.Generic;
@@ -31,7 +34,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;           
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()
@@ -39,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 9);
             //Item.defense = 10;
         }
@@ -63,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
             player.GetDamage(DamageClass.Generic) += 0.08f;
             player.GetCritChance(DamageClass.Generic) += 8;
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.endurance += 0.04f;
 
             //pumpking's cape
@@ -98,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //player.buffImmune[BuffID.ChaosState] = true;
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //precision seal

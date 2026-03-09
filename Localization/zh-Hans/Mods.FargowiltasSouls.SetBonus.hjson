@@ -1,3 +1,8 @@
+/* Squirrel:
+	'''
+	Hold UP while grounded to charge up your jump
+	Increased speed after running in the same direction for 3 seconds
+	''' */
 Nekomi:
 	'''
 	增加7%手持武器职业伤害和该职业暴击率

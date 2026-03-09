@@ -14,9 +14,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinWaveShot : ModProjectile, IPixelatedPrimitiveRenderer
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }

@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Materials;
@@ -14,7 +15,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
 
-
+        public override void SetStaticDefaults()
+        {
+            FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
+        }
         public override void SetDefaults()
         {
             Item.width = 20;

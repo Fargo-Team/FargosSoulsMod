@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Tornado Proibído
 FossilBone.DisplayName: Osso do Fóssil
 FrostIcicle.DisplayName: Gelo Congelado
 GladiatorJavelin.DisplayName: Dardo
-GoldShellProj.DisplayName: Casco de Ouro
 GrowingPumpkin.DisplayName: Abóbora
 IronParry.DisplayName: Bloqueio de Ferro
 MegaFlameburst.DisplayName: Mega Chamas Explosivas
@@ -961,6 +960,9 @@ PlasmaProj.DisplayName: Raio de Plasma
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
 // BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword
+// HazardCircle.DisplayName: Hazard Circle
+// SlimeBloodsplosion.DisplayName: Slime Explosion
 // SwordHitbox.DisplayName: Sword
 // ShadowflameSlash.DisplayName: Shadowflame Slash
 // ShadowflameStab.DisplayName: Shadowflame Stab

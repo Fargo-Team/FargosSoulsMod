@@ -75,6 +75,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
             }
         }
 
+        public override bool CanHitPlayer(Player target)
+        {
+            if (Projectile.velocity.Y <= 0) // going up
+                return false;
+            return base.CanHitPlayer(target);
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Slimed, 60);

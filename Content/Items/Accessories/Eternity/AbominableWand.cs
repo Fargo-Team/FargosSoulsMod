@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ModContent.RarityType<AbominableRarity>();
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 75);
         }
 
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<Buffs.Boss.AbomFangBuff>()] = true;
             player.buffImmune[ModContent.BuffType<Buffs.Boss.AbomPresenceBuff>()] = true;
 
-            player.FargoSouls().AbomWandItem = Item;
+            player.FargoSouls().AnabasisCellItem = Item;
             player.FargoSouls().StyxCharge = true;
         }
     }

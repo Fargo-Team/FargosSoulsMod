@@ -114,10 +114,9 @@ SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.Disp
 SlimyShieldEffect: 凝胶球
 PlatformFallthroughEffect: 下落直穿平台
 SlimeFallEffect: 提高下落速度
-AgitatingLensEffect: 鲜血镰刀
 AgitatingLensInstall: 狂暴负载
+LensDashBoost: 骷髅王旋转冲刺
 SkeleMinionEffect: 骷髅王手臂
-NecroBrewSpin: 骷髅王旋转冲刺
 DeerclawpsEffect: 冲刺留下冰刺
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: 蒂姆的秘药
@@ -136,7 +135,7 @@ ProbeMinionEffect: 探测器召唤物
 // RemoteLightningEffect: Lightning Strike
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: 迷你噬魂者
-GuttedHeartMinions: 飞眼怪
+// GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: 明胶尖刺
 GelicWingJump: 明胶羽翼跳跃
 PungentEyeballCursor: 易伤区域光标
@@ -151,7 +150,7 @@ PumpkingsCapeEffect: 南瓜王披肩格挡
 UfoMinionEffect: 迷你飞碟召唤物
 ChalicePotionEffect: 药水增益
 MasoTrueEyeMinion: 克苏鲁真眼召唤物
-MutantArmorHeader: 真·突变体套装
+MutantArmorHeader: 永恒套装
 MasoAbom: 幽灵憎恶
 MasoRing: 幻影球召唤物
 UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"

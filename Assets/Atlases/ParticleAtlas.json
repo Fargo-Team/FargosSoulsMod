@@ -144,34 +144,10 @@
         "y": 0.5
       }
     },
-    "SparkParticle": {
-      "frame": {
-        "x": 272,
-        "y": 0,
-        "w": 64,
-        "h": 64
-      },
-      "rotated": false,
-      "trimmed": true,
-      "spriteSourceSize": {
-        "x": 4,
-        "y": 4,
-        "w": 64,
-        "h": 64
-      },
-      "sourceSize": {
-        "w": 72,
-        "h": 72
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
     "MetaballBase": {
       "frame": {
         "x": 272,
-        "y": 64,
+        "y": 0,
         "w": 64,
         "h": 64
       },
@@ -186,6 +162,30 @@
       "sourceSize": {
         "w": 64,
         "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "SparkParticle": {
+      "frame": {
+        "x": 272,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 4,
+        "y": 4,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 72,
+        "h": 72
       },
       "pivot": {
         "x": 0.5,
@@ -306,6 +306,30 @@
       "sourceSize": {
         "w": 10,
         "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "CosmosMetaball": {
+      "frame": {
+        "x": 272,
+        "y": 128,
+        "w": 18,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 18
       },
       "pivot": {
         "x": 0.5,

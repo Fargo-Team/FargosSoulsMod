@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -10,21 +11,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public abstract class BaseSoul : SoulsItem
     {
         public override string Texture => $"{Mod.Name}/Assets/Textures/Content/Items/Accessories/Souls/{Name}";
-        protected virtual Color? nameColor => null;
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
 
             ItemID.Sets.ItemNoGravity[Type] = true;            
-        }
-
-        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
-        {
-            base.SafeModifyTooltips(tooltips);
-
-            if (nameColor != null && tooltips.TryFindTooltipLine("ItemName", out TooltipLine itemNameLine))
-                itemNameLine.OverrideColor = nameColor;
         }
 
         public override void SetDefaults()
@@ -35,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.height = 20;
             Item.accessory = true;
             Item.value = 1000000;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
         }
 
         //public override Color? GetAlpha(Color lightColor) => Color.White;

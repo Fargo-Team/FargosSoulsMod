@@ -114,10 +114,9 @@
 // SlimyShieldEffect: Slimy Balls
 // PlatformFallthroughEffect: Fall Through Platforms
 // SlimeFallEffect: Increased Fall Speed
-// AgitatingLensEffect: Scythes When Dashing
 // AgitatingLensInstall: Berserker Install
+// LensDashBoost: Increased Dash Speed
 // SkeleMinionEffect: Skeletron Arms Minion
-// NecroBrewSpin: Skeletron Spin Dash
 // DeerclawpsEffect: Deerclawps Spike Dash Trail
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 // TimsConcoctionEffect: Tim's Concoction
@@ -136,7 +135,7 @@
 // RemoteLightningEffect: Lightning Strike
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 // RottingHeartEaters: Tiny Eaters
-// GuttedHeartMinions: Creeper Shield
+// GuttedHeartEffect: Creeper Shield
 // GelicWingSpikes: Gelic Spikes
 // GelicWingJump: Gelic Jump
 // PungentEyeballCursor: Pungent Eye Cursor

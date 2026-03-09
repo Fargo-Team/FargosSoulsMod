@@ -19,8 +19,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
         }
-        public static readonly Color ItemColor = new(255, 83, 255);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

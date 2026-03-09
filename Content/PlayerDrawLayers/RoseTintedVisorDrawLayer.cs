@@ -11,20 +11,19 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
     public class RoseTintedVisorDrawLayer : PlayerDrawLayer
     {
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo) => drawInfo.drawPlayer.HeldItem.type == ModContent.ItemType<RoseTintedVisor>() && !drawInfo.drawPlayer.dead;
-        public override Position GetDefaultPosition() => new Between();
+        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.HeldItem);
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
             Player player = drawInfo.drawPlayer;
 
-            Vector2 visorPos = (player.gravDir > 0 ? player.Top + new Vector2(-20, -24) : player.Bottom + new Vector2(-20, -28)) - Main.screenPosition + player.headPosition + drawInfo.headVect + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
-            visorPos.Y += player.gfxOffY;
-            
+            Vector2 visorPos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(0, player.gravDir > 0 ? -22 : 16) - Main.screenPosition + player.headPosition + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
+
             Texture2D visorTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RoseTintedVisorDrawLayer", AssetRequestMode.ImmediateLoad).Value;
             Rectangle visorRectangle = visorTexture.Bounds;
 
             SpriteEffects flip = player.direction == -player.gravDir ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             visorPos.Y += 7 * player.gravDir;
-            DrawData visor = new(visorTexture, visorPos.Floor(), visorRectangle, Color.White, player.gravDir < 0 ? MathHelper.Pi : 0f, visorRectangle.Size() / 2, 1f, flip, 0);
+            DrawData visor = new(visorTexture, visorPos.Floor(), visorRectangle, Lighting.GetColor(player.Top.ToTileCoordinates()), player.gravDir < 0 ? MathHelper.Pi : 0f, visorRectangle.Size() / 2, 1f, flip, 0);
             drawInfo.DrawDataCache.Add(visor);
         }
     }

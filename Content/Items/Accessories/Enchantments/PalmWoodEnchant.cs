@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<PalmWoodEnchant>() ? 140 : 18;
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (player.HasEffect<TimberEffect>())
+            if (player.HasEffect<TimberEffect>() && player.HasEffect<BorealEffect>())
             {
                 if (player.Distance(target.Center) > ShadewoodEffect.Range(player, true))
                     return;

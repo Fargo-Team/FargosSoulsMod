@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             DegradationSpeed = degradationSpeed;
             RotateToVelocity = rotateToVelocity;
 
-            CurrentFrame = Main.rand.Next(FrameCount + 1);
+            CurrentFrame = Main.rand.Next(FrameCount);
         }
 
         public override void Update()

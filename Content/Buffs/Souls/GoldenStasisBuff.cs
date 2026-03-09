@@ -24,8 +24,8 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             player.controlUseTile = false;
             player.controlThrow = false;
             player.controlMount = false;
-            player.velocity = player.oldVelocity;
-            player.position = player.oldPosition;
+
+            player.velocity *= 0.96f;
         }
     }
 }

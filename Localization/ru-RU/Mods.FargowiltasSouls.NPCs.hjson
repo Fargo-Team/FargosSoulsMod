@@ -137,7 +137,7 @@ BrainClone.DisplayName: Мозг Ктулху
 BrainIllusion.DisplayName: Мозг Ктулху
 BrainIllusion2.DisplayName: Мозг Ктулху
 BrainIllusionAttack.DisplayName: Мозг Ктулху
-CreeperGutted.DisplayName: Выпотрошенный ползун
+CreeperGutted.DisplayName: Выпотрошенный зрящий
 CrystalLeaf.DisplayName: Спора Плантеры
 DetonatingBubble.DisplayName: Mods.FargowiltasSouls.NPCs.DetonatingBubble.DisplayName
 DetonatingBubbleEX.DisplayName: Взрывчатый пузырь
@@ -326,7 +326,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Пробуждается с помощью [i:FargowiltasSouls/CoffinSummon] в особенной комнате в пирамиде
+		SpawnInfo: Одолейте 3 блуждающие души и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
 		DespawnMessage: Скверный Саркофаг закапывается обратно в песчаные глубины...
 	}
 }

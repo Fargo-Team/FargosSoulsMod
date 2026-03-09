@@ -80,8 +80,24 @@ namespace FargowiltasSouls
         {
             if (CD != 30 || !projectile.owner.IsWithinBounds(Main.maxProjectiles) || !EmodeItemBalance.HasEmodeChange(Main.player[projectile.owner], ItemID.NebulaHelmet).AsSpan().Contains("NebulaSet"))
                 return CD;
-            
+
             return CD * 4;
+        }
+        public static void GroundedMinionShouldFallThrough(Projectile projectile, int startAttackRange)
+        {
+            if (projectile.minionSlots == 0 || !projectile.decidesManualFallThrough)
+                return;
+            var globalProj = projectile.Eternity();
+            if (!globalProj.PerformSafetyChecks(projectile, globalProj.SourceItemType, out _, "ImprovedGroundMinion"))
+                return;
+            int attackTarget = -1;
+            projectile.Minion_FindTargetInRange(startAttackRange, ref attackTarget, true, (_, _) => true);
+            if (attackTarget == -1)
+            {
+                return;
+            }
+            projectile.shouldFallThrough &= Main.npc[attackTarget].Top.Y > projectile.Bottom.Y;
+            projectile.netUpdate = true;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils_Souls
@@ -244,6 +260,23 @@ namespace FargowiltasSouls
             // replace it with condition ? 8 : 20
             cursor.EmitDelegate(() => ShouldNerf() ? 8 : 20);
             cursor.Remove();
+        }
+    }
+    internal sealed class Projectile_AI_067_FreakingPirates_ILEdit : ILEditUtils_Souls
+    {
+        public override void OnModLoad() => IL_Projectile.AI_067_FreakingPirates += Projectile_AI_067_FreakingPirates_IL;
+        public static void Projectile_AI_067_FreakingPirates_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStfld<Projectile>("shouldFallThrough")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 067 ILEdit failed MatchStfld<Projectile>(\"shouldFallThrough\")");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.Emit(OpCodes.Ldloc_S, (byte)6);
+            cursor.EmitDelegate(GroundedMinionShouldFallThrough);
         }
     }
     internal sealed class Projectile_AI_099_1_ILEdit : ILEditUtils_Souls

@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             int dist = ShadewoodEffect.Range(player, forceEffect);
             float LCharge = player.GetCooldown<EbonwoodEffect>();
 
-            foreach (NPC npc in Main.npc.Where(n => n.active && !n.friendly && n.lifeMax > 10 && !n.dontTakeDamage && (n.damage > 0 || n.defDamage > 0)))
+            foreach (NPC npc in Main.npc.Where(n => n.active && !n.friendly && n.Hostile() && !n.dontTakeDamage && (n.damage > 0 || n.defDamage > 0)))
             {
                 Vector2 npcComparePoint = FargoSoulsUtil.ClosestPointInHitbox(npc, player.Center);
                 // npc is in aura

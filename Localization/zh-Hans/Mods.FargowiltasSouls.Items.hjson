@@ -1,3 +1,7 @@
+NoUpgrade: 无增强
+Active: 已强化
+Inactive: 未强化
+
 AdamantiteEnchant: {
 	DisplayName: 精金魔石
 	Tooltip:
@@ -8,6 +12,7 @@ AdamantiteEnchant: {
 		只对直接发射弹幕的武器生效
 		“混乱”
 		'''
+	WizardEffect: 攻击速度加成上限增加至33%
 }
 
 AncientCobaltEnchant: {
@@ -18,6 +23,7 @@ AncientCobaltEnchant: {
 		按住下键快速下落
 		“远古酷波德”
 		'''
+	WizardEffect: 增加跳跃高度和爆炸伤害和大小
 }
 
 AncientHallowEnchant: {
@@ -31,6 +37,7 @@ AncientHallowEnchant: {
 		反射有15秒冷却时间，且只能切割造成伤害低于150点的敌对弹幕
 		“你有足够的力量驾驭我吗？”
 		'''
+	WizardEffect: 剑的伤害增加，可反射的弹幕伤害上限提升至200
 }
 
 AncientShadowEnchant: {
@@ -42,6 +49,7 @@ AncientShadowEnchant: {
 		三颗魔法暗影珠围绕着你旋转
 		“十分古老，却非常实用”
 		'''
+	WizardEffect: 暗影珠数量增加
 }
 
 ApprenticeEnchant: {
@@ -54,6 +62,7 @@ ApprenticeEnchant: {
 		辅助攻击会消耗弹药，魔力等
 		“追求完美的漫漫长路”
 		'''
+	WizardEffect: 辅助武器的攻击频率增加至1/5
 }
 
 AshWoodEnchant: {
@@ -66,6 +75,7 @@ AshWoodEnchant: {
 		降低岩浆的接触伤害
 		“你告诉我，这不是木头？”
 		'''
+	WizardEffect: 发射火球的冷却时间缩短，火球伤害上限增加
 }
 
 BeeEnchant: {
@@ -79,6 +89,7 @@ BeeEnchant: {
 		花朵被敌怪接触时也会产生蜂群
 		“根据目前所知的所有航空原理，蜜蜂应该根本不可能会飞”
 		'''
+	WizardEffect: 增强翅膀的各项数据与蜜蜂的伤害
 }
 
 BeetleEnchant: {
@@ -90,6 +101,7 @@ BeetleEnchant: {
 		甲虫增益至多堆叠两层
 		“你的血管里流淌着看不见的粪便生命”
 		'''
+	WizardEffect: 甲虫增益可以达到三级
 }
 
 BorealWoodEnchant: {
@@ -99,6 +111,7 @@ BorealWoodEnchant: {
 		攻击时定期释放几个雪球，造成远程伤害
 		“又冷又酷”
 		'''
+	WizardEffect: 更频繁的释放更多雪球
 }
 
 CactusEnchant: {
@@ -110,6 +123,7 @@ CactusEnchant: {
 		Grants immunity to ambient cactus damage in Eternity Mode (Works from inventory and vanity)
 		“多汁解渴！”
 		'''
+	WizardEffect: 增加针刺的数量和伤害
 }
 
 ChlorophyteEnchant: {
@@ -121,6 +135,7 @@ ChlorophyteEnchant: {
 		你能进行短程冲刺
 		“丛林的精华在你周围凝结成晶体”
 		'''
+	WizardEffect: 叶绿水晶和孢子的伤害增加，冷却时间缩短
 }
 
 CobaltEnchant: {
@@ -132,6 +147,7 @@ CobaltEnchant: {
 		按住下键快速下落
 		“真不敢相信这竟然不是钯金”
 		'''
+	WizardEffect: 增加爆炸伤害
 }
 
 CopperEnchant: {
@@ -143,6 +159,7 @@ CopperEnchant: {
 		暴击或命中潮湿敌人时会减少冷却
 		“他的音乐还是电音”
 		'''
+	WizardEffect: 闪电伤害增加至200，冷却时间减少
 }
 
 CrimsonEnchant: {
@@ -153,6 +170,7 @@ CrimsonEnchant: {
 		如果你在完成恢复前再次受伤，生命恢复效果不会叠加
 		“你从敌人的鲜血中重生”
 		'''
+	WizardEffect: 恢复生命后若接下来7秒内不受击，则再恢复此次受击的一半生命值
 }
 
 CrystalAssassinEnchant: {
@@ -166,6 +184,7 @@ CrystalAssassinEnchant: {
 		先发制人效果有10秒冷却时间
 		“登顶”
 		'''
+	WizardEffect: 冲刺冷却时间降低，先发制人冷却时间减少至5秒
 }
 
 DarkArtistEnchant: {
@@ -177,6 +196,7 @@ DarkArtistEnchant: {
 		辅助攻击武器的攻击频率为正常频率的1/5
 		“阴影蕴含之物远超其表象”
 		'''
+	WizardEffect: 辅助武器的攻击频率增加至1/3
 }
 
 EbonwoodEnchant: {
@@ -188,11 +208,13 @@ EbonwoodEnchant: {
 		根据腐化值增加至多5点固定伤害和5%伤害减免
 		“潜力未完全开发”
 		'''
+	WizardEffect: 光环范围扩大，固定伤害和伤害减免上限分别增加至10和10%
 }
 
 ForbiddenEnchant: {
 	DisplayName: 禁戒魔石
 	Tooltip: “走路像个埃及人”
+	WizardEffect: 伤害提升从1.2倍增加至1.4倍
 }
 
 FossilEnchant: {
@@ -204,6 +226,7 @@ FossilEnchant: {
 		接触骨头时会回复15点生命值
 		“被遗忘已久的记忆”
 		'''
+	WizardEffect: 复活时的治疗量增加至200，产生的骨头数量翻倍
 }
 
 FrostEnchant: {
@@ -216,6 +239,7 @@ FrostEnchant: {
 		冰锥击中敌人时会使其短暂冻结，并造成冻伤减益
 		“让我们给这个世界披上一层厚厚的冰衣”
 		'''
+	WizardEffect: 冰锥伤害翻倍
 }
 
 GladiatorEnchant: {
@@ -227,6 +251,7 @@ GladiatorEnchant: {
 		靠近旗子会增强长矛雨
 		“你不觉得刺激吗？！”
 		'''
+	WizardEffect: 增加旗子生效范围，获得的属性增益增加至10%，提高长矛雨的伤害并缩短冷却时间
 }
 
 GoldEnchant: {
@@ -237,6 +262,7 @@ GoldEnchant: {
 		捡起钱币时，自动将它们存进猪猪存钱罐中（这个效果放在在物品栏中也能生效）
 		“有钱能使鬼推磨”
 		'''
+	WizardEffect: 延长黄金壳存在时间
 }
 
 HallowEnchant: {
@@ -248,6 +274,7 @@ HallowEnchant: {
 		《Hit me with your best shot》
 		'''
 	OverTime: 随时间推移
+	WizardEffect: 药水治疗量加成从40%提升至70%，冲击波持续时间翻倍
 }
 
 HuntressEnchant: {
@@ -261,6 +288,7 @@ HuntressEnchant: {
 		追踪武器和召唤物不会增加这些加成
 		“精确带来力量”
 		'''
+	WizardEffect: 护甲穿透增加量提升至10，伤害增加量提升至5
 }
 
 IronEnchant: {
@@ -280,6 +308,7 @@ IronEnchant: {
 		重铸消耗额外50%钱币来获得更高级的前缀
 		增加物品拾取范围
 		'''
+	WizardEffect: 增加物品拾取范围，伤害减免加成增加至35%
 }
 
 JungleEnchant: {
@@ -290,6 +319,7 @@ JungleEnchant: {
 		你能进行短程冲刺
 		“丛林之怒深藏其中”
 		'''
+	WizardEffect: 孢子伤害增加，冷却时间缩短
 }
 
 LeadEnchant: {
@@ -301,6 +331,7 @@ LeadEnchant: {
 		铅中毒减益持续造成伤害并会扩散至周围的敌人
 		“不建议食用”
 		'''
+	WizardEffect: 增加铅中毒伤害，持续伤害减免提升到60%
 }
 
 MeteorEnchant: {
@@ -312,6 +343,7 @@ MeteorEnchant: {
 		移动越频繁，流星的冷却时间减少越快
 		《Drop a draco on 'em》
 		'''
+	WizardEffect: 增加流星伤害，大小和频率
 }
 
 MinerEnchant: {
@@ -325,6 +357,7 @@ MinerEnchant: {
 		拥有夜猫子、洞穴探险、狩猎、光芒和危险感效果
 		“大地随着你的每一次挥镐而颤动”
 		'''
+	WizardEffect: 挖掘速度提升
 }
 
 MoltenEnchant: {
@@ -335,6 +368,7 @@ MoltenEnchant: {
 		所有敌怪在狱火圈内时受到1.2倍伤害
 		“他们将感受到地狱的愤怒”
 		'''
+	WizardEffect: 狱火圈伤害和易伤生效范围增加，额外伤害提升至25%
 }
 
 MonkEnchant: {
@@ -348,6 +382,7 @@ MonkEnchant: {
 		冲刺冷却比普通冲刺长得多
 		“返本还僧”
 		'''
+	WizardEffect: 增加冲刺造成的伤害
 }
 
 MythrilEnchant: {
@@ -358,6 +393,7 @@ MythrilEnchant: {
 		使用速度加成会在攻击后3秒消失，并在5秒不攻击后恢复
 		“你感觉武器的知识渗透进你的脑海中”
 		'''
+	WizardEffect: 增加最大攻速加成，延长持续时间
 }
 
 NebulaEnchant: {
@@ -369,6 +405,7 @@ NebulaEnchant: {
 		强化增益堆叠上限为2，并且不会产生魔力强化焰
 		“创生之柱照耀着你”
 		'''
+	WizardEffect: 星云射击造成的伤害增加并产生两个星云强化焰
 }
 
 NecroEnchant: {
@@ -381,6 +418,7 @@ NecroEnchant: {
 		Boss每损失10%生命值便会掉落骨堆
 		“欢迎来到骸骨领域”
 		'''
+	WizardEffect: 骨堆体积增大，可漂浮，并在你接近时缓慢向你移动
 }
 
 NinjaEnchant: {
@@ -391,6 +429,7 @@ NinjaEnchant: {
 		当玩家缓慢移动时弹幕速度大幅增加
 		“等待正确的时机……”
 		'''
+	WizardEffect: 最大暴击率增加至40%，提高增加弹幕速度所需的玩家速度阈值
 }
 
 ObsidianEnchant: {
@@ -405,6 +444,7 @@ ObsidianEnchant: {
 		免疫涂油
 		“大地在呼唤”
 		'''
+	WizardEffect: 受到任何减益效果时也会产生爆炸，但伤害减少，伤害上限增加，火球冷却时间减少
 }
 
 OrichalcumEnchant: {
@@ -415,6 +455,7 @@ OrichalcumEnchant: {
 		伤害性减益造成的伤害增加150%
 		“自然祝福着你”
 		'''
+	WizardEffect: 效果提高到250%
 }
 
 PalladiumEnchant: {
@@ -425,11 +466,13 @@ PalladiumEnchant: {
 		你每恢复80点生命值便会生成一个伤害性的生命能量球
 		“你感到你的伤口在慢慢愈合”
 		'''
+	WizardEffect: 快速治疗总是持续5秒，增加钯金珠伤害
 }
 
 PalmWoodEnchant: {
 	DisplayName: 棕榈木魔石
 	Tooltip: “出奇的宁静”
+	WizardEffect: 增加哨兵的攻击速度、伤害以及大小
 }
 
 PearlwoodEnchant: {
@@ -441,6 +484,7 @@ PearlwoodEnchant: {
 		攻击命中时偶尔会产生魔力星星
 		“太少了，太晚了……”
 		'''
+	WizardEffect: 暴击会额外计算两次，星星伤害增加
 }
 
 PlatinumEnchant: {
@@ -450,6 +494,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		“无价之宝”
 		'''
+	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
 }
 
 PumpkinEnchant: {
@@ -461,6 +506,7 @@ PumpkinEnchant: {
 		敌人与南瓜接触时会摧毁南瓜但会受到伤害
 		“你对南瓜的突发渴望永远不会得到满足”
 		'''
+	WizardEffect: 南瓜在飞行时也可生长，治疗量翻倍，火焰伤害增加至45
 }
 
 RainEnchant: {
@@ -475,6 +521,7 @@ RainEnchant: {
 		“改日再来”
 		'''
 	VanityTooltip: 永恒模式下免疫雷击
+	WizardEffect: 雨伞可抵挡伤害从200增加至400，反射伤害增加三倍
 }
 
 RedRidingEnchant: {
@@ -489,6 +536,7 @@ RedRidingEnchant: {
 		追踪武器和召唤物不会增加这些加成
 		“小红帽，大坏蛋！”
 		'''
+	WizardEffect: 箭雨冷却时间更短并造成更高伤害
 }
 
 RichMahoganyEnchant: {
@@ -500,6 +548,7 @@ RichMahoganyEnchant: {
 		伤害减免加成在钩爪收回后会持续1秒
 		“保证钩到你”
 		'''
+	WizardEffect: 牵引速度×2.5，伤害减免和荆棘效果大幅提升
 }
 
 ShadewoodEnchant: {
@@ -510,6 +559,7 @@ ShadewoodEnchant: {
 		在鲜血光环内被攻击的敌人会喷出伤害性血液，造成近战伤害
 		“出奇的干净”
 		'''
+	WizardEffect: 增加光环大小和血液伤害，并附加灵液效果
 }
 
 ShadowEnchant: {
@@ -520,6 +570,7 @@ ShadowEnchant: {
 		攻击暗影珠会使其释放追踪暗影能量，造成魔法伤害
 		“你感觉你的身体堕入黑暗的深渊之中”
 		'''
+	WizardEffect: 暗影珠数量增加
 }
 
 ShinobiEnchant: {
@@ -534,6 +585,7 @@ ShinobiEnchant: {
 		朝墙壁冲刺时会直接穿过去
 		“藏匿于墙中的村庄”
 		'''
+	WizardEffect: 增加冲刺造成的伤害
 }
 
 ShroomiteEnchant: {
@@ -546,6 +598,7 @@ ShroomiteEnchant: {
 		“是用真的蘑菇做的！”
 		'''
 	AndMushroomPower: 并获得蘑菇力量增益
+	WizardEffect: 蘑菇力量相关属性增加至25%，蘑菇伤害和数量增加
 }
 
 SilverEnchant: {
@@ -556,6 +609,7 @@ SilverEnchant: {
 		在受击前短时间内格挡可抵消最多100点伤害
 		“反射”
 		'''
+	WizardEffect: 格挡可以抵消至多200伤害，且必定会获得惊人一刻增益
 }
 
 SnowEnchant: {
@@ -567,6 +621,7 @@ SnowEnchant: {
 		攻击时会将雪球发射至光标位置，造成魔法伤害
 		“冷的要死”
 		'''
+	WizardEffect: 雪球会造成冻伤并冻结敌人
 }
 
 SolarEnchant: {
@@ -579,6 +634,7 @@ SolarEnchant: {
 		日耀喷发会造成太阳耀斑减益并造成近战伤害
 		“烫手魔石”
 		'''
+	WizardEffect: 日耀喷发的范围更大，造成更高伤害
 }
 
 SpectreEnchant: {
@@ -591,6 +647,7 @@ SpectreEnchant: {
 		收集灵魂可治疗16点生命值并使其飞向最近的敌人，造成魔法伤害
 		“他们的生命力将毁灭他们自己”
 		'''
+	WizardEffect: 复活血量增加至200，复活时产生灵魂数量翻倍，灵魂伤害翻倍
 }
 
 SpiderEnchant: {
@@ -603,6 +660,7 @@ SpiderEnchant: {
 		增加10%暴击率
 		“蜘蛛恐惧者？作为惩罚，让他被蜘蛛干掉吧！”
 		'''
+	WizardEffect: 增加15%暴击率
 }
 
 SpookyEnchant: {
@@ -612,6 +670,7 @@ SpookyEnchant: {
 		你的召唤物能进行额外的镰刀攻击
 		“自1902年以来融化的灵魂”
 		'''
+	WizardEffect: 冷却时间减少
 }
 
 SquireEnchant: {
@@ -623,6 +682,7 @@ SquireEnchant: {
 		回复生命值时，治疗量增加10%
 		“侍卫，你能快点吗？”
 		'''
+	WizardEffect: 使用坐骑时增加15点防御，坐骑速度和加速度从1.25倍提升至1.5倍，治疗增加量从10%提升至15%
 }
 
 StardustEnchant: {
@@ -633,6 +693,7 @@ StardustEnchant: {
 		星尘守卫将保护你不受附近敌人的伤害
 		“你成为了替身使者”
 		'''
+	WizardEffect: 时停冷却时间从90秒减少至75秒
 }
 
 TikiEnchant: {
@@ -645,6 +706,7 @@ TikiEnchant: {
 		永恒模式中鞭子可以受近战攻速加成增益
 		“Aku Aku!”
 		'''
+	WizardEffect: 鞭子攻击范围增加40%，伤害增伤增加至1.25倍
 }
 
 TinEnchant: {
@@ -658,6 +720,7 @@ TinEnchant: {
 		'''
 	CritUp: +{0}%暴击率
 	CritReset: -{0}%暴击率
+	WizardEffect: 最小暴击率提高到10%，最大暴击率至少有50%，减少增加暴击过程的冷却时间
 }
 
 TitaniumEnchant: {
@@ -671,6 +734,7 @@ TitaniumEnchant: {
 		冷却时间为15秒，冷却时无法获得碎片
 		“有了绝对防御后，谁还需要躲避呢？”
 		'''
+	WizardEffect: 碎片伤害增加，持续时间增加至5秒，最大伤害减免提高10%
 }
 
 TungstenEnchant: {
@@ -682,6 +746,7 @@ TungstenEnchant: {
 		此效果有2.5秒冷却时间
 		“大就是好”
 		'''
+	WizardEffect: 冲击波具有3倍大小和触发频率
 }
 
 TurtleEnchant: {
@@ -698,6 +763,7 @@ TurtleEnchant: {
 		使你免受永恒模式的仙人掌伤害（在背包和时装栏中也可生效）
 		“你突然有一种想躲进壳里的冲动”
 		'''
+	WizardEffect: 抵挡弹幕次数可缓慢恢复，针刺的伤害和数量增加
 }
 
 ValhallaKnightEnchant: {
@@ -709,6 +775,7 @@ ValhallaKnightEnchant: {
 		回复生命值时，治疗量增加15%
 		“瓦尔哈拉的呼唤”
 		'''
+	WizardEffect: 使用坐骑时增加20点防御，坐骑加速度从1.5倍提升至2倍，治疗增加量从15%提升至20%
 }
 
 VortexEnchant: {
@@ -719,6 +786,7 @@ VortexEnchant: {
 		冷却时间为10秒
 		“撕裂现实”
 		'''
+	WizardEffect: 激光伤害增加
 }
 
 WizardEnchant: {
@@ -729,6 +797,7 @@ WizardEnchant: {
 		升级效果会显示在物品描述中
 		“我是啥？”
 		'''
+	// WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -742,6 +811,7 @@ WoodEnchant: {
 		“被店主们讨厌的诡计”
 		“卑微的开始……”
 		'''
+	WizardEffect: 怪物图鉴和旗帜解锁速度增加到5倍
 }
 
 SquirrelCharm: {
@@ -848,7 +918,7 @@ LifeForce: {
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
 		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
 	// VanityTooltip: Passive cactuses become harmless
 }
@@ -1036,7 +1106,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
-		[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster (works from inventory or vanity slots)
+		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
 		''' */
 }
@@ -1226,7 +1296,7 @@ FrigidGrasp: {
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'A torn off limb composed of ancient ice'
+		'I... I don't know that spell'
 		''' */
 }
 
@@ -1537,9 +1607,9 @@ PureHeart: {
 		Grants immunity to [i:FargowiltasSouls/PureHeart] negative biome effects, [i:FargowiltasSouls/RottingHeart] Rotting, [i:FargowiltasSouls/GuttedHeart] Bloodthirsty, [i:FargowiltasSouls/PungentEyeball] Blackout, and Obstructed
 		Increases [i:FargowiltasSouls/GelicWings] flight time by 30%, [i:FargowiltasSouls/RottingHeart] movement speed by 10%, [i:FargowiltasSouls/GuttedHeart] max life by 10%, and [i:FargowiltasSouls/PungentEyeball] rare enemy spawn rate
 		[i:FargowiltasSouls/PungentEyeball] Your cursor inflicts Sublimation on enemies, dealing damage over time and reducing defense, building up the longer enemies are tracked
-		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] Up to 3 creepers hover around you, respawning faster when near terrain and erupting into mini eaters on death
+		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] Every 60 seconds you gain a creeper shield that blocks a projectile and emits mini eaters when hit, builds up faster when close to terrain
 		[i:FargowiltasSouls/GelicWings] Flying emits crystal spikes
-		[i:FargowiltasSouls/PureHeart] Sublimation strength builds up faster by hits from mini eaters, creepers, and crystal spikes
+		[i:FargowiltasSouls/PureHeart] Sublimation strength builds up faster by hits from mini eaters and crystal spikes
 		'It was as if your very soul was glowing'
 		''' */
 }
@@ -1691,8 +1761,8 @@ SupremeDeathbringerFairy: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/NecromanticBrew] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
-		[i:FargowiltasSouls/SlimyShield][i:FargowiltasSouls/AgitatingLens] While moving, create a trail of bloody slime
+		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to whack enemies, causing slime explosions on hit
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
 		''' */
@@ -1894,17 +1964,18 @@ MasochistSoul: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/SinisterIcon] Enemies and bosses drop twice as much loot, increases spawn rate
-		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing and quick movement creates trails of blood
+		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing
 		[i:FargowiltasSouls/BionomicCluster] Attacks occasionally produce lifestealing hearts, enemy attacks have a chance to squeak and enemies drop potions
 		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
+		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
 		[i:FargowiltasSouls/HeartoftheMasochist] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/PureHeart] creepers to block damage, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
+		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
 		'Embrace mastery, embrace eternity'
 		''' */
 	VanityTooltip: "[i:FargowiltasSouls/GalacticGlobe]获得大部分一般药水和增益站效果"
@@ -3314,6 +3385,7 @@ AnglerEnchant: {
 		拥有[i:LavaproofTackleBag]防熔岩渔具袋效果
 		“只要不全是旧鞋，你就能高高兴兴地回家”
 		'''
+	WizardEffect: 钓竿会额外扔出6个鱼线
 }
 
 LifelightBag: {
@@ -3527,17 +3599,17 @@ RustedOxygenTankInactive: {
 		'''
 }
 
-EaterLauncherJr: {
-	DisplayName: 爆裂噬魂者
-	Tooltip:
+Blastbiter: {
+	// DisplayName: The Blastbiter
+	/* Tooltip:
 		'''
-		在物品栏中右键以使用腐肉装填弹药
-		每个腐肉可装填100发，至多装填1000发
-		开火时若有需要会自动使用腐肉装填弹药
-		发射一大块腐肉
-		对指定范围内的敌怪造成更多伤害
-		“被击败的敌人的腐烂遗骸……”
-		'''
+		<right> in inventory to load a Rotten Chunk for ammunition
+		Attempting to fire also loads a Rotten Chunk if necessary
+		Each Rotten Chunk provides 100 rounds, up to 1000
+		Fires a chunk of rotted flesh
+		Increased damage to enemies outside the given radius
+		'The rotting remains of a defeated foe...'
+		''' */
 }
 
 TheBiggestSting: {
@@ -4095,4 +4167,24 @@ BurningDesire: {
 		Bonus decreases over time and is fully lost on hit
 		Your attacks periodically summon life-draining hearts
 		''' */
+}
+
+SquirrelBreastplate: {
+	// DisplayName: Squirreltech Breastplate
+	// Tooltip: ""
+}
+
+SquirrelGreaves: {
+	// DisplayName: Squirreltech Greaves
+	// Tooltip: ""
+}
+
+SquirrelHelmet: {
+	// DisplayName: Squirreltech Helmet
+	// Tooltip: ""
+}
+
+LivingWoodPlanks: {
+	// DisplayName: Living Wood Planks
+	// Tooltip: "'Mass-produced for machine use'"
 }

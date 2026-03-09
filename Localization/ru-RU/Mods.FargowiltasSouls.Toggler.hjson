@@ -114,10 +114,9 @@ DevianttHearts: Сердца при атаке
 SlimyShieldEffect: Слизневые шары
 PlatformFallthroughEffect: Падение через платформы
 SlimeFallEffect: Увелич. скорость падения
-AgitatingLensEffect: Косы при рывках
 AgitatingLensInstall: Установка свирепости
+LensDashBoost: Увелич. скорость рывков
 SkeleMinionEffect: Прислужники-руки
-NecroBrewSpin: Крутящийся рывок
 DeerclawpsEffect: След из шипов при рывке
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: Смесь Тима
@@ -136,7 +135,7 @@ ProbeMinionEffect: Прислужник дрон
 RemoteLightningEffect: Удары молний
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: Маленькие пожиратели
-GuttedHeartMinions: Щит из ползунов
+GuttedHeartEffect: Щит из зрящих
 GelicWingSpikes: Гелеподобные шипы
 GelicWingJump: Гелеподобный прыжок
 PungentEyeballCursor: Едкий курсор

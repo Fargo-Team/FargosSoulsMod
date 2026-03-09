@@ -19,6 +19,9 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 14));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
             Item.ResearchUnlockCount = 1;
         }
 
@@ -73,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             }
             if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>())) 
             {
-                Vector2 coffinArenaCenter = CoffinArena.Center.ToWorldCoordinates();
+                Vector2 coffinArenaCenter = CoffinArena.FightCenter;
                 SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, coffinArenaCenter);
                 int n = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
                 return true;

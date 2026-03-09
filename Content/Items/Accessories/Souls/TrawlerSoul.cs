@@ -27,8 +27,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.value = 750000;
         }
-        public static readonly Color ItemColor = new(0, 238, 125);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -39,9 +37,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Player Player = player;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             //instacatch
-            modPlayer.FishSoul1 = true;
+            modPlayer.AnglerEnchant = true;
             //extra lures
-            modPlayer.FishSoul2 = true;
+            modPlayer.TrawlerSoul = true;
 
             //tackle bag
             Player.fishingSkill += 60;

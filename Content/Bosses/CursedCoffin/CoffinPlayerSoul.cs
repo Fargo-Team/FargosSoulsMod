@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,11 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinPlayerSoul : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinDarkSouls";
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
         const int TrailLength = 10;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = TrailLength;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 4;

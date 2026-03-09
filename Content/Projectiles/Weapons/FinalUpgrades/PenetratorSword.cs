@@ -5,6 +5,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,6 +15,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
     public class PenetratorSword : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_454";
+        private bool? runkeymode = false;
+        public bool Runkeymode
+        {
+            get 
+            {
+                if (!runkeymode.HasValue)
+                {
+                    Player projOwner = Main.player[Projectile.owner];
+                    runkeymode = projOwner != null && projOwner.active && projOwner.name.ToLower() == "runkeymonkeyy";
+                }
+                return runkeymode.Value;
+            }
+        }
 
         public override void SetStaticDefaults()
         {
@@ -37,6 +52,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.FargoSouls().TimeFreezeImmune = true;
 
             Projectile.timeLeft = MAXTIME;
+
+
         }
 
         const int MAXTIME = 15;
@@ -187,6 +204,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             if (Projectile.velocity == Vector2.Zero)
                 return false;
 
+            if (Runkeymode)
+            {
+                Texture2D tex = TextureAssets.Item[ItemID.BladeofGrass].Value;
+                int length = MUTANT_SWORD_MAX * MUTANT_SWORD_SPACING;
+                float scale = length / tex.Size().Length();
+                float angle = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+                Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.White,
+                    angle, Vector2.UnitY * tex.Height, scale, SpriteEffects.None, 0);
+                return false;
+            }
             Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int rect1 = glow.Height;
             int rect2 = 0;
@@ -249,6 +276,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void PostDraw(Color lightColor)
         {
             if (Projectile.velocity == Vector2.Zero)
+                return;
+
+            if (Runkeymode)
                 return;
 
             for (int i = 0; i < MUTANT_SWORD_MAX; i++)

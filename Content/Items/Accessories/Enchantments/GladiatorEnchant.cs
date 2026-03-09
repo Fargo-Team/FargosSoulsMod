@@ -103,15 +103,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
             player.IncrementCooldownTowards<GladiatorBanner>(-1, 0);
-            if (player.HasBuff<GladiatorBuff>())
-            {
-                float stats = 0.08f;
-                if (modPlayer.ForceEffect<GladiatorEnchant>())
-                    stats = 0.16f;
-                //player.GetDamage(DamageClass.Generic) += stats;
-                player.endurance += stats;
-                player.noKnockback = true;
-            }
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {

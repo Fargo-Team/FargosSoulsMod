@@ -118,7 +118,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                         if (wingY >= 6)
                             wingY = 0;
-                        Main.NewText(wingY);
                         break;
                 }
             }

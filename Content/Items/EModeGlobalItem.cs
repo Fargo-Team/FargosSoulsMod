@@ -34,6 +34,7 @@ namespace FargowiltasSouls.Content.Items
             On_Player.GrantPrefixBenefits -= EModePrefixChanges;
         }
         const float newViolentBaseAttackSpeed = 0.005f;
+        public const int AdamantiteBuildupMax = 60 * 5;
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
         {
             orig(self, item);
@@ -186,7 +187,7 @@ namespace FargowiltasSouls.Content.Items
 
                 if (ePlayer.MythrilHalberdTimer == 120 && player.whoAmI == Main.myPlayer)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged"), player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f }, player.Center);
                 }
             }
             else
@@ -204,10 +205,8 @@ namespace FargowiltasSouls.Content.Items
 
             EModePlayer ePlayer = player.Eternity();
 
-            if (item.type == ItemID.CobaltSword)
-            {
-                ePlayer.CobaltHitCounter = 0;
-            }
+            if (item == player.HeldItem)
+                ePlayer.WeaponHitCounter = 0;
 
             /*
             if (item.type == ItemID.RodOfHarmony && LumUtils.AnyBosses())
@@ -374,12 +373,11 @@ namespace FargowiltasSouls.Content.Items
             switch (item.type)
             {
                 case ItemID.CobaltSword:
-                    if (ePlayer.CobaltHitCounter < 2) //only twice per swing
+                    if (ePlayer.WeaponHitCounter < 2) //only twice per swing
                     {
                         Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_OnHit(target), target.position + Vector2.UnitX * Main.rand.Next(target.width) + Vector2.UnitY * Main.rand.Next(target.height), Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), (int)(hit.SourceDamage * 0.4f), 0f, Main.myPlayer);
-                        if (p != null)
-                            p.FargoSouls().CanSplit = false;
-                        ePlayer.CobaltHitCounter++;
+                        p?.FargoSouls().CanSplit = false;
+                        ePlayer.WeaponHitCounter++;
                     }
                     break;
                 case ItemID.PalladiumSword:
@@ -393,8 +391,21 @@ namespace FargowiltasSouls.Content.Items
                                 player.Eternity().PalladiumHealTimer = 30;
                             }
                         }
-                        break;
                     }
+                    break;
+                case ItemID.AdamantiteSword:
+                    {
+                        if (ePlayer.WeaponHitCounter < 1)
+                        {
+                            ePlayer.WeaponHitCounter += 1;
+                            ePlayer.AdamantiteWeaponSpeed += 60;
+                        }
+
+                        if (ePlayer.AdamantiteWeaponSpeed > AdamantiteBuildupMax)
+                            ePlayer.AdamantiteWeaponSpeed = AdamantiteBuildupMax;
+
+                    }
+                    break;
             }
         }
         public override float UseSpeedMultiplier(Item item, Player player)
@@ -408,6 +419,16 @@ namespace FargowiltasSouls.Content.Items
             if (item.type == ItemID.EmeraldStaff && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("EmeraldStaff"))
             {
                 return 0.75f;
+            }
+            if ((item.type == ItemID.TitaniumSword || item.type == ItemID.TitaniumTrident) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("TitaniumWeapon"))
+            {
+                if (player.Eternity().TitaniumWeaponSpeed > 0)
+                    return 1.25f;
+            }
+            if ((item.type == ItemID.AdamantiteSword || item.type == ItemID.AdamantiteGlaive) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("AdamantiteWeapon"))
+            {
+                if (player.Eternity().AdamantiteWeaponSpeed > 0)
+                    return 1f + player.Eternity().AdamantiteWeaponSpeed * 0.25f / AdamantiteBuildupMax;
             }
             return base.UseSpeedMultiplier(item, player);
         }

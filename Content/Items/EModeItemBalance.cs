@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Nerf;
                 case ItemID.RainbowCrystalStaff:
                     balanceTextKeys = ["Damage"];
-                    balanceNumber = 0.6f;
+                    balanceNumber = 0.4f;
                     return EModeChange.Nerf;
 
                 case ItemID.Shroomerang:
@@ -328,7 +328,7 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.TitaniumSword:
                 case ItemID.AdamantiteSword:
                     balanceNumber = 1.20f;
-                    balanceTextKeys = ["Speed", "Damage"];
+                    balanceTextKeys = ["Speed"];
                     return EModeChange.Buff;
 
                 case ItemID.Spear:
@@ -342,7 +342,7 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.AdamantiteGlaive:
                 case ItemID.TitaniumTrident:
                     balanceNumber = 1.25f;
-                    balanceTextKeys = ["Damage", "SpearRework"];
+                    balanceTextKeys = ["SpearRework"];
                     return EModeChange.ReworkBuff;
 
                 /*case ItemID.Excalibur:
@@ -500,7 +500,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Nerf;
 
                 case ItemID.PygmyStaff:
-                    balanceTextKeys = ["PygmyStaff"];
+                    balanceTextKeys = ["PygmyStaff", "ImprovedGroundMinion"];
                     return EModeChange.Buff;
 
                 case ItemID.RocketLauncher:
@@ -629,6 +629,16 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.DD2FlameburstTowerT3Popper:
                     balanceTextKeys = ["FlameburstSentry"];
                     return EModeChange.ReworkBuff;
+
+                case ItemID.SpiderStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    return EModeChange.Buff;
+                case ItemID.PirateStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"/*, "CanDamageMidair"*/];
+                    return EModeChange.Buff;
+                case ItemID.VampireFrogStaff:
+                    balanceTextKeys = ["ImprovedGroundMinion"];
+                    return EModeChange.Buff;
 
                 default:
                     if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)
@@ -832,8 +842,8 @@ namespace FargowiltasSouls.Content.Items
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {
-                if (!Main.LocalPlayer.HasEffect<TikiEffect>())
-                    ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");
+                /*if (!Main.LocalPlayer.HasEffect<TikiEffect>())
+                    ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
             if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)

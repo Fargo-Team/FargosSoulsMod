@@ -10,12 +10,14 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Creative;
+using Terraria.GameContent.Skies;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
@@ -121,6 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadNPCSprite(recolor, npc.type);
+            LoadProjectile(recolor, ProjectileID.MoonLeech);
         }
     }
 
@@ -626,7 +629,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             //because 1.4 is fucking stupid and time freeze prevents custom skies from working I HATE 1.4
             /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
                 CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);*/
-
+            /*
             if (!Main.dedServ && ++SkyTimer > 30 && NPC.FindFirstNPC(npc.type) == npc.whoAmI)
             {
                 SkyTimer = 0;
@@ -649,6 +652,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     default: break;
                 }
             }
+            */
 
             EModeUtils.DropSummon(npc, ItemID.CelestialSigil, NPC.downedMoonlord, ref DroppedSummon, NPC.downedAncientCultist);
 
@@ -662,10 +666,22 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadBossHeadSprite(recolor, 8);
             for (int i = 13; i <= 26; i++)
             {
-                if (i == 20) continue;
+                if (i == 20 || i == 22) continue;
                 LoadExtra(recolor, i);
             }
-            LoadExtra(recolor, 29);
+            LoadProjectile(recolor, ProjectileID.PhantasmalDeathray);
+            LoadExtra(recolor, ExtrasID.MoonLordEyeMouth);
+        }
+
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            // set screen shader at half opacity, done here because PreDraw runs every frame even if paused.
+            if (!Main.dedServ)
+            {
+                if (Filters.Scene["MoonLord"] != null)
+                    Filters.Scene["MoonLord"].Opacity = 0.5f;
+            }
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 

@@ -37,8 +37,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            ModContent.RarityType<AbominableRarity>();
-            Item.value = Item.sellPrice(0, 10);
+            Item.rare = ModContent.RarityType<AbominableRarity>();
+            Item.value = Item.sellPrice(0, 50);
         }
         public override void AddRecipes()
         {

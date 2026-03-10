@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.Cyan;
+            Item.rare = ItemRarityID.Blue;
             Item.maxStack = Item.CommonMaxStack;
             Item.useTurn = true;
             Item.autoReuse = true;

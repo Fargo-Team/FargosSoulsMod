@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.defense = 12;
             Item.value = 5000000;
             Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.expert = true;
 
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.UseSound = SoundID.Item6;

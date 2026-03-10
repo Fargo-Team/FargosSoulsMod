@@ -1296,7 +1296,8 @@ namespace FargowiltasSouls.Content.Projectiles
             }
 
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
-                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && !projectile.minion && !projectile.sentry
+                && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false)
             {
                 FlaskLikeVisuals(player, projectile.position, projectile.width, projectile.height, projectile.velocity);
             }

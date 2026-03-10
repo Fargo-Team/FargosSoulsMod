@@ -671,7 +671,7 @@ namespace FargowiltasSouls
 
         private void HermesBootVisuals(On_Player.orig_SpawnFastRunParticles orig, Player self)
         {
-            if (self.HasEffect<RunSpeed>())
+            if (self.HasEffect<RunSpeed>()) //supersonic soul
             {
                 int num = self.gravDir == -1f ? -self.height : 0;
 
@@ -681,17 +681,17 @@ namespace FargowiltasSouls
                     self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
                 }
 
-                Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
+                /*Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
                 e.noGravity = true;
                 e.velocity.X = e.velocity.X * 0.2f;
                 e.velocity.Y = e.velocity.Y * 0.2f;
                 e.scale += Main.rand.Next(-5, 3) * 0.1f;
                 e.color = SupersonicSoul.ItemColor;
-                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);*/
 
                 Dust d = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y + (float)self.height + (float)num), self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
-                d.velocity.X = d.velocity.X * 0.2f;
-                d.velocity.Y = -1.5f - Main.rand.NextFloat() * 0.5f;
+                d.velocity.X *= 0.2f;
+                d.velocity.Y = -1f - Main.rand.NextFloat() * 0.5f;
                 d.fadeIn = 3.5f;
                 d.noGravity = true;
                 d.color = SupersonicSoul.ItemColor;

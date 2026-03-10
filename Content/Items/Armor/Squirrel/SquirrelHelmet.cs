@@ -1,25 +1,18 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Achievements;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.Accessories;
-using FargowiltasSouls.Content.Projectiles.Armor;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Nekomi
+namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 {
     [AutoloadEquip(EquipType.Head)]
     public class SquirrelHelmet : SoulsItem
@@ -34,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
             Item.defense = 3;
         }

@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 0, 5);
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)

@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         // supreme deathbringer fairy
         public Item SlimyShieldItem;
-        public bool SlimyShieldFalling;
+        public bool Falling;
         public bool BerserkedFromAgitation = false;
         public Item QueenStingerItem;
         public Item NecromanticBrewItem;

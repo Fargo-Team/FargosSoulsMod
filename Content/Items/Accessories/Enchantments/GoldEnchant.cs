@@ -1,9 +1,8 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -51,7 +50,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class GoldEffect : AccessoryEffect
     {
-
         public override Header ToggleHeader => Header.GetHeader<WillHeader>();
         public override int ToggleItemType => ModContent.ItemType<GoldEnchant>();
         
@@ -68,6 +66,33 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             player.FargoSouls().GoldKey(stunned);
+        }
+
+        public override void PostUpdateEquips(Player player)
+        {
+            if (player.GetCooldown<GoldKeyEffect>() > 10 || player.FargoSouls().GoldShell)
+                GoldShellUpdate(player);
+        }
+
+        public static void GoldShellUpdate(Player player)
+        {
+            player.controlJump = false;
+            player.controlDown = false;
+            player.controlLeft = false;
+            player.controlRight = false;
+            player.controlUp = false;
+            player.controlUseItem = false;
+            player.controlUseTile = false;
+            player.controlThrow = false;
+            player.controlMount = false;
+            player.maxFallSpeed *= 1.5f;
+            player.slowFall = false;
+            player.aggro -= 800;
+
+            Lighting.AddLight(player.Center + player.velocity, TorchID.Yellow);
+
+            if (player.GetCooldown<GoldKeyEffect>() > 30)
+                player.velocity.X *= 0.9f;
         }
     }
 }

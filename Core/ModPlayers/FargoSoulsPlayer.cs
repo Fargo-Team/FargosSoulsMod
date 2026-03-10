@@ -655,7 +655,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             FreezeTime = false;
             freezeLength = 0;
 
-            SlimyShieldFalling = false;
+            Falling = false;
             GuttedHeartCD = 60;
             IsDashingTimer = 0;
             GroundPound = 0;
@@ -1135,6 +1135,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                 g *= 0.8f;
                 b *= 0.8f;
                 //fullBright = true;
+            }
+
+            if (GoldShell && Main.rand.NextBool(30) && drawInfo.shadow == 0f)
+            {
+                int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.TintableDustLighted, 0f, 0f, 254, Color.White, 0.5f);
+                Main.dust[d].velocity *= 0.1f;
+                Main.dust[d].velocity.Y -= 0.2f;
+                drawInfo.DustCache.Add(d);
             }
 
             if (LavaWet)

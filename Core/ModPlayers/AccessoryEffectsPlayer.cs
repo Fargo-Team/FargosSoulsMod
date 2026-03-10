@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
                 Player.AddBuff(ModContent.BuffType<GoldenStasisBuff>(), duration);
-                Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
+                //Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
 
                 goldHP = Player.statLife;
 
@@ -129,17 +129,37 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void OnLandingEffects()
         {
-            if (SlimyShieldFalling) //landing
+            if (Falling) //landing
             {
                 if (Player.velocity.Y < 0f)
-                    SlimyShieldFalling = false;
+                    Falling = false;
 
                 if (Player.velocity.Y == 0f)
                 {
-                    SlimyShieldFalling = false;
+                    Falling = false;
                     SquirrelJumpTimer = 0;
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0 && (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null))
+
+                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {
+                        if (GoldShell && Player.GetCooldown<GoldKeyEffect>() > 30)
+                        {
+                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") with { Pitch = 0.4f}, Player.Center);
+
+                            for (int i = -10; i < 10; i++)
+                            {
+                                Dust d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Enchanted_Gold, Scale: 2);
+                                d.velocity.X += i;
+                                d.noGravity = true;
+
+                                if (Main.rand.NextBool(3))
+                                {
+                                    d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Teleporter);
+                                    d.velocity.X += i;
+                                    d.velocity.Y -= 2;
+                                }
+                            }
+                        }
+
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
@@ -155,11 +175,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else if (Player.velocity.Y > 3f)
             {
-                SlimyShieldFalling = true;
+                Falling = true;
             }
         }
-
-
 
 
         public void FrigidGraspKey()

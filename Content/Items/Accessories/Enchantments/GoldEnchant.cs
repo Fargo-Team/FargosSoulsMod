@@ -91,6 +91,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.grapCount > 0)
                 player.RemoveAllGrapplingHooks();
 
+            if (player.mount.Active)
+                player.mount.Dismount(player);
+
             player.maxFallSpeed *= 1.5f;
             player.slowFall = false;
             player.SetCooldown<PlatformFallthroughEffect>(8);

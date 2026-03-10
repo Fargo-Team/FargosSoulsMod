@@ -1,4 +1,4 @@
-﻿AbomDeathScythe.DisplayName: Коса Отвратта
+AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -963,3 +963,5 @@ BloodyGore.DisplayName: Кровавые останки
 SwordHitbox.DisplayName: Меч
 // HazardCircle.DisplayName: Hazard Circle
 // SlimeBloodsplosion.DisplayName: Slime Explosion
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab

@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
@@ -24,7 +25,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             Item.width = 24;
             Item.height = 28;
             Item.value = Item.sellPrice(0, 15);
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.autoReuse = true;
             Item.noMelee = true;
 

@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.ID;
@@ -19,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightPurple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
             Item.defense = 8;
         }

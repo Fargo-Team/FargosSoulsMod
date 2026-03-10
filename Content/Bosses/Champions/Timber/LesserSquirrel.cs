@@ -18,11 +18,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lesser Squirrel");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "小松鼠");
             Main.npcFrameCount[NPC.type] = 6;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

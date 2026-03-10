@@ -85,7 +85,7 @@ namespace FargowiltasSouls
         }
         public static void GroundedMinionShouldFallThrough(Projectile projectile, int startAttackRange)
         {
-            if (projectile.minionSlots == 0)
+            if (projectile.minionSlots == 0 || !projectile.decidesManualFallThrough)
                 return;
             var globalProj = projectile.Eternity();
             if (!globalProj.PerformSafetyChecks(projectile, globalProj.SourceItemType, out _, "ImprovedGroundMinion"))
@@ -94,12 +94,10 @@ namespace FargowiltasSouls
             projectile.Minion_FindTargetInRange(startAttackRange, ref attackTarget, true, (_, _) => true);
             if (attackTarget == -1)
             {
-                if ((projectile.type >= ProjectileID.Pygmy && projectile.type <= ProjectileID.Pygmy4) || (projectile.type >= ProjectileID.VenomSpider && projectile.type <= ProjectileID.DangerousSpider))
-                    projectile.decidesManualFallThrough = false;
                 return;
             }
-            projectile.decidesManualFallThrough = true;
             projectile.shouldFallThrough &= Main.npc[attackTarget].Top.Y > projectile.Bottom.Y;
+            projectile.netUpdate = true;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils_Souls

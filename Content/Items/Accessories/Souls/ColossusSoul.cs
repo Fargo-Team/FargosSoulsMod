@@ -26,8 +26,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.defense = 10;
         }
-        public static readonly Color ItemColor = new(252, 59, 0);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

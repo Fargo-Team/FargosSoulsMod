@@ -15,6 +15,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.Bestiary;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -68,6 +69,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 BuffID.Chilled,
                 BuffID.Suffocation,
             ]);
+        }
+
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
+            {
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
+                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Type}"),
+            });
+            base.SetBestiary(database, bestiaryEntry);
         }
         public override void SetDefaults()
         {
@@ -254,6 +265,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
                     if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)
                     {
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            Main.BestiaryTracker.Kills.RegisterKill(NPC);
+                        }
                         NPC.active = false;
                         return;
                     }

@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 20;
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             //Item.UseSound = SoundID.Item33;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<RailgunBlast>();

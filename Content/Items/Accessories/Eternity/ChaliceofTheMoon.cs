@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -34,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.height = 20;
             Item.accessory = true;
             //Item.defense = 10;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 8);
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noUseGraphic = true;

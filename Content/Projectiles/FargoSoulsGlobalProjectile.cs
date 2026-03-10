@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public bool ItemSource = false;
         // private int numSplits = 1;
         public float TungstenScale = 1;
-        public bool TikiTagged;
+        public int TikiTagged;
         public int TikiTimer;
         public int spookyCD;
         public bool FrostFreeze;
@@ -379,12 +379,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     {// reuse this with the intention to make shots from held projectiles work with Huntress, or make minion shots count as ItemSource
                         ItemSource = true;
                     }
-
-                    if (sourceProj.FargoSouls().TikiTagged)
+                    ref int sourceTiki = ref sourceProj.FargoSouls().TikiTagged;
+                    if (sourceTiki != 0)
                     {// projs shot by tiki-buffed projs will also inherit the tiki buff
-                        TikiTagged = true;
+                        TikiTagged = sourceTiki;
                         TikiTimer += 180;
-                        sourceProj.FargoSouls().TikiTagged = false;
+                        sourceTiki = 0;
                     }
                     if (sourceProj.FargoSouls().ApprenticeSupportProjectile)
                     { // inherit Apprentice Support tag if source is also a Support projectile
@@ -1266,10 +1266,10 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.Flamelash:
                 case ProjectileID.MagicMissile:
                 case ProjectileID.RainbowRodBullet:
-                    if (projectile.ai[0] != -1 && projectile.ai[1] != -1 && counter > 900 && Main.player[projectile.owner].ownedProjectileCounts[projectile.type] > 1)
+                    if (projectile.ai[0] != -1 && projectile.ai[1] != -1 && counter > 900 && player.ownedProjectileCounts[projectile.type] > 1)
                     {
                         projectile.Kill();
-                        Main.player[projectile.owner].ownedProjectileCounts[projectile.type] -= 1;
+                        player.ownedProjectileCounts[projectile.type] -= 1;
                     }
                     break;
 
@@ -1298,7 +1298,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
                 && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
             {
-                FlaskLikeVisuals(Main.player[projectile.owner], projectile.position, projectile.width, projectile.height, projectile.velocity);
+                FlaskLikeVisuals(player, projectile.position, projectile.width, projectile.height, projectile.velocity);
             }
 
             if (ChilledProj)
@@ -1316,15 +1316,20 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.localAI[1] = 655; //quick catch. not 660 and up, may break things
             }
 
-            if (ProjectileID.Sets.IsAWhip[projectile.type] && projectile.owner == Main.myPlayer
-                && Main.player[projectile.owner].HasEffect<TikiEffect>())
+            if (ProjectileID.Sets.IsAWhip[projectile.type]
+                && projectile.owner.IsWithinBounds(Main.maxPlayers)
+                && player.HasEffect<TikiEffect>())
             {
-                foreach (Projectile p in Main.projectile.Where(p => p.active && (p.friendly || FargoSoulsUtil.IsSummonDamage(p, true, false))
-                    && !p.hostile && p.owner == Main.myPlayer
+                foreach (Projectile p in Main.projectile.Where(p => p.active
+                    && ((p.friendly && p.owner == player.whoAmI) || FargoSoulsUtil.IsSummonDamage(p, true, false))
+                    && !p.hostile && !p.npcProj && !p.trap
+                    && p.owner.IsWithinBounds(Main.maxPlayers)
+                    && Main.player[p.owner] is Player player2
+                    && player2.active && !player2.dead && !player2.ghost
                     && !ProjectileID.Sets.IsAWhip[p.type]
                     && projectile.Colliding(projectile.Hitbox, p.Hitbox)))
                 {
-                    if (!p.FargoSouls().TikiTagged)
+                    if (p.FargoSouls().TikiTagged == 0 && projectile.owner == Main.myPlayer)
                     {
                         SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
                         for (int i = 0; i < 8; i++)
@@ -1341,7 +1346,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             }
                         }
                     }
-                    p.FargoSouls().TikiTagged = true;
+                    p.FargoSouls().TikiTagged = player.ForceEffect<TikiEffect>() ? 2 : 1;
                     p.FargoSouls().TikiTimer = 180;
                 }
             }
@@ -1570,10 +1575,10 @@ namespace FargowiltasSouls.Content.Projectiles
             //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
                 //modifiers.SourceDamage *= 0.75f;
 
-            if (TikiTagged)
+            if (TikiTagged != 0)
             {
-                modifiers.FinalDamage *= modPlayer.ForceEffect<TikiEnchant>() ? 1.25f : 1.15f;
-                TikiTagged = false;
+                modifiers.FinalDamage *= TikiTagged == 2 ? 1.25f : 1.15f;
+                TikiTagged = 0;
             }
 
             if (projectile.type == ProjectileID.MythrilHalberd)

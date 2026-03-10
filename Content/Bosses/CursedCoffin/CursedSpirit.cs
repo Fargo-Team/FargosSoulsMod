@@ -283,7 +283,18 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 {
                     BittenPlayer = -1;
                     BiteTimer = -90; //cooldown
+
+                    // Play sound effect and release bandage gores
                     SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, victim.Center);
+                    if (!Main.dedServ)
+                    {
+                        for (int i = 1; i <= 3; i++)
+                        {
+                            Vector2 pos = victim.position + new Vector2(Main.rand.NextFloat(victim.width), Main.rand.NextFloat(victim.height));
+                            if (!Main.dedServ)
+                                Gore.NewGore(NPC.GetSource_FromThis(), pos, victim.velocity, ModContent.Find<ModGore>(Mod.Name, $"BandageGore{i}").Type, 1);
+                        }
+                    }
 
                     // dash away otherwise it's bullshit
                     NPC.velocity = -NPC.SafeDirectionTo(victim.Center) * 12;

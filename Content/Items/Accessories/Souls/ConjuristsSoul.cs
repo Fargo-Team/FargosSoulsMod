@@ -12,8 +12,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     
     public class ConjuristsSoul : BaseSoul
     {
-        public static readonly Color ItemColor = new(0, 255, 255);
-        protected override Color? nameColor => ItemColor;
 
         public override void SetStaticDefaults()
         {

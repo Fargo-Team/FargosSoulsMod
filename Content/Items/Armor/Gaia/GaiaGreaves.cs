@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Yellow;
+            Item.rare = ItemRarityID.Red;
             Item.value = Item.sellPrice(0, 5);
             Item.defense = 15;
         }

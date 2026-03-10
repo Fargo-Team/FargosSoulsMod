@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
                 Player.AddBuff(ModContent.BuffType<GoldenStasisBuff>(), duration);
-                //Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
+                Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
 
                 goldHP = Player.statLife;
 

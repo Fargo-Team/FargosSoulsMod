@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -85,8 +86,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.controlUseTile = false;
             player.controlThrow = false;
             player.controlMount = false;
+            player.gravDir = 1;
+            player.pulley = false;
+            if (player.grapCount > 0)
+                player.RemoveAllGrapplingHooks();
+
             player.maxFallSpeed *= 1.5f;
             player.slowFall = false;
+            player.SetCooldown<PlatformFallthroughEffect>(8);
             player.aggro -= 800;
 
             Lighting.AddLight(player.Center + player.velocity, TorchID.Yellow);

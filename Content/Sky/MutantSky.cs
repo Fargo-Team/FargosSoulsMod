@@ -163,6 +163,8 @@ namespace FargowiltasSouls.Content.Sky
         private Color ColorToUse(ref float opacity)
         {
             Color color = FargoSoulsUtil.AprilFools ? Color.OrangeRed : new(50, 255, 200);
+            if (Main.LocalPlayer.Patreon().Lumina)
+                color = Color.Lerp(Color.Purple, Color.White, 0.7f);
             opacity = intensity * 1f;
 
             if (specialColorLerp > 0 && specialColor != null)

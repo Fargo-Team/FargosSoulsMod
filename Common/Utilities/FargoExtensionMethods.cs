@@ -142,6 +142,8 @@ namespace FargowiltasSouls //lets everything access it without using
             => projectile.GetGlobalProjectile<EModeGlobalProjectile>();
         public static FargoSoulsPlayer FargoSouls(this Player player)
             => player.GetModPlayer<FargoSoulsPlayer>();
+        public static PatreonPlayer Patreon(this Player player)
+            => player.GetModPlayer<PatreonPlayer>();
         public static EModePlayer Eternity(this Player player)
             => player.GetModPlayer<EModePlayer>();
         public static AccessoryEffectPlayer AccessoryEffects(this Player player)

@@ -81,4 +81,4 @@
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
 // TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
 // AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
-// ImprovedGroundMinion: Improved stability on platforms when targetting an enemy
+// ImprovedGroundMinion: Improved minion targetting behaviour

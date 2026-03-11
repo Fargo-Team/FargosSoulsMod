@@ -299,6 +299,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 NoUsingItems--;
 
             SupersonicDodge = false;
+            ZephyrusBootEffects = false;
+            AeolusBootEffects = false;
 
             //            Wood = false;
 

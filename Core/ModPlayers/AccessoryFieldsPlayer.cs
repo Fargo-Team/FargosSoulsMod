@@ -200,6 +200,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ColossusSoul;
         public bool SupersonicSoul;
         public bool SupersonicDodge;
+        public bool AeolusBootEffects;
+        public bool ZephyrusBootEffects;
         public bool WorldShaperSoul;
         public bool FlightMasterySoul;
         public int FlightSoulWingFrameX;

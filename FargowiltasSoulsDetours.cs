@@ -4,6 +4,7 @@ using System.Reflection;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -16,12 +17,14 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
+using Terraria.GameContent.Drawing;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -671,16 +674,12 @@ namespace FargowiltasSouls
 
         private void HermesBootVisuals(On_Player.orig_SpawnFastRunParticles orig, Player self)
         {
+            //normally these only display when accessory visibility is on but that is lame and cringe imo
+            int num = self.gravDir == -1f ? -self.height : 0;
+            Vector2 dustPos = new(self.position.X - 4f, self.position.Y + (float)self.height + (float)num);
+
             if (self.HasEffect<RunSpeed>()) //supersonic soul
             {
-                int num = self.gravDir == -1f ? -self.height : 0;
-
-                if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
-                {
-                    SoundEngine.PlaySound(self.hermesStepSound.Style, self.position);
-                    self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
-                }
-
                 /*Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
                 e.noGravity = true;
                 e.velocity.X = e.velocity.X * 0.2f;
@@ -689,43 +688,100 @@ namespace FargowiltasSouls
                 e.color = SupersonicSoul.ItemColor;
                 e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);*/
 
-                Dust d = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y + (float)self.height + (float)num), self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
                 d.velocity.X *= 0.2f;
                 d.velocity.Y = -1f - Main.rand.NextFloat() * 0.5f;
                 d.fadeIn = 3.5f;
                 d.noGravity = true;
                 d.color = SupersonicSoul.ItemColor;
                 d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
-
-                return;
             }
-            orig(self);
+            else if (self.FargoSouls().AeolusBootEffects)
+            {
+                Vector2 positionInWorld = new Vector2(self.position.X, self.position.Y + (float)self.height - 2f) + new Vector2(self.width * Main.rand.NextFloat(), 6f * Main.rand.NextFloat());
+                Vector2 movementVector = Main.rand.NextVector2Circular(0.8f, 0.8f);
+                if (movementVector.Y > 0f)
+                    movementVector.Y *= -1f;
+
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, DustID.FireworksRGB, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, 100, Color.Lerp(Color.Plum, Color.LimeGreen, Main.rand.NextFloat() * 0.3f), 0.66f);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+                d.velocity.Y -= 0.5f;
+                d.velocity -= self.velocity * 0.5f;
+                d.position += d.velocity * 4f;
+                d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                if (Main.rand.NextBool(5))
+                    d.fadeIn = 0.8f;
+
+                if (self.miscCounter % 2 == 0)
+                {
+                    ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.ShimmerBlock, new ParticleOrchestraSettings
+                    {
+                        PositionInWorld = positionInWorld,
+                        MovementVector = movementVector
+                    }, self.whoAmI);
+                }
+            }
+            else if (self.FargoSouls().ZephyrusBootEffects)
+            {
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, ModContent.DustType<ZephyrusDust>(), (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, 50, Scale: 1.5f);
+                d.velocity *= 0.2f;
+                d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+            }
+            else 
+            { 
+                orig(self); 
+                return; 
+            }
+
+            if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
+            {
+                SoundEngine.PlaySound(self.hermesStepSound.Style, self.position);
+                self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
+            }
         }
 
         private void RocketBootVisuals(On_Player.orig_RocketBootVisuals orig, Player self)
         {
-            if (self.HasEffect<SupersonicRocketBoots>())
+            int offsetY = self.gravDir == -1f ? 4 : self.height;
+            for (int i = 0; i < 2; i++)
             {
-                int offsetY = self.gravDir == -1f ? 4 : self.height;
-                for (int i = 0; i < 2; i++)
-                {
-                    int num2 = (i == 0) ? 2 : (-2);
-                    Vector2 vector = new Vector2((float)(-num2) - self.velocity.X * 0.3f, 2f * self.gravDir - self.velocity.Y * 0.3f);
-                    Rectangle r = (i != 0) ? new Rectangle((int)self.position.X + self.width - 4, (int)self.position.Y + offsetY - 10, 8, 8) : new Rectangle((int)self.position.X - 4, (int)self.position.Y + offsetY - 10, 8, 8);
-                    if (self.direction == -1)
-                        r.X -= 4;
+                int num2 = (i == 0) ? 2 : (-2);
+                Vector2 vector = new((float)(-num2) - self.velocity.X * 0.3f, 2f * self.gravDir - self.velocity.Y * 0.3f);
+                Rectangle r = (i != 0) ? new Rectangle((int)self.position.X + self.width - 4, (int)self.position.Y + offsetY - 10, 8, 8) : new Rectangle((int)self.position.X - 4, (int)self.position.Y + offsetY - 10, 8, 8);
+                if (self.direction == -1)
+                    r.X -= 4;
 
+                if (self.HasEffect<SupersonicRocketBoots>())
+                {
                     Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, DustID.SparksMech, Scale: 3f);
                     d.color = SupersonicSoul.ItemColor;
                     d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                     d.velocity += vector;
                     d.fadeIn = 3.5f;
                 }
-
-                return;
+                else if (self.FargoSouls().AeolusBootEffects)
+                {
+                    r.Y += 2 * (int)self.gravDir;
+                    Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, DustID.FireworksRGB, 0f, 0f, 100, Color.Lerp(Color.Plum, Color.LimeGreen, Main.rand.NextFloat() * 0.3f), 0.66f);
+                    d.noGravity = true;
+                    d.velocity *= 0.25f;
+                    d.velocity -= self.velocity * 0.5f;
+                    d.velocity += vector * 0.5f;
+                    d.position += d.velocity * 4f;
+                    d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                    if (Main.rand.NextBool(5))
+                        d.fadeIn = 0.8f;
+                }
+                else if (self.FargoSouls().ZephyrusBootEffects)
+                {
+                    Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, ModContent.DustType<ZephyrusDust>(), 0f, 0f, 20, default(Color), 1.5f);
+                    d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                    d.velocity += vector;
+                    d.velocity *= 0.1f;
+                }
+                else if (i == 0) orig(self);
             }
-
-            orig(self);
         }
 
         public double IgnorePlayerImmunityCooldowns(On_Player.orig_Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float orig, Player self, PlayerDeathReason damageSource, int Damage, int hitDirection, out Player.HurtInfo info, bool pvp, bool quiet, int cooldownCounter, bool dodgeable, float armorPenetration, float scalingArmorPenetration, float knockback)

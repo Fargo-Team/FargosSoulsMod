@@ -54,6 +54,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             player.jumpBoost = true;
             player.noFallDmg = true;
+
+            player.FargoSouls().AeolusBootEffects = true; //custom rocket/hermes visuals
         }
 
         public override void AddRecipes()

@@ -344,6 +344,8 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.DangerousSpider:
                     if (PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion"))
                     {
+                        if (projectile.usesIDStaticNPCImmunity)
+                            projectile.idStaticNPCHitCooldown = 12;
                         projectile.decidesManualFallThrough = true;
                     }
                     break;

@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         public override void SetDefaults()
         {
             Item.DefaultToFood(30, 52, BuffID.NightOwl, 10800);
-            Item.rare = ItemRarityID.Orange;
+            Item.rare = ModContent.RarityType<EternityRarity>();
         }
         public override bool CanUseItem(Player player)
         {

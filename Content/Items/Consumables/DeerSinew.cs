@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -19,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.LightRed;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.maxStack = Item.CommonMaxStack;
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useAnimation = 17;

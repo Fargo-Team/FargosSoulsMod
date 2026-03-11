@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.shoot = ModContent.ProjectileType<SandstoneBoulder>();
             Item.DamageType = DamageClass.Melee;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.autoReuse = true;
             Item.noUseGraphic = true;
             Item.knockBack = 10f;

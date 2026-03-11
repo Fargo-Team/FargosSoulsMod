@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 1f;
             Item.value = Item.sellPrice(0, 2);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.UseSound = CursedCoffin.ShotSFX;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<GildedSceptreProj>();

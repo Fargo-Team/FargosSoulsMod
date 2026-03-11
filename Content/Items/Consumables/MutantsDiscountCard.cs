@@ -1,8 +1,10 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Consumables
 {
@@ -31,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         public override void SetDefaults()
         {
             Item.DefaultToFood(20, 20, BuffID.WellFed3, 60 * 60 * 8); // Yes, this is intentional.
-            Item.rare = ItemRarityID.LightRed;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 1);
         }
 

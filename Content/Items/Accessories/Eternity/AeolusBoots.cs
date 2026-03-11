@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             //terraspark
-            player.accRunSpeed = 6.75f;
+            player.accRunSpeed = 7.5f;
             player.rocketBoots = player.vanityRocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
             player.moveSpeed += 0.08f;
             player.iceSkate = true;

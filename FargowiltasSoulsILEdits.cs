@@ -105,6 +105,32 @@ namespace FargowiltasSouls
             projectile.shouldFallThrough &= Main.npc[attackTarget].Top.Y > projectile.Bottom.Y;
             projectile.netUpdate = true;
         }
+        /// <summary>
+        /// Makes minions ignore whip tagged worm segments in favor of proximity targetting.
+        /// This is important because they go on a real bad goose chase otherwise.
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="projectile"></param>
+        /// <returns></returns>
+        public static NPC? IgnoreTaggedSegment(NPC npc, Projectile projectile)
+        {
+            if (npc == null || (npc.aiStyle != NPCAIStyleID.Worm && npc.aiStyle != NPCAIStyleID.TheDestroyer) || npc.realLife == -1)
+                return npc;
+            
+            var globalProj = projectile.Eternity();
+            int SourceItemType = projectile.type switch
+            {
+                >= ProjectileID.Pygmy and <= ProjectileID.Pygmy4 => 0, // Shooters don't ignore tags
+                >= ProjectileID.VenomSpider and <= ProjectileID.DangerousSpider => ItemID.SpiderStaff,
+                >= ProjectileID.OneEyedPirate and <= ProjectileID.PirateCaptain => ItemID.PirateStaff,
+                ProjectileID.VampireFrog => ItemID.VampireFrogStaff,
+                _ => 0,
+            };
+
+            if (SourceItemType == 0 || globalProj?.PerformSafetyChecks(projectile, SourceItemType, out _, "ImprovedGroundMinion") != true)
+                return npc;
+            return null;
+        }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
     {
@@ -268,6 +294,22 @@ namespace FargowiltasSouls
             cursor.Remove();
         }
     }
+    internal sealed class Projectile_AI_026_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.AI_026 += Projectile_AI_026_IL;
+        public static void Projectile_AI_026_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(207))) // ownerMinionAttackTargetNPC2
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(207)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(IgnoreTaggedSegment);
+        }
+    }
     internal sealed class Projectile_AI_067_FreakingPirates_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_067_FreakingPirates += Projectile_AI_067_FreakingPirates_IL;
@@ -383,6 +425,22 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_0); // Get Projectile instance
             cursor.EmitDelegate(ProjectileIsNotFromArrowRain); // Check whether the arrow is spawned from Red Riding Enchantment's Arrow Rain. If so, fail Phantasm's Phantom Arrow spawn.
             cursor.EmitAnd(); // Push the two bools together
+        }
+    }
+    internal sealed class Projectile_Minion_FindTargetInRange_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.Minion_FindTargetInRange += Projectile_Minion_FindTargetInRange_IL;
+        public static void Projectile_Minion_FindTargetInRange_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc3())) // ownerMinionAttackTargetNPC
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Minion_FindTargetInRange ILEdit failure on MatchStloc3()");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(IgnoreTaggedSegment);
         }
     }
 }

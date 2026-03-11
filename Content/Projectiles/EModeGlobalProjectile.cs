@@ -936,17 +936,17 @@ namespace FargowiltasSouls.Content.Projectiles
                         ILEditUtils_Souls.GroundedMinionShouldFallThrough(projectile, 700);
                     }
                     break;
-                case ProjectileID.OneEyedPirate:
+                /*case ProjectileID.OneEyedPirate:
                 case ProjectileID.SoulscourgePirate:
                 case ProjectileID.PirateCaptain:
-                    /*if (PerformSafetyChecks(projectile, ItemID.PirateStaff, out _, "CanDamageMidair"))
+                    if (PerformSafetyChecks(projectile, ItemID.PirateStaff, out _, "ImprovedGroundMinion"))
                     {
                         if (projectile.frame >= 8 && projectile.frame <= 10)
                         {
                             projectile.friendly = true;
                         }
-                    }*/
-                    break;
+                    }
+                    break;*/
                 case ProjectileID.ZapinatorLaser:
                     if (projectile.owner.IsWithinBounds(Main.maxPlayers))
                         switch (SourceItemType)

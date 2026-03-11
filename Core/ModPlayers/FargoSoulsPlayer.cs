@@ -1685,7 +1685,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (item.type == ItemID.Mushroom && healValue < 75)
                     healValue = 50;
 
-            PatreonPlayer.Lumina_GetHealLife(Player, ref healValue);
+            PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
 
             if (Player.HasEffect<HallowEffect>())
             {

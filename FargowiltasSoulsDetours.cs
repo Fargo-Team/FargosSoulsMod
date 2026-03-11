@@ -728,10 +728,10 @@ namespace FargowiltasSouls
                 d.velocity *= 0.2f;
                 d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
             }
-            else 
-            { 
-                orig(self); 
-                return; 
+            else
+            {
+                orig(self);
+                return;
             }
 
             if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
@@ -913,7 +913,7 @@ namespace FargowiltasSouls
             int value = orig(self, sentryRadius, angleRatioMax, sentryPosition, canChangeDirection);
             if (!EmodeItemBalance.HasEmodeChange(Main.player[self.owner], self.FargoSouls().SourceItemType).Contains("FlameburstSentry"))
             {
-                
+
             }
             else
             {

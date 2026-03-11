@@ -664,7 +664,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void UpdateLifeRegen(NPC npc, ref int damage)
         {
-            Player player = Main.player[Main.myPlayer];
+            Player player = Main.LocalPlayer;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             if (Rotting)

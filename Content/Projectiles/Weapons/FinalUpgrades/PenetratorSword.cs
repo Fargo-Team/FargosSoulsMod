@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 if (!runkeymode.HasValue)
                 {
                     Player projOwner = Main.player[Projectile.owner];
-                    runkeymode = projOwner != null && projOwner.active && projOwner.name.ToLower() == "RunkeyMonkeyy";
+                    runkeymode = projOwner != null && projOwner.active && projOwner.name.ToLower() == "runkeymonkeyy";
                 }
                 return runkeymode.Value;
             }

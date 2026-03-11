@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Souls;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
@@ -9,43 +10,46 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
-    public class TerraLightning : LightningArc
+    public class TerraLightning : CopperLightning
     {
-        public override string Texture => "Terraria/Images/Projectile_466";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ThunderSpearShot);
 
         public override void SetDefaults()
         {
             base.SetDefaults();
             Projectile.DamageType = DamageClass.Generic;
-            Projectile.tileCollide = true;
-            Projectile.friendly = true;
-            Projectile.hostile = false;
-            Projectile.penetrate = 1;
-            Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = -1;
+            Projectile.scale = 2;
+        }
+
+        public override bool PreAI()
+        {
+            return base.PreAI();
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Electrified, 60 * 5);
-            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<LeadEffect>())
-                target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 60 * 5);
-        }
-        public override void OnKill(int timeLeft)
-        {
-            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<ObsidianEffect>())
+            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles)) 
             {
-                SoundEngine.PlaySound(SoundID.Item62);
-                if (FargoSoulsUtil.HostCheck)
+                if (Main.player[Projectile.owner].HasEffect<LeadEffect>())
+                    target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 60 * 5);
+
+                if (Main.player[Projectile.owner].HasEffect<ObsidianEffect>())
                 {
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero,
-                    ModContent.ProjectileType<ObsidianExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    SoundEngine.PlaySound(SoundID.Item89 with { Pitch = Math.Abs(8 - Projectile.ai[2]) / 8 });
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero,
+                        ModContent.ProjectileType<ObsidianExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    }
                 }
             }
+
+            base.OnHitNPC(target, hit, damageDone);
         }
-        public override bool OnTileCollide(Vector2 oldVelocity)
+
+        public override void OnKill(int timeLeft)
         {
-            return true;
+            base.OnKill(timeLeft);
         }
     }
 }

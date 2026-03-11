@@ -947,7 +947,7 @@ TerraForce: {
 	DisplayName: Force of Terra
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] Critical strikes sometimes fire a lightning bolt that explodes on hit and inflicts a stronger Lead Poisoning
+		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] Critical strikes sometimes shock enemies with explosive chain lightning that inflicts a stronger Lead Poisoning
 		[i:FargowiltasSouls/TinEnchant] Successful parries instantly increase critical strike chance by 25%, resetting when you take damage
 		[i:FargowiltasSouls/LeadEnchant] You take 60% less damage over time from debuffs
 		[i:FargowiltasSouls/TungstenEnchant] Increases melee weapon size by 50% and whip range by 20%

@@ -146,6 +146,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.healLife > 0 && item.potion && player.HasBuff(BuffID.PotionSickness))
             {
+                PatreonPlayer.Lumina_ConsumePotion(player);
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
                     if (item.type == ItemID.Mushroom)
@@ -168,6 +169,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
+                
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }

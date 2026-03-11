@@ -131,6 +131,26 @@ namespace FargowiltasSouls
                 return npc;
             return null;
         }
+        public static float BuffSpiderJumpLenienceX(float lenience, Projectile projectile)
+        {
+            if (projectile.type < ProjectileID.VenomSpider || projectile.type > ProjectileID.DangerousSpider)
+                return lenience;
+            var globalProj = projectile.Eternity();
+            if (globalProj?.PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion") != true)
+                return lenience;
+            lenience *= 4f;
+            return lenience;
+        }
+        public static float BuffSpiderJumpLenienceY(float lenience, Projectile projectile)
+        {
+            if (lenience < 380f || projectile.type < ProjectileID.VenomSpider || projectile.type > ProjectileID.DangerousSpider)
+                return lenience;
+            var globalProj = projectile.Eternity();
+            if (globalProj?.PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion") != true)
+                return lenience;
+            lenience = 379f;
+            return lenience;
+        }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
     {
@@ -308,6 +328,55 @@ namespace FargowiltasSouls
             }
             cursor.Emit(OpCodes.Ldarg_0);
             cursor.EmitDelegate(IgnoreTaggedSegment);
+
+            #region Buff Spider Jump Lenience
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc(227)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(227)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldloc_S, (byte)227);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceY);
+            cursor.Emit(OpCodes.Stloc_S, (byte)227);
+            if (!cursor.TryGotoPrev(MoveType.Before, i => i.MatchLdcR4(0f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(0f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchLdcR4(50f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(50f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceX);
+            if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchLdcR4(-50f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(-50f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceX);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(282)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(282)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            if (!cursor.TryGotoPrev(MoveType.Before, i => i.MatchSub()))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchSub()");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceY);
+            #endregion
         }
     }
     internal sealed class Projectile_AI_067_FreakingPirates_ILEdit : ModSystem

@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Patreon
     public class PatreonGlobalNPC : GlobalNPC
     {
         public bool FirstFrame;
+        public override bool InstancePerEntity => true;
         public override void ModifyShop(NPCShop shop)
         {
             if (shop.NpcType == NPCID.Steampunker)

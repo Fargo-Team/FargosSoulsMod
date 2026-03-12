@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             fargoPlayer.DevianttHeartItem = Item;
             fargoPlayer.BurningDesire = true;
-            player.AddEffect<DevianttHearts>(Item);
+            //player.AddEffect<DevianttHearts>(Item);
 
             player.AddEffect<MasoGrazeRing>(Item);
             if (fargoPlayer.Graze && player.whoAmI == Main.myPlayer && player.HasEffect<MasoGrazeRing>() && player.ownedProjectileCounts[ModContent.ProjectileType<GrazeRing>()] < 1)

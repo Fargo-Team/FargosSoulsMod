@@ -364,10 +364,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (AnabasisCellItem != null)
                 AbomWandUpdate();
 
-            if (DevianttHeartItem != null)
+            /*if (DevianttHeartItem != null)
             {
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
-            }
+            }*/
 
             if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());

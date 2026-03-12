@@ -1394,7 +1394,6 @@ MutantEye: {
 		'''
 		Grants immunity to Mutant Fang
 		25% increased graze bonus damage cap
-		Upgrades Sparkling Adoration hearts to love rays
 		Increases damage gained per graze
 		Increases Spectral Abominationn respawn rate and damage
 		Graze Bomb unleashes a wave of spheres and destroy most hostile projectiles
@@ -1643,7 +1642,6 @@ SparklingAdoration: {
 		Creates a graze ring around you
 		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .01x, up to 1.25x
 		Bonus decreases over time and is fully lost on hit
-		Your attacks periodically summon life-draining hearts
 		'With all of your emotion!'
 		'''
 }
@@ -4019,7 +4017,6 @@ BurningDesire: {
 		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .02x, up to 1.3x
 		Grazing also grants Styx Energy when Anabasis Cell or Styx Armor is equipped
 		Bonus decreases over time and is fully lost on hit
-		Your attacks periodically summon life-draining hearts
 		'''
 }
 

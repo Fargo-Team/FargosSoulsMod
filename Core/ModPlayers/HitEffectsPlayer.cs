@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 TitaniumEffect.TitaniumShards(this, Player);
             }
 
-            if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
+            /*if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
                 && (projectile == null || (projectile.type != ModContent.ProjectileType<FriendRay>() && projectile.type != ModContent.ProjectileType<FriendHeart>())))
             {
                 Player.SetCooldown<DevianttHearts>(600);
@@ -270,7 +270,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         FargoSoulsUtil.HeartDust(spawnPos, speed.ToRotation());
                     }
                 }
-            }
+            }*/
 
             if (GodEaterImbue)
             {

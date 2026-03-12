@@ -271,7 +271,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item ChaliceofTheMoonItem;
         public bool TrueEyes;
         public bool HeartofTheMaster;
-        public bool CirnoGraze;        
         public bool MiniSaucer;        
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;

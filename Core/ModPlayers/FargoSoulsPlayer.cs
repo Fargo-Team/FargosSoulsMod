@@ -457,7 +457,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             NymphsPerfume = false;
             RainbowSlime = false;
             SkeletronArms = false;
-            CirnoGraze = false;
             MiniSaucer = false;
             SupremeDeathbringerFairy = false;
             GodEaterImbue = false;

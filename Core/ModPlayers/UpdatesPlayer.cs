@@ -237,7 +237,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 BossAliveLastFrame = false;
             if (Graze && NekomiSet)
             {
-                GrazeRadius *= DeviGraze || CirnoGraze ? 1.5f : 0.75f;
+                GrazeRadius *= DeviGraze ? 1.5f : 0.75f;
             }
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
@@ -836,8 +836,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Graze) //decrease graze bonus over time
             {
-                if (Player.IncrementCooldownTowards<MasoGraze>(1, 60))
+                if (!Player.IncrementCooldownTowards<MasoGraze>(1, 60))
                 {
+                    Player.SetCooldown<MasoGraze>(0);
                     if (DeviGrazeBonus > 0f)
                         DeviGrazeBonus -= 0.01;
                 }

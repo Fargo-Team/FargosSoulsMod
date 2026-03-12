@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
 
             if (fargoPlayer.BurningDesire)
             {
-                Projectile.Opacity = 1;
+                Projectile.Opacity = 0.8f;
                 color = Color.Lerp(Color.HotPink, Color.Orange, (Main.mouseTextColor - 190) / 65f);
             }
             else if (fargoPlayer.DeviGraze)

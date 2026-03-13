@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.projFrames[Type] = Main.projFrames[ProjectileID.ThunderSpearShot];
         }
 
-        public bool playedsound = false;
+        public bool Terra;
         public int spawnedDamage;
 
         public override void SetDefaults()
@@ -39,10 +39,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void AI()
         {
-            if (Projectile.frameCounter++ >= 3)
+            if (Projectile.IsFinalExtraUpdate())
             {
-                Projectile.frameCounter = 0;
-                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+                if (Projectile.frameCounter++ >= 3)
+                {
+                    Projectile.frameCounter = 0;
+                    Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+                }
             }
 
             Projectile.rotation = Projectile.velocity.ToRotation();
@@ -55,15 +58,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.ai[1] = Main.rand.Next(100);
             }
 
-            if (!playedsound)
-            {
-                SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap with { MaxInstances = 5}, Projectile.Center);
-                playedsound = true;
-            }
-
             if (Main.rand.NextBool(2))
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, Alpha: 150, Scale: 0.8f);
+                int type = Terra ? Main.rand.NextFromList(DustID.WitherLightning, DustID.Firework_Yellow, DustID.Firework_Pink, DustID.Lead) : DustID.Electric;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, type, Alpha: 150, Scale: 0.8f);
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;
@@ -76,12 +74,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (Projectile.damage > spawnedDamage / 5)
                 Projectile.damage = (int)Math.Min(Projectile.damage - 1, Projectile.damage * 0.8);
 
-            if (Projectile.type == ModContent.ProjectileType<CopperLightning>())
+            if (!Terra)
                 target.AddBuff(BuffID.Electrified, 120);
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < (Terra ? 12 : 4); i++)
             {
-                Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5), DustID.Electric, Alpha: 150, Scale: Main.rand.NextFloat(0.75f, 1.25f));
+                int type = Terra ? Main.rand.NextFromList(DustID.WitherLightning, DustID.Firework_Yellow, DustID.Firework_Pink) : DustID.Electric;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, type, Alpha: 150, Scale: Main.rand.NextFloat(0.75f, 1.25f));
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;
@@ -135,9 +134,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 if (closestNPC != null)
                 {
-                    Projectile.velocity = Projectile.SafeDirectionTo(closestNPC.Center) * 20f;
+                    Projectile.velocity = Projectile.SafeDirectionTo(closestNPC.Center) * (Terra ? 40f : 20f);
                     Projectile.ai[2] -= 1;
-                    playedsound = false;
+                    SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap with { MaxInstances = 5 }, Projectile.Center);
                 }
             }
 
@@ -153,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             int length = ProjectileID.Sets.TrailCacheLength[Type];
             for (int i = 0; i < length; i++)
             {
-                int oldFrameY = Math.Abs(Projectile.frame + (Projectile.frameCounter - i) % 4) * sizeY;
+                int oldFrameY = Math.Abs(Projectile.frame + (Projectile.frameCounter - i) % Main.projFrames[Type]) * sizeY;
                 Rectangle oldRect = new(0, oldFrameY, texture.Width, sizeY);
 
                 Color oldColor = Color.White * Projectile.Opacity * 0.75f;
@@ -165,7 +164,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             int frameY = Projectile.frame * sizeY;
             Rectangle rect = new(0, frameY, texture.Width, sizeY);
-            Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, rect, Projectile.GetAlpha(lightColor), Projectile.rotation, rect.Size() / 2, Projectile.scale, spriteEffects, 0);
+            Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, rect, Projectile.GetAlpha(Color.White), Projectile.rotation, rect.Size() / 2, Projectile.scale, spriteEffects, 0);
 
             return false;
         }

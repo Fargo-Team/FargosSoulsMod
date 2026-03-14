@@ -1407,6 +1407,7 @@ RunicCandle: {
 	Tooltip:
 		'''
 		Works from inventory or vanity slots
+		<right> to disable
 		Grants immunity to Suffocation
 		Automatically use mana potions when needed
 		Increases mana regeneration

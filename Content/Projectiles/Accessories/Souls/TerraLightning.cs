@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -12,18 +13,20 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class TerraLightning : CopperLightning
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ThunderSpearShot);
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            Main.projFrames[Type] = 8; //one intentionally empty frame
+        }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
+            Projectile.width = Projectile.height = 40;
             Projectile.DamageType = DamageClass.Generic;
-            Projectile.scale = 2;
-        }
-
-        public override bool PreAI()
-        {
-            return base.PreAI();
+            Terra = true;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -45,11 +48,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             base.OnHitNPC(target, hit, damageDone);
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            base.OnKill(timeLeft);
         }
     }
 }

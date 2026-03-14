@@ -56,13 +56,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
         public override void PostUpdateEquips(Player player)
         {
-            if (player.HasBuff(BuffID.PotionSickness))
+            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
                 return;
             player.moveSpeed += player.ForceEffect<CrimsonEffect>() ? 0.4f : 0.25f;
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (player.HasBuff(BuffID.PotionSickness))
+            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
                 return;
 
             bool wiz = player.ForceEffect<CrimsonEffect>();

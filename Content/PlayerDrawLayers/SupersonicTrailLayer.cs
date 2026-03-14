@@ -37,8 +37,11 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 {
                     var value = drawInfo.DrawDataCache[j];
                     value.position = drawInfo.DrawDataCache[j].position - drawPlayer.GetAdvancedShadow(i).Position + drawPlayer.GetAdvancedShadow(i + skip).Position;
-                    value.ignorePlayerRotation = true;
-                    value.rotation = drawPlayer.GetAdvancedShadow(i).Rotation;
+                    if (value.rotation == drawPlayer.fullRotation)
+                    {
+                        value.ignorePlayerRotation = true;
+                        value.rotation = drawPlayer.GetAdvancedShadow(i).Rotation;
+                    }
                     value.shader = 108; //dye id for color only dye
                     value.color = c;
                     shadows.Add(value);

@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 for (int i = 0; i < 3; i++)
                 {
                     int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Main.rand.NextVector2Circular(12f, 12f), ModContent.ProjectileType<PufferSpray>(), (int)(Projectile.damage * 0.15), Projectile.knockBack, Projectile.owner);
-                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Bone, Scale: 2f);
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Bone, Alpha: 100, Scale: 2f);
                     d.noGravity = true;
                     d.velocity *= 5;
                 }

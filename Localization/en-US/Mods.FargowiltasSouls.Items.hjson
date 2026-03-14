@@ -3196,6 +3196,7 @@ MissDrakovisFishingPole: {
 		'''
 		<right> to cycle through options of attack
 		Every damage type has one
+		Hold Up and <right> to toggle the fishing rod
 		'''
 }
 

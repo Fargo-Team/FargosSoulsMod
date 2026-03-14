@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffect<PearlwoodEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            player.SetCooldown<PearlwoodManaEffect>(60 * 3);
+            player.SetCooldown<PearlwoodEffect>(60 * 3);
 
             if (player.HasEffect<PearlwoodStarEffect>())
             {

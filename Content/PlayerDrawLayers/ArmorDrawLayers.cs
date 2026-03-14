@@ -120,6 +120,9 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (player.body != EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
                 return false;
 
+            if (player.head != EquipLoader.GetEquipSlot(Mod, "EridanusHat", EquipType.Head))
+                return false;
+
             return true;
         }
 

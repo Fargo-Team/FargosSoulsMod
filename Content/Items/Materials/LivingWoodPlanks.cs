@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
-    public class LivingWoodPlanks : SoulsItem
+    public class LivingWoodPlanks : ModItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
         public override void SetStaticDefaults()
@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 0, 0);
+            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.LivingWoodPlanksTile>());
         }
     }
 }

@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 14));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 16));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             Item.ResearchUnlockCount = 1;

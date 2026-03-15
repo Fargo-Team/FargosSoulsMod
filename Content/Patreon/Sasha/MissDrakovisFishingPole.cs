@@ -96,12 +96,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                         damage *= 0.3f;
                     }
                     break;
-
-                case -1:
-                    {
-                        damage *= 0f;
-                    }
-                    break;
             }
             // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
         }
@@ -207,6 +201,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 //melee
                 case 0:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Melee;
                     Item.shoot = ModContent.ProjectileType<PufferRang>();
                     Item.useAmmo = AmmoID.None;
@@ -225,6 +220,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //range
                 case 1:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Ranged;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.Bullet;
@@ -242,6 +238,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //magic
                 case 2:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Magic;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.None;
@@ -259,6 +256,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //minion
                 case 3:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Summon;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
                     Item.useAmmo = AmmoID.None;
@@ -276,6 +274,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //fishing pole
                 case -1:
+                    Item.damage = 0;
                     Item.DamageType = DamageClass.Default;
                     Item.shoot = ModContent.ProjectileType<SpikyLure>();
                     Item.useAmmo = AmmoID.None;

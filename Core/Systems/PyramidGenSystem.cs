@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.GameContent.Biomes;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
@@ -328,7 +329,7 @@ namespace FargowiltasSouls.Core.Systems
             // Generate Cursed Coffin arena right after Pyramid pass
             tasks.Insert(pyramidIndex + 1, new PassLegacy("CursedCoffinArena", (progress, config) =>
             {
-                progress.Message = "Burying a sarcophagus";
+                progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.Message.WorldGen.Pyramid");
                 ShouldWaitForPasses = false;
                 if (PyramidLocation == Point.Zero)
                 {

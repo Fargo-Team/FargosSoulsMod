@@ -112,7 +112,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             BionomicCluster.PassiveEffect(player, Item);
             LithosphericCluster.PassiveEffect(player, Item);
-            AshWoodEnchant.PassiveEffect(player);
 
             player.AddEffect<AmmoCycleEffect>(Item);
 

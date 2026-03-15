@@ -1,6 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -14,12 +13,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     public class ObsidianEnchant : BaseEnchant
     {
         internal const int LavaWetTime = 60 * 15;
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-        }
-
         public override Color nameColor => new(69, 62, 115);
 
         public override void SetDefaults()
@@ -30,10 +23,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.value = 50000;
         }
 
-        public override void UpdateInventory(Player player)
-        {
-            AshWoodEnchant.PassiveEffect(player);
-        }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             AddEffects(player, Item);
@@ -44,6 +33,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.AddEffect<AshWoodEffect>(item);
             //player.AddEffect<AshWoodFireballs>(item);
             player.AddEffect<ObsidianEffect>(item);
+            player.AddEffect<ObsidianProcEffect>(item);
 
             player.lavaImmune = true;
             player.fireWalk = true;
@@ -56,15 +46,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.ignoreWater = true;
                 player.accFlipper = true;
 
-                player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), LavaWetTime);
+                if (player.HasEffectEnchant<ObsidianEffect>())
+                    player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), LavaWetTime);
             }
 
             player.IncrementCooldownTowards<ObsidianEffect>(-1, 0);
-
-            if (modPlayer.ForceEffect<ObsidianEnchant>() || AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet)
-            {
-                player.AddEffect<ObsidianProcEffect>(item);
-            }
         }
         public override void AddRecipes()
         {
@@ -108,12 +94,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             if (!HasEffectEnchant(player))
                 return;
+
+            if (!(modPlayer.ForceEffect<ObsidianEnchant>() || AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet))
+                return;
+
             if (player.GetCooldown<ObsidianEffect>() == 0)
             {
                 float explosionDamage = baseDamage;
-                FargoSoulsPlayer modPlayer = player.FargoSouls();
                 bool force = player.ForceEffect<ObsidianProcEffect>();
                 float softcapMult = force ? 2.5f : 1f;
 

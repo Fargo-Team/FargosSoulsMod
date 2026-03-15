@@ -30,15 +30,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.Blue;
             Item.value = 10000;
         }
-        public static void PassiveEffect(Player player)
-        {
-            //player.FargoSouls().fireNoDamage = true;
-        }
-        public override void UpdateInventory(Player player) => PassiveEffect(player);
-        public override void UpdateVanity(Player player) => PassiveEffect(player);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            PassiveEffect(player);
             player.AddEffect<AshWoodEffect>(Item);
             player.AddEffect<AshWoodFireballs>(Item);
             player.lavaMax += 60 * 3;
@@ -83,7 +77,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void PostUpdateEquips(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             //player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
             player.ashWoodBonus = true;
         }

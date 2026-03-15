@@ -96,6 +96,12 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                         damage *= 0.3f;
                     }
                     break;
+
+                case -1:
+                    {
+                        damage *= 0f;
+                    }
+                    break;
             }
             // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
         }
@@ -204,7 +210,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.DamageType = DamageClass.Melee;
                     Item.shoot = ModContent.ProjectileType<PufferRang>();
                     Item.useAmmo = AmmoID.None;
-                    Item.damage = 400;
                     Item.mana = 0;
                     Item.fishingPole = 0;
                     Item.buffType = 0;
@@ -223,7 +228,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.DamageType = DamageClass.Ranged;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.Bullet;
-                    Item.damage = 400;
                     Item.mana = 0;
                     Item.fishingPole = 0;
                     Item.buffType = 0;
@@ -241,7 +245,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.DamageType = DamageClass.Magic;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.None;
-                    Item.damage = 400;
                     Item.mana = 45;
                     Item.fishingPole = 0;
                     Item.buffType = 0;
@@ -259,7 +262,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.DamageType = DamageClass.Summon;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
                     Item.useAmmo = AmmoID.None;
-                    Item.damage = 400;
                     Item.mana = 0;
                     Item.fishingPole = 0;
                     Item.buffType = ModContent.BuffType<FishMinionBuff>();
@@ -277,7 +279,6 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.DamageType = DamageClass.Default;
                     Item.shoot = ModContent.ProjectileType<SpikyLure>();
                     Item.useAmmo = AmmoID.None;
-                    Item.damage = 0;
                     Item.mana = 0;
                     Item.buffType = 0;
                     Item.fishingPole = 100;

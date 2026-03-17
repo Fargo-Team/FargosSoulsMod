@@ -544,7 +544,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			}
 			else if (Timer == TelegraphTime)
 			{
-				SoundEngine.PlaySound(BigShotSFX, maskCenter);
+				SoundEngine.PlaySound(SoundID.Item151, maskCenter);
 				int shots = Main.expertMode ? WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 11 : 9 : 7 : 5;
 				if (FargoSoulsUtil.HostCheck)
 				{

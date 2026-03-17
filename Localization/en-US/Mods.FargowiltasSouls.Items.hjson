@@ -745,7 +745,7 @@ TurtleEnchant: {
 		'''
 		Grants immunity to knockback
 		Taking enough damage grants the Shell Smash buff
-		Damage that is blocked, defended, dodged or absorbed also counts towards Smell Smash
+		Damage that is blocked, defended, dodged or absorbed also counts towards Shell Smash
 		Shell Smash increases attack speed by 20% and greatly increases movement speed and acceleration
 		When standing still you will enter a shell, reducing all damage taken by 66% and preventing debuffs on hit
 		While shelled, projectiles and contact damage are reflected for 500% damage

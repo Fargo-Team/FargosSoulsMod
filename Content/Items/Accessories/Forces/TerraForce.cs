@@ -41,12 +41,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
         public override void UpdateInventory(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
         }
         public override void UpdateVanity(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
         }
         public override void UpdateAccessory(Player player, bool hideVisual)

@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -40,9 +41,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.tileCollide = false;
                 Projectile.light = 0;
             }
+            if (!Main.rand.NextBool(4))
+                Projectile.frame = 1;
         }
         public override void AI()
-        {
+        {   
             if (Projectile.localAI[0] < 12)
             {
                 Projectile.localAI[0]++;
@@ -73,6 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width - Projectile.width) / 2;
+            float rot = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             /*
@@ -86,7 +90,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             */
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(Color.White), rot, origin2, Projectile.scale, effects, 0);
 
 
             return false;
@@ -109,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Color.Lerp(Color.Lerp(Color.MediumPurple, Color.DeepPink, 0.5f), GlowColor, 0.5f), GlowColor with { A = 100 } * 0.5f, completionRatio);
+            return Color.Lerp(Color.Lerp(Color.Lerp(Color.Purple, Color.MediumPurple, 0.5f), GlowColor, 0.5f), GlowColor with { A = 100 } * 0.5f, completionRatio);
             //return Color.Lerp(GlowColor, Color.Transparent, completionRatio) * 0.7f;
         }
 

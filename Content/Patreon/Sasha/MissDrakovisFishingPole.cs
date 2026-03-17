@@ -1,9 +1,11 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System;
+using System.IO;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -19,6 +21,13 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
         internal int ItemMode = 0;
         // The string to save this item's current mode between sessions. DO NOT MODIFY THIS IF YOU DON'T KNOW WHAT YOU'RE DOING!
         private readonly string modeString = "FargowiltasSouls_MDFP_ItemMode";
+
+        public override void SetStaticDefaults()
+        {
+            Item.staff[Type] = true;
+            ItemID.Sets.CanFishInLava[Type] = true; //why not
+        }
+
         public override void SetDefaults()
         {
             Item.damage = 400;
@@ -31,22 +40,10 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
             SetUpItem(ItemMode);
         }
+
         public override bool? PrefixChance(int pre, UnifiedRandom rand) => false;
 
-        public override Vector2? HoldoutOffset()
-        {
-            return new Vector2(-8, -8);
-        }
-
-        public override bool? CanAutoReuseItem(Player player)
-        {
-            bool? val = base.CanAutoReuseItem(player);
-            if (player.altFunctionUse == 2)
-            {
-                val = false;
-            }
-            return val;
-        }
+        public override bool? CanAutoReuseItem(Player player) => player.altFunctionUse == 2 ? false : base.CanAutoReuseItem(player);
 
         public override bool NeedsAmmo(Player player)
         {
@@ -54,16 +51,21 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             // switching.
             return player.altFunctionUse != 2 && ItemMode == 1;
         }
-        public override bool CanConsumeAmmo(Item ammo, Player player)
-        {
-            return ItemMode == 1 && Main.rand.NextBool();
-        }
+
         public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
         {
             if (player.altFunctionUse == 2 || ItemMode != 2)
             {
                 reduce = 0;
                 mult = 0;
+            }
+        }
+
+        public override void HoldStyle(Player player, Rectangle heldItemFrame)
+        {
+            if (ItemMode == -1) //fixing vanilla fishing rod position jank
+            {
+                player.itemLocation += new Vector2(-6 * player.direction, 0);
             }
         }
 
@@ -79,7 +81,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 case 1: // ranged
                     {
-                        damage *= 1.3f; // buff ranged mode for now until rework is done
+                        damage *= 0.65f;
                     }
                     break;
 
@@ -98,15 +100,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             // use this to replace the silly mults on NewProjectile damage parameters when rebalancing
         }
 
-        public override float UseSpeedMultiplier(Player player)
-        {
-            var val = base.UseSpeedMultiplier(player);
-            if (player.altFunctionUse == 2)
-            {
-                val *= 2; // Make sure it swaps fast
-            }
-            return val;
-        }
+        public override float UseSpeedMultiplier(Player player) => base.UseSpeedMultiplier(player) * (player.altFunctionUse == 2 ? 2 : 1);
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -126,52 +120,30 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 //range
                 case 1:
                     {
-                        Vector2 speed = velocity;
-
                         //int numBullets = Main.rand.NextBool() ? 5 : 4;
-                        for (int num130 = -2; num130 <= 2; num130++) //shotgun blast
+                        for (int i = -4; i <= 4; i++) //bubble shotgun
                         {
-                            float modifier = 1f - 0.75f / 2f * Math.Abs(num130);
-                            Projectile.NewProjectile(source, position, modifier * speed.RotatedBy(MathHelper.ToRadians(9) * num130), ModContent.ProjectileType<Bubble>(), damage, knockback, player.whoAmI, ai2: type);
+                            Vector2 bubbleVel = velocity / 2.5f;
+                            Vector2 vel = bubbleVel.RotatedByRandom(MathHelper.Pi / 5) * Main.rand.NextFloat(0.5f, 1);
+                            Projectile.NewProjectile(source, position, vel, ModContent.ProjectileType<Bubble>(), damage, knockback, player.whoAmI, ai2: type);
 
-
-                            Vector2 bulletSpeed = speed * Main.rand.NextFloat(0.95f, 1.05f);
-                            bulletSpeed.X += Main.rand.NextFloat(-1f, 1f);
-                            bulletSpeed.Y += Main.rand.NextFloat(-1f, 1f);
-                            for (int i = 0; i < 3; i++)
+                            for (int j = 0; j < 3; j++)
                             {
-                                Dust d = Dust.NewDustPerfect(position, DustID.ShimmerTorch, (bulletSpeed + player.velocity).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(0.5f, 1), Scale: Main.rand.NextFloat(1.5f, 3f));
+                                Vector2 dvel = bubbleVel.RotatedByRandom(MathHelper.Pi / 5) * Main.rand.NextFloat(0.5f, 1); 
+                                Dust d = Dust.NewDustPerfect(position, DustID.BubbleBurst_Pink, dvel * 2, Alpha: 100, Scale: 1.4f);
                                 d.noGravity = true;
-                                d.fadeIn = 1f;
                             }
                         }
-
-                        /*foreach (NPC npc in Main.ActiveNPCs) //shoot an extra bullet at every nearby enemy
-                        {
-                            if (npc.active && npc.CanBeChasedBy() && player.Distance(npc.Center) < 1000f)
-                            {
-                                Vector2 bulletSpeed = 2f * speed.Length() * player.SafeDirectionTo(npc.Center);
-                                Projectile.NewProjectile(source, position, bulletSpeed, type, damage / 2, knockback, player.whoAmI);
-
-                                for (int j = 0; j < 3; j++)
-                                {
-                                    Dust d = Dust.NewDustPerfect(position, DustID.ShimmerTorch, (bulletSpeed / 2 + player.velocity).RotatedByRandom(MathHelper.Pi / 10) * Main.rand.NextFloat(0.5f, 1), Scale: Main.rand.NextFloat(1.5f, 3f));
-                                    d.noGravity = true;
-                                    d.fadeIn = 1f;
-                                }
-                            }
-                        }*/
                     }
                     break;
 
                 //magic
                 case 2:
                     {
-                        Vector2 speed = velocity;
                         for (int i = -2; i <= 2; i++)
                         {
                             float modifier = 1f - 0.75f / 2f * Math.Abs(i);
-                            Projectile.NewProjectile(source, position, modifier * speed.RotatedBy(MathHelper.ToRadians(9) * i),
+                            Projectile.NewProjectile(source, position, modifier * velocity.RotatedBy(MathHelper.ToRadians(9) * i),
                                 type, damage, knockback, player.whoAmI);
                         }
                     }
@@ -187,23 +159,38 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     }
                     break;
 
-                    //throwing
-                    /*default:
-                        for (int i = 0; i < 10; i++)
-                        {
-                            Projectile.NewProjectile(source, position, 4f * new Vector2(velocity.X + Main.rand.Next(-2, 2), velocity.Y + Main.rand.Next(-2, 2)), type, damage, knockback, player.whoAmI);
-                        }
-                        break;*/
+                //fishing pole
+                case -1:
+                    return base.Shoot(player, source, position, velocity, type, damage, knockback);
             }
 
             return false;
         }
 
+        public override bool? UseItem(Player player)
+        {
+            //fix bug where turning off fishing mode while a bobber is out breaks held anim
+            if (player.altFunctionUse == 2 && ItemMode == -1 && player.ownedProjectileCounts[Item.shoot] > 0)
+            {
+                return false;
+            }
+            return base.UseItem(player);
+        }
+
         public override bool AltFunctionUse(Player player)
         {
             ref int mode = ref ItemMode;
-            mode++;
-            mode %= 4;
+
+            if (mode == -1)
+                mode = 0;
+            else
+            {
+                mode++;
+                mode %= 4;
+                if (player.controlUp && mode != -1)
+                    mode = -1;
+            }
+
             SetUpItem(mode);
             return true;
         }
@@ -214,13 +201,17 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             {
                 //melee
                 case 0:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Melee;
                     Item.shoot = ModContent.ProjectileType<PufferRang>();
                     Item.useAmmo = AmmoID.None;
                     Item.mana = 0;
+                    Item.fishingPole = 0;
                     Item.buffType = 0;
+                    Item.autoReuse = true;
 
                     Item.useStyle = ItemUseStyleID.Swing;
+                    Item.holdStyle = ItemHoldStyleID.None;
                     Item.useTime = Item.useAnimation = 15;
                     Item.UseSound = SoundID.Item1;
                     Item.knockBack = 6.9f;
@@ -229,41 +220,50 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                 //range
                 case 1:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Ranged;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.Bullet;
                     Item.mana = 0;
+                    Item.fishingPole = 0;
                     Item.buffType = 0;
+                    Item.autoReuse = true;
 
                     Item.useStyle = ItemUseStyleID.Shoot;
                     Item.useTime = Item.useAnimation = 60;
-                    Item.UseSound = SoundID.Item36;
+                    Item.UseSound = SoundID.Item85;
                     Item.knockBack = 7.45f;
-                    Item.shootSpeed = 12f;
+                    Item.shootSpeed = 30f;
                     break;
 
                 //magic
                 case 2:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Magic;
                     Item.shoot = ModContent.ProjectileType<Bubble>();
                     Item.useAmmo = AmmoID.None;
                     Item.mana = 45;
+                    Item.fishingPole = 0;
                     Item.buffType = 0;
+                    Item.autoReuse = true;
 
                     Item.useStyle = ItemUseStyleID.Shoot;
                     Item.useTime = Item.useAnimation = 25;
-                    Item.UseSound = SoundID.Item85;
+                    Item.UseSound = SoundID.Item95;
                     Item.knockBack = 3.45f;
                     Item.shootSpeed = 30f;
                     break;
 
                 //minion
                 case 3:
+                    Item.damage = 400;
                     Item.DamageType = DamageClass.Summon;
                     Item.shoot = ModContent.ProjectileType<FishMinion>();
                     Item.useAmmo = AmmoID.None;
                     Item.mana = 0;
+                    Item.fishingPole = 0;
                     Item.buffType = ModContent.BuffType<FishMinionBuff>();
+                    Item.autoReuse = true;
 
                     Item.useStyle = ItemUseStyleID.Swing;
                     Item.useTime = Item.useAnimation = 15;
@@ -272,19 +272,30 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     Item.shootSpeed = 10f;
                     break;
 
-                    //throwing
-                    /*case 4:
-                        Item.DamageType = DamageClass.Throwing;
-                        Item.shoot = ModContent.ProjectileType<SpikyLure>();
+                //fishing pole
+                case -1:
+                    Item.damage = 0;
+                    Item.DamageType = DamageClass.Default;
+                    Item.shoot = ModContent.ProjectileType<SpikyLure>();
+                    Item.useAmmo = AmmoID.None;
+                    Item.mana = 0;
+                    Item.buffType = 0;
+                    Item.fishingPole = 100;
+                    Item.autoReuse = false;
 
-                        Item.useStyle = ItemUseStyleID.Swing;
-                        Item.shootSpeed = 5f;
-                        Item.knockBack = 1f;
-                        Item.UseSound = SoundID.Item1;
-                        Item.useAnimation = 15;
-                        Item.useTime = 15;
-                        break;*/
+                    Item.useStyle = ItemUseStyleID.Swing;
+                    Item.useTime = Item.useAnimation = 8;
+                    Item.UseSound = SoundID.Item1;
+                    Item.knockBack = 0f;
+                    Item.shootSpeed = 18f;
+                    break;
             }
+        }
+
+        public override void ModifyFishingLine(Projectile bobber, ref Vector2 lineOriginOffset, ref Color lineColor)
+        {
+            lineOriginOffset = new Vector2(43, -30);
+            lineColor = new(182, 83, 181);
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -316,7 +327,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 .AddIngredient(ItemID.ObsidianSwordfish)
                 .AddIngredient(ItemID.Toxikarp)
                 .AddIngredient(ItemID.CrystalSerpent)
-                .AddIngredient(ItemID.ZephyrFish)
+                .AddIngredient(ItemID.ZephyrFish) //change to barnacle staff in 1.4.5
                 .AddIngredient(ItemID.Bone, 200)
                 .AddIngredient(ItemID.SoulofNight, 30)
                 .AddIngredient(ItemID.LunarBar, 5)

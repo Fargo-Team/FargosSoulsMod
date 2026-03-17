@@ -148,7 +148,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             //original total counts per invasion: t1 5, t2 25, t3 100
             //doubling amount allows earning enough for at least one on tier armor set per invasion + a little more
-            if (WorldSavingSystem.EternityMode && numberOfMedals > 1)
+            if (WorldSavingSystem.EternityMode)
             {
                 numberOfMedals *= 2;
             }

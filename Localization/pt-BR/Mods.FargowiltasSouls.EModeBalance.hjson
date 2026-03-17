@@ -21,7 +21,7 @@ ZenithHitRate: "Taxa de acerto consideravelmente reduzida, melhora ao derrotar: 
 VampireKnives: Reduz a taxa de roubo de vida quando acima de 33% de vida
 Zapinator: Não pode acumular multiplicadores de dano
 // CoinGun: Damage of Platinum and Gold Coins heavily reduced, damage of Silver Coins slightly reduced, and damage of Copper Coins increased
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, drops twice as many Defender Medals
 OOASet: O bônus de conjunto aumenta o dano de invocação mínimo quando você ataca usando outras classes
 MiningHelmet: Aumenta a taxa de criação do Minerador Zumbi
 MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias

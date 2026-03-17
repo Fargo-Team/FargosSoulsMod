@@ -21,7 +21,7 @@ ZenithHitRate: 造成伤害的频率大幅降低，通过击败下列Boss可提�
 VampireKnives: 生命值高于33%时削弱吸血能力
 Zapinator: 无法堆叠弹幕伤害
 CoinGun: 铂金币和金币的伤害大幅降低，银币的伤害略微降低，铜币的伤害增加
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, drops twice as many Defender Medals
 OOASet: 当你使用其他职业的武器攻击时，抵消部分召唤伤害降低惩罚
 MiningHelmet: 提高不死矿工的刷新率
 MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品

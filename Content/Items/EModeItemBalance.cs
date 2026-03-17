@@ -266,7 +266,7 @@ namespace FargowiltasSouls.Content.Items
                     }*/
                 case ItemID.DD2ElderCrystal:
                     balanceTextKeys = ["OOAWaves"];
-                    return EModeChange.ReworkNerf;
+                    return EModeChange.ReworkNeutral;
 
                 case ItemID.CrossNecklace:
                     balanceTextKeys = ["CrossNecklaceNerf"];

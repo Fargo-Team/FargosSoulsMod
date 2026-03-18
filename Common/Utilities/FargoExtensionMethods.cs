@@ -271,9 +271,9 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0))) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
         }
-        public static bool IsWeaponWithDamageClass(this Item item)
+        public static bool IsWeaponWithDamageClass(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0 && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0)) && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
         }
         /// <summary>
         /// Lower bound is 0 and inclusive, cap is exclusive

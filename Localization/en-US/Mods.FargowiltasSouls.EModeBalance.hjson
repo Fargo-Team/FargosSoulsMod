@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:Eternity Mode: ]"
-Buff: "[c/00ff00:Eternity Mode: ]"
-Neutral: "[c/ffff00:Eternity Mode: ]"
 Damage: Reduced damage by {0}%
 DamagePositive: Increased damage by {0}%
 Speed: Reduced speed by {0}%

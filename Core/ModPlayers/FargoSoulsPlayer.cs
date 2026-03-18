@@ -360,7 +360,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             //CrimsonRegen = false;
             LifeForceActive = false;
             CosmosForce = false;
-            MinionCrits = false;
             FirstStrike = false;
             ShellHide = false;
             GoldShell = false;

@@ -14,14 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class SpiderEnchant : BaseEnchant
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-        }
-
         public override Color nameColor => new(109, 78, 69);
-
 
         public override void SetDefaults()
         {
@@ -48,10 +41,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.QueenSpiderStaff)
             .AddIngredient(ItemID.SpiderStaff)
             .AddIngredient(ItemID.WebSlinger)
-            //web rope coil
-            //rainbow string
-            //fried egg
-            //.AddIngredient(ItemID.SpiderEgg);
 
                 .AddTile<EnchantedTreeSheet>()
             .Register();
@@ -73,11 +62,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
             player.IncrementCooldownTowards<SpiderEffect>(-1, 0);
-            //minion crits
-            if (player.HasEffectEnchant<SpiderEffect>())
-                modPlayer.MinionCrits = true;
+        }
+
+        public override void ModifyHitNPCBoth(Player player, NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
+        {
+            if (player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
+            {
+                // summon spiderlings
+                if (player.whoAmI == Main.myPlayer && player.GetCooldown<SpiderEffect>() <= 0)
+                {
+                    player.SetCooldown<SpiderEffect>(30);
+                    Vector2 spawnPos = Main.rand.NextVector2FromRectangle(player.Hitbox);
+                    Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
+                    Projectile.NewProjectile(player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
+                }
+            }
         }
     }
 }

@@ -578,6 +578,18 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
+            if (Main.LocalPlayer.HasEffectEnchant<SpiderEffect>() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            {
+                //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
+                //probably not the best way to do this but it works
+                if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
+                {
+                    int crit = Main.LocalPlayer.GetWeaponCrit(item);
+                    if (crit > 0)
+                        tooltip.Text = "[i:FargowiltasSouls/SpiderEnchant] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
+                }
+            }
+
             int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
             if (craftsInto > 0)
             {

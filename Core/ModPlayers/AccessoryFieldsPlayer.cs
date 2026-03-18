@@ -161,7 +161,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int DashCD;
 
         public bool SnowVisual;
-        public bool MinionCrits;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;

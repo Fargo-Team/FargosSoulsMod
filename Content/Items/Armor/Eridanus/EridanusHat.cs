@@ -135,9 +135,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
                 {
                     player.GetDamage(damageClass) += 0.70f; // 70%
 
-                    //if (damageClass == DamageClass.Summon)
-                        //fargoPlayer.MinionCrits = true;
-
                     player.GetCritChance(damageClass) += 30;
 
                     if (player.HeldItem.CountsAsClass(damageClass))

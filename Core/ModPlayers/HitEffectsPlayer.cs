@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (proj.hostile)
                 return;
 
-            if (MinionCrits && proj.DamageType.CountsAsClass(DamageClass.Summon))
+            if (Player.HasEffectEnchant<SpiderEffect>() && proj.DamageType.CountsAsClass(DamageClass.Summon))
             {
                 if (Main.rand.Next(100) < Player.ActualClassCrit(DamageClass.Summon))
                     modifiers.SetCrit();
@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
         {
             var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
-            if (MinionCrits && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
+            if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
             {
                 float crit = 0f; // spider enchant crits don't deal extra damage, but summon spiderlings
                 /*if (EridanusSet || Player.HasEffect<LifeForceEffect>())
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (target.active && target.life > 0 && !hitInfo.HideCombatText && !hitInfo.InstantKill && target.lifeMax > 1 && !target.HideStrikeDamage)
                 {
                     hitInfo.HideCombatText = true;
-                    CombatText.NewText(new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height), SuperCritColor, $"{hitInfo.Damage}!");
+                    CombatText.NewText(new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height), SuperCritColor, $"{hitInfo.Damage}!", true);
                 }
             }
 
@@ -127,17 +127,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (hitInfo.Crit)
                 {
-                    if (MinionCrits && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
-                    {
-                        // summon spiderlings
-                        if (Player.whoAmI == Main.myPlayer && Player.GetCooldown<SpiderEffect>() <= 0)
-                        {
-                            Player.SetCooldown<SpiderEffect>(30);
-                            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                            Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
-                            Projectile.NewProjectile(Player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(Player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
-                        }
-                    }
                     if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
                     {
                         float crit = Player.ActualClassCrit(damageClass) / 2;
@@ -146,8 +135,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                             DoSupercrit(ref hitInfo);
                         }
                     }
-
-
                 }
 
                 if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
@@ -156,6 +143,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (Main.rand.NextFloat(100) < crit) // "supercrit"
                     {
                         DoSupercrit(ref hitInfo);
+                        hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
                     }
                 }
 

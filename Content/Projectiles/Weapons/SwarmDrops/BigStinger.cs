@@ -27,7 +27,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.CloneDefaults(ProjectileID.HornetStinger);
             AIType = ProjectileID.Bullet;
-            Projectile.minion = false;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 240;

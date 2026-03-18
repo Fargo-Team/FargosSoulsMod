@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.TrailCacheLength[Type] = 5;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()

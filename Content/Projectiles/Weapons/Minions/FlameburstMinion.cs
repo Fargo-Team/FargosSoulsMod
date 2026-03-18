@@ -13,6 +13,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     public class FlameburstMinion : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
+
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
+        }
+
         public override void SetDefaults()
         {
             Projectile.netImportant = true;

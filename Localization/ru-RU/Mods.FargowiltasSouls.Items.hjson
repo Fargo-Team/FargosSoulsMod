@@ -1447,6 +1447,7 @@ RunicCandleInactive: {
 	Tooltip:
 		'''
 		Работает в инвентаре или слотах для украшений
+		Нажмите ПКМ, чтобы включить
 		Даёт иммунитет к дебаффу «Удушье»
 		При необходимости автоматически использует зелья маны
 		Ускоряет восстановление маны
@@ -1464,7 +1465,7 @@ NecromanticBrew: {
 	Tooltip:
 		'''
 		Даёт иммунитет к дебаффу «Перелом»
-		Призывает руки Скелетрона колотить врагов
+		Призывает руки Скелетрона бить врагов
 		«Мы с проклятьем совершили сделку и пожали руки»
 		'''
 }
@@ -1689,7 +1690,7 @@ SupremeDeathbringerFairy: {
 		'''
 		Даёт иммунитет к различным дебаффам, накладываемым врагами ранней игры (удерживайте [c/FF3399:{0}] для полного списка)
 		Значительно увеличивает скорость [i:FargowiltasSouls/AgitatingLens] рывков и [i:FargowiltasSouls/SlimyShield] падения, удерживайте вниз, чтобы падать через платформы
-		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые колотят врагов и вызывают слизневые взрывы при попадании
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые бьют врагов и покрывают их слизью
 		[i:FargowiltasSouls/Deerclawps] Во время рывка уменьшает получаемый урон на 20%, а также за вами остаётся след из кровавых шипов
 		«Не гарантирует верховенство»
 		'''
@@ -1697,7 +1698,7 @@ SupremeDeathbringerFairy: {
 		'''
 		Даёт иммунитет к дебаффам [i:FargowiltasSouls/SlimyShield] «Слизень», [i:FargowiltasSouls/AgitatingLens] «Свирепость», [i:FargowiltasSouls/QueenStinger] «Рой», [i:FargowiltasSouls/Deerclawps] «Замедление», «Заморозка» и [i:FargowiltasSouls/NecromanticBrew] «Перелом»
 		Значительно увеличивает скорость [i:FargowiltasSouls/AgitatingLens] рывков и [i:FargowiltasSouls/SlimyShield] падения, удерживайте вниз, чтобы падать через платформы
-		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые колотят врагов и вызывают слизневые взрывы при попадании
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые бьют врагов и покрывают их слизью
 		[i:FargowiltasSouls/Deerclawps] Во время рывка уменьшает получаемый урон на 20%, а также за вами остаётся след из кровавых шипов
 		«Не гарантирует верховенство»
 		'''
@@ -3531,7 +3532,7 @@ OncomingMutantItem: {
 
 Extra: {
 	StarlightTungsten: Увеличение от зачарования вольфрама менее эффективно
-	DefensePrefixMaxLife: +{0} максимальный запас здоровья
+	DefensePrefixMaxLife: +{0} к макс. запасу здоровья
 	ViolentPrefix: +{0}% скорость атаки
 	EternityItem: Вечность
 	DisabledEffects: Некоторые эффекты выключены в меню переключения эффектов

@@ -20,8 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Skeletron Hand");
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.TrailCacheLength[Type] = 5;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }
@@ -31,7 +30,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.netImportant = true;
             Projectile.width = 34;
             Projectile.height = 34;
-            Projectile.timeLeft *= 5;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.minion = true;
@@ -45,10 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
-        public override bool? CanCutTiles()
-        {
-            return false;
-        }
+        public override bool? CanCutTiles() => false;
 
         public override void AI()
         {
@@ -56,15 +51,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (player.active && !player.dead && player.FargoSouls().SkeletronArms)
                 Projectile.timeLeft = 2;
 
-            //if (Projectile.damage == 0)
-            //{
-            //    Projectile.damage = 18;
-            //    if (player.FargoSouls().SupremeDeathbringerFairy)
-            //        Projectile.damage = 24;
-            //    if (player.FargoSouls().MasochistSoul)
-            //        Projectile.damage = 48;
-            //    Projectile.damage = (int)(Projectile.damage * player.GetDamage(DamageClass.Summon));
-            //}
             float scaler = 0.5f * Projectile.scale;
 
             Vector2 restingPos = player.Center + new Vector2(140 * Projectile.ai[0], -40) * scaler;
@@ -130,23 +116,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 
             }
         }
-        /*
-        public override bool? CanHitNPC(NPC target)
-        {
-            return Projectile.ai[1] == -1 ? base.CanHitNPC(target) : false;
-        }
-        */
+
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.HitDirectionOverride = Math.Sign(target.Center.X - Main.player[Projectile.owner].Center.X);
         }
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Player player = Main.player[Projectile.owner];
             if (player.FargoSouls().SupremeDeathbringerFairy)
             {
                 target.AddBuff(BuffID.Slimed, 120);
-                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(target.Hitbox), Vector2.Zero, ModContent.ProjectileType<SlimeBloodsplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai0: target.whoAmI);
             }
         }
 
@@ -156,7 +137,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (!player.active || player.dead || !player.FargoSouls().SkeletronArms)
                 return false;
             string path = "Content/Projectiles/Accessories/SupremeDeathbringerFairy";
-            var fist = FargoAssets.GetTexture2D(path, "NecroBrewHand");
+            string hand = "NecroBrewHand" + (player.FargoSouls().SupremeDeathbringerFairy ? "_SDF" : string.Empty);
+            var fist = FargoAssets.GetTexture2D(path, hand);
             var arm = FargoAssets.GetTexture2D(path, "NecroBrewArmInner");
             var arm2 = FargoAssets.GetTexture2D(path, "NecroBrewArmOuter");
 

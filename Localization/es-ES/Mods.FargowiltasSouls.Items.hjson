@@ -653,7 +653,7 @@ SpiderEnchant: {
 		8% increased critical strike chance
 		Your summon weapons can critically strike
 		Instead of dealing extra damage, summon weapon crits spawn spiderlings, which can crit
-		Spiderling critical strikes deal extra damage and inflict Venom
+		Spiderlings ignore 10 points of enemy defense and their critical strikes inflict Acid Venom
 		'Arachnophobia is punishable by arachnid induced death'
 		''' */
 	// WizardEffect: 7% extra critical strike chance, increased spiderling damage

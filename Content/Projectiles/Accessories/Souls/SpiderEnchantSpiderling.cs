@@ -1,15 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using rail;
-using System;
-using System.IO;
-using System.Threading;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,106 +9,206 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     public class SpiderEnchantSpiderling : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.DangerousSpider);
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BabySpider);
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.DangerousSpider];
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.BabySpider];
         }
         public override void SetDefaults()
         {
-            Projectile.CloneDefaults(ProjectileID.DangerousSpider);
+            Projectile.CloneDefaults(ProjectileID.BabySpider);
             Projectile.friendly = true;
             Projectile.hostile = false;
-            Projectile.DamageType = DamageClass.Generic;
-            AIType = ProjectileID.DangerousSpider;
-            Projectile.minion = false;
-            Projectile.minionSlots = 0;
+            Projectile.DamageType = DamageClass.Summon;
+            Projectile.aiStyle = 0;
+            Projectile.minion = false; //NOT TAG DAMAGE AFFECTED. VERY SCARY
             Projectile.usesIDStaticNPCImmunity = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 45;
-
             Projectile.timeLeft = 60 * 4;
+            Projectile.scale = Main.rand.NextFloat(0.8f, 1.2f);
+            Projectile.ArmorPenetration = 10;
         }
-        public override bool? CanCutTiles() => false;
+
         public static int SpiderDamage(Player player)
         {
             bool wiz = player.ForceEffect<SpiderEffect>();
             int baseDamage = wiz ? 16 : 9;
             return (int)(baseDamage * player.ActualClassDamage(DamageClass.Summon));
         }
+
+        public ref float RotationType => ref Projectile.ai[0];
+        public ref float Timer => ref Projectile.ai[1];
         public ref float Target => ref Projectile.ai[2];
-        public override bool PreAI()
+        public int JumpTimer;
+        public override bool? CanCutTiles() => false;
+        public override bool? CanDamage() => Timer < 10 ? false : base.CanDamage();
+
+        //this is a heavily modified version of vanilla baby spider movement
+        public override void AI()
         {
-            // frames
-            Projectile.frameCounter += 1;
-            if (Projectile.frameCounter > 4)
-            {
-                Projectile.frame++;
-                Projectile.frameCounter = 0;
-            }
-            if (Projectile.frame > 7)
-            {
-                Projectile.frame = 4;
-            }
-            if (Projectile.frame < 4)
-            {
-                Projectile.frame = 7;
-            }
-
-            // player
-            if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
+            if (!Main.player[Projectile.owner].Alive())
             {
                 Projectile.Kill();
-                return false;
-            }
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasEffect<SpiderEffect>())
-            {
-                Projectile.Kill();
-                return false;
+                return;
             }
 
-            Projectile.damage = SpiderDamage(player);
+            Projectile.damage = SpiderDamage(Main.player[Projectile.owner]);
 
-            // movement
-            if (Target < 0) // has no target
+            if (Timer++ == 0)
             {
-                NPC npc = Projectile.FindTargetWithinRange(800, true);
-                if (npc != null && npc.Alive())
+                for (int k = 0; k < 5; k++)
                 {
-                    Target = npc.whoAmI;
-                    Projectile.netUpdate = true;
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Ambient_DarkBrown, Scale: 1.5f);
+                    d.velocity += Projectile.velocity;
+                    d.noGravity = true;
+                }
+
+                RotationType = Main.rand.Next(3);
+            }
+
+            //prioritzes the original target, but can retarget if too far away
+            NPC target = Main.npc[(int)Target];
+            float maxDist = 2000f;
+            if (target == null || !target.CanBeChasedBy(Projectile) || target.Distance(Projectile.Center) > maxDist / 2)
+            {
+                int newTarget = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, maxDist, true);
+                if (newTarget != -1)
+                {
+                    Target = newTarget;
+                    target = Main.npc[newTarget];
                 }
             }
-            else // has target, seek it out
+
+            float topSpeed = Projectile.velocity.Y == 0f ? 8f : 5f;
+            float runMult = Projectile.velocity.Y == 0f ? 0.12f : 0.08f;
+            if (target == null || !target.Alive())
             {
-                NPC npc = Main.npc[(int)Target];
-                if (npc != null && npc.Alive() && npc.CanBeChasedBy(Projectile))
+                //run away if no targets
+                Projectile.velocity.X += Projectile.direction * runMult;
+            }
+            else
+            {
+                //flinx ai jump height as opposed to weak baby spider jump. yes this is the vanilla flinx ai code.
+                if (Projectile.velocity.Y == 0f && Projectile.Bottom.Y > target.Center.Y)
                 {
-                    Vector2 vectorToIdlePosition = npc.Center - Projectile.Center;
-                    float speed = 30f;
-                    float inertia = 18f;
-                    vectorToIdlePosition.Normalize();
-                    vectorToIdlePosition *= speed;
-                    Projectile.velocity = (Projectile.velocity * (inertia - 1f) + vectorToIdlePosition) / inertia;
-                    if (Projectile.velocity == Vector2.Zero)
+                    if (JumpTimer++ >= 5)
                     {
-                        Projectile.velocity.X = -0.15f;
-                        Projectile.velocity.Y = -0.05f;
+                        float dist = (target.Center.Y - Projectile.Bottom.Y) * -1;
+                        if (dist < 60f) Projectile.velocity.Y = -6f;
+                        else if (dist < 80f) Projectile.velocity.Y = -7f;
+                        else if (dist < 100f) Projectile.velocity.Y = -8f;
+                        else if (dist < 120f) Projectile.velocity.Y = -9f;
+                        else if (dist < 140f) Projectile.velocity.Y = -10f;
+                        else if (dist < 160f) Projectile.velocity.Y = -11f;
+                        else if (dist < 190f) Projectile.velocity.Y = -12f;
+                        else if (dist < 210f) Projectile.velocity.Y = -13f;
+                        else if (dist < 270f) Projectile.velocity.Y = -14f;
+                        else if (dist < 310f) Projectile.velocity.Y = -15f;
+                        else Projectile.velocity.Y = -16f;
+
+                        JumpTimer = 0;
+                        if (dist > 100f)
+                            RotationType = Main.rand.Next(3);
                     }
-                    const int MaxSpeed = 30;
-                    Projectile.velocity.ClampLength(0, MaxSpeed);
                 }
-                else
-                    Target = -2;
+
+                //run
+                Projectile.velocity.X += (float)Math.Sign(target.Center.X - Projectile.Center.X) * runMult;
             }
-            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+
+            float junk = 0f;
+            Collision.StepUp(ref Projectile.position, ref Projectile.velocity, Projectile.width, Projectile.height, ref junk, ref Projectile.gfxOffY);
+
+            //animation
+            if (Projectile.velocity.Y != 0f)
+                Projectile.frame = 3;
+            else
+            {
+                if (Math.Abs(Projectile.velocity.X) > 0.2f)
+                    Projectile.frameCounter++;
+
+                if (Projectile.frameCounter >= 9)
+                    Projectile.frameCounter = 0;
+
+                if (Projectile.frameCounter >= 6)
+                    Projectile.frame = 2;
+                else if (Projectile.frameCounter >= 3)
+                    Projectile.frame = 1;
+                else Projectile.frame = 0;
+            }
+
+            //cap speed
+            if (Projectile.velocity.X > topSpeed)
+                Projectile.velocity.X = topSpeed;
+            if (Projectile.velocity.X < -topSpeed)
+                Projectile.velocity.X = -topSpeed;
+
+            //gravity
+            Projectile.velocity.Y += 0.4f;
+            if (Projectile.velocity.Y > 16f)
+                Projectile.velocity.Y = 16f;
+
+            Projectile.direction = Projectile.velocity.X.NonZeroSign();
+            Projectile.spriteDirection = -Projectile.direction;
+
+            //to make their spawning look more chaotic, some spiders rotate differently
+            //resets back to 0 once they touch the ground
+            switch (RotationType)
+            {
+                case 0:
+                    Projectile.rotation = 0;
+                    break;
+                case 1:
+                    Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.velocity.ToRotation() / 5 * Projectile.direction, 0.2f);
+                    break;
+                case 2:
+                    Projectile.rotation += .1f;
+                    break;
+            }
+
+            if (Projectile.timeLeft < 30) //fade out
+                Projectile.alpha += 9;
+        }
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (oldVelocity.X == Projectile.velocity.X && oldVelocity.Y > 0) //touching floor specifically
+                RotationType = 0;
             return false;
         }
+
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            NPC target = Main.npc[(int)Target];
+            if (target != null && target.Alive())
+                fallThrough &= target.Top.Y > Projectile.Bottom.Y;
+            else fallThrough = Main.player[Projectile.owner].position.Y > Projectile.Bottom.Y;
+
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (hit.Crit)
+                target.AddBuff(BuffID.Venom, 30);
+
+            for (int k = 0; k < 5; k++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Ambient_DarkBrown, Alpha: 100);
+                d.noGravity = true;
+            }
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+
+        }
+
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            modifiers.CritDamage += 0.5f;
+            //modifiers.CritDamage += 0.5f;
         }
     }
 }

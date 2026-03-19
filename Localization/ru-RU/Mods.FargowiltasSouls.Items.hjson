@@ -3536,7 +3536,7 @@ Extra: {
 	ViolentPrefix: +{0}% скорость атаки
 	EternityItem: Вечность
 	DisabledEffects: Некоторые эффекты выключены в меню переключения эффектов
-	PatreonItem: >> Предмет Патреона <<
+	PatreonItem: "[i:Diamond]Предмет Патреона[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: У вас украли предмет!
 	Scaling: увеличивающ.

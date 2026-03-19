@@ -1,4 +1,4 @@
-// NoUpgrade: No upgrade
+﻿// NoUpgrade: No upgrade
 // Active: Active
 // Inactive: Inactive
 
@@ -3590,7 +3590,7 @@ Extra: {
 	// ViolentPrefix: +{0}% attack speed
 	EternityItem: Eternidade
 	// DisabledEffects: Has effects disabled by the Effect Toggles menu
-	PatreonItem: >> Item do Patreon <<
+	PatreonItem: "[i:Diamond]Item do Patreon[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: Um item foi roubado de você!
 	// Scaling: scaling

@@ -1297,10 +1297,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.velocity = npc.velocity.RotateTowards(toTarget.ToRotation(), 0.007f);
                     }
                     npc.ai[2] -= 0.5f;
+                    Main.NewText(npc.ai[2]);
                     if (npc.ai[2] > 50)
                     {
-                        npc.ai[2] -= modifier;
-                        npc.ai[2] -= 0.3f;
+                        npc.ai[2] -= (0.4f + 0.3f * modifier);
                     }
                     else
                     {

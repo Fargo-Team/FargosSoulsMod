@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void OnKill(NPC npc)
         {
-            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
             base.OnKill(npc);
         }
         public override void OnSpawn(NPC npc, IEntitySource source)

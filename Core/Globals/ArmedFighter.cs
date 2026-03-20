@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (FargoSoulsUtil.HostCheck)
             {
-                Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<SwordHitbox>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI, length, time);
+                Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<SwordHitbox>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, npc.whoAmI, length, time);
                 proj.localAI[0] = rotationOffset;
                 proj.localAI[1] = testDust ? 1 : 0;
                 proj.netUpdate = true;

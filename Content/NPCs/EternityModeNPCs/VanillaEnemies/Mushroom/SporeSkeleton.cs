@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                                 {
                                     for (int i = 0; i < 3; i++)
                                     {
-                                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos - Vector2.UnitY * 8, Main.rand.NextVector2Circular(8, 8) + Vector2.UnitX * 12 * npc.direction, ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1);
+                                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos - Vector2.UnitY * 8, Main.rand.NextVector2Circular(8, 8) + Vector2.UnitX * 12 * npc.direction, ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1);
                                         if (p != null)
                                         {
                                             p.hostile = true;

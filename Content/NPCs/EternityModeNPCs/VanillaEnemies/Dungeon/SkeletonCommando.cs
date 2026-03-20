@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 npc.velocity.X = 0;
                 mineTimer--;
-                if (mineTimer == 10 && FargoSoulsUtil.HostCheck) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Landmine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage * 2), 1);
+                if (mineTimer == 10 && FargoSoulsUtil.HostCheck) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Landmine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage * 2), 1);
                 if (mineTimer == 0)
                 {
                     mineTimer = -1;

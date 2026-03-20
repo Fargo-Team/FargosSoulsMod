@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage * 4), 1, -1, npc.whoAmI);
+                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage * 4), 1, -1, npc.whoAmI);
                         proj.friendly = true;
                     }
                     shootTimer = 0;

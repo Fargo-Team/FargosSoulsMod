@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (canShoot)
             {
                 if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 8, ModContent.ProjectileType<CursedSkullShot>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: npc.whoAmI);
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 8, ModContent.ProjectileType<CursedSkullShot>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, ai0: npc.whoAmI);
                 npc.ai[0] = 300;
                 npc.ai[2] = 1;
                 npc.velocity = npc.DirectionFrom(target.Center) * 8;

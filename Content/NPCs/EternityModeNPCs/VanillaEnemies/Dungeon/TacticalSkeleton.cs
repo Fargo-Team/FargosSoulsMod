@@ -195,7 +195,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                             {
                                 Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center,
                                     (npc.DirectionTo(player.Center) * Main.rand.NextFloat(10, 14)).RotatedByRandom(MathHelper.ToRadians(5)),
-                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.damage * 1.5)), 1);
+                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.defDamage * 1.5)), 1);
 
                             }
                         }
@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                             {
                                 Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center,
                                     (npc.DirectionTo(player.Center) * Main.rand.NextFloat(10, 14)).RotatedByRandom(MathHelper.ToRadians(5)),
-                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.damage * 1.5)), 1);
+                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.defDamage * 1.5)), 1);
 
                             }
                         }

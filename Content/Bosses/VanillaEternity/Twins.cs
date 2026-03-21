@@ -1299,8 +1299,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.ai[2] -= 0.5f;
                     if (npc.ai[2] > 50)
                     {
-                        npc.ai[2] -= modifier;
-                        npc.ai[2] -= 0.3f;
+                        npc.ai[2] -= (0.4f + 0.3f * modifier);
                     }
                     else
                     {

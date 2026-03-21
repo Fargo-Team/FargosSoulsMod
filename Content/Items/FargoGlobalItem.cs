@@ -504,7 +504,7 @@ namespace FargowiltasSouls.Content.Items
             if (player.HasEffect<BeeEffect>() && !player.FargoSouls().TerrariaSoul && inUse)
             {
                 bool lifeForce = modPlayer.LifeForceActive;
-                if (player.IncrementCooldownTowards<BeeEffect>(-1, 0))
+                if (!player.IncrementCooldownTowards<BeeEffect>(-1, 0))
                 {
                     int force = lifeForce ? 1 : 0;
                     int damage = lifeForce ? 222 : player.ForceEffect<BeeEffect>() ? 44 : 10;
@@ -515,7 +515,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.HasEffect<GelicWingSpikes>() && inUse)
             {
-                if (player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
+                if (!player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
                 {
                     int angle = (int)player.velocity.Y * -10;
                     if (angle > 80)

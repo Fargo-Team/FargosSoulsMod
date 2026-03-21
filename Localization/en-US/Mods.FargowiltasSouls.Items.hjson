@@ -1,4 +1,4 @@
-NoUpgrade: No upgrade
+﻿NoUpgrade: No upgrade
 Active: Active
 Inactive: Inactive
 
@@ -653,6 +653,7 @@ SpiderEnchant: {
 		8% increased critical strike chance
 		Your summon weapons can critically strike
 		Instead of dealing extra damage, summon weapon crits spawn spiderlings, which can crit
+		Spiderlings ignore 10 points of enemy defense and their critical strikes inflict Acid Venom
 		'Arachnophobia is punishable by arachnid induced death'
 		'''
 	WizardEffect: 7% extra critical strike chance, increased spiderling damage
@@ -3501,7 +3502,7 @@ Extra: {
 	ViolentPrefix: +{0}% attack speed
 	EternityItem: Eternity
 	DisabledEffects: Has effects disabled by the Effect Toggles menu
-	PatreonItem: >> Patreon Item <<
+	PatreonItem: "[i:Diamond]Patreon Item[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: An item was stolen from you!
 	Scaling: scaling

@@ -1,4 +1,4 @@
-NoUpgrade: 无增强
+﻿NoUpgrade: 无增强
 Active: 已强化
 Inactive: 未强化
 
@@ -3645,7 +3645,7 @@ Extra: {
 	ViolentPrefix: +{0}% 攻击速度
 	EternityItem: 永恒
 	DisabledEffects: 有效果被饰品效果配置禁用
-	PatreonItem: >> 捐赠者物品 <<
+	PatreonItem: "[i:Diamond]捐赠者物品[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: 你有东西被偷了！
 	// Scaling: scaling

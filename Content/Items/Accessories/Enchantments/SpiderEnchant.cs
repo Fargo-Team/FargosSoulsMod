@@ -1,12 +1,10 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -58,24 +56,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<LifeHeader>();
         public override int ToggleItemType => ModContent.ItemType<SpiderEnchant>();
-        //public override bool MinionEffect => true;
+        public override bool ExtraAttackEffect => true;
 
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<SpiderEffect>(-1, 0);
         }
 
-        public override void ModifyHitNPCBoth(Player player, NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
+        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
+            int spiderling = ModContent.ProjectileType<SpiderEnchantSpiderling>();
+            if (player.HasEffectEnchant<SpiderEffect>() && hitInfo.Crit && damageClass.CountsAsClass(DamageClass.Summon)
+                && (projectile == null || projectile.type != spiderling) && FargoSoulsUtil.HostCheck && player.GetCooldown<SpiderEffect>() <= 0)
             {
-                // summon spiderlings
-                if (player.whoAmI == Main.myPlayer && player.GetCooldown<SpiderEffect>() <= 0)
+                player.SetCooldown<SpiderEffect>(30);
+                Vector2 spawnPos = Main.rand.NextVector2FromRectangle(target.Hitbox);
+                SoundEngine.PlaySound(SoundID.NPCHit29 with { Pitch = 0.1f}, spawnPos);
+                int count = Main.rand.Next(2, 4);
+                for (int i = 0; i < count; i++)
                 {
-                    player.SetCooldown<SpiderEffect>(30);
-                    Vector2 spawnPos = Main.rand.NextVector2FromRectangle(player.Hitbox);
-                    Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
-                    Projectile.NewProjectile(player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
+                    Vector2 vel = new(Main.rand.Next(-7, 7), -Main.rand.NextFloat(6, 12));
+                    Projectile.NewProjectile(player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, spiderling, SpiderEnchantSpiderling.SpiderDamage(player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
                 }
             }
         }

@@ -54,12 +54,12 @@ StyxGazerAchievement: {
 }
 
 SwarmWeaponAchievement: {
-	FriendlyName: Проверка на прочность...
+	FriendlyName: Проверка на прочность
 	Description: Используя один из мощных генераторов, добавьте в свой арсенал могущественное оружие.
 }
 
 PerfectParryAchievement: {
-	FriendlyName: Уклонения для слабаков
+	FriendlyName: Увороты для слабаков
 	Description: Идеально подгадайте момент для парирования, используя зачарование серебра или похожие, и воспользуйтесь преимуществом!
 }
 

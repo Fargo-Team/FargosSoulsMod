@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         SoundEngine.PlaySound(SoundID.Item1, npc.Center);
                         if (FargoSoulsUtil.HostCheck && npc.TryGetGlobalNPC(out Goblins goblin))
                         {
-                            if (goblin.BuffedTime > 0) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + new Vector2(10 * npc.spriteDirection, 0), new Vector2(10 * npc.spriteDirection, 0), ModContent.ProjectileType<ShadowflameStab>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+                            if (goblin.BuffedTime > 0) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + new Vector2(10 * npc.spriteDirection, 0), new Vector2(10 * npc.spriteDirection, 0), ModContent.ProjectileType<ShadowflameStab>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
                         }
                     }
                     float x = (StabTimer - cooldown - windup) / (float)stab;
@@ -199,7 +199,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         {
                             
                             SoundEngine.PlaySound(SoundID.Item1, npc.Center);
-                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(player.Center + new Microsoft.Xna.Framework.Vector2(0, -20)) * 12, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, 1, 0, WeaponDurability + 1);
+                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(player.Center + new Microsoft.Xna.Framework.Vector2(0, -20)) * 12, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, 1, 0, WeaponDurability + 1);
                         }
                         if (x > 0.5f)
                         {

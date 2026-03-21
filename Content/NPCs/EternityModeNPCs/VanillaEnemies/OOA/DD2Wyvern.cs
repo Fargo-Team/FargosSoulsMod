@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     Vector2 pos2 = pos.RotatedBy(MathHelper.Pi * i, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), npc.Center, 8 * Vector2.UnitY + Vector2.UnitX * npc.direction, ProjectileID.BallofFire, npc.damage / 6, 2);
+                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), npc.Center, 8 * Vector2.UnitY + Vector2.UnitX * npc.direction, ProjectileID.BallofFire, npc.defDamage / 6, 2);
                         proj.friendly = false;
                         proj.hostile = true;
                         proj.timeLeft = 30;

@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            ModifyHitNPCBoth(target, ref modifiers, proj.DamageType);
+            ModifyHitNPCBoth(target, ref modifiers, proj.DamageType, proj);
         }
 
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
@@ -89,22 +89,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
             }
 
-            ModifyHitNPCBoth(target, ref modifiers, item.DamageType);
+            ModifyHitNPCBoth(target, ref modifiers, item.DamageType, item: item);
         }
 
-        public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
+        public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
             var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
-            if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
+            if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false
+                && (projectile == null || projectile.type != ModContent.ProjectileType<SpiderEnchantSpiderling>()))
             {
                 float crit = 0f; // spider enchant crits don't deal extra damage, but summon spiderlings
-                /*if (EridanusSet || Player.HasEffect<LifeForceEffect>())
-                {
-                    crit = 0.25f; // crits deal 1.25x damage
-                    if (!Player.ProcessDamageTypeFromHeldItem().CountsAsClass(DamageClass.Summon))
-                        crit = 0.15f; // crits reduced to 1.15x
-                }*/
-
                 modifiers.CritDamage -= (modifiers.CritDamage.Additive - 1) * (1 - crit);
             }
 

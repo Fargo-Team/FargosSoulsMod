@@ -1458,7 +1458,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.BombSkeletronPrime: //needs to be set every tick
                     if (sourceNPC is NPC && sourceNPC.type == NPCID.UndeadMiner)
-                        projectile.damage = FargoSoulsUtil.ScaledProjectileDamage(sourceNPC.damage, 1.25f);
+                        projectile.damage = FargoSoulsUtil.ScaledProjectileDamage(sourceNPC.defDamage, 1.25f);
                     else
                         projectile.damage = 40;
                     break;

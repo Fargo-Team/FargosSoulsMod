@@ -103,7 +103,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
 
                 Projectile.Kill();
             }
-            CombatText.NewText(Projectile.Hitbox, Color.White, Projectile.ai[0] + " " + Projectile.ai[1] + " " + Projectile.ai[2] + " " + Projectile.timeLeft);
 
 
             Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.Length() * 3);

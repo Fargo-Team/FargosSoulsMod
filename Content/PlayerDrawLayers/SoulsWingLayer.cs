@@ -72,8 +72,14 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             Texture2D wingTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", "EternitySoulWing").Value;
 
-            int frameCount = 6;
-            Rectangle frame = new(0, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width, wingTexture.Height / frameCount);
+            int frameCount = 8;
+
+            Player player = drawInfo.drawPlayer;
+
+            if (Main.gameMenu || player.mount.Active)
+                player.FargoSouls().FlightSoulWingFrameX = 1;
+
+            Rectangle frame = new((wingTexture.Width / 2) * player.FargoSouls().FlightSoulWingFrameX, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width / 2, wingTexture.Height / frameCount);
             DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
             {
                 shader = drawInfo.cWings

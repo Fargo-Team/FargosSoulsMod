@@ -81,8 +81,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
             }
 
-            float topSpeed = Projectile.velocity.Y == 0f ? 8f : 5f;
-            float runMult = Projectile.velocity.Y == 0f ? 0.12f : 0.08f;
+            float topSpeed = Projectile.velocity.Y == 0f ? 12f : 8f;
+            float runMult = Projectile.velocity.Y == 0f ? 0.2f : 0.12f;
             if (target == null || !target.Alive())
             {
                 //run away if no targets
@@ -91,11 +91,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             else
             {
                 //flinx ai jump height as opposed to weak baby spider jump. yes this is the vanilla flinx ai code.
-                if (Projectile.velocity.Y == 0f && Projectile.Bottom.Y > target.Center.Y)
+                if (Projectile.velocity.Y == 0f && Projectile.Center.Y > target.Bottom.Y)
                 {
                     if (JumpTimer++ >= 5)
                     {
-                        float dist = (target.Center.Y - Projectile.Bottom.Y) * -1;
+                        float dist = (target.Center.Y - Projectile.Center.Y) * -1;
                         if (dist < 60f) Projectile.velocity.Y = -6f;
                         else if (dist < 80f) Projectile.velocity.Y = -7f;
                         else if (dist < 100f) Projectile.velocity.Y = -8f;
@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.velocity.X = -topSpeed;
 
             //gravity
-            Projectile.velocity.Y += 0.4f;
+            Projectile.velocity.Y += 0.3f;
             if (Projectile.velocity.Y > 16f)
                 Projectile.velocity.Y = 16f;
 

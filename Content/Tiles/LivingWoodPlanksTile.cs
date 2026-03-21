@@ -27,20 +27,11 @@ namespace FargowiltasSouls.Content.Tiles
         public override void PostTileFrame(int i, int j, int up, int down, int left, int right, int upLeft, int upRight, int downLeft, int downRight)
         {
             Tile t = Main.tile[i, j];
-            // god i wish there was a better way to do this
             if (i % 2 == 0)
             {
                 t.TileFrameX += 288;
             }
-            else if (i % 3 == 0)
-            {
-                t.TileFrameY += 270;
-            }
-            else if (i % 5 == 0)
-            {
-                t.TileFrameY += 270;
-            }
-            else if (i % 1 == 0)
+            else if (i % 5 == 0 || i % 3 == 0 || i % 1 == 0)
             {
                 t.TileFrameY += 270;
             }

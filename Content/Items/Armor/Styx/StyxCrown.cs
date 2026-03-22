@@ -112,28 +112,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();
             fargoPlayer.StyxSet = true;
-
-            int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-            if (fargoPlayer.StyxMeter > METER_THRESHOLD)
-            {
-                fargoPlayer.StyxMeter -= METER_THRESHOLD;
-                if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[scytheType] < MAX_SCYTHES)
-                {
-                    Projectile.NewProjectile(player.GetSource_Accessory(item), player.Center, Vector2.Zero, scytheType, 0, 10f, player.whoAmI, player.ownedProjectileCounts[scytheType], -1f);
-                    if (++player.ownedProjectileCounts[scytheType] >= MAX_SCYTHES)
-                    {
-                        if (!Main.dedServ)
-                            SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, player.Center);
-                    }
-                }
-            }
-
-            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[scytheType] >= MAX_SCYTHES)
-            {
-                fargoPlayer.StyxMeter = 0;
-                fargoPlayer.StyxTimer = 0;
-                fargoPlayer.StyxAttackReadyTimer = FargoSoulsPlayer.SuperAttackMaxWindow;
-            }
+            fargoPlayer.StyxCharge = true;
         }
         public enum ChargeContext
         {

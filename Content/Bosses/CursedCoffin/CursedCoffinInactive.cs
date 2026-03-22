@@ -1,13 +1,19 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public partial class CursedCoffinInactive : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         public override void SetStaticDefaults()
@@ -48,6 +54,26 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             return false;
         }
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (WorldSavingSystem.VagrantSoulCount >= 3 && Player.FindClosest(NPC.position, NPC.width, NPC.height) is byte p && ((int)p).IsWithinBounds(Main.maxPlayers) && Main.player[p] is Player player && player.Alive() && CoffinArena.Rectangle.Contains((int)player.Center.X / 16, (int)player.Center.Y / 16))
+            {
+                NPC.Transform(ModContent.NPCType<CursedCoffin>());
+                SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, NPC.Center);
+                if (NPC.ModNPC is CursedCoffin coffin)
+                    coffin.LockVector1 = NPC.Center + Vector2.UnitY * 16;
+                NPC.velocity.Y = -8f;
+                NPC.netUpdate = true;
+            }
+        }
+        public override void AI()
+        {
+            if (WorldSavingSystem.VagrantSoulCount >= 3)
+            {
+                NPC.dontTakeDamage = false;
+            }
+
+        }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
@@ -62,6 +88,19 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			Vector2 drawPos = NPC.Center - screenPos;
 			SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 			Vector2 origin = new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
+
+            if (WorldSavingSystem.VagrantSoulCount >= 3)
+            {
+                for (int j = 0; j < 12; j++)
+                {
+                    float spinOffset = (Main.GameUpdateCount * 0.001f * j) % 12;
+                    float magnitude = 3f + ((j % 5) * 3f * MathF.Sin(Main.GameUpdateCount * MathHelper.TwoPi / (10 + ((j - 6f) * 28f))));
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * (j + spinOffset) / 12f).ToRotationVector2() * magnitude * NPC.scale;
+                    Color glowColor = CursedCoffin.GlowColor;
+
+                    spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, glowColor * drawColor.A, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+                }
+            }
 
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
 

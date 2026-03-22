@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using Daybreak.Common.Features.Rarities;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,60 +14,22 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Rarities
 {
-    public class AbominableRarity : ModRarity
+    public class AbominableRarity : ModRarity, IRarityTextRenderer
     {
         public static Color AbomColor = Color.DarkOrange;
-        public static int Lerp;
-        public static int Style = 1;
-        public static bool RenderTooltip(DrawableTooltipLine line)
+        public static Color BorderColor = Color.Orange;
+        public override Color RarityColor => AbomColor;
+        void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)
         {
-            if (line.Mod == "Terraria" && line.Name == "ItemName")
-            {
-                //++Lerp;
-                if (Style == 1)
-                {
-                    AbomColor.G -= 3;
-                    if (AbomColor.G <= 110)
-                    {
-                        Style = 2;
-                        //Lerp = 0;
-                    }
-                        
-                }
-                if (Style == 2)
-                {
-                    AbomColor.G += 3;
-                    if (AbomColor.G >= 195)
-                    {
-                        Style = 3;
-                        //Lerp = 0;
-                    }
+            float time = Main.GameUpdateCount * 0.5f % 60 / 60f;
+            time *= MathHelper.TwoPi;
+            float sin = (float)Math.Sin(time) + 1;
+            sin /= 2;
 
-                }
-                if (Style == 3)
-                {
-                    AbomColor.B += 3;
-                    if (AbomColor.B >= 55)
-                    {
-                        Style = 4;
-                        //Lerp = 0;
-                    }
-
-                }
-                if (Style == 4)
-                {
-                    AbomColor.B -= 3;
-                    if (AbomColor.B <= 5)
-                    {
-                        Style = 1;
-                        //Lerp = 0;
-                    }
-
-                }
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), AbomColor, 1); //draw the tooltip manually
-                return false;
-            }
-            return true;
+            Color purple = new(250, 153, 245);
+            BorderColor = Color.Lerp(Color.Black, Color.Purple, sin);
+            AbomColor = Color.Lerp(Color.DarkOrange, purple, sin);
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, AbomColor, BorderColor, origin, scale.X);
         }
     }
 }

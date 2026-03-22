@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -29,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
         public override void UpdateInventory(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
         public override void UpdateVanity(Player player) => player.AddEffect<CactusPassiveEffect>(Item);

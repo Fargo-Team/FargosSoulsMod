@@ -11,6 +11,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -25,57 +26,46 @@ namespace FargowiltasSouls.Core.ModPlayers
 {
     public class PatreonPlayer : ModPlayer
     {
+        #region Name Effects
         public bool Gittle;
-        public bool RoombaPet;
-
         public bool Sasha;
-        public bool FishMinion;
-
-        public bool CompOrb;
-        public int CompOrbDrainCooldown;
-
         public bool ManliestDove;
-        public bool DovePet;
-
         public bool Cat;
-        public bool KingSlimeMinion;
-
-        public bool WolfDashing;
-
-        public bool PiranhaPlantMode;
-
         public bool JojoTheGamer;
-        public bool PrimeMinion;
-
         public bool Eight3One;
-
-        public bool Crimetroid;
-        public bool ROB;
-
-        public bool ChibiiRemii;
-
         public bool Northstrider;
-
-        public bool RazorContainer;
-        public int RazorCD;
-
-        public bool TouhouBuff;
-
-        public bool DragonSupport;
-
-        public bool TigerFood;
-
         public bool dolvan;
         public int dolvanDeathTimer;
-
-        public bool Dartslinger;
-
         public bool Exertype;
-
         public bool AubreyFlower;
-
         public bool Ariyah;
         public bool LizzyDragon;
+        public bool Closet;
+        public bool RunkeyMonkeyy;
+        public bool Lumina;
+        public int LuminaPotionStacks;
+        #endregion
+
+        #region Items
+        public bool RoombaPet;
+        public bool FishMinion;
+        public bool CompOrb;
+        public int CompOrbDrainCooldown;
+        public bool DovePet;
+        public bool KingSlimeMinion;
+        public bool WolfDashing;
+        public bool PiranhaPlantMode;
+        public bool PrimeMinion;
+        public bool Crimetroid;
+        public bool ROB;
+        public bool ChibiiRemii;
+        public bool RazorContainer;
+        public int RazorCD;
+        public bool TouhouBuff;
+        public bool DragonSupport;
+        public bool TigerFood;
+        public bool Dartslinger;
+        #endregion
 
         public override void SaveData(TagCompound tag)
         {
@@ -131,11 +121,17 @@ namespace FargowiltasSouls.Core.ModPlayers
             AubreyFlower = false;
             Ariyah = false;
             LizzyDragon = false;
+            Closet = false;
+            RunkeyMonkeyy = false;
+            Lumina = false;
+
+            if (!FargoSoulsUtil.AnyBossAlive())
+                Lumina_ResetPotionStacks(Player);
         }
 
         public override void OnEnterWorld()
         {
-            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon)
+            if (Gittle || Sasha || ManliestDove || Cat || JojoTheGamer || Northstrider || Eight3One || dolvan || Dartslinger || Ariyah || Exertype || AubreyFlower || LizzyDragon || Closet || RunkeyMonkeyy || Lumina)
             {
                 string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.PatreonNameEffect");
                 Main.NewText($"{text}, {Player.name}!");
@@ -243,6 +239,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                 case "lizzy":
                     LizzyDragon = true;
                     break;
+                case "closet":
+                    Closet = true;
+                    break;
+                case "RunkeyMonkeyy":
+                    RunkeyMonkeyy = true;
+                    break;
+                case "Lumina":
+                    Lumina = true;
+                    break;
             }
 
             if (CompOrb && Player.itemAnimation > 0)
@@ -304,6 +309,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
         }
+
+        public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<Item>> itemsByMod, bool mediumCoreDeath)
+        {
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            {
+                itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.CopperShortsword);
+                itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.IronShortsword);
+                itemsByMod["Terraria"].Insert(0, new Item(ItemID.BladeofGrass));
+            }
+        }
         public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
         {
             //post update does not run before this, do not check patreon bools it wont work
@@ -326,6 +341,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 yield return new Item(ItemID.PumpkingPetItem);
                 yield return new Item(ItemID.HandOfCreation);
             }
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            {
+                yield return new Item(ItemID.Grasshopper, 3000);
+            }
         }
         public static void AddDash_Eight3One(Player player)
         {
@@ -335,6 +354,30 @@ namespace FargowiltasSouls.Core.ModPlayers
             modPlayer.HasDash = true;
         }
 
+        public static void Lumina_ConsumePotion(Player player)
+        {
+            if (player.Patreon().Lumina)
+            {
+                player.Patreon().LuminaPotionStacks += 1;
+            }
+        }
+        public static void Lumina_GetHealValue(Player player, ref int healValue)
+        {
+            if (player.Patreon().Lumina && player.Patreon().LuminaPotionStacks > 1)
+            {
+                healValue = (int)Math.Ceiling(healValue * Math.Pow(2f / 3, player.Patreon().LuminaPotionStacks - 1));
+            }
+        }
+        public static void Lumina_ResetPotionStacks(Player player)
+        {
+            if (player.Patreon().Lumina)
+                player.Patreon().LuminaPotionStacks = 0;
+        }
+        public override void UpdateDead()
+        {
+            Lumina_ResetPotionStacks(Player);
+        }
+        
         public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
         {
             if (SoulConfig.Instance.PatreonDragon && attempt.inLava && attempt.CanFishInLava
@@ -553,6 +596,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 damage *= 1.15f;
             }
             base.ModifyWeaponDamage(item, ref damage);
+
+            if (RunkeyMonkeyy && item.type == ItemID.BladeofGrass)
+            {
+                damage *= 1.1f;
+            }
+
         }
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)

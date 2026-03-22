@@ -27,5 +27,6 @@ namespace FargowiltasSouls.Content.Achievements
 
         public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");
 
+        public override Position GetAdvisorPosition() => new Before("EYE_ON_YOU");
     }
 }

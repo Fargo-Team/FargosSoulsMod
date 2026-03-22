@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         }
     }
     #endregion
+
     #region EridanusArmor
     public class EridanusHelmetGlow : PlayerDrawLayer
     {
@@ -117,6 +118,9 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 return false;
 
             if (player.body != EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
+                return false;
+
+            if (player.head != EquipLoader.GetEquipSlot(Mod, "EridanusHat", EquipType.Head))
                 return false;
 
             return true;
@@ -162,6 +166,65 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
     }
     #endregion
 
+    #region Squirrel Armor
+    public class SquirrelTail : PlayerDrawLayer
+    {
+        public override Position GetDefaultPosition() => new BeforeParent(Terraria.DataStructures.PlayerDrawLayers.Torso);
+
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+            if (drawInfo.shadow != 0)
+                return false;
+
+            if (player.body != EquipLoader.GetEquipSlot(Mod, "SquirrelBreastplate", EquipType.Body))
+                return false;
+
+            return true;
+        }
+
+        protected override void Draw(ref PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+
+            FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
+
+            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -2 : 2, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelTail").Value;
+            Rectangle rect = new(0, texture.Height / 4 * fargoplayer.ArmorTailFrame, texture.Width, texture.Height / 4);
+
+            if (player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
+                shoulderPosition.Y += -2 * player.gravDir;
+
+            if (!player.isDisplayDollOrInanimate && (player.velocity != Vector2.Zero || !player.ItemTimeIsZero))
+            {
+                if (++fargoplayer.ArmorTailFrameCounter >= 5)
+                {
+                    fargoplayer.ArmorTailFrame++;
+                    fargoplayer.ArmorTailFrameCounter = 0;
+                    if (fargoplayer.ArmorTailFrame >= 4)
+                    {
+                        fargoplayer.ArmorTailFrame = 0;
+                    }
+                }
+            }
+            else
+                fargoplayer.ArmorTailFrame = 0;
+
+            DrawData shoulderitem = new DrawData(texture,
+                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition,
+                new Rectangle?(rect),
+                drawInfo.colorArmorBody,
+                drawInfo.drawPlayer.bodyRotation,
+                (rect.Size() / 2),
+                1f,
+                drawInfo.playerEffect);
+            shoulderitem.shader = drawInfo.cBody;
+            drawInfo.DrawDataCache.Add(shoulderitem);
+        }
+    }
+    #endregion
+
     #region Nekomi Armor
     public class NekomiTail : PlayerDrawLayer
     {
@@ -173,7 +236,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (drawInfo.shadow != 0)
                 return false;
 
-            if (player.body != EquipLoader.GetEquipSlot(Mod, "NekomiHoodie", EquipType.Body))
+            if (player.legs != EquipLoader.GetEquipSlot(Mod, "NekomiLeggings", EquipType.Legs))
                 return false;
 
             return true;
@@ -187,22 +250,22 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -12 : 12, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiTail").Value;
-            Rectangle rect = new((texture.Width / 4) * fargoplayer.NekomiFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);
+            Rectangle rect = new((texture.Width / 4) * fargoplayer.ArmorTailFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);
 
             if (!player.isDisplayDollOrInanimate)
             {
-                if (++fargoplayer.NekomiFrameCounter >= 5)
+                if (++fargoplayer.ArmorTailFrameCounter >= 5)
                 {
-                    fargoplayer.NekomiFrame++;
-                    fargoplayer.NekomiFrameCounter = 0;
-                    if (fargoplayer.NekomiFrame >= 4)
+                    fargoplayer.ArmorTailFrame++;
+                    fargoplayer.ArmorTailFrameCounter = 0;
+                    if (fargoplayer.ArmorTailFrame >= 4)
                     {
-                        fargoplayer.NekomiFrame = 0;
+                        fargoplayer.ArmorTailFrame = 0;
                     }
                 }
             }
             else
-                fargoplayer.NekomiFrame = 0;
+                fargoplayer.ArmorTailFrame = 0;
 
             DrawData shoulderitem = new DrawData(texture,
                 new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition,

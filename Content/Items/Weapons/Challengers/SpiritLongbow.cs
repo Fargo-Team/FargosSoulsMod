@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
@@ -20,6 +21,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public static readonly SoundStyle PullSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowPull") with { Volume = 1f };
         public static readonly SoundStyle ReleaseSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowRelease") with { Volume = 1f };
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
+
         public override void SetDefaults()
         {
             Item.damage = 23;
@@ -31,7 +38,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 0.5f;
             Item.value = Item.sellPrice(0, 2);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.UseSound = PullSound with { Pitch = -0.5f };
             Item.channel = true;
             Item.noUseGraphic = true;

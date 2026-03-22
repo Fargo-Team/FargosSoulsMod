@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -20,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.maxStack = Item.CommonMaxStack;
             Item.useStyle = ItemUseStyleID.EatFood;
             Item.useAnimation = 17;

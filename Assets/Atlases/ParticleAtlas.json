@@ -1,6 +1,6 @@
 {
   "frames": {
-    "HallowEnchantBarrier.png": {
+    "HallowEnchantBarrier": {
       "frame": {
         "x": 0,
         "y": 0,
@@ -24,7 +24,7 @@
         "y": 0.5
       }
     },
-    "FlameParticle.png": {
+    "FlameParticle": {
       "frame": {
         "x": 160,
         "y": 0,
@@ -48,7 +48,7 @@
         "y": 0.5
       }
     },
-    "SmokeParticle.png": {
+    "SmokeParticle": {
       "frame": {
         "x": 192,
         "y": 0,
@@ -72,7 +72,7 @@
         "y": 0.5
       }
     },
-    "ElectricSpark.png": {
+    "ElectricSpark": {
       "frame": {
         "x": 192,
         "y": 218,
@@ -96,7 +96,7 @@
         "y": 0.5
       }
     },
-    "Bloom.png": {
+    "Bloom": {
       "frame": {
         "x": 160,
         "y": 388,
@@ -120,7 +120,7 @@
         "y": 0.5
       }
     },
-    "AlphaBloom.png": {
+    "AlphaBloom": {
       "frame": {
         "x": 160,
         "y": 488,
@@ -144,7 +144,7 @@
         "y": 0.5
       }
     },
-    "MetaballBase.png": {
+    "MetaballBase": {
       "frame": {
         "x": 272,
         "y": 0,
@@ -168,7 +168,7 @@
         "y": 0.5
       }
     },
-    "SparkParticle.png": {
+    "SparkParticle": {
       "frame": {
         "x": 272,
         "y": 64,
@@ -192,7 +192,7 @@
         "y": 0.5
       }
     },
-    "BigSparkle.png": {
+    "BigSparkle": {
       "frame": {
         "x": 160,
         "y": 581,
@@ -216,7 +216,7 @@
         "y": 0.5
       }
     },
-    "RectangleParticle.png": {
+    "RectangleParticle": {
       "frame": {
         "x": 210,
         "y": 581,
@@ -240,7 +240,7 @@
         "y": 0.5
       }
     },
-    "HexagonParticle.png": {
+    "HexagonParticle": {
       "frame": {
         "x": 226,
         "y": 581,
@@ -264,7 +264,7 @@
         "y": 0.5
       }
     },
-    "HeartParticle.png": {
+    "HeartParticle": {
       "frame": {
         "x": 160,
         "y": 362,
@@ -288,7 +288,7 @@
         "y": 0.5
       }
     },
-    "Bubble.png": {
+    "Bubble": {
       "frame": {
         "x": 182,
         "y": 362,
@@ -312,7 +312,7 @@
         "y": 0.5
       }
     },
-    "CosmosMetaball.png": {
+    "CosmosMetaball": {
       "frame": {
         "x": 272,
         "y": 128,
@@ -336,7 +336,7 @@
         "y": 0.5
       }
     },
-    "SmallSparkle.png": {
+    "SmallSparkle": {
       "frame": {
         "x": 226,
         "y": 621,
@@ -354,30 +354,6 @@
       "sourceSize": {
         "w": 15,
         "h": 15
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    "ScorchParticle.png": {
-      "frame": {
-        "x": 160,
-        "y": 631,
-        "w": 4,
-        "h": 4
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 4,
-        "h": 4
-      },
-      "sourceSize": {
-        "w": 4,
-        "h": 4
       },
       "pivot": {
         "x": 0.5,

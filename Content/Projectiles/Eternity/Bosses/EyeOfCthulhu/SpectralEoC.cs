@@ -126,13 +126,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     targetRotation += 2 * PI;
                 Projectile.rotation = MathHelper.Lerp(Projectile.rotation, targetRotation, 0.07f);
 
-                for (int i = 0; i < 3; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].noLight = true;
-                    Main.dust[d].velocity *= 4f;
-                }
 
                 Vector2 target = targetCenter;
                 target.X += Projectile.Center.X < target.X ? -600 : 600;
@@ -207,7 +200,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     SoundEngine.PlaySound(SoundID.ForceRoarPitched with { Volume = 0.2f, Pitch = 0.5f }, targetCenter);
                 }
 
-                if (++FinalPhaseDashStageDuration > 600 * 3 / xSpeed + 5) //proceed
+                if (++FinalPhaseDashStageDuration > 450 * 3 / xSpeed + 5) //proceed
                 {
                     //ScytheSpawnTimer = 0;
                     FinalPhaseDashStageDuration = 0;
@@ -298,17 +291,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                 const float PI = (float)Math.PI;
                 float targetRotation = MathHelper.WrapAngle(Projectile.SafeDirectionTo(player.Center).ToRotation() - PI / 2);
                 Projectile.rotation = MathHelper.WrapAngle(MathHelper.Lerp(Projectile.rotation, targetRotation, 0.07f));
-
-                if (alphaCounter > 0)
-                {
-                    for (int i = 0; i < 3; i++)
-                    {
-                        int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default, 1.5f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].velocity *= 4f;
-                    }
-                }
 
                 if (Timer > threshold) //reset
                 {

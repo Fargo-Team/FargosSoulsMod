@@ -20,11 +20,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public int ContactDamageTimer = 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Royal Subject");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "皇家工蜂");
             Main.npcFrameCount[NPC.type] = 7;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type] = NPCID.Sets.SpecificDebuffImmunity[NPCID.QueenBee];
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

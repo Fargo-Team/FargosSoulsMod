@@ -14,8 +14,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            //ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()

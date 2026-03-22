@@ -24,7 +24,16 @@ namespace FargowiltasSouls.Content.Patreon
 
         public override void AI(Projectile projectile)
         {
-            
+            if (projectile.type == ProjectileID.FinalFractal)
+            {
+                Player player = Main.player[projectile.owner];
+                    if (player.active && player.name.ToLower() == "runkeymonkeyy")
+                    {
+                    projectile.ai[1] = ItemID.BladeofGrass;
+                }
+                
+            }
+
         }
 
         public override void PostAI(Projectile projectile)

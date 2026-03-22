@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -141,6 +142,8 @@ namespace FargowiltasSouls //lets everything access it without using
             => projectile.GetGlobalProjectile<EModeGlobalProjectile>();
         public static FargoSoulsPlayer FargoSouls(this Player player)
             => player.GetModPlayer<FargoSoulsPlayer>();
+        public static PatreonPlayer Patreon(this Player player)
+            => player.GetModPlayer<PatreonPlayer>();
         public static EModePlayer Eternity(this Player player)
             => player.GetModPlayer<EModePlayer>();
         public static AccessoryEffectPlayer AccessoryEffects(this Player player)
@@ -268,9 +271,9 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0))) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
         }
-        public static bool IsWeaponWithDamageClass(this Item item)
+        public static bool IsWeaponWithDamageClass(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0 && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0)) && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
         }
         /// <summary>
         /// Lower bound is 0 and inclusive, cap is exclusive
@@ -294,7 +297,7 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="damageClass"></param>
         /// <returns></returns>
         public static float ActualClassCrit(this Player player, DamageClass damageClass)
-            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.FargoSouls().MinionCrits)
+            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.HasEffectEnchant<SpiderEffect>())
             ? 0
             : player.GetTotalCritChance(damageClass);
 

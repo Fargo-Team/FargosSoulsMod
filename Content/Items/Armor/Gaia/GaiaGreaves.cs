@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Yellow;
+            Item.rare = ItemRarityID.Red;
             Item.value = Item.sellPrice(0, 5);
             Item.defense = 15;
         }
@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             player.GetCritChance(DamageClass.Generic) += 6;
             player.moveSpeed += 0.15f;
             player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
-            if (!player.HasEffect<TikiEffect>()) //no double dipping on whip speed!!! very scary.
-                player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.15f;
+            /*if (!player.HasEffect<TikiEffect>()) //no double dipping on whip speed!!! very scary.
+                player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.15f;*/
         }
 
         public override void AddRecipes()

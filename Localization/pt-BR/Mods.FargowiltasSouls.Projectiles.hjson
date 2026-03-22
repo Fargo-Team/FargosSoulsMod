@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Tornado Proibído
 FossilBone.DisplayName: Osso do Fóssil
 FrostIcicle.DisplayName: Gelo Congelado
 GladiatorJavelin.DisplayName: Dardo
-GoldShellProj.DisplayName: Casco de Ouro
 GrowingPumpkin.DisplayName: Abóbora
 IronParry.DisplayName: Bloqueio de Ferro
 MegaFlameburst.DisplayName: Mega Chamas Explosivas
@@ -692,7 +691,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // PlanteraMushroomThing.DisplayName: Plantera Mushroom Thing
 // RainExplosion.DisplayName: Rain Explosion
 // CoffinSlamShockwave.DisplayName: Slam Shockwave
-// CoffinWaveShot.DisplayName: Shadowflame Waveshot
+// CoffinWaveShot.DisplayName: Shadowflame Snake
 // CoffinDarkSouls.DisplayName: Dark Soul
 // CoffinHand.DisplayName: Cursed Coffin's Hand
 // CoffinRandomStuff.DisplayName: Cursed Artillery
@@ -946,7 +945,6 @@ PlasmaProj.DisplayName: Raio de Plasma
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile
 // WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
@@ -961,3 +959,9 @@ PlasmaProj.DisplayName: Raio de Plasma
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
 // CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+// BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword
+// HazardCircle.DisplayName: Hazard Circle
+// SlimeBloodsplosion.DisplayName: Slime Explosion
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab

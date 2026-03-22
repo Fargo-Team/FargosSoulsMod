@@ -21,11 +21,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lesser Fairy");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "小精灵");
             Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.Pixie];
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true};
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

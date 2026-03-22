@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
@@ -17,6 +18,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
         public override void SetDefaults()
         {

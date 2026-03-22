@@ -49,8 +49,8 @@ namespace FargowiltasSouls.Core.ModSupport
             AddElementToItem(ModContent.ItemType<LeashofCthulhu>(), ElementID.Blood, true);
             AddElementToItem(ModContent.ItemType<PhantasmalLeashOfCthulhu>(), ElementID.Celestial, true);
             //eow
-            AddElementToItem(ModContent.ItemType<EaterLauncherJr>(), ElementID.Shadow, true);
-            AddElementToItem(ModContent.ItemType<EaterLauncherJr>(), ElementID.Explosive, true);
+            AddElementToItem(ModContent.ItemType<Blastbiter>(), ElementID.Shadow, true);
+            AddElementToItem(ModContent.ItemType<Blastbiter>(), ElementID.Explosive, true);
             AddElementToItem(ModContent.ItemType<EaterLauncher>(), ElementID.Shadow, true);
             AddElementToItem(ModContent.ItemType<EaterLauncher>(), ElementID.Explosive, true);
             AddElementToItem(ModContent.ItemType<EaterStaff>(), ElementID.Shadow, true);

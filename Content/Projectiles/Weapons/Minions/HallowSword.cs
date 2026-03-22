@@ -36,11 +36,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         ref float Action => ref Projectile.localAI[2];
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("HallowSword");
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            //ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
@@ -303,94 +302,34 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool PreDraw(ref Color lightColor)
         {
-            EmpressBladeDrawer empressBladeDrawer = default;
-            float num14 = Main.GlobalTimeWrappedHourly % 3f / 3f;
-            Player player = Main.player[Projectile.owner];
-            float num15 = MathHelper.Max(1f, player.maxMinions);
-            float num16 = Projectile.identity % num15 / num15 + num14;
-            Color fairyQueenWeaponsColor = Projectile.GetFairyQueenWeaponsColor(0f, 0f, new float?(num16 % 1f));
-            Color fairyQueenWeaponsColor2 = Projectile.GetFairyQueenWeaponsColor(0f, 0f, new float?((num16 + 0.5f) % 1f));
-            empressBladeDrawer.ColorStart = fairyQueenWeaponsColor;
-            empressBladeDrawer.ColorEnd = fairyQueenWeaponsColor2;
-            empressBladeDrawer.Draw(Projectile);
-            DrawProj_EmpressBlade(Projectile, num16);
+            Vector2 vector = Projectile.Center - Main.screenPosition;
+            Texture2D value = TextureAssets.Projectile[Type].Value;
+            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", Name + "_glow").Value;
 
-            return false;
-        }
+            vector += (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
+            Vector2 origin = value.Size() / 2f;
+            float scale = Projectile.scale;
+            float rot = Projectile.rotation - MathHelper.PiOver2;
 
-        private static void DrawProj_EmpressBlade(Projectile proj, float hueOverride)
-        {
-            Main.CurrentDrawnEntityShader = -1;
-            PrepareDrawnEntityDrawing(proj, Main.GetProjectileDesiredShader(proj));
-            Vector2 vector = proj.Center - Main.screenPosition;
-            proj.GetFairyQueenWeaponsColor(0f, 0f, new float?(hueOverride));
-            Color fairyQueenWeaponsColor = proj.GetFairyQueenWeaponsColor(0.5f, 0f, new float?(hueOverride));
-            Texture2D value = TextureAssets.Projectile[proj.type].Value;
-            vector += (proj.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * proj.scale / 2;
-            Vector2 origin = value.Frame(1, 1, 0, 0, 0, 0).Size() / 2f;
-            //Vector2 origin = Vector2.UnitY * value.Height;
-            Color color = Color.White * proj.Opacity;
-            color.A = (byte)(color.A * 0.7f);
-            fairyQueenWeaponsColor.A /= 2;
-            float scale = proj.scale;
-            float num = proj.rotation - 1.57079637f;
-            float num2 = proj.Opacity * 0.3f;
-
-            float ai0 = 0; //i have no fucking clue what this number does
-            if (num2 > 0f)
-            {
-                float lerpValue = Utils.GetLerpValue(60f, 50f, ai0, true);
-                float scale2 = Utils.GetLerpValue(70f, 50f, ai0, true) * Utils.GetLerpValue(40f, 45f, ai0, true);
-                for (float num3 = 0f; num3 < 1f; num3 += 0.166666672f)
-                {
-                    Vector2 value2 = num.ToRotationVector2() * -120f * num3 * lerpValue;
-                    Main.EntitySpriteDraw(value, vector + value2, null, fairyQueenWeaponsColor * num2 * (1f - num3) * scale2, num, origin, scale * 1.5f, SpriteEffects.None, 0);
-                }
-                for (float num4 = 0f; num4 < 1f; num4 += 0.25f)
-                {
-                    Vector2 value3 = (num4 * 6.28318548f + num).ToRotationVector2() * 4f * scale;
-                    Main.EntitySpriteDraw(value, vector + value3, null, fairyQueenWeaponsColor * num2, num, origin, scale, SpriteEffects.None, 0);
-                }
-            }
-            HallowSword sword = proj.ModProjectile != null && proj.ModProjectile is HallowSword ? proj.As<HallowSword>() : null;
             const float slashTime = 5;
-            float fade = (float)(sword.SlashCD + slashTime - sword.SlashCDMax) / slashTime;
-            Color fadeColor = Color.Lerp(Color.Transparent, Color.LightGoldenrodYellow with { A = 0 }, fade);
-            if (sword != null && sword.Action == 2 && sword.SlashCD >= sword.SlashCDMax - slashTime)
+            float fade = (float)(SlashCD + slashTime - SlashCDMax) / slashTime;
+            Color fadeColor = Color.Lerp(Color.Transparent, Color.Silver with { A = 0 }, fade);
+            if (Action == 2 && SlashCD >= SlashCDMax - slashTime)
             {
                 const int SlashImages = 100; //lol
                 for (int i = 0; i < SlashImages; i++)
                 {
                     float frac = 1 - (float)i / SlashImages;
-                    float angle = sword.SlashRotation + sword.SlashArc * frac;
-                    Vector2 imagePos = proj.Center - Main.screenPosition + (angle - MathHelper.PiOver2).ToRotationVector2() * value.Width * proj.scale / 2;
+                    float angle = SlashRotation + SlashArc * frac;
+                    Vector2 imagePos = Projectile.Center - Main.screenPosition + (angle - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
                     float imageRot = angle - MathHelper.PiOver2;
                     Color imageColor = Color.Lerp(Color.Transparent, fadeColor, frac);
-                    Main.EntitySpriteDraw(value, imagePos, null, imageColor, imageRot, origin, scale, SpriteEffects.None, 0);
-                    //Main.EntitySpriteDraw(value, imagePos, null, fairyQueenWeaponsColor * num2 * 0.5f * (1f - frac), imageRot, origin, scale, SpriteEffects.None, 0);
+                    Main.EntitySpriteDraw(glowValue, imagePos, null, imageColor, imageRot, origin, scale, SpriteEffects.None, 0);
                 }
             }
-            Main.EntitySpriteDraw(value, vector, null, color, num, origin, scale, SpriteEffects.None, 0);
-            Main.EntitySpriteDraw(value, vector, null, fairyQueenWeaponsColor * num2 * 0.5f, num, origin, scale, SpriteEffects.None, 0);
-        }
-
-        public static void PrepareDrawnEntityDrawing(Entity entity, int intendedShader)
-        {
-            Main.CurrentDrawnEntity = entity;
-            if (intendedShader != 0)
-            {
-                if (Main.CurrentDrawnEntityShader == 0 || Main.CurrentDrawnEntityShader == -1)
-                {
-                    Main.spriteBatch.End();
-                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-                }
-            }
-            else if (Main.CurrentDrawnEntityShader != 0 && Main.CurrentDrawnEntityShader != -1)
-            {
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-            }
-            Main.CurrentDrawnEntityShader = intendedShader;
+            Main.EntitySpriteDraw(value, vector, null, lightColor, rot, origin, scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(glowValue, vector, null, Color.White * Projectile.Opacity * Math.Max(fade, 0.6f), rot, origin, scale, SpriteEffects.None, 0);
+            return false;
         }
     }
 }

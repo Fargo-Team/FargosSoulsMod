@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Присутствие Мутанта
-	Description: Получаемое здоровье и радиус грэйза снижены, некоторые переключаемые эффекты выключены
+	Description: Получаемое здоровье и радиус грэйза снижены, некоторые уклонения и миньоны отключены
 }
 
 SoulBurnBuff: {
@@ -215,7 +215,7 @@ DefenselessBuff: {
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Пламя Космоса
+	DisplayName: Пламя вселенной
 	Description: Сами небеса судят вас
 }
 
@@ -317,8 +317,8 @@ PoweroftheCosmosBuff: {
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
 	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
-	LifeUp: +5 макс. здоровья
-	LifeDown: -5 макс. здоровья
+	LifeUp: +5 к макс. запасу здоровья
+	LifeDown: -5 к макс. запасу здоровья
 }
 
 OceanicSealBuff: {
@@ -485,11 +485,6 @@ BabyLifelightBuff: {
 ShellSmashBuff: {
 	DisplayName: Разбитый панцирь
 	Description: Скорость передвижения и атаки резко увеличены
-}
-
-CrimsonRegenBuff: {
-	DisplayName: Багряное исцеление
-	Description: Ваша жизненная сила накапливается
 }
 
 FirstStrikeBuff: {
@@ -784,4 +779,16 @@ GelatinMinionBuff: {
 BabyBaronBuff: {
 	DisplayName: Баронет Бранный
 	Description: Баронет следует за вами
+}
+
+DeerSinewBuff: {
+	DisplayName: Оленье сухожилие
+	Description:
+		'''
+		Позволяет совершать рывок без предназначенных для этого аксессуаров
+		Для этого дважды нажмите клавишу передвижения
+		При получении урона вы ненадолго замедляетесь
+		Вы наносите в 0,9 раза меньше урона
+		Перечисленные эффекты аннулируются, если предмёт отключён или используется другой рывок
+		'''
 }

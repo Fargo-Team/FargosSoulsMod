@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Spirit;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             Item.width = 40;
             Item.height = 40;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.maxStack = 1;
             Item.useAnimation = 30;
             Item.useTime = 30;

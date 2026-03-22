@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.width = 30;
             Item.height = 10;
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;

@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	// DisplayName: Mutant Presence
-	// Description: Reduces healing received and graze radius, disables certain accessory effects
+	// Description: Reduces healing received and graze radius, disables dodges and most accessory minions
 }
 
 SoulBurnBuff: {
@@ -215,7 +215,7 @@ DefenselessBuff: {
 }
 
 FlamesoftheUniverseBuff: {
-	// DisplayName: Flames of the Cosmos
+	// DisplayName: Flames of the Universe
 	// Description: The heavens themselves have judged you
 }
 
@@ -485,11 +485,6 @@ BabyLifelightBuff: {
 ShellSmashBuff: {
 	// DisplayName: Shell Smash
 	// Description: Sharply raised movement and attack speed
-}
-
-CrimsonRegenBuff: {
-	// DisplayName: Crimson Healing
-	// Description: Your lifeforce is building up
 }
 
 FirstStrikeBuff: {
@@ -784,4 +779,16 @@ GelatinMinionBuff: {
 BabyBaronBuff: {
 	// DisplayName: Baronet, The Banished One
 	// Description: Baronet follows you
+}
+
+DeerSinewBuff: {
+	// DisplayName: Deer Sinew
+	/* Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		''' */
 }

@@ -3,8 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
@@ -75,8 +73,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             for (int i = 0; i < 5; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Iron, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
             }
         }
         public override bool PreDraw(ref Color lightColor)
@@ -86,9 +88,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
 
             SpriteEffects effects = SpriteEffects.None;
 

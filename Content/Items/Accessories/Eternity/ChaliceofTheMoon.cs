@@ -1,12 +1,15 @@
-﻿using System.Collections.Generic;
+﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -21,7 +24,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
         public override void SetStaticDefaults()
         {        
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()
@@ -30,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.height = 20;
             Item.accessory = true;
             //Item.defense = 10;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 8);
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noUseGraphic = true;
@@ -54,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.AddEffect<ChalicePotionEffect>(Item);
             player.AddEffect<MasoTrueEyeMinion>(Item);
 
-            player.FargoSouls().GravityGlobeEXItem = Item;
+            player.FargoSouls().ChaliceofTheMoonItem = Item;
             player.FargoSouls().WingTimeModifier += 1f;
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)

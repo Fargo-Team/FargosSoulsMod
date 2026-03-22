@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             if (target.onFire || target.onFire2 || target.onFire3 || target.onFrostBurn || target.onFrostBurn2 || target.shadowFlame ||
-                target.FargoSouls().FlamesoftheUniverse || target.FargoSouls().SoulBurn)
+                target.FargoSouls().FlamesoftheCosmos || target.FargoSouls().SoulBurn)
             {
                 modifiers.SourceDamage *= 1.2f;
             }

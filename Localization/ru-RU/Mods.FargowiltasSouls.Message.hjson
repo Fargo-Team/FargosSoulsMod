@@ -1,4 +1,4 @@
-MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
+﻿MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
 
 WorldUpdatingSystem: {
 	EternityOn: Режим Вечность включён!
@@ -6,7 +6,7 @@ WorldUpdatingSystem: {
 	EternityWrongDifficulty: Слишком низкая сложность, режим Вечность не может быть включён.
 	EternityMasterWarning: Внимание! Режим Вечность не предназначен для режима мастера; режим эксперта рекомендован!
 	MasochistOn: Режим мастера и Вечность объединены: режим Мазохиста активирован!!
-	MasochistOnZenith: Режим мастера и сид Get fixed boi объединены: режим Мазохиста активирован!!
+	MasochistOnZenith: Режим мастера и зерно Get fixed boi объединены: режим Мазохиста активирован!!
 	MasochistFTWWarning: Мазохист и FTW объединены! Этот режим [c/FF0000:чрезвычайно] сложен!! Продолжайте на свой страх и риск!
 	MasochistOff: Режим Мазохиста деактивирован.
 	BloodMoonCancel: Кровавая луна передумала и ушла...
@@ -15,6 +15,13 @@ WorldUpdatingSystem: {
 	TavernkeepPortal: Вы чувствуете излучение нечистой энергии неподалёку...
 }
 
+VagrantSoul: {
+	VagrantSoul1: Дух поспешно улетает...
+	VagrantSoul2: Тихий шёпот проносится по всей пустыне...
+	VagrantSoul3: Толчки расходятся из пирамиды...
+}
+
+WorldGen.Pyramid: Закапываем саркофаг
 Revived: Вы были возрождены!
 NoMusic1: Мод Fargo's Music не был найден!
 NoMusic2: Пожалуйста, установите и включите мод Fargo's Music для полноценного опыта!!

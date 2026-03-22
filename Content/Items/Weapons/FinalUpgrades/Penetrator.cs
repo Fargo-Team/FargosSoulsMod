@@ -15,7 +15,7 @@ using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
-    [LegacyName("HentaiSword")]
+    [LegacyName("HentaiSpear")]
     public class Penetrator : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);

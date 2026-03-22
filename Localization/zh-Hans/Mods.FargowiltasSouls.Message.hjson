@@ -15,6 +15,13 @@ WorldUpdatingSystem: {
 	// TavernkeepPortal: A foul energy radiates nearby...
 }
 
+VagrantSoul: {
+	// VagrantSoul1: The spirit hurries away...
+	// VagrantSoul2: Faint whispers are heard throughout the desert...
+	// VagrantSoul3: A rumble echoes from the pyramid...
+}
+
+// WorldGen.Pyramid: Burying a sarcophagus
 Revived: 你复活了！
 NoMusic1: 未加载Fargo的音乐Mod（Fargo's Music Mod）！
 NoMusic2: 请加载Fargo的音乐Mod以获得完整的游戏体验！！

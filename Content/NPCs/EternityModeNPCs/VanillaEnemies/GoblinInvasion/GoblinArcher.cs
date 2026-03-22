@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(2, 5) * npc.spriteDirection, -Main.rand.NextFloat(19, 22)), ModContent.ProjectileType<GoblinArrow>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: player.whoAmI, ai1: (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1 : 0);
+                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(2, 5) * npc.spriteDirection, -Main.rand.NextFloat(19, 22)), ModContent.ProjectileType<GoblinArrow>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, ai0: player.whoAmI, ai1: (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1 : 0);
                         shootTimer = 1;
                     }
                     if (npc.collideY)

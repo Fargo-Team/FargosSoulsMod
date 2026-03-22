@@ -27,7 +27,6 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using FargowiltasSouls.Content.Projectiles.Masomode.Bosses.MechanicalBosses;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -1299,8 +1298,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.ai[2] -= 0.5f;
                     if (npc.ai[2] > 50)
                     {
-                        npc.ai[2] -= modifier;
-                        npc.ai[2] -= 0.3f;
+                        npc.ai[2] -= (0.4f + 0.3f * modifier);
                     }
                     else
                     {
@@ -1427,7 +1425,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         for (int i = 0; i < FlameWheelCount; i++)
                                         {
                                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed * (baseRotation + MathHelper.TwoPi / FlameWheelCount * i).ToRotationVector2(),
-                                                ModContent.ProjectileType<MechElectricOrbTelegraphed>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: MechElectricOrb.Green);
+                                                ModContent.ProjectileType<MechElectricOrb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: MechElectricOrb.Green);
                                             if (p != Main.maxProjectiles)
                                                 Main.projectile[p].timeLeft = timeLeft;
                                         }

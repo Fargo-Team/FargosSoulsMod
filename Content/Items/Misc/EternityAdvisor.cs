@@ -17,6 +17,8 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using FargowiltasSouls.Assets.Textures;
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Content.UI.EModeAdvisor;
 
 namespace FargowiltasSouls.Content.Items.Misc
 {
@@ -132,7 +134,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
             else if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin])
             {
-                summonType = ModContent.ItemType<CoffinSummon>();
+                summonType = ModContent.ItemType<CursedArtifact>();
                 build += GetBuildText(
                     Main.rand.Next(new int[] { ItemID.SpectreBoots, ItemID.LightningBoots, ItemID.FrostsparkBoots }),
                     Main.rand.Next(new int[] { ItemID.EoCShield, ModContent.ItemType<JungleEnchant>() })
@@ -706,11 +708,14 @@ namespace FargowiltasSouls.Content.Items.Misc
         {
             if (player.ItemTimeIsZero)
             {
-                GetBossHelp(out string dialogue, player);
-                if (player.whoAmI == Main.myPlayer)
-                    Main.NewText(dialogue);
+                FargoUIManager.Toggle<EModeAdvisorUI>();
 
-                SoundEngine.PlaySound(SoundID.Meowmere, player.Center);
+                //GetBossHelp(out string dialogue, player);
+                //if (player.whoAmI == Main.myPlayer)
+                //    Main.NewText(dialogue);
+
+                if (FargoUIManager.IsOpen<EModeAdvisorUI>())
+                    SoundEngine.PlaySound(SoundID.Meowmere, player.Center);
             }
             return true;
         }

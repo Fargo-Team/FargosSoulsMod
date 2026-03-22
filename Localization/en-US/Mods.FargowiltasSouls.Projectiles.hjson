@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Forbidden Tornado
 FossilBone.DisplayName: Fossil Bone
 FrostIcicle.DisplayName: Frost Icicle
 GladiatorJavelin.DisplayName: Javelin
-GoldShellProj.DisplayName: Gold Shell
 GrowingPumpkin.DisplayName: Pumpkin
 IronParry.DisplayName: Iron Parry
 MegaFlameburst.DisplayName: Mega Flameburst
@@ -692,7 +691,7 @@ PlanteraTrapper.DisplayName: Plantera Trapper
 PlanteraMushroomThing.DisplayName: Plantera Mushroom Thing
 RainExplosion.DisplayName: Rain Explosion
 CoffinSlamShockwave.DisplayName: Slam Shockwave
-CoffinWaveShot.DisplayName: Shadowflame Waveshot
+CoffinWaveShot.DisplayName: Shadowflame Snake
 CoffinDarkSouls.DisplayName: Dark Soul
 CoffinHand.DisplayName: Cursed Coffin's Hand
 CoffinRandomStuff.DisplayName: Cursed Artillery
@@ -946,7 +945,6 @@ AcornLog.DisplayName: Acorn Log
 MeltingSnow.DisplayName: Melting Snow
 MeltedSnowPile.DisplayName: Melted Snow Pile
 WriggleFly.DisplayName: Wriggle Fly
-BoneSword.DisplayName: Bone Sword
 GelatinMinion.DisplayName: Gelatin Subject
 GelatinCrystalProj.DisplayName: Gelatin Crystal
 BabyBaron.DisplayName: Baby Baron
@@ -961,3 +959,9 @@ SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
 QueenSlimeFlash.DisplayName: Queen Slime Flash
 CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+BloodyGore.DisplayName: Bloody Gore
+SwordHitbox.DisplayName: Sword
+HazardCircle.DisplayName: Hazard Circle
+SlimeBloodsplosion.DisplayName: Slime Explosion
+ShadowflameSlash.DisplayName: Shadowflame Slash
+ShadowflameStab.DisplayName: Shadowflame Stab

@@ -230,7 +230,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             if (WorldSavingSystem.EternityMode)
             {
-                target.AddBuff(BuffID.BrokenArmor, 300);
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 300);
             }
         }

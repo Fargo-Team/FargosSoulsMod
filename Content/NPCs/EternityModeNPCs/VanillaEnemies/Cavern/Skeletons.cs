@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -10,6 +10,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,7 +18,7 @@ using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
-    public class Skeletons : EModeNPCBehaviour
+    public class Skeletons : ArmedFighter
     {
         public static int[] MeleeSkeletons = [
         NPCID.Skeleton,
@@ -37,9 +38,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public static int[] AllSkeletons = [.. MeleeSkeletons, .. RangedSkeletons];
         public int AttackTimer;
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(AllSkeletons);
-        public int HeldProjectile = -1;
-        public float ArmRotation;
-        public float SwordRotation;
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(AttackTimer);
@@ -51,11 +49,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void SetDefaults(NPC npc)
         {
             bool skeletong = false;
+            int index = 0;
             for (int i = 0; i < MeleeSkeletons.Length; i++)
             {
                 if (MeleeSkeletons[i] == npc.type)
                 {
                     skeletong = true;
+                    index = i;
                     break;
                 }
             }
@@ -65,40 +65,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 npc.lifeMax = (int)(npc.lifeMax * 1.5f);
                 npc.damage = (int)(npc.damage * 1.5f);
                 npc.knockBackResist *= 0.6f;
+                swordRotation = MathHelper.ToRadians(200);
+                armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
+                armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms");
+                swordTexture = "Terraria/Images/Item_" + ItemID.BoneSword;
+                armSource = new Rectangle(0, 10 * index, 16, 8);
+                ShoulderOffset = new Vector2(9, 2);
+
+                if (npc.type == NPCID.SkeletonAstonaut)
+                {
+                    swordTexture = "Terraria/Images/Item_" + ItemID.GreenPhaseblade;
+                    ShoulderOffset = new Vector2(6, 2);
+                }
+                if (npc.type == NPCID.SkeletonAlien)
+                {
+                    swordTexture = "Terraria/Images/Item_" + ItemID.RedPhaseblade;
+                }
             }
 
         }
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            if (FargoSoulsUtil.HostCheck && HeldProjectile == -1 && MeleeSkeletons.Contains(npc.type))
-            {
-                ArmRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
-                SwordRotation = MathHelper.ToRadians(-200);
-                HeldProjectile = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BoneSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1, npc.whoAmI).whoAmI;
-            }
-        }
+        
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
             return false;
         }
-        public override bool CheckDead(NPC npc)
-        {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
-            {
-                npc.life = 0;
-                npc.HitEffect();
-                return false;
-            }
 
-            return base.CheckDead(npc);
-        }
-
-        public override void OnKill(NPC npc)
-        {
-            base.OnKill(npc);
-        }
         public static int TelegraphTime => 40;
         public static int AttackTime => 38;
         public static int EndlagTime => 20;
@@ -145,34 +136,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             //if (npc.type == NPCID.SkeletonTopHat) sword = TextureAssets.Item[ItemID.TaxCollectorsStickOfDoom]; //too small
             Rectangle source = new Rectangle(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
             spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, source.Height * npc.scale / 2 - 4), source, drawColor, npc.rotation, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
-            Vector2 armrot = ArmRotation.ToRotationVector2();
-            armrot.Y *= npc.spriteDirection;
-            int frameNumber = (npc.frame.Y / npc.frame.Height);
-            int offx = -9;
-            if (npc.type == NPCID.SkeletonAstonaut) offx = -6;
-            Vector2 armpos = npc.Center + new Vector2(offx * npc.spriteDirection *npc.scale, -4*npc.scale + (frameNumber % 5 == 0 ? 2 : 0));
-            Vector2 handPos = armpos + armrot.RotatedBy(npc.spriteDirection == -1 ? MathF.PI : 0) * armSource.Width * 0.6f * npc.scale;
 
-            Vector2 handOrigin = new Vector2(npc.spriteDirection == -1 ? 6 : sword.Width() - 6, sword.Height() - 6);
-            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            SpriteEffects swordEffects = effects;
+            float x = (1 - AttackTimer / (float)TelegraphTime) * 0.8f;
+            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime && AttackTimer > 0 ? x : 0);
             
-            float swordScale = 1;
-            //if (npc.type == NPCID.SkeletonTopHat) swordScale = 1.5f;
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor, npc.rotation + armrot.ToRotation() + Math.Abs(SwordRotation) * npc.spriteDirection, handOrigin, npc.scale * swordScale, swordEffects, 1);
-            if (AttackTimer < TelegraphTime && AttackTimer > 0)
-            {
-
-
-                float whiteness = (1 - AttackTimer / (float)TelegraphTime) * 0.8f;
-                spriteBatch.PrepareForShaders();
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
-                shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor * whiteness, npc.rotation + armrot.ToRotation() + Math.Abs(SwordRotation) * npc.spriteDirection, handOrigin, npc.scale * swordScale, swordEffects, 1);
-                spriteBatch.ResetToDefault();
-            }
-            spriteBatch.Draw(arm.Value, armpos - Main.screenPosition, armSource, drawColor, armrot.ToRotation() + npc.rotation, new Vector2(npc.spriteDirection == 1 ? 2 : armSource.Width-2, armSource.Height / 2), npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
-
             return false;
         }
         public override bool SafePreAI(NPC npc)
@@ -225,23 +192,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     {
                         float x = (AttackTimer - TelegraphTime) / (float)AttackTime;
                         //Main.NewText(x);
-                        ArmRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(10), MathHelper.ToRadians(-460), 1 - MathF.Pow(1 - x, 3));
-                        SwordRotation = Utils.AngleLerp(MathHelper.ToRadians(-200), MathHelper.ToRadians(-200 + 100), 1 - MathF.Pow(1 - x, 3));
-                        
+                        armRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(10), MathHelper.ToRadians(-460), 1 - MathF.Pow(1 - x, 3));
+                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(200), MathHelper.ToRadians(100), 1 - MathF.Pow(1 - x, 3));
+                        if (AttackTimer == TelegraphTime)
+                            SpawnHitbox(npc, 60, AttackTime);
                     }
                     else if (AttackTimer < TelegraphTime + AttackTime + EndlagTime) // endlag
                     {
                         float x = (AttackTimer - TelegraphTime - AttackTime) / (float)EndlagTime;
-                        ArmRotation = Utils.AngleLerp(MathHelper.ToRadians(-100), MathHelper.PiOver2 + MathHelper.ToRadians(10), x * x * x * x);
-                        SwordRotation = Utils.AngleLerp(MathHelper.ToRadians(-200 + 100), MathHelper.ToRadians(-200), x * x * x * x);
+                        armRotation = Utils.AngleLerp(MathHelper.ToRadians(-100), MathHelper.PiOver2 + MathHelper.ToRadians(10), x * x * x * x);
+                        swordRotation = Utils.AngleLerp(MathHelper.ToRadians(100), MathHelper.ToRadians(200), x * x * x * x);
                     }
                     else
                     {
                         AttackTimer = -90;
                         npc.netUpdate = true;
                         NetSync(npc);
-                        ArmRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
-                        SwordRotation = MathHelper.ToRadians(-200);
+                        armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
+                        swordRotation = MathHelper.ToRadians(200);
                         if (npc.collideY)
                             SoundEngine.PlaySound(SoundID.Dig, npc.Center);
                     }

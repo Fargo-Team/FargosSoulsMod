@@ -23,55 +23,38 @@ using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
 {
-    public class GoblinWarrior : EModeNPCBehaviour
+    public class GoblinWarrior : ArmedFighter
     {
         public override NPCMatcher CreateMatcher()
         {
             return new NPCMatcher().MatchType(NPCID.GoblinWarrior);
         }
-        float armRotation = MathHelper.ToRadians(-20);
-        float swordRotation = MathHelper.ToRadians(60);
+        public override void SetDefaults(NPC entity)
+        {
+            armRotation = MathHelper.ToRadians(70);
+            swordRotation = MathHelper.ToRadians(-30);
+            ShoulderOffset = new Vector2(8, 4);
+            armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
+            swordTexture = "Terraria/Images/Gore_410";
+            swordOriginSide = new Vector2(1, 1);
+            base.SetDefaults(entity);
+        }
         int attackTimer = -180;
         public static readonly int windupTime = 40;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy) return true;
             Asset<Texture2D> body = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArmless"));
-            Asset<Texture2D> arm = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm"));
-            Asset<Texture2D> sword = TextureAssets.Gore[410];
             Main.instance.LoadGore(410);
 
             int frameNumber = (npc.frame.Y / npc.frame.Height);
-            Vector2 armrot = armRotation.ToRotationVector2();
-            armrot.Y *= npc.spriteDirection;
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
-
-            Vector2 armPos = npc.Center - new Vector2(8 * npc.spriteDirection, 4 + (frameNumber % 3 == 0 ? 2 : 0));
-            Vector2 handPos = armPos + armrot.RotatedBy(MathHelper.PiOver2) * arm.Height()*0.8f*npc.scale;
-            Vector2 handOrigin = new Vector2(npc.spriteDirection == 1 ? 4 : sword.Width() - 4, sword.Height() - 4);
-            
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            SpriteEffects swordEffects = effects;
-            if (swordRotation < 0)
-            {
-                handOrigin.X = sword.Width() - handOrigin.X;
-                if (swordEffects == SpriteEffects.None) swordEffects = SpriteEffects.FlipHorizontally;
-                else swordEffects = SpriteEffects.None;
-            }
-
+            
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
-            spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor, npc.rotation + armrot.ToRotation() + Math.Abs(swordRotation)*npc.spriteDirection, handOrigin, npc.scale, swordEffects, 1);
-            if (attackTimer > -windupTime && attackTimer < 0)
-            {
-                float x = (attackTimer + 40) / 40f;
-                spriteBatch.PrepareForShaders();
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye).UseColor(Color.White);
-                shader.Apply();
-                spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, drawColor * x * 0.6f, npc.rotation + armrot.ToRotation() + Math.Abs(swordRotation) * npc.spriteDirection, handOrigin, npc.scale, swordEffects, 1);
-                spriteBatch.ResetToDefault();
 
-            }
-            spriteBatch.Draw(arm.Value, armPos - Main.screenPosition , null, drawColor, npc.rotation + armrot.ToRotation(), new Vector2(arm.Width()/2, 0), npc.scale, effects, 1);
+            float x = (attackTimer + 40) / 40f * 0.6f;
+            DrawSwordArm(npc, spriteBatch, drawColor, (attackTimer > -windupTime && attackTimer < 0) ? x : 0);
             return false;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
@@ -80,7 +63,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void OnKill(NPC npc)
         {
-            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: -1);
+            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(0, -5), ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
             base.OnKill(npc);
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -121,7 +104,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (attackTimer > -windupTime && attackTimer < 0)
             {
                 float x = (attackTimer + 40) / 40f;
-                armRotation = Utils.AngleLerp(MathHelper.ToRadians(-40), MathHelper.ToRadians(-160), x);
+                armRotation = Utils.AngleLerp(MathHelper.ToRadians(70), MathHelper.ToRadians(-50), x);
                 //swordRotation = MathHelper.ToRadians(130);
             }
             //swing down
@@ -129,18 +112,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 
                 float x = attackTimer / 30f;
-                armRotation = Utils.AngleLerp(MathHelper.ToRadians(-160), MathHelper.ToRadians(-20), 1 - MathF.Pow(1 - x, 3));
-                swordRotation = MathHelper.ToRadians(130);
-
+                armRotation = Utils.AngleLerp(MathHelper.ToRadians(-50), MathHelper.ToRadians(90), 1 - MathF.Pow(1 - x, 3));
+                swordRotation = MathHelper.ToRadians(60);
+                if (attackTimer == 1)
+                {
+                    SpawnHitbox(npc, 40, 60, MathHelper.ToRadians(50));
+                }
 
             }
             //swing up
             if (attackTimer > 30 && attackTimer < 60)
             {
                 float x = (attackTimer-30) / 30f;
-                armRotation = Utils.AngleLerp(MathHelper.ToRadians(-20), MathHelper.ToRadians(-160), 1 - MathF.Pow(1 - x, 3));
-                swordRotation = MathHelper.ToRadians(-230);
-                
+                armRotation = Utils.AngleLerp(MathHelper.ToRadians(90), MathHelper.ToRadians(-50), 1 - MathF.Pow(1 - x, 3));
+                swordRotation = MathHelper.ToRadians(100);
+                flipSword = true;
             }
             //dash
             if (attackTimer == 0 || attackTimer == 30)
@@ -150,25 +136,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     npc.spriteDirection = npc.Center.X > Main.player[npc.target].Center.X ? -1 : 1;
                 }
                 float speed = Goblins.WarriorDashSpeed;
-                if (npc.TryGetGlobalNPC(out Goblins goblin))
+                if (FargoSoulsUtil.HostCheck && npc.TryGetGlobalNPC(out Goblins goblin))
                 {
-                    if (goblin.BuffedTime > 0) speed = Goblins.WarriorDashSpeedBuffed;
+                    if (goblin.BuffedTime > 0 && attackTimer == 30) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + new Vector2(20 * npc.spriteDirection, 0), new Vector2(10*npc.spriteDirection, 0), ModContent.ProjectileType<ShadowflameSlash>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
                 }
                 npc.knockBackResist = 0;
                 npc.velocity.X = npc.spriteDirection * speed;
                 SoundEngine.PlaySound(SoundID.DD2_JavelinThrowersAttack, npc.Center);
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: npc.whoAmI, ai1: 1);
                 npc.netUpdate = true;
             }
             //reset
             if (attackTimer == 60)
             {
                 npc.knockBackResist = ContentSamples.NpcsByNetId[npc.type].knockBackResist / 10;
-                armRotation = MathHelper.ToRadians(-windupTime);
-                swordRotation = MathHelper.ToRadians(60);
+                armRotation = MathHelper.ToRadians(70);
+                swordRotation = MathHelper.ToRadians(-30);
                 attackTimer = -180;
                 npc.netUpdate = true;
+                flipSword = false;
             }
             //slow down
             if (attackTimer > -windupTime)

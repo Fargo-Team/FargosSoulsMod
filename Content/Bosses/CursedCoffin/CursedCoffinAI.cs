@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -70,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             Targeting();
             Player player = Main.player[NPC.target];
-            if (!player.Alive() || player.Distance(CoffinArena.Center.ToWorldCoordinates()) > 1000)
+            if (!player.Alive() || player.Distance(CoffinArena.FightCenter) > 1000)
             {
                 NPC.active = false;
                 NPC.netUpdate = true;
@@ -100,6 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Main.NewText(states);
             */
             //Defaults
+            Closing = false;
             NPC.defense = NPC.defDefense;
             if (Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
                 NPC.defense += 15;
@@ -151,7 +153,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             if (WorldGen.SolidTile(tile) && !WorldGen.SolidTile(tileUnder))
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60));
+                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60), NPC.whoAmI, Main.rand.Next(0, 8));
                                 break;
                             }
                         }
@@ -159,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 }
             }
             // Arena stuff
-            Vector2 arenaCenter = CoffinArena.Center.ToWorldCoordinates();
+            Vector2 arenaCenter = CoffinArena.FightCenter;
             float distanceX = Math.Abs(localPlayer.Center.X - arenaCenter.X);
             float threshold = CoffinArena.VectorWidth / 2f;
             int DustType = DustID.Sand;
@@ -240,9 +242,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.Opening)]
 		public void Opening()
 		{
+            NPC.Opacity = 1;
             if (Timer == 2)
             {
-                EModeUtils.DropSummon(NPC, ModContent.ItemType<CoffinSummon>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], ref droppedSummon, WorldSavingSystem.EternityMode);
+                
             }
 			if (Timer >= 0)
 			{
@@ -294,7 +297,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 			const int TransTime = 90;
 			//NPC.velocity = -Vector2.UnitY * 5 * (1 - (Timer / (TransTime * 1.5f)));
-			NPC.velocity = (CoffinArena.Center.ToWorldCoordinates() - NPC.Center) * 0.05f;
+			NPC.velocity = (CoffinArena.FightCenter - NPC.Center) * 0.05f;
             NPC.rotation = Main.rand.NextFloat(MathF.Tau * 0.06f * (Timer / TransTime));
 			SoundEngine.PlaySound(SpiritDroneSFX, NPC.Center);
             NPC.HitSound = SoundID.NPCHit4;
@@ -340,6 +343,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			}
 			else
 			{
+                Closing = true;
 				if (++NPC.frameCounter % 60 == 59)
 					Frame--;
 			}
@@ -374,6 +378,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else
             {
+                Closing = true;
                 if (++NPC.frameCounter % 30 == 29)
                     Frame--;
             }
@@ -388,6 +393,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             HoverSound();
             const int PrepTime = 70;
 
+            Closing = true;
             if (++NPC.frameCounter % 10 == 9 && Frame > 0)
                 Frame--;
 
@@ -501,8 +507,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 					NPC.velocity = Vector2.Zero;
 				}
 			}
-            if (Math.Abs(NPC.Center.X - CoffinArena.Center.ToWorldCoordinates().X) > (CoffinArena.Width * 8) - NPC.width / 2)
-                if (NPC.velocity.X.NonZeroSign() != NPC.HorizontalDirectionTo(CoffinArena.Center.ToWorldCoordinates()))
+            if (Math.Abs(NPC.Center.X - CoffinArena.FightCenter.X) > (CoffinArena.Width * 8) - NPC.width / 2)
+                if (NPC.velocity.X.NonZeroSign() != NPC.HorizontalDirectionTo(CoffinArena.FightCenter))
                     NPC.velocity.X = 0;
         }
 
@@ -513,8 +519,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			float progress = 1 - (Timer / TelegraphTime);
 			Vector2 maskCenter = MaskCenter();
 
-            Vector2 desiredPos = WorldSavingSystem.CoffinArenaCenter.ToWorldCoordinates();
-            Movement(desiredPos, 0.1f, 14, 5, 0.08f, 20);
+            Vector2 desiredPos = CoffinArena.FightCenter;
+            Movement(desiredPos, 0.5f, 14, 5, 0.08f, 20);
 			float dist = NPC.Distance(desiredPos);
 			if (dist > 50)
 				Timer = -1;
@@ -538,7 +544,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			}
 			else if (Timer == TelegraphTime)
 			{
-				SoundEngine.PlaySound(BigShotSFX, maskCenter);
+				SoundEngine.PlaySound(SoundID.Item151, maskCenter);
 				int shots = Main.expertMode ? WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 11 : 9 : 7 : 5;
 				if (FargoSoulsUtil.HostCheck)
 				{
@@ -576,9 +582,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.5f }, NPC.Center);
                     SoundEngine.PlaySound(SlamSFX, NPC.Center);
                     Timer = -180;
-					int dir = Math.Sign(Player.Center.X - CoffinArena.Center.ToWorldCoordinates().X);
+					int dir = Math.Sign(Player.Center.X - CoffinArena.FightCenter.X);
                     int leniencyTime = WorldSavingSystem.MasochistModeReal ? -10 : WorldSavingSystem.EternityMode ? 30 : Main.expertMode ? 40 : 50;
-                    Vector2 center = CoffinArena.Center.ToWorldCoordinates();
+                    Vector2 center = CoffinArena.FightCenter;
                     const int ProjCount = 20;
 
                     if (!Main.dedServ)
@@ -593,7 +599,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 						Point tile = projPos.ToTileCoordinates();
 						for (int safety = 0; safety < 100; safety++)
 						{
-							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && Main.tile[tile.X, tile.Y].TileType == TileID.SandstoneBrick)
+							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && SoulsTileSets.AllowedTilesForCoffinBrickfall[Main.tile[tile.X, tile.Y].TileType])
 								break;
 							tile.Y -= 1;
                         }
@@ -611,7 +617,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 						
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80));
+                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80), NPC.whoAmI, Main.rand.Next(0, 8));
 
                     }
 
@@ -692,6 +698,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 int delay = 45;
                 if (WorldSavingSystem.MasochistModeReal)
                     delay -= 5;
+                Closing = true;
 				if (++NPC.frameCounter % delay == delay - 1 && Frame > 0)
 					Frame--;
 			}
@@ -753,7 +760,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 float incline = MathF.Abs(MathF.Sin(angle));
                 float angledHeight = (int)(MathHelper.Lerp(NPC.height, NPC.width, incline) * NPC.scale);
                 Vector2 desiredPos =
-                    CoffinArena.Center.ToWorldCoordinates() +
+                    CoffinArena.FightCenter +
                     Vector2.UnitY * ((CoffinArena.Height * 8) - (angledHeight)) +
                     Vector2.UnitX * Math.Sign(NPC.Center.X - Player.Center.X) * (CoffinArena.Width * 8 - (NPC.width * 1.5f));
                 CoffinArena.ClampWithinArena(desiredPos, NPC);
@@ -787,8 +794,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				{
 					RandomProj = Main.rand.Next(3) switch
 					{
-						1 => 5,
-						2 => 6,
+						1 => Main.rand.Next(5, 8),
+						2 => Main.rand.Next(8, 11),
 						_ => Main.rand.Next(5)
 					};
 					NPC.netUpdate = true;
@@ -797,8 +804,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 				{
 					SoundStyle sound = RandomProj switch
 					{
-						5 => SoundID.Item106,
-						6 => SoundID.NPCHit2,
+						5 or 6 or 7 => SoundID.Item106,
+						>=8 => SoundID.NPCHit2,
 						_ => SoundID.Item101
 					};
 					SoundEngine.PlaySound(sound, NPC.Center);
@@ -828,6 +835,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			else
 			{
 				NPC.velocity *= 0.96f;
+                Closing = true;
 				if (++NPC.frameCounter % 30 == 29 && Frame > 0)
 					Frame--;
                 NPC.rotation *= 0.95f;
@@ -838,14 +846,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 		#region Help Methods
 		public void HoverSound() => SoundEngine.PlaySound(SoundID.Item24 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew, Pitch = -0.5f, Volume = 10f }, NPC.Center);
 
-		public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
-		{
-			if (NPC.Distance(pos) > slowdown)
-				NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * maxSpeed, accel);
-			else
-				NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * lowspeed, decel);
-		}
-		public bool Targeting()
+        public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
+        {
+            accel = accel * 5;
+            decel = decel * 5;
+            float resistance = NPC.velocity.Length() * accel / (maxSpeed);
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, pos, NPC.velocity, accel - resistance, decel + resistance);
+        }
+        public bool Targeting()
 		{
 			Player player = Main.player[NPC.target];
 			//Targeting
@@ -864,6 +872,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     else
                     {
+                        Closing = true;
                         if (++NPC.frameCounter % 6 == 5)
                             if (Frame > 0)
                                 Frame--;

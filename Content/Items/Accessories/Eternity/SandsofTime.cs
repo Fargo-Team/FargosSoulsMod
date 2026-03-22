@@ -1,5 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Assets;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -25,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {           
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -33,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
 
             Item.useAnimation = 20;
@@ -60,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.GetDamage(DamageClass.Generic) += 0.04f;
             ActiveEffects(player);
         }
-        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.MasochistSoul ? 60 : 60 * 5;
+        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.SoulofTheMaster ? 60 : 60 * 5;
         public static void Use(Player player)
         {
             var modPlayer = player.FargoSouls();

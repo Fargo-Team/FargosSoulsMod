@@ -5,6 +5,7 @@ using System.Linq;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
@@ -371,7 +372,6 @@ namespace FargowiltasSouls.Core.Globals
 
                         if (day && NPC.downedGolemBoss && (noBiome || dungeon) && normalSpawn)
                             pool[NPCID.CultistArcherWhite] = .01f;
-
                         float scoutRate = 0.07f;
                         int xFromSpawn = Math.Abs(x - Main.spawnTileX);
                         bool goblinCondition = (xFromSpawn > Main.maxTilesX / 3 || Main.remixWorld) && noBiome && normalSpawn;
@@ -397,8 +397,6 @@ namespace FargowiltasSouls.Core.Globals
 
                         if (cavern && normalSpawn)
                         {
-                            if (noBiome && NPC.downedBoss3)
-                                pool[NPCID.DarkCaster] = .02f;
                             if (noBiome && (!pool.ContainsKey(NPCID.RockGolem) || pool[NPCID.RockGolem] < 0.01f))
                                 pool[NPCID.RockGolem] = 0.01f;
                         }
@@ -408,17 +406,6 @@ namespace FargowiltasSouls.Core.Globals
 
                         if (spiderCave && !NPC.savedStylist && !NPC.AnyNPCs(NPCID.WebbedStylist))
                             pool[NPCID.WebbedStylist] = .5f;
-                    }
-                    else if (underworld && normalSpawn)
-                    {
-                        if (wallHackerSpawn)
-                            pool[NPCID.LeechHead] = .02f;
-                        pool[NPCID.BlazingWheel] = .05f;
-                    }
-                    else if (sky && normalSpawn)
-                    {
-                        if (NPC.downedBoss2 && wallHackerSpawn && (x / 16f < Main.maxTilesX * 0.45 || x / 16f > Main.maxTilesX * 0.55)) //harpy condition
-                            pool[NPCID.MeteorHead] = .1f;
                     }
 
                     //height-independent biomes
@@ -444,11 +431,6 @@ namespace FargowiltasSouls.Core.Globals
                         if (spawnInfo.Water)
                         {
                             pool[NPCID.AnglerFish] = .1f;
-                        }
-
-                        if (wallHackerSpawn)
-                        {
-                            pool[NPCID.PigronHallow] = .006f;
                         }
 
                         if (Main.bloodMoon && spawnInfo.Water)
@@ -506,8 +488,6 @@ namespace FargowiltasSouls.Core.Globals
                                     pool[NPCID.Raven] = .1f;
                                 }
 
-                                if (NPC.downedMechBossAny && wallHackerSpawn)
-                                    pool[NPCID.Probe] = 0.01f;
 
                                 /*if (NPC.downedPlantBoss)
                                 {
@@ -516,51 +496,6 @@ namespace FargowiltasSouls.Core.Globals
                                     pool[NPCID.TacticalSkeleton] = .005f;
                                 }*/
                             }
-
-                            if (noInvasion && normalSpawn)
-                            {
-                                #region night pumpkin moon, frost moon
-                                if (noBiome)
-                                {
-                                    pool[NPCID.Scarecrow1] = .01f;
-                                    pool[NPCID.Scarecrow2] = .01f;
-                                    pool[NPCID.Scarecrow3] = .01f;
-                                    pool[NPCID.Scarecrow4] = .01f;
-                                    pool[NPCID.Scarecrow5] = .01f;
-                                    pool[NPCID.Scarecrow6] = .01f;
-                                    pool[NPCID.Scarecrow7] = .01f;
-                                    pool[NPCID.Scarecrow8] = .01f;
-                                    pool[NPCID.Scarecrow9] = .01f;
-                                    pool[NPCID.Scarecrow10] = .01f;
-                                }
-                                else //in some biome
-                                {
-                                    if (hallow)
-                                    {
-                                        pool[NPCID.PresentMimic] = .01f;
-                                    }
-                                    else if (crimson || corruption)
-                                    {
-                                        pool[NPCID.Splinterling] = .05f;
-                                    }
-
-                                    if (snow)
-                                    {
-                                        pool[NPCID.ZombieElf] = .02f;
-                                        pool[NPCID.ZombieElfBeard] = .02f;
-                                        pool[NPCID.ZombieElfGirl] = .02f;
-
-                                        pool[NPCID.ElfArcher] = .05f;
-                                        pool[NPCID.ElfCopter] = .01f;
-                                    }
-                                }
-                                #endregion
-                            }
-                        }
-
-                        if (hallow && normalSpawn)
-                        {
-                            pool[NPCID.GingerbreadMan] = .05f;
                         }
 
                         if (ocean && normalSpawn)
@@ -574,7 +509,6 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.BloodEelHead] = .02f;
                                 pool[NPCID.GoblinShark] = .02f;
                             }
-                            pool[NPCID.PigronHallow] = .06f;
                         }
                         else if (desert && normalSpawn)
                         {
@@ -583,19 +517,12 @@ namespace FargowiltasSouls.Core.Globals
                     }
                     else if (wideUnderground)
                     {
-                        if (cavern)
-                        {
-                            if (noBiome && NPC.downedBoss3)
-                                pool[NPCID.DarkCaster] = .05f;
-                        }
 
                         if (!NPC.savedWizard && !NPC.AnyNPCs(NPCID.BoundWizard))
                             pool[NPCID.BoundWizard] = .5f;
                     }
                     else if (underworld)
                     {
-                        pool[NPCID.LeechHead] = .025f;
-                        pool[NPCID.BlazingWheel] = .05f;
 
                         /*if (NPC.downedPlantBoss)
                         {
@@ -611,18 +538,8 @@ namespace FargowiltasSouls.Core.Globals
                     {
                         if (NPC.CountNPCS(NPCID.AngryNimbus) < 2) //abide by vanilla limit
                             pool[NPCID.AngryNimbus] = .1f;
-                        pool[NPCID.MeteorHead] = .05f;
                         pool[NPCID.MartianProbe] = .01f;
 
-                        if (NPC.downedGolemBoss)
-                        {
-                            pool[NPCID.SolarCrawltipedeHead] = .03f;
-                            pool[NPCID.VortexHornetQueen] = .03f;
-                            pool[NPCID.NebulaBrain] = .03f;
-                            pool[NPCID.StardustJellyfishBig] = .03f;
-                            pool[NPCID.AncientCultistSquidhead] = .03f;
-                            pool[NPCID.CultistDragonHead] = .03f;
-                        }
                     }
 
                     //height-independent biomes
@@ -634,13 +551,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.BigMimicJungle] = .0015f;
                         }
-                    }
-
-                    if (spawnInfo.Lihzahrd && spawnInfo.SpawnTileType == TileID.LihzahrdBrick && normalSpawn)
-                    {
-                        //pool[NPCID.BlazingWheel] = .1f;
-                        //pool[NPCID.SpikeBall] = .1f;
-                        //pool[NPCID.BigMimicJungle] = .1f;
                     }
 
                     if (ocean && spawnInfo.Water && normalSpawn)
@@ -1328,61 +1238,8 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
         }*/
-        public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            switch (npc.type)
-            {
-                case NPCID.EaterofWorldsHead:
-                case NPCID.WallofFlesh:
-                case NPCID.SkeletronPrime:
-                case NPCID.TheDestroyer:
-                case NPCID.Golem:
-                case NPCID.MoonLordCore:
-                    NPCID.Sets.NPCBestiaryDrawOffset[npc.type] = NPCID.Sets.NPCBestiaryDrawOffset[npc.type] with { CustomTexturePath = null };
-                    break;
-            }
-        }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.IsABestiaryIconDummy && npc.type is NPCID.EaterofWorldsHead or NPCID.WallofFlesh or NPCID.SkeletronPrime or NPCID.TheDestroyer or NPCID.Golem or NPCID.MoonLordCore)
-            {
-                bool emode = WorldSavingSystem.EternityMode;
-                Vector2 position = new Vector2(0);
-                float scale = 1;
-                switch (npc.type)
-                {
-                    case NPCID.EaterofWorldsHead:
-                        position = new(40, 22);
-                        break;
-                    case NPCID.WallofFlesh:
-                        {
-                            position = emode ? new(20f, -98f) : new(85, 52);
-                            scale = emode ? 0.60f : 1.03f;
-                        }
-                        break;
-                    case NPCID.SkeletronPrime:
-                        position = new(92, 50);
-                        break;
-                    case NPCID.TheDestroyer:
-                        position = new(80, 20);
-                        break;
-                    case NPCID.Golem:
-                        position = emode ? new(67, 48) : new(67, 52);
-                        break;
-                    case NPCID.MoonLordCore:
-                        {
-                            position = new(110, 55f);
-                            scale = 0.8f;
-                        }
-                        break;
-
-                }
-
-                Texture2D texture = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{npc.type}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Texture2D vanillaTexture = Main.Assets.Request<Texture2D>($"Images/UI/Bestiary/NPCs/NPC_{npc.type}", AssetRequestMode.ImmediateLoad).Value;
-                spriteBatch.Draw(emode ? texture : vanillaTexture, npc.Center - position, null, Color.White, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
-                return false;
-            }
             if (!WorldSavingSystem.EternityMode)
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 

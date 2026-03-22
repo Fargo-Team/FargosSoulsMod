@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Patreon.Volknet.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -18,13 +19,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 {
     public class NanoCore : PatreonModItem
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nano Core");
-            // Tooltip.SetDefault("When holding this, 7 nano units will appear and construct weapons.\nLeft click to attack and right click to switch weapons.\n\'The science sits in our side.\'");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "纳米核心");
-            //Tooltip.AddTranslation(GameCulture.Chinese, "手持时可以产生7个纳米单元组成武器。\n左键发动攻击，右键切换形态。\n\'科学站在我们这边\'");
-        }
 
         public override void SetDefaults()
         {
@@ -37,7 +31,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
             Item.useAnimation = 6;
             Item.value = Item.sellPrice(0, 15);
             Item.shoot = ModContent.ProjectileType<NanoBase>();
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noUseGraphic = true;
             Item.noMelee = true;

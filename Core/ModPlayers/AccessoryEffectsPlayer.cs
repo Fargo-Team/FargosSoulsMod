@@ -70,6 +70,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Player.immune = true;
             Player.immuneTime = 90;
+            Player.immuneNoBlink = true;
             Player.hurtCooldowns[0] = 90;
             Player.hurtCooldowns[1] = 90;
             Player.stealth = 1;
@@ -78,11 +79,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.statLife < goldHP)
                 Player.statLife = goldHP;
 
-            if (Player.ownedProjectileCounts[ModContent.ProjectileType<GoldShellProj>()] <= 0)
-                Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GoldShellProj>(), 0, 0, Main.myPlayer);
+            Player.IncrementCooldownTowards<GoldKeyEffect>(1, 40);
         }
 
-        
+
         public bool JungleJumping = false;
 
 
@@ -129,16 +129,37 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void OnLandingEffects()
         {
-            if (SlimyShieldFalling) //landing
+            if (Falling) //landing
             {
                 if (Player.velocity.Y < 0f)
-                    SlimyShieldFalling = false;
+                    Falling = false;
 
                 if (Player.velocity.Y == 0f)
                 {
-                    SlimyShieldFalling = false;
+                    Falling = false;
+                    SquirrelJumpTimer = 0;
+
                     if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {
+                        if (GoldShell && Player.GetCooldown<GoldKeyEffect>() > 30)
+                        {
+                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") with { Pitch = 0.4f}, Player.Center);
+
+                            for (int i = -10; i < 10; i++)
+                            {
+                                Dust d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Enchanted_Gold, Scale: 2);
+                                d.velocity.X += i;
+                                d.noGravity = true;
+
+                                if (Main.rand.NextBool(3))
+                                {
+                                    d = Dust.NewDustDirect(Player.BottomLeft, Player.width, 0, DustID.Teleporter);
+                                    d.velocity.X += i;
+                                    d.velocity.Y -= 2;
+                                }
+                            }
+                        }
+
                         if (SlimyShieldItem != null && Player.HasEffect<SlimyShieldEffect>() && Player.GetCooldown<SlimyShieldEffect>() == 0)
                         {
                             SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
@@ -154,11 +175,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else if (Player.velocity.Y > 3f)
             {
-                SlimyShieldFalling = true;
+                Falling = true;
             }
         }
-
-
 
 
         public void FrigidGraspKey()
@@ -566,11 +585,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void AbomWandUpdate()
         {
-            if (AbominableWandRevived) //has been revived already
+            if (AnabasisCellRevived) //has been revived already
             {
                 if (Player.statLife >= Player.statLifeMax2 && Player.statLife >= 400) //can revive again
                 {
-                    AbominableWandRevived = false;
+                    AnabasisCellRevived = false;
 
                     SoundEngine.PlaySound(SoundID.Item28, Player.Center);
 
@@ -875,7 +894,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (dreadEffect) // should still apply in litho
             {
-                if (!MasochistSoul)
+                if (!SoulofTheMaster)
                 {
                     Player.SetCooldown<DreadShellEffect>(120);
                     if (!silverEffect && !pumpkingEffect)

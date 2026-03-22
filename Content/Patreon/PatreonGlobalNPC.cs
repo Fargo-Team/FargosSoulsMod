@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -26,10 +27,28 @@ namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonGlobalNPC : GlobalNPC
     {
+        public bool FirstFrame;
+        public override bool InstancePerEntity => true;
         public override void ModifyShop(NPCShop shop)
         {
             if (shop.NpcType == NPCID.Steampunker)
                 shop.Add(new Item(ModContent.ItemType<RoombaPet>()) { shopCustomPrice = Item.buyPrice(copper: 50000) }, new Condition("Mods.FargowiltasSouls.Conditions.RoombaPetSold", () => SoulConfig.Instance.PatreonRoomba));
+        }
+        public override void SetDefaults(NPC npc)
+        {
+            if (FirstFrame)
+            {
+                FirstFrame = false;
+                if ((npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail) &&  
+                    Main.player.Any(p => p.active && p.Patreon().Lumina))
+                {
+                    float lifeFraction = npc.GetLifePercent();
+                    float scale = 1.5f;
+                    npc.lifeMax = (int)Math.Round(npc.lifeMax * scale);
+                    npc.life = (int)Math.Round(npc.lifeMax * lifeFraction);
+                }
+            }
+            
         }
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {

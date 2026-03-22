@@ -371,7 +371,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
                     () => true,
                     [],
-                    [ModContent.ItemType<CoffinSummon>()],
+                    [ModContent.ItemType<CursedArtifact>()],
                     false
                 //"Content/NPCs/Challengers/CursedCoffin"
                 );

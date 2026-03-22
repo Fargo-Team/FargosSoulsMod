@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 DrawTime--;
             if (player == null || !player.Alive() || player.whoAmI != Main.myPlayer)
                 return false;
-            if (player.HeldItem == null || player.HeldItem.type != ModContent.ItemType<EaterLauncher>() && player.HeldItem.type != ModContent.ItemType<EaterLauncherJr>())
+            if (player.HeldItem == null || player.HeldItem.type != ModContent.ItemType<EaterLauncher>() && player.HeldItem.type != ModContent.ItemType<Blastbiter>())
                 return false;
             if (player.itemTime <= 0)
                 return true;

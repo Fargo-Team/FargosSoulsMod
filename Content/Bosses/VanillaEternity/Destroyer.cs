@@ -1,5 +1,6 @@
 using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -1102,7 +1103,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public static void PierceResistance(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
             if (!FargoSoulsUtil.IsSummonDamage(projectile)
-            && !FargoSoulsSets.Projectiles.PierceResistImmune[projectile.type]
+            && !SoulsProjectileSets.PierceResistImmune[projectile.type]
             && !EModeGlobalProjectile.PierceResistImmuneAiStyles.Contains(projectile.aiStyle)
             && !projectile.FargoSouls().IsAHeldProj)
             {

@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -27,8 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.accessory = true;
             Item.defense = 12;
             Item.value = 5000000;
-            Item.rare = ItemRarityID.Expert;
-            Item.expert = true;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
 
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.UseSound = SoundID.Item6;
@@ -73,6 +73,36 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FlightMasterySoul.AddEffects(player, Item);
             TrawlerSoul.AddEffects(player, Item, hideVisual);
             WorldShaperSoul.AddEffects(player, Item, hideVisual);
+        }
+
+        public override bool WingUpdate(Player player, bool inUse)
+        {
+            if (inUse)
+            {
+                int frameCount = 8;
+                player.FargoSouls().FlightSoulWingFrameX = 0;
+                if (++player.wingFrameCounter >= 4)
+                {
+                    player.wingFrameCounter = 0;
+                    if (++player.wingFrame >= frameCount)
+                    {
+                        player.wingFrame = 0;
+                    }
+
+                }
+
+            }
+            else
+            {
+                player.FargoSouls().FlightSoulWingFrameX = 1;
+                player.wingFrameCounter = 0;
+                player.wingFrame = 0;
+                if (player.velocity.Y != 0)
+                {
+                    player.wingFrame = 1;
+                }
+            }
+            return true;
         }
 
         public override void AddRecipes()

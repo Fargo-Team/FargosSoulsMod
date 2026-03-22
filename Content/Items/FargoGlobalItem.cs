@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -145,6 +146,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.healLife > 0 && item.potion && player.HasBuff(BuffID.PotionSickness))
             {
+                PatreonPlayer.Lumina_ConsumePotion(player);
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
                     if (item.type == ItemID.Mushroom)
@@ -167,6 +169,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
+                
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }
@@ -501,7 +504,7 @@ namespace FargowiltasSouls.Content.Items
             if (player.HasEffect<BeeEffect>() && !player.FargoSouls().TerrariaSoul && inUse)
             {
                 bool lifeForce = modPlayer.LifeForceActive;
-                if (player.IncrementCooldownTowards<BeeEffect>(-1, 0))
+                if (!player.IncrementCooldownTowards<BeeEffect>(-1, 0))
                 {
                     int force = lifeForce ? 1 : 0;
                     int damage = lifeForce ? 222 : player.ForceEffect<BeeEffect>() ? 44 : 10;
@@ -512,7 +515,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.HasEffect<GelicWingSpikes>() && inUse)
             {
-                if (player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
+                if (!player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
                 {
                     int angle = (int)player.velocity.Y * -10;
                     if (angle > 80)
@@ -575,7 +578,19 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            int craftsInto = FargoSoulsSets.Items.MaterialOfImportantItem[item.type];
+            if (Main.LocalPlayer.HasEffectEnchant<SpiderEffect>() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            {
+                //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
+                //probably not the best way to do this but it works
+                if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
+                {
+                    int crit = Main.LocalPlayer.GetWeaponCrit(item);
+                    if (crit > 0)
+                        tooltip.Text = "[i:FargowiltasSouls/SpiderEnchant] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
+                }
+            }
+
+            int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
             if (craftsInto > 0)
             {
                 if (tooltips.TryFindTooltipLine("Material", out var materialLine))

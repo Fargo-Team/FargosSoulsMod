@@ -1,21 +1,16 @@
+using System;
+using System.Collections.Generic;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -27,7 +22,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
 
         public override Color nameColor => new(176, 210, 178);
-
 
         public override void SetDefaults()
         {
@@ -86,7 +80,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override bool ExtraAttackEffect => true;
-        public override bool MutantsPresenceAffects => true;
         public override void PostUpdateMiscEffects(Player player)
         {
             player.IncrementCooldownTowards<TungstenShockwaveEffect>(-1, 0);
@@ -100,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 weaponAttack = true;
             if (projectile != null && projectile.FargoSouls().ItemSource)
                 weaponAttack = true;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             if (player.GetCooldown<TungstenShockwaveEffect>() == 0 && weaponAttack)
             {
                 int damage = baseDamage / 2;
@@ -123,7 +116,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class TungstenEffect : AccessoryEffect
     {
-
         public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override void PostUpdateMiscEffects(Player player)
@@ -131,28 +123,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.whipRangeMultiplier += 0.2f;
         }
         public const float SizeMult = 1.5f;
-        public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer)
+        public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc
         {
             return SizeMult;
         }
 
         public static List<int> TungstenAlwaysAffectProjType =
         [
-                ProjectileID.MonkStaffT2,
-                ProjectileID.Arkhalis,
-                ProjectileID.Terragrim,
-                ProjectileID.JoustingLance,
-                ProjectileID.HallowJoustingLance,
-                ProjectileID.ShadowJoustingLance,
-                ModContent.ProjectileType<PrismaRegaliaProj>(),
-                ModContent.ProjectileType<BaronTuskShrapnel>(),
-                ModContent.ProjectileType<UmbraRegaliaProj>(),
-                ModContent.ProjectileType<SlimeKingSlasherProj>(),
-                ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
-                ProjectileID.TerraBlade2,
-                ProjectileID.TerraBlade2Shot,
-                ProjectileID.NightsEdge,
-                ProjectileID.TrueNightsEdge
+            ProjectileID.MonkStaffT2,
+            ProjectileID.Arkhalis,
+            ProjectileID.Terragrim,
+            ProjectileID.JoustingLance,
+            ProjectileID.HallowJoustingLance,
+            ProjectileID.ShadowJoustingLance,
+            ModContent.ProjectileType<PrismaRegaliaProj>(),
+            //ModContent.ProjectileType<BaronTuskShrapnel>(),
+            ModContent.ProjectileType<UmbraRegaliaProj>(),
+            ModContent.ProjectileType<SlimeKingSlasherProj>(),
+            ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
+            ProjectileID.TerraBlade2,
+            //ProjectileID.TerraBlade2Shot,
+            ProjectileID.NightsEdge
+            //ProjectileID.TrueNightsEdge
         ];
         public static List<int> TungstenAlwaysAffectProjStyle =
         [
@@ -160,12 +152,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjAIStyleID.ShortSword,
             ProjAIStyleID.Flail,
             ProjAIStyleID.SleepyOctopod,
-            ProjAIStyleID.NightsEdge,
-            ProjAIStyleID.TrueNightsEdge
+            ProjAIStyleID.NightsEdge
         ];
         public static List<int> TungstenNerfedProjType = 
         [
-            //ProjectileID.PiercingStarlight,
+            ProjectileID.PiercingStarlight,
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
             ModContent.ProjectileType<PrismaRegaliaProj>()
@@ -178,13 +169,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static List<int> TungstenNeverAffectProjType =
         [
-            ModContent.ProjectileType<ReleasedLeashofCthulhu>(),
-            ProjectileID.ButchersChainsaw,
+
         ];
         public static List<int> TungstenNeverAffectProjStyle = 
-            [
+        [
             ProjAIStyleID.Yoyo
-            ];
+        ];
         public static bool TungstenNerfedProj(Projectile projectile) => TungstenNerfedProjType.Contains(projectile.type);
         public static bool TungstenNeverAffectsProj(Projectile projectile)
         {
@@ -199,18 +189,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             bool canAffect = false;
             if (TungstenAlwaysAffectProj(projectile) || projectile.FargoSouls().IsAHeldProj)
                 canAffect = true;
-            else if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false))
+            /*else if (FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false))
             {
                 if (source != null && source is EntitySource_Parent parent && parent.Entity is Projectile sourceProj)
                 {
                     if (sourceProj.GetGlobalProjectile<FargoSoulsGlobalProjectile>().TungstenScale != 1)
                         canAffect = true;
                 }
-            }
+            }*/
+
             //Main.NewText(projectile.Name + " " + canAffect + " " + FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source) + modPlayer.TungstenCD);
             if (canAffect)
             {
-                //bool forceEffect = modPlayer.ForceEffect<TungstenEnchant>();
                 float scaleIncrease = SizeMult - 1;
                 if (TungstenNerfedProj(projectile))
                     scaleIncrease /= 2;

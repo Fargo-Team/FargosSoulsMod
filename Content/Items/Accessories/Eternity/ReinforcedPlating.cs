@@ -1,5 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.ID;
@@ -18,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightPurple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
             Item.defense = 8;
         }
@@ -39,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             for (int i = 0; i < Player.MaxBuffs; i++)
             {
                 int type = player.buffType[i];
-                if (type > 0 && Main.debuff[type] && FargoSoulsSets.Buffs.Debuffs[type])
+                if (type > 0 && Main.debuff[type] && SoulsBuffSets.Debuffs[type])
                 {
                     player.statDefense += 8;
                     player.endurance += 0.04f;

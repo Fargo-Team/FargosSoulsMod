@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Squirrel;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
@@ -224,6 +225,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.HasEffect<TitaniumEffect>() && (projectile == null || projectile.type != ProjectileID.TitaniumStormShard))
             {
                 TitaniumEffect.TitaniumShards(this, Player);
+            }
+
+            if (BrambleArmor)
+            {
+                BrambleBattlemageHat.BrambleOnHit(Player, item, projectile, damageClass);
             }
 
             /*if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()

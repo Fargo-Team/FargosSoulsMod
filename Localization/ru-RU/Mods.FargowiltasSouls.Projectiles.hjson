@@ -1,4 +1,4 @@
-﻿AbomDeathScythe.DisplayName: Коса Отвратта
+AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -965,3 +965,4 @@ SwordHitbox.DisplayName: Меч
 SlimeBloodsplosion.DisplayName: Слизневзрыв
 // ShadowflameSlash.DisplayName: Shadowflame Slash
 // ShadowflameStab.DisplayName: Shadowflame Stab
+// BrambleLeaf.DisplayName: Bramble Leaf

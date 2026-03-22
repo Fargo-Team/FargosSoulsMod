@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4076,4 +4076,23 @@ SquirrelHelmet: {
 LivingWoodPlanks: {
 	DisplayName: Доски из живой древесины
 	Tooltip: «Массово изготавливаются для машинного производства»
+}
+
+BrambleBattlemageHat: {
+	// DisplayName: Bramble Battlemage Hat
+	/* Tooltip:
+		'''
+		Increases maximum mana by 20
+		6% increased magic damage
+		''' */
+}
+
+BrambleBattlemageLeggings: {
+	// DisplayName: Bramble Battlemage Leggings
+	// Tooltip: 4% increased melee and magic damage
+}
+
+BrambleBattlemageRobe: {
+	// DisplayName: Bramble Battlemage Robe
+	// Tooltip: 4% increased melee and magic damage
 }

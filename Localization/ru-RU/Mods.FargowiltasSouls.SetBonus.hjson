@@ -1,8 +1,15 @@
-﻿Squirrel:
+Squirrel:
 	'''
 	Удерживайте ВВЕРХ на земле, чтобы зарядить прыжок
 	Увеличивает скорость передвижения, если вы бежите в одном направлении 3 секунды
 	'''
+/* BrambleBattlemage:
+	'''
+	Gain mana when you hit enemies with a melee weapon swing
+	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage
+	Your other mana regeneration is reduced, but increases the closer you are to enemies
+	Halved mana potion effect
+	''' */
 Nekomi:
 	'''
 	Увеличивает урон и шанс критического удара класса взятого оружия на 7%

@@ -1,6 +1,6 @@
 {
   "frames": {
-    "HallowEnchantBarrier": {
+    "HallowEnchantBarrier.png": {
       "frame": {
         "x": 0,
         "y": 0,
@@ -24,7 +24,7 @@
         "y": 0.5
       }
     },
-    "FlameParticle": {
+    "FlameParticle.png": {
       "frame": {
         "x": 160,
         "y": 0,
@@ -48,34 +48,10 @@
         "y": 0.5
       }
     },
-    "MetaballBase": {
+    "SmokeParticle.png": {
       "frame": {
         "x": 192,
         "y": 0,
-        "w": 360,
-        "h": 360
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 360,
-        "h": 360
-      },
-      "sourceSize": {
-        "w": 360,
-        "h": 360
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    "SmokeParticle": {
-      "frame": {
-        "x": 160,
-        "y": 362,
         "w": 80,
         "h": 218
       },
@@ -96,10 +72,10 @@
         "y": 0.5
       }
     },
-    "ElectricSpark": {
+    "ElectricSpark.png": {
       "frame": {
-        "x": 240,
-        "y": 360,
+        "x": 192,
+        "y": 218,
         "w": 22,
         "h": 170
       },
@@ -120,10 +96,10 @@
         "y": 0.5
       }
     },
-    "Bloom": {
+    "Bloom.png": {
       "frame": {
-        "x": 240,
-        "y": 530,
+        "x": 160,
+        "y": 388,
         "w": 100,
         "h": 100
       },
@@ -144,10 +120,10 @@
         "y": 0.5
       }
     },
-    "AlphaBloom": {
+    "AlphaBloom.png": {
       "frame": {
-        "x": 262,
-        "y": 360,
+        "x": 160,
+        "y": 488,
         "w": 93,
         "h": 93
       },
@@ -168,10 +144,34 @@
         "y": 0.5
       }
     },
-    "SparkParticle": {
+    "MetaballBase.png": {
       "frame": {
-        "x": 262,
-        "y": 453,
+        "x": 272,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "SparkParticle.png": {
+      "frame": {
+        "x": 272,
+        "y": 64,
         "w": 64,
         "h": 64
       },
@@ -192,10 +192,10 @@
         "y": 0.5
       }
     },
-    "BigSparkle": {
+    "BigSparkle.png": {
       "frame": {
         "x": 160,
-        "y": 580,
+        "y": 581,
         "w": 50,
         "h": 50
       },
@@ -216,10 +216,10 @@
         "y": 0.5
       }
     },
-    "RectangleParticle": {
+    "RectangleParticle.png": {
       "frame": {
         "x": 210,
-        "y": 580,
+        "y": 581,
         "w": 16,
         "h": 50
       },
@@ -240,58 +240,58 @@
         "y": 0.5
       }
     },
-    "HexagonParticle": {
-      "frame": {
-        "x": 326,
-        "y": 453,
-        "w": 36,
-        "h": 40
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 36,
-        "h": 40
-      },
-      "sourceSize": {
-        "w": 36,
-        "h": 40
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    "HeartParticle": {
-      "frame": {
-        "x": 326,
-        "y": 493,
-        "w": 22,
-        "h": 20
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 22,
-        "h": 20
-      },
-      "sourceSize": {
-        "w": 22,
-        "h": 20
-      },
-      "pivot": {
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    "Bubble": {
+    "HexagonParticle.png": {
       "frame": {
         "x": 226,
-        "y": 580,
+        "y": 581,
+        "w": 36,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 36,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "HeartParticle.png": {
+      "frame": {
+        "x": 160,
+        "y": 362,
+        "w": 22,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 22,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Bubble.png": {
+      "frame": {
+        "x": 182,
+        "y": 362,
         "w": 10,
         "h": 19
       },
@@ -312,10 +312,34 @@
         "y": 0.5
       }
     },
-    "SmallSparkle": {
+    "CosmosMetaball.png": {
       "frame": {
-        "x": 326,
-        "y": 513,
+        "x": 272,
+        "y": 128,
+        "w": 18,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 18
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "SmallSparkle.png": {
+      "frame": {
+        "x": 226,
+        "y": 621,
         "w": 15,
         "h": 15
       },
@@ -335,6 +359,30 @@
         "x": 0.5,
         "y": 0.5
       }
+    },
+    "ScorchParticle.png": {
+      "frame": {
+        "x": 160,
+        "y": 631,
+        "w": 4,
+        "h": 4
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "sourceSize": {
+        "w": 4,
+        "h": 4
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
     }
   },
   "meta": {
@@ -343,7 +391,7 @@
     "image": "ParticleAtlas.png",
     "format": "RGBA8888",
     "size": {
-      "w": 552,
+      "w": 336,
       "h": 636
     },
     "scale": 1

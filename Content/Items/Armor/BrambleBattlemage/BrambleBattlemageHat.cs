@@ -125,7 +125,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             if (item != null)
                 useSpeed = item.useTime;
             else if (projectile != null && player.HeldItem != null)
+            {
                 useSpeed = player.HeldItem.useTime;
+                if (projectile.usesIDStaticNPCImmunity && projectile.idStaticNPCHitCooldown > 0 && projectile.idStaticNPCHitCooldown < useSpeed)
+                    useSpeed = projectile.idStaticNPCHitCooldown;
+                if (projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown > 0 && projectile.localNPCHitCooldown < useSpeed)
+                    useSpeed = projectile.localNPCHitCooldown;
+            }
+               
 
             float gen = 60f * useSpeed / 60f;
             player.statMana += (int)gen;

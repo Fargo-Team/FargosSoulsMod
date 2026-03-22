@@ -259,7 +259,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
                 drawInfo.drawPlayer.headPosition +
                 drawInfo.headVect +
-                new Vector2(drawPlayer.direction == -1 ? 2 : -2, drawPlayer.gravDir == 1 ? 0 : 12) +
+                new Vector2(drawPlayer.direction == -1 ? 2 : -2, drawPlayer.gravDir == 1 ? 2 : 10) +
                 Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
 
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/BrambleBattlemage", "BrambleBattlemageHat_HeadReal").Value;

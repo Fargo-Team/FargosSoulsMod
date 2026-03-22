@@ -1426,7 +1426,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                         for (int i = 0; i < FlameWheelCount; i++)
                                         {
                                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed * (baseRotation + MathHelper.TwoPi / FlameWheelCount * i).ToRotationVector2(),
-                                                ModContent.ProjectileType<MechElectricOrbTelegraphed>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: MechElectricOrb.Green);
+                                                ModContent.ProjectileType<MechElectricOrb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: MechElectricOrb.Green);
                                             if (p != Main.maxProjectiles)
                                                 Main.projectile[p].timeLeft = timeLeft;
                                         }

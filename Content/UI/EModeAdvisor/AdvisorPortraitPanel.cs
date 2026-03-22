@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -6,14 +8,13 @@ using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.UI.Elements;
 using Terraria.Graphics.Effects;
 using Terraria.Localization;
+using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
@@ -66,6 +67,14 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
                 var picture = ProvideUIElement(new BestiaryUICollectionInfo() with { OwnerEntry = bestiaryEntry, UnlockState = BestiaryEntryUnlockState.CanShowPortraitOnly_1 });
                 Append(picture);
+
+                if (entry.IsDowned())
+                {
+                    var medal = new MutantMedal();
+                    medal.Top.Set(146, 0f);
+                    medal.Left.Set(-4, 1f);
+                    Append(medal);
+                }
             }
         }
 
@@ -183,6 +192,98 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                         text += $"\n> {ent.GetEntryNameText()}";
                     UICommon.TooltipMouseText(text);
                 }
+            }
+        }
+
+        private class MutantMedal : UIElement
+        {
+            int timer;
+            internal MutantMedal()
+            {
+                timer = 0;
+                OverrideSamplerState = SamplerState.PointWrap;
+            }
+
+            public override void Update(GameTime gameTime)
+            {
+                timer++;
+
+                base.Update(gameTime);
+            }
+
+            static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "MutantMedal"));
+            protected override void DrawSelf(SpriteBatch spriteBatch)
+            {
+                base.DrawSelf(spriteBatch);
+
+                DrawGlow(spriteBatch);
+
+                float progress = MathHelper.Clamp(timer / 20f, 0f, 1f);
+                float scale = 1.2f - (0.2f * progress);
+                Color drawColor = Color.Lerp(Color.Black with { A = 0 }, Color.White, progress);
+                Vector2 pos = GetInnerDimensions().Center();
+                Rectangle frame = medalTexture.Frame();
+                spriteBatch.Draw(medalTexture.Value, pos, frame, drawColor, 0f, frame.Size() / 2, scale, SpriteEffects.None, 0f);
+            
+                if (progress == 1)
+                    DrawSparkles(spriteBatch);
+            }
+
+            static Asset<Texture2D> sparkleTexture = Main.Assets.Request<Texture2D>("Images/Projectile_79");
+            void DrawSparkles(SpriteBatch spriteBatch)
+            {
+                float timerInterval = timer % 250;
+
+                Vector2 center = GetInnerDimensions().Center() - 5 * Vector2.UnitY;
+                Rectangle frame = sparkleTexture.Frame();
+
+
+                DrawSparkle(center - 7 * Vector2.One, 120, 180, 0.3f);
+                DrawSparkle(center + new Vector2(9, 0), 150, 200, 0.2f);
+                DrawSparkle(center + new Vector2(-6, 7), 180, 240, 0.15f);
+
+                void DrawSparkle(Vector2 pos, float min, float max, float size)
+                {
+                    if (timerInterval < min || timerInterval > max) return;
+
+                    float scale = MathF.Sin(MathHelper.Pi * ((timerInterval - min) / (max - min)));
+                    spriteBatch.Draw(sparkleTexture.Value, pos, frame, Color.White, 0f, frame.Size() / 2, size * scale, SpriteEffects.None, 0f);
+                }
+            }
+
+            void DrawGlow(SpriteBatch spriteBatch)
+            {
+                float progress = MathHelper.Clamp(timer / 30f, 0f, 1f);
+                Color color = Color.White;
+
+                Vector2 pos = GetInnerDimensions().Center() - 5 * Vector2.UnitY;
+                float radius = 30;
+
+                var blackTile = TextureAssets.MagicPixel;
+                if (!blackTile.IsLoaded)
+                {
+                    return;
+                }
+
+                float opacity = progress * 0.75f;
+
+                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.UIGlowShader");
+                shader.TrySetParameter("timer", timer);
+                shader.TrySetParameter("radius", radius);
+                shader.TrySetParameter("gapWidth", MathHelper.PiOver4 / 2f);
+                shader.TrySetParameter("gapCount", 6);
+                shader.TrySetParameter("anchorPoint", pos);
+                shader.TrySetParameter("spinSpeed", 1f);
+                shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                shader.TrySetParameter("opacity", opacity);
+                shader.TrySetParameter("color", color.ToVector4());
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, Main.UIScaleMatrix);
+                Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+                Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
             }
         }
     }

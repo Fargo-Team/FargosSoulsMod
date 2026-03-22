@@ -81,7 +81,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
-
             if (BackPanel.ContainsPoint(Main.MouseScreen))
                 Main.LocalPlayer.mouseInterface = true;
         }

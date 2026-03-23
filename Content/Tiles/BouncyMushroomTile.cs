@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -24,7 +25,7 @@ namespace FargowiltasSouls.Content.Tiles
             TileID.Sets.GemsparkFramingTypes[Type] = Type;
             Main.tileBlockLight[Type] = true;
             Main.tileBouncy[Type] = true;
-            
+            DustType = ModContent.DustType<BounshroomDust>();
             VanillaFallbackOnModDeletion = TileID.MushroomBlock;
 
             AddMapEntry(Color.MediumPurple);
@@ -37,14 +38,9 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override void NumDust(int i, int j, bool fail, ref int num)
         {
-            num = fail ? 1 : 6;
+            num = fail ? 1 : 3;
         }
 
-        public override bool CreateDust(int i, int j, ref int type)
-        {
-            type = DustID.PurificationPowder;
-            return true;
-        }
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             Tile tile = Main.tile[i, j];

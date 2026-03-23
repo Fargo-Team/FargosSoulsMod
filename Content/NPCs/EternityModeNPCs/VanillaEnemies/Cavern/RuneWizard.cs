@@ -1,7 +1,9 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics.PackedVector;
 using System;
@@ -36,7 +38,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => false;
-
         public override bool SafePreAI(NPC npc)
         {
             npc.ai[0] = 0; // absolutely no vanilla ai allowed
@@ -54,16 +55,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if (!npc.HasPlayerTarget)
                 return false;
 
+            
+
             Player target = Main.player[npc.target];
 
             switch (Attack)
             {
                 case 0: // teleport -> aura nuke
-                    Main.NewText(AttackTimer);
+                    npc.knockBackResist = 0;
                     if (AttackTimer == 0)
                     {
                         int targetTileX = (int)target.Center.X / 16;
                         int targetTileY = (int)target.Center.Y / 16;
+                        int xRand = Main.rand.Next(14, 30);
+                        int yRand = Main.rand.Next(5, 10);
+                        targetTileX += xRand * (Main.rand.NextBool() ? 1 : -1);
+                        targetTileY += yRand * (Main.rand.NextBool() ? 1 : -1);
+                        Main.NewText(xRand + " " + yRand);
                         Vector2 chosenTile = Vector2.Zero;
                         if (npc.AI_AttemptToFindTeleportSpot(ref chosenTile, targetTileX, targetTileY))
                         {
@@ -72,7 +80,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         }
                         npc.netUpdate = true;
                     }
-                    if (AttackTimer == 60)
+                    int startup = WorldSavingSystem.MasochistModeReal ? 100 : 140;
+                    if (AttackTimer == startup)
                     {
                         // teleport
                         npc.position += npc.netOffset;
@@ -94,12 +103,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         npc.ai[3] = 0f;
                         SoundEngine.PlaySound(SoundID.Item8, npc.position);
                     }
-                    if (AttackTimer == 60)
+                    if (AttackTimer < startup + 1)
+                        AttackTimer++;
+                    if (AttackTimer == startup)
                     {
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), 30, 0f, Main.myPlayer, npc.whoAmI);
+                        if (FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), 30, 0f, Main.myPlayer, npc.whoAmI);
                     }
-                    AttackTimer++;
-                    if (AttackTimer == 60 + RuneWizardAura.Duration + 30)
+                    
+                    Projectile proj = null;
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive<RuneWizardAura>() && p.ai[0] == npc.whoAmI)
+                        {
+                            proj = p;
+                            break;
+                        }
+                           
+                    }
+                    if (AttackTimer > startup && proj == null)
+                        AttackTimer++;
+                    if (AttackTimer >= startup + (WorldSavingSystem.MasochistModeReal ? 120 : 180))
                     {
                         Attack = 1;
                         AttackTimer = 0;
@@ -107,7 +131,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     }
                     break;
                 case 1: // swing blasts
-
+                    npc.knockBackResist = 0.2f;
+                    int duration = 60 * 6;
+                    if (AttackTimer == 0)
+                    {
+                        if (FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardStaffHostile>(), 30, 0f, Main.myPlayer, npc.whoAmI);
+                    }
+                    AttackTimer++;
+                    if (AttackTimer >= duration)
+                    {
+                        Attack = 0;
+                        AttackTimer = 0;
+                        break;
+                    }
                     break;
             }
 

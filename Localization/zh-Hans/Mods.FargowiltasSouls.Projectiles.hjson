@@ -970,3 +970,6 @@ EmpressRitual.DisplayName: 女皇结界
 // BloodyTeeth.DisplayName: Bloody Teeth
 // RuneWizardStaffHeld.DisplayName: Rune Wizard Staff Held
 // RuneWizardAura.DisplayName: Rune Wizard Aura
+// RuneWizardStaffHostile.DisplayName: Rune Wizard Staff Hostile
+// RuneWizardStaffShot.DisplayName: Rune Wizard Staff Shot
+// RuneWizardStaffHostileShot.DisplayName: Rune Wizard Staff Hostile Shot

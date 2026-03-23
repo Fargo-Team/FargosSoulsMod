@@ -25,9 +25,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = OuterDistance * 8;
+            Projectile.height = OuterDistance * 8;
             Projectile.friendly = false;
+            Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.scale = 1f;
             Projectile.timeLeft = 60 * 8;
@@ -35,11 +36,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.tileCollide = false;
         }
         public static int Duration => 60 * 8;
-        public static int InnerDistance => 200;
-        public static int OuterDistance => 400;
+        public static int InnerDistance => 80;
+        public static int OuterDistance => 300;
         public static int ExplosionTime => 20;
         public ref float NPCIndex => ref Projectile.ai[0];
         public ref float FadeIn => ref Projectile.localAI[2];
+        public override bool CanHitPlayer(Player target)
+        {
+            if (Projectile.timeLeft <= ExplosionTime)
+            {
+                float dist = Projectile.Distance(target.Center);
+                if (dist < InnerDistance || dist > OuterDistance)
+                    return true;
+            }
+            return false;
+        }
         public override void AI()
         {
             int npcIndex = (int)NPCIndex;
@@ -61,6 +72,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, Projectile.Center);
             }
 
+            if (Projectile.timeLeft > 90 && Projectile.timeLeft < Duration - 60)
+            {
+                bool allIn = true;
+                foreach (var player in Main.ActivePlayers)
+                {
+                    float dist = Projectile.Distance(player.Center);
+                    if ((dist < InnerDistance || dist > OuterDistance) && dist < OuterDistance * 4)
+                    {
+                        allIn = false;
+                        break;
+                    }
+                }
+                if (allIn)
+                    Projectile.timeLeft = 90;
+            }
             
 
             if (Projectile.timeLeft == ExplosionTime)

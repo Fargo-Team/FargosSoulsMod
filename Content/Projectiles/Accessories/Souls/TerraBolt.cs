@@ -26,7 +26,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
         }
 
         public override void SetDefaults()
@@ -74,19 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
             if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
             else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
-
-            if (++Projectile.frameCounter > 4)
-            {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-                Projectile.frameCounter = 0;
-            }
-
-
-            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
-            Main.dust[d].noGravity = true;
-            Main.dust[d].velocity = -Projectile.velocity / 2;
-            Main.dust[d].fadeIn = 0.5f;
 
             NPC? ValidTarget(int index) => index.IsWithinBounds(Main.maxNPCs) && Main.npc[index].Hostile() && Main.npc[index].CanBeChasedBy(Projectile) ? Main.npc[index] : null;
             var n = ValidTarget((int)Target);

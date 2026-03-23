@@ -54,9 +54,9 @@ namespace FargowiltasSouls.Content.Tiles
             }
              else
             {
-                r = 0.467f;
-                g = 0.255f;
-                b = 0.784f;
+                r = 0.467f * 0.75f;
+                g = 0.255f * 0.75f;
+                b = 0.784f * 0.75f;
               
             }
         }
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Tiles
             {
                 zero = Vector2.Zero;
             }
-            Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         }
     }
 }

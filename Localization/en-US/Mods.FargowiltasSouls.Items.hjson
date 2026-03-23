@@ -4065,9 +4065,9 @@ BrambleBattlemageRobe: {
 
 RuneWizardStaff: {
 	DisplayName: Runeflame Staff
-	Tooltip: 
-	'''
-	Staff swings fire a spread of rune blasts
-	The spread is tighter the more mana you have
-	'''
+	Tooltip:
+		'''
+		Staff swings fire a spread of rune blasts
+		The spread is tighter the more mana you have
+		'''
 }

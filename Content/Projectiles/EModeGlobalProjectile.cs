@@ -2169,17 +2169,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
                     break;
 
-                case ProjectileID.RuneBlast:
-                    target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
-                    target.FargoSouls().HexedInflictor = sourceNPC.whoAmI;
-
-                    if (sourceNPC is NPC && sourceNPC.type == NPCID.RuneWizard)
-                    {
-                        //target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 60);
-                        target.AddBuff(BuffID.Suffocation, 240);
-                    }
-                    break;
-
                 case ProjectileID.PoisonSeedPlantera:
                     target.AddBuff(BuffID.Poisoned, 300);
                     goto case ProjectileID.SeedPlantera;

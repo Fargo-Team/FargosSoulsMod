@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -9,6 +6,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Armor.Squirrel;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
@@ -22,6 +20,9 @@ using Luminance.Core.Graphics;
 //using FargowiltasSouls.Content.Projectiles.Critters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -327,6 +328,11 @@ namespace FargowiltasSouls.Content.Items
                 int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
                 modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
                 player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+
+                if (modPlayer.BrambleArmor)
+                {
+                    BrambleBattlemageHat.BrambleSwordSwing(player, item);
+                }
             }
 
             if (item.type == ItemID.RodofDiscord && player.chaosState)

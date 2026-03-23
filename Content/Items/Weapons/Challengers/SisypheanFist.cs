@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             if (LastMouse && !Main.mouseLeft && delay == 0)
             {
-                delay = (int)MathF.Ceiling(85f / player.FargoSouls().AttackSpeed);
+                delay = (int)MathF.Ceiling(85f / player.FargoSouls().CachedAttackSpeed);
             }
             if (delay > 0)
             {

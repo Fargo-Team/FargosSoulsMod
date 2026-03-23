@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance(DamageClass.Generic) += 7;
-            player.moveSpeed += 0.10f;
+            
         }
 
         public override void AddRecipes()

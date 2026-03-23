@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         float AttackSpeedUpdateDebt;
 
-        float GetLocalPlayerAttackSpeed(DamageClass damageClass) => Math.Max(0f, Main.LocalPlayer.FargoSouls().AttackSpeed - 1f);
+        float GetLocalPlayerAttackSpeed(DamageClass damageClass) => Math.Max(0f, Main.LocalPlayer.FargoSouls().CachedAttackSpeed - 1f);
 
         public override bool PreAI(Projectile projectile)
         {

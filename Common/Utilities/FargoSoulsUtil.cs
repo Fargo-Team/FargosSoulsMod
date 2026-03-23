@@ -381,11 +381,13 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             NPC closestNpc = null;
 
-            void FindClosest(IEnumerable<NPC> npcs)
+            void FindClosest(bool boss)
             {
                 float range = detectionRange;
-                foreach (NPC n in npcs)
+                foreach (NPC n in Main.ActiveNPCs)
                 {
+                    if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
+                        continue;
                     if (n.CanBeChasedBy() && n.Distance(location) < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0)))
                     {
@@ -396,9 +398,9 @@ namespace FargowiltasSouls //lets everything access it without using
             }
 
             if (prioritizeBoss)
-                FindClosest(Main.npc.Where(n => n.boss));
+                FindClosest(true);
             if (closestNpc == null)
-                FindClosest(Main.npc);
+                FindClosest(false);
 
             return closestNpc == null ? -1 : closestNpc.whoAmI;
         }

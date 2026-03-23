@@ -1,14 +1,9 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -56,13 +51,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Vector2 restingPos = player.Center + new Vector2(140 * Projectile.ai[0], -40) * scaler;
             NPC npc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 200, center: player.Center));
-            if (npc != null && (Collision.CanHitLine(player.Center, 0, 0, npc.Center, 0, 0) || player.Center.Distance(npc.Center) <= 80)) //line of collision or if enemy is too close
+            if (npc != null && (Collision.CanHitLine(player.Center, 0, 0, npc.Center, 0, 0) || FargoSoulsUtil.Distance(player.Hitbox, npc.Hitbox, false) <= 80)) //line of sight or if enemy is too close
             {
+                Vector2 targetPoint = npc.Hitbox.ClosestPointInRect(player.Center);
+
                 if (Projectile.scale < 1)
                     Projectile.scale += 0.05f;
                 else
                     Projectile.scale = 1;
-
 
                 if (Projectile.ai[1] == -2)
                 {
@@ -73,17 +69,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.ai[1] = 10 + (Projectile.ai[0] == 1 ? 25 : 0);
                 }
-                else
-                    restingPos = npc.Center + npc.AngleTo(player.Center).ToRotationVector2().RotatedBy(MathHelper.ToRadians(30 * -Projectile.ai[0])) * (170 + npc.width) * scaler;
+                else 
+                    restingPos = targetPoint + npc.AngleTo(player.Center).ToRotationVector2().RotatedBy(MathHelper.ToRadians(30 * -Projectile.ai[0])) * (170 + npc.width) * scaler;
                 Projectile.rotation = npc.AngleTo(Projectile.Center);
                 if (Projectile.ai[1] <= 0)
                 {
                     if (Projectile.ai[1] == 0)
                     {
-                        Projectile.velocity = -Projectile.AngleTo(npc.Center).ToRotationVector2() * 35;
+                        Projectile.velocity = -Projectile.AngleTo(targetPoint).ToRotationVector2() * 35;
                         Projectile.ai[1] = -1;
                     }
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(npc.Center).ToRotationVector2() * 45, 0.08f);
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(targetPoint).ToRotationVector2() * 45, 0.08f);
                     if (Projectile.Hitbox.Intersects(npc.Hitbox))
                     {
                         SoundEngine.PlaySound(SoundID.NPCHit2, Projectile.Center);

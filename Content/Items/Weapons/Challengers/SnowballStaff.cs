@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.shootSpeed = 9;
             Item.UseSound = SoundID.Item43;
             Item.noMelee = true;
-            Item.mana = 5;
+            Item.mana = 7;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

@@ -1,11 +1,13 @@
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Armor.Squirrel;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
+using System.Linq;
 using Terraria;
 using Terraria.GameInput;
 using Terraria.ID;
@@ -27,8 +29,8 @@ namespace FargowiltasSouls
                 Player player = Main.player[projectile.owner];
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }
@@ -39,8 +41,8 @@ namespace FargowiltasSouls
             {
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }
@@ -510,6 +512,41 @@ namespace FargowiltasSouls
             }
             cursor.Emit(OpCodes.Ldarg_0);
             cursor.EmitDelegate(IgnoreTaggedSegment);
+        }
+    }
+    internal sealed class Player_UpdateManaRegen_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
+        public static void Player_UpdateManaRegen_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+
+            // Find manaRegenCount += manaRegen;
+            if (cursor.TryGotoNext(
+                MoveType.After,
+                i => i.MatchLdarg0(),
+                i => i.MatchLdarg0(),
+                i => i.MatchLdfld<Player>("manaRegenCount"),
+                i => i.MatchLdarg0(),
+                i => i.MatchLdfld<Player>("manaRegen"),
+                i => i.MatchAdd()
+            ))
+            {
+                cursor.Emit(OpCodes.Ldarg_0);
+                cursor.EmitDelegate<Action<Player>>(player =>
+                {
+                    float regenMultiplier = 1;
+                    if (player.FargoSouls().BrambleArmor)
+                    {
+                        regenMultiplier *= BrambleBattlemageHat.BrambleManaRegen(player);
+                    }
+                    if (regenMultiplier != 1)
+                    {
+                        // - 1 because vanilla already did a += regen
+                        player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1)); 
+                    }
+                });
+            }
         }
     }
 }

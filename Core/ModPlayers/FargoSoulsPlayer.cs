@@ -22,6 +22,7 @@ using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Eridanus;
+using FargowiltasSouls.Content.Items.Armor.Squirrel;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
@@ -90,6 +91,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int SquirrelRunTimer;
         public int SquirrelJumpTimer;
+        public bool BrambleArmor;
         public int OldRunDirection;
 
         public int EternalFrameCounter;
@@ -1701,6 +1703,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
+        public override void GetHealMana(Item item, bool quickHeal, ref int healValue)
+        {
+            if (BrambleArmor)
+                healValue /= 2;
+        }
         public void HealPlayer(int amount)
         {
             amount = GetHealMultiplier(amount);
@@ -1799,7 +1806,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void TryAdditionalAttacks(int damage, DamageClass damageType)
         {
-            // :)
+            
         }
 
         public Rectangle GetPrecisionHurtbox()

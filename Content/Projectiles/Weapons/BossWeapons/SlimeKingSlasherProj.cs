@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (!Swinging) // reset hits
                 HitsLeft = 4;
 
-            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().AttackSpeed - 1f;
+            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
             if (progress < prepEnd && FirstSwing && player.FargoSouls().SKSCancelTimer <= 0)
                 increment *= 2.5f;
 

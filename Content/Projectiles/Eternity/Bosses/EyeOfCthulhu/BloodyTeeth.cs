@@ -16,10 +16,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 {
-    public class BloodyGore : ModProjectile
+    public class BloodyTeeth : ModProjectile
     {
         public ref float randomize => ref Projectile.ai[0];
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyGore");
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", Name);
 
         public bool recolor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
         public override void SetStaticDefaults()
@@ -47,13 +47,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
         public override void AI()
         {
-            Projectile.rotation += Projectile.velocity.X / 60f;
+            if (Projectile.velocity != Vector2.Zero)
+                Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
 
             if (Projectile.velocity.LengthSquared() < 9 * 9)
                 Projectile.velocity *= 1.03f;
 
             if (Projectile.hostile)
-                Projectile.velocity.Y += 0.03f;
+                Projectile.velocity.Y += 0.0425f;
 
             //for (int i = 0; i < 3; i++)
             //{
@@ -92,13 +93,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
         {
             if (randomize == 0)
             {
-                randomize += Main.rand.Next(0, 4); // 0 1 2 3
+                randomize += Main.rand.Next(0, 3); // 0 1 2
                 Projectile.netUpdate = true;
             }
-            string num = randomize == 0 ? "" : randomize.ToString();
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyGore" + num).Value;
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/EyeOfCthulhu", "BloodyTeeth").Value;
             var drawPos = Projectile.GetDrawPosition();
-            var rectangle = Projectile.GetDefaultFrame();
+            int sizeX = texture.Width / 3;
+            int sizeY = texture.Height / 2;
+            int frameX = (int)randomize;
+            int frameY = recolor ? 0 : sizeY;
+            Rectangle rectangle = new(frameX, frameY, sizeX, sizeY);
             var spriteEffects = SpriteEffects.None;
 
             if (Projectile.hostile)

@@ -1586,7 +1586,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 if (Main.player[projectile.owner].Eternity().MythrilHalberdTimer >= 120)
                 {
-                    modifiers.SourceDamage *= 8 * modPlayer.AttackSpeed;
+                    modifiers.SourceDamage *= 8 * modPlayer.CachedAttackSpeed;
                 }
             }
             /*

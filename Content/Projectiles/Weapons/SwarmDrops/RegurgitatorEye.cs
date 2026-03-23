@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 if (IdleMovementTimer < 0)
                     IdleMovementTimer = 30; //go back to peering immediately
-                Timer += player.FargoSouls().AttackSpeed;
+                Timer += player.FargoSouls().CachedAttackSpeed;
                 IdleMovementTimer++;
             }
             else

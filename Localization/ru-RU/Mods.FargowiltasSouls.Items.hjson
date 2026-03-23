@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4095,4 +4095,9 @@ BrambleBattlemageLeggings: {
 BrambleBattlemageRobe: {
 	DisplayName: Накидка веточного воина-волшебника
 	Tooltip: Увеличивает ближний и магический урон на 4%
+}
+
+RuneWizardStaff: {
+	// DisplayName: Rune Wizard Staff
+	// Tooltip: ""
 }

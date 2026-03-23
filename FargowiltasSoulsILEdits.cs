@@ -29,8 +29,8 @@ namespace FargowiltasSouls
                 Player player = Main.player[projectile.owner];
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }
@@ -41,8 +41,8 @@ namespace FargowiltasSouls
             {
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }

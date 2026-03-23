@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             if (lastLMouse && !Main.mouseLeft && CanUseItem(player) && FargoSoulsUtil.ActuallyClickingInGameplay(player))
             {
-                delay = (int)MathF.Ceiling(20f / player.FargoSouls().AttackSpeed);
+                delay = (int)MathF.Ceiling(20f / player.FargoSouls().CachedAttackSpeed);
             }
             if (delay-- < 0)
             {

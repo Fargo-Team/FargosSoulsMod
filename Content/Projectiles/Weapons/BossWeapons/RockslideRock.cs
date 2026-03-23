@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.rotation += 0.02f * (Strength / 2) * owner.direction;
                 Projectile.timeLeft = 2;
                 Vector2 pos = book.Center + new Vector2(-6 * book.spriteDirection, -200);
-                Timer += owner.FargoSouls().AttackSpeed;
+                Timer += owner.FargoSouls().CachedAttackSpeed;
 
                 //we want this to be a little swingily and out of control
                 float speedmod = 2 - (Strength / 5);

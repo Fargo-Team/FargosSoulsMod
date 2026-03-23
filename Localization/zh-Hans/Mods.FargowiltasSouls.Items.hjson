@@ -4206,3 +4206,8 @@ BrambleBattlemageRobe: {
 	// DisplayName: Bramble Battlemage Robe
 	// Tooltip: 4% increased melee and magic damage
 }
+
+RuneWizardStaff: {
+	// DisplayName: Rune Wizard Staff
+	// Tooltip: ""
+}

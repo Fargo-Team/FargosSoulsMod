@@ -4062,3 +4062,12 @@ BrambleBattlemageRobe: {
 	DisplayName: Bramble Battlemage Robe
 	Tooltip: 4% increased melee and magic damage
 }
+
+RuneWizardStaff: {
+	DisplayName: Runeflame Staff
+	Tooltip: 
+	'''
+	Staff swings fire a spread of rune blasts
+	The spread is tighter the more mana you have
+	'''
+}

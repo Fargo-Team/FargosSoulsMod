@@ -1840,19 +1840,19 @@ namespace FargowiltasSouls.Content.Projectiles
             if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BouncyMushroomTile>())
             {
                 //bouncy
-                SoundEngine.PlaySound(SoundID.Item10, projectile.position);
+                SoundEngine.PlaySound(SoundID.Item56, projectile.position);
                 //projectile.penetrate--;
                 if (projectile.velocity.X != oldVelocity.X)
                 {
-                    projectile.velocity.X = 0f - oldVelocity.X;
+                    projectile.velocity.X = -oldVelocity.X;
                 }
                 if (projectile.velocity.Y != oldVelocity.Y)
                 {
-                    projectile.velocity.Y = 0f - oldVelocity.Y;
+                    projectile.velocity.Y = -oldVelocity.Y;
                 }
 
                 return false;
-
+                
             }
 
 

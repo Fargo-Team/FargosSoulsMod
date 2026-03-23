@@ -98,17 +98,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (DeathTimer >= 0)
             {
                 Stretch = 0;
-                int scale = 1;
-                if (scale != npc.scale)
-                {
-                    npc.position.X += npc.width / 2;
-                    npc.position.Y += npc.height;
-                    npc.scale = scale;
-                    npc.width = Math.Clamp((int)(98f * npc.scale), 32, short.MaxValue);
-                    npc.height = Math.Clamp((int)(92f * npc.scale), 32, short.MaxValue);
-                    npc.position.X -= npc.width / 2;
-                    npc.position.Y -= npc.height;
-                }
 
                 DeathAnimation(npc);
                 if (++DeathTimer >= 300)
@@ -971,6 +960,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 FargoSoulsUtil.ScreenshakeRumble(7f);
                 SoundEngine.PlaySound(FargosSoundRegistry.MutantKSKill, npc.Center);
             }
+        }
+
+        public override void Load()
+        {
+            base.Load();
+            On_NPC.VanillaHitEffect += KingSlime_VanillaHitEffect;
+        }
+
+        public static void KingSlime_VanillaHitEffect(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
+        {
+            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && WorldSavingSystem.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI && ks.DeathTimer > 0)
+                return;
+            orig(self, hitDirection, dmg, instantKill);
         }
     }
 }

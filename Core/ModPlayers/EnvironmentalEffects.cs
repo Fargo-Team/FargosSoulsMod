@@ -699,7 +699,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             foreach (Point touchedTile in Player.TouchedTiles)
             {
                 Tile tile = Main.tile[touchedTile.X, touchedTile.Y];
-                if (tile != null && tile.HasTile && !tile.IsActuated && (tile.TileType == ModContent.TileType<BouncyMushroomTile>()))
+                if (tile != null && tile.HasTile && !tile.IsActuated && (tile.TileType == ModContent.TileType<BounshroomTile>()))
                 {
                     flag3 = true;
                     num3 = touchedTile.Y;

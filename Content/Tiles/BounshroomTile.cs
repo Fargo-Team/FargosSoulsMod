@@ -14,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {
-    public class BouncyMushroomTile : ModTile
+    public class BounshroomTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Tiles
             foreach (Point touchedTile in self.TouchedTiles)
             {
                 Tile tile = Main.tile[touchedTile.X, touchedTile.Y];
-                if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BouncyMushroomTile>())
+                if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
                 {
                     self.velocity *= 1.2f;
                     break;

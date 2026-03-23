@@ -1837,7 +1837,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Tile tile = Main.tile[p.X, p.Y];
 
-            if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BouncyMushroomTile>())
+            if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
             {
                 //bouncy
                 SoundEngine.PlaySound(SoundID.Item56, projectile.position);

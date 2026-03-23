@@ -37,7 +37,13 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override void NumDust(int i, int j, bool fail, ref int num)
         {
-            num = fail ? 1 : 3;
+            num = fail ? 1 : 6;
+        }
+
+        public override bool CreateDust(int i, int j, ref int type)
+        {
+            type = DustID.PurificationPowder;
+            return true;
         }
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {

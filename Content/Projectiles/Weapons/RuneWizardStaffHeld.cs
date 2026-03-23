@@ -1,18 +1,19 @@
-﻿using System;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
+using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
+using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
-using Terraria.ModLoader;
 using Terraria.Audio;
 using Terraria.ID;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using System.IO;
-using Mono.Cecil;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -56,6 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             void Projs(Player player)
             {
+                SoundEngine.PlaySound(SoundID.Item28, Projectile.Center);
                 if (Main.myPlayer == Projectile.owner && Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false))
                 {
                     float spread = MathHelper.Lerp(0.15f, 0.035f, (float)Main.LocalPlayer.statMana / Main.LocalPlayer.statManaMax2);
@@ -63,14 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         int j = i * Projectile.direction;
                         Vector2 vel = (Main.MouseWorld - player.RotatedRelativePoint(player.MountedCenter, true)).SafeNormalize(Vector2.UnitX).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (22f - Math.Abs(i) * 4f * Main.rand.NextFloat(0.6f, 1.4f));
-                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.RotatedRelativePoint(player.MountedCenter, true) + Vector2.Normalize(vel) * Projectile.height * 1f, vel, ProjectileID.RuneBlast, Projectile.damage / 2, Projectile.knockBack, player.whoAmI);
-                        if (p.IsWithinBounds(Main.maxProjectiles))
-                        {
-                            Main.projectile[p].friendly = true;
-                            Main.projectile[p].hostile = false;
-                            Main.projectile[p].DamageType = DamageClass.Magic;
-                            Main.projectile[p].penetrate = 1;
-                        }
+                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.RotatedRelativePoint(player.MountedCenter, true) + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffShot>(), Projectile.damage / 2, Projectile.knockBack, player.whoAmI);
                     }
                 }
                 ProjectileCheck = 1;
@@ -128,10 +123,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             Projectile.oldPos[i] = Vector2.Zero;
                         }
                         ProjectileCheck = 0;
+                        Projs(player);
                     }
                 }
-                if (swingProgress > 0.6f && ProjectileCheck == 0)
-                    Projs(player);
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
             }
             else if (progress < pauseEnd)
@@ -160,10 +154,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             Projectile.oldPos[i] = Vector2.Zero;
                         }
                         ProjectileCheck = 0;
+                        Projs(player);
                     }
                 }
-                if (swingProgress > 0.6f && ProjectileCheck == 0)
-                    Projs(player);
                 SwingRotation = MathHelper.SmoothStep(maxAngle, -maxAngle * 0.8f, swingProgress);
                 flip = true;
                 FirstSwing = false;

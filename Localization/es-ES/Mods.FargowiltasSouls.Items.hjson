@@ -4097,3 +4097,8 @@ RuneWizardStaff: {
 		The spread is tighter the more mana you have
 		''' */
 }
+
+Bounshroom: {
+	// DisplayName: Bounshroom
+	// Tooltip: ""
+}

@@ -14,7 +14,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {
-    public class BouncyMushroomTile : ModTile
+    public class BounshroomTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
@@ -78,6 +78,25 @@ namespace FargowiltasSouls.Content.Tiles
                 zero = Vector2.Zero;
             }
             Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        }
+
+        public override void Load()
+        {
+            On_Player.TryBouncingBlocks += TryBouncingBlocks_Detour;
+        }
+
+        public static void TryBouncingBlocks_Detour(On_Player.orig_TryBouncingBlocks orig, Player self, bool Falling)
+        {
+            orig(self, Falling);
+            foreach (Point touchedTile in self.TouchedTiles)
+            {
+                Tile tile = Main.tile[touchedTile.X, touchedTile.Y];
+                if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
+                {
+                    self.velocity *= 1.2f;
+                    break;
+                }
+            }
         }
     }
 }

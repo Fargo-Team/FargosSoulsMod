@@ -1010,9 +1010,9 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.EaterofWorldsHead,
             NPCID.EaterofWorldsTail
         ];
-        public static MethodInfo NPCLoot_DropItems = typeof(NPC).GetMethod("NPCLoot_DropItems", LumUtils.UniversalBindingFlags);
-        public static MethodInfo NPCLoot_DropMoney = typeof(NPC).GetMethod("NPCLoot_DropMoney", LumUtils.UniversalBindingFlags);
-        public static MethodInfo NPCLoot_DropHeals = typeof(NPC).GetMethod("NPCLoot_DropHeals", LumUtils.UniversalBindingFlags);
+        public static MethodInfo NPCLoot_DropItems = typeof(NPC).GetMethod("NPCLoot_DropItems", FargoSoulsUtil.UniversalBindingFlags);
+        public static MethodInfo NPCLoot_DropMoney = typeof(NPC).GetMethod("NPCLoot_DropMoney", FargoSoulsUtil.UniversalBindingFlags);
+        public static MethodInfo NPCLoot_DropHeals = typeof(NPC).GetMethod("NPCLoot_DropHeals", FargoSoulsUtil.UniversalBindingFlags);
         public static void DropLoot(NPC npc) // actual NPCLoot without running other on kill methods
         {
             // copied from NPCLoot

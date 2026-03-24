@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Core.Systems
                         int strength = WorldGen.genRand.Next(5, 15);
                         int steps = WorldGen.genRand.Next(5, 15);
 
-                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BouncyMushroomTile>());
+                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BounshroomTile>());
                     }
                     else
                     {
@@ -280,13 +280,13 @@ namespace FargowiltasSouls.Core.Systems
             //surface
             for (int i = x - width / 2; i <= x + width / 2; i++)
             {
-                addBlock(i, y, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
             }
 
             //stalk
             for (int i = y; i < y + height; i++)
             {
-                addBlock(x, i, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(x, i, ModContent.TileType<BounshroomTile>());
             }
         }
 

@@ -1,4 +1,4 @@
-﻿MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
+MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
 
 WorldUpdatingSystem: {
 	EternityOn: Режим Вечность включён!
@@ -18,7 +18,6 @@ WorldUpdatingSystem: {
 VagrantSoul: {
 	VagrantSoul1: Дух поспешно улетает...
 	VagrantSoul2: Тихий шёпот проносится по всей пустыне...
-	VagrantSoul3: Толчки расходятся из пирамиды...
 }
 
 WorldGen.Pyramid: Закапываем саркофаг

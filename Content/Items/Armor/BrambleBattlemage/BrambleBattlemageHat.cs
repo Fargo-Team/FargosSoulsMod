@@ -91,9 +91,9 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public static void BrambleSwordSwing(Player player, Item item)
         {
-            if (item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
             {
-                int manaCost = (int)Math.Ceiling(30f * item.useTime / 60f);
+                int manaCost = (int)Math.Ceiling(50f * item.useTime / 60f);
 
                 if (player.CheckMana(manaCost, true, false))
                 {
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             }
                
 
-            float gen = 60f * useSpeed / 60f;
+            float gen = 100f * useSpeed / 60f;
             player.statMana += (int)gen;
             if (Main.myPlayer == player.whoAmI)
                 player.ManaEffect((int)gen);

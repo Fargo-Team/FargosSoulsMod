@@ -136,7 +136,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
             float useSpeed = 0;
             if (item != null)
+            {
                 useSpeed = item.useTime;
+                // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
+                // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
+                if (item.useAnimation < item.useTime)
+                    useSpeed = item.useAnimation;
+            }
+                
             else if (projectile != null && player.HeldItem != null)
             {
                 useSpeed = player.HeldItem.useTime;

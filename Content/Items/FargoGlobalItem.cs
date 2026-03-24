@@ -353,12 +353,17 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool? UseItem(Item item, Player player)
         {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (item.type == ItemID.RodofDiscord)
             {
                 player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
                // if (player.FargoSouls().CrystalEnchantActive)
                //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
+            }
+            if (modPlayer.BrambleArmor)
+            {
+                BrambleBattlemageHat.BrambleUseItem(player, item);
             }
             return base.UseItem(item, player);
         }

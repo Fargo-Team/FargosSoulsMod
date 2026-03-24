@@ -326,7 +326,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Одолейте 3 блуждающие души и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
+		SpawnInfo: Одолейте 2 блуждающих души, сидящих в урнах в подземной пустыне, и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
 		DespawnMessage: Скверный Саркофаг закапывается обратно в песчаные глубины...
 	}
 }

@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -3607,7 +3607,11 @@ VortexBooster: {
 
 CursedUrn: {
 	DisplayName: Скверная урна
-	Tooltip: Призывает блуждающую душу, если ударить
+	Tooltip:
+		'''
+		Призывает блуждающую душу, если ударить
+		Также появляются сами в подземной пустыне
+		'''
 }
 
 GildedSceptre: {
@@ -4098,12 +4102,12 @@ BrambleBattlemageRobe: {
 }
 
 RuneWizardStaff: {
-	// DisplayName: Runeflame Staff
-	/* Tooltip:
+	DisplayName: Посох рунического пламени
+	Tooltip:
 		'''
-		Staff swings fire a spread of rune blasts
-		The spread is tighter the more mana you have
-		''' */
+		Взмахи посохом выпускают веер из рунических огней
+		Разброс огней тем меньше, чем больше у вас маны
+		'''
 }
 
 Bounshroom: {

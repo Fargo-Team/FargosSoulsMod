@@ -368,7 +368,7 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Nerf;
 
                 case ItemID.ManaRegenerationPotion:
-                    balanceTextKeys["ManaRegenPotion"];
+                    balanceTextKeys = ["ManaRegenPotion"];
                     return EModeChange.Neutral;
 
                 case ItemID.WrathPotion:

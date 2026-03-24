@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Items
                 {
                     mplayer.shouldShoot = false;
                     VanillaShoot = true;
-                    MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", LumUtils.UniversalBindingFlags);
+                    MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
                     PlayerItemCheck_Shoot.Invoke(player, [player.whoAmI, item, player.GetWeaponDamage(item)]);
                     VanillaShoot = false;
 

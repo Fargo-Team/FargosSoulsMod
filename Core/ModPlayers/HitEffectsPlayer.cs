@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
-            var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
+            var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
             if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false
                 && (projectile == null || projectile.type != ModContent.ProjectileType<SpiderEnchantSpiderling>()))
             {

@@ -955,7 +955,7 @@ namespace FargowiltasSouls
                                     {
                                         float value = diff == 2 ? 1f : 0.66f;
                                         var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
-                                        typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", LumUtils.UniversalBindingFlags).Invoke(slider, [value]);
+                                        typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", FargoSoulsUtil.UniversalBindingFlags).Invoke(slider, [value]);
                                     }
                                     else
                                     {

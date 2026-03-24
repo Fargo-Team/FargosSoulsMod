@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override void Load()
         {
-            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", LumUtils.UniversalBindingFlags);
+            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override bool GrabStyle(Player player)
         {

@@ -367,6 +367,10 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["FeatherfallPotionNerf"];
                     return EModeChange.Nerf;
 
+                case ItemID.ManaRegenerationPotion:
+                    balanceTextKeys["ManaRegenPotion"];
+                    return EModeChange.Neutral;
+
                 case ItemID.WrathPotion:
                 case ItemID.RagePotion:
                 case ItemID.InfernoPotion:

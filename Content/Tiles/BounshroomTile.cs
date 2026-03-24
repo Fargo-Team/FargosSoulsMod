@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -81,59 +82,47 @@ namespace FargowiltasSouls.Content.Tiles
 
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (objType != 1)
-            {
+            if (entity is Projectile _)
                 return false;
-            }
+
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
-
-            if (!tileCoordinates.Intersects(playerHitbox))
+            var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
+            if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                Main.NewText("collide");
-            }
-
-            if (!tileCoordinates.Intersects(oldPlayerHitbox))
-            {
+                
                 bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
                 bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
+                float mult = 0.8f;
+                if (entity is NPC npc)
+                    mult *= npc.knockBackResist;
+                if (mult <= 0)
+                    return false;
                 if (side && !top)
                 {
-                    entity.velocity.X *= -1.2f;
-                    Main.NewText("x");
+                    entity.velocity.X *= -mult;
+                    if (Math.Abs(entity.velocity.X) < 3)
+                        entity.velocity.X *= 0;
+                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
                     return true;
                 }
                 if (top && !side)
                 {
-                    entity.velocity.Y *= -1.2F;
-                    Main.NewText("y");
+                    if (entity is Player player)
+                    {
+                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
+                            mult = 1.2f;
+
+                    }
+                    entity.velocity.Y *= -mult;
+                    if (Math.Abs(entity.velocity.Y) < 3)
+                        entity.velocity.Y *= 0;
+                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
                     return true;
                 }
             }
-
-            
             return false;
         }
-       
-       /* public override void Load()
-        {
-            On_Player.TryBouncingBlocks += TryBouncingBlocks_Detour;
-        }
-
-        public static void TryBouncingBlocks_Detour(On_Player.orig_TryBouncingBlocks orig, Player self, bool Falling)
-        {
-            orig(self, Falling);
-            foreach (Point touchedTile in self.TouchedTiles)
-            {
-                Tile tile = Main.tile[touchedTile.X, touchedTile.Y];
-                if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
-                {
-                    self.velocity *= 1.2f;
-                    break;
-                }
-            }
-        }
-       */
     }
 }

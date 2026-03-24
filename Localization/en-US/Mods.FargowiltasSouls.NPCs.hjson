@@ -326,7 +326,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Defeat 3 Vagrant Souls and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
+		SpawnInfo: Defeat 2 Vagrant Souls, spawned from urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }

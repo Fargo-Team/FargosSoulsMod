@@ -302,7 +302,7 @@ namespace FargowiltasSouls //lets everything access it without using
             : player.GetTotalCritChance(damageClass);
 
         private static readonly FieldInfo? _critOverrideField =
-            typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags);
+            typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags);
         /// <summary>
         /// Allows tweaking _critOverride directly to get around its restrictions.
         /// True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.

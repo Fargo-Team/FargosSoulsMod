@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public bool EModeCanHurt = true;
         public bool altBehaviour;
-        private readonly List<Tuple<int, float>>? medusaList = typeof(Projectile).GetField("_medusaHeadTargetList", LumUtils.UniversalBindingFlags)?.GetValue(null) as List<Tuple<int, float>>;
+        private readonly List<Tuple<int, float>>? medusaList = typeof(Projectile).GetField("_medusaHeadTargetList", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(null) as List<Tuple<int, float>>;
         private int counter;
         private bool preAICheckDone;
         private bool firstTickAICheckDone;

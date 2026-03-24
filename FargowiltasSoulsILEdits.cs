@@ -536,6 +536,35 @@ namespace FargowiltasSouls
                 cursor.EmitDelegate<Action<Player>>(player =>
                 {
                     float regenMultiplier = 1;
+
+                    if (WorldSavingSystem.EternityMode) // portion of mana regen potion -> base stats
+                    {
+                        bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
+                        float regenDelayDeduction = 0;
+
+                        // structured like vanilla code
+                        if (player.manaRegenDelay > 0f)
+                        {
+                            if (!manaRegenCondition)
+                            {
+                                regenDelayDeduction += 0.75f;
+                            }
+                        }
+
+                        if (regenDelayDeduction != 0 && player.manaRegenDelay - regenDelayDeduction > 0)
+                            player.manaRegenDelay -= regenDelayDeduction;
+                        
+                        if (player.manaRegenDelay <= 0f)
+                        {
+                            if (!manaRegenCondition)
+                            {
+                                float bonus = player.statManaMax2 / 4;
+                                player.manaRegen += (int)bonus; // just for visual display
+                                player.manaRegenCount += (int)bonus;
+                            }
+                        }
+                    }
+
                     if (player.FargoSouls().BrambleArmor)
                     {
                         regenMultiplier *= BrambleBattlemageHat.BrambleManaRegen(player);

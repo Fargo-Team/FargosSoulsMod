@@ -509,9 +509,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            for (int i = -1; i <= 1; i++)
+                            for (int i = -2; i <= 2; i++)
                             {
-                                Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.7f);
+                                if (i == 0)
+                                    continue;
+                                Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.25f);
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                             }
                         }
@@ -573,9 +575,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            for (int i = -1; i <= 1; i++)
+                            for (int i = -2; i <= 2; i++)
                             {
-                                Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.7f);
+                                if (i == 0)
+                                    continue;
+                                Vector2 vel = (Forward * 3).RotatedBy(i * MathHelper.PiOver2 * 0.25f);
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                             }
                         }

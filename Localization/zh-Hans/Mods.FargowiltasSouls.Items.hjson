@@ -3717,7 +3717,11 @@ VortexBooster: {
 
 CursedUrn: {
 	// DisplayName: Cursed Urn
-	// Tooltip: Spawns a Vagrant Soul when hit
+	/* Tooltip:
+		'''
+		Spawns a Vagrant Soul when hit
+		Generates naturally in the underground Desert
+		''' */
 }
 
 GildedSceptre: {

@@ -162,14 +162,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = (int)States.GoToCoffin;
                 NPC.netUpdate = true;
 
-                if (WorldSavingSystem.VagrantSoulCount < 4)
+                if (WorldSavingSystem.VagrantSoulCount < 3)
                     WorldSavingSystem.VagrantSoulCount += 1;
 
                 string txt = WorldSavingSystem.VagrantSoulCount switch 
                 { 
                     1 => "1",
                     2 => "2",
-                    3 => "3",
                     _ => "" 
                 };
 
@@ -257,7 +256,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     break;
                 case States.GoToCoffin:
                     Vector2 desiredPos;
-                    if (WorldSavingSystem.VagrantSoulCount >= 4)
+                    if (WorldSavingSystem.VagrantSoulCount >= 3)
                         desiredPos = new Vector2(NPC.Center.X, 0);
                     else
                         desiredPos = CoffinArena.FightCenter;

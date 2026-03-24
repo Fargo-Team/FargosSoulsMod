@@ -504,7 +504,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             MonoModHooks.Add(ModifyNPCLoot_Method, ModifyNPCLoot_Detour);
         }
-        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", FargoSoulsUtil.UniversalBindingFlags);
         public delegate void Orig_ModifyNPCLoot(NPC npc, NPCLoot npcLoot);
         internal static void ModifyNPCLoot_Detour(Orig_ModifyNPCLoot orig, NPC npc, NPCLoot npcLoot)
         {

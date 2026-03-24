@@ -37,11 +37,11 @@ namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : ICustomDetourProvider
     {
-        private static readonly MethodInfo? CombinedHooks_ModifyHitNPCWithProj_Method = typeof(CombinedHooks).GetMethod("ModifyHitNPCWithProj", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo? CombinedHooks_ModifyHitNPCWithProj_Method = typeof(CombinedHooks).GetMethod("ModifyHitNPCWithProj", FargoSoulsUtil.UniversalBindingFlags);
 
         private static readonly MethodInfo? On_Player_PickAmmo_Method = typeof(Player).GetMethod("PickAmmo", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        private static readonly MethodInfo? On_TileLoader_PickPowerCheck_Method = typeof(TileLoader).GetMethod("PickPowerCheck", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo? On_TileLoader_PickPowerCheck_Method = typeof(TileLoader).GetMethod("PickPowerCheck", FargoSoulsUtil.UniversalBindingFlags);
 
         public delegate void Orig_CombinedHooks_ModifyHitNPCWithProj(Projectile projectile, NPC nPC, ref NPC.HitModifiers modifiers);
 
@@ -886,12 +886,12 @@ namespace FargowiltasSouls
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, false);
+                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, true);
+                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, true);
             }
         }
         public void DontDismountOnGrappleLand(On_Player.orig_GrappleMovement orig, Player self)
@@ -900,12 +900,12 @@ namespace FargowiltasSouls
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, false);
+                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, true);
+                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, true);
             }
         }
         private int AI_130_FlameBurstTower_FindTarget(On_Projectile.orig_AI_130_FlameBurstTower_FindTarget orig, Projectile self, float sentryRadius, float angleRatioMax, Vector2 sentryPosition, bool canChangeDirection)

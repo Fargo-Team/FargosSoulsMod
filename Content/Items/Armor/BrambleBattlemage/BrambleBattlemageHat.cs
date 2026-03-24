@@ -91,9 +91,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public static void BrambleSwordSwing(Player player, Item item)
         {
-            if (item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
             {
-                int manaCost = (int)Math.Ceiling(30f * item.useTime / 60f);
+                int useTime = item.useTime;
+                // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
+                // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
+                if (item.useAnimation < item.useTime) 
+                    useTime = item.useAnimation;
+                int manaCost = (int)Math.Ceiling(50f * useTime / 60f);
 
                 if (player.CheckMana(manaCost, true, false))
                 {
@@ -105,11 +110,19 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float damage = item.damage * 2f / 3f;
                             damage *= player.ActualClassDamage(DamageClass.Magic) / player.ActualClassDamage(DamageClass.Melee);
                             int p = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
-                            player.manaRegenDelay = 300;
+                            
                         }
-                        
                     }
+                    player.manaRegenDelay = player.maxRegenDelay;
                 }
+            }
+        }
+        public static void BrambleUseItem(Player player, Item item)
+        {
+            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            {
+                if (player.itemAnimation > 0)
+                    player.manaRegenDelay = player.maxRegenDelay;
             }
         }
 
@@ -123,7 +136,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
             float useSpeed = 0;
             if (item != null)
+            {
                 useSpeed = item.useTime;
+                // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
+                // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
+                if (item.useAnimation < item.useTime)
+                    useSpeed = item.useAnimation;
+            }
+                
             else if (projectile != null && player.HeldItem != null)
             {
                 useSpeed = player.HeldItem.useTime;
@@ -134,7 +154,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             }
                
 
-            float gen = 60f * useSpeed / 60f;
+            float gen = 100f * useSpeed / 60f;
             player.statMana += (int)gen;
             if (Main.myPlayer == player.whoAmI)
                 player.ManaEffect((int)gen);

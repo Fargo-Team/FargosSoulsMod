@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Core
                 {
                     int? type = ModSceneUtils.GetModNPC(this)?.Type;
                     NPC? nPC = ModSceneUtils.SearchForNPC(type);
-                    var Phase = typeof(CursedCoffin).GetField("Phase", LumUtils.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int?;
+                    var Phase = typeof(CursedCoffin).GetField("Phase", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int?;
                     if (Phase == 0)
                     {
                         music = MusicLoader.GetMusicSlot(Mod, "Assets/Sounds/Silent");
@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Core
                 int? type = ModSceneUtils.GetModNPC(this)?.Type;
                 NPC? nPC = ModSceneUtils.SearchForNPC(type);
 
-                bool Phase2 = typeof(BanishedBaron).GetField("Phase", LumUtils.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int? > 1;
+                bool Phase2 = typeof(BanishedBaron).GetField("Phase", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int? > 1;
                 int music = Phase2 ? MusicID.Boss2 : MusicID.DukeFishron;
 
                 if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))

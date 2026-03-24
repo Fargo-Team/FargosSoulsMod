@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.UI
         public static MethodInfo JourneyMode_SetValue;
         public override void OnLoad()
         {
-            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", LumUtils.UniversalBindingFlags);
+            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override void UpdateUI()
         {

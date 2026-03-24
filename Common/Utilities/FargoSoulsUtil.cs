@@ -30,8 +30,8 @@ namespace FargowiltasSouls //lets everything access it without using
 {
     public static partial class FargoSoulsUtil
     {
-        [Obsolete("Use Luminance's Utilities.UniversalBindingFlags instead.", error: false)]
-        public static readonly BindingFlags UniversalBindingFlags = LumUtils.UniversalBindingFlags;
+        //[Obsolete("Use Luminance's Utilities.UniversalBindingFlags instead.", error: false)]
+        public static readonly BindingFlags UniversalBindingFlags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
 
         public static bool WorldIsExpertOrHarder() => Main.expertMode || (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.DifficultySliderPower>().StrengthMultiplierToGiveNPCs >= 2);
 

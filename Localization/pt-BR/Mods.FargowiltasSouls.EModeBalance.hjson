@@ -79,3 +79,4 @@ IceBarrier: Modo Eternidade: 10% de redução nos danos
 // TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
 // AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
 // ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegen: Part of effect is now granted by default

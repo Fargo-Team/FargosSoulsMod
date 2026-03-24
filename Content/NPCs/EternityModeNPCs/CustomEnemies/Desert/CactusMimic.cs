@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -7,14 +10,10 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -89,7 +88,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] sand = [TileID.Sand, TileID.Ebonsand, TileID.Pearlsand, TileID.Crimsand];
-            if (sand.Contains(spawnInfo.SpawnTileType) && WorldSavingSystem.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !DD2Event.Ongoing)
+            if (sand.Contains(spawnInfo.SpawnTileType) && WorldSavingSystem.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !spawnInfo.Invasion
+                && spawnInfo.Player.ZoneDesert && ((Main.remixWorld && spawnInfo.Player.ZoneRockLayerHeight) || spawnInfo.Player.ZoneOverworldHeight)
+                && (Main.IsItDay() || Main.remixWorld))
             {
                 return Main.hardMode ? 0.2f : 0.7f;
             }

@@ -1,4 +1,4 @@
-﻿Damage: Урон снижен на {0}%
+Damage: Урон снижен на {0}%
 DamagePositive: Урон увеличен на {0}%
 Speed: Скорость снижена на {0}%
 SpeedPositive: Скорость увеличена на {0}%
@@ -79,3 +79,4 @@ FlameburstSentry: Точность снарядов улучшена, тепер
 TitaniumWeapon: Получение урона даёт +25% к скорости атаки на 4 секунды
 AdamantiteWeapon: Каждое попадание даёт +5% к скорости атаки, до 25%, снижается со временем
 ImprovedGroundMinion: Поведение миньонов при атаке отмеченного врага улучшено
+// ManaRegen: Part of effect is now granted by default

@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -77,9 +78,34 @@ namespace FargowiltasSouls.Content.Tiles
             {
                 zero = Vector2.Zero;
             }
+            if (!TileDrawing.IsVisible(tile))
+            {
+                return;
+            }
             Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         }
 
+        //wow thanks calamity mod (i dont know how to code)
+        public override void RandomUpdate(int i, int j)
+        {
+            Tile tile = Framing.GetTileSafely(i, j);
+            Tile up = Main.tile[i, j - 1];
+            Tile up2 = Main.tile[i, j - 2];
+            if (WorldGen.genRand.NextBool(10) && !up.HasTile && !up2.HasTile && !(up.LiquidAmount > 0 && up2.LiquidAmount > 0) && !tile.LeftSlope && !tile.RightSlope && !tile.IsHalfBlock)
+            {
+                up.TileType = (ushort)ModContent.TileType<BounshroomGrass>();
+                up.HasTile = true;
+                up.TileFrameY = 0;
+
+                up.TileFrameX = (short)(WorldGen.genRand.Next(4) * 18);
+                WorldGen.SquareTileFrame(i, j - 1, true);
+
+                if (Main.dedServ)
+                {
+                    NetMessage.SendTileSquare(-1, i, j - 1, 3, TileChangeType.None);
+                }
+            }
+        }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
             if (entity is Projectile _)

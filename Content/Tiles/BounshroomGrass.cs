@@ -87,20 +87,16 @@ namespace FargowiltasSouls.Content.Tiles
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
-            int num156 = Terraria.GameContent.TextureAssets.Tile[Type].Value.Height / 5; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Main.tileFrame[Type]; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(tile.TileFrameX, tile.TileFrameY + y3, 16, 16);
-            Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-
-            if (Main.drawToScreen)
-            {
-                zero = Vector2.Zero;
-            }
+            Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
             }
-            Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero,
+                new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16),
+                Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         }
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)

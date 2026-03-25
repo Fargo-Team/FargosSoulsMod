@@ -82,7 +82,11 @@ namespace FargowiltasSouls.Content.Tiles
             {
                 return;
             }
-            Main.spriteBatch.Draw(ModContent.Request<Texture2D>(Texture + "_Glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            Main.spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Glow").Value, 
+                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, 
+                new Rectangle?(rectangle), 
+                Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         }
 
         //wow thanks calamity mod (i dont know how to code)

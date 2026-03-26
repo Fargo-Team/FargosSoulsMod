@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -6,6 +7,7 @@ using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -1291,11 +1293,86 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return core == null ? default : core.GetGlobalNPC<MoonLordCore>().VulnerabilityState;
         }
 
-        public override void SetDefaults(NPC npc)
-        {
-            base.SetDefaults(npc);
+        public float solarOpacity;
+        public float vortexOpacity;
+        public float nebulaOpacity;
+        public float stardustOpacity;
 
-           //if (npc.type == NPCID.MoonLordHead || npc.type == NPCID.MoonLordHand) npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.75f);
+        // custom drawing that applies only to the head.
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.type != NPCID.MoonLordHead || !SoulConfig.Instance.BossRecolors)
+                return;
+
+            NPC core = FargoSoulsUtil.NPCExists(npc.ai[3], NPCID.MoonLordCore);
+            if (!core.Alive())
+                return;
+
+            // if dying
+            if (core.ai[0] == 2f)
+                return;
+
+            Texture2D solarTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "SolarTentacles").Value;
+            Texture2D vortexTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "VortexTentacles").Value;
+            Texture2D nebulaTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "NebulaTentacles").Value;
+            Texture2D stardustTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "StardustTentacles").Value;
+            ClassState state = core.GetGlobalNPC<MoonLordCore>().VulnerabilityState;
+
+            switch (state)
+            {
+                case ClassState.Melee:
+                    {
+                        solarOpacity += 0.03f;
+                        if (solarOpacity >= 1)
+                            solarOpacity = 1;
+                        if (solarOpacity < 0)
+                            solarOpacity = 0;
+
+                        if (solarOpacity >= 1)
+                        vortexOpacity = nebulaOpacity = stardustOpacity = 1;
+                    }
+                    break;
+                case ClassState.Ranged:
+                    {
+                        solarOpacity -= 0.03f;
+                        if (solarOpacity <= 0)
+                            solarOpacity = 0;
+                    }
+                    break;
+                case ClassState.Magic:
+                    {
+                        vortexOpacity -= 0.03f;
+                        if (vortexOpacity <= 0)
+                            vortexOpacity = 0;
+                    }
+                    break;
+                case ClassState.Summon:
+                    {
+                        nebulaOpacity -= 0.03f;
+                        if (nebulaOpacity <= 0)
+                            nebulaOpacity = 0;
+                    }
+                    break;
+                case ClassState.All:
+                    {
+                        stardustOpacity -= 0.03f;
+                        if (stardustOpacity <= 0)
+                            stardustOpacity = 0;
+                    }
+                    break;
+            }
+
+            float SolarOpacity = MathHelper.Lerp(0, 1, solarOpacity);
+            float VortexOpacity = MathHelper.Lerp(0, 1, vortexOpacity);
+            float NebulaOpacity = MathHelper.Lerp(0, 1, nebulaOpacity);
+            float StardustOpacity = MathHelper.Lerp(0, 1, stardustOpacity);
+
+            Vector2 tentaclePos = npc.Center + new Vector2(0, 138) - screenPos;
+
+            spriteBatch.Draw(stardustTentacle, tentaclePos, npc.frame, Color.White * StardustOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(nebulaTentacle, tentaclePos, npc.frame, Color.White * NebulaOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(vortexTentacle, tentaclePos, npc.frame, Color.White * VortexOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(solarTentacle, tentaclePos, npc.frame, Color.White * SolarOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
         }
     }
 }

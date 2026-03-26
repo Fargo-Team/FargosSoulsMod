@@ -4102,3 +4102,8 @@ Bounshroom: {
 	// DisplayName: Bounshroom
 	// Tooltip: ""
 }
+
+BigBounshroom: {
+	// DisplayName: Big Bounshroom
+	// Tooltip: "'Bouncy Bouncy!'"
+}

@@ -1,15 +1,14 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -58,13 +57,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.MPAllowedEnemies[Type] = true;
 
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+            NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+
             this.ExcludeFromBestiary();
-            NPC.AddDebuffImmunities(
-            [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
-            ]);
         }
         public override void SetDefaults()
         {

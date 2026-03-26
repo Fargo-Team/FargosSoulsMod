@@ -1,8 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Relics;
@@ -13,11 +14,7 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json;
 using ReLogic.Content;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
@@ -25,7 +22,6 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
@@ -122,7 +118,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             NPC.aiStyle = -1;
             NPC.lifeMax = BaseHP;
-            NPC.defense = 10;
+            NPC.defense = 15;
             NPC.damage = 31;
             NPC.knockBackResist = 0f;
             NPC.width = 90;

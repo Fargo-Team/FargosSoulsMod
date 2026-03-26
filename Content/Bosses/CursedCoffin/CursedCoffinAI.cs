@@ -1,24 +1,19 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Common.StateMachines;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
@@ -102,9 +97,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             */
             //Defaults
             Closing = false;
-            NPC.defense = NPC.defDefense;
-            if (Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
-                NPC.defense += 15;
+
             if (StateMachine != null && StateMachine.CurrentState != null && StateMachine.CurrentState.Identifier != BehaviorStates.RandomStuff)
                 NPC.rotation = 0;
 

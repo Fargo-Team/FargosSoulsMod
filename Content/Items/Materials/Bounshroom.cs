@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.width = 21;
             Item.height = 25;
             Item.maxStack = Item.CommonMaxStack;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.White;
             Item.value = Item.sellPrice(0, 0, 0, 0);
             Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BounshroomTile>());
         }

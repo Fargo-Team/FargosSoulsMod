@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4113,4 +4113,9 @@ RuneWizardStaff: {
 Bounshroom: {
 	// DisplayName: Bounshroom
 	// Tooltip: ""
+}
+
+BigBounshroom: {
+	// DisplayName: Big Bounshroom
+	// Tooltip: "'Bouncy Bouncy!'"
 }

@@ -47,31 +47,31 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void AI()
         {
-            Lighting.AddLight(Projectile.Center, TorchID.Orange);
             if (hitTimer > 0)
             {
-                Projectile.velocity = Vector2.Zero;
+                Projectile.velocity *= 0.6f;
                 Projectile.Opacity = 0;
                 hitTimer++;
-                if (hitTimer > 30) // give time for trail to fade
+                if (hitTimer > 5) // give time for trail to fade
                     Projectile.Kill();
                 return;
             }
-
+            
+            Lighting.AddLight(Projectile.Center, TorchID.Orange);
             Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
             if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
             else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            fallThrough = true;
-            return true;
+            width = height = 6;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             hitTimer++;
-
-            Projectile.velocity *= 0;
+            Projectile.velocity = oldVelocity / 2; //prevent velocity from getting altered by tiles
+            Projectile.tileCollide = false;
             return false;
         }
         public override void OnKill(int timeleft)
@@ -98,7 +98,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public float WidthFunction(float completionRatio)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float width = hitTimer > 0 ? Math.Min(Projectile.width * 1.3f, Projectile.velocity.Length() * 2) : Projectile.width * 1.3f;
+            float baseWidth = Projectile.scale * width;
             float threshold = 0.1f;
             if (completionRatio < threshold)
             {

@@ -652,6 +652,7 @@ namespace FargowiltasSouls
                 }
             }
         }
+
         private void ApplyTouchDamage(On_Player.orig_ApplyTouchDamage orig, Player self, int tileId, int x, int y)
         {
             if (((tileId == TileID.Cactus && Main.dontStarveWorld) || tileId == TileID.RollingCactus) && self.HasEffect<CactusPassiveEffect>())
@@ -660,13 +661,14 @@ namespace FargowiltasSouls
                 return;
             orig(self, tileId, x, y);
         }
+
         public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC npc)
         {
             if (WorldSavingSystem.EternityMode)
             {
                 if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
                     return;
-                if (npc.type is NPCID.QueenBee or NPCID.Bee && NPC.AnyNPCs(NPCID.QueenBee))
+                if (npc.type is NPCID.QueenBee or NPCID.Bee or NPCID.BeeSmall && NPC.AnyNPCs(NPCID.QueenBee))
                     return;
             }
             orig(self, npc);

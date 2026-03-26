@@ -1,18 +1,17 @@
+using System;
+using System.IO;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
@@ -205,11 +204,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.HitSound = SoundID.NPCHit4;
                 npc.chaseable = false;
-
-                int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Stone, 0f, 0f, 100, default, 2f);
-                Main.dust[dustId].noGravity = true;
-                int dustId3 = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Stone, 0f, 0f, 100, default, 2f);
-                Main.dust[dustId3].noGravity = true;
 
                 if (!Main.getGoodWorld)
                 {
@@ -701,7 +695,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     speed += 7f * enrageFactor;
                     Vector2 pos = new Vector2(npc.Center.X, npc.position.Y + npc.height * 0.8f);
-                    int dmg = 18;
+                    int dmg = 14;
                     int type = ProjectileID.QueenBeeStinger;
                     Vector2 vel = npc.DirectionTo(Main.player[npc.target].Center) * speed;
                     vel = vel.RotatedBy(angle);
@@ -739,6 +733,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if ((int)(Main.time / 60 - 30) % 60 == 22) //COOMEDY
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<TwentyTwoPainting>());
+
+            foreach (NPC subject in Main.ActiveNPCs)
+            {
+                if (subject.type == ModContent.NPCType<RoyalSubject>())
+                {
+                    subject.life = 0;
+                    subject.HitEffect();
+                    subject.checkDead();
+                }
+            }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

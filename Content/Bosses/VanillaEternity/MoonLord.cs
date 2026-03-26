@@ -666,11 +666,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadBossHeadSprite(recolor, 8);
-            for (int i = 13; i <= 26; i++)
+            for (int i = ExtrasID.MoonLordRibs; i <= ExtrasID.MoonLordHandMouth; i++)
             {
                 if (i == 20 || i == 22) continue;
                 LoadExtra(recolor, i);
             }
+
+            LoadGoreRange(recolor, GoreID.MoonLordHeart1, GoreID.MoonLordHeart4);
+
             LoadProjectile(recolor, ProjectileID.PhantasmalDeathray);
             LoadExtra(recolor, ExtrasID.MoonLordEyeMouth);
         }

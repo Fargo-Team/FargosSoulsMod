@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Projectiles.Weapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

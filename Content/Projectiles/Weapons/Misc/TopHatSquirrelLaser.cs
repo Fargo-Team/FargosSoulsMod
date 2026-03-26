@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class TopHatSquirrelLaser : ModProjectile
     {

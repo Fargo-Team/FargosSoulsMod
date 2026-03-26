@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons;
-using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Content.Rarities;
 using System;
 using System.Collections.Generic;

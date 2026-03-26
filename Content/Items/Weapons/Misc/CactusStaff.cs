@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 using Terraria;
 using Terraria.GameContent.UI;
 using Terraria.ID;
-using FargowiltasSouls.Content.Projectiles.Weapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class CactusStaff : ModItem

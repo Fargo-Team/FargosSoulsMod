@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class TopazBoltExplosion : ModProjectile
     {

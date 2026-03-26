@@ -15,7 +15,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
 
     public class RuneWizardStaffHeld : ModProjectile

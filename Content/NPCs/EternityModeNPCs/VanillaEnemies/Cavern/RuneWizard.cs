@@ -71,7 +71,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         int yRand = Main.rand.Next(5, 10);
                         targetTileX += xRand * (Main.rand.NextBool() ? 1 : -1);
                         targetTileY += yRand * (Main.rand.NextBool() ? 1 : -1);
-                        Main.NewText(xRand + " " + yRand);
                         Vector2 chosenTile = Vector2.Zero;
                         if (npc.AI_AttemptToFindTeleportSpot(ref chosenTile, targetTileX, targetTileY))
                         {

@@ -24,8 +24,10 @@ namespace FargowiltasSouls.Content.Tiles
             Main.tileSolid[Type] = true;
             Main.tileBrick[Type] = true;
             Main.tileLighted[Type] = true;
-            TileID.Sets.GemsparkFramingTypes[Type] = Type;
             Main.tileBlockLight[Type] = true;
+            TileID.Sets.GemsparkFramingTypes[Type] = Type;
+            TileID.Sets.MushroomBiome[Type] = 1;
+            
             DustType = ModContent.DustType<BounshroomDust>();
             VanillaFallbackOnModDeletion = TileID.MushroomBlock;
 
@@ -64,29 +66,67 @@ namespace FargowiltasSouls.Content.Tiles
             }
         }
 
+        // thank you random ass person on tmod discord
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Tile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Tile[Type].Value.Height / 42; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Main.tileFrame[Type]; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(tile.TileFrameX, tile.TileFrameY + y3, 16, 16);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
-            //Rectangle frame = new(tile.TileFrameX, tile.TileFrameY + Main.tileFrame[Type], texture2D13.Width, texture2D13.Height);
-            if (Main.drawToScreen)
-            {
-                zero = Vector2.Zero;
-            }
+            short tileFrameX = tile.TileFrameX;
+            short tileFrameY = tile.TileFrameY;
+            Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
+            Main.instance.TilesRenderer.GetTileDrawData(i, j, tile, tile.TileType, ref tileFrameX, ref tileFrameY, out int tileWidth, out int tileHeight, out int tileTop, out int halfBrickHeight, out int addFrX, out int addFrY, out SpriteEffects tileSpriteEffect, out Texture2D _, out Rectangle _, out Color _);
+            var texture2D = ModContent.Request<Texture2D>(Texture + "_Glow").Value;
+            float drawX = i * 16 - (int)Main.screenPosition.X - (tileWidth - 16f) / 2f;
+            int drawY = j * 16 - (int)Main.screenPosition.Y;
+            Vector2 drawPos = new Vector2(drawX, drawY + tileTop + halfBrickHeight) + zero;
+            
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
             }
-            Main.spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Glow").Value, 
-                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, 
-                new Rectangle?(rectangle), 
+            if (tile.Slope == 0 && !tile.IsHalfBlock)
+            {
+                spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero,
+                new Rectangle(tileFrameX, tileFrameY, 16, 16),
                 Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+            }
+            else if (tile.IsHalfBlock)
+            {
+                spriteBatch.Draw(
+                    texture2D, new Vector2(drawX, drawY + 10) + zero, 
+                    new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6), 
+                    Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
+            }
+            else
+            {
+                byte b = (byte)tile.Slope;
+                for (int k = 0; k < 8; k++)
+                {
+                    int k2 = k << 1;
+                    Rectangle frame = new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + k * 2, k2, 2);
+                    int xOff = 0;
+                    switch (b)
+                    {
+                        case 2:
+                            frame.X = 16 - k2;
+                            xOff = 16 - k2;
+                            break;
+                        case 3:
+                            frame.Width = 16 - k2;
+                            break;
+                        case 4:
+                            frame.Width = 14 - k2;
+                            frame.X = k2 + 2;
+                            xOff = k2 + 2;
+                            break;
+                    }
+
+                    spriteBatch.Draw(
+                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame, 
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
+                }
+            }
         }
 
         //wow thanks calamity mod (i dont know how to code)
@@ -101,7 +141,7 @@ namespace FargowiltasSouls.Content.Tiles
                 up.HasTile = true;
                 up.TileFrameY = 0;
 
-                up.TileFrameX = (short)(WorldGen.genRand.Next(4) * 18);
+                up.TileFrameX = (short)(WorldGen.genRand.Next(4) * 20);
                 WorldGen.SquareTileFrame(i, j - 1, true);
 
                 if (Main.dedServ)
@@ -114,7 +154,7 @@ namespace FargowiltasSouls.Content.Tiles
         {
             if (entity is Projectile _)
                 return false;
-
+            Tile tile = Main.tile[i, j];
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
@@ -135,6 +175,7 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    Dust.NewDust(entity.position, tile.TileFrameX, entity.height, ModContent.DustType<BounshroomDust>());
                     return true;
                 }
                 if (top && !side)
@@ -149,6 +190,7 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    Dust.NewDust(entity.position, entity.width, tile.TileFrameY, ModContent.DustType<BounshroomDust>());
                     return true;
                 }
             }

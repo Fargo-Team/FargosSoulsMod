@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
@@ -9,6 +6,7 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
@@ -28,6 +26,9 @@ using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -1832,15 +1833,16 @@ namespace FargowiltasSouls.Content.Projectiles
         public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
         {
             Point p = (projectile.Center + oldVelocity).ToTileCoordinates();
-            if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
-                return base.OnTileCollide(projectile, oldVelocity);
-
             Tile tile = Main.tile[p.X, p.Y];
-
+            if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
+            {
+                return base.OnTileCollide(projectile, oldVelocity);
+            }
             if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
             {
                 //bouncy
                 SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+                Dust.NewDust(projectile.position, tile.TileFrameX, projectile.height, ModContent.DustType<BounshroomDust>());
                 //projectile.penetrate--;
                 if (projectile.velocity.X != oldVelocity.X)
                 {
@@ -1850,12 +1852,8 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     projectile.velocity.Y = -oldVelocity.Y;
                 }
-
                 return false;
-                
             }
-
-
             return base.OnTileCollide(projectile, oldVelocity);
         }
     }

@@ -2,17 +2,10 @@
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
-using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.Metadata;
 using Terraria.ID;
@@ -34,8 +27,9 @@ namespace FargowiltasSouls.Content.Tiles
             Main.tileLavaDeath[Type] = true;
             Main.tileWaterDeath[Type] = true;
             Main.tileFrameImportant[Type] = true;
-            TileID.Sets.ReplaceTileBreakUp[Type] = true;
+            TileID.Sets.MushroomBiome[Type] = 1;
             TileID.Sets.SwaysInWindBasic[Type] = true;
+            TileID.Sets.ReplaceTileBreakUp[Type] = true;
             TileID.Sets.IgnoredByGrowingSaplings[Type] = true;
             TileMaterials.SetForTileId(Type, TileMaterials._materialsByName["Plant"]);
 
@@ -50,7 +44,7 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.Width = 1;
             TileObjectData.newTile.Height = 1;
-            TileObjectData.newTile.CoordinateWidth = 18;
+            TileObjectData.newTile.CoordinateWidth = 16;
             TileObjectData.newTile.CoordinateHeights = [16];
             TileObjectData.newTile.CoordinatePadding = 2;
             TileObjectData.newTile.DrawYOffset = 2;
@@ -64,11 +58,31 @@ namespace FargowiltasSouls.Content.Tiles
         {
             num = fail ? 1 : 2;
         }
+
+        public override void EmitParticles(int i, int j, Tile tileCache, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
+        {
+            Tile tile = Main.tile[i, j];
+            if (Main.rand.NextBool(150))
+            {
+                if (TileDrawing.IsVisible(tile))
+                {
+                    Dust dust = Dust.NewDustDirect(new Vector2(i * 16 + 4, j * 16), 10, 10, ModContent.DustType<BounshroomDust>(), 0f, 0f, 100);
+                    dust.position.X += Main.rand.Next(8);
+                    dust.alpha += Main.rand.Next(10);
+                    dust.velocity *= 0.01f;
+                    dust.velocity.Y -= 1f + Main.rand.Next(5) * 0.1f;
+                    dust.fadeIn = 0.5f + Main.rand.Next(10) * 0.1f;
+                }
+            }
+            return;
+        }
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             Tile tile = Main.tile[i, j];
             var FrameX = tile.TileFrameX;
             var FrameY = tile.TileFrameY;
+            float pulse = Main.rand.Next(40, 43) * 0.005f;
+            pulse += (140 - Main.mouseTextColor) / 700f;
 
             if (FrameY >= 9)
             {
@@ -78,27 +92,12 @@ namespace FargowiltasSouls.Content.Tiles
             }
             else
             {
-                r = 0.467f * 0.75f;
-                g = 0.255f * 0.75f;
-                b = 0.784f * 0.75f;
+                r = 0.467f * 0.75f + pulse;
+                g = 0.255f * 0.75f + pulse;
+                b = 0.784f * 0.75f + pulse;
             }
         }
-
-        public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-        {
-            Tile tile = Main.tile[i, j];
-            Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
-            if (!TileDrawing.IsVisible(tile))
-            {
-                return;
-            }
-            spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero,
-                new Rectangle(tile.TileFrameX, tile.TileFrameY, 16, 16),
-                Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        }
-
+      
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
 
@@ -115,7 +114,7 @@ namespace FargowiltasSouls.Content.Tiles
 
             if (Item > 0 && ItemStack > 0)
             {
-                yield return new Item(Item, ItemStack);
+                yield return new Item(Item, Main.rand.Next(0,2));
             }
         }
 

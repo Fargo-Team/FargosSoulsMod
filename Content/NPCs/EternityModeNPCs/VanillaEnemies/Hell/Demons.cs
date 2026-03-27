@@ -155,12 +155,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
                         int timer = -Counter;
 
-                        int windupTime = 120;
-                        int chargeTime = 35 + 35;
+                        int windupTime = 90;
+                        int chargeTime = 35 + 15;
                         int endTime = 150;
                         if (timer < windupTime) // windup
                         {
-                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX.RotatedBy(Angle);
+                            if (timer == 2 && FargoSoulsUtil.HostCheck)
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(), 
+                                    FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+
+                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
                             npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
                             if (timer < windupTime - chargeTime)
                             {
@@ -170,19 +174,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 float decel = 0.5f;
                                 float resistance = npc.velocity.Length() * accel / maxSpeed;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, accel - resistance, decel + resistance);
-
-                                if (timer == windupTime - chargeTime - 15)
-                                {
-                                    FargoSoulsUtil.DustRing(npc.Center, 32, DustID.Shadowflame, 10f);
-                                }
                             }
                             else if (timer == windupTime - chargeTime)
                             {
+                                SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
                                 npc.velocity *= 0;
                             }
                             else
                             {
-                                npc.velocity += npc.DirectionTo(Main.player[npc.target].Center) * 0.4f;
+                                npc.velocity.X += npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.7f;
+                                npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
                                 npc.noGravity = true;
                             }
                         }
@@ -244,12 +245,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
                         int timer = -Counter;
 
-                        int windupTime = 120;
-                        int chargeTime = 35 + 35;
+                        int windupTime = 90;
+                        int chargeTime = 35 + 15;
                         int endTime = 10;
                         if (timer < windupTime) // windup
                         {
-                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX.RotatedBy(Angle);
+                            Main.NewText(timer);
+                            if (timer == 2 && FargoSoulsUtil.HostCheck)
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
+                                    FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
+
+                            Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);
                             npc.spriteDirection = npc.direction = -angle.X.NonZeroSign();
                             if (timer < windupTime - chargeTime)
                             {
@@ -259,19 +265,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 float decel = 0.5f;
                                 float resistance = npc.velocity.Length() * accel / maxSpeed;
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, windupPos, npc.velocity, accel - resistance, decel + resistance);
-
-                                if (timer == windupTime - chargeTime - 15)
-                                {
-                                    FargoSoulsUtil.DustRing(npc.Center, 32, DustID.Shadowflame, 10f);
-                                }
                             }
                             else if (timer == windupTime - chargeTime)
                             {
+                                SoundEngine.PlaySound(SoundID.Item20 with { Pitch = -0.25f }, npc.Center);
                                 npc.velocity *= 0;
                             }
                             else
                             {
-                                npc.velocity += npc.DirectionTo(Main.player[npc.target].Center) * 0.4f;
+                                npc.velocity.X += npc.HorizontalDirectionTo(Main.player[npc.target].Center) * 0.7f;
+                                npc.velocity.Y += Math.Sign(Main.player[npc.target].Center.Y - npc.Center.Y) * 0.15f;
                                 npc.noGravity = true;
                             }
                         }

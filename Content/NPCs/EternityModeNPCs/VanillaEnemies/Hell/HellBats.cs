@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             if (FargoSoulsUtil.HostCheck)
             {
                 // explod
-                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BatExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 2f), 1f);
+                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BatExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1.25f), 1f);
             }
         }
     }

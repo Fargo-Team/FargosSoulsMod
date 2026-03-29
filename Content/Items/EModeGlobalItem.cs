@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 if (tooltips.TryFindTooltipLine("Consumable", out TooltipLine line))
                 {
-                    line.Text = $"[s:FargowiltasSouls/BossIcon] [c/{FargowiltasSouls.EModeColor().Hex3()}:{Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ConsumeBossSummon")}]";
+                    line.Text = $"[s:FargowiltasSouls/InfiniteUntilDefeated] [c/{FargowiltasSouls.EModeColor().Hex3()}:{Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ConsumeBossSummon")}]";
                 }
             }
         }

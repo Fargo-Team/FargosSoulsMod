@@ -16,6 +16,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {
+    [LegacyName("BouncyMushroomTile")]
     public class BounshroomTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
@@ -130,6 +131,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         //wow thanks calamity mod (i dont know how to code)
+        // todo: check if tile above so it doesnt grow and break that tile
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);

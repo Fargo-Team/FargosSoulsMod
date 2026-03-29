@@ -154,12 +154,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             VanillaAIStyleCrystalLeafShot();
         }
 
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (target.hurtCooldowns[1] == 0)
-            {
-                target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
-            }
+            target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

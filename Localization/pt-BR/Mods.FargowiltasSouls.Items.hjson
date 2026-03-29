@@ -830,7 +830,7 @@ BoxofGizmos: {
 		Reduz a velocidade de uso dos itens afetados em 20%
 		'''
 	// Contains: "[c/00FFFF:Contains:]"
-	// Storable: "[i:FargowiltasSouls/BoxofGizmos] [c/AAAAAA:Can be stored in Box of Gizmos]"
+	// Storable: "[c/AAAAAA:Can be stored in Box of Gizmos]"
 }
 
 UniverseCore: {

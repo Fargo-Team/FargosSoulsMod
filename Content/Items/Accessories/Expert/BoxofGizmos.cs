@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
             if (SoulsItemSets.HasPassiveInventoryEffects[item.type])
             {
-                TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
+                TooltipLine line = new(Mod, "gizmo", "[s:FargowiltasSouls/CanBeStoredInGizmosBox] " + Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
                 tooltips.Add(line);
             }
         }

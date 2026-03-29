@@ -222,9 +222,23 @@ namespace FargowiltasSouls.Content.Tiles
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                
-                bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
-                bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
+                bool left = oldPlayerHitbox.Right < tileCoordinates.Left;
+                bool right = oldPlayerHitbox.Left > tileCoordinates.Right;
+                bool above = oldPlayerHitbox.Bottom < tileCoordinates.Top;
+                bool below = oldPlayerHitbox.Top > tileCoordinates.Bottom;
+                bool allowed = (tile.TileFrameY / FrameYSize) switch // 0 1 2 3 floor roof left right
+                {
+                    0 => above,
+                    1 => below,
+                    2 => right,
+                    3 => left,
+                    _ => false // never happens
+                };
+                if (!allowed)
+                    return false;
+
+                bool side = left || right;
+                bool top = above || below;
                 float mult = 1.2f;
                 if (entity is NPC npc)
                     mult *= npc.knockBackResist;

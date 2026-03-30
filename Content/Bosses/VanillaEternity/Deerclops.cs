@@ -90,6 +90,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.HasPlayerTarget && npc.Bottom.Y > Main.player[npc.target].Bottom.Y)
                 npc.position.Y = Main.player[npc.target].Bottom.Y - 100 - npc.height;
+
+            HandsCooldown = Main.rand.NextBool() ? 2 : 3;
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
@@ -281,63 +283,46 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         if (!npc.HasPlayerTarget)
                         {
-                            HandsCooldown = 3;
+                            HandsCooldown = Main.rand.NextBool() ? 2 : 3;
                             HandsCheck = false;
                             npc.netUpdate = true;
                         }
                         else
                         {
-                            if (HandsCooldown <= 0 && npc.ai[1] == 0 && Main.rand.NextBool(2))
-                            {
-                                HandsCooldown = 1;
-                            }
                             if (HandsCooldown <= 0)
                             {
                                 npc.velocity.X = 0;
-                                int attackDuration = WorldSavingSystem.MasochistModeReal ? 125 : 140;
-                                int firstVolleyTime = 10;
-                                int secondVolleyTime = WorldSavingSystem.MasochistModeReal ? 60 : 85;
-                                float distance = 300;
+                                int attackDuration = WorldSavingSystem.MasochistModeReal ? 105 : 115;
+                                int attackStart = 10;
+                                int endlag = 30;
                                 void SpawnHand(Vector2 dir)
                                 {
                                     if (!FargoSoulsUtil.HostCheck)
                                         return;
-                                    Vector2 spawnposition = Main.player[npc.target].Center + dir.SafeNormalize(-Vector2.UnitY) * distance;
-                                    float angle = -dir.ToRotation();
-                                    Vector2 spawnvelocity = Vector2.Zero; // angle.ToRotationVector2() * velocity;
+                                    Vector2 spawnposition = npc.Center + dir.SafeNormalize(-Vector2.UnitY) * npc.width * 1.5f;
+                                    Vector2 spawnvelocity = dir;
                                     Projectile.NewProjectile(npc.GetSource_FromAI(), spawnposition, spawnvelocity, ModContent.ProjectileType<DeerclopsDarknessHand>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: 1);
                                 }
-                                if (npc.ai[1] == firstVolleyTime) // first volley
-                                {
+                                if (npc.ai[1] == attackStart)
                                     npc.TargetClosest();
-                                    for (int i = -1; i <= 1; i += 2)
-                                    {
-                                        SpawnHand(Vector2.UnitX * i);
-                                    }
-                                    if (EnteredPhase2)
-                                        SpawnHand(-Vector2.UnitY);
+                                if (npc.ai[1] >= attackStart && npc.ai[1] <= attackDuration - endlag)
+                                {
+                                    int attackTimer = (int)npc.ai[1] - attackStart;
+                                    int maxTime = attackDuration - attackStart - endlag;
 
-                                }
-                                if (npc.ai[1] == secondVolleyTime) // second volley
-                                {
-                                    npc.TargetClosest();
-                                    if (EnteredPhase2)
+                                    int divisor = 14;
+                                    if (attackTimer % divisor == 0)
                                     {
-                                        for (int i = -1; i <= 1; i += 2)
-                                        {
-                                            SpawnHand(Vector2.UnitX * i - Vector2.UnitY);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        SpawnHand(-Vector2.UnitY);
+                                        float progress = (float)attackTimer / maxTime;
+                                        Vector2 dir = Vector2.Lerp(-Vector2.UnitY - npc.direction * Vector2.UnitX * 0.4f, npc.direction * Vector2.UnitX + Vector2.UnitY * 0.4f, progress);
+                                        SpawnHand(dir.SafeNormalize(Vector2.UnitX));
                                     }
                                 }
                                 npc.ai[1]++;
                                 if (npc.ai[1] > attackDuration)
                                 {
                                     HandsCheck = false;
-                                    HandsCooldown = 3;
+                                    HandsCooldown = Main.rand.NextBool() ? 2 : 3;
                                     npc.ai[1] = 0;
                                     npc.netUpdate = true;
                                 }
@@ -347,7 +332,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             else
                             {
                                 HandsCheck = false;
-                                HandsCooldown--;
                                 npc.netUpdate = true;
                             }
                         }
@@ -474,6 +458,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (npc.ai[1] == 0)
                         {
                             LockDirection = npc.direction;
+                            if (HandsCooldown > 0)
+                                HandsCooldown--;
                             if (EnteredPhase2)
                             {
                                 if (npc.alpha == 0) //i.e. dont randomize when coming out of tp

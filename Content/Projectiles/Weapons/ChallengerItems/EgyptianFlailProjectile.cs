@@ -8,9 +8,6 @@ using Terraria.ModLoader;
 using Terraria.Audio;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Assets.Sounds;
 

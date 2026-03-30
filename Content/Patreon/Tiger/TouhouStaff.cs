@@ -1,11 +1,7 @@
-﻿using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Patreon.Tiger;
+﻿using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
-using Mono.Cecil;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

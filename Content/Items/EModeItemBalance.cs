@@ -1,10 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -644,6 +639,10 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.VampireFrogStaff:
                     balanceTextKeys = ["ImprovedGroundMinion"];
                     return EModeChange.Buff;
+
+                /*case ItemID.CoolWhip:
+                    balanceTextKeys = ["CoolFlakeFix"];
+                    return EModeChange.Neutral;*/
 
                 default:
                     if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)

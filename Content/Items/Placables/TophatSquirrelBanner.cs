@@ -1,8 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles;
 using Terraria;
 using Terraria.Enums;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables

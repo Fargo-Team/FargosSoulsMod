@@ -1,5 +1,4 @@
-﻿using Fargowiltas.Assets.Textures;
-using Fargowiltas.Common.Systems.Collections;
+﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;

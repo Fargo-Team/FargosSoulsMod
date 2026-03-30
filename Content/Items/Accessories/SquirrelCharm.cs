@@ -2,7 +2,6 @@
 using FargowiltasSouls.Common.Collections;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories
 {

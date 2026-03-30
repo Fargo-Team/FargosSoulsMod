@@ -1,8 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+﻿using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Patreon.Volknet.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;

@@ -1,5 +1,4 @@
-﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;

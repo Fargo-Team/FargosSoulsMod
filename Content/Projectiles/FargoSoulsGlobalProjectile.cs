@@ -1837,22 +1837,39 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 return base.OnTileCollide(projectile, oldVelocity);
             }
-            Tile tile = Main.tile[p.X, p.Y];
-            if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
+            Rectangle futureHitbox = projectile.Hitbox;
+            futureHitbox.Offset(oldVelocity.ToPoint());
+            futureHitbox.Inflate(1, 1); // rare edge cases without this
+
+            int startX = futureHitbox.Left / 16;
+            int endX = futureHitbox.Right / 16;
+            int startY = futureHitbox.Top / 16;
+            int endY = futureHitbox.Bottom / 16;
+
+            for (int x = startX; x <= endX; x++)
             {
-                //bouncy
-                SoundEngine.PlaySound(SoundID.Item56, projectile.position);
-                Dust.NewDust(projectile.position, tile.TileFrameX, projectile.height, ModContent.DustType<BounshroomDust>());
-                //projectile.penetrate--;
-                if (projectile.velocity.X != oldVelocity.X)
+                for (int y = startY; y <= endY; y++)
                 {
-                    projectile.velocity.X = -oldVelocity.X;
+                    if (!x.IsWithinBounds(Main.maxTilesX) || !y.IsWithinBounds(Main.maxTilesY))
+                        continue;
+
+                    Tile tile = Main.tile[x, y];
+
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
+                    {
+                        // bouncy
+                        SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+                        Dust.NewDust(projectile.position, tile.TileFrameX, projectile.height, ModContent.DustType<BounshroomDust>());
+
+                        if (projectile.velocity.X != oldVelocity.X)
+                            projectile.velocity.X = -oldVelocity.X;
+
+                        if (projectile.velocity.Y != oldVelocity.Y)
+                            projectile.velocity.Y = -oldVelocity.Y;
+
+                        return false;
+                    }
                 }
-                if (projectile.velocity.Y != oldVelocity.Y)
-                {
-                    projectile.velocity.Y = -oldVelocity.Y;
-                }
-                return false;
             }
             return base.OnTileCollide(projectile, oldVelocity);
         }

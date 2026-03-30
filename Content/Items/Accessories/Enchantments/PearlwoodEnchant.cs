@@ -1,9 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;

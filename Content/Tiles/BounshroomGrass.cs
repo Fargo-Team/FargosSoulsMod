@@ -50,10 +50,23 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.newTile.DrawYOffset = 2;
             TileObjectData.newTile.StyleMultiplier = 1;
             TileObjectData.newTile.RandomStyleRange = 4;
-            TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
-            TileObjectData.newTile.AnchorValidTiles = [ModContent.TileType<BounshroomTile>()];
+            TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop, TileObjectData.newTile.Width, 0);
             TileObjectData.addTile(Type);
         }
+        // todo, restrict placement
+        /*public override bool CanPlace(int i, int j)
+        {
+            Tile tile = Main.tile[i, j];
+            if ( (WorldGen.SolidTile(i - 1, j, noDoors: true) 
+                || WorldGen.SolidTile(i + 1, j, noDoors: true) 
+                || WorldGen.SolidTile(i, j - 1) 
+                || WorldGen.SolidTile(i, j + 1)))
+            {
+                return true;
+            }
+
+            return false;
+        }*/
         public override void NumDust(int i, int j, bool fail, ref int num)
         {
             num = fail ? 1 : 2;

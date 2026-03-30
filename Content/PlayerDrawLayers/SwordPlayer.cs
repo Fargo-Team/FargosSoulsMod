@@ -1,17 +1,10 @@
 ﻿using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Light;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.PlayerDrawLayers

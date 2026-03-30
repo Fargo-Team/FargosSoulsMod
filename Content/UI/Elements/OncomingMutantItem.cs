@@ -1,9 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Items.Placables.Trophies;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.GameContent.Items;
 using Terraria.ID;
 using Terraria.ModLoader;
 

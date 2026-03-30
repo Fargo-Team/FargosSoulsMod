@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;

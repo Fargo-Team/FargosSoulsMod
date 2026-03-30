@@ -1,13 +1,11 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
-using FargowiltasSouls.Core.ModPlayers;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 

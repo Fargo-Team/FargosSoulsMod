@@ -5,13 +5,8 @@ using Terraria.ModLoader;
 using Terraria.Audio;
 using Terraria.ID;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using System.IO;
-using Mono.Cecil;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {

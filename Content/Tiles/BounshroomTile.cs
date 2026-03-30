@@ -2,12 +2,7 @@
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
@@ -16,6 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {
+    [LegacyName("BouncyMushroomTile")]
     public class BounshroomTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
@@ -130,6 +126,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         //wow thanks calamity mod (i dont know how to code)
+        // todo: check if tile above so it doesnt grow and break that tile
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);

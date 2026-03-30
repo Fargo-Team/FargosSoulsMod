@@ -7,11 +7,8 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Terraria.GameContent;
-using Fargowiltas.Common.Configs;
 using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using System.Text.RegularExpressions;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using System.Linq;
 using Terraria.ID;
 using Terraria.Audio;
 

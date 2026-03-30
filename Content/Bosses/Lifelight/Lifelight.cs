@@ -2533,7 +2533,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
             return false;
         }
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             if (WorldSavingSystem.EternityMode)
             {

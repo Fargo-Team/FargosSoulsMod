@@ -1,19 +1,14 @@
-﻿using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.Lifelight;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.ModLoader;
 

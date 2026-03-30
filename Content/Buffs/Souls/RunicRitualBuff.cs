@@ -1,13 +1,4 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using Terraria;
-using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
-
-namespace FargowiltasSouls.Content.Buffs.Souls
+﻿namespace FargowiltasSouls.Content.Buffs.Souls
 {
     /*public class RunicRitualBuff : ModBuff
     {

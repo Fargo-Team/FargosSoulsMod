@@ -9,7 +9,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
@@ -137,7 +136,7 @@ namespace FargowiltasSouls.Content.NPCs
                     {
                         NPC n = Main.npc[i];
                         int[] types = [ModContent.NPCType<GoblinBarrel>(), ModContent.NPCType<GoblinFlag>(), ..Goblins.GoblinTypes];
-                        if (n != null && n.active && types.Contains(n.type))
+                        if (n != null && n.active && types.AsSpan().Contains(n.type))
                         {
                             Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), n.Center + new Vector2(0, 1500), Vector2.Zero, ModContent.ProjectileType<AbomFlamePillar>(), 0, 0, ai2:Main.rand.Next(30,40));
                             n.StrikeInstantKill();

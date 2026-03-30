@@ -1,9 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;

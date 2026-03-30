@@ -11,7 +11,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Content.Buffs.Souls;
 using Terraria.Audio;
 using Terraria.ID;
-using System;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {

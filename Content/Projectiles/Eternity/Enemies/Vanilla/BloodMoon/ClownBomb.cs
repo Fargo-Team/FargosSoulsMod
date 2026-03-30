@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

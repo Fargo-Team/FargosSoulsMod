@@ -1,12 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ModLoader;
 using Terraria;
-using Terraria.GameContent.UI;
 using Terraria.ID;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 namespace FargowiltasSouls.Content.Items.Weapons.Misc

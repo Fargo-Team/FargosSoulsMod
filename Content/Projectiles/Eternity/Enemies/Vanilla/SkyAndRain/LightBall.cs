@@ -1,6 +1,5 @@
 ﻿using System;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;

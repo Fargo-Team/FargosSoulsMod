@@ -1,9 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
-using static Fargowiltas.Common.Systems.InstaVisual;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {

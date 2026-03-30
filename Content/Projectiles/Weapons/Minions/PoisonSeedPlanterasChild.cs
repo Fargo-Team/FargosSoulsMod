@@ -1,4 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -1,7 +1,5 @@
-﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
-using System.Security.Principal;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

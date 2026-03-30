@@ -2,18 +2,12 @@
 using Terraria.ModLoader;
 using Terraria;
 using Microsoft.Xna.Framework;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Terraria.GameContent;
 using Fargowiltas.Common.Configs;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using System.Text.RegularExpressions;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using Terraria.DataStructures;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {

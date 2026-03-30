@@ -1,14 +1,10 @@
 using System;
 using System.Collections.Generic;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster

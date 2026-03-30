@@ -1,6 +1,4 @@
-﻿using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Content.Dusts;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

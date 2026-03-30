@@ -1,16 +1,10 @@
-﻿using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
-using Luminance.Core.Graphics;
 using FargowiltasSouls.Assets.Textures;
-using Terraria.Audio;
-using Terraria.DataStructures;
 //using System.Drawing;
-using Terraria.GameContent;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy
 {

@@ -8,7 +8,6 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.Audio;
 using Terraria.Localization;
 using FargowiltasSouls.Assets.Textures;
-using Fargowiltas.Assets.Textures;
 using Terraria.ModLoader.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements

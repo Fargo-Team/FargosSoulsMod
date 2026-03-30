@@ -1,15 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
@@ -32,6 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.hide = true;
             Projectile.tileCollide = false;
             base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.General;
         }
 
         public override void AI()

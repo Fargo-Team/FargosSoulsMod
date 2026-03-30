@@ -29,6 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.hide = true;
             Projectile.tileCollide = false;
             base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.General;
         }
 
         public override void AI()

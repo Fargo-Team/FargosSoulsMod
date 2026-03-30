@@ -1,4 +1,4 @@
-﻿TrojanEntry: {
+TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
 	// DeviTip: ""
 	// SummonMethod: ""
@@ -7,13 +7,13 @@
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn using [i:560]
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn using [i:43]
 }
 
 CursedCoffinEntry: {
@@ -25,13 +25,13 @@ CursedCoffinEntry: {
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Destroy three Crimson Hearts, or spawn using [i:1331]
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Destroy three Shadow Orbs, or spawn using [i:70]
 }
 
 QueenBeeEntry: {

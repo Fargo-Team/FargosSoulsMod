@@ -97,6 +97,7 @@ EModeAdvisor: {
 	DeviPoke_2: Stop!
 	DeviPoke_3: Knock it off!
 	EqualEntry: Can be fought interchangeably with:
+	Defeated: You have defeated this entry!
 }
 
 Categories: {

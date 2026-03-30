@@ -12,9 +12,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.UI.Elements;
-using Terraria.Graphics.Effects;
 using Terraria.Localization;
-using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
@@ -34,7 +32,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             Top.Set(14, 0);
             Left.Set(300 + 6 + 120 + 6 + 6, 0);
-            Width.Set(200, 0);
+            Width.Set(210, 0);
             Height.Set(170, 0);
             SetPadding(0);
         }
@@ -42,6 +40,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             //base.DrawSelf(spriteBatch);
+
+            Asset<Texture2D> texture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorPortrait"));
+            Rectangle frame = texture.Frame();
+            spriteBatch.Draw(texture.Value, GetInnerDimensions().Center(), frame, Color.White, 0f, frame.Size() / 2, 1f, SpriteEffects.None, 0f);
         }
 
         public void CreatePortrait()
@@ -52,13 +54,14 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (bestiaryEntry != null)
             {
                 // have to manually calculate the size because this game SUCKS SO BAD DUDE
+                float width = 140f;
                 string _text = entry.GetEntryNameText();
                 float scale = ChatManager.GetStringSize(FontAssets.MouseText.Value, _text, Vector2.One).X;
-                scale = scale > 200f ? 200f / scale : 1f;
+                scale = scale > width ? width / scale : 1f;
                 var title = new UIText(_text, scale)
                 {
-                    Top = new StyleDimension(6, 0),
-                    Width = new StyleDimension(200f, 0f),
+                    Top = new StyleDimension(12, 0),
+                    Width = new StyleDimension(210f, 0f),
                     HAlign = 0.5f,
                     TextOriginX = 0.5f,
                     TextOriginY = 0.5f
@@ -68,11 +71,12 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 var picture = ProvideUIElement(new BestiaryUICollectionInfo() with { OwnerEntry = bestiaryEntry, UnlockState = BestiaryEntryUnlockState.CanShowPortraitOnly_1 });
                 Append(picture);
 
+                // mutant medal
                 if (entry.IsDowned())
                 {
                     var medal = new MutantMedal();
-                    medal.Top.Set(146, 0f);
-                    medal.Left.Set(-4, 1f);
+                    medal.Top.Set(134, 0f);
+                    medal.Left.Set(-46, 1f);
                     Append(medal);
                 }
             }
@@ -84,7 +88,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         {
             UIElement uIElement = new UIElement
             {
-                Width = new StyleDimension(200f, 0f),
+                Width = new StyleDimension(210f, 0f),
                 Height = new StyleDimension(112f, 0f),
                 Top = new StyleDimension(30f, 0),
                 Left = new StyleDimension(0f, 0)
@@ -202,16 +206,20 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             {
                 timer = 0;
                 OverrideSamplerState = SamplerState.PointWrap;
+
+                // texture size
+                Width = new StyleDimension(36, 0f);
+                Height = new StyleDimension(42, 0f);
             }
 
             public override void Update(GameTime gameTime)
             {
                 timer++;
-
                 base.Update(gameTime);
             }
 
-            static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "MutantMedal"));
+            float scale = 1f;
+            private static Asset<Texture2D> medalTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "MutantMedal"));
             protected override void DrawSelf(SpriteBatch spriteBatch)
             {
                 base.DrawSelf(spriteBatch);
@@ -219,7 +227,15 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 DrawGlow(spriteBatch);
 
                 float progress = MathHelper.Clamp(timer / 20f, 0f, 1f);
-                float scale = 1.2f - (0.2f * progress);
+                scale = 1.2f - (0.2f * progress);
+
+
+                if (ContainsPoint(Main.MouseScreen))
+                {
+                    scale += 0.1f;
+                    UICommon.TooltipMouseText($"[c/{FargowiltasSouls.EModeColor().Hex3()}:{EModeAdvisorUI.GetText("Defeated")}]");
+                }
+
                 Color drawColor = Color.Lerp(Color.Black with { A = 0 }, Color.White, progress);
                 Vector2 pos = GetInnerDimensions().Center();
                 Rectangle frame = medalTexture.Frame();
@@ -234,13 +250,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             {
                 float timerInterval = timer % 250;
 
-                Vector2 center = GetInnerDimensions().Center() - 5 * Vector2.UnitY;
+                Vector2 center = GetInnerDimensions().Center() - 5 * scale * Vector2.UnitY;
                 Rectangle frame = sparkleTexture.Frame();
 
 
-                DrawSparkle(center - 7 * Vector2.One, 120, 180, 0.3f);
-                DrawSparkle(center + new Vector2(9, 0), 150, 200, 0.2f);
-                DrawSparkle(center + new Vector2(-6, 7), 180, 240, 0.15f);
+                DrawSparkle(center - 7 * scale * Vector2.One, 120, 180, 0.3f);
+                DrawSparkle(center + new Vector2(9, 0) * scale, 150, 200, 0.2f);
+                DrawSparkle(center + new Vector2(-6, 7) * scale, 180, 240, 0.15f);
 
                 void DrawSparkle(Vector2 pos, float min, float max, float size)
                 {
@@ -251,13 +267,14 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 }
             }
 
+            // Glow shader
             void DrawGlow(SpriteBatch spriteBatch)
             {
                 float progress = MathHelper.Clamp(timer / 30f, 0f, 1f);
                 Color color = Color.White;
 
-                Vector2 pos = GetInnerDimensions().Center() - 5 * Vector2.UnitY;
-                float radius = 30;
+                Vector2 pos = GetInnerDimensions().Center() - 5 * scale * Vector2.UnitY;
+                float radius = 30 * scale;
 
                 var blackTile = TextureAssets.MagicPixel;
                 if (!blackTile.IsLoaded)
@@ -302,7 +319,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             this.Entry = entry;
             Left.Set(0f, 0f);
             Height.Set(112f, 0f);
-            Width.Set(193f, 0f);
+            Width.Set(148f, 0f);
             HAlign = 0.5f;
             SetPadding(0f);
             UIElement uIElement = new UIElement
@@ -356,16 +373,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 }
             }
             base.Append(uIElement);
-            base.Append(new UIImage(Main.Assets.Request<Texture2D>("Images/UI/Bestiary/Portrait_Front"))
-            {
-                Left = new StyleDimension(0, 0),
-                Top = new StyleDimension(0, 0),
-                Width = new StyleDimension(0, 1),
-                Height = new StyleDimension(0, 1),
-                VAlign = 0.5f,
-                HAlign = 0.5f,
-                IgnoresMouseInteraction = true
-            });
         }
 
         public override void Update(GameTime gameTime)

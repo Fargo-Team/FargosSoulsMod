@@ -640,6 +640,10 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["ImprovedGroundMinion"];
                     return EModeChange.Buff;
 
+                /*case ItemID.CoolWhip:
+                    balanceTextKeys = ["CoolFlakeFix"];
+                    return EModeChange.Neutral;*/
+
                 default:
                     if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)
                     {

@@ -1,12 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;

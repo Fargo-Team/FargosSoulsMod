@@ -1,5 +1,4 @@
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

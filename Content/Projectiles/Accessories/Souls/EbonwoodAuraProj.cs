@@ -8,9 +8,6 @@ using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Terraria.GameContent;
 using Fargowiltas.Common.Configs;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using System.Text.RegularExpressions;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {

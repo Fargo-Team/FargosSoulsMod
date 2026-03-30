@@ -1,5 +1,3 @@
-using Fargowiltas;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;

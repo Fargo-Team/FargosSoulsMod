@@ -1,13 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Rarities;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Assets;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Linq;
 using Terraria;

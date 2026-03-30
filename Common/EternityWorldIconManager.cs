@@ -1,11 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.MenuInfoUI;
-using System.Collections.Generic;
-using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-
-namespace FargowiltasSouls.Common
+﻿namespace FargowiltasSouls.Common
 {
     /*
     public class EternityWorldIconManager : ModSystem

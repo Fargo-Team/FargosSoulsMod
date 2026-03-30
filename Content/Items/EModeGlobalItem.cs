@@ -1,7 +1,6 @@
 using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
@@ -17,7 +16,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items
 {

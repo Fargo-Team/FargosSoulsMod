@@ -1,18 +1,12 @@
-﻿using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 

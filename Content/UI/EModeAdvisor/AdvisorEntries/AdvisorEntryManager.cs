@@ -1,7 +1,4 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
-using System.Collections.Generic;
-using System.Linq;
-using Terraria;
+﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries

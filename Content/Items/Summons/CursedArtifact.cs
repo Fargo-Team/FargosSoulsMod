@@ -6,10 +6,8 @@ using Terraria.Audio;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Assets.Textures;
 using Terraria.DataStructures;
-using FargowiltasSouls.Content.Tiles;
 
 namespace FargowiltasSouls.Content.Items.Summons
 {

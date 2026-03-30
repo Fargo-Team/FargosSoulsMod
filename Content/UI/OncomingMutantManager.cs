@@ -1,16 +1,10 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
-using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI

@@ -3,7 +3,6 @@ using FargowiltasSouls.Core.NPCMatching;
 using System;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader.Config;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 {

@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEclipse;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEclipse;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;

@@ -12,7 +12,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities.Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {

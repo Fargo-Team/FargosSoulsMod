@@ -1,22 +1,15 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Tiles
 {

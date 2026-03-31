@@ -1,8 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -10,12 +7,8 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using XPT.Core.Audio.MP3Sharp.Decoding.Decoders.LayerIII;
 using Terraria.DataStructures;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 using FargowiltasSouls.Assets.Sounds;
-using System.Threading;
 using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops

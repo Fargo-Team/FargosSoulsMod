@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries

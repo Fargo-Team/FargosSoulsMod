@@ -5,7 +5,6 @@ using Terraria.ModLoader;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.Audio;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using Terraria.GameContent.Events;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 {

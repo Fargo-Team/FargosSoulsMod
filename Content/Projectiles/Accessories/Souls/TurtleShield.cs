@@ -1,9 +1,6 @@
 ﻿using System.Collections.Generic;
 using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls

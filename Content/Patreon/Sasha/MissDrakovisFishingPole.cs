@@ -1,11 +1,9 @@
 ﻿using System;
 using System.IO;
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

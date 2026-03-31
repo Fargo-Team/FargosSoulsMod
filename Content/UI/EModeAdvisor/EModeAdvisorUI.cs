@@ -1,9 +1,9 @@
 ﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
 using Terraria.UI;
 
@@ -15,10 +15,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         const float topHeight = 250;
         public override bool MenuToggleSound => true;
-        public int BackWidth = 650;
+        public int BackWidth = 660;
         public int BackHeight = (int)(650 * 0.75f);
 
-        public UIPanel BackPanel;
+        public AdvisorBackPanel BackPanel;
         public UICloseButton CloseButton;
         public AdvisorAccessoryPanel accPanel;
         public AdvisorArrowPanel arrowPanel;
@@ -32,10 +32,12 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         public override void OnInitialize()
         {
+            RemoveAllChildren();
+
             Vector2 baseOffset = Main.ScreenSize.ToVector2() / 2f;
             Vector2 offset = new(baseOffset.X - BackWidth / 2, baseOffset.Y - BackHeight / 2);
 
-            BackPanel = new UIPanel();
+            BackPanel = new AdvisorBackPanel(2, 15);
             BackPanel.Left.Set(offset.X, 0f);
             BackPanel.Top.Set(offset.Y, 0f);
             BackPanel.Width.Set(BackWidth, 0f);
@@ -105,9 +107,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             arrowPanel = new AdvisorArrowPanel(entryIndex, ChangeIndex, moveNext);
             arrowPanel.Top.Set(topHeight + 14 + 6 + 150 + 6, 0);
-            arrowPanel.Left.Set(6, 0);
-            arrowPanel.Width.Set(300 + 6 + 120 + 200, 0);
+            arrowPanel.Left.Set(0, 0);
+            arrowPanel.Width.Set(BackWidth - 12, 0);
             arrowPanel.Height.Set(50, 0);
+            arrowPanel.HAlign = 0.5f;
             BackPanel.Append(arrowPanel);
         }
 
@@ -137,7 +140,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             summonPanel = new AdvisorSummonPanel(Entry);
             summonPanel.Top.Set(topHeight - 80 + 14 + 6, 0);
             summonPanel.Left.Set(6 + 300 + 6 + 120 + 6, 0);
-            summonPanel.Width.Set(200, 0);
+            summonPanel.Width.Set(210, 0);
             summonPanel.Height.Set(230, 0);
             BackPanel.Append(summonPanel);
 

@@ -1,22 +1,19 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using System.Reflection.Metadata.Ecma335;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
@@ -25,6 +22,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 
 namespace FargowiltasSouls //lets everything access it without using
 {
@@ -1946,6 +1944,37 @@ namespace FargowiltasSouls //lets everything access it without using
 
         #region Easings
         public static float SineInOut(float value) => (0f - (MathF.Cos((value * MathF.PI)) - 1f)) / 2f;
+        #endregion
+
+        #region UI
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, float maxWidth = -1)
+        {
+            TextSnippet[] textSnippets = ChatManager.ParseMessage(text, Color.White).ToArray();
+            ChatManager.ConvertNormalSnippets(textSnippets);
+            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, maxWidth);
+        }
+
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, float maxWidth = -1)
+        {
+            int hoveredSnippet = -1;
+
+            foreach (Vector2 direction in ChatManager.ShadowDirections)
+            {
+                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (2f * direction),
+                    Color.Black, 0f, Vector2.Zero, Vector2.One, out var _, maxWidth, true);
+            }
+            ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets,
+                pos, baseColor, 0f, Vector2.Zero, Vector2.One, out hoveredSnippet, maxWidth, false);
+
+            return hoveredSnippet;
+        }
+
+        public static float GetTextHeight(DynamicSpriteFont font, string text, out int lineCount, float maxWidth = -1)
+        {
+            Vector2 size = ChatManager.GetStringSize(font, text, new Vector2(1), maxWidth);
+            lineCount = (int)(size.Y / font.LineSpacing);
+            return size.Y;
+        }
         #endregion
     }
 }

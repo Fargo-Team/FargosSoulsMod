@@ -1,7 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;

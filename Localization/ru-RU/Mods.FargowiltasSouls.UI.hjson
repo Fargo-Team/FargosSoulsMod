@@ -1,4 +1,4 @@
-﻿SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
+SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
 Standard: Обычный режим
 Eternity: Режим Вечность
@@ -98,6 +98,7 @@ EModeAdvisor: {
 	DeviPoke_2: Прекрати!
 	DeviPoke_3: Перестань!
 	EqualEntry: Босс находится на одном уровне с:
+	// Defeated: You have defeated this entry!
 }
 
 Categories: {

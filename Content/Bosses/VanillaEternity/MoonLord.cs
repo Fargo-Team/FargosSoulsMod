@@ -18,8 +18,6 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Creative;
-using Terraria.GameContent.Skies;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;

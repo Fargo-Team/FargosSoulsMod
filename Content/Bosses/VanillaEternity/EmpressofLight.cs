@@ -1,5 +1,4 @@
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight;
 using FargowiltasSouls.Core.Globals;

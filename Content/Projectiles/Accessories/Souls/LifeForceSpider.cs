@@ -1,5 +1,4 @@
 ﻿using System;
-using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;

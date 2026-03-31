@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -10,10 +9,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
@@ -21,7 +17,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
     public class Skeletons : ArmedFighter
     {
         public static int[] MeleeSkeletons = [
-        NPCID.Skeleton,
+            NPCID.Skeleton,
             NPCID.HeadacheSkeleton,
             NPCID.MisassembledSkeleton,
             NPCID.PantlessSkeleton,
@@ -30,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             NPCID.SkeletonAlien,
             ];
         public static int[] RangedSkeletons = [
-                        NPCID.BoneThrowingSkeleton,
+            NPCID.BoneThrowingSkeleton,
             NPCID.BoneThrowingSkeleton2,
             NPCID.BoneThrowingSkeleton3,
             NPCID.BoneThrowingSkeleton
@@ -48,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void SetDefaults(NPC npc)
         {
-            bool skeletong = false;
+            /*bool skeletong = false;
             int index = 0;
             for (int i = 0; i < MeleeSkeletons.Length; i++)
             {
@@ -58,9 +54,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     index = i;
                     break;
                 }
-            }
+            }*/
 
-            if (skeletong)
+            if (MeleeSkeletons.AsSpan().Contains(npc.type))
             {
                 npc.lifeMax = (int)(npc.lifeMax * 1.5f);
                 npc.damage = (int)(npc.damage * 1.5f);
@@ -69,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
                 armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms");
                 swordTexture = "Terraria/Images/Item_" + ItemID.BoneSword;
-                armSource = new Rectangle(0, 10 * index, 16, 8);
+                armSource = new Rectangle(0, 10 * MeleeSkeletons.AsSpan().IndexOf(npc.type), 16, 8);
                 ShoulderOffset = new Vector2(9, 2);
 
                 if (npc.type == NPCID.SkeletonAstonaut)
@@ -95,7 +91,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public static int EndlagTime => 20;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (!MeleeSkeletons.Contains(npc.type) || npc.IsABestiaryIconDummy)
+            if (!MeleeSkeletons.AsSpan().Contains(npc.type) || npc.IsABestiaryIconDummy)
             {
                 return true;
             }
@@ -144,7 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override bool SafePreAI(NPC npc)
         {
-            if (!MeleeSkeletons.Contains(npc.type))
+            if (!MeleeSkeletons.AsSpan().Contains(npc.type))
             {
                 return base.SafePreAI(npc);
             }

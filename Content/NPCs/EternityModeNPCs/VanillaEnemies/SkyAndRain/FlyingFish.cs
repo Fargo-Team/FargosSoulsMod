@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
 

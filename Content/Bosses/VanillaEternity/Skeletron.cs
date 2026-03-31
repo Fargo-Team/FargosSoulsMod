@@ -1,4 +1,3 @@
-using Daybreak.Common.Rendering;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -19,8 +18,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
-using System.Transactions;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

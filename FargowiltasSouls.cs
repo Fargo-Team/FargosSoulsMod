@@ -158,6 +158,8 @@ namespace FargowiltasSouls
 
             SkyManager.Instance["FargowiltasSouls:CultistSky"] = new CultistSky();
 
+            SkyManager.Instance["FargowiltasSouls:DeviSky"] = new DeviSky();
+
             Filters.Scene["CrystalDestructionVortex2"] = new Filter(new ScreenShaderData("FilterCrystalDestructionVortex").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
 
             //FreezeKey = KeybindLoader.RegisterKeybind(this, "Freeze", "P");

@@ -1,7 +1,8 @@
 using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -13,11 +14,14 @@ using FargowiltasSouls.Content.Items.Placables.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Patreon.Phupperbat;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
@@ -33,10 +37,10 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using FargowiltasSouls.Common.Utilities;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
@@ -199,11 +203,22 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         }
         #endregion
         #region AI
+
         public override void AI()
         {
             EModeGlobalNPC.deviBoss = NPC.whoAmI;
 
             const int platinumToBribe = 10;
+
+            if (!SkyManager.Instance["FargowiltasSouls:DeviSky"].IsActive())
+                SkyManager.Instance.Activate("FargowiltasSouls:DeviSky");
+
+            Main.dayTime = false;
+            Main.time = 0; // evening
+
+            Main.raining = false; // disable rain
+            Main.rainTime = 0;
+            Main.maxRaining = 0;
 
             if (Phase == 0)
             {
@@ -902,128 +917,97 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             void RuneWizard()
             {
-                int threshold = WorldSavingSystem.MasochistModeReal ? 400 : 450;
                 int attackTime = WorldSavingSystem.EternityMode ? 40 : 50;
+                int attackDuration = 80;
 
-                Player localPlayer = Main.LocalPlayer;
-
-                if (NPC.target == localPlayer.whoAmI) // only for target
-                {
-                    if (Timer > attackTime && SubTimer > 0)
-                        EModeGlobalNPC.Aura(NPC, threshold, true, -1, Color.GreenYellow, ModContent.BuffType<HexedBuff>(), BuffID.Dazed, BuffID.OgreSpit);
-                    else
-                        EModeGlobalNPC.Aura(NPC, threshold, true, -1, Color.GreenYellow);//, ModContent.BuffType<HexedBuff>(), BuffID.Dazed, BuffID.OgreSpit);
-                    EModeGlobalNPC.Aura(NPC, WorldSavingSystem.MasochistModeReal ? 200 : 150, false, -1, default, ModContent.BuffType<HexedBuff>(), BuffID.Dazed, BuffID.OgreSpit);
-                }
-
-                float distance = localPlayer.Distance(NPC.Center);
-                if (localPlayer.active && !localPlayer.dead && !localPlayer.ghost) //pull into arena
-                {
-                    if (distance > threshold && distance < threshold * 4f)
-                    {
-                        if (NPC.target == localPlayer.whoAmI)
-                        {
-                            if (distance > threshold * 2f)
-                            {
-                                player.Incapacitate();
-                                localPlayer.velocity.X = 0f;
-                                localPlayer.velocity.Y = -0.4f;
-                            }
-
-                            Vector2 movement = NPC.Center - localPlayer.Center;
-                            float difference = movement.Length() - threshold;
-                            movement.Normalize();
-                            movement *= difference < 17f ? difference : 17f;
-                            localPlayer.position += movement;
-                        }
-
-                        for (int i = 0; i < 10; i++)
-                        {
-                            int DustType = Main.rand.NextFromList(DustID.YellowTorch, DustID.PinkTorch, DustID.UltraBrightTorch);
-                            int d = Dust.NewDust(localPlayer.position, localPlayer.width, localPlayer.height, DustType, 0f, 0f, 0, default, 1.25f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 5f;
-                        }
-                    }
-                }
-
-
-                // Indicate that the borders should be drawn.
-                DrawRuneBorders = true;
 
                 NPC.velocity = Vector2.Zero;
 
                 if (WorldSavingSystem.MasochistModeReal && SubTimer < 1)
                     SubTimer = 1;
 
-                if (++Timer == 1)
+                if (Timer == 0)
                 {
+                    Timer++;
                     //TeleportDust();
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        bool wasOnLeft = NPC.Center.X < player.Center.X;
-                        NPC.Center = player.Center + 300 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, 2 * (float)Math.PI));
-                        if (wasOnLeft ? NPC.Center.X < player.Center.X : NPC.Center.X > player.Center.X)
+                        for (int i = 0; i < 20; i++)
                         {
-                            float x = player.Center.X - NPC.Center.X;
-                            NPC.position.X += x * 2;
+                            bool wasOnLeft = NPC.Center.X < player.Center.X;
+                            NPC.Center = player.Center + 500 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, 2 * (float)Math.PI));
+                            if (wasOnLeft ? NPC.Center.X < player.Center.X : NPC.Center.X > player.Center.X)
+                            {
+                                float x = player.Center.X - NPC.Center.X;
+                                NPC.position.X += x * 2;
+                            }
+
+                            if (Collision.CanHitLine(NPC.Center, 1, 1, Main.player[NPC.target].Center, 1, 1))
+                                break;
                         }
                         NPC.netUpdate = true;
                     }
                     TeleportDust();
                     SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.7f }, NPC.Center);
+
+                    if (SubTimer > 0 && FargoSoulsUtil.HostCheck) // spawn explosion
+                    {
+                        if (FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                    }
+                }
+                else if (Timer < attackTime) // minimum wait time
+                {
+                    Timer++;
                 }
                 else if (Timer == attackTime)
                 {
-                    if (SubTimer > 0 && FargoSoulsUtil.HostCheck)
+                    if (SubTimer < 1)
                     {
-                        for (int i = -1; i <= 1; i++) //rune blast spread
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center,
-                                12f * NPC.SafeDirectionTo(player.Center).RotatedBy(MathHelper.ToRadians(5) * i),
-                                ProjectileID.RuneBlast, projectileDamage, 0f, Main.myPlayer);
-
-                        if (Phase > 1) //rune blast ring
-                        {
-                            Vector2 vel = NPC.DirectionFrom(Main.player[NPC.target].Center) * 8;
-                            int max = WorldSavingSystem.MasochistModeReal ? 10 : 5;
-                            for (int i = 0; i < max; i++)
-                            {
-                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel.RotatedBy(2 * Math.PI / max * i),
-                                    ProjectileID.RuneBlast, projectileDamage, 0f, Main.myPlayer, 1);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = 300;
-                            }
-                        }
-                    }
-                }
-                else if (Timer > attackTime * 2)
-                {
-                    if (++SubTimer > 3 + 1) //compensate for empty teleport at beginning
-                    {
-                        GetNextAttack();
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            for (int i = 0; i < Main.maxProjectiles; i++)
-                            {
-                                if (Main.projectile[i].active && Main.projectile[i].hostile && Main.projectile[i].type == ProjectileID.RuneBlast)
-                                {
-                                    int time = Main.rand.Next(90, 180);
-                                    if (Main.projectile[i].timeLeft > time)
-                                        Main.projectile[i].timeLeft = time;
-                                }
-                            }
-                        }
+                        SubTimer++;
+                        Timer = 0;
+                        NPC.netUpdate = true;
                     }
                     else
                     {
-                        NPC.netUpdate = true;
-                        Timer = 0;
+                        Projectile? proj = null;
+                        foreach (var p in Main.ActiveProjectiles)
+                        {
+                            if (p.TypeAlive<RuneWizardAura>() && p.ai[0] == NPC.whoAmI)
+                            {
+                                proj = p;
+                                break;
+                            }
+
+                        }
+                        if (proj == null || proj.timeLeft == 30)
+                        {
+                            if (Phase > 1 && FargoSoulsUtil.HostCheck)
+                            {
+                                if (FargoSoulsUtil.HostCheck)
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardStaffHostile>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI);
+                            }
+                            Timer++;
+                        }
                     }
                 }
-                else if (SubTimer == 0) //faster on first empty tp
+                else
                 {
                     Timer++;
+                    int duration = Phase > 1 ? attackDuration : attackDuration / 2;
+                    if (Timer > attackTime + duration)
+                    {
+                        SubTimer++;
+                        if (++SubTimer > (Phase > 1 ? 5 : 3))
+                        {
+                            GetNextAttack();
+                        }
+                        else
+                        {
+                            NPC.netUpdate = true;
+                            Timer = 0;
+                        }
+                    }
                 }
             }
             void MothDustCharges()
@@ -1127,8 +1111,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     if (FargoSoulsUtil.HostCheck) //make moth dust trail
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextVector2Unit() * 2f, ModContent.ProjectileType<DeviDevilScythe>(), projectileDamage, 0f, Main.myPlayer);
                 }
-
-                if (++Timer > 30)
+                if (Timer > 30)
+                    NPC.velocity *= 0.9f;
+                if (++Timer > 45)
                 {
                     NPC.netUpdate = true;
                     State--;
@@ -1637,15 +1622,29 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     GetNextAttack();
                 }
             }
-            bool CanPetrify(Player player) =>
-                player.active && !player.dead && !player.ghost &&
-                NPC.Distance(player.Center) < 3000 && Collision.CanHitLine(NPC.Center, 0, 0, player.Center, 0, 0) &&
-                Math.Sign(player.direction) == Math.Sign(NPC.Center.X - player.Center.X);
+            bool DeviCanPetrify(Player player)
+            {
+                if (WorldSavingSystem.MasochistModeReal)
+                    return CanPetrify(player);
+                Projectile? proj = null;
+                foreach (var p in Main.ActiveProjectiles)
+                {
+                    if (p.TypeAlive<DeviMedusaTelegraph>() && p.As<DeviMedusaTelegraph>().npc == NPC.whoAmI)
+                    {
+                        proj = p;
+                        break;
+                    }
+
+                }
+                if (proj == null || Math.Abs(FargoSoulsUtil.RotationDifference(proj.rotation.ToRotationVector2(), NPC.DirectionTo(player.Center))) < MathF.PI * 0.8f)
+                    return CanPetrify(player);
+                return false;
+            }
             void TryPetrify(Player player)
             {
                 SoundEngine.PlaySound(SoundID.NPCDeath17, NPC.Center);
 
-                if (CanPetrify(Main.LocalPlayer))
+                if (DeviCanPetrify(Main.LocalPlayer))
                 {
                     for (int i = 0; i < 40; i++) //petrify dust
                     {
@@ -1675,9 +1674,16 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        float frac = WorldSavingSystem.MasochistModeReal ? 1f : 0.8f;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Main.player[NPC.target].Center), ModContent.ProjectileType<DeviMedusaTelegraph>(), 0, 0f, Main.myPlayer, 1200, MathF.PI * frac, 60 * 4 + 10);
+
+                    }
                 }
 
-                if (PulseCounter < 4 && CanPetrify(Main.LocalPlayer))
+                if (PulseCounter < 4 && DeviCanPetrify(Main.LocalPlayer))
                 {
                     //for (int i = 0; i < 10; i++)
                         //Dust.NewDust(Main.LocalPlayer.EyePosition(), 0, 0, DustID.GoldFlame, player.direction * Main.rand.NextFloat(5f, 25f));
@@ -2028,7 +2034,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             RefreshAttackQueue();
                         }
 
-                        //State = (int)DevianttAttackTypes.SparklingLove;
+                        //if (Main.LocalPlayer.controlUp)
+                        //   State = (int)DevianttAttackTypes.MedusaRay;
                     }
                 }
             }
@@ -2156,6 +2163,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             #endregion
         }
+        public bool CanPetrify(Player player) =>
+            player.active && !player.dead && !player.ghost &&
+            NPC.Distance(player.Center) < 3000 && Collision.CanHitLine(NPC.Center, 0, 0, player.Center, 0, 0) &&
+            Math.Sign(player.direction) == Math.Sign(NPC.Center.X - player.Center.X);
         #endregion
         #region Other Overrides
 

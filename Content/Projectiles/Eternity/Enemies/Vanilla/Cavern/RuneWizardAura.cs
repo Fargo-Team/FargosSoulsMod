@@ -11,6 +11,8 @@ using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Terraria.ID;
 using Terraria.Audio;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Core.Systems;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -32,12 +34,22 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
-        public static int Duration => 60 * 8;
-        public static int InnerDistance => 80;
-        public static int OuterDistance => 300;
-        public static int ExplosionTime => 20;
+        public int Duration => Devi ? WorldSavingSystem.MasochistModeReal ? 95 : 110 : 60 * 8;
+        public int InnerDistance => Devi ? WorldSavingSystem.MasochistModeReal ? 220 : 140 : 80;
+        public int OuterDistance => Devi ? 350 : 300;
+        public int ExplosionTime => 20;
         public ref float NPCIndex => ref Projectile.ai[0];
         public ref float FadeIn => ref Projectile.localAI[2];
+        public bool Devi
+        {
+            get 
+            {
+                int npcIndex = (int)NPCIndex;
+                if (!npcIndex.IsWithinBounds(Main.maxNPCs))
+                    return false;
+                return Main.npc[npcIndex].TypeAlive<DeviBoss>();
+            }
+        }
         public override bool CanHitPlayer(Player target)
         {
             if (Projectile.timeLeft <= ExplosionTime)
@@ -57,11 +69,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return;
             }
             NPC npc = Main.npc[npcIndex];
-            if (!npc.TypeAlive(NPCID.RuneWizard))
+            if (!npc.TypeAlive([NPCID.RuneWizard, ModContent.NPCType<DeviBoss>()]))
             {
                 Projectile.Kill();
                 return;
             }
+            if (Projectile.timeLeft > Duration)
+                Projectile.timeLeft = Duration;
             Projectile.Center = npc.Center;
 
             if (Projectile.timeLeft == ExplosionTime)
@@ -69,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, Projectile.Center);
             }
 
-            if (Projectile.timeLeft > 90 && Projectile.timeLeft < Duration - 60)
+            if (!Devi && Projectile.timeLeft > 90 && Projectile.timeLeft < Duration - 60)
             {
                 bool allIn = true;
                 foreach (var player in Main.ActivePlayers)

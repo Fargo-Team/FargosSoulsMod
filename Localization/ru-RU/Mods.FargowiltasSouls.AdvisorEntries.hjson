@@ -7,13 +7,13 @@ TrojanEntry: {
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
 	// DeviTip: ""
-	// SummonMethod: Spawn using [i:560]
+	// SummonMethod: Spawn by using [i:560]
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Spawn using [i:43]
+	// SummonMethod: Spawn by using [i:43]
 }
 
 CursedCoffinEntry: {
@@ -25,25 +25,25 @@ CursedCoffinEntry: {
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Destroy three Crimson Hearts, or spawn using [i:1331]
+	// SummonMethod: Spawn by destroying 3 Crimson Hearts in the Crimson, or spawn by using [i:1331]
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
 	// DeviTip: ""
-	// SummonMethod: Destroy three Shadow Orbs, or spawn using [i:70]
+	// SummonMethod: Spawn by destroying 3 Shadow Orbs in the Corruption, or spawn by using [i:70]
 }
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
 }
 
 DeerclopsEntry: {
 	// EntryName: "{$NPCName.Deerclops}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by using [i:5120]
 }
 
 DevianttEntry: {
@@ -55,19 +55,19 @@ DevianttEntry: {
 SkeletronEntry: {
 	// EntryName: "{$NPCName.SkeletronHead}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by invoking the Clothier's curse
 }
 
 WallOfFleshEntry: {
 	// EntryName: "{$NPCName.WallofFlesh}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawns after throwing [i:267] into lava in the Underworld
 }
 
 QueenSlimeEntry: {
 	// EntryName: "{$NPCName.QueenSlimeBoss}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by using [i:4988]
 }
 
 BanishedBaronEntry: {
@@ -79,19 +79,19 @@ BanishedBaronEntry: {
 DestroyerEntry: {
 	// EntryName: "{$NPCName.TheDestroyer}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:556]
 }
 
 SkeletronPrimeEntry: {
 	// EntryName: "{$NPCName.SkeletronPrime}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:557]
 }
 
 TwinsEntry: {
 	EntryName: Близнецы
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:544]
 }
 
 LifelightEntry: {
@@ -103,43 +103,43 @@ LifelightEntry: {
 PlanteraEntry: {
 	// EntryName: "{$NPCName.Plantera}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Break a Plantera Bulb in the underground Jungle
 }
 
 GolemEntry: {
 	// EntryName: "{$NPCName.Golem}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by using [i:1293] at a Lihzahrd Altar
 }
 
 BetsyEntry: {
 	// EntryName: "{$NPCName.DD2Betsy}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawns on the final wave of the Old One's Army after defeating Golem. Start the event by placing [i:3828] into [i:3816]
 }
 
 DukeFishronEntry: {
 	// EntryName: "{$NPCName.DukeFishron}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by fishing at the Ocean with [i:2673]
 }
 
 EmpressOfLightEntry: {
 	// EntryName: "{$NPCName.HallowBoss}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by killing a [i:4961]
 }
 
 LunaticCultistEntry: {
 	// EntryName: "{$NPCName.CultistBoss}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by killing the 4 cultists at the Dungeon
 }
 
 MoonLordEntry: {
 	// EntryName: "{$NPCName.MoonLordHead}"
 	// DeviTip: ""
-	// SummonMethod: ""
+	// SummonMethod: Spawn by defeating all 4 Celestial Pillars, or by using [i:3601]
 }
 
 MutantEntry: {

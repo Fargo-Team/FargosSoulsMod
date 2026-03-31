@@ -49,11 +49,11 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             pokeTimer = -1;
 
             OverrideSamplerState = SamplerState.PointWrap;
-            SetPadding(6);
+            SetPadding(8);
 
             text = new UIText(this.tipText.Substring(0, 1))
             {
-                TextColor = Color.Pink,
+                TextColor = Color.White,
                 IsWrapped = true,
                 Width = new StyleDimension(0, 1f),
                 Height = new StyleDimension(0, 1f),
@@ -80,10 +80,12 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             base.Update(gameTime);
         }
 
-        Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
+        private static Asset<Texture2D> PanelTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorTipsPanel"));
+        private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            base.DrawSelf(spriteBatch);
+            Rectangle panelFrame = PanelTexture.Frame();
+            spriteBatch.Draw(PanelTexture.Value, GetDimensions().Position(), panelFrame, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
             float rot = 0f;
             Rectangle frame = DeviHead.Frame();

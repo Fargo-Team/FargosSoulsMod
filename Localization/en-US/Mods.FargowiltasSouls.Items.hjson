@@ -203,9 +203,8 @@ EbonwoodEnchant: {
 	DisplayName: Ebonwood Enchantment
 	Tooltip:
 		'''
-		You are surrounded by an aura of corruption while in combat
-		Having enemies in the aura builds up Corruption
-		Corruption causes attacks to deal up to 3 flat extra damage and grants up to 4% damage reduction
+		Siphons corruption from nearby enemies
+		Corruption grants you up to 4% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		'''
 	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 10% respectively
@@ -552,8 +551,7 @@ ShadewoodEnchant: {
 	DisplayName: Shadewood Enchantment
 	Tooltip:
 		'''
-		You are surrounded by an aura of blood while in combat
-		Having enemies in the aura siphons blood power from them
+		Siphons blood power from nearby enemies
 		Hitting enemies with full blood power punctures them to cause a splatter of piercing blood
 		'Surprisingly clean'
 		'''

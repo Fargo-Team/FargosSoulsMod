@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+﻿using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -13,7 +14,7 @@ using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
-    public class AdvisorArrowPanel : UIPanel
+    public class AdvisorArrowPanel : UIFargoPanel
     {
         public Action<int, bool> OnClick;
         int index;
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             prevEntry = AdvisorEntryManager.GetNextLowestEntry(currEntry, true);
             nextEntry = AdvisorEntryManager.GetNextHighestEntry(currEntry, true);
 
-            int parentWidth = 300 + 6 + 120 + 200;
+            int parentWidth = 300 + 26 + 120 + 200;
 
             if (prevEntry != null)
             {

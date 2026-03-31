@@ -1859,7 +1859,10 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         // bouncy
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
-                        Dust.NewDust(projectile.position, tile.TileFrameX, projectile.height, ModContent.DustType<BounshroomDust>());
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
 
                         if (projectile.velocity.X != oldVelocity.X)
                             projectile.velocity.X = -oldVelocity.X;

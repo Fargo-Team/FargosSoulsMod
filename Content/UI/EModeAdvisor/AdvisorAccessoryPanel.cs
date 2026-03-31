@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -17,7 +19,7 @@ using static FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries.AdvisorCate
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
-    public class AdvisorAccessoryPanel : UIPanel
+    public class AdvisorAccessoryPanel : UIFargoPanel
     {
         public AdvisorEntry entry;
         DamageClass? classChoice;

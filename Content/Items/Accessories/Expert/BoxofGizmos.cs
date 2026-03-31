@@ -1,12 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -153,7 +147,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
             if (SoulsItemSets.HasPassiveInventoryEffects[item.type])
             {
-                TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
+                TooltipLine line = new(Mod, "gizmo", "[s:FargowiltasSouls/CanBeStoredInGizmosBox] " + Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
                 tooltips.Add(line);
             }
         }

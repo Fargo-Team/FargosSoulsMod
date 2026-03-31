@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using Humanizer;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

@@ -1,19 +1,16 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
+using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
+using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
@@ -21,37 +18,137 @@ namespace FargowiltasSouls.Content.Tiles
 {
     public class BigBounshroomTile : ModTile
     {
+        private const int FrameXSize = 54;
+        private const int FrameYSize = 54;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = false;
-            Main.tileSolidTop[Type] = true;
             Main.tileLighted[Type] = true;
             Main.tileFrameImportant[Type] = true;
+            Main.tileNoAttach[Type] = true;
+            TileID.Sets.NegatesFallDamage[Type] = true;
             TileID.Sets.MushroomBiome[Type] = 1;
             
             DustType = ModContent.DustType<BounshroomDust>();
-
+            RegisterItemDrop(ModContent.ItemType<BigBounshroom>());
             AddMapEntry(new Color (102, 52, 209));
 
-            //placement
+            //shared placement
+            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.UsesCustomCanPlace = true;
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.Width = 3;
             TileObjectData.newTile.Height = 3;
             TileObjectData.newTile.CoordinateWidth = 16;
-            TileObjectData.newTile.CoordinateHeights = [16, 16, 18];
+            TileObjectData.newTile.CoordinateHeights = [16, 16, 16];
             TileObjectData.newTile.CoordinatePadding = 2;
-            TileObjectData.newTile.DrawYOffset = 2;
-            TileObjectData.newTile.StyleMultiplier = 1;
-            TileObjectData.newTile.RandomStyleRange = 3;
-            TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
+            TileObjectData.newTile.AnchorBottom = AnchorData.Empty;
+
+            // style
+            TileObjectData.newTile.StyleMultiplier = 1; 
+            TileObjectData.newTile.RandomStyleRange = 3; 
+            TileObjectData.newTile.StyleWrapLimit = 3;
+
+            //bottom
+            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+            TileObjectData.newAlternate.Origin = new Point16(1, 2);
+            TileObjectData.newAlternate.DrawYOffset = 2;
+            TileObjectData.newAlternate.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.AlternateTile, TileObjectData.newTile.Width, 0);
+            TileObjectData.addAlternate(0);
+
+            //top
+            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+            TileObjectData.newAlternate.Origin = new Point16(1, 0);
+            TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom, TileObjectData.newTile.Width, 0);
+            TileObjectData.addAlternate(3);
+
+            //top platform
+            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+            TileObjectData.newAlternate.Origin = new Point16(1, 0);
+            TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.SolidBottom | AnchorType.Platform | AnchorType.PlanterBox, TileObjectData.newTile.Width, 0);
+            TileObjectData.newAlternate.DrawYOffset = -10;
+            TileObjectData.addAlternate(3);
+
+            //left
+            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+            TileObjectData.newAlternate.Origin = new Point16(0, 1);
+            TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceLeft;
+            TileObjectData.newAlternate.AnchorLeft = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, TileObjectData.newTile.Height, 0);
+            TileObjectData.addAlternate(6);
+
+            //right
+            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+            TileObjectData.newAlternate.Origin = new Point16(2, 1);
+            TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceRight;
+            TileObjectData.newAlternate.AnchorRight = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, TileObjectData.newTile.Height, 0);
+            TileObjectData.addAlternate(9);
+
             TileObjectData.addTile(Type);
         }
-        
+        // fuck anchors dude. this code is terrible. i am sorry
+        public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
+        {
+            Tile belowtile = Main.tile[i, j + 1];
+            Tile abovetile = Main.tile[i, j - 1];
+            Tile righttile = Main.tile[i - 1, j];
+            Tile lefttile = Main.tile[i + 1, j];
+            Tile tile = Main.tile[i, j];
+            var FrameY = tile.TileFrameY;
+            var DividedY = FrameY / FrameYSize;
+
+
+            if (!belowtile.HasTile && DividedY == 0)
+            {
+                WorldGen.KillTile(i,j);
+            }
+
+            if (!abovetile.HasTile && DividedY == 1)
+            {
+                WorldGen.KillTile(i, j);
+            }
+
+            if (!righttile.HasTile && DividedY == 2)
+            {
+                WorldGen.KillTile(i, j);
+            }
+
+            if (!lefttile.HasTile && DividedY == 3)
+            {
+                WorldGen.KillTile(i, j);
+            }
+                return true;
+        }
+        public override bool CanPlace(int i, int j)
+        {
+            Tile tile = Main.tile[i, j];
+            if (WorldGen.SolidTile(i - 1, j, noDoors: true) 
+                || WorldGen.SolidTile(i + 1, j, noDoors: true) 
+                || WorldGen.SolidTile(i, j - 1) 
+                || WorldGen.SolidTile(i, j + 1))
+            {
+                return true;
+            }
+          
+            if (WorldGen.IsBelowANonHammeredPlatform(i, j)
+                || WorldGen.IsBelowANonHammeredPlatform(i, j + 2))
+            {
+                return true;
+            }
+
+            if (WorldGen.TileType(i - 1, j) == TileID.PlanterBox
+                || WorldGen.TileType(i + 1, j) == TileID.PlanterBox
+                || WorldGen.TileType(i, j - 1) == TileID.PlanterBox
+                || WorldGen.TileType(i, j + 1) == TileID.PlanterBox)
+            {
+                return true;
+            }
+            return false;
+        }
+
         public override void NumDust(int i, int j, bool fail, ref int num)
         {
-            num = fail ? 1 : 3;
+            num = fail ? 2 : 3;
         }
 
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
@@ -62,27 +159,73 @@ namespace FargowiltasSouls.Content.Tiles
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
         }
-
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
             short tileFrameX = tile.TileFrameX;
             short tileFrameY = tile.TileFrameY;
+            var DividedY = tileFrameY / FrameYSize;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
        
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
             }
+            var offsetY = 0;
 
+            if (DividedY == 1)
+            {
+                var ModuloY = tileFrameY % FrameYSize;
+                var TileModuloY = ModuloY / 18;
+                var ModuloX = tileFrameX % FrameXSize;
+                var TileModuloX = ModuloX / 18;
+
+                Tile Tileplanter = Main.tile[i - TileModuloX, j - 1 - TileModuloY];
+                if (Tileplanter.TileType == TileID.PlanterBox)
+                {
+                    offsetY = -2;
+                    return;
+                }
+                if (WorldGen.IsBelowANonHammeredPlatform(i - TileModuloX, j - TileModuloY))
+                {
+                    offsetY = -10;
+                }
+            }
             spriteBatch.Draw(
                 ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero,
+                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
                 new Rectangle(tileFrameX, tileFrameY, 16, 16),
                 Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
         }
+        public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
+        {
+            Tile tile = Main.tile[i, j];
+            var DividedY = tileFrameY / FrameYSize;  // divide frameY by 54
+            /*each tile is 54, we know which orientation is which depending on if when you divide it, 
+             * it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
+            if (DividedY != 1)
+            {
+                return;
+            }
+            var ModuloY = tileFrameY % FrameYSize; // we are doing the remainder, this represents the 3 tiles that make up the upsidedown frame
+            var TileModuloY = ModuloY / 18; //18 is the tile size, so now we can pick out the individual tiles (the tile index, 0,1,2)
+            var ModuloX = tileFrameX % FrameXSize;
+            var TileModuloX = ModuloX / 18;
 
+            Tile Tileplanter = Main.tile[i - TileModuloX, j - 1 - TileModuloY];
+            if (Tileplanter.TileType == TileID.PlanterBox)
+            {
+                offsetY = -2;
+                return;
+            }
+            if (WorldGen.IsBelowANonHammeredPlatform(i - TileModuloX, j - TileModuloY))
+            {
+                offsetY = -10;
+                return;
+            }
+            
+        }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
             if (entity is Projectile _)
@@ -94,10 +237,24 @@ namespace FargowiltasSouls.Content.Tiles
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                
-                bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
-                bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
-                float mult = 0.8f;
+                bool left = oldPlayerHitbox.Right < tileCoordinates.Left;
+                bool right = oldPlayerHitbox.Left > tileCoordinates.Right;
+                bool above = oldPlayerHitbox.Bottom < tileCoordinates.Top;
+                bool below = oldPlayerHitbox.Top > tileCoordinates.Bottom;
+                bool allowed = (tile.TileFrameY / FrameYSize) switch // 0 1 2 3 floor roof left right
+                {
+                    0 => above,
+                    1 => below,
+                    2 => right,
+                    3 => left,
+                    _ => false // never happens
+                };
+                if (!allowed)
+                    return false;
+
+                bool side = left || right;
+                bool top = above || below;
+                float mult = 1.2f;
                 if (entity is NPC npc)
                     mult *= npc.knockBackResist;
                 if (mult <= 0)
@@ -108,7 +265,20 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    Dust.NewDust(entity.position, tile.TileFrameX, entity.height, ModContent.DustType<BounshroomDust>());
+                    if (oldPlayerHitbox.Right < tileCoordinates.Left)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position + Vector2.UnitX * entity.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
+                    if (oldPlayerHitbox.Left > tileCoordinates.Right)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
                     return true;
                 }
                 if (top && !side)
@@ -123,7 +293,20 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    Dust.NewDust(entity.position, entity.width, tile.TileFrameY, ModContent.DustType<BounshroomDust>());
+                    if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position + Vector2.UnitY * entity.height, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
+                    if (oldPlayerHitbox.Top > tileCoordinates.Bottom)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
                     return true;
                 }
             }

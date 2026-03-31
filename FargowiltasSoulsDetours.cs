@@ -17,7 +17,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Graphics.PackedVector;
 using ReLogic.Graphics;
 using Terraria;
 using Terraria.Audio;

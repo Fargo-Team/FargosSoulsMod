@@ -6,7 +6,6 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Features.Hooks.GlobalNPCHooks;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {

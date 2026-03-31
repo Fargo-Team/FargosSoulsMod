@@ -11,7 +11,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {

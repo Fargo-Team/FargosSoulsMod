@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Tiles;
 using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Generation;

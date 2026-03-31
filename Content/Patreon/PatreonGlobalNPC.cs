@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Patreon.Catsounds;
@@ -14,7 +13,6 @@ using FargowiltasSouls.Content.Patreon.Sam;
 using FargowiltasSouls.Content.Patreon.Shucks;
 using FargowiltasSouls.Content.Patreon.Squeaker;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
 using Terraria;

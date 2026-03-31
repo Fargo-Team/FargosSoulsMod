@@ -706,7 +706,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override bool? UseItem(Player player)
         {
-            if (player.ItemTimeIsZero)
+            if (player.ItemTimeIsZero && Main.myPlayer == player.whoAmI)
             {
                 FargoUIManager.Toggle<EModeAdvisorUI>();
 

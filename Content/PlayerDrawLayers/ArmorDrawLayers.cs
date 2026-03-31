@@ -1,21 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Armor.Eternal;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.DataStructures;
 using Terraria;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Items.Armor.Styx;
 using Microsoft.Xna.Framework;
-using Terraria.GameContent;
-using Terraria.ID;
-using FargowiltasSouls.Content.Items.Armor.Eridanus;
-using Fargowiltas.Common.Systems;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace FargowiltasSouls.Content.PlayerDrawLayers
 {

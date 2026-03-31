@@ -5,8 +5,6 @@ using Terraria.ModLoader;
 using Terraria.Audio;
 using Terraria.ID;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons

@@ -1,11 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
-using FargowiltasSouls.Content.Bosses.Lifelight;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.Achievements;
 using Terraria.ModLoader;
 

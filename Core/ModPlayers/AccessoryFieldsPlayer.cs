@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
-using System.Security.Cryptography.Pkcs;
 using Terraria;
 using static FargowiltasSouls.Core.Systems.DashManager;
 

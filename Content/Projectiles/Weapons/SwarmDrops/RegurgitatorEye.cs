@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;

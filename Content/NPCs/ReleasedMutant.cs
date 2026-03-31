@@ -9,7 +9,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 using FargowiltasSouls.Core.Systems;
 
 namespace FargowiltasSouls.Content.NPCs

@@ -1,13 +1,4 @@
-﻿using FargowiltasSouls.Common.InverseKinematics;
-using Luminance.Common.Utilities;
-using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
-using Terraria;
-using Terraria.Audio;
-using Terraria.ID;
-
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+﻿namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
     /*
     public class SpiderLeg

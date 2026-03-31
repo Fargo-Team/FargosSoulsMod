@@ -2,12 +2,7 @@
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
@@ -16,6 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {
+    [LegacyName("BouncyMushroomTile")]
     public class BounshroomTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
@@ -25,6 +21,7 @@ namespace FargowiltasSouls.Content.Tiles
             Main.tileBrick[Type] = true;
             Main.tileLighted[Type] = true;
             Main.tileBlockLight[Type] = true;
+            TileID.Sets.NegatesFallDamage[Type] = true;
             TileID.Sets.GemsparkFramingTypes[Type] = Type;
             TileID.Sets.MushroomBiome[Type] = 1;
             
@@ -41,7 +38,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override void NumDust(int i, int j, bool fail, ref int num)
         {
-            num = fail ? 1 : 3;
+            num = fail ? 1 : 4;
         }
 
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
@@ -130,6 +127,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         //wow thanks calamity mod (i dont know how to code)
+        // todo: check if tile above so it doesnt grow and break that tile
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);
@@ -175,7 +173,20 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    Dust.NewDust(entity.position, tile.TileFrameX, entity.height, ModContent.DustType<BounshroomDust>());
+                    if (oldPlayerHitbox.Right < tileCoordinates.Left)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position + Vector2.UnitX * entity.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
+                    if (oldPlayerHitbox.Left > tileCoordinates.Right)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
                     return true;
                 }
                 if (top && !side)
@@ -190,7 +201,20 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    Dust.NewDust(entity.position, entity.width, tile.TileFrameY, ModContent.DustType<BounshroomDust>());
+                    if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position + Vector2.UnitY * entity.height, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
+                    if (oldPlayerHitbox.Top > tileCoordinates.Bottom)
+                    {
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                    }
                     return true;
                 }
             }

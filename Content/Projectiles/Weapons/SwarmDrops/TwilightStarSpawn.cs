@@ -1,10 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Data;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics;

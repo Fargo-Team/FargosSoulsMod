@@ -1886,11 +1886,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
 
-                    var FrameY = tile.TileFrameY;
-                    var DividedY = FrameY / 54;
-                    var ModuloY = FrameY % 54;
-                    var TileModuloY = ModuloY / 18;
-
                     if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() && BounceTimer == 0)
                     {
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);

@@ -47,8 +47,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             player.AddBuff(ModContent.BuffType<ExpixiveBuff>(), 2);
             velocity = velocity.RotatedBy(Math.PI / 2) * 10;
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback, default, velocity);
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback, default, -velocity);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            int finalDamage = (int)statModifier.ApplyTo(Item.damage);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, finalDamage, knockback, default, velocity);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, finalDamage, knockback, default, -velocity);
             return false;
         }
 

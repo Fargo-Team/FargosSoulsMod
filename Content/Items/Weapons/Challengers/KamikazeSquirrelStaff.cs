@@ -51,7 +51,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 Dust d = Dust.NewDustPerfect(Main.MouseWorld + Main.rand.NextVector2Square(-10, 10), DustID.Smoke, Alpha: 100, Scale: 1.5f);
                 d.velocity *= 0.3f;
             }
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback, default, new(0, -Item.shootSpeed));
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, (int)statModifier.ApplyTo(Item.damage), knockback, default, new(0, -Item.shootSpeed));
             return false;
         }
 

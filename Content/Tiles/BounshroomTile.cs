@@ -127,13 +127,11 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         //wow thanks calamity mod (i dont know how to code)
-        // todo: check if tile above so it doesnt grow and break that tile
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);
             Tile up = Main.tile[i, j - 1];
-            Tile up2 = Main.tile[i, j - 2];
-            if (WorldGen.genRand.NextBool(10) && !up.HasTile && !up2.HasTile && !(up.LiquidAmount > 0 && up2.LiquidAmount > 0) && !tile.LeftSlope && !tile.RightSlope && !tile.IsHalfBlock)
+            if (WorldGen.genRand.NextBool(10) && !WorldGen.SolidTile(i, j - 1) && !(up.LiquidAmount > 0) && WorldGen.SolidTile(i, j))
             {
                 up.TileType = (ushort)ModContent.TileType<BounshroomGrass>();
                 up.HasTile = true;

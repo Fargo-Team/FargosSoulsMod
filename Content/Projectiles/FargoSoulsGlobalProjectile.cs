@@ -35,6 +35,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -60,6 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public float TungstenScale = 1;
         public int TikiTagged;
         public int TikiTimer;
+        public int BounceTimer;
         public int spookyCD;
         public bool FrostFreeze;
         //        public bool SuperBee;
@@ -1471,6 +1473,11 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.Kill();
             }
 
+            if (BounceTimer > 0)
+            {
+                BounceTimer--;
+            }
+
             NPC sourceNPC = projectile.GetSourceNPC();
             if (sourceNPC is not null && sourceNPC.FargoSouls().BloodDrinker && projectile.damage > 0 && projectile.hostile)
             {
@@ -1855,7 +1862,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     Tile tile = Main.tile[x, y];
 
-                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>() && BounceTimer == 0)
                     {
                         // bouncy
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
@@ -1865,10 +1872,43 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
 
                         if (projectile.velocity.X != oldVelocity.X)
+                        {
                             projectile.velocity.X = -oldVelocity.X;
+                            BounceTimer = 200;
+                        }
+                           
+                        if (projectile.velocity.Y != oldVelocity.Y)
+                        {
+                            projectile.velocity.Y = -oldVelocity.Y;
+                            BounceTimer = 200;
+                        }
+
+                        return false;
+                    }
+
+                    var FrameY = tile.TileFrameY;
+                    var DividedY = FrameY / 54;
+                    var ModuloY = FrameY % 54;
+                    var TileModuloY = ModuloY / 18;
+
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() && BounceTimer == 0)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                        if (projectile.velocity.X != oldVelocity.X)
+                        {
+                            projectile.velocity.X = oldVelocity.X * -1.2f;
+                            BounceTimer = 500;
+                        }
 
                         if (projectile.velocity.Y != oldVelocity.Y)
-                            projectile.velocity.Y = -oldVelocity.Y;
+                        {
+                            projectile.velocity.Y = oldVelocity.Y * -1.2f;
+                            BounceTimer = 500;
+                        }
 
                         return false;
                     }

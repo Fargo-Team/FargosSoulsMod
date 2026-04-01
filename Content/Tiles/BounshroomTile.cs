@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Tiles
         {
             Tile tile = Framing.GetTileSafely(i, j);
             Tile up = Main.tile[i, j - 1];
-            if (WorldGen.genRand.NextBool(10) && !WorldGen.SolidTile(i, j - 1) && !(up.LiquidAmount > 0) && WorldGen.SolidTile(i, j))
+            if (WorldGen.genRand.NextBool(35) && !WorldGen.SolidTile(i, j - 1) && WorldGen.TileEmpty(i, j - 1) && !(up.LiquidAmount > 0) && WorldGen.SolidTile(i, j))
             {
                 up.TileType = (ushort)ModContent.TileType<BounshroomGrass>();
                 up.HasTile = true;

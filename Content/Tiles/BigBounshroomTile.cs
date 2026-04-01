@@ -11,6 +11,7 @@ using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
@@ -33,7 +34,8 @@ namespace FargowiltasSouls.Content.Tiles
             
             DustType = ModContent.DustType<BounshroomDust>();
             RegisterItemDrop(ModContent.ItemType<BigBounshroom>());
-            AddMapEntry(new Color (102, 52, 209));
+            LocalizedText name = CreateMapEntryName();
+            AddMapEntry(new Color (102, 52, 209), name);
 
             //shared placement
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);

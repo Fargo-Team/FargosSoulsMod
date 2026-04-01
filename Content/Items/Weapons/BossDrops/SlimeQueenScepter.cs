@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override void SetDefaults()
         {
             Item.mana = 10;
-            Item.damage = 45;
+            Item.damage = 34;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.shootSpeed = 1f;
             Item.shoot = ModContent.ProjectileType<GelatinMinion>();

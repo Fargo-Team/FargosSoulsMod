@@ -10,11 +10,9 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
-using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
 
 namespace FargowiltasSouls.Content.Tiles
 {
@@ -22,6 +20,7 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
+        private int StretchTimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
@@ -167,63 +166,157 @@ namespace FargowiltasSouls.Content.Tiles
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
         }
-        public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
+        
+        public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
             short tileFrameX = tile.TileFrameX;
             short tileFrameY = tile.TileFrameY;
             var DividedY = tileFrameY / FrameYSize;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
+
+            if (!TileDrawing.IsVisible(tile))
+            {
+                return false;
+            }
+
+            var offsetY = 0;
+
+            switch (DividedY)
+            {
+                case 0:
+                    if (WorldGen.SolidTile(TileModuloX(i, j), TileModuloY(i, j) + 3))
+                    {
+                        offsetY = 2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture).Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 1:
+                    if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
+                    {
+                        offsetY = -10;
+                    }
+                    else if (WorldGen.SolidTile(i, TileModuloY(i, j) - 1))
+                    {
+                        offsetY = -2;
+                    }
+                    Tile Tileplanter = Main.tile[TileModuloX(i, j), TileModuloY(i, j) - 1];
+                    if (Tileplanter.TileType == TileID.PlanterBox)
+                    {
+                        offsetY = -2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture).Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 2:
+                    if (WorldGen.SolidTile(TileModuloX(i, j) - 1, TileModuloY(i, j)))
+                    {
+                        offsetY = -2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture).Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 3:
+                    if (WorldGen.SolidTile(TileModuloX(i, j) + 3, TileModuloY(i, j)))
+                    {
+                        offsetY = 2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture).Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+                    break;
+
+            }
+
+            return false;
+        }
+        public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
+        {
+            Tile tile = Main.tile[i, j];
+            short tileFrameX = tile.TileFrameX;
+            short tileFrameY = tile.TileFrameY;
+            var DividedY = tileFrameY / FrameYSize; // divide frameY by 54
+            /* each tile is 54, we know which orientation is which depending on if when you divide it, 
+            it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
+            Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
        
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
             }
+
             var offsetY = 0;
 
-            if (DividedY == 1)
+            switch (DividedY)
             {
-                Tile Tileplanter = Main.tile[TileModuloX(i, j),TileModuloY(1, j)-1];
-                if (Tileplanter.TileType == TileID.PlanterBox)
-                {
-                    offsetY = -2;
-                    return;
-                }
-                if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
-                {
-                    offsetY = -10;
-                }
-            }
-            spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
-                new Rectangle(tileFrameX, tileFrameY, 16, 16),
-                Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                case 0:
+                    if (WorldGen.SolidTile(TileModuloX(i, j), TileModuloY(i, j) + 3))
+                    {
+                        offsetY = 2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 1:
+                    if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
+                    {
+                        offsetY = -10;
+                    }
+                    else if (WorldGen.SolidTile(i, TileModuloY(i, j) - 1))
+                    {
+                        offsetY = -2;
+                    }
+                    Tile Tileplanter = Main.tile[TileModuloX(i, j), TileModuloY(i, j) - 1];
+                    if (Tileplanter.TileType == TileID.PlanterBox)
+                    {
+                        offsetY = -2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 2:
+                    if (WorldGen.SolidTile(TileModuloX(i, j) - 1, TileModuloY(i, j)))
+                    {
+                        offsetY = -2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                    break;
+                case 3:
+                    if (WorldGen.SolidTile(TileModuloX(i, j) + 3, TileModuloY(i, j)))
+                    {
+                        offsetY = 2;
+                    }
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+                    break;
 
-        }
-        public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
-        {
-            Tile tile = Main.tile[i, j];
-            var DividedY = tileFrameY / FrameYSize;  // divide frameY by 54
-            /*each tile is 54, we know which orientation is which depending on if when you divide it, 
-             * it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
-            if (DividedY != 1)
-            {
-                return;
             }
 
-            Tile Tileplanter = Main.tile[TileModuloX(i,j), TileModuloY(i, j)-1];
-            if (Tileplanter.TileType == TileID.PlanterBox)
-            {
-                offsetY = -2;
-                return;
-            }
-            if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
-            {
-                offsetY = -10;
-                return;
-            }
-            
         }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {

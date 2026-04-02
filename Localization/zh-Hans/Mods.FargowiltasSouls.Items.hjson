@@ -3606,8 +3606,8 @@ Blastbiter: {
 		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
-		Fires a chunk of rotted flesh
-		Increased damage to enemies outside the given radius
+		Fires chunks that ignite while midair
+		Ignited chunks deal more damage and inflict Rotting
 		'The rotting remains of a defeated foe...'
 		''' */
 }

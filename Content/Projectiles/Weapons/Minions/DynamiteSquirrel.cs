@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             realFrame = reader.ReadInt32();
-            realFrameCounter = reader.Read();
+            realFrameCounter = reader.ReadSingle();
             Latched = reader.ReadBoolean();
             FrameX = reader.ReadInt32();
             ExplosionTimer = reader.Read();
@@ -95,11 +95,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     int minioncount = Main.projectile.Where(p => p.active && p.type == Projectile.type && p.ai[1] == StuckNPC && p.owner == player.whoAmI).Count();
                     int attackCD = 10 + (4 * minioncount);
 
-                    if (AttackTimer++ > attackCD && FargoSoulsUtil.HostCheck)
+                    if (AttackTimer++ > attackCD)
                     {
                         AttackTimer = Main.rand.Next(-2, 3) * minioncount;
                         Vector2 pos = trueCenter + ((Main.npc[npc].Center - trueCenter) / 2);
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
+                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
 
                         Vector2 pawpos = -Projectile.direction > 0 ? (trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation - MathHelper.Pi)) : trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation + MathHelper.Pi + MathHelper.PiOver2);
                         for (int i = 0; i < 10; i++)

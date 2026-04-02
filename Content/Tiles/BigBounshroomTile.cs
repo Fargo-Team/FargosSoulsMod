@@ -11,8 +11,10 @@ using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
 
 namespace FargowiltasSouls.Content.Tiles
 {
@@ -32,7 +34,8 @@ namespace FargowiltasSouls.Content.Tiles
             
             DustType = ModContent.DustType<BounshroomDust>();
             RegisterItemDrop(ModContent.ItemType<BigBounshroom>());
-            AddMapEntry(new Color (102, 52, 209));
+            LocalizedText name = CreateMapEntryName();
+            AddMapEntry(new Color (102, 52, 209), name);
 
             //shared placement
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
@@ -86,46 +89,51 @@ namespace FargowiltasSouls.Content.Tiles
 
             TileObjectData.addTile(Type);
         }
-        // fuck anchors dude. this code is terrible. i am sorry
+
+        private static int TileModuloY (int inputx = 0, int inputy = 0)
+        {
+            int i = inputx;
+            int j = inputy;
+            Tile tile = Main.tile[i, j];
+            var FrameY = tile.TileFrameY;
+            var ModuloY = FrameY % FrameYSize; // we are doing the remainder, this represents the 3 tiles that make up the upsidedown frame
+            var TModuloY = ModuloY / 18; //18 is the tile size, so now we can pick out the individual tiles (the tile index, 0,1,2)
+            return (inputy - TModuloY);
+        }
+
+        private static int TileModuloX(int inputx = 0, int inputy = 0)
+        {
+            int i = inputx;
+            int j = inputy;
+            Tile tile = Main.tile[i, j];
+            var FrameX = tile.TileFrameX;
+            var ModuloX = FrameX % FrameXSize;
+            var TModuloX = ModuloX / 18;
+            return (inputx - TModuloX);
+        }
         public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
         {
-            Tile belowtile = Main.tile[i, j + 1];
-            Tile abovetile = Main.tile[i, j - 1];
-            Tile righttile = Main.tile[i - 1, j];
-            Tile lefttile = Main.tile[i + 1, j];
             Tile tile = Main.tile[i, j];
             var FrameY = tile.TileFrameY;
             var DividedY = FrameY / FrameYSize;
 
-
-            if (!belowtile.HasTile && DividedY == 0)
+            if (!WorldGen.SolidTileAllowBottomSlope(i, TileModuloY(i, j) + 3) && DividedY == 0
+                || !WorldGen.SolidTileAllowTopSlope(i, TileModuloY(i, j) - 1) && DividedY == 1
+                || !WorldGen.SolidTileAllowLeftSlope(TileModuloX(i, j) - 1, j) && DividedY == 2
+                || !WorldGen.SolidTileAllowRightSlope(TileModuloX(i, j) + 3, j) && DividedY == 3)
             {
                 WorldGen.KillTile(i,j);
             }
 
-            if (!abovetile.HasTile && DividedY == 1)
-            {
-                WorldGen.KillTile(i, j);
-            }
-
-            if (!righttile.HasTile && DividedY == 2)
-            {
-                WorldGen.KillTile(i, j);
-            }
-
-            if (!lefttile.HasTile && DividedY == 3)
-            {
-                WorldGen.KillTile(i, j);
-            }
-                return true;
+            return true;
         }
         public override bool CanPlace(int i, int j)
         {
             Tile tile = Main.tile[i, j];
-            if (WorldGen.SolidTile(i - 1, j, noDoors: true) 
-                || WorldGen.SolidTile(i + 1, j, noDoors: true) 
-                || WorldGen.SolidTile(i, j - 1) 
-                || WorldGen.SolidTile(i, j + 1))
+            if (WorldGen.SolidTileAllowLeftSlope(i - 1, j) 
+                || WorldGen.SolidTileAllowRightSlope(i + 1, j)
+                || WorldGen.SolidTileAllowTopSlope(i, j - 1)
+                || WorldGen.SolidTileAllowBottomSlope(i, j + 1))
             {
                 return true;
             }
@@ -175,18 +183,13 @@ namespace FargowiltasSouls.Content.Tiles
 
             if (DividedY == 1)
             {
-                var ModuloY = tileFrameY % FrameYSize;
-                var TileModuloY = ModuloY / 18;
-                var ModuloX = tileFrameX % FrameXSize;
-                var TileModuloX = ModuloX / 18;
-
-                Tile Tileplanter = Main.tile[i - TileModuloX, j - 1 - TileModuloY];
+                Tile Tileplanter = Main.tile[TileModuloX(i, j),TileModuloY(1, j)-1];
                 if (Tileplanter.TileType == TileID.PlanterBox)
                 {
                     offsetY = -2;
                     return;
                 }
-                if (WorldGen.IsBelowANonHammeredPlatform(i - TileModuloX, j - TileModuloY))
+                if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
                 {
                     offsetY = -10;
                 }
@@ -208,18 +211,14 @@ namespace FargowiltasSouls.Content.Tiles
             {
                 return;
             }
-            var ModuloY = tileFrameY % FrameYSize; // we are doing the remainder, this represents the 3 tiles that make up the upsidedown frame
-            var TileModuloY = ModuloY / 18; //18 is the tile size, so now we can pick out the individual tiles (the tile index, 0,1,2)
-            var ModuloX = tileFrameX % FrameXSize;
-            var TileModuloX = ModuloX / 18;
 
-            Tile Tileplanter = Main.tile[i - TileModuloX, j - 1 - TileModuloY];
+            Tile Tileplanter = Main.tile[TileModuloX(i,j), TileModuloY(i, j)-1];
             if (Tileplanter.TileType == TileID.PlanterBox)
             {
                 offsetY = -2;
                 return;
             }
-            if (WorldGen.IsBelowANonHammeredPlatform(i - TileModuloX, j - TileModuloY))
+            if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
             {
                 offsetY = -10;
                 return;

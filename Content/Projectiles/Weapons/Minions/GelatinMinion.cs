@@ -20,9 +20,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 5;
             ProjectileID.Sets.TrailingMode[Type] = 3;
@@ -72,6 +72,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void AI()
         {
+            Player player = Main.player[Projectile.owner];
+            if (!player.Alive() || !player.HasBuff(ModContent.BuffType<GelatinMinionBuff>()))
+            {
+                player.FargoSouls().GelatinMinion = false;
+                Projectile.Kill();
+            }
+            else
+                Projectile.timeLeft = 2;
+
             ref float wingTime = ref Projectile.ai[1];
             if (wingTime++ > 4)
             {
@@ -120,14 +129,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         break;
                 }
             }
-
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasBuff(ModContent.BuffType<GelatinMinionBuff>()))
-            {
-                Projectile.Kill();
-            }
-            else
-                Projectile.timeLeft = 2;
 
             if (player.Distance(Projectile.Center) > 2500)
                 Projectile.Center = player.Center;
@@ -186,8 +187,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
                         Projectile.frame = 4;
                         Projectile.frameCounter = 0;
+                        float shootSpeed = 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)).Length();
+                        Vector2 velocity = FargoSoulsUtil.PredictiveAim(Projectile.Center, npc.Center, npc.velocity, shootSpeed);
                         if (Main.myPlayer == Projectile.owner)
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)), ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
+                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, velocity, ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
                         Timer = 0;
                         State = (int)States.Shooting;
                     }

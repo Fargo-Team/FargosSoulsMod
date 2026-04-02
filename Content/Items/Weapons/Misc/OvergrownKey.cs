@@ -40,7 +40,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             player.AddBuff(Item.buffType, 2);
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, (int)statModifier.ApplyTo(Item.damage), knockback);
             return false;
         }
 

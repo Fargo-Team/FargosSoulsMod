@@ -3959,7 +3959,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		''' */
 }
 

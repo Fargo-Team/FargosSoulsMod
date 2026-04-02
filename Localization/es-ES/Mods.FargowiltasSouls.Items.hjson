@@ -540,7 +540,7 @@ RichMahoganyEnchant: {
 		'''
 		All grappling hooks pull 1.5x as fast and shoot and retract 2x as fast
 		After grappling you briefly gain 10% damage reduction for one hit and immunity to knockback
-		Launching into an enemy with a grapple deals high damage and knockback on contact, scaling with launch speed
+		Launching into an enemy with a grapple deals high damage and knockback on contact
 		'Guaranteed to keep you hooked'
 		''' */
 	// WizardEffect: Hooks pull 2x as fast, damage reduction and launch damage tripled
@@ -3834,7 +3834,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		''' */
 }
 

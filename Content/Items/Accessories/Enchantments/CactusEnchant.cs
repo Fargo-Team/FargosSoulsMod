@@ -29,7 +29,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<CactusEffect>(Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
         }
 
         public override void AddRecipes()
@@ -93,11 +92,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Projectile.NewProjectile(player.GetSource_EffectItem<CactusEffect>(), position, vel, ModContent.ProjectileType<CactusNeedle>(), BaseDamage(player), 5f, ai0: 1);
             }
         }
-    }
-
-    public class CactusPassiveEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<LifeHeader>();
-        public override int ToggleItemType => ModContent.ItemType<CactusEnchant>();
     }
 }

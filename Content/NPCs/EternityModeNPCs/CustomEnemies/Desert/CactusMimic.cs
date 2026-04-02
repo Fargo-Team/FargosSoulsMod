@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             }
             Player target = Main.player[NPC.target];
-            if (NPC.GetLifePercent() < 0.9f || NPC.Distance(target.Center) < 200 && !target.invis && !target.HasEffect<CactusPassiveEffect>() || NPC.ai[0] == 1)
+            if (NPC.GetLifePercent() < 0.9f || NPC.Distance(target.Center) < 200 && !target.invis || NPC.ai[0] == 1)
             {
                 if (NPC.ai[0] == 0)
                 {

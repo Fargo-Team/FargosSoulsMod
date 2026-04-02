@@ -28,11 +28,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
             Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-
-            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
-        public override void UpdateInventory(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
-        public override void UpdateVanity(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -41,7 +38,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             modPlayer.LifeForceActive = true;
             // Cactus Enchant
             player.AddEffect<CactusEffect>(Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
             // Pumpkin Enchant
             if (!player.HasEffect<LifeForceEffect>())
                 player.AddEffect<PumpkinEffect>(Item);

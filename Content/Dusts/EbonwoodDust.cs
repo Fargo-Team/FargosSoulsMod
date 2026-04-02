@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Fargowiltas.Content.Items.Tiles.EnchantedTreeTileEntity;
 
 namespace FargowiltasSouls.Content.Dusts
 {

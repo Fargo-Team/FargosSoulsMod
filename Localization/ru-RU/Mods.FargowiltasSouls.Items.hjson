@@ -910,7 +910,6 @@ LifeForce: {
 		[i:FargowiltasSouls/BeeEnchant] Эффекты рюкзака-улья
 		«Не трясти!!!»
 		'''
-	VanityTooltip: Пассивные кактусы не наносят урона
 }
 
 NatureForce: {

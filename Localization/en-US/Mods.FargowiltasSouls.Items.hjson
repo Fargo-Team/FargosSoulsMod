@@ -118,7 +118,6 @@ CactusEnchant: {
 		'''
 		While attacking you release a spray of needles in every direction
 		Enemies hit by needles will spray more needles on death
-		Passive cactuses become harmless
 		'It's the quenchiest!'
 		'''
 	WizardEffect: Needle damage, amount, and range increased
@@ -168,7 +167,8 @@ CrimsonEnchant: {
 	DisplayName: Crimson Enchantment
 	Tooltip:
 		'''
-		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
+		Your attacks steal a small amount of life while you don't have Potion Sickness
+		25% increased movement speed while you don't have Potion Sickness
 		'The blood of your enemy is your rebirth'
 		'''
 	WizardEffect: Increased movement speed and lifesteal
@@ -376,7 +376,7 @@ MonkEnchant: {
 		'''
 		Allows the ability to dash
 		Double tap a direction
-		Dash through an enemy to receive brief invulnerability and deal massive damage
+		Dash through an enemy to receive brief invulnerability and deal damage
 		Dash cooldown is longer than normal dashes
 		'Return to Monk'
 		'''
@@ -413,7 +413,7 @@ NecroEnchant: {
 		Slain enemies drop a pile of bones
 		Touch a bone pile to spawn a friendly Dungeon Guardian
 		Dungeon Guardian deals 25% of the slain enemies' max health, up to 10000 damage
-		Bosses will drop a bone pile every 10% of their health lost, dealing 2.5% of the bosses max health
+		Bosses will drop a bone pile every 10% of their health lost, dealing 2.5% of their max health
 		'Welcome to the bone zone'
 		'''
 	WizardEffect: Graves have increased size, float, and slightly home in on you when you're close
@@ -541,7 +541,7 @@ RichMahoganyEnchant: {
 		'''
 		All grappling hooks pull 1.5x as fast and shoot and retract 2x as fast
 		After grappling you briefly gain 10% damage reduction for one hit and immunity to knockback
-		Launching into an enemy with a grapple deals high damage and knockback on contact, scaling with launch speed
+		Launching into an enemy with a grapple deals high damage and knockback on contact
 		'Guaranteed to keep you hooked'
 		'''
 	WizardEffect: Hooks pull 2x as fast, damage reduction and launch damage tripled
@@ -575,7 +575,7 @@ ShinobiEnchant: {
 		'''
 		Allows the ability to teleport dash
 		Double tap a direction
-		Teleport dashing through an enemy deals massive damage
+		Teleport dashing through an enemy deals damage
 		Teleport dashing grants brief invulnerability, but dash cooldown is longer than normal dashes
 		Dashing into any wall teleports you to the next opening
 		'Village Hidden in the Wall'
@@ -894,10 +894,8 @@ LifeForce: {
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
-		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
 		'Do not shake!!'
 		'''
-	VanityTooltip: Passive cactuses become harmless
 }
 
 NatureForce: {
@@ -1019,7 +1017,8 @@ AgitatingLens: {
 		'''
 		Grants immunity to non-self inflicted Berserked
 		Increases dash speed and length by 20%
-		Debuff Install berserks you, massively increasing movement and attack speed, massively lowering defenses, and you cannot stop attacking or moving
+		Debuff Install berserks you, increasing attack speed by 35% and increasing movement speed
+		While berserked, reduced defenses and you cannot stop attacking or moving
 		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
 		'All I see is red'
 		'''
@@ -1179,7 +1178,7 @@ RottingHeart: {
 		'''
 		Grants immunity to Rotting
 		Increased movement speed and turnaround traction
-		Mini eaters emerge from nearby terrain while attacking, seeking out nearby enemies and inflicting Rotting
+		Tiny eaters emerge from nearby terrain while attacking which inflict Rotting
 		'Flies refuse to approach it'
 		'''
 }
@@ -3461,8 +3460,8 @@ Blastbiter: {
 		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
-		Fires a chunk of rotted flesh
-		Increased damage to enemies outside the given radius
+		Fires chunks that ignite while midair
+		Ignited chunks deal more damage and inflict Rotting
 		'The rotting remains of a defeated foe...'
 		'''
 }
@@ -3815,7 +3814,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		'''
 }
 

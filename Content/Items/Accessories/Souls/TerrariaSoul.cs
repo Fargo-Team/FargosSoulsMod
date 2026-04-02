@@ -89,7 +89,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.FargoSouls().WoodEnchantDiscount = true;
             player.AddEffect<LightningImmunity>(Item);
             IronEnchant.PassiveEffects(player, Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
         }
 
         public override void UpdateInventory(Player player)
@@ -97,7 +96,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.FargoSouls().WoodEnchantDiscount = true;
             player.AddEffect<LightningImmunity>(Item);
             IronEnchant.PassiveEffects(player, Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
         }
 
         public override void AddRecipes()

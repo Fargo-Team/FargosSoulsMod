@@ -13,6 +13,7 @@ using Terraria.ID;
 using Terraria.Audio;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Core.Systems;
+using System;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -83,18 +84,20 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode, Projectile.Center);
             }
 
+            bool allIn = true;
+            foreach (var player in Main.ActivePlayers)
+            {
+                float dist = Projectile.Distance(player.Center);
+                if ((dist < InnerDistance || dist > OuterDistance) && dist < OuterDistance * 4)
+                {
+                    allIn = false;
+                    int d = Dust.NewDust(player.position, player.width, player.height, DustID.Firework_Yellow);
+                    Main.dust[d].noGravity = true;
+                }
+            }
+
             if (!Devi && Projectile.timeLeft > 90 && Projectile.timeLeft < Duration - 60)
             {
-                bool allIn = true;
-                foreach (var player in Main.ActivePlayers)
-                {
-                    float dist = Projectile.Distance(player.Center);
-                    if ((dist < InnerDistance || dist > OuterDistance) && dist < OuterDistance * 4)
-                    {
-                        allIn = false;
-                        break;
-                    }
-                }
                 if (allIn)
                     Projectile.timeLeft = 90;
             }
@@ -135,13 +138,15 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     input = Color.Lerp(Color.White, input, (float)(Projectile.timeLeft - ExplosionTime) / 6f);
             }
 
+
+
             Vector2 auraPos = Projectile.Center;
 
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
-            var maxOpacity = Projectile.Opacity * FadeIn;
+            var maxOpacity = Projectile.Opacity * FadeIn * 0.8f;
 
             float radius = InnerDistance;
             Color darkColor = Color.DarkRed;
@@ -155,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 FadeToWhite(ref lightColor2);
             }
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
+            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.RuneWizardInnerAura");
             borderShader.TrySetParameter("colorMult", 7.35f);
             borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
             borderShader.TrySetParameter("radius", radius * Projectile.scale);
@@ -182,6 +187,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             mediumColor = Color.LightGoldenrodYellow;
             lightColor2 = Color.Lerp(Color.LightGoldenrodYellow, Color.White, 0.35f);
 
+
             if (Projectile.timeLeft < ExplosionTime)
             {
                 FadeToWhite(ref darkColor);
@@ -189,7 +195,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 FadeToWhite(ref lightColor2);
             }
 
-            borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericOuterAura");
+            borderShader = ShaderManager.GetShader("FargowiltasSouls.RuneWizardOuterAura");
             borderShader.TrySetParameter("colorMult", 7.35f);
             borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
             borderShader.TrySetParameter("radius", radius * Projectile.scale);
@@ -210,6 +216,38 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+
+            float baseRot = MathF.Tau * 0.001f * ++Projectile.localAI[1];
+            int amt = 12;
+            Texture2D runes = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/RuneWizardRunes").Value;
+            int runeSprites = 6;
+            int frameWidth = runes.Width / runeSprites;
+            for (int i = 0; i < amt; i++)
+            {
+                int rune = i % runeSprites;
+                Rectangle frame = new(frameWidth * rune, 0, frameWidth, runes.Height);
+                Vector2 origin = frame.Size() / 2;
+                float rotation = baseRot + MathF.Tau * i / amt;
+
+                Vector2 drawOffset = rotation.ToRotationVector2();
+                int dist = InnerDistance - runes.Height / 2;
+                Main.EntitySpriteDraw(runes, Projectile.Center + drawOffset * dist - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
+                
+            }
+            amt *= 2;
+            baseRot += MathF.PI / amt;
+            for (int i = 0; i < amt; i++)
+            {
+                int rune = i % runeSprites;
+                Rectangle frame = new(frameWidth * rune, 0, frameWidth, runes.Height);
+                Vector2 origin = frame.Size() / 2;
+                float rotation = -baseRot + MathF.Tau * i / amt;
+
+                Vector2 drawOffset = rotation.ToRotationVector2();
+                int dist = OuterDistance + runes.Height / 2;
+                Main.EntitySpriteDraw(runes, Projectile.Center + drawOffset * dist - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
+            }
             return false;
         }
     }

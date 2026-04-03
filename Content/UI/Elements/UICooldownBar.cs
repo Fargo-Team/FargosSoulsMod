@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public string NameKey;
         public Texture2D BarTexture;
         public Texture2D FillTexture;
+        public Texture2D TicksTexture;
         public Texture2D ItemTexture;
         public Color FillColor;
         public Func<float> FillRatio;
@@ -29,12 +30,13 @@ namespace FargowiltasSouls.Content.UI.Elements
         public int FadeTimer = 0;
         private int AnimationTimer;
 
-        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
+        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D ticksTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
         {
             Active = true;
             NameKey = nameKey;
             BarTexture = barTexture;
             FillTexture = fillTexture;
+            TicksTexture = ticksTexture;
             ItemTexture = itemTexture;
             FillColor = fillColor;
             FillRatio = fillRatio;
@@ -82,20 +84,26 @@ namespace FargowiltasSouls.Content.UI.Elements
             // fill
             Rectangle fillRectangle = new(0, 0, FillTexture.Width, FillTexture.Height);
             fillRectangle.Width = (int)(fillRectangle.Width * fillRatio);
-            Main.NewText(fillRatio);
-            spriteBatch.Draw(FillTexture, position - new Vector2(-16, 14), fillRectangle, FillColor * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
 
-            if (ClientConfig.Instance.CooldownPercentage)
+            spriteBatch.Draw(FillTexture, position - new Vector2(-18, -8), fillRectangle, FillColor * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+
+            if (ClientConfig.Instance.CooldownBarInformationStyle is CooldownInformationStyle.Ticks or CooldownInformationStyle.Both)
+                spriteBatch.Draw(TicksTexture, position - new Vector2(-18, -8), null, Color.White * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+
+            if (ClientConfig.Instance.CooldownBarInformationStyle is CooldownInformationStyle.Percentage or CooldownInformationStyle.Both)
             {
                 float percentRatio = (FillRatio.Invoke() / 1f) * 100f;
                 percentRatio = Math.Clamp(percentRatio, 0, 100);
                 string text = (int)percentRatio + "%";
+                
+                Vector2 textPos = position + 
+                    new Vector2(42, ClientConfig.Instance.CooldownBarInformationStyle == CooldownInformationStyle.Both ? -12 : 4);
 
                 ChatManager.DrawColorCodedStringWithShadow(
                     Main.spriteBatch,
                     FontAssets.ItemStack.Value,
                     text.ToString(),
-                    position + new Vector2(38, 4),
+                    textPos,
                     (fillRatio >= 1 || (!DisplayAtFull && fillRatio <= 0) ? Color.Lime : Color.White) * opacity,
                     0f,
                     Vector2.Zero,
@@ -113,7 +121,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 int frameHeight = (ItemTexture.Height / AnimationFrames);
                 itemFrame = new(0, frame * frameHeight, ItemTexture.Width, frameHeight);
             }
-            spriteBatch.Draw(ItemTexture, position + new Vector2(-25, -6), itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
+            spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6), itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
         }
     }
 }

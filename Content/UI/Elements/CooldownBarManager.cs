@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         //public static List<UICooldownBar> CooldownBars;
         public const int BarWidth = 130;
         public const int BarHeight = 58;
-        public const int SpaceBetweenBars = 50;
+        public const int SpaceBetweenBars = 10;
         public override void OnLoad()
         {
             FargoUIManager.Open<CooldownBarManager>();
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else
             {
-                UICooldownBar newBar = new(nameKey, FargoAssets.UI.CooldownBarTexture.Value, FargoAssets.UI.CooldownBarFillTexture.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
+                UICooldownBar newBar = new(nameKey, FargoAssets.UI.CooldownBarTexture.Value, FargoAssets.UI.CooldownBarFillTexture.Value, FargoAssets.UI.CooldownBarTicksTexture.Value, itemTexture, fillColor, fillRatio, displayAtFull, fadeDelay, activeFunction, animationFrames);
                 //int nX = i / 3;
                 //int nY = i % 3;
                 int nY = i;

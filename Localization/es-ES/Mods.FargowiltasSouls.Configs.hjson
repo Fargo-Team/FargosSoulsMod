@@ -78,6 +78,11 @@ ClientConfig: {
 
 	CooldownPercentage: {
 		// Label: Cooldown Percentage
+		// Tooltip: When enabled, a percentage indicator is shown on the Cooldown Bars
+	}
+
+	CooldownBarInformationStyle: {
+		// Label: Cooldown Bar Information Style
 		// Tooltip: ""
 	}
 }
@@ -245,6 +250,30 @@ BalanceTooltipSetting: {
 
 	Reworks: {
 		// Label: Reworks and Mechanical Changes
+		// Tooltip: ""
+	}
+
+	None: {
+		// Label: None
+		// Tooltip: ""
+	}
+}
+
+CooldownInformationStyle: {
+	// Tooltip: ""
+
+	Percentage: {
+		// Label: Percentage
+		// Tooltip: ""
+	}
+
+	Ticks: {
+		// Label: Ticks
+		// Tooltip: ""
+	}
+
+	Both: {
+		// Label: Both
 		// Tooltip: ""
 	}
 

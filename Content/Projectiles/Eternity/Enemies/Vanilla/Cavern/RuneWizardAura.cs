@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-
+            Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
             float baseRot = MathF.Tau * 0.001f * ++Projectile.localAI[1];
             int amt = 12;
             Texture2D runes = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/RuneWizardRunes").Value;
@@ -232,7 +232,18 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 Vector2 drawOffset = rotation.ToRotationVector2();
                 int dist = InnerDistance - runes.Height / 2;
-                Main.EntitySpriteDraw(runes, Projectile.Center + drawOffset * dist - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                    Color glowColor = Color.White;
+                    float opacity = 1f;
+                    glowColor *= opacity;
+                    float scale = Projectile.scale;
+                    Main.EntitySpriteDraw(runes, drawPos + drawOffset * dist + afterimageOffset, frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
+                Main.EntitySpriteDraw(runes, drawPos + drawOffset * dist, frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
                 
             }
             amt *= 2;
@@ -246,6 +257,17 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 Vector2 drawOffset = rotation.ToRotationVector2();
                 int dist = OuterDistance + runes.Height / 2;
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                for (int j = 0; j < 12; j++)
+                {
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                    Color glowColor = Color.White;
+                    float opacity = 1f;
+                    glowColor *= opacity;
+                    float scale = Projectile.scale;
+                    Main.EntitySpriteDraw(runes, drawPos + drawOffset * dist + afterimageOffset, frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
+                }
+                Main.spriteBatch.ResetToDefault();
                 Main.EntitySpriteDraw(runes, Projectile.Center + drawOffset * dist - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
             }
             return false;

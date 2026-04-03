@@ -82,7 +82,6 @@ namespace FargowiltasSouls.Content.UI.Elements
             // fill
             Rectangle fillRectangle = new(0, 0, FillTexture.Width, FillTexture.Height);
             fillRectangle.Width = (int)(fillRectangle.Width * fillRatio);
-            Main.NewText(fillRatio);
             spriteBatch.Draw(FillTexture, position - new Vector2(-16, 14), fillRectangle, FillColor * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
 
             if (ClientConfig.Instance.CooldownPercentage)

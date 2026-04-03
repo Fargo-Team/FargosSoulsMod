@@ -78,7 +78,7 @@ ClientConfig: {
 
 	CooldownPercentage: {
 		Label: Cooldown Percentage
-		Tooltip: "When enabled, a percentage indicator is shown on the Cooldown Bars"
+		Tooltip: When enabled, a percentage indicator is shown on the Cooldown Bars
 	}
 }
 

@@ -35,6 +35,9 @@ namespace FargowiltasSouls.Core
         [DefaultValue(true)]
         public bool CooldownBars;
 
+        [DefaultValue(false)]
+        public bool CooldownPercentage;
+
         [Increment(1f)]
         [Range(0f, max4kX)]
         [DefaultValue(40f)]

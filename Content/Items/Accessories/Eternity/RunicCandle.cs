@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         //public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<RunicCandleEffect>()];
         public override bool Eternity => true;
 
-        public override int NumFrames => 5;
 
         public override void SetStaticDefaults()
         {

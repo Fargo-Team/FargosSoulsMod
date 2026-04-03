@@ -18,17 +18,22 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override void SetDefaults()
         {
             Item.width = 45;
-            Item.height = 47;
+            Item.height = 48;
             Item.scale = 0.9f;
             Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 0, 0);
             Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BigBounshroomTile>());
         }
-        
-        public override void UseAnimation(Player player)
+        public override void UseStyle(Player player, Rectangle heldItemFrame)
         {
-            // todo, fix use offset
+            if (!player.HandPosition.HasValue)
+            {
+                return;
+            }
+                player.itemLocation = player.HandPosition.Value - Vector2.UnitX * player.direction;
+                player.itemLocation += (Vector2.UnitY * player.gfxOffY) * player.direction;
+
         }
         public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
         {

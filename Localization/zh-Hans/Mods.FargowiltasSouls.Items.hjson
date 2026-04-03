@@ -917,10 +917,8 @@ LifeForce: {
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
-		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
 		'Do not shake!!'
 		''' */
-	// VanityTooltip: Passive cactuses become harmless
 }
 
 NatureForce: {
@@ -3606,8 +3604,8 @@ Blastbiter: {
 		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
-		Fires a chunk of rotted flesh
-		Increased damage to enemies outside the given radius
+		Fires chunks that ignite while midair
+		Ignited chunks deal more damage and inflict Rotting
 		'The rotting remains of a defeated foe...'
 		''' */
 }
@@ -3961,7 +3959,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		''' */
 }
 
@@ -4067,7 +4066,11 @@ DragonSupportStaff: {
 
 TigerFood: {
 	// DisplayName: Tiger Food
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Summons two dogs
+		'Allo Ghambo'
+		''' */
 }
 
 TreeChainsaw: {

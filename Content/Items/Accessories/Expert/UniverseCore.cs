@@ -10,11 +10,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     public class UniverseCore : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
-        public override int NumFrames => 5;
 
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, NumFrames));
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, 5));
             ItemID.Sets.AnimatesAsSoul[Type] = true;            
         }
 

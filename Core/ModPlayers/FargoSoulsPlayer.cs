@@ -310,6 +310,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             QueenStingerItem = null;
             EridanusSet = false;
+            BrambleArmor = false;
             GaiaSet = false;
             StyxSet = false;
             StyxCharge = false;

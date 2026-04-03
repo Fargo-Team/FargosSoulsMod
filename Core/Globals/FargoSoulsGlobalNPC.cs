@@ -345,7 +345,8 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (Main.rand.NextBool(2))
                 {
-                    int dust = Dust.NewDust(npc.position + npc.velocity, npc.width, npc.height, DustID.CorruptGibs, npc.velocity.X * 0.1f, npc.velocity.Y * 0.1f, 0, default, 1.3f);
+                    int type = Main.rand.NextBool(60) ? DustID.PoisonStaff : Main.rand.NextBool(3) ? DustID.Blood : DustID.BrownMoss;
+                    int dust = Dust.NewDust(npc.position + npc.velocity, npc.width, npc.height / 2, type, npc.velocity.X * 0.1f, npc.velocity.Y * 0.1f, 100, default, 1f);
                     Main.dust[dust].noGravity = !Main.rand.NextBool(4);
                     Main.dust[dust].velocity.X *= 0.3f;
                     Main.dust[dust].velocity.Y -= 0.5f;

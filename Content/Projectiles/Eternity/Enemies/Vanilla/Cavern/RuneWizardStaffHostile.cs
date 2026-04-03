@@ -9,6 +9,8 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Core.Systems;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -41,6 +43,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public ref float ItemTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
+        public bool Devi
+        {
+            get
+            {
+                int npcIndex = (int)NPCIndex;
+                if (!npcIndex.IsWithinBounds(Main.maxNPCs))
+                    return false;
+                return Main.npc[npcIndex].TypeAlive<DeviBoss>();
+            }
+        }
         public override bool? CanDamage() =>  false;
         public override bool CanHitPlayer(Player target)
         {
@@ -55,21 +67,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 return false;
             }
             NPC npc = Main.npc[npcIndex];
-            if (!npc.TypeAlive(NPCID.RuneWizard) || !npc.HasPlayerTarget)
+            if (!npc.TypeAlive([NPCID.RuneWizard, ModContent.NPCType<DeviBoss>()]) || !npc.HasPlayerTarget)
             {
                 Projectile.Kill();
                 return false;
             }
-            const int SwingTime = 110;
-            float progress = ItemTime / SwingTime;
+            int swingTime = Devi ? 120 : 110;
+            float progress = ItemTime / swingTime;
             progress %= 1;
 
-            const float swingDuration = 0.25f;
-            const float pauseDuration = 0.25f;
+            float swingDuration = 0.25f;
+            float pauseDuration = Devi ? 0.25f : 0.25f;
 
-            const float prepEnd = 1 - (2 * swingDuration + pauseDuration);
-            const float firstSwingEnd = prepEnd + swingDuration;
-            const float pauseEnd = firstSwingEnd + pauseDuration;
+            float prepEnd = 1 - (2 * swingDuration + pauseDuration);
+            float firstSwingEnd = prepEnd + swingDuration;
+            float pauseEnd = firstSwingEnd + pauseDuration;
 
             float increment = 1;
             ItemTime += increment;
@@ -85,15 +97,32 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 SoundEngine.PlaySound(SoundID.Item28, Projectile.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 targetPos = Main.player[npc.target].Center;
-                    float swang = ItemTime / SwingTime;
-                    float spread = MathHelper.Lerp(0.02f, 0.65f, LumUtils.Saturate(swang / 6));
-                    for (int i = -2; i < 2; i++)
+                    if (Devi)
                     {
-                        int j = i * Projectile.direction;
-                        Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
-                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+                        Vector2 targetPos = Main.player[npc.target].Center;
+
+                        int atks = WorldSavingSystem.EternityMode ? 5 : 1;
+                        for (int i = -atks; i <= atks; i++)
+                        {
+                            float spread = Math.Abs(i) <= 1 ? 0.12f : 0.32f;
+                            int j = i * Projectile.direction;
+                            Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.2f, 0.2f))) * (12f - Math.Abs(i) * 1f * Main.rand.NextFloat(0.85f, 1.15f));
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+                        }
                     }
+                    else
+                    {
+                        Vector2 targetPos = Main.player[npc.target].Center;
+                        float swang = ItemTime / swingTime;
+                        float spread = MathHelper.Lerp(0.02f, 0.65f, LumUtils.Saturate(swang / 6));
+                        for (int i = -2; i < 2; i++)
+                        {
+                            int j = i * Projectile.direction;
+                            Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+                        }
+                    }
+                    
                 }
                 ProjectileCheck = 1;
             }
@@ -165,7 +194,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
 
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
-            if (npc.GetGlobalNPC<RuneWizard>().Attack == 1)
+            if (!Devi && npc.GetGlobalNPC<RuneWizard>().Attack == 1)
                 manualStop = false;
             if (manualStop)
             {

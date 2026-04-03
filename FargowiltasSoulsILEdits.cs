@@ -54,10 +54,6 @@ namespace FargowiltasSouls
         {
             return !projectile.FargoSouls().ArrowRain;
         }
-        public static bool NotSafeFromCactusDamage(Player player)
-        {
-            return player.whoAmI.IsWithinBounds(Main.maxPlayers) && !player.HasEffect<CactusPassiveEffect>();
-        }
         public static float DrillMountRangeMult(Player player)
         {
             float rangeMult = 1f;
@@ -240,23 +236,6 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Mul); // Multiply cursor range with yoyo range mod
             cursor.EmitDelegate(NormalizeMult); // Make sure this uses Ceiling
             cursor.Emit(OpCodes.Stloc_S, (byte)16); // Set cursor range to the value
-        }
-    }
-    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ModSystem
-    {
-        public override void OnModLoad() => IL_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL;
-        public static void Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdsfld<Main>("dontStarveWorld"))) // Go directly after the second Main.dontStarveWorld check
-            {
-                FargowiltasSouls.Instance.Logger.Warn("dontStarveWorld cactus damage immunity failure on MatchLdfld<Main>('dontStarveWorld')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_0); // Get Player instance
-            cursor.EmitDelegate(NotSafeFromCactusDamage); // Check if the player has Cactus Passive Effect
-            cursor.EmitAnd(); // Push the two bools together
         }
     }
     internal sealed class Player_Update_ILEdit : ModSystem

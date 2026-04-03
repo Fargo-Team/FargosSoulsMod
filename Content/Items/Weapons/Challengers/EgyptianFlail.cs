@@ -30,12 +30,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (Main.myPlayer == player.whoAmI) 
+            for (float i = -10f; i <= 10f; i += 10f)
             {
-                for (float i = -10f; i <= 10f; i += 10f)
-                {
-                    Projectile.NewProjectile(source, player.Center, velocity, ModContent.ProjectileType<EgyptianFlailProjectile>(), damage, knockback, player.whoAmI, i, modPlayer.EgyptianFlailCD);
-                }
+                Projectile.NewProjectile(source, player.Center, velocity, ModContent.ProjectileType<EgyptianFlailProjectile>(), damage, knockback, player.whoAmI, i, modPlayer.EgyptianFlailCD);
             }
             return false;
         }
@@ -43,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void HoldItem(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.EgyptianFlailCD <= 0 && player.HandPosition != null)
+            if (Main.myPlayer == player.whoAmI && modPlayer.EgyptianFlailCD <= 0 && player.HandPosition != null)
             {
                 Dust d = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Shadowflame, Scale: 1.5f);
                 d.velocity *= 0f;

@@ -77,7 +77,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         public override bool ShouldUpdatePosition() => false;
         public override bool PreDraw(ref Color lightColor)
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             Color color = Color.Yellow;
 
             Vector2 pos = Projectile.Center;

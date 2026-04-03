@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Items.Summons
             ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
             Item.ResearchUnlockCount = 3;
         }
-        public override int NumFrames => 6;
         public override void SetDefaults()
         {
             Item.width = 52;

@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 this.Append(prevButton);
 
                 var text = new UIText(prevEntry.GetEntryNameText());
-                text.Left.Set(42, 0);
+                text.Left.Set(36, 0);
                 text.Top.Set(6, 0);
                 text.Width.Set(parentWidth, 0);
                 text.Height.Set(30, 0);
@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 var nextButton = new ArrowIcon(index + 1, true, wait);
                 nextButton.Width.Set(40, 0);
                 nextButton.Height.Set(40, 0);
-                nextButton.Left.Set(parentWidth - 42 - 12, 0);
+                nextButton.Left.Set(parentWidth - 40, 0);
                 nextButton.Top.Set(0, 0);
                 nextButton.ChangePage = OnClick;
                 this.Append(nextButton);
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 var text2 = new UIText(nextEntry.GetEntryNameText());
                 text2.Left.Set(42, 0);
                 text2.Top.Set(6, 0);
-                text2.Width.Set(parentWidth - 42 - 18 - 42, 0);
+                text2.Width.Set(parentWidth - 42 - 36, 0);
                 text2.Height.Set(30, 0);
                 text2.TextOriginX = 1.0f;
                 text2.VAlign = 0.5f;

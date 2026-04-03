@@ -95,6 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 }
 
                 Projectile.scale /= 2;
+                Projectile.netUpdate = true;
             }
         }
 

@@ -11,9 +11,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
     public class AdvisorBackPanel : UIPanel
     {
-        private static readonly Asset<Texture2D> ringsTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI","AdvisorBackRings"));
-        private static readonly Asset<Texture2D> borderTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorBackBorder"));
-        private static readonly Asset<Texture2D> backgroundTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorBackBackground"));
+        private static readonly Asset<Texture2D> ringsTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor","AdvisorBackRings"));
+        private static readonly Asset<Texture2D> borderTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorBackBorder"));
+        private static readonly Asset<Texture2D> backgroundTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorBackBackground"));
 
         int _cornerSize;
         int _barSize;
@@ -44,11 +44,11 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             Vector2 ringPos = GetDimensions().Position().Floor() - new Vector2(0, ringsTexture.Size().Y - 2);
             spriteBatch.Draw(ringsTexture.Value, ringPos, ringsTexture.Frame(3), Color.White);
 
-            int count = 12;
+            int count = 13;
             for (int i = 0; i < count; i++)
             {
                 Rectangle middleFrame = ringsTexture.Frame(3, frameX: 1);
-                spriteBatch.Draw(ringsTexture.Value, ringPos + new Vector2((i+1) * middleFrame.Size().X - i, 0).Floor(), middleFrame, Color.White);
+                spriteBatch.Draw(ringsTexture.Value, ringPos + new Vector2((i+1) * middleFrame.Size().X - i, 0), middleFrame, Color.White);
             }
 
             spriteBatch.Draw(ringsTexture.Value, ringPos + new Vector2((count + 1) * ringsTexture.Frame(3).Size().X - count, 0), ringsTexture.Frame(3, frameX: 2), Color.White);

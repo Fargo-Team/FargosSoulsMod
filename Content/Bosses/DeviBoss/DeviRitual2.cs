@@ -1,7 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.GameContent;
+using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
@@ -96,6 +100,56 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 drawOffset = drawOffset.RotatedBy(rotation);
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, rotation + Projectile.ai[0] + (float)Math.PI / 2, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
+
+            Color color = Color.White;
+
+            float offset = 300;
+            float topPos = Main.screenPosition.Y - offset;
+            int minRadius = 1100;
+            
+            float radius = Projectile.Center.Y - topPos;
+            if (radius < 0)
+                return false;
+            if (radius < minRadius)
+            {
+                radius = minRadius;
+                topPos = Projectile.Center.Y - radius;
+            }
+            topPos += offset;
+            Vector2 pos = new(Projectile.Center.X, topPos);
+            //float timeLerp = LumUtils.Saturate(MathF.Pow(LumUtils.InverseLerp(MaxTime / 2, MaxTime, Projectile.timeLeft), 2));
+            float arcAngle = Vector2.UnitY.ToRotation();
+            float arcWidth = MathF.PI * 0.04f;
+
+            var blackTile = TextureAssets.MagicPixel;
+            var noise = FargoAssets.Techno1Noise;
+            if (!blackTile.IsLoaded || !noise.IsLoaded)
+            {
+                return false;
+            }
+            float maxOpacity = 0.5f;
+            
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.DeviMedusaTelegraph");
+            shader.TrySetParameter("colorMult", 7.35f);
+            shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+            shader.TrySetParameter("radius", radius);
+            shader.TrySetParameter("arcAngle", arcAngle.ToRotationVector2());
+            shader.TrySetParameter("arcWidth", arcWidth);
+            shader.TrySetParameter("anchorPoint", pos);
+            shader.TrySetParameter("screenPosition", Main.screenPosition);
+            shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            shader.TrySetParameter("maxOpacity", maxOpacity);
+            shader.TrySetParameter("color", color.ToVector4());
+
+            Main.spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
             return false;
         }
 

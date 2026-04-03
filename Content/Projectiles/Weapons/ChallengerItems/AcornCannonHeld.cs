@@ -37,21 +37,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         ref float Timer => ref Projectile.ai[0];
         ref float Count => ref Projectile.ai[1];
-        ref float CanShoot => ref Projectile.ai[2];
+        ref float RotationTimer => ref Projectile.ai[2];
         public bool Released;
         public bool ChargeVisual;
-        public float RotationTimer;
+        public bool CanShoot;
+        public Vector2 mousePos;
         public override void SendExtraAI(BinaryWriter writer)
         {
             writer.Write(Released);
             writer.Write(ChargeVisual);
-            writer.Write(RotationTimer);
+            writer.Write(CanShoot);
+            writer.WriteVector2(mousePos);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             Released = reader.ReadBoolean();
             ChargeVisual = reader.ReadBoolean();
-            RotationTimer = reader.Read();
+            CanShoot = reader.ReadBoolean();
+            mousePos = reader.ReadVector2();
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -69,16 +72,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 pcenter = player.RotatedRelativePoint(player.MountedCenter, true);
             bool endlag = false;
 
-            if (Main.myPlayer == Projectile.owner)
-            {
-                Projectile.direction = player.HorizontalDirectionTo(Main.MouseWorld).NonZeroSign();
-                player.ChangeDir(Projectile.direction);
-                Projectile.velocity = pcenter.DirectionTo(Main.MouseWorld);
-                Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
-                Vector2 position = Projectile.Center + new Vector2(16, 10 * player.direction).RotatedBy(Projectile.rotation);
-                Projectile.velocity = position.DirectionTo(Main.MouseWorld);
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
-            }
+            if (player.whoAmI == Main.myPlayer)
+                mousePos = Main.MouseWorld;
+
+            Projectile.direction = player.HorizontalDirectionTo(mousePos).NonZeroSign();
+            player.ChangeDir(Projectile.direction);
+            Projectile.velocity = pcenter.DirectionTo(mousePos);
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
+            Vector2 position = Projectile.Center + new Vector2(16, 10 * player.direction).RotatedBy(Projectile.rotation);
+            Projectile.velocity = position.DirectionTo(mousePos);
+            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
 
             if (!player.CannotUseItems())
             {
@@ -90,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         if (AcornCannon.Charge <= 0 && player.whoAmI == Main.myPlayer)
                         {
                             AcornCannon.LoadChunk(player, Projectile);
-                            if (CanShoot != -1)
+                            if (CanShoot)
                                 Shoot(false, player);
                         }
                         else Shoot(false, player);
@@ -119,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                             if (AcornCannon.Charge < 5 && player.whoAmI == Main.myPlayer)
                             {
                                 AcornCannon.LoadChunk(player, Projectile);
-                                if (CanShoot != -1)
+                                if (CanShoot)
                                     Shoot(true, player);
                             }
                             else Shoot(true, player);
@@ -145,18 +148,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 position = Projectile.Center + new Vector2(16, 10 * player.direction).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
             if (log)
             {
-                AcornCannon.Charge -= 5;
-                if (FargoSoulsUtil.HostCheck)
+                if (player.whoAmI == Main.myPlayer)
+                    AcornCannon.Charge -= 5;
+                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), position, velocity * 1.5f, ModContent.ProjectileType<AcornLog>(), Projectile.damage * 2, Projectile.knockBack * 3, Projectile.owner);
+                for (int i = 0; i < 10; i++)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, velocity * 1.5f, ModContent.ProjectileType<AcornLog>(), Projectile.damage * 2, Projectile.knockBack * 3, Projectile.owner);
-                    for (int i = 0; i < 10; i++)
+                    Dust d = Dust.NewDustPerfect(position + player.velocity, Main.rand.NextBool() ? DustID.WoodFurniture : DustID.Grass, (velocity / Main.rand.NextFloat(10, 20)).RotatedByRandom(MathHelper.Pi / 10) + player.velocity);
+                    if (!Main.rand.NextBool(3))
                     {
-                        Dust d = Dust.NewDustPerfect(position + player.velocity, Main.rand.NextBool() ? DustID.WoodFurniture : DustID.Grass, (velocity / Main.rand.NextFloat(10, 20)).RotatedByRandom(MathHelper.Pi / 10) + player.velocity);
-                        if (!Main.rand.NextBool(3))
-                        {
-                            d.noGravity = true;
-                            d.scale = 1.5f;
-                        }
+                        d.noGravity = true;
+                        d.scale = 1.5f;
                     }
                 }
                 if (!Main.dedServ)
@@ -165,27 +166,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             else
             {
-                AcornCannon.Charge--;
-                if (FargoSoulsUtil.HostCheck)
+                if (player.whoAmI == Main.myPlayer)
+                    AcornCannon.Charge--;
+
+                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<MiniAcorn>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                for (int i = 0; i < 3; i++)
                 {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, velocity, ModContent.ProjectileType<MiniAcorn>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                    for (int i = 0; i < 3; i++)
+                    Dust d = Dust.NewDustPerfect(position + player.velocity, DustID.WoodFurniture, (velocity / Main.rand.NextFloat(10, 20)).RotatedByRandom(MathHelper.Pi / 10) + player.velocity, Scale: 0.6f);
+                    if (!Main.rand.NextBool(3))
                     {
-                        Dust d = Dust.NewDustPerfect(position + player.velocity, DustID.WoodFurniture, (velocity/Main.rand.NextFloat(10, 20)).RotatedByRandom(MathHelper.Pi / 10) + player.velocity, Scale: 0.6f);
-                        if (!Main.rand.NextBool(3))
-                        {
-                            d.noGravity = true;
-                            d.scale = 1;
-                        }
+                        d.noGravity = true;
+                        d.scale = 1;
                     }
                 }
+
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannon with { Volume = 0.6f }, Projectile.Center);
                 RotationTimer = 5;
             }
 
             //reset itemanimaitionmax to help account for dynamic changes in attack speed
-            player.ApplyItemAnimation(player.HeldItem); 
+            player.ApplyItemAnimation(player.HeldItem);
+            Projectile.netUpdate = true;
         }
 
         public override bool PreDraw(ref Color lightColor)

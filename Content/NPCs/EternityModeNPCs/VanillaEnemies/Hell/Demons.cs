@@ -248,7 +248,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         int endTime = 10;
                         if (timer < windupTime) // windup
                         {
-                            Main.NewText(timer);
                             if (timer == 2 && FargoSoulsUtil.HostCheck)
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
                                     FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);

@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 }
             }
             else if (gun != null)
-                gun.ai[2] = -1; //tells it no ammo exists
+                gun.As<AcornCannonHeld>().CanShoot = false; //tells it no ammo exists
         }
         public override void RightClick(Player player) => LoadChunk(player);
         public override bool CanUseItem(Player player) => (Charge > 0 || player.FindAmmo([ItemID.Acorn]).type > ItemID.None) && base.CanUseItem(player);

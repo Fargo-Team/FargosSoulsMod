@@ -1,4 +1,4 @@
-ClientConfig: {
+﻿ClientConfig: {
 	DisplayName: Конфигурация: сторона клиента
 
 	Headers: {
@@ -77,8 +77,8 @@ ClientConfig: {
 	}
 
 	CooldownPercentage: {
-		// Label: Cooldown Percentage
-		// Tooltip: When enabled, a percentage indicator is shown on the Cooldown Bars
+		Label: Процент перезарядки
+		Tooltip: Если включена, на шкале перезарядки также будет показываться процент
 	}
 }
 

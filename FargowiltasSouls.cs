@@ -693,7 +693,8 @@ namespace FargowiltasSouls
             WakeUpMutant,
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
-            GoblinDodgeRoll
+            GoblinDodgeRoll,
+            SyncLocalMousePosition
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1053,6 +1054,14 @@ namespace FargowiltasSouls
                             npc.netUpdate = true;
                         }
                         break;
+
+                    case PacketID.SyncLocalMousePosition:
+                        {
+                            Player player = Main.player[reader.ReadByte()];
+                            player.FargoSouls().LocalMousePosition = reader.ReadVector2();
+                        }
+                        break;
+
                     default:
                         break;
                 }

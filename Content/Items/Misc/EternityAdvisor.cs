@@ -29,9 +29,8 @@ namespace FargowiltasSouls.Content.Items.Misc
 
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
 
         public override void SetDefaults()

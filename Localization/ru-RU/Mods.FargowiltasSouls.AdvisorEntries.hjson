@@ -1,4 +1,4 @@
-TrojanEntry: {
+﻿TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
 	// DeviTip: ""
 	// SummonMethod: ""
@@ -7,13 +7,13 @@ TrojanEntry: {
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:560]
+	SummonMethod: Используйте [i:560]
 }
 
 EyeOfCthulhuEntry: {
 	// EntryName: "{$NPCName.EyeofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:43]
+	SummonMethod: Используйте [i:43]
 }
 
 CursedCoffinEntry: {
@@ -25,25 +25,25 @@ CursedCoffinEntry: {
 BrainOfCthulhuEntry: {
 	// EntryName: "{$NPCName.BrainofCthulhu}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying 3 Crimson Hearts in the Crimson, or spawn by using [i:1331]
+	SummonMethod: Сломайте 3 багряных сердец в багрянце или используйте [i:1331]
 }
 
 EaterOfWorldsEntry: {
 	// EntryName: "{$NPCName.EaterofWorldsHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying 3 Shadow Orbs in the Corruption, or spawn by using [i:70]
+	SummonMethod: Сломайте 3 теневых сфер в порче или используйте [i:70]
 }
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
+	SummonMethod: Сломайте личинку в подземных джунглях или используйте [i:1133]
 }
 
 DeerclopsEntry: {
 	// EntryName: "{$NPCName.Deerclops}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:5120]
+	SummonMethod: Используйте [i:5120]
 }
 
 DevianttEntry: {
@@ -55,19 +55,19 @@ DevianttEntry: {
 SkeletronEntry: {
 	// EntryName: "{$NPCName.SkeletronHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by invoking the Clothier's curse
+	SummonMethod: Пробудите проклятие портного
 }
 
 WallOfFleshEntry: {
 	// EntryName: "{$NPCName.WallofFlesh}"
 	// DeviTip: ""
-	// SummonMethod: Spawns after throwing [i:267] into lava in the Underworld
+	SummonMethod: Бросьте [i:267] в лаву в преисподней
 }
 
 QueenSlimeEntry: {
 	// EntryName: "{$NPCName.QueenSlimeBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:4988]
+	SummonMethod: Используйте [i:4988]
 }
 
 BanishedBaronEntry: {
@@ -79,19 +79,19 @@ BanishedBaronEntry: {
 DestroyerEntry: {
 	// EntryName: "{$NPCName.TheDestroyer}"
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:556]
+	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:556]
 }
 
 SkeletronPrimeEntry: {
 	// EntryName: "{$NPCName.SkeletronPrime}"
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:557]
+	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:557]
 }
 
 TwinsEntry: {
 	EntryName: Близнецы
 	// DeviTip: ""
-	// SummonMethod: Spawns rarely at night after breaking an altar, or spawn by using [i:544]
+	SummonMethod: Редко приходит ночью после разрушения алтаря, либо используйте [i:544]
 }
 
 LifelightEntry: {
@@ -103,43 +103,43 @@ LifelightEntry: {
 PlanteraEntry: {
 	// EntryName: "{$NPCName.Plantera}"
 	// DeviTip: ""
-	// SummonMethod: Break a Plantera Bulb in the underground Jungle
+	SummonMethod: Сломайте бутон Плантеры в подземных джунглях
 }
 
 GolemEntry: {
 	// EntryName: "{$NPCName.Golem}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by using [i:1293] at a Lihzahrd Altar
+	SummonMethod: Используйте [i:1293] на алтаре ящщеров
 }
 
 BetsyEntry: {
 	// EntryName: "{$NPCName.DD2Betsy}"
 	// DeviTip: ""
-	// SummonMethod: Spawns on the final wave of the Old One's Army after defeating Golem. Start the event by placing [i:3828] into [i:3816]
+	SummonMethod: Появляется на последней волне Армии древнего после победы над Големом. Начните нашествие, поместив [i:3828] на [i:3816]
 }
 
 DukeFishronEntry: {
 	// EntryName: "{$NPCName.DukeFishron}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by fishing at the Ocean with [i:2673]
+	SummonMethod: Порыбачьте, используя [i:2673] как приманку
 }
 
 EmpressOfLightEntry: {
 	// EntryName: "{$NPCName.HallowBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by killing a [i:4961]
+	SummonMethod: Убейте [i:4961] в освящении
 }
 
 LunaticCultistEntry: {
 	// EntryName: "{$NPCName.CultistBoss}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by killing the 4 cultists at the Dungeon
+	SummonMethod: Убейте 4 культистов у темницы
 }
 
 MoonLordEntry: {
 	// EntryName: "{$NPCName.MoonLordHead}"
 	// DeviTip: ""
-	// SummonMethod: Spawn by defeating all 4 Celestial Pillars, or by using [i:3601]
+	SummonMethod: Одолейте все 4 небесные башни или используйте[i:3601]
 }
 
 MutantEntry: {

@@ -142,6 +142,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool BossAliveLastFrame = false;
 
+        /// <summary>
+        /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example.
+        /// </summary>
+        public Vector2 LocalMousePosition;
+        public int MouseSyncTimer;
+
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
         {
@@ -582,6 +588,15 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 The22Incident = 0;
 
+            if (Main.myPlayer == Player.whoAmI)
+            {
+                LocalMousePosition = Main.MouseWorld;
+
+                if (++MouseSyncTimer >= 20)
+                {
+                    SyncLocalMousePosition();
+                }
+            }
         }
         public override void OnRespawn()
         {
@@ -1731,6 +1746,22 @@ namespace FargowiltasSouls.Core.ModPlayers
                 SkillsToSync.Add(index, ActiveSkills[index]);
         }
 
+        /// <summary>
+        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer.
+        /// </summary>
+        public void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient && !Main.gameMenu)
+            {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
+                packet.Write((byte)Player.whoAmI);
+                packet.WriteVector2(Player.FargoSouls().LocalMousePosition);
+                Player.FargoSouls().MouseSyncTimer = 0;
+                packet.Send(toWho, fromWho);
+            }
+        }
+
         public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
         {
             ModPacket defaultPacket = Mod.GetPacket();
@@ -1769,6 +1800,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             SkillsToSync.Clear();
+
+            SyncLocalMousePosition(toWho, fromWho);
         }
         public override void SendClientChanges(ModPlayer clientPlayer)
         {

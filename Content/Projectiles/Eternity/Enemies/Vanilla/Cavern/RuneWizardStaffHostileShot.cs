@@ -24,14 +24,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             ProjectileID.Sets.TrailCacheLength[Type] = 11;
             Projectile.width = 30;
             Projectile.height = 30;
-            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.hostile = true;
             Projectile.friendly = false;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 300;
             Projectile.tileCollide = false;
-            AIType = ProjectileID.Bullet;
-
         }
         public ref float BaseVelocity => ref Projectile.ai[2];
         public override void AI()
@@ -52,9 +49,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             Lighting.AddLight(Projectile.Center, TorchID.Orange);
-            Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
-            if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
-            else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
+            if (Projectile.localAI[0] == 0)
+            {
+                Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;
+                Projectile.localAI[2] = Main.rand.Next(6);
+                Projectile.rotation = Main.rand.NextFloat(MathF.Tau);
+            }
+            Projectile.rotation += Projectile.localAI[0] * MathF.Tau / 70f;
 
             var maxSpeed = BaseVelocity;
             if (Projectile.velocity.LengthSquared() < maxSpeed * maxSpeed)
@@ -100,7 +101,28 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            //FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Texture2D runes = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Misc/RuneWizardRunes").Value;
+            int runeSprites = 6;
+            int frameWidth = runes.Width / runeSprites;
+            int rune = (int)Projectile.localAI[2];
+
+            Rectangle frame = new(frameWidth * rune, 0, frameWidth, runes.Height);
+            Vector2 origin = frame.Size() / 2;
+            float rotation = Projectile.rotation;
+
+            Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                Color glowColor = Color.White;
+                float opacity = 1f;
+                glowColor *= opacity;
+                float scale = Projectile.scale;
+                Main.EntitySpriteDraw(runes, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), rotation, origin, Projectile.scale, SpriteEffects.None, 0);
+            }
+            Main.spriteBatch.ResetToDefault();
+            Main.EntitySpriteDraw(runes, drawPos, frame, Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
         public float WidthFunction(float completionRatio)

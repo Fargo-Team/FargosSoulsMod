@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
-        private int StretchTimer;
+        private float StretchTimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
@@ -166,7 +166,27 @@ namespace FargowiltasSouls.Content.Tiles
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
         }
-        
+
+        // private bool stop = false;
+
+       /* public override void AnimateTile(ref int frame, ref int frameCounter)
+        {
+            if (StretchTimer < 2 && stop == false)
+            {
+                StretchTimer += 0.1f;
+
+            }
+            if (StretchTimer >= 2)
+            {
+                stop = true;
+            }
+            if (StretchTimer > 1 && stop)
+            {
+                StretchTimer -= 0.1f;
+            }
+        }
+       */
+
         public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
@@ -180,14 +200,18 @@ namespace FargowiltasSouls.Content.Tiles
                 return false;
             }
 
+            //float stretch = StretchTimer;
+
+           // Vector2 scaleY = new Vector2(1f, stretch);
+            //Vector2 scaleX = new Vector2(stretch, 1f);
             var offsetY = 0;
 
             switch (DividedY)
             {
-                case 0:
-                    if (WorldGen.SolidTile(TileModuloX(i, j), TileModuloY(i, j) + 3))
+                case 0: //bottom
+                    if (WorldGen.SolidTile(TileModuloX(i,j), TileModuloY(i, j) + 3))
                     {
-                        offsetY = 2;
+                        offsetY += 2;
                     }
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
@@ -195,19 +219,19 @@ namespace FargowiltasSouls.Content.Tiles
                         new Rectangle(tileFrameX, tileFrameY, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
                     break;
-                case 1:
+                case 1: // top
                     if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
                     {
-                        offsetY = -10;
+                        offsetY -= 10;
                     }
                     else if (WorldGen.SolidTile(i, TileModuloY(i, j) - 1))
                     {
-                        offsetY = -2;
+                        offsetY -= 2;
                     }
                     Tile Tileplanter = Main.tile[TileModuloX(i, j), TileModuloY(i, j) - 1];
                     if (Tileplanter.TileType == TileID.PlanterBox)
                     {
-                        offsetY = -2;
+                        offsetY -= 2;
                     }
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
@@ -215,10 +239,10 @@ namespace FargowiltasSouls.Content.Tiles
                         new Rectangle(tileFrameX, tileFrameY, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
                     break;
-                case 2:
+                case 2: //left
                     if (WorldGen.SolidTile(TileModuloX(i, j) - 1, TileModuloY(i, j)))
                     {
-                        offsetY = -2;
+                        offsetY -= 2;
                     }
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
@@ -226,10 +250,10 @@ namespace FargowiltasSouls.Content.Tiles
                         new Rectangle(tileFrameX, tileFrameY, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
                     break;
-                case 3:
+                case 3: // right
                     if (WorldGen.SolidTile(TileModuloX(i, j) + 3, TileModuloY(i, j)))
                     {
-                        offsetY = 2;
+                        offsetY += 2;
                     }
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
@@ -237,9 +261,7 @@ namespace FargowiltasSouls.Content.Tiles
                         new Rectangle(tileFrameX, tileFrameY, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
                     break;
-
             }
-
             return false;
         }
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
@@ -251,7 +273,7 @@ namespace FargowiltasSouls.Content.Tiles
             /* each tile is 54, we know which orientation is which depending on if when you divide it, 
             it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
-       
+
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
@@ -357,6 +379,8 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    //StretchTimer = 0.5f;
+                   // stop = false;
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
                         for (int t = 0; t < 4; t++)
@@ -385,6 +409,8 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    //StretchTimer = 0.5f;
+                    //stop = false;
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

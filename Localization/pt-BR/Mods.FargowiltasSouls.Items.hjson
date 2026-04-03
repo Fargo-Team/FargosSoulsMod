@@ -160,7 +160,8 @@ CrimsonEnchant: {
 	// DisplayName: Crimson Enchantment
 	/* Tooltip:
 		'''
-		While you don't have Potion Sickness, +25% movement speed and your attacks steal a small amount of life from enemies
+		Your attacks steal a small amount of life while you don't have Potion Sickness
+		25% increased movement speed while you don't have Potion Sickness
 		'The blood of your enemy is your rebirth'
 		''' */
 	// WizardEffect: Increased movement speed and lifesteal
@@ -1217,7 +1218,7 @@ RottingHeart: {
 		'''
 		Grants immunity to Rotting
 		Increased movement speed and turnaround traction
-		Mini eaters emerge from nearby terrain while attacking, seeking out nearby enemies and inflicting Rotting
+		Tiny eaters emerge from nearby terrain while attacking which inflict Rotting
 		'Flies refuse to approach it'
 		''' */
 }

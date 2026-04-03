@@ -1,4 +1,4 @@
-﻿ClientConfig: {
+ClientConfig: {
 	DisplayName: Конфигурация: сторона клиента
 
 	Headers: {
@@ -74,6 +74,11 @@
 	MusicModNotification: {
 		Label: Сообщение о музыкальном моде
 		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о модификации с музыкой для Fargo's Souls
+	}
+
+	CooldownPercentage: {
+		// Label: Cooldown Percentage
+		// Tooltip: ""
 	}
 }
 

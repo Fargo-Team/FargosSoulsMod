@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             UITextScroll info = new UITextScroll(FontAssets.MouseText.Value, displayText.Value);
             info.Top.Set(32, 0);
             info.Height.Set(-32, 1f);
-            info.Width.Set(-4, 1f);
+            info.Width.Set(0, 1f);
 
             if (entry.IsUnlocked())
             {

@@ -75,6 +75,11 @@ ClientConfig: {
 		// Label: Music Mod Notification
 		// Tooltip: When enabled, a chat notification for the music mod is sent on entering the world
 	}
+
+	CooldownPercentage: {
+		// Label: Cooldown Percentage
+		// Tooltip: When enabled, a percentage indicator is shown on the Cooldown Bars
+	}
 }
 
 SoulConfig: {

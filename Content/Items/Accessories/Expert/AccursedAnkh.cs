@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 10;
         public override void SetDefaults()
         {
             Item.width = 20;

@@ -18,9 +18,9 @@ namespace FargowiltasSouls.Content.UI.Elements
         public static List<UICooldownBar> uiCooldownBars = [];
         public static CooldownBarManager Instance;
         //public static List<UICooldownBar> CooldownBars;
-        public const int BarWidth = 100;
-        public const int BarHeight = 20;
-        public const int SpaceBetweenBars = 20;
+        public const int BarWidth = 130;
+        public const int BarHeight = 58;
+        public const int SpaceBetweenBars = 50;
         public override void OnLoad()
         {
             FargoUIManager.Open<CooldownBarManager>();

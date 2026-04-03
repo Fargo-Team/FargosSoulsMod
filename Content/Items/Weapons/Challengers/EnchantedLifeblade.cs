@@ -13,7 +13,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
 
-        public override int NumFrames => 5;
         public override void SetStaticDefaults()
         {            
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 5));

@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -51,6 +52,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             OverrideSamplerState = SamplerState.PointWrap;
             SetPadding(8);
+            GenerateGems();
 
             text = new UIText(this.tipText.Substring(0, 1))
             {
@@ -61,6 +63,19 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 TextOriginX = 0.0f
             };
             Append(text);
+        }
+
+        private void GenerateGems()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                AdvisorGem gem = new AdvisorGem(i);
+                Width.Set(20, 0f);
+                Height.Set(20, 0f);
+                gem.Top = i >= 2 ? new StyleDimension(-6, 0) : new StyleDimension(6, 1);
+                gem.Left = i == 1 || i == 2 ? new StyleDimension(6, 1) : new StyleDimension(-6, 0);
+                Append(gem);
+            }
         }
 
         public override void Update(GameTime gameTime)
@@ -81,12 +96,20 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             base.Update(gameTime);
         }
 
-        private static Asset<Texture2D> PanelTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorTipsPanel"));
+        private static Asset<Texture2D> PanelTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorTipsPanel"));
         private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
+
+        }
+
+        protected override void DrawChildren(SpriteBatch spriteBatch)
+        {
+
             Rectangle panelFrame = PanelTexture.Frame();
             spriteBatch.Draw(PanelTexture.Value, GetDimensions().Position(), panelFrame, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
+            base.DrawChildren(spriteBatch);
 
             float rot = 0f;
             Rectangle frame = DeviHead.Frame();
@@ -97,7 +120,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (pokeTimer >= 110)
                 scale *= MathHelper.Lerp(0.75f, 1f, (120f - pokeTimer) / 10f);
             spriteBatch.Draw(DeviHead.Value, pos, frame, Color.White, rot, frame.Size() / 2, scale, SpriteEffects.FlipHorizontally, 0f);
-
         }
 
         public override void LeftClick(UIMouseEvent evt)
@@ -131,6 +153,41 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 text.SetText(tipText.Substring(0, 1));
                 return;
             }
+        }
+
+        private class AdvisorGem : UIElement
+        {
+            private static Asset<Texture2D> gemTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorGems"));
+
+            int type;
+            int pos;
+            internal AdvisorGem(int pos)
+            {
+                this.pos = pos;
+                this.type = Main.rand.Next(0, 3);
+                OverrideSamplerState = SamplerState.PointWrap;
+            }
+
+            protected override void DrawSelf(SpriteBatch spriteBatch)
+            {
+                Rectangle frame = gemTexture.Frame(1, 3, 0, type);
+                float rot = type == 2 ? -(pos + 2) * MathHelper.PiOver2 : 0f;
+                spriteBatch.Draw(gemTexture.Value, GetDimensions().Center().Floor(), frame, Color.White, rot, frame.Size() / 2f, 1f, SpriteEffects.None, 0f);
+
+                if (ContainsPoint(Main.MouseScreen))
+                {
+                    Main.NewText(pos);
+                }
+            }
+            public override void LeftClick(UIMouseEvent evt)
+            {
+                base.LeftClick(evt);
+
+                Main.NewText("ech");
+
+                SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact);
+            }
+
         }
     }
 }

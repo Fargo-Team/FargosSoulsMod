@@ -1,30 +1,37 @@
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Eternal;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.UI.EModeAdvisor;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using FargowiltasSouls.Assets.Textures;
-using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.UI.EModeAdvisor;
 
 namespace FargowiltasSouls.Content.Items.Misc
 {
     public class EternityAdvisor : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
+
+        public override void SetStaticDefaults()
+        {
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
+        }
 
         public override void SetDefaults()
         {

@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items
         /// <summary>
         /// The amount of frames in the item's animation. <br />
         /// </summary>
-        public virtual int NumFrames => 1;
+        public int FrameCount => Main.itemAnimations[Item.type].FrameCount;
 
         /// <summary>
         /// Whether this item currently has togglable effects that are disabled. Used for tooltip. <br />
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Items
             if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
             {
                 Texture2D texture = asset.Value;
-                Rectangle frame = NumFrames > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
+                Rectangle frame = FrameCount > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
                 Vector2 origin = frame.Size() / 2f;
                 Vector2 DrawCenter = Item.Bottom - Main.screenPosition - new Vector2(0, origin.Y);
 
@@ -86,7 +86,6 @@ namespace FargowiltasSouls.Content.Items
             }
             SafePostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
         }
-
 
         public sealed override void ModifyTooltips(List<TooltipLine> tooltips)
         {

@@ -70,8 +70,9 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
+
             int lineCount = -1;
-            float maxWidth = GetInnerDimensions().Width - 4 * (PaddingLeft + PaddingRight);
+            float maxWidth = GetInnerDimensions().Width - 2 * (PaddingLeft + PaddingRight);
             Vector2 textPos = GetInnerDimensions().Position() + new Vector2(PaddingLeft, PaddingTop);
             float textHeight = FargoSoulsUtil.GetTextHeight(font, text, out lineCount, maxWidth);
             float aHeight = GetOuterDimensions().Height;

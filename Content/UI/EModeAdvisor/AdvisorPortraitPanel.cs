@@ -8,9 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.UI.Elements;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
@@ -30,7 +32,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             equalEntries = AdvisorEntryManager.GetEquivalentEntries(entry);
 
             Top.Set(14, 0);
-            Left.Set(300 + 6 + 120 + 6 + 6, 0);
+            Left.Set(14 + 300 + 26 + 120 + 6, 0);
             Width.Set(210, 0);
             Height.Set(170, 0);
             SetPadding(0);
@@ -38,11 +40,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            //base.DrawSelf(spriteBatch);
-
-            Asset<Texture2D> texture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI", "AdvisorPortrait"));
+            Asset<Texture2D> texture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitBase"));
             Rectangle frame = texture.Frame();
-            spriteBatch.Draw(texture.Value, GetInnerDimensions().Center(), frame, Color.White, 0f, frame.Size() / 2, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(texture.Value, GetInnerDimensions().Center(), frame, Color.White, 0f, frame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }
 
         public void CreatePortrait()
@@ -53,36 +53,38 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (bestiaryEntry != null)
             {
                 // have to manually calculate the size because this game SUCKS SO BAD DUDE
-                float width = 140f;
+                float width = 180f;
                 string _text = entry.GetEntryNameText();
                 float scale = ChatManager.GetStringSize(FontAssets.MouseText.Value, _text, Vector2.One).X;
                 scale = scale > width ? width / scale : 1f;
-                var title = new UIText(_text, scale)
+                var title = new UIText(_text, scale, false)
                 {
-                    Top = new StyleDimension(12, 0),
+                    Top = new StyleDimension(0, 0),
                     Width = new StyleDimension(210f, 0f),
                     HAlign = 0.5f,
                     TextOriginX = 0.5f,
                     TextOriginY = 0.5f
                 };
-                Append(title);
 
                 var picture = ProvideUIElement(new BestiaryUICollectionInfo() with { OwnerEntry = bestiaryEntry, UnlockState = BestiaryEntryUnlockState.CanShowPortraitOnly_1 });
+                picture.HAlign = 0.5f;
+                picture.Left.Set(0, 0f);
                 Append(picture);
+
+                Append(title);
 
                 // mutant medal
                 if (entry.IsDowned())
                 {
                     var medal = new MutantMedal();
-                    medal.Top.Set(134, 0f);
-                    medal.Left.Set(-46, 1f);
+                    medal.Top.Set(130, 0f);
                     Append(medal);
                 }
             }
         }
 
 
-
+        // EVIL ASS vanilla draw code like seriously who came up with this GRAHAHASJHSAIGFOGEJSNAJ
         private UIElement ProvideUIElement(BestiaryUICollectionInfo info)
         {
             UIElement uIElement = new UIElement
@@ -179,9 +181,10 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             if (entry.IsUnlocked() && equalEntries.Count > 0)
             {
-                Vector2 pos = GetOuterDimensions().Position() + new Vector2(GetOuterDimensions().Width * 0.5f, GetOuterDimensions().Height * 0.8f);
+                Vector2 pos = GetOuterDimensions().Position() + new Vector2(GetDimensions().Width * 0.5f, GetDimensions().Height * 0.17f).Floor();
 
                 Rectangle frame = swapIcon.Frame();
+
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, new RasterizerState { CullMode = CullMode.None, ScissorTestEnable = true }, null, Main.UIScaleMatrix);
                 spriteBatch.Draw(swapIcon.Value, pos, frame, Color.White, 0f, frame.Size() / 2, 1f, SpriteEffects.None, 0f);
@@ -209,12 +212,21 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 // texture size
                 Width = new StyleDimension(36, 0f);
                 Height = new StyleDimension(42, 0f);
+
+                HAlign = 0.5f;
             }
 
             public override void Update(GameTime gameTime)
             {
                 timer++;
                 base.Update(gameTime);
+            }
+
+            public override void MouseOver(UIMouseEvent evt)
+            {
+                SoundEngine.PlaySound(SoundID.MenuTick);
+
+                base.MouseOver(evt);
             }
 
             float scale = 1f;
@@ -236,7 +248,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 }
 
                 Color drawColor = Color.Lerp(Color.Black with { A = 0 }, Color.White, progress);
-                Vector2 pos = GetInnerDimensions().Center();
+                Vector2 pos = GetDimensions().Center().Floor();
                 Rectangle frame = medalTexture.Frame();
                 spriteBatch.Draw(medalTexture.Value, pos, frame, drawColor, 0f, frame.Size() / 2, scale, SpriteEffects.None, 0f);
             
@@ -294,12 +306,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 shader.TrySetParameter("opacity", opacity);
                 shader.TrySetParameter("color", color.ToVector4());
 
+                RasterizerState rasterizerState = spriteBatch.GraphicsDevice.RasterizerState;
                 Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, Main.UIScaleMatrix);
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, shader.WrappedEffect, Main.UIScaleMatrix);
                 Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
                 Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
                 Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
             }
         }
     }
@@ -318,7 +331,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             this.Entry = entry;
             Left.Set(0f, 0f);
             Height.Set(112f, 0f);
-            Width.Set(148f, 0f);
+            Width.Set(193f, 0f);
             HAlign = 0.5f;
             SetPadding(0f);
             UIElement uIElement = new UIElement
@@ -385,6 +398,15 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     photoIndex = 0;
                 photos[photoIndex].shouldDraw = true;
             }
+        }
+
+        protected override void DrawChildren(SpriteBatch spriteBatch)
+        {
+            base.DrawChildren(spriteBatch);
+
+            Asset<Texture2D> portraitFront = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorPortraitFront"));
+            Rectangle pFrame = portraitFront.Frame();
+            spriteBatch.Draw(portraitFront.Value, GetInnerDimensions().Center() + new Vector2(-2, 0), pFrame, Color.White * 0.85f, 0f, pFrame.Size() / 2f, 1f, SpriteEffects.None, 0f);
         }
     }
 

@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
 
         public override bool Eternity => true;
-        public override int NumFrames => 10;
 
         public override void SetStaticDefaults()
         {

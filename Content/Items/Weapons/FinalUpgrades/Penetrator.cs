@@ -19,7 +19,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
 
-        public override int NumFrames => 10;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 10));

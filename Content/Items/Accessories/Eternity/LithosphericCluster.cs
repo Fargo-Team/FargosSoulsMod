@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;
 
-        public override int NumFrames => 5;
 
         public override void SetStaticDefaults()
         {

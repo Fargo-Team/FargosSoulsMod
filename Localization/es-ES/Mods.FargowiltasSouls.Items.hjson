@@ -3943,7 +3943,11 @@ DragonSupportStaff: {
 
 TigerFood: {
 	// DisplayName: Tiger Food
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Summons two dogs
+		'Allo Ghambo'
+		''' */
 }
 
 TreeChainsaw: {

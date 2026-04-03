@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         private int delay = 0;
         private bool lastLMouse = false;
-        public override int NumFrames => 6;
         public override void SetStaticDefaults()
         {           
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));

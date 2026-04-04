@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
+using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -20,7 +21,8 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
-        private float StretchTimer;
+        private int turningOnAnimationType;
+        private int Bouncetimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
@@ -51,6 +53,7 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.newTile.StyleMultiplier = 1; 
             TileObjectData.newTile.RandomStyleRange = 3; 
             TileObjectData.newTile.StyleWrapLimit = 3;
+            TileObjectData.newTile.StyleLineSkip = 4;
 
             //bottom
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
@@ -87,6 +90,9 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.addAlternate(9);
 
             TileObjectData.addTile(Type);
+
+            AnimationFrameHeight = 54;
+            turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [0, 1, 2, 3]);
         }
 
         private static int TileModuloY (int inputx = 0, int inputy = 0)
@@ -166,45 +172,33 @@ namespace FargowiltasSouls.Content.Tiles
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
         }
-
-        // private bool stop = false;
-
-       /* public override void AnimateTile(ref int frame, ref int frameCounter)
+        public override void AnimateTile(ref int frame, ref int frameCounter)
         {
-            if (StretchTimer < 2 && stop == false)
+            if (Bouncetimer > 0)
             {
-                StretchTimer += 0.1f;
-
-            }
-            if (StretchTimer >= 2)
-            {
-                stop = true;
-            }
-            if (StretchTimer > 1 && stop)
-            {
-                StretchTimer -= 0.1f;
+                Bouncetimer--;
             }
         }
-       */
-
         public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
             short tileFrameX = tile.TileFrameX;
             short tileFrameY = tile.TileFrameY;
-            var DividedY = tileFrameY / FrameYSize;
+            var DividedY = tileFrameY / FrameYSize;// divide frameY by 54
+            /* each tile is 54, we know which orientation is which depending on if when you divide it, 
+            it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 
             if (!TileDrawing.IsVisible(tile))
             {
                 return false;
             }
-
-            //float stretch = StretchTimer;
-
-           // Vector2 scaleY = new Vector2(1f, stretch);
-            //Vector2 scaleX = new Vector2(stretch, 1f);
             var offsetY = 0;
+            int frameYOffset = (Main.tileFrame[Type]) * AnimationFrameHeight;
+            if (Animation.GetTemporaryFrame(TileModuloX(i,j), TileModuloY(i,j), out int frameData))
+            {
+                frameYOffset = frameData * AnimationFrameHeight;
+            }
 
             switch (DividedY)
             {
@@ -216,10 +210,17 @@ namespace FargowiltasSouls.Content.Tiles
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
                         new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
                     break;
-                case 1: // top
+                case 4:// top
                     if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
                     {
                         offsetY -= 10;
@@ -236,10 +237,17 @@ namespace FargowiltasSouls.Content.Tiles
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
                         new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
                     break;
-                case 2: //left
+                case 8: //left
                     if (WorldGen.SolidTile(TileModuloX(i, j) - 1, TileModuloY(i, j)))
                     {
                         offsetY -= 2;
@@ -247,10 +255,17 @@ namespace FargowiltasSouls.Content.Tiles
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
                         new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
                     break;
-                case 3: // right
+                case 12: // right
                     if (WorldGen.SolidTile(TileModuloX(i, j) + 3, TileModuloY(i, j)))
                     {
                         offsetY += 2;
@@ -258,88 +273,20 @@ namespace FargowiltasSouls.Content.Tiles
                     spriteBatch.Draw(
                         ModContent.Request<Texture2D>(Texture).Value,
                         new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
                         Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+
+                    spriteBatch.Draw(
+                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
+                        new Rectangle(tileFrameX, tileFrameY + frameYOffset, 16, 16),
+                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
                     break;
             }
             return false;
         }
-        public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
-        {
-            Tile tile = Main.tile[i, j];
-            short tileFrameX = tile.TileFrameX;
-            short tileFrameY = tile.TileFrameY;
-            var DividedY = tileFrameY / FrameYSize; // divide frameY by 54
-            /* each tile is 54, we know which orientation is which depending on if when you divide it, 
-            it lands on 0, 1, or 2, or 3, which is our 4 orientations. this is because it divides it and truncates it */
-            Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
-
-            if (!TileDrawing.IsVisible(tile))
-            {
-                return;
-            }
-
-            var offsetY = 0;
-
-            switch (DividedY)
-            {
-                case 0:
-                    if (WorldGen.SolidTile(TileModuloX(i, j), TileModuloY(i, j) + 3))
-                    {
-                        offsetY = 2;
-                    }
-                    spriteBatch.Draw(
-                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
-                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-                    break;
-                case 1:
-                    if (WorldGen.IsBelowANonHammeredPlatform(TileModuloX(i, j), TileModuloY(i, j)))
-                    {
-                        offsetY = -10;
-                    }
-                    else if (WorldGen.SolidTile(i, TileModuloY(i, j) - 1))
-                    {
-                        offsetY = -2;
-                    }
-                    Tile Tileplanter = Main.tile[TileModuloX(i, j), TileModuloY(i, j) - 1];
-                    if (Tileplanter.TileType == TileID.PlanterBox)
-                    {
-                        offsetY = -2;
-                    }
-                    spriteBatch.Draw(
-                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                        new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y + offsetY) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
-                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-                    break;
-                case 2:
-                    if (WorldGen.SolidTile(TileModuloX(i, j) - 1, TileModuloY(i, j)))
-                    {
-                        offsetY = -2;
-                    }
-                    spriteBatch.Draw(
-                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
-                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-                    break;
-                case 3:
-                    if (WorldGen.SolidTile(TileModuloX(i, j) + 3, TileModuloY(i, j)))
-                    {
-                        offsetY = 2;
-                    }
-                    spriteBatch.Draw(
-                        ModContent.Request<Texture2D>(Texture + "_Glow").Value,
-                        new Vector2(i * 16 - (int)Main.screenPosition.X + offsetY, j * 16 - (int)Main.screenPosition.Y) + zero,
-                        new Rectangle(tileFrameX, tileFrameY, 16, 16),
-                        Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-                    break;
-
-            }
-
-        }
+        
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
             if (entity is Projectile _)
@@ -358,9 +305,9 @@ namespace FargowiltasSouls.Content.Tiles
                 bool allowed = (tile.TileFrameY / FrameYSize) switch // 0 1 2 3 floor roof left right
                 {
                     0 => above,
-                    1 => below,
-                    2 => right,
-                    3 => left,
+                    4 => below,
+                    8 => right,
+                    12 => left,
                     _ => false // never happens
                 };
                 if (!allowed)
@@ -373,14 +320,15 @@ namespace FargowiltasSouls.Content.Tiles
                     mult *= npc.knockBackResist;
                 if (mult <= 0)
                     return false;
-                if (side && !top)
+                if (side && !top && Bouncetimer == 0)
                 {
                     entity.velocity.X *= -mult;
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    //StretchTimer = 0.5f;
-                   // stop = false;
+                    Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
+                    Bouncetimer += 10;
+
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
                         for (int t = 0; t < 4; t++)
@@ -397,7 +345,7 @@ namespace FargowiltasSouls.Content.Tiles
                     }
                     return true;
                 }
-                if (top && !side)
+                if (top && !side && Bouncetimer == 0)
                 {
                     if (entity is Player player)
                     {
@@ -409,8 +357,9 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    //StretchTimer = 0.5f;
-                    //stop = false;
+                    Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
+                    Bouncetimer += 10;
+
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

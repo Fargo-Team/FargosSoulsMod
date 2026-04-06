@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.GetCooldown<PearlwoodEffect>() <= 0 || critChance <= 0 || critChance >= 100)
                 return;
 
-            if (typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(modifiers) as bool? is not null)
+            if (FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool? is not null)
                 return;
 
             int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;

@@ -494,8 +494,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            modifiers.ModifyHurtInfo += TryParryAttack;
-
             if (Player.FargoSouls().ShellHide && !Player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
             {
                 modifiers.DisableSound();
@@ -531,6 +529,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override bool FreeDodge(Player.HurtInfo info)
         {
+            if (TryParryAttack(ref info))
+                return true;
             if (SupersonicDodge && !noDodge)
             {
                 if (Player.brainOfConfusionItem != null)

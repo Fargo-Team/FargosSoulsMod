@@ -641,7 +641,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }*/
 
             ReallyAwfulDebuffCooldown = 0;
-            ParryDebuffImmuneTime = 0;
             WingTimeModifier = 1f;
             FreeEaterSummon = true;
 
@@ -1606,7 +1605,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void HideDrawLayers(PlayerDrawSet drawInfo)
         {
-            if (BetsyDashing || ShellHide && Player.GetCooldown<TurtleEffect>() >= 70 || GoldShell || Player.GetCooldown<SpectreEffect>() > 0)
+            if (ImmuneToDamage || (ShellHide && Player.GetCooldown<TurtleEffect>() >= 70))
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
@@ -1635,7 +1634,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
                 
 
-            if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
+            /*if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
@@ -1644,7 +1643,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         //layer.Hide();
                     }
                 }
-            }
+            }*/
 
             //if (SquirrelMount)
             //{

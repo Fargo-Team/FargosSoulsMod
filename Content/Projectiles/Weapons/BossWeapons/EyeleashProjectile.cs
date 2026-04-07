@@ -105,13 +105,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnKill(int timeleft)
         {
-            for (int num468 = 0; num468 < 20; num468++)
+            for (int i = 0; i < 8; i++)
             {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
+                Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Alpha: 100);
                 Main.dust[num469].noGravity = true;
                 Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
+                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, -Projectile.velocity.X * 0.2f,
                     -Projectile.velocity.Y * 0.2f, 100);
                 Main.dust[num469].velocity *= 2f;
             }

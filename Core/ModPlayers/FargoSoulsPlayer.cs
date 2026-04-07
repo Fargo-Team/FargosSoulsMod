@@ -143,6 +143,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BossAliveLastFrame = false;
 
         /// <summary>
+        /// **Does not currently work** <br></br>
         /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example.
         /// </summary>
         public Vector2 LocalMousePosition;
@@ -1746,7 +1747,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         /// <summary>
-        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer.
+        /// **Does not currently work** <br></br>
+        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
         /// </summary>
         public void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
         {

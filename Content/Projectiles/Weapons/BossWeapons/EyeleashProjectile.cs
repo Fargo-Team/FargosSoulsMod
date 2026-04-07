@@ -107,12 +107,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             for (int i = 0; i < 8; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Alpha: 100);
-                Main.dust[num469].noGravity = true;
-                Main.dust[num469].velocity *= 2f;
-                num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[num469].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Alpha: 100, Scale: 1.5f);
+                d.velocity *= 2;
+                d.velocity -= Projectile.velocity / 3;
+                if (Main.rand.NextBool(3))
+                    d.scale *= 0.7f;
+                else d.noGravity = true;
             }
         }
 

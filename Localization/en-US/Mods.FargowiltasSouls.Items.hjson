@@ -1315,8 +1315,8 @@ GuttedHeart: {
 		'''
 }
 
-HeartoftheMasochist: {
-	DisplayName: Heart of the Master
+MarkoftheMaster: {
+	DisplayName: Mark of the Master
 	Tooltip:
 		'''
 		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)

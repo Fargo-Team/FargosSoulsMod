@@ -15,8 +15,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
+    [LegacyName("HeartoftheMasochist")]
     [AutoloadEquip(EquipType.Front, EquipType.Back)]
-    public class HeartoftheMasochist : SoulsItem
+    public class MarkoftheMaster : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
@@ -29,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 7));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 32));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;           
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;

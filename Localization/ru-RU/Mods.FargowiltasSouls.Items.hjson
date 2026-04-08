@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -1330,33 +1330,32 @@ GuttedHeart: {
 		'''
 }
 
-HeartoftheMasochist: {
-	DisplayName: Сердце Властителя
-	Tooltip:
+MarkoftheMaster: {
+	// DisplayName: Mark of the Master
+	/* Tooltip:
 		'''
-		Даёт иммунитет к различным дебаффам (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 4%
-		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт базовые баффы зелий (работает в инвентаре и слотах для украшений)
-		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
-		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
-		[i:FargowiltasSouls/ChaliceofTheMoon] Превращает все эффекты аксессуаров с миньонами в +4% к урону и пустые слоты миньонов в +2% к урону за каждый (можно переключить)
-		При выключенном эффекте призывает [i:FargowiltasSouls/SaucerControlConsole] дружественную мини-тарелку
-		«Тёплое, бьётся и не нуждается в теле»
+		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
+	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
+	/* RuminateTooltip:
 		'''
-	VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Даёт базовые баффы зелий"
-	RuminateTooltip:
-		'''
-		Даёт иммунитет к дебаффам [i:FargowiltasSouls/IceQueensShield] «Заморозка», [i:FargowiltasSouls/SaucerControlConsole] «Искажение», «Нестабильность»,
-		[i:FargowiltasSouls/BetsysHeart] «В слюнях», «Усохшее оружие», «Усохшая броня», [i:FargowiltasSouls/MutantAntibodies] «Океаническое терзание», дебаффам воды,
-		[i:FargowiltasSouls/PrecisionSeal] «Поражение» и [i:FargowiltasSouls/ChaliceofTheMoon] «Проклятие луны»
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 4%
-		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт базовые баффы зелий (работает в инвентаре и слотах для украшений)
-		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
-		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
-		[i:FargowiltasSouls/ChaliceofTheMoon] Превращает все эффекты аксессуаров с миньонами в +4% к урону и пустые слоты миньонов в +2% к урону за каждый (можно переключить)
-		При выключенном эффекте призывает [i:FargowiltasSouls/SaucerControlConsole] дружественную мини-тарелку
-		«Тёплое, бьётся и не нуждается в теле»
-		'''
+		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
+		[i:FargowiltasSouls/MutantAntibodies] Oceanic Maul, water debuffs, [i:FargowiltasSouls/PrecisionSeal] Smite, and [i:FargowiltasSouls/ChaliceofTheMoon] Curse of the Moon
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
 }
 
 IceQueensShield: {

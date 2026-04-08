@@ -566,7 +566,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     ModContent.ItemType<DeathForce>(),
                     ModContent.ItemType<NatureForce>(),
                     ModContent.ItemType<WillForce>(),
-                    ModContent.ItemType<HeartoftheMasochist>()
+                    ModContent.ItemType<MarkoftheMaster>()
                 );
                 meleeSpecific = [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<TimberForce>(), ModContent.ItemType<SolarEnchant>()];
                 rangerSpecific = [ModContent.ItemType<SnipersSoul>(), ModContent.ItemType<VortexEnchant>()];
@@ -587,7 +587,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     ModContent.ItemType<DeathForce>(),
                     ModContent.ItemType<NatureForce>(),
                     ModContent.ItemType<WillForce>(),
-                    ModContent.ItemType<HeartoftheMasochist>()
+                    ModContent.ItemType<MarkoftheMaster>()
                 );
                 meleeSpecific = [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<TimberForce>()];
                 rangerSpecific = [ModContent.ItemType<SnipersSoul>()];

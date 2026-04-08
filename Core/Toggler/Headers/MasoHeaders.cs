@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Core.Toggler.Content
     }
     public class HeartHeader : MasoHeader
     {
-        public override int Item => ModContent.ItemType<HeartoftheMasochist>();
+        public override int Item => ModContent.ItemType<MarkoftheMaster>();
         public override float Priority => 1.8f;
     }
     public class MutantArmorHeader : MasoHeader

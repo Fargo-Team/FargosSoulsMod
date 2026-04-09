@@ -486,10 +486,12 @@ PlatinumEnchant: {
 	// DisplayName: Platinum Enchantment
 	/* Tooltip:
 		'''
-		20% chance for non-boss enemies to drop loot 4 more times when defeated by you
+		20% chance for non-boss enemies to drop loot 3 additional times when defeated by you
+		This chance is greatly affected by luck
+		Increases luck by 20%
 		'Its value is immeasurable'
 		''' */
-	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
+	// WizardEffect: Base chance increased to 33% and doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -977,7 +979,7 @@ WillForce: {
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Increases the effectiveness of healing sources by 15%
 		[i:FargowiltasSouls/ValhallaKnightEnchant] Greatly improves mounts, mounts have a horizontal and vertical dash
 		[i:FargowiltasSouls/GoldEnchant] Your attacks inflict Midas
-		[i:FargowiltasSouls/PlatinumEnchant] 33% chance for enemies to drop loot 4 more times
+		[i:FargowiltasSouls/PlatinumEnchant] Grants a luck-affected chance for enemies to drop loot 3 more times
 		'A mind of unbreakable determination'
 		''' */
 }

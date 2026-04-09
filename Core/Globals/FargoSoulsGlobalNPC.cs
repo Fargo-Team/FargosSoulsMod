@@ -31,6 +31,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.UI;
@@ -1016,7 +1017,7 @@ namespace FargowiltasSouls.Core.Globals
             Player closestPlayer = Main.player[Player.FindClosest(npc.position, npc.width, npc.height)];
             NPCLoot_DropItems.Invoke(npc, [closestPlayer]);
             NPCLoot_DropMoney.Invoke(npc, [closestPlayer]);
-            NPCLoot_DropHeals.Invoke(npc, [closestPlayer]);
+            //NPCLoot_DropHeals.Invoke(npc, [closestPlayer]);
         }
         public override void OnKill(NPC npc)
         {
@@ -1048,22 +1049,34 @@ namespace FargowiltasSouls.Core.Globals
                         if (npc.FargoSouls().SinisterIconFullFight)
                             DropLoot(npc);
                     }
-                    else
-                        DropLoot(npc);
+                    else DropLoot(npc);
                 }
 
                 if (player.FargoSouls().PlatinumEffect != null && !npc.boss)
                 {
                     bool isForcePlatinum = player.FargoSouls().ForceEffect(player.FargoSouls().PlatinumEffect.type);
 
-                    if (Main.rand.NextBool(isForcePlatinum ? 3 : 5) && !IllegalLootMultiplierNPCs.Contains(npc.type))
+                    if (player.RollLuck(isForcePlatinum ? 3 : 5) != 0 && !IllegalLootMultiplierNPCs.Contains(npc.type))
                     {
-                        int repeats = 5;
-
+                        int repeats = 4;
                         npc.extraValue /= repeats;
-
                         for (int i = 0; i < repeats - 1; i++)
                             DropLoot(npc);
+
+                        if (!npc.dontCountMe || npc.value > 0)
+                        {
+                            SoundEngine.PlaySound(SoundID.ResearchComplete with { Pitch = 1 }, npc.Center);
+
+                            for (int i = 0; i < 2; i++)
+                            {
+                                Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
+                                float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+                                Color c = Color.Lerp(Color.Silver, Color.White, 0.25f) * lightLevel;
+                                Particle spark = new SmallSparkle(Main.rand.NextVector2FromRectangle(npc.Hitbox), Main.rand.NextVector2CircularEdge(2, 2), c, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(20, 30), MathHelper.PiOver4);
+                                spark.RotationSpeed = Main.rand.NextFloat(-0.05f, 0.05f);
+                                spark.Spawn();
+                            }
+                        }
                     }
                 }
             }

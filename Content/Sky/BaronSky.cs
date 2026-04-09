@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.Sky
             public int Timeleft;
             public float Scale;
             public Vector2 Position;
+            public bool Flip;
+            public float Angle;
         }
 
         public int LightningTimer;
@@ -60,10 +62,10 @@ namespace FargowiltasSouls.Content.Sky
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
             {
                 LightningTimer++;
-                if (LightningTimer > lightTime)
+                if (LightningTimer > LightningTimerMax)
                 {
                     LightningTimer = 0;
-                    LightningTimerMax = Main.rand.Next(60, 300);
+                    LightningTimerMax = Main.rand.Next(20, 80);
 
                     CreateLightning();
                 }
@@ -94,14 +96,16 @@ namespace FargowiltasSouls.Content.Sky
         {
             Color color = GetSkyColor(Color.Transparent) * 0.35f;
 
+
             DrawGradient(spriteBatch);
             if (maxDepth >= 0 && minDepth < 0)
             {
+                RunLightningLogic();
+
                 DrawDarkenBackground(spriteBatch, minDepth, maxDepth);
                 DrawLightningClouds(spriteBatch, minDepth, maxDepth);
             }
 
-            RunLightningLogic();
         }
         #endregion
 
@@ -144,20 +148,20 @@ namespace FargowiltasSouls.Content.Sky
             if (Main.dedServ)
                 return;
 
-            int count = Main.rand.Next(1, 5);
+            int count = Main.rand.Next(1, 3);
             for (int i = 0; i < count; i++)
             {
                 var light = new BaronSkyBolt()
                 {
-                    Timeleft = 90,
-                    Scale = Main.rand.NextFloat(0.1f, 1f),
-                    Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 4))
+                    Timeleft = Main.rand.Next(20, 40),
+                    Scale = Main.rand.NextFloat(0.4f, 0.8f),
+                    Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 5)),
+                    Flip = Main.rand.NextBool(),
+                    Angle = Main.rand.NextFloat(-1, 1) * MathHelper.Pi * 0.08f
                 };
 
                 Lights.Add(light);
             }
-
-            Main.NewText(count);
         }
 
         // TODO: better lightning logic.
@@ -177,8 +181,10 @@ namespace FargowiltasSouls.Content.Sky
 
                 light.Timeleft--;
 
-                float opacity = (float)light.Timeleft / 30;
-                Main.spriteBatch.Draw(boltTexture, light.Position, null, Color.HotPink * opacity, 0, origin, light.Scale, SpriteEffects.None, 0);
+                float opacity = (float)light.Timeleft / 10;
+                opacity *= 0.4f;
+                var spef = light.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                Main.spriteBatch.Draw(boltTexture, light.Position, null, Color.HotPink * opacity, light.Angle, origin, light.Scale, spef, 0);
             }
         }
         #endregion

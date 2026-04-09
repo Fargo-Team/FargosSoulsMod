@@ -76,14 +76,9 @@ ClientConfig: {
 		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о модификации с музыкой для Fargo's Souls
 	}
 
-	CooldownPercentage: {
-		// Label: Cooldown Percentage
-		// Tooltip: When enabled, a percentage indicator is shown on the Cooldown Bars
-	}
-
 	CooldownBarInformationStyle: {
-		// Label: Cooldown Bar Information Style
-		// Tooltip: ""
+		// Label: Cooldown Bar Information
+		// Tooltip: Determines what extra information is displayed on the Cooldown Bars
 	}
 }
 

@@ -78,7 +78,7 @@ ClientConfig: {
 
 	CooldownBarInformationStyle: {
 		Label: Cooldown Bar Information
-		Tooltip: "Determines what extra information is displayed on the Cooldown Bars"
+		Tooltip: Determines what extra information is displayed on the Cooldown Bars
 	}
 }
 

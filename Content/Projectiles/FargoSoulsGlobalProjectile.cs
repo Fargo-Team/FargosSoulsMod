@@ -1874,19 +1874,20 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (projectile.velocity.X != oldVelocity.X)
                         {
                             projectile.velocity.X = -oldVelocity.X;
-                            BounceTimer = 70;
                         }
                            
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
-                            BounceTimer = 70;
                         }
-
+                        BounceTimer = 25;
                         return false;
                     }
-                    
-                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() && BounceTimer == 0)
+
+                    if (tile != null 
+                        && tile.HasTile 
+                        && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() 
+                        && BounceTimer == 0)
                     {
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
                         for (int t = 0; t < 4; t++)
@@ -1896,13 +1897,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (projectile.velocity.X != oldVelocity.X)
                         {
                             projectile.velocity.X = oldVelocity.X * -1.2f;
-                            BounceTimer = 50;
                         }
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = oldVelocity.Y * -1.2f;
-                            BounceTimer = 50;
                         }
+                        BounceTimer = 25;
                         return false;
                     }
                 }

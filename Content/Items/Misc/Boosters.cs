@@ -1,13 +1,10 @@
 ﻿using System.Reflection;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
-using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Misc
@@ -49,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override void Load()
         {
-            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", LumUtils.UniversalBindingFlags);
+            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override bool GrabStyle(Player player)
         {

@@ -51,14 +51,13 @@ TitleLinks: {
 	'''
 	Eternity features include:
 
-	-Reworks bosses and enemies, making them stronger
+	-Reworks bosses, enemies, and other mechanics
 	-Enables Master Mode drops
 	-New Eternity-exclusive item drops
 	-Deviantt provides a starter pack and progress-based advice
-	-Improves base stats
-	-Player damage reduction is now scaled to emulate multiplicative scaling: 
-	 Every additional 15% DR reduces damage by 15% compared to the previous value, instead of being additive
-	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs unless in Masochist Mode
+	-Improves base stats and you always respawn at max life
+	-Player damage reduction now scales multiplicatively, rather than additively
+	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs
 	-Changes the functionality and strength of certain items
 	''' */
 // MasochistMultiplayer: -In Masochist multiplayer, each player can only respawn once per bossfight
@@ -84,3 +83,28 @@ TitleLinks: {
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+
+EModeAdvisor: {
+	// Summon: Summon Method
+	// NoneText: No Recommendations
+	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	// NotUnlockedDevi_0: Um, let's come back to this one later!
+	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	// NotUnlockedDevi_2: This one's a problem for future you!
+	// NotUnlockedDevi_3: I'll get back to you later on this one...
+	// DeviPoke_0: Hey!
+	// DeviPoke_1: Quit it!
+	// DeviPoke_2: Stop!
+	// DeviPoke_3: Knock it off!
+	// EqualEntry: Can be fought interchangeably with:
+	// Defeated: You have defeated this entry!
+}
+
+Categories: {
+	// Movement: Movement
+	// Combat: Combat
+	// Melee: Melee
+	// Ranged: Ranged
+	// Magic: Magic
+	// Summon: Summoner
+}

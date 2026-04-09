@@ -3,7 +3,6 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     {
                         if (AttackTimer % 4 == 0 && FargoSoulsUtil.HostCheck)
                         {
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<SnowMist>(), npc.damage / 8, 0f);
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<SnowMist>(), npc.defDamage / 8, 0f);
                         }
                         npc.velocity.Y += 0.01f;
                     }

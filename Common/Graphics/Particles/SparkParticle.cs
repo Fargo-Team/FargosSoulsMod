@@ -23,9 +23,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 			UseBloom = useBloom;
 			bloomColor ??= Color.White;
 			BloomColor = bloomColor.Value;
-		}
+            Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
+        }
 
-		public override void Update()
+        public override void Update()
 		{
 			// Shrink, fade, and slow over time.
 			Velocity *= 0.95f;
@@ -40,11 +41,11 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 		public override void Draw(SpriteBatch spriteBatch)
 		{
 			Vector2 scale = new Vector2(0.5f, 1.6f) * Scale;
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale, 0);
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale * new Vector2(0.45f, 1f), 0);
+			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, null, scale, 0);
+			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor* Opacity, Rotation, null, scale * new Vector2(0.45f, 1f), 0);
 
 			if (UseBloom)
-				spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f, Rotation, null, scale, 0);
+				spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f * Opacity, Rotation, null, scale, 0);
 		}
 	}
 }

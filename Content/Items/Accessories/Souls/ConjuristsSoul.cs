@@ -1,6 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -12,8 +11,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     
     public class ConjuristsSoul : BaseSoul
     {
-        public static readonly Color ItemColor = new(0, 255, 255);
-        protected override Color? nameColor => ItemColor;
 
         public override void SetStaticDefaults()
         {

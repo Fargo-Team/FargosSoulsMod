@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;

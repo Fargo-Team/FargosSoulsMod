@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
@@ -12,12 +13,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
 
-        public override int NumFrames => 5;
         public override void SetStaticDefaults()
         {            
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 5));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.BonusAttackSpeedMultiplier[Item.type] = 0.25f;
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
         public override void SetDefaults()
         {
@@ -32,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.noUseGraphic = true;
             Item.noMelee = true;
             //Item.channel = true;
-
+            Item.UseSound = SoundID.Item1;
             Item.rare = ItemRarityID.LightPurple;
             Item.value = Item.sellPrice(0, 10, 0, 0);
             Item.shoot = ModContent.ProjectileType<EnchantedLifebladeProjectile>();

@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Lime;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 6);
         }
 
@@ -62,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Point pos = player.Center.ToTileCoordinates();
             if (pos.X > 0 && pos.Y > 0 && pos.X < Main.maxTilesX && pos.Y < Main.maxTilesY && player.whoAmI == Main.myPlayer) //check for multiplayer hopefully
             {
-                int power = player.FargoSouls().MasochistSoul ? 12 : 6;
+                int power = player.FargoSouls().SoulofTheMaster ? 12 : 6;
                 float lightStrength = Lighting.GetColor(pos).ToVector3().Length();
                 float ratio = lightStrength / 1.732f; //this value is 1,1,1 lighting
                 if (ratio < 1)

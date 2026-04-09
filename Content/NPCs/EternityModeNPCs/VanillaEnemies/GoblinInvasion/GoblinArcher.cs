@@ -1,22 +1,14 @@
-﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
@@ -113,7 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         SoundEngine.PlaySound(SoundID.Item5, npc.Center);
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(2, 5) * npc.spriteDirection, -Main.rand.NextFloat(19, 22)), ModContent.ProjectileType<GoblinArrow>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, ai0: player.whoAmI, ai1: (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1 : 0);
+                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(2, 5) * npc.spriteDirection, -Main.rand.NextFloat(19, 22)), ModContent.ProjectileType<GoblinArrow>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, ai0: player.whoAmI, ai1: (npc.TryGetGlobalNPC(out Goblins goblin) && goblin.BuffedTime > 0) ? 1 : 0);
                         shootTimer = 1;
                     }
                     if (npc.collideY)

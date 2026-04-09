@@ -1,4 +1,3 @@
-using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -9,7 +8,6 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
@@ -47,6 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.target = body.target;
             NPC.direction = NPC.spriteDirection = body.direction;
             NPC.Center = body.Bottom + new Vector2(NPC.direction < 0 ? -10 : 30f * NPC.direction, -163f) * body.scale;
+            NPC.damage = 0; // no contact damage
 
             switch ((int)NPC.ai[0])
             {

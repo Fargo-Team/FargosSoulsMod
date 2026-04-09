@@ -1,3 +1,7 @@
+// NoUpgrade: No upgrade
+// Active: Active
+// Inactive: Inactive
+
 AdamantiteEnchant: {
 	DisplayName: Encantamento de Adamantina
 	Tooltip:
@@ -7,6 +11,7 @@ AdamantiteEnchant: {
 		Eles atingem duas vezes mais rápido e ganham perfuração da blindagem igual a 50% do dano
 		'Caos'
 		'''
+	// WizardEffect: Speed bonus increased to 33%
 }
 
 AncientCobaltEnchant: {
@@ -16,18 +21,20 @@ AncientCobaltEnchant: {
 		Oferece um pulo explosivo que inflige Oleoso
 		'Kobold-o Antigo'
 		'''
+	// WizardEffect: Increased jump height, explosion damage, and size
 }
 
 AncientHallowEnchant: {
 	// DisplayName: Ancient Hallowed Enchantment
 	/* Tooltip:
 		'''
-		Summons a Terraprisma familiar that follows the direction of your mouse
+		Summons a magical sword that follows the direction of your mouse
 		Press <right> to slash with the sword
 		Slashing enemy projectiles reflects them back at the enemy
 		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
 		'Have you power enough to wield me?'
 		''' */
+	// WizardEffect: Sword damage increased, projectile damage cap increased to 200
 }
 
 AncientShadowEnchant: {
@@ -39,6 +46,7 @@ AncientShadowEnchant: {
 		Três Esferas das Sombras orbitarão ao seu redor
 		'Arcaico, mas funcional'
 		'''
+	// WizardEffect: Increased damage
 }
 
 ApprenticeEnchant: {
@@ -50,6 +58,7 @@ ApprenticeEnchant: {
 		Consumables are consumed, mana is spent, and ammo is selected
 		'A long way to perfection'
 		''' */
+	// WizardEffect: Secondary weapon frequency increased to 1/4
 }
 
 AshWoodEnchant: {
@@ -61,6 +70,7 @@ AshWoodEnchant: {
 		Provides 3 seconds of immunity to lava and reduces damage from touching lava
 		'You're telling me this isn't wood?'
 		''' */
+	// WizardEffect: Reduced fireball cooldown, increased damage softcap
 }
 
 BeeEnchant: {
@@ -74,6 +84,7 @@ BeeEnchant: {
 		[i:HiveBackpack] Effects of Hive Pack
 		'According to all known laws of aviation, there is no way a bee should be able to fly'
 		''' */
+	// WizardEffect: Increased wing strength and bee swarm damage
 }
 
 BeetleEnchant: {
@@ -85,6 +96,7 @@ BeetleEnchant: {
 		Efeitos de besouro limitados ao nível dois
 		'A vida oculta do esterco corre em suas veias'
 		'''
+	// WizardEffect: Beetle cap increased to 9, increased buildup speed
 }
 
 BorealWoodEnchant: {
@@ -94,6 +106,7 @@ BorealWoodEnchant: {
 		Ataques serão periodicamente acompanhados por várias bolas de neve
 		'A madeira que fica fria'
 		'''
+	// WizardEffect: Increased snowball count to 6, reduced cooldown and increased damage softcap
 }
 
 CactusEnchant: {
@@ -105,6 +118,7 @@ CactusEnchant: {
 		Grants immunity to ambient cactus damage in Eternity Mode (Works from inventory and vanity)
 		'Não tem nada igual, é!'
 		'''
+	// WizardEffect: Needle damage, amount, and range increased
 }
 
 ChlorophyteEnchant: {
@@ -118,6 +132,7 @@ ChlorophyteEnchant: {
 		Toque duas vezes em uma direção
 		'A essência da selva se cristaliza ao seu redor'
 		'''
+	// WizardEffect: Increased dash speed and energy damage
 }
 
 CobaltEnchant: {
@@ -128,6 +143,7 @@ CobaltEnchant: {
 		Quando você é atingido, você explode violentamente para machucar inimigos próximos
 		'Eu não posso acreditar que não é Paládio'
 		'''
+	// WizardEffect: Increased explosion damage
 }
 
 CopperEnchant: {
@@ -137,17 +153,18 @@ CopperEnchant: {
 		Ataques têm uma chance de chocar inimigos com relâmpagos em cadeia
 		'Contemple'
 		'''
+	// WizardEffect: Arc count increased to 8, lightning damage increased
 }
 
 CrimsonEnchant: {
 	// DisplayName: Crimson Enchantment
 	/* Tooltip:
 		'''
-		After taking a hit, if you avoid getting hit for 7 seconds, you get 50% of the health back
-		If you take another hit before you heal, the heal is cancelled
-		Does not affect hits dealing less than 10 damage
+		Your attacks steal a small amount of life while you don't have Potion Sickness
+		25% increased movement speed while you don't have Potion Sickness
 		'The blood of your enemy is your rebirth'
 		''' */
+	// WizardEffect: Increased movement speed and lifesteal
 }
 
 CrystalAssassinEnchant: {
@@ -161,6 +178,7 @@ CrystalAssassinEnchant: {
 		O Primeiro Ataque garante que seu próximo ataque atinja um ponto fraco, causando 3x o dano e reduzindo a defesa em 10
 		'Sumiu!'
 		'''
+	// WizardEffect: Reduced dash cooldown
 }
 
 DarkArtistEnchant: {
@@ -172,6 +190,7 @@ DarkArtistEnchant: {
 		Summons a Flameburst that will also fire homing flamebursts while you attack
 		'The shadows hold more than they seem'
 		''' */
+	// WizardEffect: Secondary weapon frequency increased to 1/4
 }
 
 EbonwoodEnchant: {
@@ -182,6 +201,7 @@ EbonwoodEnchant: {
 		Qualquer projétil que causaria menos que 10 de dano a você é destruído
 		'Potencial inexplorado'
 		'''
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 10% respectively
 }
 
 ForbiddenEnchant: {
@@ -192,6 +212,7 @@ ForbiddenEnchant: {
 		Projéteis disparados através de sua tempestade ganham 30% a mais de dano
 		'Ande como um Egípcio'
 		'''
+	// WizardEffect: Cooldown decreased to 10 seconds, damage increased
 }
 
 FossilEnchant: {
@@ -203,6 +224,7 @@ FossilEnchant: {
 		Colete os ossos para ser curado em 15 PV cada
 		'Além de uma era esquecida'
 		'''
+	// WizardEffect: Revive health increased to 200 and revive bone count doubled
 }
 
 FrostEnchant: {
@@ -216,6 +238,7 @@ FrostEnchant: {
 		Todos os projéteis hostis se movem na metade da velocidade
 		'Vamos cobrir o mundo em um congelamento profundo'
 		'''
+	// WizardEffect: Increased damage
 }
 
 GladiatorEnchant: {
@@ -226,6 +249,7 @@ GladiatorEnchant: {
 		Oferece imunidade a recuos quando você está encarando o ataque
 		'Não se divertiram?'
 		'''
+	// WizardEffect: Doubled damage reduction and spear rain damage
 }
 
 GoldEnchant: {
@@ -240,6 +264,7 @@ GoldEnchant: {
 		Efeito do Anel da Cobiça
 		'O ouro faz o mundo girar'
 		'''
+	// WizardEffect: Increased shell duration
 }
 
 HallowEnchant: {
@@ -252,6 +277,7 @@ HallowEnchant: {
 		'Hit me with your best shot'
 		''' */
 	// OverTime: over time
+	// WizardEffect: Increased potion heal bonus from 40% to 70%, doubled repel duration, increased damage
 }
 
 HuntressEnchant: {
@@ -263,6 +289,7 @@ HuntressEnchant: {
 		Errar qualquer ataque redefinirá esse bônus
 		'Precisão traz poder'
 		'''
+	// WizardEffect: Flat damage increased to 5, stack reduction on misses decreased to 3
 }
 
 IronEnchant: {
@@ -282,6 +309,7 @@ IronEnchant: {
 		Your reforges always grant a great prefix for +50% cost
 		Increases item grab range
 		''' */
+	// WizardEffect: Increases grab range, increases damage reduction to 28%
 }
 
 JungleEnchant: {
@@ -293,6 +321,7 @@ JungleEnchant: {
 		Toque duas vezes em uma direção
 		'A ira da selva que reside por dentro'
 		'''
+	// WizardEffect: Increased dash speed and spore damage
 }
 
 LeadEnchant: {
@@ -304,6 +333,7 @@ LeadEnchant: {
 		Envenenamento por Chumbo causa danos ao longo do tempo e se espalha para inimigos próximos
 		'Não recomendado como comida'
 		'''
+	// WizardEffect: Lead Poisoning damage increased, DoT resistance increased to 60%
 }
 
 MeteorEnchant: {
@@ -315,6 +345,7 @@ MeteorEnchant: {
 		[i:Magiluminescence] Effects of Magiluminescence
 		'Drop a draco on 'em'
 		''' */
+	// WizardEffect: Increased meteor damage, size, and frequency
 }
 
 MinerEnchant: {
@@ -326,6 +357,7 @@ MinerEnchant: {
 		Efeitos das poções de Coruja da Noite, Espeleólogo, Caçador, Brilhante, e Instinto-perigo
 		'O planeta treme com cada balanço de sua picareta'
 		'''
+	// WizardEffect: Increased mining speed
 }
 
 MoltenEnchant: {
@@ -336,6 +368,7 @@ MoltenEnchant: {
 		Inimigos sofrem 25% a mais de dano dentro do anel infernal
 		'Eles conhecerão a fúria do inferno'
 		'''
+	// WizardEffect: Inferno ring is larger and more damaging, damage bonus increased to 25%
 }
 
 MonkEnchant: {
@@ -349,6 +382,7 @@ MonkEnchant: {
 		A Aura de Relâmpagos agora pode causar danos críticos e ataca mais rapidamente
 		'Este não é feito de ferro'
 		'''
+	// WizardEffect: Increased dash damage
 }
 
 MythrilEnchant: {
@@ -359,6 +393,7 @@ MythrilEnchant: {
 		O bônus termina após atacar por 3 segundos e é reconstruído em 3 segundos
 		'Você sente o conhecimento de suas armas infiltrando sua mente'
 		'''
+	// WizardEffect: Max attack speed bonus increased and lasts longer
 }
 
 NebulaEnchant: {
@@ -369,6 +404,7 @@ NebulaEnchant: {
 		Acumulação de impulsos de reforço limitada a 2
 		'Os pilares da criação brilharam sobre você'
 		'''
+	// WizardEffect: Nebula shots deal increased damage and spawn 2 nebula boosters
 }
 
 NecroEnchant: {
@@ -382,6 +418,7 @@ NecroEnchant: {
 		Efeitos da Luva de Osso
 		'A essência dos furiossos'
 		'''
+	// WizardEffect: Graves have increased size, float, and slightly home in on you when you're close
 }
 
 NinjaEnchant: {
@@ -392,6 +429,7 @@ NinjaEnchant: {
 		Your attacks consume 1 stealth, gaining 2x velocity and knockback, and +16% critical strike chance
 		'Wait for when the moment is right'
 		''' */
+	// WizardEffect: Crit chance increased to 30%, maximum player speed where effect activates increased
 }
 
 ObsidianEnchant: {
@@ -403,6 +441,7 @@ ObsidianEnchant: {
 		Enquanto você está na lava ou molhado de lava, seus ataques invocam explosões e aplicam Estalinho
 		'A terra chama'
 		'''
+	// WizardEffect: Grants explosions at all times, explosions deal more damage while under a debuff or lava wet
 }
 
 OrichalcumEnchant: {
@@ -413,6 +452,7 @@ OrichalcumEnchant: {
 		Efeitos negativos causarão 2,5x o dano
 		'A natureza te abençoa'
 		'''
+	// WizardEffect: Debuff damage further increased to 150%
 }
 
 PalladiumEnchant: {
@@ -423,6 +463,7 @@ PalladiumEnchant: {
 		Você invoca uma esfera de energia vital que causa danos a cada 80 de vida regenerada
 		'Você sente suas feridas cicatrizando lentamente'
 		'''
+	// WizardEffect: Increased orb damage, increased lifesteal to 15
 }
 
 PalmWoodEnchant: {
@@ -432,6 +473,7 @@ PalmWoodEnchant: {
 		Toque duas vezes para baixo para invocar uma sentinela de palmeira que lança nozes nos inimigos
 		'Calmo demais'
 		'''
+	// WizardEffect: Palm tree attack speed, damage, and size increased
 }
 
 PearlwoodEnchant: {
@@ -441,6 +483,7 @@ PearlwoodEnchant: {
 		Ataques podem invocar uma estrela teleguiada quando eles atingem algo
 		'Um pouco tarde demais…'
 		'''
+	// WizardEffect: Your crits reroll twice, increased star damage
 }
 
 PlatinumEnchant: {
@@ -450,6 +493,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		'Seu valor é imensurável'
 		'''
+	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
 }
 
 PumpkinEnchant: {
@@ -461,6 +505,7 @@ PumpkinEnchant: {
 		Inimigos que tocam nelas destruirão elas e sofrem danos
 		'Seu desejo repentino por abóboras nunca será satisfeito'
 		'''
+	// WizardEffect: Pumpkins can grow while flying, heal for twice as much and deal more damage
 }
 
 RainEnchant: {
@@ -475,6 +520,7 @@ RainEnchant: {
 		'Come again some other day'
 		''' */
 	// VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
+	// WizardEffect: Umbrella can block up to 400 damage and reflected damage is tripled
 }
 
 RedRidingEnchant: {
@@ -488,6 +534,7 @@ RedRidingEnchant: {
 		Aumenta bastante a eficiência das Armadilhas Explosivas
 		'É para assasinar você melhor!'
 		'''
+	// WizardEffect: Decreased arrow rain cooldown and increased damage
 }
 
 RichMahoganyEnchant: {
@@ -498,6 +545,7 @@ RichMahoganyEnchant: {
 		Enquanto você usa um gancho, você ganha 10% de resistência aos danos para um ataque e um efeito de espinhos de 50%
 		'Irá manter você preso'
 		'''
+	// WizardEffect: Hooks pull 2x as fast, damage reduction and launch damage tripled
 }
 
 ShadewoodEnchant: {
@@ -508,6 +556,7 @@ ShadewoodEnchant: {
 		Inimigos atacados enquanto Sangrando espalham sangue que causa dano
 		'Surpreendentemente limpo'
 		'''
+	// WizardEffect: Aura size and blood damage increased, causes an additional ichor puncture
 }
 
 ShadowEnchant: {
@@ -518,6 +567,7 @@ ShadowEnchant: {
 		Atacar uma Esfera das Sombras fará com que ela libere uma rajada de energia sombria
 		'Você sente o seu corpo escorregando nas mais profundas sombras'
 		'''
+	// WizardEffect: Increased Shadow Orb count
 }
 
 ShinobiEnchant: {
@@ -532,6 +582,7 @@ ShinobiEnchant: {
 		Aumenta bastante a eficiência da Aura de Relâmpagos
 		'Vila Oculta da Parede'
 		'''
+	// WizardEffect: Increased dash damage
 }
 
 ShroomiteEnchant: {
@@ -544,6 +595,7 @@ ShroomiteEnchant: {
 		'Feito com cogumelos de verdade!'
 		'''
 	// AndMushroomPower: and grants the Mushroom Power buff
+	// WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and count increased
 }
 
 SilverEnchant: {
@@ -554,6 +606,7 @@ SilverEnchant: {
 		Defenda pouco antes de ser atingido para negar o dano
 		'Reflexão'
 		'''
+	// WizardEffect: Parrying blocks up to 200 damage, Parry Boost duration tripled
 }
 
 SnowEnchant: {
@@ -564,6 +617,7 @@ SnowEnchant: {
 		Há um tempo de recarga de 60 segundos para este efeito
 		'Está Queimando Frio Lá Fora'
 		'''
+	// WizardEffect: Increased damage
 }
 
 SolarEnchant: {
@@ -575,6 +629,7 @@ SolarEnchant: {
 		Ataques podem infligir o efeito negativo Chamas do Sol
 		'Brincando com fogo'
 		'''
+	// WizardEffect: Increased solar burst damage and radius
 }
 
 SpectreEnchant: {
@@ -585,6 +640,7 @@ SpectreEnchant: {
 		Se você atingir criticamente, você pode também conseguir uma esfera de cura
 		'Sua força vital será sua ruína'
 		'''
+	// WizardEffect: Revive health increased to 200, revive spirit count doubled, spirit damage doubled
 }
 
 SpiderEnchant: {
@@ -595,6 +651,7 @@ SpiderEnchant: {
 		Críticos de lacaios causam 1.5x o dano em vez de 2x
 		'A aracnofobia é punível com morte induzida por aracnídeos'
 		'''
+	// WizardEffect: 7% extra critical strike chance, increased spiderling damage
 }
 
 SpookyEnchant: {
@@ -604,6 +661,7 @@ SpookyEnchant: {
 		Todos os seus lacaios ganham um ataque de gadanhas adicional
 		'Derretendo almas desde 1902'
 		'''
+	// WizardEffect: Decreased cooldown, increased scythe size and damage
 }
 
 SquireEnchant: {
@@ -616,6 +674,7 @@ SquireEnchant: {
 		Increases the effectiveness of healing sources by 10%
 		'Squire, will you hurry?'
 		''' */
+	// WizardEffect: Increased mount boosts to 1.5x and heal bonus to 15%
 }
 
 StardustEnchant: {
@@ -628,6 +687,7 @@ StardustEnchant: {
 		Há um tempo de recarga de 60 segundos para este efeito
 		'O poder do Stand é seu'
 		'''
+	// WizardEffect: Timestop cooldown decreased to 75 seconds
 }
 
 TikiEnchant: {
@@ -638,6 +698,7 @@ TikiEnchant: {
 		Reduz a velocidade de ataque de armas de invocação enquanto o efeito está ativado
 		'Aku Aku!'
 		'''
+	// WizardEffect: Bonus whip range increased to 40%, projectile damage bonus increased to 1.25x
 }
 
 TinEnchant: {
@@ -651,6 +712,7 @@ TinEnchant: {
 		'''
 	CritUp: +{0}% crítico
 	CritReset: -{0}% crítico
+	// WizardEffect: Greatly reduced proc cooldown, max bonus increased to 35%
 }
 
 TitaniumEnchant: {
@@ -662,6 +724,7 @@ TitaniumEnchant: {
 		Isto tem um tempo de recarga de 10 segundos
 		'O poder de titânio na palma da sua mão'
 		'''
+	// WizardEffect: Titanium Shield duration increased and maximum damage reduction increased by 10%
 }
 
 TungstenEnchant: {
@@ -671,8 +734,9 @@ TungstenEnchant: {
 		Increases melee weapon size by 50% and whip range by 20%
 		Your attacks cause a shockwave with huge knockback
 		2.5 second cooldown
-		'Bigger is always better'
+		'Become fully accustomed to the intensity of its density'
 		''' */
+	// WizardEffect: Shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {
@@ -687,6 +751,7 @@ TurtleEnchant: {
 		Inimigos explodirão em agulhas na morte se eles forem atingidos com suas agulhas
 		'De repente, você tem vontade de se esconder em um casco'
 		'''
+	// WizardEffect: Increased shelled damage reduction to 80% and Shell Smash duration to 30 seconds
 }
 
 ValhallaKnightEnchant: {
@@ -699,6 +764,7 @@ ValhallaKnightEnchant: {
 		Increases the effectiveness of healing sources by 15%
 		'Valhalla calls'
 		''' */
+	// WizardEffect: Increased acceleration boost to 2x and heal bonus to 25%
 }
 
 VortexEnchant: {
@@ -710,6 +776,7 @@ VortexEnchant: {
 		No modo sorrateiro, seus próprios projéteis não serão atraídos
 		'Rasgue a realidade'
 		'''
+	// WizardEffect: Laser damage increased
 }
 
 WizardEnchant: {
@@ -720,6 +787,7 @@ WizardEnchant: {
 		Upgraded effects are stated in the description
 		'We love casting spells'
 		''' */
+	// WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -733,6 +801,7 @@ WoodEnchant: {
 		'Shopkeepers hate this trick'
 		'Origens humildes…'
 		'''
+	// WizardEffect: Bestiary and banner multiplier increased to 5
 }
 
 SquirrelCharm: {
@@ -762,16 +831,17 @@ BoxofGizmos: {
 		Reduz a velocidade de uso dos itens afetados em 20%
 		'''
 	// Contains: "[c/00FFFF:Contains:]"
-	// Storable: "[i:FargowiltasSouls/BoxofGizmos] [c/AAAAAA:Can be stored in Box of Gizmos]"
+	// Storable: "[c/AAAAAA:Can be stored in Box of Gizmos]"
 }
 
 UniverseCore: {
 	// DisplayName: Cosmic Core
 	/* Tooltip:
 		'''
+		Grants immunity to Flames of the Universe
 		Your critical strikes can critically strike
 		The chance of this is equal to 1/2 of your critical strike chance (only counts up to 100%)
-		These supercrits deal double damage and inflict Flames of the Cosmos
+		These supercrits deal double damage and inflict Flames of the Universe
 		'Bursting with ultra-high-energy cosmic rays'
 		''' */
 }
@@ -836,10 +906,8 @@ LifeForce: {
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
-		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
-		'Rare is a living thing that dare disobey your will'
+		'Do not shake!!'
 		''' */
-	// VanityTooltip: Passive cactuses become harmless
 }
 
 NatureForce: {
@@ -1023,7 +1091,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
-		[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster (works from inventory or vanity slots)
+		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
 		''' */
 }
@@ -1150,7 +1218,7 @@ RottingHeart: {
 		'''
 		Grants immunity to Rotting
 		Increased movement speed and turnaround traction
-		Mini eaters emerge from nearby terrain while attacking, seeking out nearby enemies and inflicting Rotting
+		Tiny eaters emerge from nearby terrain while attacking which inflict Rotting
 		'Flies refuse to approach it'
 		''' */
 }
@@ -1215,7 +1283,7 @@ FrigidGrasp: {
 	/* Tooltip:
 		'''
 		Grants immunity to Frostburn and Chilled
-		'A torn off limb composed of ancient ice'
+		'I... I don't know that spell'
 		''' */
 }
 
@@ -1288,32 +1356,25 @@ GuttedHeart: {
 		'''
 		Grants immunity to Bloodthirsty
 		Increases max life by 10%
-		Creepers hover around you blocking some damage
-		Creepers respawn faster the lower your health or while not moving, and 3 can exist at once
-		Creepers briefly inflict Ichor on hit
-		'Once beating in the mind of a defeated foe'
+		Every 60 seconds you gain a creeper shield that absorbs the next projectile that hits you
+		Creeper shield builds up faster when close to terrain
+		'Creepers? Aw man!'
 		''' */
 }
 
-HeartoftheMasochist: {
-	DisplayName: Coração do Mestre
-	Tooltip:
+MarkoftheMaster: {
+	// DisplayName: Mark of the Master
+	/* Tooltip:
 		'''
-		Oferece imunidade a Deserto Vivo, Hipotermia, Esvaído, Arma Ressecada e Armadura Ressecada
-		Oferece imunidade a Mordida Feroz, Invertido, Instável, Distorcido e Maldição da Lua
-		Oferece imunidade a Molhado, Eletrizado, Malha Oceânica, Mordida Oceânica, Sanguessuga da Lua, Maldição da Anulação e efeitos negativos aquáticos
-		Aumenta o dano e a chance a chance de acerto crítico em 10% e aumenta a redução de danos em 5%
-		Aumenta o tempo de voo em 100%
-		Clique com o botão direito para defender-se com sua capa
-		Você pode disparar ataques adicionais periodicamente dependendo do tipo da arma
-		Seus ataques críticos infligem Apodrecendo e Maldição de Betsy
-		Aperte a tecla Corrida Especial para fazer uma corrida de bola de fogo invencível curta
-		Aperte a tecla Ciclar Munição para ciclar munições (este efeito funciona passivamente do inventário)
-		Concede os efeitos do efeito negativo Molhado ao montar no Peixe-dragão Fofinho e controle da gravidade
-		Você congela tudo quando atingido, mas sofrer acertos consecutivos acumula penalidades na sua redução de danos
-		Invoca um Mini Disco Voador e verdadeiros olhos de Cthulhu amigáveis
-		'Quente, batendo e sem necessidade de um corpo'
-		'''
+		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''
@@ -1415,6 +1476,7 @@ RunicCandleInactive: {
 	/* Tooltip:
 		'''
 		Works from inventory or vanity slots
+		Effects are currently inactive, <right> to reactivate
 		Grants immunity to Suffocation
 		Automatically use mana potions when needed
 		Increases mana regeneration
@@ -1512,9 +1574,9 @@ PureHeart: {
 		Grants immunity to [i:FargowiltasSouls/PureHeart] negative biome effects, [i:FargowiltasSouls/RottingHeart] Rotting, [i:FargowiltasSouls/GuttedHeart] Bloodthirsty, [i:FargowiltasSouls/PungentEyeball] Blackout, and Obstructed
 		Increases [i:FargowiltasSouls/GelicWings] flight time by 30%, [i:FargowiltasSouls/RottingHeart] movement speed by 10%, [i:FargowiltasSouls/GuttedHeart] max life by 10%, and [i:FargowiltasSouls/PungentEyeball] rare enemy spawn rate
 		[i:FargowiltasSouls/PungentEyeball] Your cursor inflicts Sublimation on enemies, dealing damage over time and reducing defense, building up the longer enemies are tracked
-		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] Up to 3 creepers hover around you, respawning faster when near terrain and erupting into mini eaters on death
+		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] Every 60 seconds you gain a creeper shield that blocks a projectile and emits mini eaters when hit, builds up faster when close to terrain
 		[i:FargowiltasSouls/GelicWings] Flying emits crystal spikes
-		[i:FargowiltasSouls/PureHeart] Sublimation strength builds up faster by hits from mini eaters, creepers, and crystal spikes
+		[i:FargowiltasSouls/PureHeart] Sublimation strength builds up faster by hits from mini eaters and crystal spikes
 		'It was as if your very soul was glowing'
 		''' */
 }
@@ -1667,8 +1729,8 @@ SupremeDeathbringerFairy: {
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
-		Greatly increases [i:FargowiltasSouls/NecromanticBrew] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
-		[i:FargowiltasSouls/SlimyShield][i:FargowiltasSouls/AgitatingLens] While moving, create a trail of bloody slime
+		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
 		''' */
@@ -1868,17 +1930,18 @@ MasochistSoul: {
 	/* RuminateTooltip:
 		'''
 		[i:FargowiltasSouls/SinisterIcon] Enemies and bosses drop twice as much loot, increases spawn rate
-		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing and quick movement creates trails of blood
+		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing
 		[i:FargowiltasSouls/BionomicCluster] Attacks occasionally produce lifestealing hearts, enemy attacks have a chance to squeak and enemies drop potions
 		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
+		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
 		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
 		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
 		[i:FargowiltasSouls/HeartoftheMasochist] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/PureHeart] creepers to block damage, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
+		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
 		'Embrace mastery, embrace eternity'
 		''' */
 	/* VanityTooltip:
@@ -3258,6 +3321,7 @@ AnglerEnchant: {
 		Increases fishing power by 20, allows fishing in lava and bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		''' */
+	// WizardEffect: All fishing rods have 5 extra lures
 }
 
 LifelightBag: {
@@ -3323,8 +3387,8 @@ CrystallineCongregation: {
 	// DisplayName: Crystalline Congregation
 	/* Tooltip:
 		'''
-		Summon up to 30 crystal balls near your mouse cursor that home towards you 
-		 Release the button to send them towards your cursor
+		Summon up to 30 crystals near your mouse cursor that home towards you 
+		Release the button to send them towards your cursor
 		''' */
 }
 
@@ -3379,7 +3443,6 @@ TheBaronsTusk: {
 		Hitting enemies that have more than 15 embedded shrapnel with the tusk rips it out
 		The rip deals a large chunk of damage and is guaranteed to critically strike
 		Cannot crit normally, but special crit damage scales with your crit chance
-		Shrapnel is also ripped out when the enemy dies
 		''' */
 }
 
@@ -3474,15 +3537,15 @@ RustedOxygenTankInactive: {
 		''' */
 }
 
-EaterLauncherJr: {
+Blastbiter: {
 	// DisplayName: The Blastbiter
 	/* Tooltip:
 		'''
 		<right> in inventory to load a Rotten Chunk for ammunition
 		Attempting to fire also loads a Rotten Chunk if necessary
 		Each Rotten Chunk provides 100 rounds, up to 1000
-		Fires a chunk of rotted flesh
-		Increased damage to enemies outside the given radius
+		Fires chunks that ignite while midair
+		Ignited chunks deal more damage and inflict Rotting
 		'The rotting remains of a defeated foe...'
 		''' */
 }
@@ -3515,12 +3578,12 @@ OncomingMutantItem: {
 }
 
 Extra: {
-	// StarlightTungsten: 0.75x damage when used with Tungsten Enchantment
+	// StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	// DefensePrefixMaxLife: +{0} max life
 	// ViolentPrefix: +{0}% attack speed
 	EternityItem: Eternidade
 	// DisabledEffects: Has effects disabled by the Effect Toggles menu
-	PatreonItem: >> Item do Patreon <<
+	PatreonItem: "[i:Diamond]Item do Patreon[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: Um item foi roubado de você!
 	// Scaling: scaling
@@ -3536,9 +3599,13 @@ GravityTestItem: {
 	// Tooltip: ""
 }
 
-CoffinSummon: {
-	// DisplayName: Urn of Souls
-	// Tooltip: Open in the deep pyramid chamber to awaken the ancient coffin
+CursedArtifact: {
+	// DisplayName: Cursed Artifact
+	/* Tooltip:
+		'''
+		Left click to resummon a dormant Cursed Coffin
+		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		''' */
 }
 
 // Dummy Item
@@ -3586,12 +3653,12 @@ VortexBooster: {
 	// Deactivate: -{0}% crit
 }
 
-CoffinRoominator: {
-	// DisplayName: Coffin Roominator
+CursedUrn: {
+	// DisplayName: Cursed Urn
 	/* Tooltip:
 		'''
-		Spawns a Cursed Coffin room on your cursor
-		Overrides existing Cursed Coffin rooms
+		Spawns a Vagrant Soul when hit
+		Generates naturally in the underground Desert
 		''' */
 }
 
@@ -3831,7 +3898,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		''' */
 }
 
@@ -3937,7 +4005,11 @@ DragonSupportStaff: {
 
 TigerFood: {
 	// DisplayName: Tiger Food
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Summons two dogs
+		'Allo Ghambo'
+		''' */
 }
 
 TreeChainsaw: {
@@ -4028,4 +4100,74 @@ DevianttStarterBag: {
 		{$CommonItemTooltip.RightClickToOpen}
 		'How'd I get these things? Magic.'
 		''' */
+}
+
+BurningDesire: {
+	// DisplayName: Burning Desire
+	/* Tooltip:
+		'''
+		Grants immunity to Fake Hearts
+		Creates a graze ring around you
+		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .02x, up to 1.3x
+		Grazing also grants Styx Energy when Anabasis Cell or Styx Armor is equipped
+		Bonus decreases over time and is fully lost on hit
+		''' */
+}
+
+SquirrelBreastplate: {
+	// DisplayName: Squirreltech Breastplate
+	// Tooltip: ""
+}
+
+SquirrelGreaves: {
+	// DisplayName: Squirreltech Greaves
+	// Tooltip: ""
+}
+
+SquirrelHelmet: {
+	// DisplayName: Squirreltech Helmet
+	// Tooltip: ""
+}
+
+LivingWoodPlanks: {
+	// DisplayName: Living Wood Planks
+	// Tooltip: "'Mass-produced for machine use'"
+}
+
+BrambleBattlemageHat: {
+	// DisplayName: Bramble Battlemage Hat
+	/* Tooltip:
+		'''
+		Increases maximum mana by 20
+		6% increased magic damage
+		''' */
+}
+
+BrambleBattlemageLeggings: {
+	// DisplayName: Bramble Battlemage Leggings
+	// Tooltip: 4% increased melee and magic damage
+}
+
+BrambleBattlemageRobe: {
+	// DisplayName: Bramble Battlemage Robe
+	// Tooltip: 4% increased melee and magic damage
+}
+
+RuneWizardStaff: {
+	// DisplayName: Runeflame Staff
+	/* Tooltip:
+		'''
+		Staff swings fire a spread of rune blasts
+		The spread is tighter the more mana you have
+		''' */
+}
+
+Bounshroom: {
+	// DisplayName: Bounshroom
+	// Tooltip: ""
+}
+
+BigBounshroom: {
+	// DisplayName: Big Bounshroom
+	// Tooltip: "'Bouncy Bouncy!'"
 }

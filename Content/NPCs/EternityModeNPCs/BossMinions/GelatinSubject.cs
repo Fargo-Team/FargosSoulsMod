@@ -1,5 +1,3 @@
-using Fargowiltas;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -21,7 +19,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public int ContactDamageTimer = 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Gelatin Subject");
             Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.QueenSlimeMinionPurple];
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;

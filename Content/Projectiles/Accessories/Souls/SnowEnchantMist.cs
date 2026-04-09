@@ -1,10 +1,7 @@
 ﻿using Fargowiltas.Common.Configs;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
@@ -74,8 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (!Main.dedServ)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);
-                if (BuildupMult > 0.3f) SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb with { Volume = 0.5f }, Projectile.Center);
+                if (BuildupMult > 0.3f) SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { Volume = 0.75f }, Projectile.Center);
             }
         }
         public override void AI()

@@ -43,6 +43,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             }
         }
 
+        public override bool PreAI()
+        {
+            if (Projectile.localAI[1] == 0)
+                Projectile.velocity = Vector2.Normalize(Projectile.velocity);
+            Projectile.localAI[1] = 1;
+            if (Projectile.velocity.LengthSquared() < 8 * 8)
+                Projectile.velocity *= 1.028f;
+            else
+                Projectile.velocity.ClampLength(0, 8);
+            return base.PreAI();
+        }
+
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;

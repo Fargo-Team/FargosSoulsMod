@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void Load()
         {
-            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", LumUtils.UniversalBindingFlags);
+            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
         }
         public static void ApprenticeShoot(Player player, int playerWhoAmI, Item item, int weaponDamage)
         {
@@ -73,7 +73,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class ApprenticeSupport : AccessoryEffect
     {
-        public override bool MutantsPresenceAffects => true;
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<ApprenticeEnchant>();
         public override bool ExtraAttackEffect => true;

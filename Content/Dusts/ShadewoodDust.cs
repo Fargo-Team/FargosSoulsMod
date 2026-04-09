@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,6 +24,9 @@ namespace FargowiltasSouls.Content.Dusts
         {
             if (dust.alpha > 0)
                 dust.alpha -= 20;
+
+            Lighting.AddLight((int)dust.position.X / 16, (int)dust.position.Y / 16, TorchID.Red, ((255f - dust.alpha) / 255f) * dust.scale * 0.5f);
+
             //life drain dust behavior
             if (dust.customData != null && dust.customData is Player player)
             {

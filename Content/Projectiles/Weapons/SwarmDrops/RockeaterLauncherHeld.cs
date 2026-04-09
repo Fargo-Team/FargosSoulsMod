@@ -1,20 +1,14 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using System;
 using System.Collections.Generic;
-using System.Security.Policy;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.FargoSoulsSets;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -88,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 velocity = dir * 24f;
                 Vector2 position = Projectile.Center + new Vector2(12, Projectile.direction > 0 ? 14 : -14).RotatedBy(Projectile.rotation) + dir * Projectile.width * 0.62f;
 
-                ShootTimer += player.FargoSouls().AttackSpeed;
+                ShootTimer += player.FargoSouls().CachedAttackSpeed;
                 if (ShootTimer > 5 && canShoot)
                 {
                     canShoot = false;

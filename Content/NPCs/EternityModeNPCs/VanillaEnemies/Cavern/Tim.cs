@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
             if (Timer == 55 && FargoSoulsUtil.HostCheck)
             {
-                HeldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextFloat(4, 8) * Vector2.Zero, ModContent.ProjectileType<TimInferno>(), npc.damage / 2, 1f, ai0: -1);
+                HeldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextFloat(4, 8) * Vector2.Zero, ModContent.ProjectileType<TimInferno>(), npc.defDamage / 2, 1f, ai0: -1);
                 npc.netUpdate = true;
             }
             else if (Timer > 55)
@@ -210,7 +210,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         float spread = 0.15f;
                         for (int i = 0; i < 4; i++)
                         {
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextFloat(6, 12) * Vector2.UnitX.RotatedBy(rot + Main.rand.NextFloat(-spread, spread)), ModContent.ProjectileType<TimFireball>(), npc.damage / 2, 1f);
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextFloat(6, 12) * Vector2.UnitX.RotatedBy(rot + Main.rand.NextFloat(-spread, spread)), ModContent.ProjectileType<TimFireball>(), npc.defDamage / 2, 1f);
                         }
                     }
                 }
@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 {
                     SoundEngine.PlaySound(SoundID.Item8, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 12 * Vector2.UnitX.RotatedBy((p.Center - npc.Center).ToRotation()), ModContent.ProjectileType<TimMagicBlast>(), npc.damage, 2f);
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 12 * Vector2.UnitX.RotatedBy((p.Center - npc.Center).ToRotation()), ModContent.ProjectileType<TimMagicBlast>(), npc.defDamage, 2f);
                 }
             }
 
@@ -258,7 +258,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 SoundEngine.PlaySound(SoundID.Item44, npc.Center);
                 if (FargoSoulsUtil.HostCheck)
-                    HeldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center - 20 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<TimHatSummon>(), npc.damage / 2, 2f);
+                    HeldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center - 20 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<TimHatSummon>(), npc.defDamage / 2, 2f);
                 npc.netUpdate = true;
             }
 

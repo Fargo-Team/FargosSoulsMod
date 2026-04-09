@@ -1,11 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Common.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -22,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;
 
         public bool IsItemGizmoStorable(Item item) {
-            if (item.favorited || (!FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
+            if (item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
                 return false;
 
             foreach (Item i in storedItems)
@@ -150,9 +145,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             base.ModifyTooltips(item, tooltips);
 
-            if (FargoSoulsSets.Items.HasPassiveInventoryEffects[item.type])
+            if (SoulsItemSets.HasPassiveInventoryEffects[item.type])
             {
-                TooltipLine line = new(Mod, "gizmo", Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
+                TooltipLine line = new(Mod, "gizmo", "[s:FargowiltasSouls/CanBeStoredInGizmosBox] " + Language.GetTextValue($"Mods.{Mod.Name}.Items.BoxofGizmos.Storable"));
                 tooltips.Add(line);
             }
         }

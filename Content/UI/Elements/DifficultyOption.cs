@@ -7,6 +7,7 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Creative;
@@ -102,9 +103,19 @@ namespace FargowiltasSouls.Content.UI.Elements
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
-                netMessage.Write((byte)0); // 0 = disable emode
+                netMessage.Write((byte)0); // 0 = disable emode              
                 netMessage.Send();
             }
+            List<int> type = [NPCID.EaterofWorldsHead, NPCID.WallofFlesh, NPCID.SkeletronPrime, NPCID.TheDestroyer, NPCID.Golem, NPCID.MoonLordCore];
+            for (int i = 0; i < type.Count; i++)
+            {
+                if (Main.dedServ)
+                    return;
+                NPCID.Sets.NPCBestiaryDrawOffset[type[i]] = NPCID.Sets.NPCBestiaryDrawOffset[type[i]] with
+                {
+                    CustomTexturePath = $"Terraria/Images/UI/Bestiary/NPCs/NPC_{type[i]}"
+                };
+            }           
         }
         public override void OnClicked()
         {
@@ -168,6 +179,16 @@ namespace FargowiltasSouls.Content.UI.Elements
 
                 FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
             }
+            List<int> type = [NPCID.EaterofWorldsHead, NPCID.WallofFlesh, NPCID.SkeletronPrime, NPCID.TheDestroyer, NPCID.Golem, NPCID.MoonLordCore];
+            for (int i = 0; i < type.Count; i++)
+            {
+                if (Main.dedServ)
+                    return;
+                NPCID.Sets.NPCBestiaryDrawOffset[type[i]] = NPCID.Sets.NPCBestiaryDrawOffset[type[i]] with
+                {
+                    CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}"
+                };
+            }                           
         }
         public override void OnClicked()
         {
@@ -233,6 +254,17 @@ namespace FargowiltasSouls.Content.UI.Elements
                 Projectile.NewProjectile(Main.LocalPlayer.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, deviType);
 
                 FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue("Mods.Fargowiltas.NPCs.Deviantt.DisplayName"));
+            }
+
+            List<int> type = [NPCID.EaterofWorldsHead, NPCID.WallofFlesh, NPCID.SkeletronPrime, NPCID.TheDestroyer, NPCID.Golem, NPCID.MoonLordCore];
+            for (int i = 0; i < type.Count; i++)
+            {
+                if (Main.dedServ)
+                    return;
+                NPCID.Sets.NPCBestiaryDrawOffset[type[i]] = NPCID.Sets.NPCBestiaryDrawOffset[type[i]] with
+                {
+                    CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}"
+                };
             }
         }
         public override void OnClicked()

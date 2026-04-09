@@ -2,8 +2,8 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             //Item.UseSound = SoundID.Item62 with { Volume = 0.4f };
             Item.useAmmo = AmmoID.Rocket;
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<RockeaterLauncherHeld>();
             Item.channel = true;
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             if (lastLMouse && !Main.mouseLeft && CanUseItem(player) && FargoSoulsUtil.ActuallyClickingInGameplay(player))
             {
-                delay = (int)MathF.Ceiling(20f / player.FargoSouls().AttackSpeed);
+                delay = (int)MathF.Ceiling(20f / player.FargoSouls().CachedAttackSpeed);
             }
             if (delay-- < 0)
             {
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<EaterLauncherJr>())
+            .AddIngredient(ModContent.ItemType<Blastbiter>())
             .AddIngredient(ModContent.ItemType<EnergizerWorm>())
             .AddIngredient(ItemID.LunarBar, 10)
 

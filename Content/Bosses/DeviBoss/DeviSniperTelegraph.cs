@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

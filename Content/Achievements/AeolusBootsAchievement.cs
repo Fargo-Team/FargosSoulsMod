@@ -1,13 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
 using Terraria.Achievements;
-using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Achievements
@@ -26,5 +19,6 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new After("GET_TERRASPARK_BOOTS");
+        public override Position GetAdvisorPosition() => new After("PHOTOSYNTHESIS");
     }
 }

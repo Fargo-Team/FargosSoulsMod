@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -15,6 +16,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
         public override void SetDefaults()
         {
             Item.damage = 22;
@@ -39,8 +47,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             player.AddBuff(ModContent.BuffType<ExpixiveBuff>(), 2);
             velocity = velocity.RotatedBy(Math.PI / 2) * 10;
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback, default, velocity);
-            player.SpawnMinionOnCursor(source, player.whoAmI, type, Item.damage, knockback, default, -velocity);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            int finalDamage = (int)statModifier.ApplyTo(Item.damage);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, finalDamage, knockback, default, velocity);
+            player.SpawnMinionOnCursor(source, player.whoAmI, type, finalDamage, knockback, default, -velocity);
             return false;
         }
 

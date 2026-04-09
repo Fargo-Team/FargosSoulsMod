@@ -1,15 +1,12 @@
-using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -19,7 +16,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -1102,7 +1098,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public static void PierceResistance(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
             if (!FargoSoulsUtil.IsSummonDamage(projectile)
-            && !FargoSoulsSets.Projectiles.PierceResistImmune[projectile.type]
+            && !SoulsProjectileSets.PierceResistImmune[projectile.type]
             && !EModeGlobalProjectile.PierceResistImmuneAiStyles.Contains(projectile.aiStyle)
             && !projectile.FargoSouls().IsAHeldProj)
             {

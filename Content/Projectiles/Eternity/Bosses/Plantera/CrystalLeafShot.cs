@@ -1,19 +1,13 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.Drawing;
-using Terraria.GameContent.UI.Chat;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -154,12 +148,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             VanillaAIStyleCrystalLeafShot();
         }
 
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (target.hurtCooldowns[1] == 0)
-            {
-                target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
-            }
+            target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

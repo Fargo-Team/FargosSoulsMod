@@ -1,9 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -90,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.GetCooldown<PearlwoodEffect>() <= 0 || critChance <= 0 || critChance >= 100)
                 return;
 
-            if (typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool? is not null)
+            if (FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool? is not null)
                 return;
 
             int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;
@@ -108,7 +105,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffect<PearlwoodEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            player.SetCooldown<PearlwoodManaEffect>(60 * 3);
+            player.SetCooldown<PearlwoodEffect>(60 * 3);
 
             if (player.HasEffect<PearlwoodStarEffect>())
             {

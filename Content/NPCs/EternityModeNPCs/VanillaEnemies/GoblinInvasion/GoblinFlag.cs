@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -34,56 +31,114 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             NPC.height = 250;
             NPC.noTileCollide = true;
             NPC.noGravity = true;
-            NPC.knockBackResist = 0;
+            NPC.knockBackResist = 0.1f;
             NPC.aiStyle = -1;
             NPC.HitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4], Volume = 0.2f };
             NPC.DeathSound = FargosSoundRegistry.TrojanHeadDeath;
             NPC.friendly = false;
+            Main.npcFrameCount[Type] = 6;
             base.SetDefaults();
+        }
+        public override void FindFrame(int frameHeight)
+        {
+            NPC.frameCounter++;
+            if (NPC.frameCounter >= 7)
+            {
+                NPC.frame.Y++;
+                if (NPC.frame.Y >= 6)
+                {
+                    NPC.frame.Y = 0;
+                }
+                NPC.frameCounter = 0;
+            }
+            
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             //NPC.spriteDirection = -GoblinSystem.InvasionSide;
             Asset<Texture2D> t = TextureAssets.Npc[Type];
-            Asset<Texture2D> floor = TextureAssets.Extra[ExtrasID.PortalGateHalo2];
+            Rectangle source = new Rectangle(0, t.Height() / 6 * NPC.frame.Y, t.Width(), t.Height() / 6);
             int pieces = 25;
-            for (int i = 0; i < pieces; i++)
+            for (int i = 1; i <= pieces; i++)
             {
-                Rectangle source = new(0, t.Height() - (t.Height() / pieces * (i+1)), t.Width(), t.Height() / pieces);
+                Rectangle pource = new(0, source.Y + (t.Height()/6) - (int)(source.Height / (float)pieces * (i)), source.Width, source.Height / pieces);
                 float x = NPC.ai[1] / 60;
                 float rotation = Utils.AngleLerp(0, MathHelper.ToRadians(i) * NPC.spriteDirection, MathF.Sin(5 * MathF.PI * x) * x);
-                Vector2 drawpos = NPC.Bottom + new Vector2(0, - (i)*((float)t.Height()/pieces)).RotatedBy(rotation/2);
+                Vector2 drawpos = NPC.Bottom + new Vector2(0, - (i)*((float)source.Height /pieces-0.4f)+7).RotatedBy(rotation/2);
                 //Main.NewText(rotation);
-                spriteBatch.Draw(t.Value, drawpos - screenPos, source, drawColor, rotation, new Vector2(source.Width / 2, source.Height / 2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
+                spriteBatch.Draw(t.Value, drawpos - screenPos, pource, drawColor, rotation, new Vector2(pource.Width / 2, pource.Height / 2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
             }
 
-            Rectangle mid = new Rectangle(44, 0, 44, 88);
-            Rectangle left = new Rectangle(34, 0, 10, 88);
-            Rectangle right = new Rectangle(88, 0, 10, 88);
-            spriteBatch.UseBlendState(BlendState.Additive);
-            Color color = Color.Purple * (NPC.localAI[2] / 60);
-            Vector2 pos = new Vector2(NPC.localAI[0], NPC.localAI[1]) - Main.screenPosition;
+            Color darkColor = Color.Magenta;
+            Color mediumColor = Color.MediumPurple;
+            Color lightColor2 = Color.Lerp(Color.Purple, Color.White, 0.35f);
+            Vector2 auraPos = NPC.Center;
+            float radius = 400;
+            var target = Main.LocalPlayer;
+            var blackTile = TextureAssets.MagicPixel;
+            var diagonalNoise = FargoAssets.WavyNoise;
+            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                return false;
+            float maxOpacity = 1f;
 
-            spriteBatch.Draw(floor.Value, pos + new Vector2(-220,0), left, color, 0, new Vector2(left.Width, left.Height-4), new Vector2(1, 1), SpriteEffects.None, 0);
-            spriteBatch.Draw(floor.Value, pos, mid, color, 0, new Vector2(mid.Width/2, mid.Height-4), new Vector2(10, 1), SpriteEffects.None, 0);
-            spriteBatch.Draw(floor.Value, pos + new Vector2(220, 0), right, color, 0, new Vector2(0, right.Height - 4), new Vector2(1, 1), SpriteEffects.None, 0);
+            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
+            borderShader.TrySetParameter("colorMult", 7.35f);
+            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+            borderShader.TrySetParameter("radius", radius);
+            borderShader.TrySetParameter("anchorPoint", auraPos);
+            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
+            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            borderShader.TrySetParameter("playerPosition", target.Center);
+            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
+            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
+            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+            borderShader.TrySetParameter("opacityAmp", 1.5f * (NPC.localAI[2] / 60));
+
+            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            //Main.spriteBatch.End();
+            //Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+            //Rectangle mid = new Rectangle(44, 0, 44, 88);
+            //Rectangle left = new Rectangle(34, 0, 10, 88);
+            //Rectangle right = new Rectangle(88, 0, 10, 88);
+            //spriteBatch.UseBlendState(BlendState.Additive);
+            //Color color = Color.Purple * (NPC.localAI[2] / 60);
+            //Vector2 pos = new Vector2(NPC.localAI[0], NPC.localAI[1]) - Main.screenPosition;
+            //spriteBatch.Draw(floor.Value, pos + new Vector2(-440,0), left, color, 0, new Vector2(left.Width, left.Height-4), new Vector2(1, 1), SpriteEffects.None, 0);
+            //spriteBatch.Draw(floor.Value, pos, mid, color, 0, new Vector2(mid.Width/2, mid.Height-4), new Vector2(20, 1), SpriteEffects.None, 0);
+            //spriteBatch.Draw(floor.Value, pos + new Vector2(440, 0), right, color, 0, new Vector2(0, right.Height - 4), new Vector2(1, 1), SpriteEffects.None, 0);
             spriteBatch.ResetToDefault();
             //spriteBatch.Draw(t.Value, NPC.Center - screenPos, null, drawColor, NPC.rotation, new Vector2(t.Width()/2, t.Height()/2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
             return false;
         }
-        public override void OnHitByProjectile(Projectile projectile, NPC.HitInfo hit, int damageDone)
+        public override void HitEffect(NPC.HitInfo hit)
         {
+            float value = hit.Knockback * 20;
+            if (NPC.life <= 0)
+            {
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Top, NPC.velocity + new Vector2(value * hit.HitDirection * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore2").Type);
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Top + new Vector2(0, 20), NPC.velocity + new Vector2(value * hit.HitDirection * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore1").Type);
+                for (int i = 0; i < NPC.height-20; i += 20)
+                {
+                    int g = Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom - new Vector2(0, i), NPC.velocity + new Vector2(value * hit.HitDirection / ((NPC.height - i)/20)*0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore3").Type);
+                    Main.gore[g].drawOffset = new Vector2(0, -14);
+                }
+            }
             
-            if (damageDone > NPC.ai[1])
-            NPC.ai[1] = damageDone;
-            base.OnHitByProjectile(projectile, hit, damageDone);
+            if (value > NPC.ai[1])
+                NPC.ai[1] = value;
         }
-        public override void OnHitByItem(Player player, Item item, NPC.HitInfo hit, int damageDone)
+        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            if (damageDone > NPC.ai[1])
-                NPC.ai[1] = damageDone;
-            base.OnHitByItem(player, item, hit, damageDone);
+            base.ModifyIncomingHit(ref modifiers);
         }
+        
         public override bool? CanFallThroughPlatforms()
         {
             return true;
@@ -102,6 +157,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!NPC.HasValidTarget)
             {
                 NPC.TargetClosest();
+            }
+            if (Main.invasionType != InvasionID.GoblinArmy)
+            {
+                NPC.StrikeInstantKill();
+                return;
             }
             NPC.hide = true;
             //NPC.spriteDirection = 1;
@@ -134,13 +194,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (NPC.localAI[2] < 60) NPC.localAI[2]++;
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    if (Goblins.GoblinTypes.Contains(Main.npc[i].type) && Main.npc[i].active && NPC.Bottom.Distance(Main.npc[i].Center) < 300)
+                    if (Goblins.GoblinTypes.Contains(Main.npc[i].type) && Main.npc[i].active && NPC.Bottom.Distance(Main.npc[i].Center) < 400)
                     {
 
                         Main.npc[i].GetGlobalNPC<Goblins>().BuffedTime = 60;
                     }
                 }
-                
+                NPC.velocity = Vector2.Zero;
             }
             if (NPC.ai[2] == 1)
             {
@@ -174,6 +234,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 if (NPC.localAI[2] > 0) NPC.localAI[2]--;
                 NPC.velocity.Y += 0.3f;
+                
             }
             else if (NPC.ai[2] == 0)
             {

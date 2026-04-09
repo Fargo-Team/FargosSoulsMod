@@ -1,4 +1,4 @@
-NutsAndBolts: {
+﻿NutsAndBolts: {
 	DisplayName: Nuts and Bolts
 	Author: от ProduceVGM
 }
@@ -35,5 +35,5 @@ Laevateinn: {
 
 FinalWave: {
 	// DisplayName: Final Wave
-	// Author: by Zentaque & Azathoth
+	Author: от Zentaque и Azathoth
 }

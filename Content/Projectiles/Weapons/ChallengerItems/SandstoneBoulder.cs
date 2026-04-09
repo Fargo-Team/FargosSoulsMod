@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 timer++;
                 if (timer >= 30 && !player.channel && !player.CCed && !player.noItems)
                 {
-                    float angle = Projectile.Center.AngleTo(Main.MouseWorld);
+                    float angle = Projectile.Center.AngleTo(player.FargoSouls().LocalMousePosition);
                     Projectile.velocity = new Vector2(22f, 0f).RotatedBy(angle);
                     Projectile.velocity += player.velocity / 1.25f;
                     launched = true;
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, rot + MathHelper.Pi);
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, rot + MathHelper.Pi);
-                Projectile.direction = Main.MouseWorld.DirectionTo(player.Center).X < 0 ? 1 : -1;
+                Projectile.direction = player.FargoSouls().LocalMousePosition.DirectionTo(player.Center).X < 0 ? 1 : -1;
                 player.ChangeDir(Projectile.direction);
                 Projectile.spriteDirection = Projectile.direction;
 
@@ -138,10 +138,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            Vector2 drawPos = Projectile.Center - Main.screenPosition;
+            Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
             float rot = Projectile.rotation;
             SpriteEffects flip = Projectile.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Main.EntitySpriteDraw(texture, drawPos, texture.Frame(), lightColor, rot, new Vector2(texture.Width / 2, texture.Height / 2), Projectile.scale, flip);
+            Main.EntitySpriteDraw(texture, drawPos.Floor(), texture.Frame(), lightColor, rot, new Vector2(texture.Width / 2, texture.Height / 2), Projectile.scale, flip);
             return false;
         }
 

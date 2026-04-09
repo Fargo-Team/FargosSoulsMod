@@ -1,4 +1,3 @@
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -18,13 +17,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public abstract Color nameColor { get; }
         public bool IsAccessory = false;
         public string wizardEffect()
-        {
-            string key = $"Mods.{Mod.Name}.WizardEffect.{Name.Replace("Enchantment", "").Replace("Enchant", "")}";
+        { 
+            string key = $"Mods.{Mod.Name}.Items.{Name}.WizardEffect";
             if (!Language.Exists(key)) // if there's no localization entry
-                return Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.NoUpgrade");
+                return Language.GetTextValue($"Mods.FargowiltasSouls.Items.NoUpgrade");
             string text = Language.GetTextValue(key);
             if (text.Length <= 1) //if it's empty
-                return Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.NoUpgrade");
+                return Language.GetTextValue($"Mods.FargowiltasSouls.Items.NoUpgrade");
             return text;
         }
 
@@ -53,13 +52,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (localSoulsPlayer.ForceEffect(Type))
                 {
                     if (wizardEffect().Length != 0)
-                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.Active")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
+                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Active")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
                 }
                 else
                 {
                     if (wizardEffect().Length != 0)
                     {
-                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.Inactive")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
+                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Inactive")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
                         tooltips[tooltips.Count - 1].OverrideColor = Color.Gray;
                     }
                 }

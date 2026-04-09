@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories
 {
@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
 
         public override void SetStaticDefaults()
         {
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

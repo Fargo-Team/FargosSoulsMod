@@ -1,14 +1,14 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     //[AutoloadBossHead]
     public class CursedSpirit : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
@@ -50,19 +51,15 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #region Standard
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = 9;
+            Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.TrailCacheLength[NPC.type] = 20;
             NPCID.Sets.TrailingMode[NPC.type] = 3;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
 
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+            NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+
             this.ExcludeFromBestiary();
-            NPC.AddDebuffImmunities(
-            [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
-            ]);
         }
         public override void SetDefaults()
         {
@@ -275,11 +272,24 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     NPC.velocity *= 0.2f;
                     victim.velocity = Vector2.Zero;
                     victim.Center = Vector2.Lerp(victim.Center, NPC.Center, 0.1f);
+                    victim.FargoSouls().IsGrabbedBySpirit = true;
                 }
                 else // escaped
                 {
                     BittenPlayer = -1;
                     BiteTimer = -90; //cooldown
+
+                    // Play sound effect and release bandage gores
+                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, victim.Center);
+                    if (!Main.dedServ)
+                    {
+                        for (int i = 1; i <= 3; i++)
+                        {
+                            Vector2 pos = victim.position + new Vector2(Main.rand.NextFloat(victim.width), Main.rand.NextFloat(victim.height));
+                            if (!Main.dedServ)
+                                Gore.NewGore(NPC.GetSource_FromThis(), pos, victim.velocity, ModContent.Find<ModGore>(Mod.Name, $"BandageGore{i}").Type, 1);
+                        }
+                    }
 
                     // dash away otherwise it's bullshit
                     NPC.velocity = -NPC.SafeDirectionTo(victim.Center) * 12;
@@ -287,6 +297,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     victim.immuneTime = Math.Max(victim.immuneTime, 30);
                     victim.hurtCooldowns[0] = Math.Max(victim.hurtCooldowns[0], 30);
                     victim.hurtCooldowns[1] = Math.Max(victim.hurtCooldowns[1], 30);
+                    victim.FargoSouls().IsGrabbedBySpirit = false;
 
                     NPC.netUpdate = true;
                     Timer = 0;
@@ -596,21 +607,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         void LerpScale(float target, float speed = 0.15f) => NPC.scale = (float)Utils.Lerp(NPC.scale, target, speed);
         #endregion
         #region Overrides
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            //TODO: gore
-            /*
-            if (NPC.life <= 0)
-            {
-                for (int i = 1; i <= 4; i++)
-                {
-                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronGore{i}").Type, NPC.scale);
-                }
-            }
-            */
-        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
@@ -680,7 +676,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.frame.Y = frameHeight * Frame;
             NPC.frame.Width = 120;
 
-            if (SlowChargeStates.Contains(State))
+            if (BittenPlayer != -1)
+                NPC.frame.X = 240;
+            else if (SlowChargeStates.Contains(State))
                 NPC.frame.X = 120;
             else
                 NPC.frame.X = 0;

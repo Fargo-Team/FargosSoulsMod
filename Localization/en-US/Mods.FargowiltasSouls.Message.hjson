@@ -1,4 +1,4 @@
-MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} surges with new power...!"
+﻿MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} surges with new power...!"
 
 WorldUpdatingSystem: {
 	EternityOn: Eternity Mode activated!
@@ -15,6 +15,12 @@ WorldUpdatingSystem: {
 	TavernkeepPortal: A foul energy radiates nearby...
 }
 
+VagrantSoul: {
+	VagrantSoul1: The spirit hurries away, whispers left in its wake...
+	VagrantSoul2: A rumble echoes from the pyramid...
+}
+
+WorldGen.Pyramid: Burying a sarcophagus
 Revived: You've been revived!
 NoMusic1: Fargo's Music Mod not found!
 NoMusic2: Please install Fargo's Music Mod for the full experience!!

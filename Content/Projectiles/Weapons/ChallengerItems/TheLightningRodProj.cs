@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             
             if (Projectile.ai[0] == 0f) //while held
             {
-                Projectile.localAI[0] += player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().AttackSpeed - 1f;
+                Projectile.localAI[0] += player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
 
                 Projectile.timeLeft = maxTime + 2;
 

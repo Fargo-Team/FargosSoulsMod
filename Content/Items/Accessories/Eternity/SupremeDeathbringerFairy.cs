@@ -1,6 +1,8 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -17,13 +19,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SupremeDashEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
+        }
+
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightRed;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 4);
             //Item.defense = 2;
         }
@@ -47,7 +56,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
             //player.GetDamage(DamageClass.Generic) += 0.1f;
-            player.AddEffect<AgitatingLensEffect>(Item);
             player.AddEffect<AgitatingLensInstall>(Item);
             //player.AddEffect<DebuffInstallKeyEffect>(Item);
 
@@ -69,8 +77,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
-            //player.AddEffect<SkeleMinionEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
+            player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps
             player.buffImmune[BuffID.Slow] = true;

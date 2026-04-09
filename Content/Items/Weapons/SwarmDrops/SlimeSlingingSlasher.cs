@@ -1,11 +1,8 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
-using Microsoft.Xna.Framework;
-using System;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6;
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
             Item.scale = 1.5f;

@@ -1,8 +1,6 @@
 using FargowiltasSouls.Content.Tiles.MusicBoxes;
 using FargowiltasSouls.Core;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.MusicBoxes

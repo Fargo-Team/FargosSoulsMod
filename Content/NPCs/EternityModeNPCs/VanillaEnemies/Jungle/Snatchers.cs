@@ -3,18 +3,14 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Mushroom;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Steamworks;
 using System;
 using System.IO;
-using System.Runtime.Intrinsics.X86;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -286,7 +282,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             if (AttackTimer % 30 == 0)
             {
                 if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.rotation.ToRotationVector2() * 13, ModContent.ProjectileType<MushroomSpore>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.rotation.ToRotationVector2() * 13, ModContent.ProjectileType<MushroomSpore>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
                 npc.velocity -= npc.rotation.ToRotationVector2() * 3;
                 SoundEngine.PlaySound(SoundID.NPCHit1, npc.Center);
             }
@@ -328,7 +324,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 JawOpenness = MathHelper.Lerp(0.8f, 0.9f, MathF.Sin(AttackTimer/5f));
                 SoundEngine.PlaySound(SoundID.Item34 with { SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, npc.Center);
                 if (AttackTimer % 5 == 0 && FargoSoulsUtil.HostCheck) 
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + npc.rotation.ToRotationVector2()*70, npc.rotation.ToRotationVector2()*3, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center + npc.rotation.ToRotationVector2()*70, npc.rotation.ToRotationVector2()*3, ModContent.ProjectileType<CursedFlameThrower>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
             }
             if (AttackTimer >= 140 || !npc.HasValidTarget)
             {

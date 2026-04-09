@@ -49,7 +49,6 @@
 // BeeEffect: Bee Flowers
 // BeetleEffect: Beetles
 // CactusEffect: Cactus Needles
-// CactusPassiveEffect: Passive Cactuses
 // PumpkinEffect: Grow Pumpkins
 // SpiderEffect: Spider Crits
 // TurtleEffect: Turtle Shell
@@ -102,7 +101,7 @@
 // MasoCarrotEffect: Carrot Zoom
 // RainbowHealEffect: Auto-Use Healing Potions
 // DeerSinewEffect: Deer Sinew Dash
-// ZephyrJump: Fart Jump
+// ZephyrJump: Zephyrus Jump
 // MasoAeolusFlower: Flower Boots
 // MasoAeolusFrog: Frog Jump
 // SinisterIconEffect: Sinister Icon Spawn Rates
@@ -110,15 +109,13 @@
 // MasoGraze: Graze
 // MasoGrazeRing: Graze Radius Visual
 // DevianttHearts: Homing Hearts On Hit
-// AbomWandCrit: Spectral Abominationn Support
 // SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 // SlimyShieldEffect: Slimy Balls
 // PlatformFallthroughEffect: Fall Through Platforms
 // SlimeFallEffect: Increased Fall Speed
-// AgitatingLensEffect: Scythes When Dashing
 // AgitatingLensInstall: Berserker Install
+// LensDashBoost: Increased Dash Speed
 // SkeleMinionEffect: Skeletron Arms Minion
-// NecroBrewSpin: Skeletron Spin Dash
 // DeerclawpsEffect: Deerclawps Spike Dash Trail
 // BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 // TimsConcoctionEffect: Tim's Concoction
@@ -137,7 +134,7 @@
 // RemoteLightningEffect: Lightning Strike
 // PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 // RottingHeartEaters: Tiny Eaters
-// GuttedHeartMinions: Creeper Shield
+// GuttedHeartEffect: Creeper Shield
 // GelicWingSpikes: Gelic Spikes
 // GelicWingJump: Gelic Jump
 // PungentEyeballCursor: Pungent Eye Cursor

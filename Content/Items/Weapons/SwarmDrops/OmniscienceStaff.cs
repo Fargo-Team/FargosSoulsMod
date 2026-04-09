@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -48,8 +47,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             player.AddBuff(Item.buffType, 2);
             velocity = velocity.RotatedBy(Math.PI / 2);
 
-            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticRetinazer>(), Item.damage, knockback, default, velocity);
-            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticSpazmatism>(), Item.damage, knockback, default, -velocity);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            int finalDamage = (int)statModifier.ApplyTo(Item.damage);
+
+            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticRetinazer>(), finalDamage, knockback, default, velocity);
+            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticSpazmatism>(), finalDamage, knockback, default, -velocity);
             return false;
         }
 

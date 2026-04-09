@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
@@ -12,10 +13,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     public class EgyptianFlail : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
         public override void SetDefaults()
         {
             Item.DefaultToWhip(ModContent.ProjectileType<EgyptianFlailProjectile>(), 10, 2, 4, 40);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.value = Item.sellPrice(0, 2);
         }
 
@@ -23,12 +30,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (Main.myPlayer == player.whoAmI) 
+            for (float i = -10f; i <= 10f; i += 10f)
             {
-                for (float i = -10f; i <= 10f; i += 10f)
-                {
-                    Projectile.NewProjectile(source, player.Center, velocity, ModContent.ProjectileType<EgyptianFlailProjectile>(), damage, knockback, player.whoAmI, i, modPlayer.EgyptianFlailCD);
-                }
+                Projectile.NewProjectile(source, player.Center, velocity, ModContent.ProjectileType<EgyptianFlailProjectile>(), damage, knockback, player.whoAmI, i, modPlayer.EgyptianFlailCD);
             }
             return false;
         }
@@ -36,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void HoldItem(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.EgyptianFlailCD <= 0 && player.HandPosition != null)
+            if (Main.myPlayer == player.whoAmI && modPlayer.EgyptianFlailCD <= 0 && player.HandPosition != null)
             {
                 Dust d = Dust.NewDustPerfect(player.HandPosition.Value - player.velocity, DustID.Shadowflame, Scale: 1.5f);
                 d.velocity *= 0f;

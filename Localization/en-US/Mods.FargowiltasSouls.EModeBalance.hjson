@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:Eternity Mode: ]"
-Buff: "[c/00ff00:Eternity Mode: ]"
-Neutral: "[c/ffff00:Eternity Mode: ]"
 Damage: Reduced damage by {0}%
 DamagePositive: Increased damage by {0}%
 Speed: Reduced speed by {0}%
@@ -21,12 +18,12 @@ ZenithHitRate: "Vastly reduced hit rate, improves by defeating: "
 VampireKnives: Reduced lifesteal rate when above 50% life
 Zapinator: Cannot receive random damage multipliers
 CoinGun: Damage of Platinum and Gold Coins heavily reduced, damage of Silver Coins slightly reduced, and damage of Copper Coins increased
-OOAWaves: Reworked event wave progression
+OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 OOASet: Set bonus increases minimum summon damage when you attack using other classes
 MiningHelmet: Increases Undead Miner spawn rates
 MoonsDrops: Bosses and minibosses drop no items until wave {0}
 MoonsWaves: Dying decreases wave progress
-WhipSpeed: Does not benefit from melee speed bonuses
+//WhipSpeed: Does not benefit from melee speed bonuses
 WhipStack: Tag damage has reduced effect when stacked
 DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -79,3 +76,7 @@ AntiSpam: Controlled projectiles hit faster
 Tipsy: Tipsy buff additionally reduces defense by 2
 SkyFracture: Increased projectile speed
 FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
+AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+ImprovedGroundMinion: Improved minion targetting behaviour
+ManaRegen: Part of effect is now granted by default

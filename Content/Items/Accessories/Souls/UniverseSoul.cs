@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
@@ -19,15 +20,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 7;
 
         public override void SetDefaults()
         {
             base.SetDefaults();
 
             Item.value = 5000000;
-            Item.rare = ItemRarityID.Expert;
-            Item.expert = true;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
+            //Item.expert = true;
             //Item.defense = 0;
 
             Item.width = 5;

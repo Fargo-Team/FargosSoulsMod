@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:永恒模式：]"
-Buff: "[c/00ff00:永恒模式：]"
-Neutral: "[c/ffff00:永恒模式：]"
 Damage: 伤害降低{0}%
 DamagePositive: 伤害提升{0}%
 Speed: 攻击速度降低{0}%
@@ -21,12 +18,12 @@ ZenithHitRate: 造成伤害的频率大幅降低，通过击败下列Boss可提�
 VampireKnives: 生命值高于33%时削弱吸血能力
 Zapinator: 无法堆叠弹幕伤害
 CoinGun: 铂金币和金币的伤害大幅降低，银币的伤害略微降低，铜币的伤害增加
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 OOASet: 当你使用其他职业的武器攻击时，抵消部分召唤伤害降低惩罚
 MiningHelmet: 提高不死矿工的刷新率
 MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
-WhipSpeed: 不接受近战攻速加成
+//WhipSpeed: Does not benefit from melee speed bonuses
 WhipStack: 标记伤害堆叠时效果降低
 DefensePrefix: 词缀效果调整：+5 最大生命值，但困难模式前从词缀获得的防御-1
 DefensePrefix_HM: 词缀效果调整：+5 最大生命值
@@ -79,3 +76,7 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+// TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
+// AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+// ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegen: Part of effect is now granted by default

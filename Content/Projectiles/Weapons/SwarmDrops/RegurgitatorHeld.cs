@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Timer = -206;
                     }
 
-                    Timer += player.FargoSouls().AttackSpeed;
+                    Timer += player.FargoSouls().CachedAttackSpeed;
                     if (Timer >= -150) //~50f of endlag, holdout should stay if you hold when it ends
                     {
                         Timer = 0;
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
                 else if (player.channel) //holding
                 {
-                    Timer += player.FargoSouls().AttackSpeed;
+                    Timer += player.FargoSouls().CachedAttackSpeed;
 
                     if (Timer > -11)
                     {

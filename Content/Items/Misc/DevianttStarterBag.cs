@@ -3,11 +3,6 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -65,6 +60,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
 
             bool isTerry = player.name.ToLower().Contains("terry");
+            bool isLumina = player.Patreon().Lumina;
 
             if (isTerry)
             {
@@ -75,6 +71,20 @@ namespace FargowiltasSouls.Content.Items.Misc
                 Item.NewItem(null, player.Center, ItemID.LifeCrystal, 4);
                 Item.NewItem(null, player.Center, ItemID.ManaCrystal, 2);
                 Item.NewItem(null, player.Center, ModContent.ItemType<SandsofTime>());
+            }
+
+            if (isLumina)
+            {
+                Item.NewItem(null, player.Center, ItemID.CatEars);
+                Item.NewItem(null, player.Center, ItemID.ArkhalisShirt);
+                Item.NewItem(null, player.Center, ItemID.Yoraiz0rPants);
+                Item.NewItem(null, player.Center, ItemID.PanicNecklace);
+                Item.NewItem(null, player.Center, ItemID.WingsNebula);
+                Item.NewItem(null, player.Center, ItemID.TerrasparkBoots);
+                Item.NewItem(null, player.Center, ItemID.RainbowCursor);
+                Item.NewItem(null, player.Center, ItemID.PurpleDye);
+                Item.NewItem(null, player.Center, ItemID.BrightPurpleDye);
+                Item.NewItem(null, player.Center, ItemID.NebulaDye);
             }
 
             //only give once per world

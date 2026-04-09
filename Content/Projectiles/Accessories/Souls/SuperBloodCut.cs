@@ -90,6 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Main.projectile[p].idStaticNPCHitCooldown = 120;
                         Main.projectile[p].extraUpdates = 2;
                         Main.projectile[p].DamageType = DamageClass.Melee;
+                        Main.projectile[p].light = 0.1f;
                     }
                 }
             }

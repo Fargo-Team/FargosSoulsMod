@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.DataStructures;
@@ -18,7 +20,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(7, 5));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
 
         public override void SetDefaults()
@@ -26,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightPurple;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
 
@@ -47,7 +51,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
             player.statLifeMax2 += player.statLifeMax / 10;
             player.AddEffect<GuttedHeartEffect>(Item);
-            player.AddEffect<GuttedHeartMinions>(Item);
 
             //gelic effect
             player.FargoSouls().GelicWingsItem = Item;

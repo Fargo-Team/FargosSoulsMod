@@ -6,8 +6,6 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.Audio;
-using System.Linq;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons

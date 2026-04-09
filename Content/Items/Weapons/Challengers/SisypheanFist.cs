@@ -1,10 +1,11 @@
-﻿using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using System;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using FargowiltasSouls.Assets.Textures;
+using System;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
@@ -13,6 +14,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
         private int delay = 0;
         private bool LastMouse = false;
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
 
         public override void SetDefaults()
         {
@@ -26,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.shoot = ModContent.ProjectileType<SandstoneBoulder>();
             Item.DamageType = DamageClass.Melee;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.Green;
             Item.autoReuse = true;
             Item.noUseGraphic = true;
             Item.knockBack = 10f;
@@ -37,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             if (LastMouse && !Main.mouseLeft && delay == 0)
             {
-                delay = (int)MathF.Ceiling(85f / player.FargoSouls().AttackSpeed);
+                delay = (int)MathF.Ceiling(85f / player.FargoSouls().CachedAttackSpeed);
             }
             if (delay > 0)
             {

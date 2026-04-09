@@ -1,9 +1,11 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Consumables
 {
@@ -21,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.maxStack = Item.CommonMaxStack;
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useAnimation = 30;

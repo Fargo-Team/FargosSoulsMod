@@ -1,11 +1,8 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -99,7 +96,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             if (FargoSoulsUtil.HostCheck)
             {
                 // explod
-                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BatExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 2f), 1f);
+                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BatExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1.25f), 1f);
             }
         }
     }

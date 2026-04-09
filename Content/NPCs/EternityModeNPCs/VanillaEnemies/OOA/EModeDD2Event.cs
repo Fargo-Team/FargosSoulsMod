@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Events;
@@ -79,6 +78,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             On_DD2Event.SpawnMonsterFromGate += EMode_SpawnMonsterFromGate;
             On_Lang.GetInvasionWaveText += EMode_GetWaveText;
             On_DD2Event.SetEnemySpawningOnHold += EMode_SetEnemySpawningOnHold;
+            On_DD2Event.DropMedals += EMode_IncreaseMedalDrops;
         }
 
         public override void Unload()
@@ -86,6 +86,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             On_DD2Event.SpawnMonsterFromGate -= EMode_SpawnMonsterFromGate;
             On_Lang.GetInvasionWaveText -= EMode_GetWaveText;
             On_DD2Event.SetEnemySpawningOnHold -= EMode_SetEnemySpawningOnHold;
+            On_DD2Event.DropMedals -= EMode_IncreaseMedalDrops;
         }
 
         public static void EMode_SpawnMonsterFromGate(On_DD2Event.orig_SpawnMonsterFromGate orig, Vector2 gateBottom)
@@ -126,7 +127,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 case 3:
                     return orig(wave, Difficulty_3_EMode_GetWaveText(wave));
             }
-            // TODO: Add Correct Text
 
             return orig(wave, npcIds);
         }
@@ -141,6 +141,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 orig((int)(forhowLong * 1.5f));
             else
                 orig(forhowLong);
+        }
+
+        public static void EMode_IncreaseMedalDrops(On_DD2Event.orig_DropMedals orig, int numberOfMedals)
+        {
+            //original total counts per invasion: t1 5, t2 25, t3 100
+            //doubling amount allows earning enough for at least one on tier armor set per invasion + a little more
+            if (WorldSavingSystem.EternityMode)
+            {
+                numberOfMedals *= 2;
+            }
+            orig(numberOfMedals);
         }
         #endregion
 

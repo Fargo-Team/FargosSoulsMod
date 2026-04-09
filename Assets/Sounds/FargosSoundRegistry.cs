@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using Terraria.Audio;
+﻿using Terraria.Audio;
 
 namespace FargowiltasSouls.Assets.Sounds
 {
@@ -23,6 +17,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle GenericDeathray = new(SoundsPath + "GenericDeathray");
         public static readonly SoundStyle NekomiCharge = new(SoundsPath + "NekomiCharge");
         public static readonly SoundStyle StyxCharge = new(SoundsPath + "StyxCharge");
+
+        public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
 
         // revives
         public static readonly SoundStyle FossilRevive = new(AccessoriesPath + "FossilRevive");

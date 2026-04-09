@@ -1,16 +1,17 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using System;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class PhantasmalRing2 : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_454";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
 
         private const float PI = (float)Math.PI;
         private const float rotationPerTick = PI / 47f;
@@ -18,8 +19,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Ring");
-            Main.projFrames[Projectile.type] = 2;
+            Main.projFrames[Type] = 11;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()
@@ -61,12 +62,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.netUpdate = true;
             }
 
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter >= 6)
+            if (++Projectile.frameCounter >= 6)
             {
                 Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame > 1)
+                if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
         }

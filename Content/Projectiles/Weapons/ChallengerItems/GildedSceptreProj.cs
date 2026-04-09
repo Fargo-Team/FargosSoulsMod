@@ -14,11 +14,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class GildedSceptreProj : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinWaveShot";
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -41,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         private Vector2 originPos = Vector2.Zero;
         public override void AI()
-        {
+        {   
             if (Projectile.localAI[0] < 6)
             {
                 Projectile.localAI[0]++;
@@ -61,6 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             if (Triggered != 0) // home onto closest 
             {
+                Projectile.frame = 1;
                 #region Targeting
                 if (!foundTarget && Projectile.ai[0] == -1)
                 {
@@ -73,6 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 #endregion
                 if (foundTarget && Projectile.ai[0] > 0)
                 {
+                    
                     NPC npc = Main.npc[(int)Projectile.ai[0]];
                     if (npc.active && npc.CanBeChasedBy()) //target is still valid
                     {
@@ -123,6 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 return false;
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            float rot = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             int height = texture.Height / Main.projFrames[Type];
             int y = height * Projectile.frame;
@@ -137,11 +141,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Vector2 afterimageOffset = (MathHelper.TwoPi * (j + spinOffset) / 12f).ToRotationVector2() * magnitude * Projectile.scale;
                     Color glowColor = GlowColor;
 
-                    Main.spriteBatch.Draw(texture, drawPos + afterimageOffset, rectangle, glowColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None, 0f);
+                    Main.spriteBatch.Draw(texture, drawPos + afterimageOffset, rectangle, glowColor, rot, origin, Projectile.scale, SpriteEffects.None, 0f);
                 }
             }
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, default, default, rot);
             return false;
         }
         public float WidthFunction(float completionRatio)

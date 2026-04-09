@@ -1,22 +1,13 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.Localization;
-using Terraria.Map;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Items
 {
@@ -66,7 +57,7 @@ namespace FargowiltasSouls.Content.Items
         /// <summary>
         /// The amount of frames in the item's animation. <br />
         /// </summary>
-        public virtual int NumFrames => 1;
+        public int FrameCount => Main.itemAnimations[Type] != null? Main.itemAnimations[Type].FrameCount : 1;
 
         /// <summary>
         /// Whether this item currently has togglable effects that are disabled. Used for tooltip. <br />
@@ -87,7 +78,7 @@ namespace FargowiltasSouls.Content.Items
             if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
             {
                 Texture2D texture = asset.Value;
-                Rectangle frame = NumFrames > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
+                Rectangle frame = FrameCount > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
                 Vector2 origin = frame.Size() / 2f;
                 Vector2 DrawCenter = Item.Bottom - Main.screenPosition - new Vector2(0, origin.Y);
 
@@ -95,7 +86,6 @@ namespace FargowiltasSouls.Content.Items
             }
             SafePostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
         }
-
 
         public sealed override void ModifyTooltips(List<TooltipLine> tooltips)
         {

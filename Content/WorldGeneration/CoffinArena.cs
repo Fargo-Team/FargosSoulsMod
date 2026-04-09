@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using StructureHelper;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -22,6 +21,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         public static Point16 StructureSize = Point16.Zero;
         private static int PaddedWidth => StructureSize.X + 2;
         public static Point Center => WorldSavingSystem.CoffinArenaCenter;
+        public static Vector2 FightCenter => Center.ToWorldCoordinates() + Vector2.UnitX * 8;
         public static Rectangle Rectangle = new();
         public static Rectangle PaddedRectangle => Rectangle.Modified(-2, -2, 4, 4);
 
@@ -171,23 +171,21 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 dir = Math.Sign(PyramidGenSystem.PyramidLocation.X - arenaTopCenter.X);
             for (int pY = -1; pY < 5; pY++)
             {
-                for (int pX = -1; pX < 150; pX++) // Start at 1 to drill the wall and not stop inside the arena
+                for (int pX = -1; pX < 4; pX++) // Start at 1 to drill the wall and not stop inside the arena
                 {
                     int extraX = dir == 1 ? 1 : 0; // Needed because it's uncentered! Width is even.
 
                     Point point = new(arenaTopCenter.X + dir * ((Width / 2) + pX + extraX), arenaBottom - pY);
                     Tile tile = Main.tile[point.X, point.Y];
-                    if (!tile.HasTile || tile.TileType != TileID.SandstoneBrick)
-                        break;
                     WorldGen.KillTile(point.X, point.Y);
-                    //WorldGen.KillWall(point.X, point.Y);
+      
                 }
             }
         }
 
         public static Vector2 ClampWithinArena(Vector2 vector, Entity entityToPadBasedOn)
         {
-            Vector2 center = Center.ToWorldCoordinates();
+            Vector2 center = FightCenter;
             float xBound = (Width * 8) - entityToPadBasedOn.width * 0.6f;
             float yBound = (Height * 8) - entityToPadBasedOn.height * 0.6f;
             vector.X = Math.Clamp(vector.X, center.X - xBound, center.X + xBound);
@@ -196,14 +194,14 @@ namespace FargowiltasSouls.Content.WorldGeneration
         }
         public static List<Vector2> ArenaCorners(Entity entityToPadBasedOn)
         {
-            Vector2 center = Center.ToWorldCoordinates();
+            Vector2 center = FightCenter;
             Vector2 xBound = Vector2.UnitX * ((Width * 8) - entityToPadBasedOn.width * 0.6f);
             Vector2 yBound = Vector2.UnitY * ((Height * 8) - entityToPadBasedOn.height * 0.6f);
             return [center - xBound - yBound, center - xBound + yBound, center + xBound - yBound, center + xBound + yBound];
         }
         public static List<Vector2> TopArenaCorners(Entity entityToPadBasedOn)
         {
-            Vector2 center = Center.ToWorldCoordinates();
+            Vector2 center = FightCenter;
             Vector2 xBound = Vector2.UnitX * ((Width * 8) - entityToPadBasedOn.width * 0.6f);
             Vector2 yBound = Vector2.UnitY * ((Height * 8) - entityToPadBasedOn.height * 0.6f);
             return [center - xBound - yBound, center + xBound - yBound];

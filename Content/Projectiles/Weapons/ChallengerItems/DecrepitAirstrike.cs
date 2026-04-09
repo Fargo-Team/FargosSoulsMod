@@ -69,12 +69,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             if (State == 0)
             {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
                 Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
                 int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
                 Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
                 Vector2 origin2 = rectangle.Size() / 2f;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Red, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Color c = Color.Red * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), c, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Main.spriteBatch.ResetToDefault();
             }
             return false;
         }

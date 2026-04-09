@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -24,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightPurple;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
 
@@ -49,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             for (int i = 0; i < Player.MaxBuffs; i++)
             {
                 int type = player.buffType[i];
-                if (player.FargoSouls().MasochistSoul && type > 0 && Main.debuff[type] && FargowiltasSouls.DebuffIDs.Contains(type) && type != ModContent.BuffType<MutantPresenceBuff>())
+                if (player.FargoSouls().SoulofTheMaster && type > 0 && Main.debuff[type] && FargowiltasSouls.DebuffIDs.Contains(type) && type != ModContent.BuffType<MutantPresenceBuff>())
                     sotm = true;
 
                 if (sotm || (type > 0 && Main.debuff[type] && (FargowiltasSouls.DefenseReducingDebuffs.Contains(type) || (type == ModContent.BuffType<BerserkerInstallBuff>() && player.FargoSouls().BerserkedFromAgitation == true) || (type == 88 && EmodeItemBalance.HasEmodeChange(player, ItemID.RodofDiscord).Contains("RodofDiscord")))) || player.FargoSouls().TwinsInstall && type != ModContent.BuffType<MutantPresenceBuff>())

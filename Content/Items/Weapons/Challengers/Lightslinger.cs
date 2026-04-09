@@ -1,12 +1,11 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -20,6 +19,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         const int ReqShots = 40;
         int ShotType = ModContent.ProjectileType<LightslingerShot>();
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
+
         public override void SetDefaults()
         {
             Item.damage = 22;
@@ -32,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.knockBack = 0.5f;
             Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.LightPurple;
-            Item.UseSound = SoundID.Item12;
+            Item.UseSound = SoundID.Item75 with { Pitch = 0.15f, Volume = 0.75f };
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<LightslingerShot>();
             Item.shootSpeed = 12f;
@@ -48,11 +55,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             type = ShotType;
             if (player.altFunctionUse == 2)
                 damage *= 6;
+
+            int direction = Math.Sign(velocity.X);
+            Vector2 muzzleOffset = new Vector2(40f, -6 * direction).RotatedBy(velocity.ToRotation());
+            if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0))
+                position += muzzleOffset;
         }
-        public override Vector2? HoldoutOffset()
-        {
-            return new Vector2(-27f, -12f);
-        }
+        public override Vector2? HoldoutOffset() => new Vector2(-36f, -9f);
 
         public override bool AltFunctionUse(Player player) => player.FargoSouls().LightslingerHitShots >= ReqShots;
         public override bool CanUseItem(Player player)
@@ -68,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             }
             else
             {
-                Item.UseSound = SoundID.Item12;
+                Item.UseSound = SoundID.Item75 with { Pitch = 0.15f, Volume = 0.75f };
                 ShotType = ModContent.ProjectileType<LightslingerShot>();
                 Item.shootSpeed = 16f;
                 Item.useAnimation = 6;
@@ -83,29 +92,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 CooldownBarManager.Activate("LightslingerCharge", FargoAssets.GetTexture2D("Content/Bosses/Lifelight", "LifeNuke").Value, Color.Pink, 
                     () => (float)Main.LocalPlayer.FargoSouls().LightslingerHitShots / ReqShots, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<Lightslinger>());
             if (player.altFunctionUse == 2)
-            {
                 soulsPlayer.LightslingerHitShots = 0;
-            }
-            else
+            else if (soulsPlayer.LightslingerHitShots == ReqShots && player.whoAmI == Main.myPlayer && soulsPlayer.ChargeSoundDelay <= 0)
             {
-                if (soulsPlayer.LightslingerHitShots >= ReqShots && player.whoAmI == Main.myPlayer)
-                {
-                    if (soulsPlayer.ChargeSoundDelay <= 0)
-                    {
-                        soulsPlayer.ChargeSoundDelay = 120;
-                        SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, player.Center);
-                    }
-                    Vector2 direction = player.itemRotation.ToRotationVector2() * player.direction;
-                    Vector2 perpDirection = direction.RotatedBy(MathHelper.PiOver2) * player.direction;
-                    for (int i = 0; i < 7; i++)
-                    {
-                        Dust.NewDust(player.itemLocation + direction * Item.width * 0.5f + perpDirection * Item.height * 0.3f, 15, 15, DustID.PinkTorch, direction.X * Main.rand.NextFloat(2, 5), direction.Y * Main.rand.NextFloat(2, 5));
-                    }
-                }
+                soulsPlayer.ChargeSoundDelay = 120;
+                SoundEngine.PlaySound(FargosSoundRegistry.ChargeSound, player.Center);
             }
 
             return base.UseItem(player);
         }
+
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<LifelightBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();

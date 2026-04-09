@@ -1,8 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -12,9 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -27,7 +22,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int TorchGodTimer;
         public int ShorterDebuffsTimer;
         public int MythrilHalberdTimer;
-        public int CobaltHitCounter;
+        public int WeaponHitCounter;
+        public int AdamantiteWeaponSpeed;
+        public int TitaniumWeaponSpeed;
         public int CrossNecklaceTimer;
         public int PalladiumHealTimer;
         private int WeaponUseTimer => Player.FargoSouls().WeaponUseTimer;
@@ -224,10 +221,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             //whips no longer benefit from melee speed bonus
-            if (Player.HeldItem.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[Player.HeldItem.shoot] && !Player.HasEffect<TikiEffect>())
+            /*if (Player.HeldItem.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[Player.HeldItem.shoot] && !Player.HasEffect<TikiEffect>())
             {
                 Player.GetAttackSpeed(DamageClass.Melee) = 1;
-            }
+            }*/
             //Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) /= Player.GetAttackSpeed(DamageClass.Melee);
 
             if (Player.happyFunTorchTime && ++TorchGodTimer > 60)
@@ -239,6 +236,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Projectile.NewProjectile(Player.GetSource_Misc("TorchGod"), Main.rand.NextVector2FromRectangle(Player.Hitbox), Vector2.Zero, ModContent.ProjectileType<TorchGodFlame>(), 20, 0f, Main.myPlayer, ai0, ai1);
             }
 
+            if (AdamantiteWeaponSpeed > 0)
+                AdamantiteWeaponSpeed--;
+            if (TitaniumWeaponSpeed > 0)
+                TitaniumWeaponSpeed--;
         }
 
         public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)/* tModPorter If you don't need the Projectile, consider using ModifyHitNPC instead */
@@ -306,7 +307,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             base.ModifyHurt(ref modifiers);
         }
-
+        public override void OnHurt(Player.HurtInfo info)
+        {
+            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumWeapon"))
+            {
+                TitaniumWeaponSpeed = 60 * 4;
+            }
+        }
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
             if (!WorldSavingSystem.EternityMode)

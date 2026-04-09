@@ -1,11 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using FargowiltasSouls.Content.Bosses.Lifelight;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Achievements
@@ -24,5 +18,7 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new Before("WORM_FODDER");
+        public override Position GetAdvisorPosition() => new After("SMASHING_POPPET");
+
     }
 }

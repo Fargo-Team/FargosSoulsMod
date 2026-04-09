@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -100,7 +99,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage * 4), 1, -1, npc.whoAmI);
+                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 10, ModContent.ProjectileType<SniperLaser>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage * 4), 1, -1, npc.whoAmI);
                         proj.friendly = true;
                     }
                     shootTimer = 0;

@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using System.ComponentModel;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EridanusRarity>();
             Item.value = Item.sellPrice(0, 14);
             Item.defense = 20;
         }
@@ -133,9 +134,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
                 void Bonuses(DamageClass damageClass)
                 {
                     player.GetDamage(damageClass) += 0.70f; // 70%
-
-                    //if (damageClass == DamageClass.Summon)
-                        //fargoPlayer.MinionCrits = true;
 
                     player.GetCritChance(damageClass) += 30;
 

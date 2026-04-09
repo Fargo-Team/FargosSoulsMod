@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: 禁戒风暴
 FossilBone.DisplayName: 化石骨头
 FrostIcicle.DisplayName: 寒霜冰锥
 GladiatorJavelin.DisplayName: 标枪
-GoldShellProj.DisplayName: 黄金壳
 GrowingPumpkin.DisplayName: 南瓜
 IronParry.DisplayName: 铁魔石格挡
 MegaFlameburst.DisplayName: 超级爆炸烈焰
@@ -632,7 +631,7 @@ PrismaRegaliaStar.DisplayName: 追踪之星
 CrystallineCongregationProj.DisplayName: 水晶球
 EnchantedLifebladeProjectile.DisplayName: 附魔蕴生之剑
 LightslingerBomb.DisplayName: 光之炸弹
-LightslingerBombshot.DisplayName: 曙光子弹
+// ExpixiveShot.DisplayName: Light Wave
 LightslingerShot.DisplayName: 曙光子弹
 SpiritArrow.DisplayName: 心灵之箭
 SpiritArrowFlame.DisplayName: 心灵焰火
@@ -946,7 +945,6 @@ EmpressRitual.DisplayName: 女皇结界
 // MeltingSnow.DisplayName: Melting Snow
 // MeltedSnowPile.DisplayName: Melted Snow Pile
 // WriggleFly.DisplayName: Wriggle Fly
-// BoneSword.DisplayName: Bone Sword
 // GelatinMinion.DisplayName: Gelatin Subject
 // GelatinCrystalProj.DisplayName: Gelatin Crystal
 // BabyBaron.DisplayName: Baby Baron
@@ -960,3 +958,20 @@ EmpressRitual.DisplayName: 女皇结界
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
+// CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+// BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword
+// HazardCircle.DisplayName: Hazard Circle
+// SlimeBloodsplosion.DisplayName: Slime Explosion
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab
+// BrambleLeaf.DisplayName: Bramble Leaf
+// GolemDeathrayBig.DisplayName: Golem Deathray Big
+// BloodyTeeth.DisplayName: Bloody Teeth
+// RuneWizardStaffHeld.DisplayName: Rune Wizard Staff Held
+// RuneWizardAura.DisplayName: Rune Wizard Aura
+// RuneWizardStaffHostile.DisplayName: Rune Wizard Staff Hostile
+// RuneWizardStaffShot.DisplayName: Rune Wizard Staff Shot
+// RuneWizardStaffHostileShot.DisplayName: Rune Wizard Staff Hostile Shot
+// DemonFireballDash.DisplayName: Demon Fireball Dash
+// DeviMedusaTelegraph.DisplayName: Devi Medusa Telegraph

@@ -5,12 +5,6 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModSupport
@@ -49,8 +43,8 @@ namespace FargowiltasSouls.Core.ModSupport
             AddElementToItem(ModContent.ItemType<LeashofCthulhu>(), ElementID.Blood, true);
             AddElementToItem(ModContent.ItemType<PhantasmalLeashOfCthulhu>(), ElementID.Celestial, true);
             //eow
-            AddElementToItem(ModContent.ItemType<EaterLauncherJr>(), ElementID.Shadow, true);
-            AddElementToItem(ModContent.ItemType<EaterLauncherJr>(), ElementID.Explosive, true);
+            AddElementToItem(ModContent.ItemType<Blastbiter>(), ElementID.Shadow, true);
+            AddElementToItem(ModContent.ItemType<Blastbiter>(), ElementID.Explosive, true);
             AddElementToItem(ModContent.ItemType<EaterLauncher>(), ElementID.Shadow, true);
             AddElementToItem(ModContent.ItemType<EaterLauncher>(), ElementID.Explosive, true);
             AddElementToItem(ModContent.ItemType<EaterStaff>(), ElementID.Shadow, true);

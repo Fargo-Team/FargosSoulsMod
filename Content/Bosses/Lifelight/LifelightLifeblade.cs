@@ -1,11 +1,10 @@
+using System;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -65,12 +64,11 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public ref float KillTimer => ref Projectile.localAI[0];
         public override void AI()
         {
-            if (Projectile.frameCounter > 4)
+            if (Projectile.frameCounter++ >= 4)
             {
-                Projectile.frame %= 3;
                 Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
             }
-            Projectile.frameCounter++;
 
             if (++KillTimer > 1200 || NPC.CountNPCS(ModContent.NPCType<Lifelight>()) < 1) //set to 1200 at end of attack by Lifelight, then fades out
             {
@@ -105,7 +103,11 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     rotspeed = 0;
                     Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
                     if (KillTimer > DashTime) // not right after spawn
+                    {
+                        new SparkParticle(Projectile.Center, -Projectile.velocity * 0.01f, Color.DeepPink, 1, 20, true, Color.Pink).Spawn();
                         Projectile.velocity += Projectile.velocity.SafeNormalize(Vector2.Zero) * 1.8f;
+
+                    }
                 }
                 else
                 {

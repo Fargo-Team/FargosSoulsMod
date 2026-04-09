@@ -1,10 +1,8 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -30,8 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.penetrate = 1;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = true;
-
-            //Projectile.scale = 1.5f;
+            Projectile.alpha = 100;
         }
         public override void AI()
         {
@@ -49,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             if (Main.rand.NextBool(3))
             {
-                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Scale: 0.8f);
+                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
                 l.noGravity = true;
                 l.velocity = Projectile.velocity * 0.5f;
             }
@@ -67,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
             for (int d = 0; d < 7; d++)
             {
-                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Scale: 0.8f);
+                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
                 l.noGravity = true;
                 l.velocity += Projectile.velocity * 0.5f;
             }
@@ -88,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(Color.DarkGreen, Color.Transparent, completionRatio) * 0.7f;
+            return Color.Lerp(Color.DarkGreen, Color.Transparent, completionRatio) * 0.3f;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {

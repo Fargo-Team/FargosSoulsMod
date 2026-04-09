@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:Modo Eternidade: ]"
-Buff: "[c/00ff00:Modo Eternidade: ]"
-Neutral: "[c/ffff00:Modo Eternidade: ]"
 Damage: Dano reduzido em {0}%
 // DamagePositive: Increased damage by {0}%
 Speed: Velocidade reduzida em {0}%
@@ -21,12 +18,12 @@ ZenithHitRate: "Taxa de acerto consideravelmente reduzida, melhora ao derrotar: 
 VampireKnives: Reduz a taxa de roubo de vida quando acima de 33% de vida
 Zapinator: Não pode acumular multiplicadores de dano
 // CoinGun: Damage of Platinum and Gold Coins heavily reduced, damage of Silver Coins slightly reduced, and damage of Copper Coins increased
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 OOASet: O bônus de conjunto aumenta o dano de invocação mínimo quando você ataca usando outras classes
 MiningHelmet: Aumenta a taxa de criação do Minerador Zumbi
 MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias
 MoonsWaves: Morrer diminui o progresso da onda
-WhipSpeed: Não se beneficia de bônus de velocidade do ataque físico
+//WhipSpeed: Does not benefit from melee speed bonuses
 WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 // DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -79,3 +76,7 @@ IceBarrier: Modo Eternidade: 10% de redução nos danos
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+// TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
+// AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+// ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegen: Part of effect is now granted by default

@@ -78,9 +78,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             else
             {
-                for (int i = 0; i < Main.maxPlayers; i++)
+                foreach (var hitPlayer in Main.ActivePlayers)
                 {
-                    Player hitPlayer = Main.player[i];
                     if (hitPlayer.Alive() && hitPlayer.Hitbox.Intersects(Projectile.Hitbox))
                     {
                         if (Main.myPlayer == hitPlayer.whoAmI)

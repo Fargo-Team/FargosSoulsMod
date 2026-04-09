@@ -16,10 +16,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         {
             player.endurance += 0.08f;
             player.GetDamage(DamageClass.Generic) += 0.2f;
-            //player.GetAttackSpeed(DamageClass.Melee) += 0.22f;
             player.FargoSouls().Ambrosia = true;
-            //player.FargoSouls().MinionCrits = true;
         }
-        
     }
 }

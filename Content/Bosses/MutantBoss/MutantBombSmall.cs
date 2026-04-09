@@ -1,7 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
-using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {

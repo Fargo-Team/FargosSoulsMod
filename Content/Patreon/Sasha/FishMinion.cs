@@ -11,10 +11,11 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
     {
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 7;
-            Main.projPet[Projectile.type] = true;
-            ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            Main.projFrames[Type] = 7;
+            Main.projPet[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = false; // incompatible with how MDFP works fundamentally
         }
 
         public override void SetDefaults()
@@ -37,7 +38,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             ChaseAccel = 12f;
             Inertia = 20f;
             ShootSpeed = 20f;
-            ShootCool = 45;
+            //ShootCool = 45f; // back to 90f for visual clarity
             ViewDist = 900;
             SpacingMult = 2f;
         }

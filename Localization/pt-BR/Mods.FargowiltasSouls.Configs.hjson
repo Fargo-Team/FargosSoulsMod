@@ -75,6 +75,11 @@ ClientConfig: {
 		// Label: Music Mod Notification
 		// Tooltip: When enabled, a chat notification for the music mod is sent on entering the world
 	}
+
+	CooldownBarInformationStyle: {
+		// Label: Cooldown Bar Information
+		// Tooltip: Determines what extra information is displayed on the Cooldown Bars
+	}
 }
 
 SoulConfig: {
@@ -240,6 +245,30 @@ BalanceTooltipSetting: {
 
 	Reworks: {
 		// Label: Reworks and Mechanical Changes
+		// Tooltip: ""
+	}
+
+	None: {
+		// Label: None
+		// Tooltip: ""
+	}
+}
+
+CooldownInformationStyle: {
+	// Tooltip: ""
+
+	Percentage: {
+		// Label: Percentage
+		// Tooltip: ""
+	}
+
+	Ticks: {
+		// Label: Ticks
+		// Tooltip: ""
+	}
+
+	Both: {
+		// Label: Both
 		// Tooltip: ""
 	}
 

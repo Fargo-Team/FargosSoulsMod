@@ -59,6 +59,18 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                Color glowColor = Color.Purple;
+                float opacity = 1f;
+                glowColor *= opacity;
+                float scale = Projectile.scale;
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + afterimageOffset, rectangle, glowColor, Projectile.rotation, origin2, scale, SpriteEffects.None, 0);
+            }
+            Main.spriteBatch.ResetToDefault();
+
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }

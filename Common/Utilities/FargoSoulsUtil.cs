@@ -1,22 +1,19 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using System.Reflection.Metadata.Ecma335;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
@@ -25,13 +22,14 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 
 namespace FargowiltasSouls //lets everything access it without using
 {
     public static partial class FargoSoulsUtil
     {
-        [Obsolete("Use Luminance's Utilities.UniversalBindingFlags instead.", error: false)]
-        public static readonly BindingFlags UniversalBindingFlags = LumUtils.UniversalBindingFlags;
+        //[Obsolete("Use Luminance's Utilities.UniversalBindingFlags instead.", error: false)]
+        public static readonly BindingFlags UniversalBindingFlags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
 
         public static bool WorldIsExpertOrHarder() => Main.expertMode || (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.DifficultySliderPower>().StrengthMultiplierToGiveNPCs >= 2);
 
@@ -120,9 +118,9 @@ namespace FargowiltasSouls //lets everything access it without using
             return projs;
         }
 
-        public static Projectile NewProjectileDirectSafe(IEntitySource spawnSource, Vector2 pos, Vector2 vel, int type, int damage, float knockback, int owner = 255, float ai0 = 0f, float ai1 = 0f)
+        public static Projectile NewProjectileDirectSafe(IEntitySource spawnSource, Vector2 pos, Vector2 vel, int type, int damage, float knockback, int owner = 255, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f)
         {
-            int p = Projectile.NewProjectile(spawnSource, pos, vel, type, damage, knockback, owner, ai0, ai1);
+            int p = Projectile.NewProjectile(spawnSource, pos, vel, type, damage, knockback, owner, ai0, ai1, ai2);
             return p < Main.maxProjectiles ? Main.projectile[p] : null;
         }
 
@@ -381,11 +379,13 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             NPC closestNpc = null;
 
-            void FindClosest(IEnumerable<NPC> npcs)
+            void FindClosest(bool boss)
             {
                 float range = detectionRange;
-                foreach (NPC n in npcs)
+                foreach (NPC n in Main.ActiveNPCs)
                 {
+                    if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
+                        continue;
                     if (n.CanBeChasedBy() && n.Distance(location) < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0)))
                     {
@@ -396,9 +396,9 @@ namespace FargowiltasSouls //lets everything access it without using
             }
 
             if (prioritizeBoss)
-                FindClosest(Main.npc.Where(n => n.boss));
+                FindClosest(true);
             if (closestNpc == null)
-                FindClosest(Main.npc);
+                FindClosest(false);
 
             return closestNpc == null ? -1 : closestNpc.whoAmI;
         }
@@ -1076,14 +1076,14 @@ namespace FargowiltasSouls //lets everything access it without using
             sampleBomb.ExplodeTiles(compareSpot, radius, minI, maxI, minJ, maxJ, wallSplode);
         }
 
-        public static Vector2   SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
+        public static Vector2 SmartAccel(Vector2 position, Vector2 destination, Vector2 velocity, float accel, float decel)
         {
             Vector2 dif = destination - position;
 
             if (dif == Vector2.Zero)
                 return Vector2.Zero;
 
-            if (velocity.Length() < 0.1f)
+            if (velocity == Vector2.Zero)
                 velocity = Vector2.UnitX * 0.1f;
 
             // Project velocity onto difference
@@ -1099,10 +1099,10 @@ namespace FargowiltasSouls //lets everything access it without using
                 velocity += vProjN * (float)SmartAccel1D(dif.Length(), vProj.Length(), accel, decel);
             else
                 velocity -= vProjN * decel;
-
             // perpendicular to target
             velocity -= Math.Min(decel, vOrth.Length()) * vOrth.SafeNormalize(Vector2.Zero);
-
+            if (velocity == Vector2.Zero)
+                velocity = b * accel;
             return velocity;
         }
 
@@ -1324,7 +1324,7 @@ namespace FargowiltasSouls //lets everything access it without using
                     return;
                 }
             }
-            if (npc.velocity.Y >= 0f && (npc.type != 580 || npc.directionY != 1))
+            if (npc.velocity.Y >= 0f && (npc.type != NPCID.WalkingAntlion || npc.directionY != 1))
             {
                 int num184 = 0;
                 if (npc.velocity.X < 0f)
@@ -1356,7 +1356,7 @@ namespace FargowiltasSouls //lets everything access it without using
                         {
                             float num188 = vector36.Y + (float)npc.height - num187;
                             float num189 = 16.1f;
-                            if (npc.type == 163 || npc.type == 164 || npc.type == 236 || npc.type == 239 || npc.type == 530)
+                            if (npc.type == NPCID.BlackRecluse || npc.type == NPCID.WallCreeper || npc.type == NPCID.JungleCreeper || npc.type == NPCID.BloodCrawler || npc.type == NPCID.DesertScorpionWalk)
                             {
                                 num189 += 8f;
                             }
@@ -1383,7 +1383,7 @@ namespace FargowiltasSouls //lets everything access it without using
                 int num191 = (int)((npc.position.Y + (float)npc.height - 15f) / 16f);
 
 
-                if (Main.tile[num190, num191 - 1].HasUnactuatedTile && (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]) || Main.tile[num190, num191 - 1].TileType == 388) && hitDoors)
+                if (Main.tile[num190, num191 - 1].HasUnactuatedTile && (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]) || Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed) && hitDoors)
                 {
                     npc.ai[2] += 1f;
                     npc.ai[3] = 0f;
@@ -1396,7 +1396,7 @@ namespace FargowiltasSouls //lets everything access it without using
                         }
                         npc.velocity.X = 0.5f * (float)(-(float)npc.direction);
                         int num192 = 5;
-                        if (Main.tile[num190, num191 - 1].TileType == 388)
+                        if (Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed)
                         {
                             num192 = 2;
                         }
@@ -1409,7 +1409,7 @@ namespace FargowiltasSouls //lets everything access it without using
                             npc.ai[1] = 10f;
                         }
                         WorldGen.KillTile(num190, num191 - 1, true, false, false);
-                        if ((Main.netMode != 1 || !flag25) && flag25 && Main.netMode != 1)
+                        if ((Main.netMode != NetmodeID.MultiplayerClient || !flag25) && flag25 && Main.netMode != NetmodeID.MultiplayerClient)
                         {
 
                             if (TileLoader.IsClosedDoor(Main.tile[num190, num191 - 1]))
@@ -1420,12 +1420,12 @@ namespace FargowiltasSouls //lets everything access it without using
                                     npc.ai[3] = (float)oneSecond;
                                     npc.netUpdate = true;
                                 }
-                                if (Main.netMode == 2 && flag26)
+                                if (Main.netMode == NetmodeID.Server && flag26)
                                 {
-                                    NetMessage.SendData(19, -1, -1, null, 0, (float)num190, (float)(num191 - 1), (float)npc.direction, 0, 0, 0);
+                                    NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, (float)num190, (float)(num191 - 1), (float)npc.direction, 0, 0, 0);
                                 }
                             }
-                            if (Main.tile[num190, num191 - 1].TileType == 388)
+                            if (Main.tile[num190, num191 - 1].TileType == TileID.TallGateClosed)
                             {
                                 bool flag27 = WorldGen.ShiftTallGate(num190, num191 - 1, false, false);
                                 if (!flag27)
@@ -1433,9 +1433,9 @@ namespace FargowiltasSouls //lets everything access it without using
                                     npc.ai[3] = (float)oneSecond;
                                     npc.netUpdate = true;
                                 }
-                                if (Main.netMode == 2 && flag27)
+                                if (Main.netMode == NetmodeID.Server && flag27)
                                 {
-                                    NetMessage.SendData(19, -1, -1, null, 4, (float)num190, (float)(num191 - 1), 0f, 0, 0, 0);
+                                    NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 4, (float)num190, (float)(num191 - 1), 0f, 0, 0, 0);
                                 }
                             }
 
@@ -1944,6 +1944,37 @@ namespace FargowiltasSouls //lets everything access it without using
 
         #region Easings
         public static float SineInOut(float value) => (0f - (MathF.Cos((value * MathF.PI)) - 1f)) / 2f;
+        #endregion
+
+        #region UI
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 pos, Color baseColor, float maxWidth = -1)
+        {
+            TextSnippet[] textSnippets = ChatManager.ParseMessage(text, Color.White).ToArray();
+            ChatManager.ConvertNormalSnippets(textSnippets);
+            return DrawTaggedText(spriteBatch, font, textSnippets, pos, baseColor, maxWidth);
+        }
+
+        public static int DrawTaggedText(SpriteBatch spriteBatch, DynamicSpriteFont font, TextSnippet[] snippets, Vector2 pos, Color baseColor, float maxWidth = -1)
+        {
+            int hoveredSnippet = -1;
+
+            foreach (Vector2 direction in ChatManager.ShadowDirections)
+            {
+                ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets, pos + (2f * direction),
+                    Color.Black, 0f, Vector2.Zero, Vector2.One, out var _, maxWidth, true);
+            }
+            ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, snippets,
+                pos, baseColor, 0f, Vector2.Zero, Vector2.One, out hoveredSnippet, maxWidth, false);
+
+            return hoveredSnippet;
+        }
+
+        public static float GetTextHeight(DynamicSpriteFont font, string text, out int lineCount, float maxWidth = -1)
+        {
+            Vector2 size = ChatManager.GetStringSize(font, text, new Vector2(1), maxWidth);
+            lineCount = (int)(size.Y / font.LineSpacing);
+            return size.Y;
+        }
         #endregion
     }
 }

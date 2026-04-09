@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -28,9 +27,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.value = 750000;
         }
-        public static readonly Color ItemColor = new(255, 239, 2);
-        protected override Color? nameColor => ItemColor;
-
         public override void UpdateInventory(Player player)
         {
             //hand of creation

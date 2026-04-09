@@ -1,0 +1,36 @@
+﻿using Daybreak.Common.Features.Rarities;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
+using System;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Rarities
+{
+    public class EternityRarity : ModRarity, IRarityTextRenderer
+    {
+        public override Color RarityColor => Color.Cyan;
+        public static Color InsideColor { get; private set; }
+        public static Color BorderColor { get; private set; }
+        void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)
+        {
+            float time = Main.GameUpdateCount * 0.8f % 60 / 60f;
+            time *= MathHelper.TwoPi;
+            float sin = (float)Math.Sin(time) + 1;
+            sin /= 2;
+
+
+            float yOffset = (float)Math.Sin(Main.GlobalTimeWrappedHourly * -1);
+            float xOffset = (float)Math.Sin(Main.GlobalTimeWrappedHourly * 2);
+
+            Color electricblue = new(125, 249, 255);
+
+            InsideColor = Color.Lerp(electricblue, Color.Turquoise, sin);
+            BorderColor = Color.Lerp(Color.Cyan, Color.CornflowerBlue, sin);
+           
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X + xOffset, position.Y + yOffset, BorderColor, BorderColor, origin, scale.X);
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, InsideColor, Color.Black, origin, scale.X);
+        }
+    }
+}

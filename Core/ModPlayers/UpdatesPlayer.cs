@@ -7,6 +7,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
@@ -15,13 +16,13 @@ using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -92,6 +93,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (GoldShell)
                 GoldUpdate();
+            else Player.IncrementCooldownTowards<GoldKeyEffect>(-1, 0);
 
             //horizontal dash
             if (MonkDashing > 0)
@@ -154,8 +156,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-           
-            
         }
 
         public override void PostUpdate()
@@ -193,7 +193,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-
         public override void PostUpdateBuffs()
         {
             if (Berserked && !Player.CCed)
@@ -203,7 +202,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.controlUseItem = true;
                     Player.releaseUseItem = true;
                 }
-                
+
             }
             if (LowGround)
             {
@@ -238,7 +237,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 BossAliveLastFrame = false;
             if (Graze && NekomiSet)
             {
-                GrazeRadius *= DeviGraze || CirnoGraze ? 1.5f : 0.75f;
+                GrazeRadius *= DeviGraze ? 1.5f : 0.75f;
             }
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
@@ -256,14 +255,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.AddEffect<MasoCarrotEffect>(ModContent.GetInstance<OrdinaryCarrot>().Item);
             }
-                
+
 
             if (ConcentratedRainbowMatter)
             {
-                Player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
                 Player.AddEffect<RainbowHealEffect>(ModContent.GetInstance<ConcentratedRainbowMatter>().Item);
             }
-                
+
 
             if (NoMomentum && !Player.mount.Active)
             {
@@ -278,6 +276,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (!IsStillHoldingInSameDirectionAsMovement)
                     Player.runSlowdown += 0.2f;
+            }
+
+            if (Player.HasBuff<GladiatorBuff>())
+            {
+                float stats = 0.08f;
+                if (ForceEffect<GladiatorEnchant>())
+                    stats = 0.16f;
+                //player.GetDamage(DamageClass.Generic) += stats;
+                Player.endurance += stats;
+                Player.noKnockback = true;
             }
 
             if (!Player.HasEffect<StardustEffect>())
@@ -297,7 +305,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
             }
 
-            if (StyxSet)
+
+            if (StyxCharge)
             {
                 Player.accDreamCatcher = true; //dps counter is on
 
@@ -313,6 +322,28 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
 
                     //if (Player.getDPS() == 0) Main.NewText("bug! styx timer ran with 0 dps, show this to terry");
+                }
+
+                int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
+                if (StyxMeter > StyxCrown.METER_THRESHOLD)
+                {
+                    StyxMeter -= StyxCrown.METER_THRESHOLD;
+                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] < StyxCrown.MAX_SCYTHES)
+                    {
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, scytheType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[scytheType], -1f);
+                        if (++Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
+                        {
+                            if (!Main.dedServ && StyxSet) // only play max charge sfx with armor
+                                SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, Player.Center);
+                        }
+                    }
+                }
+
+                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
+                {
+                    StyxMeter = 0;
+                    StyxTimer = 0;
+                    StyxAttackReadyTimer = SuperAttackMaxWindow;
                 }
             }
             else
@@ -330,13 +361,13 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (RabiesVaccine)
                 Player.buffImmune[BuffID.Rabies] = true;
 
-            if (AbomWandItem != null)
+            if (AnabasisCellItem != null)
                 AbomWandUpdate();
 
-            if (DevianttHeartItem != null)
+            /*if (DevianttHeartItem != null)
             {
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
-            }
+            }*/
 
             if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
@@ -381,9 +412,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.IncrementCooldownTowards<SpecialDashEffect>(1, LumUtils.SecondsToFrames(7));
             }
-
-            if (SlimyShieldItem != null || LihzahrdTreasureBoxItem != null)
-                OnLandingEffects();
+            OnLandingEffects();
 
             if (noDodge)
             {
@@ -401,12 +430,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (PrecisionSealNoDashNoJump)
             {
                 Player.dashType = 0;
-                /*Player.GetJumpState(ExtraJump.CloudInABottle).Disable();
-                Player.GetJumpState(ExtraJump.SandstormInABottle).Disable();
-                Player.GetJumpState(ExtraJump.BlizzardInABottle).Disable();
-                Player.GetJumpState(ExtraJump.FartInAJar).Disable();
-                Player.GetJumpState(ExtraJump.TsunamiInABottle).Disable();
-                Player.GetJumpState(ExtraJump.UnicornMount).Disable();*/
                 Player.ConsumeAllExtraJumps();
                 JungleJumping = false;
                 DashCD = 2;
@@ -432,31 +455,24 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #endregion dashes
 
-            if (NecromanticBrewItem != null && IsInADashState && Player.HasEffect<NecroBrewSpin>())
+            if (IsInADashState && Player.HasEffect<LensDashBoost>())
             {
-                //if (NecromanticBrewRotation == 0)
-                //{
-                //    NecromanticBrewRotation = 0.001f;
-                //    Player.velocity.X *= 1.1f;
-                //}
-
                 float dashSpeedBoost = 0.2f * Player.velocity.X;
                 Player.position.X += dashSpeedBoost;
                 if (Collision.SolidCollision(Player.position, Player.width, Player.height))
                     Player.position.X -= dashSpeedBoost;
 
-                //Collision.StepUp(ref Player.position, ref Player.velocity, Player.width, Player.height, ref Player.stepSpeed, ref Player.gfxOffY, (int)Player.gravDir, Player.controlUp);
-
-                Player.noKnockback = true;
-
-                NecromanticBrewRotation += 0.6f * Math.Sign(Player.velocity.X == 0 ? Player.direction : Player.velocity.X);
-                Player.fullRotation = NecromanticBrewRotation;
-                Player.fullRotationOrigin = Player.Center - Player.position;
-            }
-            else if (NecromanticBrewRotation != 0)
-            {
-                Player.fullRotation = 0f;
-                NecromanticBrewRotation = 0f;
+                if (Player.miscCounter % 2 == 0)
+                {
+                    Vector2 pos = Player.Center + new Vector2(16 * Player.direction, Main.rand.NextFloat(-3, 3)) + Player.velocity;
+                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * 1.5f * Main.rand.NextFloatDirection() * Main.rand.NextFloat(0.5f, 1));
+                    Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
+                    float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+                    Color c = Color.Lerp(Color.DarkRed, Color.White, 0.25f) * lightLevel;
+                    Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
+                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.direction;
+                    p.Spawn();
+                }
             }
             if (Player.FargoSouls().Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)
                 Player.ConsumeAllExtraJumps();
@@ -476,7 +492,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (GrabDamage)
                 Player.lifeRegen -= WorldSavingSystem.MasochistModeReal ? 30 : 20;
 
-            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false)
+            void DamageOverTime(int badLifeRegen, bool affectLifeRegenCount = false, bool fireDebuff = false)
             {
                 if (Player.lifeRegen > 0)
                     Player.lifeRegen = 0;
@@ -485,7 +501,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.lifeRegen = 0;
 
                 Player.lifeRegenTime = 0;
-                Player.lifeRegen -= badLifeRegen;
+                if (!fireDebuff || !Player.HasEffect<AshWoodEffect>())
+                {
+                    Player.lifeRegen -= (Oiled && fireDebuff) ? badLifeRegen * 2 : badLifeRegen;
+                }
             }
 
             if (Shadowflame)
@@ -510,13 +529,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantFang)
                 DamageOverTime(100, true);
 
-            if (MutantPresence)
-            {
-                //if (Player.lifeRegen > 5)
-                //    Player.lifeRegen = 5;
-            }
-
-            if (FlamesoftheUniverse)
+            if (FlamesoftheCosmos)
                 DamageOverTime(50, true);
 
             if (IvyVenom && !Player.venom)
@@ -526,7 +539,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 DamageOverTime(200, true);
 
             //if (Anticoagulation)
-                //DamageOverTime(4, true);
+            //DamageOverTime(4, true);
 
             if (BleedingOut)
                 DamageOverTime(Main.hardMode ? 80 : 20, true);
@@ -541,11 +554,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.onFire2) regen += 24;
                 if (Player.burned) regen += 60;
 
-                if (Shadowflame) regen += 16;
-                if (Daybroken) regen += 30;
-                if (FlamesoftheUniverse) regen += 50;
-
-                if (regen > 0)
+                if (regen != 0)
                 {
                     if (Player.HasEffect<AshWoodEffect>())
                     {
@@ -561,6 +570,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.lifeRegen < 0)
             {
                 LeadEffect.ProcessLeadEffectLifeRegen(Player);
+
+                if (GoldShell)
+                    Player.lifeRegen = 0;
             }
 
             //placed here so it runs after our modded dots
@@ -586,7 +598,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SentrySlotsNonstack > 0)
                 Player.maxTurrets += SentrySlotsNonstack;
 
-            if (MasochistHeart) // remove regular minion toggle once galactic toggle is available
+            if (HeartofTheMaster) // remove regular minion toggle once galactic toggle is available
                 Toggler_MinionsDisabled = false;
 
             if (GalacticMinionsDeactivated)
@@ -750,7 +762,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 EgyptianFlailCD--;
                 if (EgyptianFlailCD == 0)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, Player.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, Player.Center);
 
                     if (Player.HandPosition != null)
                     {
@@ -758,7 +770,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             float val = Main.rand.NextFloat(2, 12);
                             float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
-                            Vector2 pos = Player.HandPosition.Value + val*10 * Vector2.UnitX.RotatedBy(randRot);
+                            Vector2 pos = Player.HandPosition.Value + val * 10 * Vector2.UnitX.RotatedBy(randRot);
                             Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
                             d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
                             d.noGravity = true;
@@ -771,12 +783,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SKSCancelTimer > 0)
                 SKSCancelTimer--;
 
-            if (ParryDebuffImmuneTime > 0)
-            {
-                ParryDebuffImmuneTime--;
-                Player.SetCooldown<DreadShellEffect>(0);
-            }
-            else if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
+            if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
             {
                 Player.statDefense -= 15;
                 Player.endurance -= 0.15f;
@@ -824,8 +831,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Graze) //decrease graze bonus over time
             {
-                if (Player.IncrementCooldownTowards<MasoGraze>(1, 60))
+                if (!Player.IncrementCooldownTowards<MasoGraze>(1, 60))
                 {
+                    Player.SetCooldown<MasoGraze>(0);
                     if (DeviGrazeBonus > 0f)
                         DeviGrazeBonus -= 0.01;
                 }

@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -31,6 +28,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
         public override void AI()
         {
+            Projectile.ai[2]++;
+
             ref float timer = ref Projectile.ai[1];
             timer++;
             
@@ -60,20 +59,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         Projectile.frame = 5;
                 }
 
-                new SparkParticle(Projectile.Center + new Vector2(-15 * Projectile.direction, 5), -3 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Pink * 0.6f, 0.2f, 8).Spawn();
+                Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                new SparkParticle(Projectile.Center + new Vector2(-15 * Projectile.direction, 5) - 3 * sparkDir, -3 * sparkDir, Color.Pink * 0.6f, 0.2f, 8).Spawn();
 
                 Vector2 chargeCenter = Projectile.Center - 100 * Vector2.UnitY;
                 float scale = MathHelper.Clamp(timer / 240f, 0f, 2f);
-                if (timer % 60 == 1)
+                if (timer % 90 == 1)
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge, Projectile.Center);
-                    FargoSoulsUtil.DustRing(chargeCenter, 30, DustID.UltraBrightTorch, scale * 3f, scale: scale);
+                    FargoSoulsUtil.DustRing(chargeCenter, 20, DustID.UltraBrightTorch, 3 * scale, scale: scale);
+                    Projectile.ai[2] = -30;
                 }
 
                 if (timer % 2 == 0)
                 {
                     float r = Main.rand.NextFloat(0f, MathHelper.TwoPi);
-                    new ElectricSpark(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -7 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.7f * scale, 10).Spawn();
+                    new ElectricSpark(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10).Spawn();
                 }
                 
             }
@@ -105,7 +106,24 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition + afterImageOffset, frame, glowColor, 0, origin2, Projectile.scale, SpriteEffects.None);
             }
 
-            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * 0.5f, 0, origin2, Projectile.scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * 0.7f, 0, origin2, Projectile.scale, SpriteEffects.None);
+
+            if (Projectile.ai[2] <= 0)
+            {
+                float speed = 2f * MathF.Floor(Projectile.ai[1] / 60f);
+
+                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Shockwave");
+                filter.SetFocusPosition(Projectile.Center);
+                filter.TrySetParameter("progress", (30 + Projectile.ai[2]) / 30f);
+                filter.TrySetParameter("screenPosition", Main.screenPosition);
+                filter.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                filter.TrySetParameter("distortStrength", 75f);
+                filter.TrySetParameter("rippleCount", 2f);
+                filter.TrySetParameter("rippleSize", 4f);
+                filter.TrySetParameter("waveSpeed", speed);
+
+                filter.Activate();
+            }
 
             return false;
         }

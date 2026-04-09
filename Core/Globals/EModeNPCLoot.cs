@@ -6,24 +6,20 @@ using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSnowmanEvent;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Reflection;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -331,6 +327,7 @@ namespace FargowiltasSouls.Core.Globals
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<NymphsPerfume>(), 3));
                     break;
                 case NPCID.RuneWizard:
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RuneWizardStaff>(), 4));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<RunicCandle>(), 3));
                     break;
                 case NPCID.Tim:
@@ -502,7 +499,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             MonoModHooks.Add(ModifyNPCLoot_Method, ModifyNPCLoot_Detour);
         }
-        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", FargoSoulsUtil.UniversalBindingFlags);
         public delegate void Orig_ModifyNPCLoot(NPC npc, NPCLoot npcLoot);
         internal static void ModifyNPCLoot_Detour(Orig_ModifyNPCLoot orig, NPC npc, NPCLoot npcLoot)
         {

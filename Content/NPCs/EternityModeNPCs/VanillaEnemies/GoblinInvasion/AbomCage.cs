@@ -5,10 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -76,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), MathHelper.PiOver2.ToRotationVector2()),
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), MathHelper.Pi.ToRotationVector2()),
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), -MathHelper.PiOver2.ToRotationVector2())];
-                    int index = anglediff.IndexOf(anglediff.Min());
+                    int index = anglediff.AsSpan().IndexOf(anglediff.Min());
                     if (index == -1 || index == 0)
                     {
                         NPC.rotation = 0;

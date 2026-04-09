@@ -1,14 +1,12 @@
-﻿using System;
-using System.Runtime.InteropServices;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -28,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
         public static void ActiveEffects(Player player, Item item)
@@ -72,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 charge = MathHelper.Clamp(charge, 0, 1);
                 int freq = 30 - (int)MathF.Round(29 * charge);
 
-                if (!modPlayer.MasochistSoul)
+                if (!modPlayer.SoulofTheMaster)
                     player.endurance -= 0.1f * charge;
 
                 if (Main.GameUpdateCount % freq == 0)

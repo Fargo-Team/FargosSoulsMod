@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 40;
             Item.height = 42;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 6);
         }
         public static void ActiveEffects(Player player, Item item, bool hasDownsides)
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public static int BaseDamage (Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().MasochistSoul)
+            if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().SoulofTheMaster)
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.CrystalSkullBuff>(), 5);
             else
                 player.AddBuff(ModContent.BuffType<Buffs.Minions.PungentEyeballBuff>(), 5);

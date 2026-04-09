@@ -1,10 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Achievements
@@ -47,5 +43,6 @@ namespace FargowiltasSouls.Content.Achievements
         }
 
         public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
+        public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
     }
 }

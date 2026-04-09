@@ -2,12 +2,12 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                                     npc.AddBuff(buff, 120);
 
                                 if (player.infernoCounter % dmgRate == 0)
-                                    player.ApplyDamageToNPC(npc, BaseDamage(player), 0f, 0, false);
+                                    player.ApplyDamageToNPC(npc, (int)(BaseDamage(player) * FargoSoulsGlobalNPC.DoTMultiplier(npc, player)), 0f, 0, false);
 
                                 int moltenDebuff = ModContent.BuffType<Buffs.Souls.MoltenAmplifyBuff>();
                                 if (npc.FindBuffIndex(moltenDebuff) == -1)

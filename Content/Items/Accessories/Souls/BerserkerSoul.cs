@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -25,8 +24,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetDefaults();
             //Item.defense = 4;
         }
-        public static readonly Color ItemColor = new(255, 111, 6);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

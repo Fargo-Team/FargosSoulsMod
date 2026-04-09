@@ -96,26 +96,26 @@ namespace FargowiltasSouls
 
                     #region Get Fields
                     // Get static instance field objects to utilize as initial object references
-                    var BCInstance = BossChecklist?.GetField("instance", LumUtils.UniversalBindingFlags)?.GetValue(null);
-                    var trackerInstance = BossChecklist?.GetField("bossTracker", LumUtils.UniversalBindingFlags)?.GetValue(null);
+                    var BCInstance = BossChecklist?.GetField("instance", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(null);
+                    var trackerInstance = BossChecklist?.GetField("bossTracker", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(null);
                     // Get the EntryInfo List<> field and object by using the Boss Tracker instance
-                    FieldInfo? SortedEntries_Field = BossTracker?.GetField("SortedEntries", LumUtils.UniversalBindingFlags);
+                    FieldInfo? SortedEntries_Field = BossTracker?.GetField("SortedEntries", FargoSoulsUtil.UniversalBindingFlags);
                     var SortedEntries = SortedEntries_Field?.GetValue(trackerInstance);
                     // Get the field needed to readd the portrait texture after we replace the EntryInfo that contained it
-                    FieldInfo? PortraitTexture_Field = EntryInfo?.GetField("portraitTexture", LumUtils.UniversalBindingFlags);
+                    FieldInfo? PortraitTexture_Field = EntryInfo?.GetField("portraitTexture", FargoSoulsUtil.UniversalBindingFlags);
                     #endregion
 
                     #region Get Methods
                     // As there's no way to normally use a List<> of a non-public type, hack into its List<T> and just get the methods that handle indexing
-                    PropertyInfo? List_EntryInfo_Property = SortedEntries?.GetType().GetProperty("Item", LumUtils.UniversalBindingFlags);
+                    PropertyInfo? List_EntryInfo_Property = SortedEntries?.GetType().GetProperty("Item", FargoSoulsUtil.UniversalBindingFlags);
                     MethodInfo? List_EntryInfo_GetMethod = List_EntryInfo_Property?.GetGetMethod();
                     MethodInfo? List_EntryInfo_SetMethod = List_EntryInfo_Property?.GetSetMethod();
 
                     // This internal BossChecklist method returns the EntryInfo we need
-                    MethodInfo? FindEntryFromKey_Method = BossTracker?.GetMethod("FindEntryFromKey", LumUtils.UniversalBindingFlags);
+                    MethodInfo? FindEntryFromKey_Method = BossTracker?.GetMethod("FindEntryFromKey", FargoSoulsUtil.UniversalBindingFlags);
 
                     // Very hackily resolve GetMethod ambiguity and obtain the method we require to make a replacement for Deerclops' EntryInfo
-                    MethodInfo[]? MakeVanillaBoss_MethodList = EntryInfo?.GetMethods(LumUtils.UniversalBindingFlags);
+                    MethodInfo[]? MakeVanillaBoss_MethodList = EntryInfo?.GetMethods(FargoSoulsUtil.UniversalBindingFlags);
                     MethodInfo? MakeVanillaBoss_Method = MakeVanillaBoss_MethodList?.Where(m => m.Name == "MakeVanillaBoss" && m.GetParameters().Any(p => p.Name == "npcID"))?.First();
                     void MakeVanillaBoss(ref object? info, string texturePath)
                     {
@@ -371,7 +371,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
                     () => true,
                     [],
-                    [ModContent.ItemType<CoffinSummon>()],
+                    [ModContent.ItemType<CursedArtifact>()],
                     false
                 //"Content/NPCs/Challengers/CursedCoffin"
                 );

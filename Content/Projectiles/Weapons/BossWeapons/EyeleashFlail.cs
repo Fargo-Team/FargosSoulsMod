@@ -10,7 +10,6 @@ using System;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -421,13 +420,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Particle p = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, 1f, 25);
-            Particle p2 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, .75f, 25);
-            Particle p3 = new SparkParticle(target.Center, Main.rand.NextVector2Circular(2, 2), Color.DarkRed, .5f, 25);
-            p.Spawn();
-            p2.Spawn();
-            p3.Spawn();
-            base.OnHitNPC(target, hit, damageDone);
+            for (int i = 0; i <= 6; i++)
+            {
+                new RectangleParticle(target.Center, Projectile.velocity / 2 + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 0.15f, 45, true, false).Spawn();
+            }
         }
 
        

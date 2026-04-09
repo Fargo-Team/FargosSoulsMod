@@ -1,12 +1,13 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
@@ -36,7 +37,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
         }
 
         public override void SetDefaults()
@@ -44,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetDefaults();
 
             Item.value = 5000000;
-            Item.rare = ItemRarityID.Expert;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.useAnimation = 20;
             Item.useTime = 20;
             Item.autoReuse = true;
@@ -53,8 +56,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.useTurn = true;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
         }
-        public static readonly Color ItemColor = new(255, 51, 153, 0);
-        protected override Color? nameColor => ItemColor;
         public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
         public override void UseItemFrame(Player player) => SandsofTime.Use(player);
         public override bool? UseItem(Player player) => true;
@@ -80,7 +81,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             BionomicCluster.ActiveEffect(player, Item);
             LithosphericCluster.ActiveEffect(player, Item);
 
-            fargoPlayer.MasochistSoul = true;
+            fargoPlayer.SoulofTheMaster = true;
 
             player.AddBuff(ModContent.BuffType<SouloftheMasochistBuff>(), 2);
 
@@ -124,7 +125,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //necromantic brew
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
+            player.AddEffect<LensDashBoost>(Item);
 
             //deerclawps
             player.buffImmune[BuffID.Slow] = true;
@@ -145,7 +146,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //gutted heart
             player.AddEffect<GuttedHeartEffect>(Item);
-            player.AddEffect<GuttedHeartMinions>(Item);
             //fargoPlayer.GuttedHeartCD -= 2; //faster spawns
 
             //gelic wings
@@ -237,12 +237,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //chalice of the moon
             player.buffImmune[BuffID.VortexDebuff] = true;
             //player.buffImmune[BuffID.ChaosState] = true;
-            fargoPlayer.GravityGlobeEXItem = Item;
+            fargoPlayer.ChaliceofTheMoonItem = Item;
             player.AddEffect<ChalicePotionEffect>(Item);
             MinionsDeactivatedEffect.DeactivateMinions(fargoPlayer, Item);
 
             //heart of master
-            fargoPlayer.MasochistHeart = true;
+            fargoPlayer.HeartofTheMaster = true;
             player.buffImmune[BuffID.MoonLeech] = true;
 
             //precision seal
@@ -299,7 +299,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ModContent.ItemType<PureHeart>())
             .AddRecipeGroup("FargowiltasSouls:AnyLithosphericLantern")
             .AddIngredient(ModContent.ItemType<VerdantDoomsayerMask>())
-            .AddIngredient(ModContent.ItemType<HeartoftheMasochist>())
+            .AddIngredient(ModContent.ItemType<MarkoftheMaster>())
             .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 15)
             .AddIngredient(ModContent.ItemType<AbomEnergy>(), 15)
 

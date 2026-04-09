@@ -278,18 +278,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         float height = chain.Height * Projectile.scale;
                         float emptyspace = VerletChain[i].Position.Distance(VerletChain[i + 1].Position) - height;
                         if (i == 0)
-                            offset = (emptyspace + height) / height * (owner.channel ? 10 : 16) * Vector2.UnitX.RotatedBy(rotation);
+                        {
+                            scale.Y /= 1.5f;
+                            offset = (emptyspace + height) / height * 12 * Vector2.UnitX.RotatedBy(rotation);
+                        }
                         scale.Y *= ((emptyspace + height) / height) + .01f;
                     }
                     else
                     {
                         float height = chain.Height * Projectile.scale;
                         float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
-                        offset = (emptyspace + height) / height * -10 * Vector2.UnitX.RotatedBy(rotation);
+                        scale.Y /= 1.5f;
+                        offset = (emptyspace + height) / height * -12 * Vector2.UnitX.RotatedBy(rotation);
                         scale.Y *= ((emptyspace + height) / height) + .01f;
                     }
 
-                    Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                    SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                    if (Projectile.timeLeft % 30 < 15)
+                        pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                    Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, pulse);
                 }
             }
             

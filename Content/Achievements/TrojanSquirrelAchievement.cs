@@ -1,11 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.Achievements;
 using Terraria.ModLoader;
 
@@ -27,5 +21,6 @@ namespace FargowiltasSouls.Content.Achievements
 
         public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");
 
+        public override Position GetAdvisorPosition() => new Before("EYE_ON_YOU");
     }
 }

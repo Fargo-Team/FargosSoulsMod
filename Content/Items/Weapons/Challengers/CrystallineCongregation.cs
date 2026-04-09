@@ -1,13 +1,9 @@
-using FargowiltasSouls.Assets.Sounds;
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,9 +12,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     public class CrystallineCongregation : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
-        private int delay = 0;
-        private bool lastLMouse = false;
+        /*private int delay = 0;
+        private bool lastLMouse = false;*/
 
+        public override void SetStaticDefaults()
+        {
+            Item.staff[Type] = true;
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
         public override void SetDefaults()
         {
             Item.damage = 40;
@@ -32,17 +35,27 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.knockBack = 1f;
             Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.LightPurple;
-            Item.UseSound = SoundID.Item101;
+            Item.UseSound = null;
             Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<CrystallineCongregationProj>();
+            Item.shoot = ModContent.ProjectileType<CrystallineCongregationHeld>();
             Item.shootSpeed = 1f;
             Item.noMelee = true;
             Item.mana = 7;
         }
-        public override Vector2? HoldoutOffset()
+
+        public override void OnConsumeMana(Player player, int manaConsumed)
         {
-            return new Vector2(0, 0f);
+            //dont consume mana on holdout spawn
+            if (player.ownedProjectileCounts[Item.shoot] < 1)
+                player.statMana += manaConsumed;
         }
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            damage = Item.damage; //continuous scaling requires this
+        }
+
+        /*
         public override void HoldItem(Player player)
         {
             if (lastLMouse && !Main.mouseLeft && delay == 0 && FargoSoulsUtil.ActuallyClickingInGameplay(player))
@@ -102,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Vector2 pos = Main.MouseWorld + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
             Projectile.NewProjectile(source, pos.X, pos.Y, 0f, 0f, type, damage, knockback, player.whoAmI);
             return false;
-        }
+        }*/
 
         public override void AddRecipes()
         {

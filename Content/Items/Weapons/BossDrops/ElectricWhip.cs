@@ -1,9 +1,6 @@
 ﻿using Terraria.ModLoader;
 using Terraria.ID;
 using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Assets.Textures;
 

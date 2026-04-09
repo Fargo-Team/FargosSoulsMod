@@ -141,6 +141,8 @@ namespace FargowiltasSouls //lets everything access it without using
             => projectile.GetGlobalProjectile<EModeGlobalProjectile>();
         public static FargoSoulsPlayer FargoSouls(this Player player)
             => player.GetModPlayer<FargoSoulsPlayer>();
+        public static PatreonPlayer Patreon(this Player player)
+            => player.GetModPlayer<PatreonPlayer>();
         public static EModePlayer Eternity(this Player player)
             => player.GetModPlayer<EModePlayer>();
         public static AccessoryEffectPlayer AccessoryEffects(this Player player)
@@ -159,6 +161,7 @@ namespace FargowiltasSouls //lets everything access it without using
         public static bool TypeAlive(this Projectile projectile, int type) => projectile.Alive() && projectile.type == type;
         public static bool TypeAlive<T>(this Projectile projectile) where T : ModProjectile => projectile.Alive() && projectile.type == ModContent.ProjectileType<T>();
         public static bool TypeAlive(this NPC npc, int type) => npc.Alive() && npc.type == type;
+        public static bool TypeAlive(this NPC npc, int[] types) => npc.Alive() && types.Contains(npc.type);
         public static bool TypeAlive<T>(this NPC npc) where T : ModNPC => npc.Alive() && npc.type == ModContent.NPCType<T>();
 
         public static bool Hostile(this NPC npc) => npc.active && !npc.townNPC && !npc.friendly && !npc.CountsAsACritter && npc.life > 10 && npc.type != NPCID.TargetDummy;
@@ -268,9 +271,9 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0))) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
         }
-        public static bool IsWeaponWithDamageClass(this Item item)
+        public static bool IsWeaponWithDamageClass(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0 && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0)) && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
         }
         /// <summary>
         /// Lower bound is 0 and inclusive, cap is exclusive
@@ -294,12 +297,12 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="damageClass"></param>
         /// <returns></returns>
         public static float ActualClassCrit(this Player player, DamageClass damageClass)
-            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.FargoSouls().MinionCrits)
+            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.HasEffectEnchant<SpiderEffect>())
             ? 0
             : player.GetTotalCritChance(damageClass);
 
-        private static readonly FieldInfo? _critOverrideField =
-            typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags);
+        internal static readonly FieldInfo? _critOverrideField =
+            typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags);
         /// <summary>
         /// Allows tweaking _critOverride directly to get around its restrictions.
         /// True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.

@@ -11,16 +11,14 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
-    [LegacyName("HentaiSword")]
+    [LegacyName("HentaiSpear")]
     public class Penetrator : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
 
-        public override int NumFrames => 10;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 10));

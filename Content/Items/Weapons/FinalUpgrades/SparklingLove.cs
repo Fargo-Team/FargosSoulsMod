@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
             .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
             .AddIngredient(ModContent.ItemType<BrokenBlade>())
-            .AddIngredient(ModContent.ItemType<SparklingAdoration>())
+            .AddIngredient(ModContent.ItemType<BurningDesire>())
 
             .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
 

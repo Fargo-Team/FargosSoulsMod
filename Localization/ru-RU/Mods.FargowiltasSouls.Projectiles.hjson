@@ -1,4 +1,4 @@
-﻿AbomDeathScythe.DisplayName: Коса Отвратта
+AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -501,7 +501,6 @@ ForbiddenTornado.DisplayName: Запретное торнадо
 FossilBone.DisplayName: Ископаемая кость
 FrostIcicle.DisplayName: Морозная сосулька
 GladiatorJavelin.DisplayName: Копьё
-GoldShellProj.DisplayName: Золотой панцирь
 GrowingPumpkin.DisplayName: Тыква
 IronParry.DisplayName: Железное парирование
 MegaFlameburst.DisplayName: Мега огнемёт
@@ -556,11 +555,11 @@ VortexRitualProj.DisplayName: Вихревой ритуал
 DoveProj.DisplayName: Голубок снар
 WolfDashProj.DisplayName: Волчий рывок
 ChibiiRemii.DisplayName: Чибии Ремии
-PrimeMinionCannon.DisplayName: Рука пушки Прайм
-PrimeMinionLaserGun.DisplayName: Рука лазера Прайм
-PrimeMinionProj.DisplayName: Микро Прайм
-PrimeMinionSaw.DisplayName: Пила Прайм
-PrimeMinionVice.DisplayName: Тиски Прайм
+PrimeMinionCannon.DisplayName: Пушка Прайма
+PrimeMinionLaserGun.DisplayName: Лазер Прайма
+PrimeMinionProj.DisplayName: Микро-Прайм
+PrimeMinionSaw.DisplayName: Пила Прайма
+PrimeMinionVice.DisplayName: Тиски Прайма
 Bubble.DisplayName: Пузырь
 FishMinion.DisplayName: Костерыба
 PufferRang.DisplayName: Рыбумеранг
@@ -632,7 +631,7 @@ PrismaRegaliaStar.DisplayName: Звезда
 CrystallineCongregationProj.DisplayName: Хрустальный шар
 EnchantedLifebladeProjectile.DisplayName: Зачарованный клинок жизни
 LightslingerBomb.DisplayName: Бомба света
-LightslingerBombshot.DisplayName: Выстрел света
+ExpixiveShot.DisplayName: Волна света
 LightslingerShot.DisplayName: Выстрел света
 SpiritArrow.DisplayName: Стрела духа
 SpiritArrowFlame.DisplayName: Пламя духа
@@ -665,8 +664,8 @@ DecrepitAirstrike.DisplayName: Дряхлый авиаудар
 DecrepitAirstrikeNuke.DisplayName: Дряхлый взрыв авиаудара
 DecrepitAirstrikeNukeSplinter.DisplayName: Осколок дряхлого взрыва авиаудара
 MechLureProjectile.DisplayName: Механическая приманка
-RoseTintedVisorDeathray.DisplayName: Лазер розового Визора
-GladiatorStandard.DisplayName: Гладиатор обычный
+RoseTintedVisorDeathray.DisplayName: Лазер розового визора
+GladiatorStandard.DisplayName: Гладиаторский штандарт
 HiveSentry.DisplayName: Улей
 ROB.DisplayName: R.O.B
 MeteorEnchantMeatball.DisplayName: Огромный метеор
@@ -692,7 +691,7 @@ PlanteraTrapper.DisplayName: Злой хвататель Плантеры
 PlanteraMushroomThing.DisplayName: Грибная штука Плантеры
 RainExplosion.DisplayName: Взрыв Дождя
 CoffinSlamShockwave.DisplayName: Шоковая волна
-CoffinWaveShot.DisplayName: Волновой выстрел теневого пламени
+CoffinWaveShot.DisplayName: Змея теневого пламени
 CoffinDarkSouls.DisplayName: Тёмная душа
 CoffinHand.DisplayName: Рука Скверного Саркофага
 CoffinRandomStuff.DisplayName: Артиллерия Саркофага
@@ -946,7 +945,6 @@ AcornLog.DisplayName: Бревно
 MeltingSnow.DisplayName: Тающий снег
 MeltedSnowPile.DisplayName: Кучка тающего снега
 WriggleFly.DisplayName: Муха
-BoneSword.DisplayName: Костяной меч
 GelatinMinion.DisplayName: Желатиновый субъект
 GelatinCrystalProj.DisplayName: Желатиновый кристалл
 BabyBaron.DisplayName: Малыш Барон
@@ -960,3 +958,20 @@ BorealSnowball.DisplayName: Снежок
 SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
+// CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+BloodyGore.DisplayName: Кровавые останки
+SwordHitbox.DisplayName: Меч
+// HazardCircle.DisplayName: Hazard Circle
+SlimeBloodsplosion.DisplayName: Слизневзрыв
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab
+// BrambleLeaf.DisplayName: Bramble Leaf
+// GolemDeathrayBig.DisplayName: Golem Deathray Big
+// BloodyTeeth.DisplayName: Bloody Teeth
+// RuneWizardStaffHeld.DisplayName: Rune Wizard Staff Held
+// RuneWizardAura.DisplayName: Rune Wizard Aura
+// RuneWizardStaffHostile.DisplayName: Rune Wizard Staff Hostile
+// RuneWizardStaffShot.DisplayName: Rune Wizard Staff Shot
+// RuneWizardStaffHostileShot.DisplayName: Rune Wizard Staff Hostile Shot
+// DemonFireballDash.DisplayName: Demon Fireball Dash
+// DeviMedusaTelegraph.DisplayName: Devi Medusa Telegraph

@@ -28,7 +28,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
@@ -650,14 +649,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         break;
 
                     NPC.velocity *= 0.9f;
-                    if (WorldSavingSystem.MasochistModeReal && NPC.localAI[3] <= 1)
-                        NPC.velocity *= 0.8f;
+                    if (WorldSavingSystem.EternityMode && NPC.localAI[3] <= 1) // emode p1, repositions
+                    {
+                        Vector2 desiredPos = player.Center + new Vector2(player.HorizontalDirectionTo(NPC.Center) * 600, -240);
+                        Movement(desiredPos, 1.5f, true);
+                    }
 
                     int windup = 30;
                     if (NPC.ai[2] == 0 && NPC.localAI[3] <= 1) //first dash waits a bit for scythes to clear in p1
                         windup = 60;
-                    if (WorldSavingSystem.MasochistModeReal && NPC.localAI[3] <= 1)
-                        windup = NPC.ai[2] == 0 ? 30 : 10;
+                    if (WorldSavingSystem.EternityMode && NPC.localAI[3] <= 1) // emode p1 version, repositions before each
+                        windup = 60;
                     if (NPC.ai[2] == 0 && NPC.localAI[3] > 1 && WorldSavingSystem.EternityMode) //delay on first entry here
                         windup = 240;
 
@@ -677,7 +679,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         }
                     }
 
-                    if (NPC.ai[1] == 5 && NPC.ai[2] != 0) //dont do before actually starting dashes
+                    if (NPC.localAI[3] > 1 && NPC.ai[1] == 5 && NPC.ai[2] != 0) //dont do before actually starting dashes
                     {
                         SoundEngine.PlaySound(SoundID.DD2_FlameburstTowerShot, NPC.Center);
 
@@ -710,7 +712,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         }
                         else
                         {
-                            NPC.velocity = NPC.SafeDirectionTo(player.Center + player.velocity) * 30f;
+                            float spd = NPC.localAI[3] <= 1 ? 45 : 30f;
+                            NPC.velocity = NPC.SafeDirectionTo(player.Center + player.velocity) * spd;
 
                             if (FargoSoulsUtil.HostCheck)
                             {
@@ -742,7 +745,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     }
                     break;
 
-                case 3: //while dashing (p2 makes side scythes)
+                case 3: //while dashing
                     if (Phase2Check())
                         break;
 
@@ -750,28 +753,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     ClearFrozen();
 
-                    if (NPC.localAI[3] > 1)
+                    for (int i = 0; i < 2; i++)
                     {
-                        for (int i = 0; i < 2; i++)
-                        {
-                            int d = Dust.NewDust(NPC.Center - NPC.velocity * Main.rand.NextFloat(), 0, 0, DustID.GemTopaz, 0f, 0f, 0, new Color());
-                            Main.dust[d].scale = 1f + 4f * (1f - NPC.ai[1] / 30f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 0.1f;
-                        }
+                        int d = Dust.NewDust(NPC.Center - NPC.velocity * Main.rand.NextFloat(), 0, 0, DustID.GemTopaz, 0f, 0f, 0, new Color());
+                        Main.dust[d].scale = 1f + 4f * (1f - NPC.ai[1] / 30f);
+                        Main.dust[d].noGravity = true;
+                        Main.dust[d].velocity *= 0.1f;
                     }
 
-                    if (++NPC.ai[3] > 5)
+                    int delay = NPC.localAI[3] <= 1 ? 5 : 5;
+                    if (++NPC.ai[3] > delay)
                     {
                         NPC.ai[3] = 0;
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity), ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
-                            if (NPC.localAI[3] > 1)
-                            {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity).RotatedBy(Math.PI / 2), ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity).RotatedBy(-Math.PI / 2), ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
-                            }
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity).RotatedBy(Math.PI / 2), ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Normalize(NPC.velocity).RotatedBy(-Math.PI / 2), ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
                         }
                     }
 

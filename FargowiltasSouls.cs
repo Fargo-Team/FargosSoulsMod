@@ -2,13 +2,8 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
-using Fargowiltas;
-using Fargowiltas.Content.Items.Summons.Abom;
-using Fargowiltas.Content.Items.Summons.Mutant;
-using Fargowiltas.Content.Items.Summons.VanillaCopy;
-using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
-using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -19,24 +14,18 @@ using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
 using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.NPCs;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.Accessories;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;
-using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Sky;
-using FargowiltasSouls.Content.Tiles;
-using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ModSupport;
@@ -58,7 +47,6 @@ using Terraria.GameContent.Creative;
 using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Initializers;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -170,6 +158,8 @@ namespace FargowiltasSouls
 
             SkyManager.Instance["FargowiltasSouls:CultistSky"] = new CultistSky();
 
+            SkyManager.Instance["FargowiltasSouls:DeviSky"] = new DeviSky();
+
             SkyManager.Instance["FargowiltasSouls:BaronSky"] = new BaronSky();
 
             Filters.Scene["CrystalDestructionVortex2"] = new Filter(new ScreenShaderData("FilterCrystalDestructionVortex").UseImage("Images/Misc/noise"), EffectPriority.VeryHigh);
@@ -194,6 +184,7 @@ namespace FargowiltasSouls
 
             ToggleLoader.Load();
             FargoUIManager.LoadUI();
+            AdvisorCategoryManager.SetupCategories();
 
             if (Main.netMode != NetmodeID.Server)
             {
@@ -552,9 +543,9 @@ namespace FargowiltasSouls
                 ];
 
                 const int k = 1000;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<RoyalSubject>()] = 5100;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<GelatinSubject>()] = 10 * k;
-                FargoSets.NPCs.SwarmHealth[ModContent.NPCType<CrystalLeaf>()] = 80 * k;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<RoyalSubject>()] = 5100;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<GelatinSubject>()] = 10 * k;
+                FargoNPCSets.SwarmHealth[ModContent.NPCType<CrystalLeaf>()] = 80 * k;
 
                 BossChecklistCompatibility();
 
@@ -599,7 +590,7 @@ namespace FargowiltasSouls
                 //mutant shop
                 Mod fargos = MutantMod;
                 fargos.Call("AddSummon", 0.5f, "FargowiltasSouls", "SquirrelCoatofArms", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel]), Item.buyPrice(0, 4));
-                fargos.Call("AddSummon", 2.79f, "FargowiltasSouls", "CoffinSummon", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin]), Item.buyPrice(0, 9));
+                fargos.Call("AddSummon", 2.79f, "FargowiltasSouls", "CursedArtifact", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin]), Item.buyPrice(0, 9));
                 fargos.Call("AddSummon", 6.9f, "FargowiltasSouls", "DevisCurse", new Func<bool>(() => WorldSavingSystem.DownedDevi), Item.buyPrice(0, 17, 50));
                 fargos.Call("AddSummon", 8.7f, "FargowiltasSouls", "MechLure", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron]), Item.buyPrice(0, 22));
                 fargos.Call("AddSummon", 11.49f, "FargowiltasSouls", "CrystallineEffigy", new Func<bool>(() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight]), Item.buyPrice(0, 45));
@@ -679,10 +670,8 @@ namespace FargowiltasSouls
 
         internal enum PacketID : byte
         {
-            RequestGuttedCreeper,
             RequestPearlwoodStar,
             SyncCultistDamageCounterToServer,
-            RequestCreeperHeal,
             RequestDeviGift,
             //SyncEModeNPC,
             SpawnFishronEX,
@@ -706,7 +695,8 @@ namespace FargowiltasSouls
             WakeUpMutant,
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
-            GoblinDodgeRoll
+            GoblinDodgeRoll,
+            SyncLocalMousePosition
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -716,20 +706,6 @@ namespace FargowiltasSouls
             {
                 switch ((PacketID)data)
                 {
-                    case PacketID.RequestGuttedCreeper: //server side spawning creepers
-                        if (Main.netMode == NetmodeID.Server)
-                        {
-                            byte p = reader.ReadByte();
-                            int multiplier = reader.ReadByte();
-                            int n = NPC.NewNPC(NPC.GetBossSpawnSource(p), (int)Main.player[p].Center.X, (int)Main.player[p].Center.Y, ModContent.NPCType<CreeperGutted>(), 0,
-                                p, 0f, multiplier, 0);
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity = Vector2.UnitX.RotatedByRandom(2 * Math.PI) * 8;
-                                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                            }
-                        }
-                        break;
 
                     case PacketID.RequestPearlwoodStar: //client to server
                         if (Main.netMode == NetmodeID.Server)
@@ -752,25 +728,6 @@ namespace FargowiltasSouls
                             cultist.MinionDamageCounter += reader.ReadInt32();
                         }
                         break;
-
-                    case PacketID.RequestCreeperHeal: //refresh creeper
-                        if (Main.netMode != NetmodeID.SinglePlayer)
-                        {
-                            byte player = reader.ReadByte();
-                            NPC creeper = Main.npc[reader.ReadByte()];
-                            if (creeper.active && creeper.type == ModContent.NPCType<CreeperGutted>() && creeper.ai[0] == player)
-                            {
-                                int damage = creeper.lifeMax - creeper.life;
-                                creeper.life = creeper.lifeMax;
-                                if (damage > 0)
-                                    CombatText.NewText(creeper.Hitbox, CombatText.HealLife, damage);
-                                if (Main.netMode == NetmodeID.Server)
-                                    creeper.netUpdate = true;
-                            }
-                        }
-                        break;
-
-
 
                     case PacketID.RequestDeviGift: //devi gifts
                         if (Main.netMode == NetmodeID.Server)
@@ -990,7 +947,7 @@ namespace FargowiltasSouls
                                     {
                                         float value = diff == 2 ? 1f : 0.66f;
                                         var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
-                                        typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", LumUtils.UniversalBindingFlags).Invoke(slider, [value]);
+                                        typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", FargoSoulsUtil.UniversalBindingFlags).Invoke(slider, [value]);
                                     }
                                     else
                                     {
@@ -1099,6 +1056,14 @@ namespace FargowiltasSouls
                             npc.netUpdate = true;
                         }
                         break;
+
+                    case PacketID.SyncLocalMousePosition:
+                        {
+                            Player player = Main.player[reader.ReadByte()];
+                            player.FargoSouls().LocalMousePosition = reader.ReadVector2();
+                        }
+                        break;
+
                     default:
                         break;
                 }

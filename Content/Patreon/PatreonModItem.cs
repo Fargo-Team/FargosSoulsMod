@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Items;
+﻿using FargowiltasSouls.Content.Items;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria.Localization;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Patreon
 
             TooltipLine line = new(Mod, "tooltip", Language.GetTextValue($"Mods.{Mod.Name}.Items.Extra.PatreonItem"))
             {
-                OverrideColor = Color.Orange
+                OverrideColor = Color.Cyan
             };
             tooltips.Add(line);
         }

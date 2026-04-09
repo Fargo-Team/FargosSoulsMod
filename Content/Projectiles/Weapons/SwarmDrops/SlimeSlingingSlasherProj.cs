@@ -5,10 +5,6 @@ using Terraria.ModLoader;
 using Terraria.Audio;
 using Terraria.ID;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using System.IO;
-using Mono.Cecil;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Assets.Textures;
 
@@ -97,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (!Swinging) // reset hits
                 HitsLeft = 4;
 
-            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().AttackSpeed - 1f;
+            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
             if (progress < prepEnd && FirstSwing && player.FargoSouls().SKSCancelTimer <= 0)
                 increment *= 2.5f;
             ItemTime += increment * (FreezeTime <= 0 ? 1f : 0.25f);

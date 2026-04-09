@@ -6,10 +6,8 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -87,7 +85,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Main.LocalPlayer.HasEffect<WillEffect>() ? Header.GetHeader<WillHeader>() : null;
         public override int ToggleItemType => ModContent.ItemType<GladiatorEnchant>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffectEnchant<GladiatorBanner>();
-        public override bool MutantsPresenceAffects => Main.LocalPlayer.HasEffect<WillEffect>();
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -104,15 +101,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
             player.IncrementCooldownTowards<GladiatorBanner>(-1, 0);
-            if (player.HasBuff<GladiatorBuff>())
-            {
-                float stats = 0.08f;
-                if (modPlayer.ForceEffect<GladiatorEnchant>())
-                    stats = 0.16f;
-                //player.GetDamage(DamageClass.Generic) += stats;
-                player.endurance += stats;
-                player.noKnockback = true;
-            }
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {

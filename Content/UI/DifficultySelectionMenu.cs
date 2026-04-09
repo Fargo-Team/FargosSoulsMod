@@ -10,7 +10,6 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.UI;
-using static FargowiltasSouls.Content.UI.Elements.DifficultyOption;
 
 namespace FargowiltasSouls.Content.UI
 {
@@ -34,7 +33,7 @@ namespace FargowiltasSouls.Content.UI
         public static MethodInfo JourneyMode_SetValue;
         public override void OnLoad()
         {
-            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", LumUtils.UniversalBindingFlags);
+            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override void UpdateUI()
         {

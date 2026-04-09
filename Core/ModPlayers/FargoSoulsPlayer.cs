@@ -143,6 +143,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BossAliveLastFrame = false;
 
         /// <summary>
+        /// **Does not currently work** <br></br>
         /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example.
         /// </summary>
         public Vector2 LocalMousePosition;
@@ -641,7 +642,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }*/
 
             ReallyAwfulDebuffCooldown = 0;
-            ParryDebuffImmuneTime = 0;
             WingTimeModifier = 1f;
             FreeEaterSummon = true;
 
@@ -701,6 +701,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 luck -= 1.0f;
 
             Unlucky = false;
+
+            if (PlatinumEffect?.type == ModContent.ItemType<PlatinumEnchant>())
+                luck += ForceEffect(PlatinumEffect.type) ? 0.4f : 0.2f;
         }
 
         internal List<int> prevDyes = null;
@@ -1606,7 +1609,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void HideDrawLayers(PlayerDrawSet drawInfo)
         {
-            if (BetsyDashing || ShellHide && Player.GetCooldown<TurtleEffect>() >= 70 || GoldShell || Player.GetCooldown<SpectreEffect>() > 0)
+            if (ImmuneToDamage || (ShellHide && Player.GetCooldown<TurtleEffect>() >= 70))
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
@@ -1635,7 +1638,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
                 
 
-            if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
+            /*if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
             {
                 foreach (var layer in PlayerDrawLayerLoader.Layers)
                 {
@@ -1644,7 +1647,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         //layer.Hide();
                     }
                 }
-            }
+            }*/
 
             //if (SquirrelMount)
             //{
@@ -1747,7 +1750,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         /// <summary>
-        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer.
+        /// **Does not currently work** <br></br>
+        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
         /// </summary>
         public void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
         {

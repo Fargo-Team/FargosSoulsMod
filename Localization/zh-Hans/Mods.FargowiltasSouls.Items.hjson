@@ -494,7 +494,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		“无价之宝”
 		'''
-	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
+	// WizardEffect: Base chance increased to 33% and doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -1375,33 +1375,20 @@ GuttedHeart: {
 		'''
 }
 
-HeartoftheMasochist: {
-	DisplayName: 大师之心
-	Tooltip:
+MarkoftheMaster: {
+	// DisplayName: Mark of the Master
+	/* Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/PumpkingsCape]人形废土、[i:FargowiltasSouls/SaucerControlConsole]带电、冰冻、扭曲、[i:FargowiltasSouls/BetsysHeart]分泌物、枯萎武器、枯萎盔甲减益
-		免疫[i:FargowiltasSouls/IceQueensShield]恐寒症、[i:FargowiltasSouls/GalacticGlobe]无效诅咒、翻转、灯火通明、不稳定、月之诅咒减益
-		免疫[i:FargowiltasSouls/PrecisionSeal]惩戒、[i:FargowiltasSouls/MutantAntibodies]潮湿、野性咬噬、突变啃啄、海洋重击和由水造成的减益
-		[i:FargowiltasSouls/PumpkingsCape][i:FargowiltasSouls/MutantAntibodies][i:FargowiltasSouls/IceQueensShield]伤害和暴击率增加10%，伤害减免增加5%
-		[i:FargowiltasSouls/PumpkingsCape]格挡会抵消最多200点伤害，完美格挡会根据被格挡的伤害治疗你
-		[i:FargowiltasSouls/PumpkingsCape]格挡时你周边会生成一个腐败区域
-		[i:FargowiltasSouls/IceQueensShield]擦弹可以积攒一颗能冻住几乎所有敌怪和射弹的炸弹
-		[i:FargowiltasSouls/BetsysHeart]火球冲刺会造成双足翼龙诅咒
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药（这个效果放在背包和时装栏中也可生效）
-		[i:FargowiltasSouls/MutantAntibodies]骑乘猪龙鱼坐骑时获得潮湿状态效果
-		[i:FargowiltasSouls/MutantAntibodies]浸在液体中重置飞行时间，增加最大飞行时间并增强移动力
-		[i:FargowiltasSouls/PrecisionSeal]即使未显示碰撞箱也会缩小你对于敌对弹幕的碰撞判定
-		[i:FargowiltasSouls/GalacticGlobe]增加飞行时间按下“精确模式”键禁用冲刺和二段跳
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果（这个效果放在背包和时装栏中也可生效）
-		[c/BC5252:将所有附属仆从效果和空仆从槽转换为 +1% 伤害（可切换）]
-		否则，召唤[i:FargowiltasSouls/GalacticGlobe]迷你克苏鲁真眼和[i:FargowiltasSouls/SaucerControlConsole]一个迷你飞碟，减慢被击中的敌人的速度
-		“它还在跳动，很暖和，但没人想要”
-		'''
-	VanityTooltip:
-		'''
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果
-		'''
+		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
+	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,

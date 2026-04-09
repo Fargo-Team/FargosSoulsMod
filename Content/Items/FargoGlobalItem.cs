@@ -185,7 +185,7 @@ namespace FargowiltasSouls.Content.Items
             ModContent.ItemType<LithosphericCluster>(),
             ModContent.ItemType<LithosphericClusterInactive>(),
             ModContent.ItemType<VerdantDoomsayerMask>(),
-            ModContent.ItemType<HeartoftheMasochist>()
+            ModContent.ItemType<MarkoftheMaster>()
         ];
 
         public override void ModifyItemScale(Item item, Player player, ref float scale)

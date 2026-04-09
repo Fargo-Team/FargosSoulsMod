@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
-            var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
+            var critDisabled = FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool?;
             if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false
                 && (projectile == null || projectile.type != ModContent.ProjectileType<SpiderEnchantSpiderling>()))
             {
@@ -494,8 +494,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            modifiers.ModifyHurtInfo += TryParryAttack;
-
             if (Player.FargoSouls().ShellHide && !Player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
             {
                 modifiers.DisableSound();
@@ -531,6 +529,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override bool FreeDodge(Player.HurtInfo info)
         {
+            if (TryParryAttack(ref info))
+                return true;
             if (SupersonicDodge && !noDodge)
             {
                 if (Player.brainOfConfusionItem != null)

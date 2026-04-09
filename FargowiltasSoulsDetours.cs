@@ -304,8 +304,7 @@ namespace FargowiltasSouls
                 && timeToAdd > 3 //dont affect auras
                 && !Main.buffNoTimeDisplay[type] //dont affect hidden time debuffs
                 && !BuffID.Sets.NurseCannotRemoveDebuff[type] //only affect debuffs that nurse can cleanse
-                && (modPlayer.ParryDebuffImmuneTime > 0
-                    || modPlayer.ImmuneToDamage
+                && (modPlayer.ImmuneToDamage
                     || modPlayer.MonkDashing > 0
                     || modPlayer.TitaniumDRBuff)
                 && modPlayer.TurtleShellHP > 0
@@ -879,18 +878,19 @@ namespace FargowiltasSouls
                 WallofFleshEye.realImmune = null;
             }
         }
+        private static readonly FieldInfo? Mount_active_FieldInfo = typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags);
         public void DontDismountOnGrappleShoot(On_Player.orig_QuickGrapple orig, Player self)
         {
             bool check = false;
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, false);
+                Mount_active_FieldInfo?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, true);
+                Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
         public void DontDismountOnGrappleLand(On_Player.orig_GrappleMovement orig, Player self)
@@ -899,12 +899,12 @@ namespace FargowiltasSouls
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, false);
+                Mount_active_FieldInfo?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags)?.SetValue(self.mount, true);
+                Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
         private int AI_130_FlameBurstTower_FindTarget(On_Projectile.orig_AI_130_FlameBurstTower_FindTarget orig, Projectile self, float sentryRadius, float angleRatioMax, Vector2 sentryPosition, bool canChangeDirection)

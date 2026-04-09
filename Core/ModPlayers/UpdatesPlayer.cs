@@ -783,12 +783,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SKSCancelTimer > 0)
                 SKSCancelTimer--;
 
-            if (ParryDebuffImmuneTime > 0)
-            {
-                ParryDebuffImmuneTime--;
-                Player.SetCooldown<DreadShellEffect>(0);
-            }
-            else if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
+            if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
             {
                 Player.statDefense -= 15;
                 Player.endurance -= 0.15f;

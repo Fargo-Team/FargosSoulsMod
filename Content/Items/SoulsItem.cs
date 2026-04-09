@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items
         /// <summary>
         /// The amount of frames in the item's animation. <br />
         /// </summary>
-        public int FrameCount => Main.itemAnimations[Item.type].FrameCount;
+        public int FrameCount => Main.itemAnimations[Type] != null? Main.itemAnimations[Type].FrameCount : 1;
 
         /// <summary>
         /// Whether this item currently has togglable effects that are disabled. Used for tooltip. <br />

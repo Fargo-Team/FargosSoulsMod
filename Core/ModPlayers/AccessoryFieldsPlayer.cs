@@ -81,7 +81,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WoodEnchantDiscount;
         //force of terra
         public bool GuardRaised;
-        public int ParryDebuffImmuneTime;
         public int ShieldCooldownMax;
         public bool LavaWet;
         public float TinCritMax = 25;

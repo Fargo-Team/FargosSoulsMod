@@ -493,7 +493,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		'Seu valor é imensurável'
 		'''
-	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
+	// WizardEffect: Base chance increased to 33% and doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -1362,25 +1362,19 @@ GuttedHeart: {
 		''' */
 }
 
-HeartoftheMasochist: {
-	DisplayName: Coração do Mestre
-	Tooltip:
+MarkoftheMaster: {
+	// DisplayName: Mark of the Master
+	/* Tooltip:
 		'''
-		Oferece imunidade a Deserto Vivo, Hipotermia, Esvaído, Arma Ressecada e Armadura Ressecada
-		Oferece imunidade a Mordida Feroz, Invertido, Instável, Distorcido e Maldição da Lua
-		Oferece imunidade a Molhado, Eletrizado, Malha Oceânica, Mordida Oceânica, Sanguessuga da Lua, Maldição da Anulação e efeitos negativos aquáticos
-		Aumenta o dano e a chance a chance de acerto crítico em 10% e aumenta a redução de danos em 5%
-		Aumenta o tempo de voo em 100%
-		Clique com o botão direito para defender-se com sua capa
-		Você pode disparar ataques adicionais periodicamente dependendo do tipo da arma
-		Seus ataques críticos infligem Apodrecendo e Maldição de Betsy
-		Aperte a tecla Corrida Especial para fazer uma corrida de bola de fogo invencível curta
-		Aperte a tecla Ciclar Munição para ciclar munições (este efeito funciona passivamente do inventário)
-		Concede os efeitos do efeito negativo Molhado ao montar no Peixe-dragão Fofinho e controle da gravidade
-		Você congela tudo quando atingido, mas sofrer acertos consecutivos acumula penalidades na sua redução de danos
-		Invoca um Mini Disco Voador e verdadeiros olhos de Cthulhu amigáveis
-		'Quente, batendo e sem necessidade de um corpo'
-		'''
+		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''

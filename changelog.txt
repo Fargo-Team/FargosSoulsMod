@@ -1,2 +1,2 @@
 NEW UPDATE - V {ModVersion}
-- It's april
+- Added configs for music mod and wiki notifications

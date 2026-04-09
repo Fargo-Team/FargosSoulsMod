@@ -110,6 +110,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool BossAliveLastFrame = false;
 
+        public static bool SoulsDLCNotification = true; // For external mod purposes
+
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
         {
@@ -184,12 +186,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             disabledToggles.Clear();
             CooldownBarManager.Instance.RemoveAllChildren();
 
-            if (ClientConfig.Instance.MusicModNotification && !ModLoader.TryGetMod("FargowiltasMusic", out Mod _))
+            if (ClientConfig.Instance.MusicModNotification && !ModLoader.HasMod("FargowiltasMusic"))
             {
                 if (Player.whoAmI == Main.myPlayer)
                     InGameNotificationsTracker.AddNotification(new NoMusicNotification());
             }
-            if (!ModLoader.HasMod("FargowiltasCrossmod"))
+            if (SoulsDLCNotification && !ModLoader.HasMod("FargowiltasCrossmod"))
             {
                 if (ModLoader.HasMod("CalamityMod"))
                 {

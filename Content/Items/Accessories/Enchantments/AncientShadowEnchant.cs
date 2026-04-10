@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             base.SetDefaults();
 
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ItemRarityID.Green;
             Item.value = 100000;
         }
 

@@ -1,5 +1,9 @@
-﻿using Terraria;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Patreon.Potato;
+using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {
@@ -16,5 +20,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         public override bool IsDowned() => NPC.downedSlimeKing;
 
         public override bool UnlockCondition() => true;
+
+        public override void SetupCategories()
+        {
+            AddAccessoriesToCategory("Movement", [ItemID.HermesBoots, ItemID.CloudinaBottle]);
+            AddAccessoriesToCategory("Combat", [ModContent.ItemType<BorealWoodEnchant>(), ModContent.ItemType<CactusEnchant>(), ItemID.BandofRegeneration]);
+            AddAccessoriesToCategory("Melee", [ModContent.ItemType<TungstenEnchant>(), ModContent.ItemType<RazorContainer>()]);
+            AddAccessoriesToCategory("Magic", [ItemID.BandofStarpower]);
+        }
     }
 }

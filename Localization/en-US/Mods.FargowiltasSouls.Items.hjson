@@ -2278,7 +2278,7 @@ BrokenSpearhead: {
 
 EternityAdvisor: {
 	DisplayName: Eternity Advisor
-	Tooltip: Suggests loadouts for Eternity Mode based on progression
+	Tooltip: Gives advice for Eternity Mode bosses based on progression
 	General: General: {0}
 	ClassSpecific: Class-Specific: {0}
 	Other: Other: {0}

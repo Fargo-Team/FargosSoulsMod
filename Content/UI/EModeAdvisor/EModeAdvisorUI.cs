@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (entries.Count == 0)
             {
                 entries = AdvisorEntryManager.AdvisorEntries;
-                Main.NewText($"[BETA]: Eternity Advisor is not populated with data yet. Expect a lot of missing information!"); // TODO: REMOVE
+                //Main.NewText($"[BETA]: Eternity Advisor is not populated with data yet. Expect a lot of missing information!"); // TODO: REMOVE
                 RebuildEntryPanel();
             }
             else if (entryIndex > AdvisorEntryManager.HighestIndex) // force back if too far

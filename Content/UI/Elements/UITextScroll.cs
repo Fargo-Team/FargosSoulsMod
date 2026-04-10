@@ -17,16 +17,37 @@ namespace FargowiltasSouls.Content.UI.Elements
         DynamicSpriteFont font;
         string text;
         float timer = 0f;
+        float scrollSpeed;
         int scrollDelay;
         int scrollCD = 0;
 
-        public UITextScroll(DynamicSpriteFont font, string text, int scrollDelay = 90)
+        public UITextScroll(DynamicSpriteFont font, string text, float scrollSpeed = 1, int scrollDelay = 90)
         {
             this.font = font;
             this.text = text;
             this.scrollDelay = scrollDelay;
+            this.scrollSpeed = scrollSpeed;
+            scrollCD = scrollDelay;
 
             SetPadding(2);
+        }
+
+        public void SetText(string text)
+        {
+            this.text = text;
+        }
+
+        public void ResetScroll(bool top = true)
+        {
+            scrollCD = scrollDelay;
+            scrollDown = !top;
+        }
+
+        public void SetProgress(float progress)
+        {
+            bool top = progress <= 0.5f;
+            this.progress = progress;
+            ResetScroll(top);
         }
 
         private readonly RasterizerState rastState = new RasterizerState
@@ -35,13 +56,11 @@ namespace FargowiltasSouls.Content.UI.Elements
             ScissorTestEnable = true
         };
 
+        private bool scrollDown = true;
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
 
-
-            timer++;
-            bool inc = (timer % (4 * scrollDelay)) < scrollDelay * 2f;
             if (ContainsPoint(Main.MouseScreen))
             {
                 PlayerInput.LockVanillaMouseScroll("FargowiltasSouls");
@@ -49,23 +68,41 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
 
                     timer = 0;
-                    progress += (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
+                    progress += scrollSpeed * (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
+                    progress = MathHelper.Clamp(progress, 0, 1);
 
                     scrollCD = scrollDelay / 2;
+
+                    scrollDown = PlayerInput.ScrollWheelDeltaForUI > 0;
                 }
 
             }
 
-            if (scrollCD-- < 0)
+            timer++;
+
+            if (scrollCD > 0)
             {
-                if (inc)
-                    progress += 1f / scrollDelay;
-                else
-                    progress -= 1f / scrollDelay;
+                scrollCD--;
+                return;
+            }
+
+            if (scrollDown)
+            {
+                progress += scrollSpeed / scrollDelay;
+            }
+            else
+            {
+                progress -= scrollSpeed / scrollDelay;
             }
 
 
             progress = MathHelper.Clamp(progress, 0, 1);
+
+            if (progress == 0 || progress == 1)
+            {
+                scrollCD = scrollDelay;
+                scrollDown = !scrollDown;
+            }
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)

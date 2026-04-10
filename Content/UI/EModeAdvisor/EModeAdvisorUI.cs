@@ -128,8 +128,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         internal void RebuildEntryPanel()
         {
 
-            OnInitialize();
-
             if (Entry == null)
                 return;
 

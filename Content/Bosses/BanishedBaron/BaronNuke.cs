@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.tileCollide = true;
             }
             Timer++;
-            if (Timer >= Duration)
+            if (Timer >= Duration - 1)
             {
                 Projectile.tileCollide = false;
                 Projectile.alpha = 0;

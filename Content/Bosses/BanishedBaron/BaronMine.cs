@@ -1,9 +1,11 @@
 ﻿using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -59,6 +61,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         private Vector2 drawOffset = Vector2.Zero;
         public bool Floating => Projectile.ai[0] == 1;
+        public bool Flying => Projectile.ai[0] == 2;
+        public bool Underwater => Projectile.ai[0] == 3;
+        public int EndTime => Floating ? 140 : 120;
         public override void AI()
         {
             if (Projectile.localAI[0] == 0)
@@ -77,20 +82,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.frameCounter++;
             */
 
-            int endTime = Floating ? 140 : 120;
-            if (++Projectile.localAI[1] > endTime * 0.33f && Projectile.frame > 0)
+            if (++Projectile.localAI[1] > EndTime * 0.33f && Projectile.frame > 0)
             {
                 Projectile.frame--;
                 Projectile.localAI[1] = 0;
             }
             int scaleupTime = 15;
             Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp(Projectile.localAI[0] / scaleupTime, 0, 1));
-            if (++Projectile.localAI[0] > endTime)
+            if (++Projectile.localAI[0] > EndTime)
             {
                 Projectile.Kill();
             }
 
-            float length = 2.5f * Projectile.localAI[0] / endTime;
+            float length = 2.5f * Projectile.localAI[0] / EndTime;
             drawOffset = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * length;
 
             if (!Projectile.tileCollide)
@@ -98,6 +102,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (!Collision.SolidCollision(Projectile.position, Projectile.height, Projectile.width)) //this check is inside to stop checking once tileCollide is on
                 {
                     Projectile.tileCollide = !Floating;
+                }
+            }
+            if (Underwater)
+            {
+                if (!Collision.WetCollision(Projectile.position, Projectile.width, Projectile.height) && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+                {
+                    Projectile.velocity.Y += 0.3f;
                 }
             }
             if (Floating) //floating
@@ -116,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 Projectile.velocity.X *= 0.97f;
             }
-            if (Projectile.ai[0] == 2) //slowing down, flying
+            if (Flying || Underwater) //slowing down
             {
                 Projectile.velocity *= 0.97f;
             }
@@ -161,6 +172,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            float timeLeft = EndTime - Projectile.localAI[0];
+            float fadeinTime = 50;
+            if (timeLeft < fadeinTime)
+            {
+
+                float opacity = MathHelper.Lerp(1, 0, timeLeft / fadeinTime);
+                float baseOffset = Projectile.rotation;
+                int spikes = 8;
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
+                for (int j = 0; j < spikes; j++)
+                {
+                    Vector2 dir = (baseOffset + MathF.Tau * j / spikes).ToRotationVector2();
+                    Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Lerp(Color.LightBlue, Color.Blue, 0.25f) * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(0.25f, Projectile.scale * 2), SpriteEffects.None);
+                }
+            }
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {

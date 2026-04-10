@@ -162,6 +162,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
+            if (NPC.direction == -1)
+                rot += MathHelper.Pi;
             Color color = NPC.GetAlpha(drawColor);
 
             if (NPC.aiStyle != -1 && NPC.ai[0] != 7)
@@ -188,7 +190,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             // ORIGINAL
             Vector2 engineOffset = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
-
+            
             // FOR TESTING
             //Vector2 engineOffset = -(new Vector2(180, 0) * NPC.direction) - new Vector2(0, 23);
 

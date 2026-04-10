@@ -57,7 +57,6 @@ namespace FargowiltasSouls.Content.Sky
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
-            const int lightTime = 120;
 
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
             {

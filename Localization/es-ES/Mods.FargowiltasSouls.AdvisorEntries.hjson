@@ -6,7 +6,7 @@ TrojanEntry: {
 
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
-	// DeviTip: ""
+	// DeviTip: It's time for everyones favorite punching bag! This royal runt refuses randomness; a pattern of three large leaps that leave you with a lowly legion of his lousy lackeys! Don't slack out on your positioning either, stagehand! Frantic movement can end this show sooner rather than later; slowly adjust to the rain and you'll do wonderfully. That obscenely oversized ooze won't know what hit him!
 	// SummonMethod: Spawn by using [i:560]
 }
 

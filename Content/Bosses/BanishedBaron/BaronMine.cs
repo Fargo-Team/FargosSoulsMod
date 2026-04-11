@@ -70,13 +70,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             float modifier = Floating ? 0.4f : 1f;
             Projectile.rotation += modifier * MathHelper.ToRadians(Projectile.velocity.Length());
-            /*
-            if (Projectile.frameCounter > 9)
-            {
-                Projectile.frameCounter = 0;
-            }
-            Projectile.frameCounter++;
-            */
 
             if (++Projectile.localAI[1] > EndTime * 0.33f && Projectile.frame != 2)
             {
@@ -127,7 +120,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Projectile.velocity *= 0.97f;
             }
-            //}
         }
         public override void OnKill(int timeLeft)
         {

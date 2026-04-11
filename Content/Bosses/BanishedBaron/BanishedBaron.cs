@@ -630,6 +630,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 NPC.velocity = Vector2.Lerp(NPC.velocity, (LockVector1 - NPC.Center) * (Timer / 90f) * 0.4f, 0.3f);
             }
 
+
+            //hold pan until cutscene ends.
+            if (FargowiltasSouls.CalamityFables != null && LockVector1 != player.Center)
+            {
+                CameraPanSystem.PanTowards(LockVector1, 0.7f);
+                CameraPanSystem.ZoomIn(0.7f / 4);
+            }
+
             if (Timer == 60)
             {
                 //SoundEngine.PlaySound(SoundID.Item21, NPC.Center);

@@ -1087,6 +1087,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #region Head Animation
             switch (HeadFrameType)
             {
+                
                 case (int)HeadAnimationID.Still:
                     {
                         HeadFrameX = HeadFrameY = 0;

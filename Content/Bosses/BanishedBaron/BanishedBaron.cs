@@ -977,7 +977,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int startup = 50;
             int accelTime = 16;
             int dashTime = 50;
-            int midTime = 45;
+            int midTime = 28;
             int dash2Time = 50;
             int endlag = 50;
             int dashEndTime = startup + dashTime + midTime + dash2Time;
@@ -1085,7 +1085,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else if (Timer < startup + dashTime + midTime)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 6);
-                NPC.velocity *= 0.8f;
+                NPC.velocity *= 0.85f;
                 RepelBottom();
             }
             else if (Timer < startup + dashTime + midTime + dash2Time)
@@ -1150,8 +1150,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int waitTime = 140;
 
             int freq = 12;
-            int amt = 7;
-            int spacing = 340;
+            int amt = 5;
+            int spacing = 370;
 
             NPC.velocity *= 0.95f;
             HeadFrameType = (int)HeadAnimationID.Roar;
@@ -1170,7 +1170,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer >= windup && Timer < windup + freq * amt && Timer % freq == 0)
             {
                 int i = (int)((Timer - windup) / freq);
-                i -= 3;
+                i -= 2;
 
                 Vector2 pos = LockVector1 + Vector2.UnitX * spacing * i * NPC.HorizontalDirectionTo(LockVector1);
 

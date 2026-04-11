@@ -97,11 +97,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Projectile.ai[0] == 2) //accelerating rocket
             {
-                Projectile.velocity *= 1.05f;
+                if (Projectile.velocity.Length() < 30)
+                 Projectile.velocity *= 1.05f;
             }
             if (Projectile.ai[0] == 4) //accelerating torpedo p1
             {
-                Projectile.velocity *= 1.05f;
+                if (Projectile.velocity.Length() < 30)
+                    Projectile.velocity *= 1.05f;
             }
             if (Projectile.ai[0] == 3 || Projectile.ai[0] == 1 || Projectile.ai[0] == 5) //homing rocket or torpedo
             {

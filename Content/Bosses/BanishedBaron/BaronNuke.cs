@@ -292,14 +292,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
             Vector2 ringorigin = ringrect.Size() / 2f;
             RingColor *= modifier;
-
-            ringScale += 0.02f * modifier;
+            if (!Main.gamePaused)
+                ringScale += 0.02f * modifier;
             if (ringScale >= 1)
                 ringScale = 1;
 
             Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, MathHelper.Lerp(0, RingScale, ringScale), SpriteEffects.None, 0);
 
-            hazardVisualRotation += 0.22f * modifier;
+            if (!Main.gamePaused)
+                hazardVisualRotation += 0.22f * modifier;
             Texture2D hazardCircle = FargoAssets.GetTexture2D("Content/Projectiles", "HazardCircle").Value;
             float hazardScale = Projectile.scale * ExplosionDiameter / hazardCircle.Height;
             Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);

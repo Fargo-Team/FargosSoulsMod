@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool BeenOutside = false;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Mine");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 4;
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -37,7 +36,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.light = 1;
-            Projectile.frame = 2;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -75,16 +73,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             /*
             if (Projectile.frameCounter > 9)
             {
-                Projectile.frame++;
-                Projectile.frame %= 3;
                 Projectile.frameCounter = 0;
             }
             Projectile.frameCounter++;
             */
 
-            if (++Projectile.localAI[1] > EndTime * 0.33f && Projectile.frame > 0)
+            if (++Projectile.localAI[1] > EndTime * 0.33f && Projectile.frame != 2)
             {
-                Projectile.frame--;
+                ++Projectile.frame;
                 Projectile.localAI[1] = 0;
             }
             int scaleupTime = 15;

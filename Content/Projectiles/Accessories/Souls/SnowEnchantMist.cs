@@ -33,6 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.timeLeft = Duration;
             Projectile.penetrate = -1;
             Projectile.Opacity = 1f;
+            Projectile.coldDamage = true;
 
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 20;

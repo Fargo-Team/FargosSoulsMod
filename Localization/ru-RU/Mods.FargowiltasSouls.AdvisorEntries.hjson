@@ -1,12 +1,12 @@
-﻿TrojanEntry: {
+TrojanEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-	// DeviTip: ""
+	// DeviTip: That rebellious rodent is a real rearkicker, I'll tell you what! It charges its chains to pick at you, so just be sure to avoid getting caged! Once it loses its head, its jumps become explosive; stay on your toes and it'll fall like Troy!
 	// SummonMethod: ""
 }
 
 KingSlimeEntry: {
 	// EntryName: "{$NPCName.KingSlime}"
-	// DeviTip: ""
+	// DeviTip: This royal runt refuses randomness; a pattern of three large leaps that leave you with a lowly legion of his lousy lackeys! Frantic movement can end this show sooner rather than later; slowly adjust to the rain and you'll do wonderfully.
 	SummonMethod: Используйте [i:560]
 }
 

@@ -62,6 +62,7 @@ namespace FargowiltasSouls
         public static Mod CalamityMod;
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
+        public static Mod CalamityFables;
 
 
         //internal static ModKeybind FreezeKey;
@@ -136,6 +137,7 @@ namespace FargowiltasSouls
             ModLoader.TryGetMod("CalamityMod", out CalamityMod);
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
             ModLoader.TryGetMod("Redemption", out RedemptionMod);
+            ModLoader.TryGetMod("CalamityFables", out CalamityFables);
 
             TrojanSquirrel.LoadHeadIcon();
 

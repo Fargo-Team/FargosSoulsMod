@@ -701,6 +701,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 luck -= 1.0f;
 
             Unlucky = false;
+
+            if (PlatinumEffect?.type == ModContent.ItemType<PlatinumEnchant>())
+                luck += ForceEffect(PlatinumEffect.type) ? 0.4f : 0.2f;
         }
 
         internal List<int> prevDyes = null;

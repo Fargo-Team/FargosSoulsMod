@@ -84,11 +84,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            if (Main.getGoodWorld)
-            {
-                NPC.width = Player.defaultWidth;
-                NPC.height = Player.defaultHeight;
-            }
             NPC.damage = 250;
             NPC.defense = 80;
             // more expert hp to compensate universe core

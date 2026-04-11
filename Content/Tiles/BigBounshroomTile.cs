@@ -123,9 +123,9 @@ namespace FargowiltasSouls.Content.Tiles
             var DividedY = FrameY / FrameYSize;
 
             if (!WorldGen.SolidTileAllowBottomSlope(i, TileModuloY(i, j) + 3) && DividedY == 0
-                || !WorldGen.SolidTileAllowTopSlope(i, TileModuloY(i, j) - 1) && DividedY == 1
-                || !WorldGen.SolidTileAllowLeftSlope(TileModuloX(i, j) - 1, j) && DividedY == 2
-                || !WorldGen.SolidTileAllowRightSlope(TileModuloX(i, j) + 3, j) && DividedY == 3)
+                || !WorldGen.SolidTileAllowTopSlope(i, TileModuloY(i, j) - 1) && DividedY == 4
+                || !WorldGen.SolidTileAllowLeftSlope(TileModuloX(i, j) - 1, j) && DividedY == 8
+                || !WorldGen.SolidTileAllowRightSlope(TileModuloX(i, j) + 3, j) && DividedY == 12)
             {
                 WorldGen.KillTile(i,j);
             }

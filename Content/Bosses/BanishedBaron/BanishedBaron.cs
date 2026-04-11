@@ -17,6 +17,7 @@ using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -35,6 +36,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 using Rectangle = Microsoft.Xna.Framework.Rectangle;
+using static FargowiltasSouls.FargowiltasSouls;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -593,7 +595,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             HitPlayer = false;
             Anim = 1;
+            if (Timer == 1)
+                HeadFrameType = (int)HeadAnimationID.Mines;
             //NPC.rotation = (float)(Math.Sin(MathHelper.ToRadians(Timer) * 16) * MathHelper.Pi/24);
+            bool fables = CalamityFables != null;
             if (LockVector1 == Vector2.Zero)
             {
                 for (int i = 0; i < Main.maxProjectiles; i++)
@@ -634,14 +639,32 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -24);
                 }
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<MechLure>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron], ref droppedSummon, WorldSavingSystem.EternityMode);
+
+                string songName = Language.GetTextValue("Mods.FargowiltasSouls.MusicDisplay.WilloftheWaves.DisplayName");
+                string composerName = "Zentaque & Azathoth";
+
+                CalamityFables?.Call("vfx.displayBossIntroCard",
+                    NPC.TypeName,
+                    Language.GetTextValue("Mods.FargowiltasSouls.NPCs.BanishedBaron.FablesTitle"),
+                    90,
+                    false,
+                    Color.Blue, //color of the bar's borders
+                    Color.HotPink, //color of the bosses title
+                    Color.DarkBlue, // first color of the chromatic abberation effect around the bosses name
+                    Color.DarkSlateBlue, // second color of the chromatic abberation effect around the bosses name
+                    songName,
+                    composerName);
+
+                HeadFrameType = (int)HeadAnimationID.ClosingMouth;
             }
             if (Timer > 60)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
             }
-            if (Timer > 90)
+            if (Timer > (fables? 120 : 90))
             {
                 HitPlayer = true;
+                //HeadFrameType = (int)HeadAnimationID.Still;
                 Anim = 0;
                 StateReset();
             }

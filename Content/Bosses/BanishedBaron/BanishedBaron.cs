@@ -73,7 +73,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             (int)StateEnum.P1BigNuke,
             (int)StateEnum.P1MineChase,
             (int)StateEnum.P1DashDown,
-            (int)StateEnum.P1SeafloorMines
+            (int)StateEnum.P1SeafloorMines,
+            (int)StateEnum.P1Shockwave
         ];
         public static List<int> P2Attacks =>
         //these are randomly chosen attacks in p2
@@ -531,6 +532,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     case StateEnum.P1SeafloorMines:
                         P1SeafloorMines();
                         break;
+                    case StateEnum.P1Shockwave:
+                        P1Shockwave();
+                        break;
                     // p2 
                     case StateEnum.P2PredictiveDash:
                         P2PredictiveDash();
@@ -870,8 +874,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 if (Timer > startup + 60 && NPC.Distance(player.Center) > 300)
                 {
-                    NPC.velocity += NPC.rotation.ToRotationVector2() * 0.2f;
-                    NPC.velocity = NPC.velocity.ClampLength(0f, 6f);
+                    NPC.velocity += NPC.rotation.ToRotationVector2() * 0.5f;
+                    NPC.velocity *= 0.975f;
                 }
                 else
                 {
@@ -1183,11 +1187,67 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
             }
 
+            if (Timer > windup && Timer < windup + freq * amt)
+            {
+                NPC.velocity += NPC.rotation.ToRotationVector2() * 0.5f;
+                NPC.velocity *= 0.975f;
+            }
+
             if (Timer > windup + waitTime)
             {
                 NPC.velocity *= 0;
                 StateReset();
             }
+        }
+        void P1Shockwave()
+        {
+            int windupTime = 100;
+            int endTime = 100;
+            int freqMin = 30;
+            int freqMax = 5;
+
+            ref float shockwaveTimer = ref AI3;
+
+            if (Timer < windupTime)
+            {
+                HeadFrameType = (int)HeadAnimationID.LaserPrep;
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1.5f);
+                NPC.velocity += NPC.rotation.ToRotationVector2() * 0.4f;
+                NPC.velocity *= 0.92f;
+
+                float lerper = Timer / windupTime;
+                int freq = (int)MathHelper.Lerp(freqMin, freqMax, lerper);
+                if (++shockwaveTimer > freq)
+                {
+                    SoundEngine.PlaySound(SoundID.Item15 with { Pitch = -0.25f + 1f * lerper, MaxInstances = 0 }, NPC.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -24);
+                    }
+                    shockwaveTimer = 0;
+                }
+            }
+            else if (Timer == windupTime)
+            {
+                HeadFrameType = (int)HeadAnimationID.Still;
+                SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2() * 2, ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                }
+                NPC.velocity -= NPC.rotation.ToRotationVector2() * 40;
+            }
+            else
+            {
+                NPC.velocity *= 0.92f;
+                if (Timer > windupTime + endTime)
+                {
+                    NPC.velocity *= 0;
+                    StateReset();
+                }
+            }
+            
         }
         #endregion
         #region Phase 2 Attacks

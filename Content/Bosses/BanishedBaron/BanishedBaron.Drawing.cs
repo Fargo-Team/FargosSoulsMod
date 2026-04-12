@@ -1109,7 +1109,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             HeadFrameY++;
                         }
                         if (HeadFrameY >= HeadFrameMax - 3)
+                        {
                             HeadFrameY = HeadFrameMax - 4;
+                            HeadFrameType = (int)HeadAnimationID.LaserLoop;
+                        }
+                            
                     }
                     break;
 

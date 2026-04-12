@@ -3,6 +3,8 @@ sampler noiseTexture : register(s1);
 
 float globalTime;
 float4 mainColor;
+float2 screenPosition;
+float2 screenSize;
 
 float AddMesh(sampler tex, float2 uv, float2 speed, float mul)
 {
@@ -12,10 +14,19 @@ float AddMesh(sampler tex, float2 uv, float2 speed, float mul)
 
 float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
 {
+    float pixelationLevel = screenSize * 0.5;
+    uv = floor(uv * pixelationLevel) / pixelationLevel;
+    
+    float2 worldUV = screenPosition + screenSize * uv;
+    float2 provUV = screenPosition / screenSize;
+
+    float2 pixelatedUV = worldUV / screenSize;
+    float2 noiseUV = pixelatedUV - (screenPosition / screenSize) * 0.85;
+    
     float time = globalTime * 0.85;
     float distY = distance(uv.y, 0.05);
     
-    float clouds = AddMesh(noiseTexture, uv, float2(0.15, -0.25), 0.25) + AddMesh(noiseTexture, uv, float2(0.05, -0.1), 0.95) + 
+    float clouds = AddMesh(noiseTexture, noiseUV, float2(0.15, -0.25), 0.25) + AddMesh(noiseTexture, uv, float2(0.05, -0.1), 0.95) + 
     AddMesh(noiseTexture, uv, float2(0.15, -1), 0.6) + AddMesh(noiseTexture, uv, float2(-0.15, -0.25), 0.25);
 
     float floored = floor(clouds / mainColor);

@@ -135,6 +135,8 @@ namespace FargowiltasSouls.Content.Sky
             clouds.SetTexture(FargoAssets.TurbulentNoise, 1);
             clouds.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, SkyColor, 0.65f)).ToVector4());
             clouds.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+            clouds.TrySetParameter("screenPosition", Main.screenPosition);
+            clouds.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
@@ -162,7 +164,7 @@ namespace FargowiltasSouls.Content.Sky
                 Lights.Add(light);
             }
         }
-
+        Vector2? lastScreenPos;
         void RunLightningLogic()
         {
             if (Main.dedServ)
@@ -173,6 +175,13 @@ namespace FargowiltasSouls.Content.Sky
             Texture2D boltTexture = ModContent.Request<Texture2D>("Terraria/Images/Misc/VortexSky/Bolt").Value;
             Vector2 origin = boltTexture.Size() / 2;
 
+            Vector2 diff = Vector2.Zero;
+            if (lastScreenPos.HasValue)
+            {
+               diff = Main.screenPosition - lastScreenPos.Value;
+            }
+            lastScreenPos = Main.screenPosition;
+
             for (int i = 0; i < Lights.Count; i++)
             {
                 var light = Lights[i];
@@ -182,6 +191,7 @@ namespace FargowiltasSouls.Content.Sky
                 float opacity = (float)light.Timeleft / 10;
                 opacity *= 0.4f;
                 var spef = light.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                light.Position -= diff * 0.15f;
                 Main.spriteBatch.Draw(boltTexture, light.Position, null, Color.HotPink * opacity, light.Angle, origin, light.Scale, spef, 0);
             }
         }

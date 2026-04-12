@@ -876,7 +876,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (Timer > startup + 60 && NPC.Distance(player.Center) > 300)
                 {
                     NPC.velocity += NPC.rotation.ToRotationVector2() * 0.5f;
-                    NPC.velocity *= 0.975f;
+                    NPC.velocity *= 0.96f;
                 }
                 else
                 {
@@ -1025,6 +1025,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 
 
                 Vector2 target = player.Center - Vector2.UnitY * 400 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 100;
+
+                for (int i = 0; i < 400 / 16; i++)
+                {
+                    if (!Collision.WetCollision(target - NPC.Size / 2, NPC.width, NPC.height))
+                        target.Y += 16;
+                }
                 
                 Movement(target, 20f, 3);
 
@@ -1069,7 +1075,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 }
 
-                if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                if (Timer > startup + accelTime * 0.75f && Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
                 {
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
@@ -1119,7 +1125,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 }
 
-                if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                if (Timer > d2startTime + accelTime * 0.75f && Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
                 {
                     SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
                     NPC.velocity = -NPC.velocity / 4;
@@ -1168,7 +1174,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar with { Pitch = -0.25f }, NPC.Center);
 
                 LockVector1 = player.Center;
-                ScreenShakeSystem.StartShakeAtPoint(NPC.Center, 10f);
+                ScreenShakeSystem.StartShakeAtPoint(NPC.Center, 4f);
 
             }
 
@@ -1191,7 +1197,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > windup && Timer < windup + freq * amt)
             {
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 0.5f;
-                NPC.velocity *= 0.975f;
+                NPC.velocity *= 0.96f;
             }
 
             if (Timer > windup + waitTime)
@@ -1212,7 +1218,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer < windupTime)
             {
                 HeadFrameType = (int)HeadAnimationID.LaserPrep;
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1.5f);
+                Vector2 pos = player.Center;
+                if (WorldSavingSystem.MasochistModeReal)
+                    pos += player.velocity * 15;
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, pos, 1.5f);
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 0.4f;
                 NPC.velocity *= 0.92f;
 

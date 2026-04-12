@@ -121,10 +121,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (looptimer >= 90 && !hasPlayedLoop)
                         {
                             hasPlayedLoop = true;
-                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.2f, IsLooped = true}, NPC.Center, delegate (ActiveSound s)
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.6f, IsLooped = true}, NPC.Center, delegate (ActiveSound s)
                             {
                                 s.Position = NPC.Center;
-                                s.Volume = Main.gamePaused ? 0 : 0.2f;
+                                s.Volume = Main.gamePaused ? 0 : 0.6f;
                                 if (Main.gameMenu || !NPC.active || NPC.ai[0] != 1)
                                 {
                                     hasPlayedLoop = false;

@@ -746,6 +746,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Main.LocalPlayer.velocity.Y -= 0.05f;
                 }
+                NPC.velocity *= 0.8f;
             }
             if (Timer == transTime)
             {

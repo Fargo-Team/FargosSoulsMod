@@ -163,7 +163,6 @@ namespace FargowiltasSouls.Content.Sky
             }
         }
 
-        // TODO: better lightning logic.
         void RunLightningLogic()
         {
             if (Main.dedServ)

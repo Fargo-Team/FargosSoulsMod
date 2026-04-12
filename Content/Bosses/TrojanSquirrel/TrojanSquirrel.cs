@@ -1145,6 +1145,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         increment *= Math.Sign(NPC.direction * Math.Sign(NPC.velocity.X));
 
                         LegFramecounter += increment;
+                        if ((LegFrameAlt.Y == 0 || LegFrame.Y == 0) && (LegFramecounter >= 2.5f || LegFramecounter <= 0f))
+                        {
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1}, NPC.Bottom);
+                        }
                         if (LegFramecounter >= 2.5f)
                         {
                             LegFramecounter = 0;

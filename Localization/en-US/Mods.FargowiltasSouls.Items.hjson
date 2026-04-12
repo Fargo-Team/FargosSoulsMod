@@ -474,7 +474,7 @@ PearlwoodEnchant: {
 	DisplayName: Pearlwood Enchantment
 	Tooltip:
 		'''
-		Retreiving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
+		Retrieving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
 		While empowered, your critical strikes reroll favorably
 		Your attacks occasionally spawn mana pickups on hit
 		'Too little, too late…'

@@ -202,7 +202,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            float timeLeft = EndTime - Projectile.localAI[0];
+            /*float timeLeft = EndTime - Projectile.localAI[0];
             float fadeinTime = 50;
             if (timeLeft < fadeinTime)
             {
@@ -216,7 +216,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Vector2 dir = (baseOffset + MathF.Tau * j / spikes).ToRotationVector2();
                     Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Lerp(Color.LightBlue, Color.Blue, 0.25f) * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(0.2f, Projectile.scale * 1), SpriteEffects.None);
                 }
-            }
+            }*/
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
@@ -226,9 +226,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
+            Vector2 minePosition = Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            Main.EntitySpriteDraw(texture2D13, minePosition, new Rectangle?(rectangle), Projectile.GetAlpha(color), Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(color), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
+            Texture2D spikesGlow = ModContent.Request<Texture2D>(Texture + "_spikesglow").Value;
 
+            float ratio = Projectile.localAI[0] / EndTime;
+            Color spikesColor = Color.Lerp(Color.White, Color.Red, ratio);
+            Main.EntitySpriteDraw(glow, minePosition, new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+
+            Main.EntitySpriteDraw(spikesGlow, minePosition, new Rectangle?(rectangle), spikesColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             return false;
         }

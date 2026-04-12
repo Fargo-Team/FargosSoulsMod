@@ -32,9 +32,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
 
-            Projectile.width = 200;
-            Projectile.height = 200;
-            Projectile.scale = 1.2f;
+            Projectile.width = 192;
+            Projectile.height = 192;
+            Projectile.scale = 1.05f;
 
             Projectile.timeLeft = 60 * 5;
 
@@ -48,7 +48,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
 
             int maxspd = 20;
-            float scaler = 0.03f;
+            float scaler = 0.033f;
+            float accel = 1.04f;
 
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 0.1f;
@@ -63,7 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.Center = Projectile.position;
 
             if (Projectile.velocity.Length() < maxspd)
-                Projectile.velocity *= 1.038f;
+                Projectile.velocity *= accel;
             else
                 Projectile.velocity = Projectile.velocity.ClampLength(0, maxspd);
         }
@@ -71,7 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool CanHitPlayer(Player target)
         {
             Vector2 basePos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * Radius;
-            if (target.Distance(basePos) < Radius)
+            if (target.Distance(basePos) < Radius && target.Distance(basePos) > Radius * 0.75f)
                 return base.CanHitPlayer(target);
             return false;
         }

@@ -690,18 +690,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             HitPlayer = false;
             const int transTime = 150;
             //comedy rotation anim to look at falling propeller
-            if (Timer < 60)
+            if (Timer < 135)
             {
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + LockVector1, 15);
-            }
-            else if (Timer < 135)
-            {
-                Vector2 dir = Vector2.Normalize(-LockVector1) * 2 + Vector2.UnitY * 1;
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + dir, 15);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center), 6);
             }
             else if (Timer < 150)
             {
-                Vector2 up = NPC.Center + new Vector2(3 * Math.Sign(NPC.SafeDirectionTo(player.Center).X), -10);
+                Vector2 up = NPC.Center + new Vector2(3 * Math.Sign(NPC.SafeDirectionTo(player.Center).X), -5);
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, up, 15);
             }
 
@@ -711,24 +706,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronHit, NPC.Center);
 
                 HitPlayer = false;
-                LockVector1 = Vector2.UnitX * Math.Sign(player.Center.X - NPC.Center.X); //register for rotation animation
-                /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Baron2") : MusicID.Boss2;*/
             }
             if (Timer == 45)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronPropellerEject with {Volume = 64}, NPC.Center);
-                Vector2 propellerPos = NPC.Center - NPC.rotation.ToRotationVector2() * (NPC.width * 0.25f);
-                if (!Main.dedServ)
-                {
-                    Gore g = Gore.NewGorePerfect(NPC.GetSource_FromThis(), propellerPos, -NPC.rotation.ToRotationVector2() * 4, ModContent.Find<ModGore>(Mod.Name, $"BaronPhaseTransitionGore5").Type);
-                    g.light = 1f;
-                }
 
-                for (int i = 0; i < 5; i++)
-                {
-                    Particle p = new SparkParticle(propellerPos, -NPC.rotation.ToRotationVector2().RotatedByRandom(MathHelper.Pi / 8) * Main.rand.NextFloat(8, 12), Color.Orange, 1, 40);
-                    p.Spawn();
-                }
+                HeadFrameType = (int)HeadAnimationID.Inactive;
+                EngineFrameType = (int)EngineAnimationID.PhaseTransition;
+                ThrusterFrameType = (int)ThrusterAnimationID.PhaseTransition;
+                WillburFrameType = (int)WillburAnimationID.PhaseTransition;
+                WingFrameType = (int)WingAnimationID.PhaseTransition;
+                BackWingFrameType = (int)WingAnimationID.PhaseTransition;
             }
             if (Timer > 45 && Timer < transTime)
             {
@@ -754,6 +742,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronYell, NPC.Center);
                 Phase = 2;
                 FargoSoulsUtil.ClearHostileProjectiles(2, NPC.whoAmI);
+
+                HeadFrameType = (int)HeadAnimationID.Roar;
+                EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
+                ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
+                WillburFrameType = (int)WillburAnimationID.Idle;
+                WingFrameType = (int)WingAnimationID.ThrusterLoop;
+                BackWingFrameType = (int)WingAnimationID.ThrusterLoop;
 
             }
             if (Timer > transTime)

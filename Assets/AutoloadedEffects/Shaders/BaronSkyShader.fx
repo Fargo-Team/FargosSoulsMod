@@ -30,7 +30,7 @@ float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
     AddMesh(noiseTexture, uv, float2(0.15, -1), 0.6) + AddMesh(noiseTexture, uv, float2(-0.15, -0.25), 0.25);
 
     float floored = floor(clouds / mainColor);
-    clouds = mul(clouds / mainColor, clouds) * 0.25;
+    clouds = mul(clouds / mainColor, clouds) * 0.35;
     
     clouds *= smoothstep(0.45, 0, distY);
     float4 color = tex2D(baseTexture, uv) * clouds;

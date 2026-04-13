@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Sky
                 if (LightningTimer > LightningTimerMax)
                 {
                     LightningTimer = 0;
-                    LightningTimerMax = Main.rand.Next(20, 80);
+                    LightningTimerMax = Main.rand.Next(15, 45);
 
                     CreateLightning();
                 }
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             var pixel = TextureAssets.MagicPixel.Value;
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
-            Color color = Color.Black * 0.45f * intensity;
+            Color color = Color.Black * 0.65f * intensity;
 
             spriteBatch.Draw(pixel, fullScreen, color);
         }
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Sky
             var texture = Texture.Value;
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-            spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.35f);
+            spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.65f);
         }
 
         void DrawLightningClouds(SpriteBatch spriteBatch, float minDepth, float maxDepth)
@@ -154,9 +154,9 @@ namespace FargowiltasSouls.Content.Sky
             {
                 var light = new BaronSkyBolt()
                 {
-                    Timeleft = Main.rand.Next(20, 40),
-                    Scale = Main.rand.NextFloat(0.4f, 0.8f),
-                    Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 5)),
+                    Timeleft = Main.rand.Next(35, 50),
+                    Scale = Main.rand.NextFloat(0.8f, 1.2f),
+                    Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 7)),
                     Flip = Main.rand.NextBool(),
                     Angle = Main.rand.NextFloat(-1, 1) * MathHelper.Pi * 0.08f
                 };

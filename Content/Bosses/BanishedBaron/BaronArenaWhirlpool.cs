@@ -153,8 +153,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 var tornado = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoShader");
                 tornado.SetTexture(FargoAssets.PerlinNoise, 1);
                 tornado.TrySetParameter("opacity", Projectile.Opacity);
-                tornado.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.35f)).ToVector4());
-                tornado.TrySetParameter("lightColor", Color.LightGray.ToVector4());
+                Color color1 = Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.95f);
+                Color color2 = Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.15f);
+                tornado.TrySetParameter("mainColor", color1.ToVector4());
+                tornado.TrySetParameter("lightColor", color2.ToVector4());
                 tornado.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
                 tornado.TrySetParameter("screenPosition", Main.screenPosition);
                 tornado.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());

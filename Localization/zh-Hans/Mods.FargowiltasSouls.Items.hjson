@@ -4219,3 +4219,8 @@ BigBounshroom: {
 	// DisplayName: Big Bounshroom
 	// Tooltip: "'Bouncy Bouncy!'"
 }
+
+VagrantCurse: {
+	// DisplayName: Vagrant Curse
+	// Tooltip: ""
+}

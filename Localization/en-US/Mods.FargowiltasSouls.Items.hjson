@@ -4089,3 +4089,12 @@ BigBounshroom: {
 	DisplayName: Big Bounshroom
 	Tooltip: "'Bouncy Bouncy!'"
 }
+
+VagrantCurse: {
+	DisplayName: Vagrant Curse
+	Tooltip: 
+		'''
+		5% increased magic damage
+		Grants the Mana Regeneration potion buff
+		'''
+}

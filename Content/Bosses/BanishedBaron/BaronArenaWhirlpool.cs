@@ -5,6 +5,7 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -39,6 +40,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.alpha = 255;
             Projectile.timeLeft = 60 * 60 * 60;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+
+            Projectile.hide = true;
         }
         private static int BaseMaxDistance = 1000;
         private int WaterwallDistance = 0;
@@ -131,7 +134,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
         }
-
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            if (Projectile.hide)
+                behindNPCsAndTiles.Add(index);
+        }
         public override bool PreDraw(ref Color lightColor)
         {
             for (int Side = -1; Side < 2; Side += 2)
@@ -145,6 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 var tornado = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoShader");
                 tornado.SetTexture(FargoAssets.PerlinNoise, 1);
+                tornado.TrySetParameter("opacity", Projectile.Opacity);
                 tornado.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.35f)).ToVector4());
                 tornado.TrySetParameter("lightColor", Color.LightGray.ToVector4());
                 tornado.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
@@ -158,38 +166,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.spriteBatch.ResetToDefault();
             }
 
-
-            return false;
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            Rectangle textureSize = new(0, 0, texture.Width, num156);
-
-
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Color color = Projectile.GetAlpha(lightColor);
-            for (int Side = -1; Side < 2; Side += 2)
-            {
-                for (int i = -50; i <= 20; i++)
-                {
-                    Vector2 pos = Projectile.Center.X * Vector2.UnitX + Main.LocalPlayer.Center.Y * Vector2.UnitY; //draw locally so you always see the wall on your screen
-                    Vector2 center = pos + Vector2.UnitX * Side * (WaterwallDistance + (textureSize.Width / 2)) + Vector2.UnitY * i * Projectile.height;
-                    center.Y = (float)Math.Floor(center.Y / textureSize.Height) * textureSize.Height; //makes them not smoothly move up and down, but jump one chunk at a time
-
-                    int num = (int)(center.Y / textureSize.Height);
-                    int frame = (Projectile.frame + num) % Main.projFrames[Projectile.type];
-                    int y3 = num156 * frame; //ypos of upper left corner of sprite to draw
-                    Rectangle rectangle = new(0, y3, texture.Width, num156);
-                    Vector2 origin2 = rectangle.Size() / 2f;
-
-
-                    if (Collision.SolidCollision(center - rectangle.Size() / 2, rectangle.Width, rectangle.Height))
-                    {
-                        continue;
-                    }
-
-                    Main.EntitySpriteDraw(texture, center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color, Projectile.rotation, origin2, Projectile.scale, effects, 0);
-                }
-            }
             return false;
         }
         //private int nearestMultiple(int value, int factor) { return (int)Math.Round((value / (double)factor), MidpointRounding.AwayFromZero) * factor; }

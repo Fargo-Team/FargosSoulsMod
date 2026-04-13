@@ -7,6 +7,7 @@ float4 lightColor;
 float2 screenPosition;
 float2 screenSize;
 float2 anchorPoint;
+float opacity;
 
 float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
 {
@@ -46,13 +47,11 @@ float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
     float sinVal = sin(pUV.y * 8.0 + time * 3.0);
     float2 turbUV = float2(pUV.x + sinVal * 0.04, pUV.y + time * 1.2);
 
-    noise += tex2D(noiseTexture, turbUV) * (0.15 * edgeFade);
-
     float tornado = noise * columnMask;
-    tornado = tornado * tornado * 2.5;
+    tornado = 3 * pow(tornado, 2);
  
 
-    return tex2D(baseTexture, uv) * tornado * lerp(mainColor, lightColor, edgeFade);
+    return tex2D(baseTexture, uv) * tornado * lerp(mainColor, lightColor, edgeFade) * opacity;
 }
 
 technique Technique1

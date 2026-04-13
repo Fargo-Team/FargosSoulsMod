@@ -445,7 +445,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             //Defaults
             NPC.noTileCollide =
                 Phase == 2 ||
-                WorldSavingSystem.MasochistModeReal ||
                 Collision.SolidCollision(NPC.position + NPC.Size / 10, (int)(NPC.width * 0.9f), (int)(NPC.height * 0.9f)) ||
                 !Collision.CanHitLine(NPC.position, NPC.width, NPC.height, player.position, player.width, player.height);
             //no tile collide in p2, tile collide in p1 except if in tiles, or if obstructed

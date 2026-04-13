@@ -474,7 +474,7 @@ PearlwoodEnchant: {
 	DisplayName: Pearlwood Enchantment
 	Tooltip:
 		'''
-		Retreiving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
+		Retrieving any pickup fires a star at a nearby enemy and empowers you for 5 seconds
 		While empowered, your critical strikes reroll favorably
 		Your attacks occasionally spawn mana pickups on hit
 		'Too little, too late…'
@@ -2278,7 +2278,7 @@ BrokenSpearhead: {
 
 EternityAdvisor: {
 	DisplayName: Eternity Advisor
-	Tooltip: Suggests loadouts for Eternity Mode based on progression
+	Tooltip: Gives advice for Eternity Mode bosses based on progression
 	General: General: {0}
 	ClassSpecific: Class-Specific: {0}
 	Other: Other: {0}

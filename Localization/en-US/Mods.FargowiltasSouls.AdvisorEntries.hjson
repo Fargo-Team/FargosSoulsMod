@@ -1,12 +1,12 @@
 TrojanEntry: {
 	EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-	DeviTip: ""
+	DeviTip: That rebellious rodent is a real rearkicker, I'll tell you what! Its acorn assault asks for a sidestep away, its squirrel shunting a skip closer, and its snowball storm a step higher! It charges Its chains to pick at you, so just be sure to avoid getting caged! Once it loses its head, its jumps become explosive; stay on your toes and it'll fall like Troy!
 	SummonMethod: ""
 }
 
 KingSlimeEntry: {
 	EntryName: "{$NPCName.KingSlime}"
-	DeviTip: ""
+	DeviTip: It's time for everyones favorite punching bag! This royal runt refuses randomness; a pattern of three large leaps that leave you with a lowly legion of his lousy lackeys! Don't slack out on your positioning either, stagehand! Frantic movement can end this show sooner rather than later; slowly adjust to the rain and you'll do wonderfully. That obscenely oversized ooze won't know what hit him!
 	SummonMethod: Spawn by using [i:560]
 }
 

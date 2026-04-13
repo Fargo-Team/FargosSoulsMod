@@ -1,9 +1,13 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Sky;
+using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -130,6 +134,32 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override bool PreDraw(ref Color lightColor)
         {
+            for (int Side = -1; Side < 2; Side += 2)
+            {
+                Vector2 pos = Projectile.Center.X * Vector2.UnitX + Main.LocalPlayer.Center.Y * Vector2.UnitY; //draw locally so you always see the wall on your screen
+                Vector2 center = pos + Vector2.UnitX * Side * (WaterwallDistance + 100);
+                center = LumUtils.FindGroundVertical(center.ToTileCoordinates()).ToWorldCoordinates();
+
+                var pixel = TextureAssets.MagicPixel.Value;
+                Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+
+                var tornado = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoShader");
+                tornado.SetTexture(FargoAssets.PerlinNoise, 1);
+                tornado.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.35f)).ToVector4());
+                tornado.TrySetParameter("lightColor", Color.LightGray.ToVector4());
+                tornado.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+                tornado.TrySetParameter("screenPosition", Main.screenPosition);
+                tornado.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                tornado.TrySetParameter("anchorPoint", center);
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, tornado.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
+                Main.spriteBatch.Draw(pixel, fullScreen, Color.White);
+                Main.spriteBatch.ResetToDefault();
+            }
+
+
+            return false;
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             Rectangle textureSize = new(0, 0, texture.Width, num156);
@@ -200,10 +230,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                         for (int i = 0; i < 10; i++)
                         {
-                            int DustType = DustID.WaterCandle;
+                            int DustType = DustID.RainCloud;
                             int d = Dust.NewDust(player.position, player.width, player.height, DustType, 0f, 0f, 0, default(Color), 1.25f);
                             Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 5f;
+                            Main.dust[d].velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
                         }
                     }
                 }

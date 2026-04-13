@@ -899,7 +899,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             int startup = 30;
             int chaseTime = 120;
-            int endlagTime = 80;
+            int endlagTime = WorldSavingSystem.MasochistModeReal ? 30 : 80;
             if (Timer < startup)
             {
                 if (Timer == startup - 10)
@@ -961,7 +961,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else
             {
                 ThrusterFrameType = (int)ThrusterAnimationID.Spinning;
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 3);
+                int spd = WorldSavingSystem.MasochistModeReal ? 7 : 3;
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, spd);
                 NPC.velocity *= 0.94f;
             }
             if (Timer > startup + chaseTime + endlagTime)
@@ -978,7 +979,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int dashTime = 50;
             int midTime = 28;
             int dash2Time = 50;
-            int endlag = 50;
+            int endlag = WorldSavingSystem.MasochistModeReal ? 15 : 50;
             int dashEndTime = startup + dashTime + midTime + dash2Time;
 
             void Rockets()
@@ -1139,7 +1140,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else
             {
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 3);
+                int spd = WorldSavingSystem.MasochistModeReal ? 8 : 3;
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, spd);
                 NPC.velocity *= 0.93f;
             }
             if (Timer > startup + dashTime + midTime + dash2Time + endlag)
@@ -1152,7 +1154,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1SeafloorMines()
         {
             int windup = 20;
-            int waitTime = 140;
+            int waitTime = WorldSavingSystem.MasochistModeReal ? 75 : 140;
 
             int freq = 12;
             int amt = 5;
@@ -1203,7 +1205,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1Shockwave()
         {
             int windupTime = 100;
-            int endTime = 100;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 40 : 100;
             int freqMin = 30;
             int freqMax = 5;
 

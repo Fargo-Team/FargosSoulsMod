@@ -26,11 +26,11 @@ float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
     float time = globalTime * 0.85;
     float distY = distance(uv.y, 0.05);
     
-    float clouds = AddMesh(noiseTexture, noiseUV, float2(0.15, -0.25), 0.25) + AddMesh(noiseTexture, uv, float2(0.05, -0.1), 0.95) + 
-    AddMesh(noiseTexture, uv, float2(0.15, -1), 0.6) + AddMesh(noiseTexture, uv, float2(-0.15, -0.25), 0.25);
+    float clouds = AddMesh(noiseTexture, noiseUV, float2(-0.15, -0.25), 0.45) + AddMesh(noiseTexture, uv, float2(0.09, -0.27), 0.65) + 
+    AddMesh(noiseTexture, uv, float2(0.15, -1), 0.5) + AddMesh(noiseTexture, uv, float2(-0.22, -0.37), 0.5);
 
     float floored = floor(clouds / mainColor);
-    clouds = mul(clouds / mainColor, clouds) * 0.25;
+    clouds = mul(clouds / mainColor, clouds) * 0.35;
     
     clouds *= smoothstep(0.45, 0, distY);
     float4 color = tex2D(baseTexture, uv) * clouds;

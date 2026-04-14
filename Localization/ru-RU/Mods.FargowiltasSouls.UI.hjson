@@ -1,4 +1,4 @@
-﻿SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
+SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эффектов"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
 Standard: Обычный режим
 Eternity: Режим Вечность
@@ -79,6 +79,7 @@ ActiveSkills: Активные умения
 AvailableSkills: Доступные умения
 SelectDifficulty: Выбрать сложность
 NoRespawn: "{0}: Вы можете возродиться только один раз за битву!"
+// GameModeCategory: Game Modes
 TogglesEternity:
 	'''
 	Переключает режим Вечность, перерабатывающий многие аспекты игры.

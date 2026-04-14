@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Projectile.width = 192;
             Projectile.height = 192;
-            Projectile.scale = 1.05f;
+            Projectile.scale = 0.925f;
 
             Projectile.timeLeft = 60 * 5;
 

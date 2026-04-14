@@ -78,6 +78,7 @@ ActiveSkills: Active Skills
 AvailableSkills: Available Skills
 SelectDifficulty: Select Difficulty
 NoRespawn: Respawn prevented: Only one respawn per boss in {0} multiplayer!
+GameModeCategory: Game Modes
 TogglesEternity:
 	'''
 	Toggles the Eternity Mode, which overhauls many parts of the game. 

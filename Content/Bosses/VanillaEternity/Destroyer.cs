@@ -91,7 +91,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnFirstTick(npc);
 
             npc.buffImmune[BuffID.Suffocation] = true;
-            npc.buffImmune[BuffID.Chilled] = false;
             npc.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = false;
         }
         public override void ModifyHitPlayer(NPC npc, Player target, ref Player.HurtModifiers modifiers)
@@ -894,7 +893,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnFirstTick(npc);
 
             npc.buffImmune[BuffID.Suffocation] = true;
-            npc.buffImmune[BuffID.Chilled] = false;
             npc.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = false;
         }
 

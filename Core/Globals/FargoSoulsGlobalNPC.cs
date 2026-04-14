@@ -97,7 +97,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool SnowChilled;
         public int SnowChilledTimer;
 
-        public bool Chilled;
         public bool Smite;
         public bool MoltenAmplify;
         public bool Anticoagulation;
@@ -159,7 +158,6 @@ namespace FargowiltasSouls.Core.Globals
             DeathMarked = false;
             Fused = false;
             // SnowChilled = false;
-            Chilled = false;
             Smite = false;
             MoltenAmplify = false;
             Anticoagulation = false;
@@ -517,22 +515,6 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.Center, TorchID.Rainbow);
             }
 
-            if (Chilled)
-            {
-                int d = Dust.NewDust(npc.Center, 0, 0, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].scale += 0.5f;
-
-                if (Main.rand.Next(4) < 3)
-                {
-                    d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
-                }
-            }
-
             if (FlamesoftheCosmos)
             {
                 if (!Main.gamePaused)
@@ -646,11 +628,6 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override Color? GetAlpha(NPC npc, Color drawColor)
         {
-            if (Chilled)
-            {
-                drawColor = Color.LightBlue;
-                return drawColor;
-            }
 
             return null;
         }

@@ -131,7 +131,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private Rectangle BackWingFrame;
         private int BackWingFrameX;
         private int BackWingFrameY;
-        private int BackWingFrameType;
         private int BackWingFrameCounter;
         private const int BackWingFrameMax = 7;
         #endregion
@@ -274,8 +273,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             float WingGlowMaskOpacity = 1;
             if (WingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
-                WingGlowMaskOpacity = 0.5f;
-            if (BackWingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
                 WingGlowMaskOpacity = 0.5f;
 
             spriteBatch.Draw(
@@ -693,7 +690,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #endregion
 
             #region Back Wing Animation
-            switch (BackWingFrameType)
+            switch (WingFrameType)
             {
                 case (int)WingAnimationID.Still:
                     {

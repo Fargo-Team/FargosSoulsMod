@@ -125,7 +125,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 vel = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 15f;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6 * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6f * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
                     new SparkParticle(p.Center, p.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.Brown, Main.rand.NextFloat(0.6f, 1f), 50, false).Spawn();
                 }
                 p.Kill();

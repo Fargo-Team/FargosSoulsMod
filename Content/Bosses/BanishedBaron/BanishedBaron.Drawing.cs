@@ -59,6 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int EngineFrameType;
         private int EngineFrameCounter;
         private const int EngineFrameMax = 7;
+        private float EngineInterpolant;
 
         public enum EngineAnimationID
         {
@@ -188,11 +189,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 oldGlow.Draw(spriteBatch);
             }*/
 
-            // ORIGINAL
-            Vector2 engineOffset = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
-            
-            // FOR TESTING
-            //Vector2 engineOffset = -(new Vector2(180, 0) * NPC.direction) - new Vector2(0, 23);
+            Vector2 EnginePosP1 = -(new Vector2(29, 0) * NPC.direction) - new Vector2(0, 23);
+            Vector2 EnginePosP2 = -(new Vector2(71, 0) * NPC.direction) - new Vector2(0, 27);
+            Vector2 engineOffset = Vector2.Lerp(EnginePosP1, EnginePosP2, EngineInterpolant);
 
             ThrusterFrame = new(78 * ThrusterFrameX, 70 * ThrusterFrameY, 78, 70);
             Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);

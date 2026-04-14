@@ -130,7 +130,7 @@ BaronsBurdenBuff: {
 
 DeviPresenceBuff: {
 	DisplayName: Девиантное присутствие
-	Description: Дружественные НИПы получают увеличенный урон
+	Description: Дружественные существа получают увеличенный урон
 }
 
 GrabbedBuff: {

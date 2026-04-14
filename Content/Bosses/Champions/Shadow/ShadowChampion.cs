@@ -38,9 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

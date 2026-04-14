@@ -87,8 +87,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
         public static void TwinDefaultMovement(NPC npc, float desiredX, float desiredY, float accel, float decelMult)
         {
@@ -938,8 +936,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
         public override bool SafePreAI(NPC npc)
         {

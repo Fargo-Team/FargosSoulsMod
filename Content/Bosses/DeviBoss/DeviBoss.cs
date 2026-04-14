@@ -102,10 +102,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
                     BuffID.OnFire,
-                    BuffID.Suffocation,
-                    BuffID.Lovestruck,
+                    BuffID.Lovestruck
             ]);
         }
 

@@ -82,8 +82,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool OceanicMaul;
         public int LifePrevious = -1;
         public bool GodEater;
-        public bool Suffocation;
-        public int SuffocationTimer;
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
@@ -153,7 +151,6 @@ namespace FargowiltasSouls.Core.Globals
             Sadism = false;
             OceanicMaul = false;
             GodEater = false;
-            Suffocation = false;
             Sublimation = false;
             DeathMarked = false;
             Fused = false;
@@ -270,10 +267,6 @@ namespace FargowiltasSouls.Core.Globals
                 TimberArmorPen -= 1f / 220;
             else
                 TimberArmorPen = 0;
-
-            SuffocationTimer += Suffocation ? 1 : -3;
-            if (SuffocationTimer < 0)
-                SuffocationTimer = 0;
 
             if (SqueakyToyTimer > 0)
                 SqueakyToyTimer--;
@@ -462,9 +455,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
                 Lighting.AddLight(npc.Center, TorchID.Ice);
             }
-
-            if (Suffocation)
-                drawColor = Colors.RarityPurple;
 
             if (Electrified)
             {
@@ -824,15 +814,6 @@ namespace FargowiltasSouls.Core.Globals
 
                 if (damage < 777)
                     damage = 777;
-            }
-
-            if (Suffocation)
-            {
-                if (npc.lifeRegen > 0)
-                    npc.lifeRegen = 0;
-                npc.lifeRegen -= (int)(40f * Math.Min(1f, 1f * SuffocationTimer / 480));
-                if (damage < 5)
-                    damage = 5;
             }
 
             if (FlamesoftheCosmos)

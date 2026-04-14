@@ -161,11 +161,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Projectile.soundDelay == 0)
-            {
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            }
-            Projectile.soundDelay = 10;
             if (Projectile.velocity.X != oldVelocity.X && Math.Abs(oldVelocity.X) > 1f)
             {
                 Projectile.velocity.X = oldVelocity.X * -0.9f;

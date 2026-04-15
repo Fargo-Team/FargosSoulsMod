@@ -87,8 +87,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-
             if (IsEX)
             {
                 npc.buffImmune[ModContent.BuffType<GodEaterBuff>()] = true;
@@ -1050,7 +1048,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
@@ -1088,7 +1085,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnFirstTick(npc);
 
             npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

@@ -96,8 +96,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 			NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-				BuffID.Chilled,
-				BuffID.Suffocation,
 				ModContent.BuffType<TimeFrozenBuff>()
 			]);
 

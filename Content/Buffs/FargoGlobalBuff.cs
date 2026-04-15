@@ -122,10 +122,6 @@ namespace FargowiltasSouls.Content.Buffs
                     npc.FargoSouls().Slimed = true;
                     break;
 
-                case BuffID.Suffocation:
-                    npc.FargoSouls().Suffocation = true;
-                    break;
-
                 case BuffID.OnFire:
                     if (WorldSavingSystem.EternityMode && Main.raining && npc.position.Y < Main.worldSurface * 16
                         && Framing.GetTileSafely(npc.Center).WallType == WallID.None && npc.buffTime[buffIndex] > 2)

@@ -278,6 +278,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         #endregion
         public override bool? CanFallThroughPlatforms() => true;
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+        {
+            if (NPC.Opacity < 0.5f)
+                return false;
+            return base.DrawHealthBar(hbPosition, ref scale, ref position);
+        }
+        public override void BossHeadSlot(ref int index)
+        {
+            if (NPC.Opacity < 0.5f)
+                index = -1;
+            base.BossHeadSlot(ref index);
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             if (!WorldSavingSystem.EternityMode)
@@ -1271,6 +1283,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 NPC.velocity = NPC.rotation.ToRotationVector2() * 16;
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP2, NPC.Center);
+                P2DashPoof();
 
                 EngineFrameType = (int)EngineAnimationID.ThrusterLoop;
                 ThrusterFrameType = (int)ThrusterAnimationID.ThrusterLoop;
@@ -1310,7 +1323,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 else if (dir > 0)
                 {
-                    if (NPC.Center.X > center.X + whirlpool.WaterwallDistance && NPC.Opacity >= 1)
+                    if (NPC.Center.X > center.X + whirlpool.WaterwallDistance)
                     {
                         AI3 = -1;
                     }
@@ -1321,7 +1334,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 AI3 += Math.Sign(AI3);
                 float fadeTimer = Math.Abs(AI3);
                 fadeTimer = (int)fadeTimer;
-                int fadeTime = 18;
+                int fadeTime = 24;
                 if (fadeTimer < fadeTime)
                 {
                     HeadFrameType = (int)HeadAnimationID.Inactive;
@@ -1426,6 +1439,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     // sfx
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP2, NPC.Center);
+                    P2DashPoof();
 
                     NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
 
@@ -1490,6 +1504,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     // sfx
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP2, NPC.Center);
+                    P2DashPoof();
 
                     NPC.velocity = NPC.rotation.ToRotationVector2() * 20;
 
@@ -1693,7 +1708,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Vector2 vel = NPC.rotation.ToRotationVector2() * 10f;
                     AI2 = Main.rand.NextFloat(190, 220); //nuke duration
                     NPC.netUpdate = true;
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.Zero) * 50, vel, ModContent.ProjectileType<BaronNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, AI2, player.whoAmI);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.Zero) * 50, vel, ModContent.ProjectileType<BaronNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, AI2, player.whoAmI, 1);
                 }
             }
             if (Timer > startup + 50 && AI2 > 0)
@@ -1849,6 +1864,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (forceToFloor)
                 return new Vector2(pos.X, pos.Y - offsetUp);
             return new Vector2(pos.X, Math.Min(pos.Y - offsetUp, target.Y));
+        }
+        void P2DashPoof()
+        {
+            for (int i = 0; i < 17; i++)
+            {
+                Vector2 vel = NPC.rotation.ToRotationVector2().RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(7f, 20f) * -1;
+                Dust.NewDust(NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.45f - Vector2.One * 10, 20, 20, DustID.PinkTorch, vel.X, vel.Y);
+            }
+
+            for (int i = 0; i < 12; i++)
+            {
+                Vector2 vel = NPC.rotation.ToRotationVector2().RotatedByRandom(MathHelper.PiOver2 * 0.38f) * Main.rand.NextFloat(14f, 30f) * -1;
+                SparkParticle p = new SparkParticle(NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, vel, Color.Pink, 1f, 15, true, Color.Red);
+                p.Spawn();
+            }
+            
         }
         void RepelBottom()
         {

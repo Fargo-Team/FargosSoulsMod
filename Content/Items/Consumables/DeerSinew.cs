@@ -68,9 +68,10 @@ namespace FargowiltasSouls.Content.Items.Consumables
             {
                 for (int i = 0; i < 3; i++)
                 {
-                    int d = Dust.NewDust(player.position, player.width, player.height, DustID.GemSapphire, Scale: 1.25f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.2f;
+                    Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.IceTorch, Scale: 1.25f);
+                    d.noGravity = true;
+                    d.velocity.Y = (player.Center.Y - d.position.Y) / Main.rand.Next(12, 14);
+                    d.velocity.X = -player.velocity.X / 3;
                 }
             }
         }

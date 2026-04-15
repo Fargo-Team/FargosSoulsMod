@@ -38,9 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.OnFire,
-                BuffID.Suffocation,
+                BuffID.OnFire
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

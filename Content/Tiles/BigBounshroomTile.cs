@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Build.Tasks;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
-        private int turningOnAnimationType;
+        public static int turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
         private int Bouncetimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
@@ -92,10 +93,9 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.addTile(Type);
 
             AnimationFrameHeight = 54;
-            turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [0, 1, 2, 3]);
         }
 
-        private static int TileModuloY (int inputx = 0, int inputy = 0)
+        public static int TileModuloY (int inputx = 0, int inputy = 0)
         {
             int i = inputx;
             int j = inputy;
@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Tiles
             return (inputy - TModuloY);
         }
 
-        private static int TileModuloX(int inputx = 0, int inputy = 0)
+        public static int TileModuloX(int inputx = 0, int inputy = 0)
         {
             int i = inputx;
             int j = inputy;
@@ -325,7 +325,7 @@ namespace FargowiltasSouls.Content.Tiles
                     entity.velocity.X *= -mult;
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
-                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     Bouncetimer += 10;
 
@@ -356,7 +356,7 @@ namespace FargowiltasSouls.Content.Tiles
                     entity.velocity.Y *= -mult;
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
-                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     Bouncetimer += 10;
 

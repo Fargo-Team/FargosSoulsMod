@@ -1,4 +1,4 @@
-FMMBanner.MapEntry: Знамя
+﻿FMMBanner.MapEntry: Знамя
 MutantStatue.MapEntry: Статуя Мутанта
 MutantStatueGift.MapEntry: Статуя Мутанта
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
@@ -9,4 +9,4 @@ MutantMusicBoxSheet.MapEntry: Музыкальная шкатулка
 CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирпич
 CursedUrn.MapEntry: Скверная урна
 CursedUrnTile.MapEntry: Скверная урна
-// BigBounshroomTile.MapEntry: Big Bounshroom
+BigBounshroomTile.MapEntry: Большой прыгогриб

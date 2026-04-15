@@ -84,8 +84,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override bool SafePreAI(NPC npc)
@@ -546,8 +544,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override bool SafePreAI(NPC npc)

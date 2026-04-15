@@ -51,9 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
                 BuffID.Lovestruck,
                 ModContent.BuffType<LightningRodBuff>()
             ]);

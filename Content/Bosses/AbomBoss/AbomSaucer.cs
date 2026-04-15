@@ -22,9 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
                     BuffID.OnFire,
-                    BuffID.Suffocation,
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
             ]);

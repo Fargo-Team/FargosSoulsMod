@@ -37,9 +37,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Chilled,
-                    BuffID.Suffocation,
-                    ModContent.BuffType<HellFireMarkedBuff>(),
+                    ModContent.BuffType<HellFireMarkedBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

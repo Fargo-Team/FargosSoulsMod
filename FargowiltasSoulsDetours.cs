@@ -53,6 +53,7 @@ namespace FargowiltasSouls
         public void LoadDetours()
         {
             On_Item.AffixName += AffixName;
+            On_Item.CanFillEmptyAmmoSlot += SpecialAmmosDontDropIntoAmmoSlot;
 
             On_ItemSlot.PickItemMovementAction += AllowSouls;
 
@@ -104,6 +105,7 @@ namespace FargowiltasSouls
         public void UnloadDetours()
         {
             On_Item.AffixName -= AffixName;
+            On_Item.CanFillEmptyAmmoSlot -= SpecialAmmosDontDropIntoAmmoSlot;
 
             On_ItemSlot.PickItemMovementAction -= AllowSouls;
 
@@ -359,6 +361,15 @@ namespace FargowiltasSouls
                 return false;
             else return orig(self);
         }*/
+
+        public bool SpecialAmmosDontDropIntoAmmoSlot(On_Item.orig_CanFillEmptyAmmoSlot orig, Item self)
+        {
+            if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed 
+                or ItemID.RottenChunk or ItemID.Bone)
+                return false;
+
+            return orig(self);
+        }
 
         public static string AffixName(On_Item.orig_AffixName orig, Item self)
         {

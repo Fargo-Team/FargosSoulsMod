@@ -84,8 +84,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.buffImmune[BuffID.Frostburn] = true;
             npc.buffImmune[BuffID.Frostburn2] = true;
-            npc.buffImmune[BuffID.Chilled] = true;
-            npc.buffImmune[BuffID.Frozen] = true;
 
             if (npc.HasPlayerTarget && npc.Bottom.Y > Main.player[npc.target].Bottom.Y)
                 npc.position.Y = Main.player[npc.target].Bottom.Y - 100 - npc.height;

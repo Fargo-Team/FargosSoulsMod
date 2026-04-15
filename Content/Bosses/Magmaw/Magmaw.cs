@@ -105,10 +105,8 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
                 BuffID.OnFire,
-                BuffID.OnFire3,
+                BuffID.OnFire3
             ]);
             /*
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

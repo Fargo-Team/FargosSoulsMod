@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -133,6 +134,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
+
+            //WindParticles(Projectile.Center, WaterwallDistance);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -151,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
                 var tornado = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoShader");
-                tornado.SetTexture(FargoAssets.PerlinNoise, 1);
+                tornado.SetTexture(FargoAssets.TurbulentNoise, 1);
                 tornado.TrySetParameter("opacity", Projectile.Opacity);
                 Color color1 = Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.95f);
                 Color color2 = Color.Lerp(Color.DarkGray, BaronSky.SkyColor, 0.15f);
@@ -234,6 +237,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), pos, vel, ModContent.ProjectileType<BaronWhirlpoolBolt>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, 2, -side);
             }
             SoundEngine.PlaySound(SoundID.Item21, Projectile.Center + (Vector2.UnitX * side * (Projectile.width * 0.8f + WaterwallDistance)));
+        }
+
+        private void WindParticles(Vector2 location, int waterfallOffset)
+        {
+            if (Main.GameUpdateCount % 30 != 0)
+                return;
+
+            for (int i = -1; i < 2; i++)
+            {
+                if (i == 0)
+                    continue;
+
+                Vector2 pos = location + Vector2.UnitX * waterfallOffset * i;
+
+                var p = new WindParticle(pos, new Vector2(0, -8), BaronSky.SkyColor, 90, 1, tornado: true);
+                p.Spawn();
+            }
         }
     }
 }

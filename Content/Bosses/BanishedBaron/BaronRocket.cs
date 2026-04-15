@@ -13,7 +13,7 @@ using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
-    //ai0: 1 = p2 homing missile, 2 = p2 straight missile, 3 = p1 homing torpedo
+    //ai0: 1 = p2 homing missile, 2 = p2 straight missile, 3 = p1 homing torpedo, 4 = p1 straight torpedo
     public class BaronRocket : ModProjectile
     {
         public bool home = true;

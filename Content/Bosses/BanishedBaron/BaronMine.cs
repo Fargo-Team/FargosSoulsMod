@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
             }
-            float speedmod = Projectile.ai[0] == 1 ? 1.5f : 1.5f;
+            float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)
             {

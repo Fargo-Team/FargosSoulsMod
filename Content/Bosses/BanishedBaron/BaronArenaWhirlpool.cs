@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.hide = true;
         }
         private static int BaseMaxDistance = 1000;
-        private int WaterwallDistance = 0;
+        public int WaterwallDistance = 0;
         public override void AI()
         {
             //ref float ParentID = ref Projectile.ai[0];

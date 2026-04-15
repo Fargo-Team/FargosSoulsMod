@@ -1892,6 +1892,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         )
                     {
                         SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, projectile.position);
+                        Animation.NewTemporaryAnimation(BigBounshroomTile.turningOnAnimationType, tile.TileType, BigBounshroomTile.TileModuloX(x, y), BigBounshroomTile.TileModuloY(x, y));
                         for (int t = 0; t < 4; t++)
                         {
                             Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());

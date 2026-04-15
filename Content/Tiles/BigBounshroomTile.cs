@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
-        private int turningOnAnimationType;
+        public static int turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
         private int Bouncetimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
@@ -93,10 +93,9 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.addTile(Type);
 
             AnimationFrameHeight = 54;
-            turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
         }
 
-        private static int TileModuloY (int inputx = 0, int inputy = 0)
+        public static int TileModuloY (int inputx = 0, int inputy = 0)
         {
             int i = inputx;
             int j = inputy;
@@ -107,7 +106,7 @@ namespace FargowiltasSouls.Content.Tiles
             return (inputy - TModuloY);
         }
 
-        private static int TileModuloX(int inputx = 0, int inputy = 0)
+        public static int TileModuloX(int inputx = 0, int inputy = 0)
         {
             int i = inputx;
             int j = inputy;

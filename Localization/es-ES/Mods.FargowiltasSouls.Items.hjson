@@ -1019,9 +1019,6 @@ AgitatingLens: {
 		'''
 		Grants immunity to non-self inflicted Berserked
 		Increases dash speed and length by 20%
-		Debuff Install berserks you, increasing attack speed by 35% and increasing movement speed
-		While berserked, reduced defenses and you cannot stop attacking or moving
-		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
 		'All I see is red'
 		''' */
 }
@@ -1248,9 +1245,8 @@ FusedLens: {
 	/* Tooltip:
 		'''
 		Grants immunity to non-self inflicted Cursed Inferno and Ichor
-		While losing health to damage over time, 15% increased attack speed and attacks inflict Cursed Inferno
-		While having defense reduced by a debuff, 15% increased critical strike chance and attacks inflict Ichor
-		Debuff Install inflicts yourself with Cursed Inferno and Ichor
+		While losing health to damage over time, 15% increased attack speed and your attacks inflict Cursed Inferno
+		While having defense reduced by a debuff, 15% increased critical strike chance and your attacks inflict Ichor
 		'Too melted to improve vision'
 		''' */
 }

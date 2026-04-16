@@ -1,12 +1,16 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System.Collections.Generic;
+using System.Linq;
+using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
-using System.Collections.Generic;
-using System.Linq;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,9 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>()];
-
+        public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<FusedLensInstall>()];
 
         public override void SetDefaults()
         {
@@ -36,7 +38,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
         }
     }
     public class FusedLensStats : AccessoryEffect
@@ -70,8 +71,32 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     }
     public class FusedLensInstall : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
+        public override Header ToggleHeader => null;
+        public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<FusedLens>();
+        public override void ActiveSkillJustPressed(Player player, bool stunned)
+        {
+            if (stunned)
+                return;
+
+            int buffType = ModContent.BuffType<TwinsInstallBuff>();
+            if (player.HasBuff(buffType))
+                player.ClearBuff(buffType);
+            else
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannonDeath with { Volume = 0.5f }, player.Center);
+
+                player.AddBuff(buffType, 2);
+                for (int i = 0; i < 30; i++)
+                {
+                    Vector2 dir = new(Main.rand.NextFloat(-18, 22), Main.rand.NextFloat(-4, -22));
+                    Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
+                    float offset = -MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f;
+                    Particle p = new SmokeParticle(player.Center, player.velocity * 0.7f + dir, color, Main.rand.Next(40, 80), Main.rand.NextFloat(0.4f, 0.8f), Main.rand.NextFloat(0.04f, 0.08f), offset, false);
+                    p.Spawn();
+                }
+            }
+        }
         
     }
 }

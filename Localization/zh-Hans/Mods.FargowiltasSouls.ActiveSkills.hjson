@@ -87,9 +87,23 @@ CosmosMoonEffect: {
 		''' */
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: 减益负载
-	Tooltip: 为自身附加减益，根据饰品的不同，获得不同效果
+AgitatingLensInstall: {
+	// DisplayName: Go Berserk
+	/* Tooltip:
+		'''
+		Berserks yourself, increasing attack speed by 35% and greatly increasing movement speed
+		While berserked, greatly reduced defenses and you cannot stop attacking or moving
+		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		''' */
+}
+
+FusedLensInstall: {
+	// DisplayName: Infuse
+	/* Tooltip:
+		'''
+		Inflicts yourself with Cursed Inferno and Ichor
+		Use again to cleanse Cursed Inferno and Ichor
+		''' */
 }
 
 RemoteLightningEffect: {

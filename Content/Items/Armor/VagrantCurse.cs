@@ -4,12 +4,18 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Squirrel
+namespace FargowiltasSouls.Content.Items.Armor
 {
     [AutoloadEquip(EquipType.Legs)]
     public class VagrantCurse : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor", Name);
+
+        public override void SetStaticDefaults()
+        {
+            ArmorIDs.Legs.Sets.HidesBottomSkin[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs)] = true;
+            ArmorIDs.Legs.Sets.OverridesLegs[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs)] = true;
+        }
 
         public override void SetDefaults()
         {

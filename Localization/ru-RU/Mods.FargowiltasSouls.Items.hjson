@@ -495,7 +495,7 @@ PlatinumEnchant: {
 		Увеличивает удачу на 20%
 		«Его ценность неизмерима»
 		'''
-	WizardEffect: Шанс выронить больше добычи увеличен до 33%, бонус к удаче удвоена	
+	WizardEffect: Шанс выронить больше добычи увеличен до 33%, бонус к удаче удвоена
 }
 
 PumpkinEnchant: {
@@ -1056,7 +1056,7 @@ BionomicCluster: {
 		[i:FargowiltasSouls/SandsofTime] Пока в мире нет боссов, вы быстрее возрождаетесь (работает в инвентаре или слотах для украшений)
 		«Отблеск красоты Террарии»
 		'''
-	VanityTooltip: "[i:FargowiltasSouls/NymphsPerfume] Вы возрождаетесь с большим количеством здоровья и, [i:FargowiltasSouls/SandsofTime] пока поблизости нет боссов, делаете это быстрее"
+	VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Пока в мире нет боссов, вы быстрее возрождаетесь"
 	RuminateTooltip:
 		'''
 		Даёт иммунитет к [i:FargowiltasSouls/SandsofTime] «Сильному ветру» (работает в инвентаре или слотах для украшений), [i:FargowiltasSouls/FrigidGrasp] «Ледяному ожогу», «Охлаждению», [i:FargowiltasSouls/NymphsPerfume] «Сглазу» и [i:FargowiltasSouls/SqueakyToy] «Игрушке-пищалке»
@@ -1471,7 +1471,6 @@ NymphsPerfume: {
 		Ваши атаки периодически вызывают похищающие здоровье сердца
 		«Запах довольно резкий»
 		'''
-	VanityTooltip: Вы возрождаетесь с большим количеством здоровья
 }
 
 PrecisionSeal: {
@@ -1871,7 +1870,7 @@ MasochistSoul: {
 		[i:FargowiltasSouls/SinisterIcon] С врагов и боссов падает вдвое больше добычи, увеличивает скорость появления врагов
 		[i:FargowiltasSouls/SupremeDeathbringerFairy] Значительно увеличивает скорость рывков и падения и уменьшает получаемый урон во время рывка
 		[i:FargowiltasSouls/BionomicCluster] Ваши атаки создают крадущие здоровье сердца; у атак врагов есть шанс пискнуть, а с врагов выпадают зелья
-		[i:FargowiltasSouls/BionomicCluster] Используйте, чтобы сохранить вашу позицию, позволяя вам телепортироваться туда через карту; вы возрождаетесь быстрее и с большим здоровьем
+		[i:FargowiltasSouls/BionomicCluster] Используйте, чтобы сохранить вашу позицию, позволяя вам телепортироваться туда через карту; вы возрождаетесь быстрее
 		[i:FargowiltasSouls/DubiousCircuitry] Под воздействием ослабления, увеличивает ваши скорость атаки, шанс крит. удара, защиту и сопротивление урону
 		[i:FargowiltasSouls/PureHeart] У врагов рядом с вашим курсором уменьшается защита, а также они получают постепенный урон
 		[i:FargowiltasSouls/PureHeart] Увеличивает время полёта на 50% и скорость передвижения и максимальный запас здоровья на 10%
@@ -1886,7 +1885,7 @@ MasochistSoul: {
 		'''
 	VanityTooltip:
 		'''
-		[i:FargowiltasSouls/BionomicCluster] Вы возрождаетесь быстрее и с большим здоровьем
+		[i:FargowiltasSouls/BionomicCluster] Вы возрождаетесь быстрее
 		[i:FargowiltasSouls/LithosphericCluster] Стабилизирует гравитацию, уменьшает стоимость перековок, автоматически отправляет деньги в свинью-копилку и использует зелья маны по надобности
 		[i:FargowiltasSouls/HeartoftheMasochist] Даёт эффекты базовых зелий и классовых станций
 		'''
@@ -4119,6 +4118,10 @@ BigBounshroom: {
 }
 
 VagrantCurse: {
-	// DisplayName: Vagrant Curse
-	// Tooltip: ""
+	DisplayName: Странствующее проклятие
+	Tooltip:
+		'''
+		Увеличивает магический урон на 5%
+		Даёт эффект зелья восстановления маны
+		'''
 }

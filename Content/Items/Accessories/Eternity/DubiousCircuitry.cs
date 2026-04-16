@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>(),
+            [AccessoryEffectLoader.GetEffect<FusedLensInstall>(),
              AccessoryEffectLoader.GetEffect<RemoteLightningEffect>()];
 
         public override void SetStaticDefaults()
@@ -47,7 +47,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             modPlayer.DubiousCircuitry = true;
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
 
             //player.AddEffect<ProbeMinionEffect>(Item);
             player.AddEffect<RemoteControlDR>(Item);

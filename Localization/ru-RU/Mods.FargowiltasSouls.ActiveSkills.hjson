@@ -1,4 +1,4 @@
-﻿GrantsSkill: Даёт активное умение:
+GrantsSkill: Даёт активное умение:
 GrantsSkillsPlural: Даёт активные умения:
 KeybindMenu: Нажмите {0}, чтобы назначить умения
 Unequipped: Не экипировано! Нельзя использовать!
@@ -90,9 +90,23 @@ CosmosMoonEffect: {
 		'''
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: Установка ослаблений
-	Tooltip: Накладывает на вас ослабления, которые дают различные эффекты в зависимости от аксессуара
+AgitatingLensInstall: {
+	// DisplayName: Go Berserk
+	/* Tooltip:
+		'''
+		Berserks yourself, increasing attack speed by 35% and greatly increasing movement speed
+		While berserked, greatly reduced defenses and you cannot stop attacking or moving
+		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		''' */
+}
+
+FusedLensInstall: {
+	// DisplayName: Infuse
+	/* Tooltip:
+		'''
+		Inflicts yourself with Cursed Inferno and Ichor
+		Use again to cleanse Cursed Inferno and Ichor
+		''' */
 }
 
 RemoteLightningEffect: {

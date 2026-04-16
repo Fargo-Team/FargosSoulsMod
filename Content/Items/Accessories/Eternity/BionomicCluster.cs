@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //FrigidGrasp.PassiveEffects(player, item);
             SandsofTime.PassiveEffects(player);
             //SqueakyToy.PassiveEffects(player, item);
-            NymphsPerfume.PassiveEffects(player, item);
+            //NymphsPerfume.PassiveEffects(player, item);
             //TimsConcoction.PassiveEffects(player, item);
         }
         public static void ActiveEffect(Player player, Item item)

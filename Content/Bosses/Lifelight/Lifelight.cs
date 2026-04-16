@@ -229,9 +229,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                    BuffID.Chilled,
-                    BuffID.Suffocation,
+                BuffID.Confused
             ]);
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

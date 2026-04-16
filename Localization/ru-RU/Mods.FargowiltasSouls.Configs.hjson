@@ -1,4 +1,4 @@
-ClientConfig: {
+﻿ClientConfig: {
 	DisplayName: Конфигурация: сторона клиента
 
 	Headers: {
@@ -77,8 +77,8 @@ ClientConfig: {
 	}
 
 	CooldownBarInformationStyle: {
-		// Label: Cooldown Bar Information
-		// Tooltip: Determines what extra information is displayed on the Cooldown Bars
+		Label: Информация на шкалах перезарядки
+		Tooltip: Определяет, какую доп. информацию показывать на шкалах перезарядки
 	}
 }
 

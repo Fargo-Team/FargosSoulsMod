@@ -61,9 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
+                BuffID.Confused
             ]);
         }
 

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -31,8 +31,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.alpha = 255;
             Projectile.netImportant = true;
             Projectile.hide = true;
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 10;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 30;
             Projectile.FargoSouls().CanSplit = false;
         }
 
@@ -143,6 +143,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Main.gore[g].timeLeft = 20;
                 Main.gore[g].rotation = Projectile.rotation;
             }
+        }
+
+        public override bool? CanHitNPC(NPC target)
+        {
+            int index = target.whoAmI;
+            int headIdentity = (int)Projectile.ai[2];
+            int headIndex = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, headIdentity, ModContent.ProjectileType<DestroyerHead>());
+            if (headIndex != -1 && Main.projectile[headIndex] is Projectile p && (p.localNPCImmunity[index] != 0 || p.ModProjectile.CanHitNPC(target) == false))
+                return false;
+
+            return base.CanHitNPC(target);
         }
     }
 }

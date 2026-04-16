@@ -31,17 +31,15 @@ namespace FargowiltasSouls.Content.Items
     {
         public override void SetDefaults(Item item)
         {
+            //detoured to not drop into ammo slots by default 
             if (item.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed)
-            {
                 item.ammo = ItemID.Acorn;
-                item.notAmmo = true;
-            }
 
             if (item.type == ItemID.Bone)
-            {
                 item.ammo = ItemID.Bone;
-                item.notAmmo = true;
-            }
+
+            if (item.type == ItemID.RottenChunk)
+                item.ammo = ItemID.RottenChunk;
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {

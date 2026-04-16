@@ -133,8 +133,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

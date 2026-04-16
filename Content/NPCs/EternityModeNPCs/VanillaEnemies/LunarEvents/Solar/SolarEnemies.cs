@@ -36,7 +36,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-            npc.buffImmune[BuffID.Suffocation] = true;
             npc.buffImmune[BuffID.OnFire] = true;
             npc.buffImmune[BuffID.OnFire3] = true;
             npc.buffImmune[BuffID.Ichor] = true;

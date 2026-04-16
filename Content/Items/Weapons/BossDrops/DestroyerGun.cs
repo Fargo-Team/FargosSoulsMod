@@ -18,13 +18,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void SetDefaults()
         {
-            Item.damage = 45;
+            Item.damage = 42;
             Item.mana = 10;
             Item.DamageType = DamageClass.Summon;
             Item.width = 24;
             Item.height = 24;
-            Item.useTime = 70;
-            Item.useAnimation = 70;
+            Item.useTime = Item.useAnimation = 70;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 1.5f;

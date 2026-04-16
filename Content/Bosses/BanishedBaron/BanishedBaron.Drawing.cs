@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -156,11 +157,27 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         #endregion
 
+        public float shakeStrength = 0;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {   
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
+            if (ShakeDuration > 0)
+            {
+                shakeStrength += 0.15f;
+                if (shakeStrength > 1)
+                    shakeStrength = 1;
+            }
+            else
+            {
+                shakeStrength -= 0.2f;
+                if (shakeStrength < 0)
+                    shakeStrength = 0;
+            }
+            if (shakeStrength > 0)
+                bodyPos += Main.rand.NextVector2Circular(5, 5) * shakeStrength;
+
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);
             if (NPC.direction == -1)
                 rot += MathHelper.Pi;
@@ -363,6 +380,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 scale: NPC.scale,
                 effects: flip,
                 layerDepth: 0f);
+
+            if (State == (int)StateEnum.P2LaserSweep && AI3 > 0) // laser telegraph
+            {
+                float opacity = AI3;
+                float dir = NPC.rotation;
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
+                Main.EntitySpriteDraw(line.Value, bodyPos + NPC.rotation.ToRotationVector2() * NPC.width * 0.45f, null, Color.Pink * opacity, dir, new Vector2(0, line.Height() * 0.5f), new Vector2(0.08f, NPC.scale * 6), SpriteEffects.None);
+            }
             return false;
         }
 

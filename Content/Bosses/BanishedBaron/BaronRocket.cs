@@ -14,11 +14,13 @@ using Rectangle = Microsoft.Xna.Framework.Rectangle;
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
     //ai0: 1 = p2 homing missile, 2 = p2 straight missile, 3 = p1 homing torpedo, 4 = p1 straight torpedo
+    // 6 = funky winglade missile
     public class BaronRocket : ModProjectile
     {
         public bool home = true;
         public bool BeenOutside = false;
         public bool Rocket => Projectile.ai[0] != 3 && Projectile.ai[0] != 4;
+        public bool VPattern => Projectile.ai[0] == 6;
         public int MaxFrames => Rocket ? 2 : 4;
         public override void SetStaticDefaults()
         {
@@ -36,6 +38,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.light = 1;
+
+            Projectile.Opacity = 1f;
         }
 
         Vector2 HomePos = Vector2.Zero;
@@ -87,7 +91,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
-            if (HomePos == Vector2.Zero) //get homing pos
+            if (!VPattern && HomePos == Vector2.Zero) //get homing pos
             {
                 Player player = Main.player[(int)Projectile.ai[1]];
                 if (player != null && player.active && !player.ghost)
@@ -99,6 +103,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 if (Projectile.velocity.Length() < 30)
                  Projectile.velocity *= 1.05f;
+            }
+            if (VPattern) // funky accelerating rocket
+            {
+                Vector2 dir = Projectile.ai[2].ToRotationVector2();
+                float speedMod = Projectile.ai[1];
+                if (Projectile.velocity.Length() < 30)
+                    Projectile.velocity += dir * speedMod;
+                if (Projectile.localAI[0] < 20)
+                {
+                    Projectile.velocity *= 0.9f;
+                }
             }
             if (Projectile.ai[0] == 4) //accelerating torpedo p1
             {
@@ -196,6 +211,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            Vector2 center = Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            float rotation = Projectile.rotation;
+
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = color26 * 0.75f;
@@ -205,7 +223,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, center, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, Projectile.scale, effects, 0);
 
 
             return false;

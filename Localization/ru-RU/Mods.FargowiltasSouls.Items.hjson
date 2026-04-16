@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4124,4 +4124,24 @@ VagrantCurse: {
 		Увеличивает магический урон на 5%
 		Даёт эффект зелья восстановления маны
 		'''
+}
+
+SilverSkewer: {
+	// DisplayName: Silver Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		''' */
+}
+
+TungstenSkewer: {
+	// DisplayName: Tungsten Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		''' */
 }

@@ -4097,3 +4097,23 @@ VagrantCurse: {
 		Grants the Mana Regeneration potion buff
 		'''
 }
+
+SilverSkewer: {
+	DisplayName: Silver Skewer
+	Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		'''
+}
+
+TungstenSkewer: {
+	DisplayName: Tungsten Skewer
+	Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		'''
+}

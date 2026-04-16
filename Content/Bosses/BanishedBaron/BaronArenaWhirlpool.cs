@@ -77,6 +77,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 MaxDistance -= 300;
             }
 
+            var baronAI = baron.As<BanishedBaron>();
+            if (baronAI.State == (int)BanishedBaron.StateEnum.P2TornadoPush)
+            {
+                float smallDistance = 200;
+                float lerp = (baronAI.Timer - 40f) / 100f;
+                lerp = LumUtils.Saturate(lerp);
+                MaxDistance = MathHelper.SmoothStep(MaxDistance, smallDistance, lerp);
+            }
+
             Player player = baron.target.IsWithinBounds(Main.maxPlayers) ? Main.player[baron.target] : null;
 
             if (player != null && player.active && !player.dead && !player.ghost)
@@ -126,9 +135,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 WaterwallDistance += 10;
             }
-            if (WaterwallDistance > MaxDistance + 5)
+            if (WaterwallDistance > MaxDistance + 6)
             {
-                WaterwallDistance -= 5;
+                WaterwallDistance -= 6;
             }
             //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
 
@@ -175,6 +184,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         //private int nearestMultiple(int value, int factor) { return (int)Math.Round((value / (double)factor), MidpointRounding.AwayFromZero) * factor; }
 
+        public static int[] ValidProjs => [ModContent.ProjectileType<BaronShrapnel>(), ModContent.ProjectileType<BaronRocket>()];
         private void WaterWalls(Vector2 location, int threshold)
         {
             //Aura
@@ -216,6 +226,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             Main.dust[d].noGravity = true;
                             Main.dust[d].velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
                         }
+                    }
+                }
+            }
+
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if (ValidProjs.Contains(p.type))
+                {
+                    int dir = p.velocity.X.NonZeroSign();
+                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X < location.X - threshold))
+                    {
+                        p.localAI[2] = 1;
                     }
                 }
             }

@@ -25,6 +25,7 @@ using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -82,7 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             (int)StateEnum.P2TornadoDash,
             (int)StateEnum.P2DashDown,
             (int)StateEnum.P2RocketStorm,
-            //(int)StateEnum.P2TornadoPush,
+            (int)StateEnum.P2TornadoPush,
             (int)StateEnum.P2LaserSweep,
             (int)StateEnum.P2ComboNuke
         ];
@@ -815,14 +816,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
                 int ExplosionDiameter = 500;
-                for (int i = 0; i < 200; i++)
-                {
-                    Vector2 pos = NPC.Center + new Vector2(0, Main.rand.NextFloat(ExplosionDiameter * 0.8f)).RotatedBy(Main.rand.NextFloat(MathHelper.TwoPi)); //circle with highest density in middle
-                    Vector2 vel = (pos - NPC.Center) / 500;
-                    Particle p = new ExpandingBloomParticle(pos, vel, Color.Lerp(Color.Yellow, Color.Red, pos.Distance(NPC.Center) / (ExplosionDiameter / 2f)), startScale: Vector2.One * 3, endScale: Vector2.One * 0, lifetime: 60);
-                    p.Velocity *= 2f;
-                    p.Spawn();
-                }
+
+                BaronNuke.ExplosionVisual(NPC.Center, ExplosionDiameter * 2, NPC.GetSource_FromThis());
 
                 if (!Main.dedServ)
                 {
@@ -1025,12 +1020,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         target.Y += 16;
                 }
                 
-                Movement(target, 20f, 3);
+                Movement(target, 24f, 4);
 
                 if (NPC.Distance(player.Center) < NPC.width * 3)
                     NPC.velocity.X += player.DirectionTo(NPC.Center).X;
 
-                if (NPC.Distance(target) > 150 && Timer > startup - 15)
+                if (NPC.Distance(target) > 200 && Timer > startup - 15 && Timer < startup - 12)
                     Timer = startup - 15;
 
                 if (Timer > startup - 12)
@@ -1303,6 +1298,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 P2DashPoof();
                 P2DashPoof();
                 P2DashPoof();
+
+                if (WorldSavingSystem.MasochistModeReal)
+                    AI2 = 1;
 
                 EngineFrameType = (int)EngineAnimationID.ThrusterLoop;
                 ThrusterFrameType = (int)ThrusterAnimationID.ThrusterLoop;
@@ -1606,9 +1604,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(SoundID.Item61, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int amt = 4;
-                    float spread = 160;
-                    Vector2 center = NPC.Center - NPC.rotation.ToRotationVector2() * 0.15f * NPC.width;
+                    int amt = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                    float spread = (WorldSavingSystem.MasochistModeReal ? 660 : 660) / amt;
+                    Vector2 center = NPC.Center - NPC.rotation.ToRotationVector2() * 0.2f * NPC.width;
                     Vector2 dir = NPC.rotation.ToRotationVector2();
                     for (int i = -amt; i <= amt; i++)
                     {
@@ -1629,9 +1627,91 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         void P2TornadoPush()
         {
+            float startup = 50;
+            if (Timer == 1)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar, NPC.Center);
+                HeadFrameType = (int)HeadAnimationID.Roar;
+            }
+            float windupTime = WorldSavingSystem.MasochistModeReal ? 35 : 46;
+            float endlagTime = 30;
+            float dashTime = windupTime + endlagTime;
+            int dashes = 4;
+            if (Timer < startup)
+            {
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
+
+                Vector2 target = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 640;
+                Movement(target, 20f, 3f);
+            }
+            if (Timer >= startup)
+            {
+                float dashTimer = Timer - startup;
+                dashTimer %= dashTime;
+                if (dashTimer < windupTime)
+                {
+                    NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 7);
+
+                    Vector2 target = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 640;
+                    Movement(target, 20f, 3f);
+
+                    if (dashTimer > windupTime - 10)
+                    {
+                        ShakeDuration = 15;
+                        EngineFrameType = (int)EngineAnimationID.ThrusterLoop;
+                        ThrusterFrameType = (int)ThrusterAnimationID.ThrusterLoop;
+                        WingFrameType = (int)WingAnimationID.InactiveThruster;
+                    }
+                    else
+                    {
+                        EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
+                        ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
+                        WingFrameType = (int)WingAnimationID.ThrusterLoop;
+                    }
+
+                }
+                else if (dashTimer == windupTime)
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP2, NPC.Center);
+                    P2DashPoof();
+
+                    NPC.velocity = NPC.rotation.ToRotationVector2() * 15;
+                }
+                else
+                {
+
+                    if ((WorldSavingSystem.MasochistModeReal || Timer > startup + dashTime) && Math.Abs(NPC.Center.X - player.Center.X) < 300)
+                    {
+                        if (Timer % 4 == 0)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item61, NPC.Center);
+                            Vector2 center = NPC.Center - NPC.rotation.ToRotationVector2() * 0.2f * NPC.width;
+                            for (int i = -1; i <= 1; i += 2)
+                            {
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    Vector2 dir = NPC.rotation.ToRotationVector2().RotatedBy(MathHelper.PiOver2 * i);
+                                    float mspd = 3;
+                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), center, dir * mspd, ModContent.ProjectileType<BaronRocket>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 2);
+                                }
+                            }
+                        }
+                    }
+
+                    float spd = 1.5f;
+                    float max = 40f;
+                    NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
+                    NPC.velocity += NPC.rotation.ToRotationVector2() * spd;
+                    NPC.velocity = NPC.velocity.ClampLength(0f, max);
+                }
+            }
             // push tornado
-            NPC.velocity = Vector2.Zero;
-            StateReset();
+            if (Timer > startup + dashTime * dashes + 20)
+            {
+                NPC.velocity = Vector2.Zero;
+                StateReset();
+            }
+            
         }
         void P2ComboNuke()
         {
@@ -1675,7 +1755,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             // change laser -> starts at 0 length, extends; doesn't reposition to center of arena but just repositions a little bit
 
             const int PositioningTime = 60;
-            const int WindupTime = 80;
+            int WindupTime = WorldSavingSystem.MasochistModeReal ? 65 : 95;
             int AttackTime = 120;
             const int Endlag = 10;
             const float MaxRot = MathHelper.Pi / 5;
@@ -1817,25 +1897,39 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         void RandomizeState() // cycles between attacks in a random order: for increased variety
         {
-            int index;
-            if (availablestates.Count < 1)
+            List<int> GetAttacks()
             {
-                availablestates.Clear();
-                if (Phase == 1)
+                List<int> attacks = availablestates.ToArray().ToList(); // copy
+
+                attacks.Remove(LastState); // just to make sure
+                // remove bad combos
+                if (LastState == (int)StateEnum.P2ComboNuke)
+                    attacks.Remove((int)StateEnum.P2TornadoPush);
+
+                if (attacks.Count == 0)
                 {
-                    availablestates.AddRange(P1Attacks);
+                    availablestates.Clear();
+                    if (Phase == 1)
+                    {
+                        availablestates.AddRange(P1Attacks);
+                    }
+                    else if (Phase == 2)
+                    {
+                        availablestates.AddRange(P2Attacks);
+                    }
+                    availablestates.Remove(LastState); //avoid possible repeat after refilling list
+                    attacks = GetAttacks();
                 }
-                else if (Phase == 2)
-                {
-                    availablestates.AddRange(P2Attacks);
-                }
-                availablestates.Remove(LastState); //avoid possible repeat after refilling list
+                return attacks;
             }
+
+            int index;
+            var attacks = GetAttacks();
             if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
             {
-                index = Main.rand.Next(availablestates.Count);
-                State = availablestates[index];
-                availablestates.RemoveAt(index);
+                index = Main.rand.Next(attacks.Count);
+                State = attacks[index];
+                availablestates.Remove((int)State);
             }
             LastState = (int)State;
             NPC.netUpdate = true;

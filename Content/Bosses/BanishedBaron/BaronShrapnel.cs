@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
     public class BaronShrapnel : ModProjectile
     {
+        public bool FadingOut => Projectile.localAI[2] > 0;
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
@@ -40,6 +41,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
+
+            if (FadingOut)
+            {
+                Projectile.Opacity -= 0.15f;
+                if (Projectile.Opacity <= 0.05f)
+                {
+                    Projectile.active = false;
+                    return;
+                }
+            }
 
             if (++Projectile.localAI[0] > 600f)
             {

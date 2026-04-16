@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool BeenOutside = false;
         public bool Rocket => Projectile.ai[0] != 3 && Projectile.ai[0] != 4;
         public bool VPattern => Projectile.ai[0] == 6;
+        public bool FadingOut => Projectile.localAI[2] > 0;
         public int MaxFrames => Rocket ? 2 : 4;
         public override void SetStaticDefaults()
         {
@@ -45,6 +46,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         Vector2 HomePos = Vector2.Zero;
         public override void AI()
         {
+            if (FadingOut)
+            {
+                if (Projectile.localAI[0] > 40)
+                {
+                    Projectile.Opacity -= 0.15f;
+                    if (Projectile.Opacity <= 0.05f)
+                    {
+                        Projectile.active = false;
+                        return;
+                    }
+                }
+                else
+                {
+                    Projectile.localAI[2] = 0;
+                }
+                
+            }
             Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
             if (Main.rand.NextBool(6) && Projectile.velocity.LengthSquared() > 9)
             {

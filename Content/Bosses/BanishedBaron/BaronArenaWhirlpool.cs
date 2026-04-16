@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
 
-            //WindParticles(Projectile.Center, WaterwallDistance);
+            SparkParticles(Projectile.Center, WaterwallDistance);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -176,6 +176,20 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, tornado.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
+                Main.spriteBatch.Draw(pixel, fullScreen, Color.White);
+                Main.spriteBatch.ResetToDefault();
+
+                var dissolve = ShaderManager.GetShader("FargowiltasSouls.BaronTornadoDissolve");
+                dissolve.SetTexture(FargoAssets.TurbulentNoise, 1);
+                dissolve.TrySetParameter("opacity", Projectile.Opacity);
+                dissolve.TrySetParameter("mainColor", color1.ToVector4());
+                dissolve.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+                dissolve.TrySetParameter("screenPosition", Main.screenPosition);
+                dissolve.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                dissolve.TrySetParameter("anchorPoint", center);
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, dissolve.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
                 Main.spriteBatch.Draw(pixel, fullScreen, Color.White);
                 Main.spriteBatch.ResetToDefault();
             }
@@ -261,9 +275,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             SoundEngine.PlaySound(SoundID.Item21, Projectile.Center + (Vector2.UnitX * side * (Projectile.width * 0.8f + WaterwallDistance)));
         }
 
-        private void WindParticles(Vector2 location, int waterfallOffset)
+        private void SparkParticles(Vector2 location, int threshold)
         {
-            if (Main.GameUpdateCount % 30 != 0)
+            if (!Main.rand.NextBool(15))
                 return;
 
             for (int i = -1; i < 2; i++)
@@ -271,9 +285,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (i == 0)
                     continue;
 
-                Vector2 pos = location + Vector2.UnitX * waterfallOffset * i;
+                const int centerOffset = 100;
+                float randX = Main.rand.NextFloat(-60, 60);
+                Vector2 pos = location + new Vector2((threshold + centerOffset + randX) * i, Main.rand.NextFloat(-700, 700));
 
-                var p = new WindParticle(pos, new Vector2(0, -8), BaronSky.SkyColor, 90, 1, tornado: true);
+                var p = new LightningBoltParticle(pos, Main.rand.NextVector2Circular(1, 1) + Projectile.velocity, Color.Lerp(Color.Purple, Color.Violet, 0.65f), Main.rand.Next(25, 36), new Vector2(Main.rand.NextFloat(1, 2f), 0.35f));
                 p.Spawn();
             }
         }

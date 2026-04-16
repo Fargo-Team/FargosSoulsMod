@@ -5,6 +5,7 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
@@ -16,18 +17,17 @@ namespace FargowiltasSouls.Content.Sky
     public class BaronSky : CustomSky
     {
         #region Lightnings
-        public class BaronSkyBolt
+        public struct SkyBolt
         {
-            public int Timeleft;
-            public float Scale;
+            public int TimeLeft;
+            public Vector2 Scale;
             public Vector2 Position;
-            public bool Flip;
-            public float Angle;
+            public Vector2 NoiseOffset;
         }
 
-        public int LightningTimer;
-        public int LightningTimerMax;
-        public List<BaronSkyBolt> Lights = [];
+        public int SkyBoltTimer;
+        public int SkyBoltMaxTime;
+        public List<SkyBolt> Bolts = [];
         #endregion
 
         #region Variables
@@ -60,13 +60,12 @@ namespace FargowiltasSouls.Content.Sky
 
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
             {
-                LightningTimer++;
-                if (LightningTimer > LightningTimerMax)
+                if (++SkyBoltTimer > SkyBoltMaxTime)
                 {
-                    LightningTimer = 0;
-                    LightningTimerMax = Main.rand.Next(15, 45);
+                    SkyBoltTimer = 0;
+                    SkyBoltMaxTime = Main.rand.Next(15, 45);
 
-                    CreateLightning();
+                    CreateSkyBolt();
                 }
 
                 intensity += increment;
@@ -75,8 +74,8 @@ namespace FargowiltasSouls.Content.Sky
             }
             else
             {
-                LightningTimer = 0;
-                LightningTimerMax = 0;
+                SkyBoltTimer = 0;
+                SkyBoltMaxTime = 0;
 
                 intensity -= increment;
                 if (intensity < 0)
@@ -99,10 +98,10 @@ namespace FargowiltasSouls.Content.Sky
             DrawGradient(spriteBatch);
             if (maxDepth >= 0 && minDepth < 0)
             {
-                RunLightningLogic();
-
                 DrawDarkenBackground(spriteBatch, minDepth, maxDepth);
                 DrawLightningClouds(spriteBatch, minDepth, maxDepth);
+
+                UpdateAndDrawBolts();
             }
 
         }
@@ -144,7 +143,7 @@ namespace FargowiltasSouls.Content.Sky
             spriteBatch.ResetToDefault();
         }
 
-        void CreateLightning()
+        void CreateSkyBolt()
         {
             if (Main.dedServ)
                 return;
@@ -152,47 +151,52 @@ namespace FargowiltasSouls.Content.Sky
             int count = Main.rand.Next(1, 3);
             for (int i = 0; i < count; i++)
             {
-                var light = new BaronSkyBolt()
+                var bolt = new SkyBolt()
                 {
-                    Timeleft = Main.rand.Next(35, 50),
-                    Scale = Main.rand.NextFloat(0.8f, 1.2f),
+                    TimeLeft = 40,
+                    Scale = new Vector2(Main.rand.NextFloat(1, 2), Main.rand.NextFloat(0.5f, 0.8f)),
                     Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 7)),
-                    Flip = Main.rand.NextBool(),
-                    Angle = Main.rand.NextFloat(-1, 1) * MathHelper.Pi * 0.08f
+                    NoiseOffset = Main.rand.NextVector2Circular(0.5f, 0.5f)
                 };
 
-                Lights.Add(light);
+                Bolts.Add(bolt);
             }
         }
-        Vector2? lastScreenPos;
-        void RunLightningLogic()
+
+        void UpdateAndDrawBolts()
         {
             if (Main.dedServ)
                 return;
 
-            Lights.RemoveAll(bolt => bolt.Timeleft <= 0);
+            Bolts.RemoveAll(bolt => bolt.TimeLeft <= 0);
 
-            Texture2D boltTexture = ModContent.Request<Texture2D>("Terraria/Images/Misc/VortexSky/Bolt").Value;
-            Vector2 origin = boltTexture.Size() / 2;
+            //Texture2D boltTexture = ModContent.Request<Texture2D>("Terraria/Images/Misc/VortexSky/Bolt").Value;
+            //Vector2 origin = boltTexture.Size() / 2;
 
-            Vector2 diff = Vector2.Zero;
-            if (lastScreenPos.HasValue)
+            var spriteBatch = Main.spriteBatch;
+            var texture = FargoAssets.BloomTexture.Value;
+            Vector2 origin = texture.Size() / 2;
+
+            for (int i = 0; i < Bolts.Count; i++)
             {
-               diff = Main.screenPosition - lastScreenPos.Value;
-            }
-            lastScreenPos = Main.screenPosition;
+                SkyBolt updatedBolt = Bolts[i];
+                updatedBolt.TimeLeft--;
 
-            for (int i = 0; i < Lights.Count; i++)
-            {
-                var light = Lights[i];
+                Bolts[i] = updatedBolt;
 
-                light.Timeleft--;
+                float opacity = MathF.Sin(Bolts[i].TimeLeft * MathHelper.Pi / 50);
 
-                float opacity = (float)light.Timeleft / 10;
-                opacity *= 0.4f;
-                var spef = light.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                light.Position -= diff * 0.15f;
-                Main.spriteBatch.Draw(boltTexture, light.Position, null, Color.HotPink * opacity, light.Angle, origin, light.Scale, spef, 0);
+                var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyBoltShader");
+                shader.SetTexture(FargoAssets.TurbulentNoise, 1);
+                shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+                shader.TrySetParameter("opacity", opacity);
+                shader.TrySetParameter("randOffset", Bolts[i].NoiseOffset);
+                shader.TrySetParameter("mainColor", Color.Violet.ToVector4());
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Texture, BlendState.Additive, null, null, null, shader.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
+                spriteBatch.Draw(texture, Bolts[i].Position, null, Color.White, 0, origin, Bolts[i].Scale, SpriteEffects.None, 0);
+                Main.spriteBatch.ResetToDefault();
             }
         }
         #endregion

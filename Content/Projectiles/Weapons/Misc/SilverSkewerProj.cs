@@ -131,15 +131,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     rot += MathHelper.Pi;
                 }
 
-                Vector2 offset = new(dir * (2 * ChargeLevel - 1f) * 10, 16);
+                Vector2 offset = new(dir * ((2 * ChargeLevel - 1.8f) * 12), 16);
+                offset *= Projectile.scale;
                 Projectile.Center += offset.RotatedBy(rot);
 
-                float sideRot = -MathF.Atan2(offset.X, offset.Y);
+                float sideRot = -MathF.Atan2(offset.X + dir * 8 * Projectile.scale, offset.Y);
 
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rot + sideRot);
-
-
-
 
                 if (Charge < MaxCharge)
                 {
@@ -151,7 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     if (!Main.mouseLeft && Charge > 25)
                     {
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * (8f + 15f * ChargeLevel);
-                        Projectile.damage = (int)(Projectile.damage * 1f * (1f + ChargeLevel)); //modify this to change damage charge
+                        Projectile.damage = (int)(Projectile.damage * (1f + LumUtils.InverseLerp(25f / MaxCharge, 1f, ChargeLevel))); //modify this to change damage charge
                         ThrowState = 1;
                         Projectile.tileCollide = true;
                         Projectile.netUpdate = true;
@@ -243,6 +241,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     ThrowState = pullState;
                 }
+                else if (Main.mouseRight)
+                {
+                    ThrowState = 3; // cancel
+                    Projectile.velocity = -Projectile.rotation.ToRotationVector2() * 12;
+                }
                 if (Projectile.Distance(player.Center) > 500)
                 {
                     ThrowState = 3; // fail
@@ -292,7 +295,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         }
                         if (player.whoAmI == Main.myPlayer)
                         {
-                            player.ApplyDamageToNPC(nPC, Projectile.damage, Projectile.knockBack, num3, false, DamageClass.Melee);
+                            player.ApplyDamageToNPC(nPC, (int)(Projectile.damage * 1.3f), Projectile.knockBack, num3, false, DamageClass.Melee);
                         }
                         player.velocity.X = -num3 * 9;
                         player.velocity.Y = -4f;
@@ -338,7 +341,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = LumUtils.Saturate(ChargeLevel * 5);
                 float lineLength = 0.16f * ChargeLevel;
-                Color color = Color.Lerp(Color.White, Color.Blue, 0.3f);
+                Color color = Color.Lerp(Color.White, Color.Blue, 0.4f);
                 if (ChargeLevel >= 1)
                 {
                     color = Color.White;

@@ -3602,8 +3602,8 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		Left click to resummon a dormant Cursed Coffin
-		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		<left> to resummon a dormant Cursed Coffin
+		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
 
@@ -4186,7 +4186,8 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		Attack again to pull yourself to it
+		<left> again to pull yourself to it
+		<right> to cancel
 		''' */
 }
 
@@ -4196,6 +4197,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		Attack again to pull yourself to it
+		<left> again to pull yourself to it
+		<right> to cancel
 		''' */
 }

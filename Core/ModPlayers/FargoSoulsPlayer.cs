@@ -1443,7 +1443,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 drawInfo.colorEyes = Color.Red;
             }
 
-            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs))
+            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs) && !drawInfo.headOnlyRender)
             {
                 drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
                 Player.headPosition += new Vector2(0, -2) * Player.gravDir;

@@ -1,6 +1,5 @@
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
@@ -11,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Acorn");
+            
         }
 
         public override void SetDefaults()
@@ -24,9 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            for (int index = 0; index < 10; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WoodFurniture);
+            base.OnKill(timeLeft);
         }
     }
 }

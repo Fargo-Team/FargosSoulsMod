@@ -173,11 +173,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             if (Projectile.ai[1] != 0f)
             {
-                //dust!
-                int dustId = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.UltraBrightTorch, 0f, 0f, 100, default, 1f);
-                Main.dust[dustId].noGravity = true;
-                int dustId3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.UltraBrightTorch, 0f, 0f, 100, default, 1f);
-                Main.dust[dustId3].noGravity = true;
+                for (int i = 0; i < 2; i++)
+                {
+                    Vector2 offset = new Vector2(Projectile.width / 2, 0).RotatedBy(Projectile.rotation + (i == 1 ? MathHelper.Pi / 1.7f : -MathHelper.Pi / 2.5f));
+                    Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.PortalBoltTrail, Scale: 0.9f);
+                    d.position += offset;
+                    d.color = Color.LightBlue;
+                    d.velocity *= 0.1f;
+                    d.velocity += new Vector2(2).RotatedBy(offset.ToRotation());
+                    d.noGravity = true;
+                }
             }
 
             Projectile.Center = ownerMountedCenter;

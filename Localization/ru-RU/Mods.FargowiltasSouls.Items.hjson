@@ -1028,9 +1028,6 @@ AgitatingLens: {
 		'''
 		Даёт иммунитет к «Свирепости», накладываемой врагами
 		Увеличивает скорость и дальность рывков на 20%
-		Установка «Свирепости» увеличивает ваши скорость передвижения и атаки
-		Взамен она ослабляет защиту, а также вы не можете перестать атаковать и двигаться 
-		Это состояние длится 8 секунд и по его окончании вы будете оглушены на 2 секунды
 		«Я ненавижу красный цвет!»
 		'''
 }
@@ -1264,7 +1261,6 @@ FusedLens: {
 		     и даёт возможность накладывать «Проклятие ада»
 		Пока ваша защита снижена от ослаблений, увеличивает ваш шанс критического удара на 15%
 		     и даёт возможность накладывать «Ихор»
-		Установка ослаблений накладывает на вас «Проклятие ада» и «Ихор»
 		«Слишком расплавлена, чтобы улучшать зрение»
 		'''
 }
@@ -1862,7 +1858,7 @@ MasochistSoul: {
 	Tooltip:
 		'''
 		Даёт иммунитет почти ко всем ослаблениям
-		[i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericCluster][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/HeartoftheMasochist][i:FargowiltasSouls/SinisterIcon] Даёт улучшенные эффекты всех компонентов
+		[i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericCluster][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster][i:FargowiltasSouls/SinisterIcon] Даёт улучшенные эффекты всех компонентов
 		«Прими власть, прими вечность»
 		'''
 	RuminateTooltip:
@@ -1876,18 +1872,18 @@ MasochistSoul: {
 		[i:FargowiltasSouls/PureHeart] Увеличивает время полёта на 50% и скорость передвижения и максимальный запас здоровья на 10%
 		[i:FargowiltasSouls/LithosphericCluster] Стабилизирует гравитацию, уменьшает стоимость перековок, автоматически отправляет деньги в свинью-копилку и использует зелья маны по надобности
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Ускоряет регенерацию здоровья в зависимости от окружающего света и даёт невосприимчивость к отбрасыванию
-		[i:FargowiltasSouls/HeartoftheMasochist] Увеличивает урон и шанс крит. удара для класса взятого оружия на 12% и сопротивление урону на 5%
-		[i:FargowiltasSouls/HeartoftheMasochist] Уменьшает ваш хёртбокс для снарядов; даёт эффекты базовых зелий и классовых станций; при погружении в воду улучшает передвижение
-		[i:FargowiltasSouls/HeartoftheMasochist] Превращает все эффекты аксессуаров с миньонами в +4% к урону и пустые слоты призыва в +2% к урону за каждый (можно переключить)
+		[i:FargowiltasSouls/MarkoftheMaster] Увеличивает урон и шанс крит. удара для класса взятого оружия на 12% и сопротивление урону на 5%
+		[i:FargowiltasSouls/MarkoftheMaster] Уменьшает ваш хёртбокс для снарядов; даёт эффекты базовых зелий и классовых станций; при погружении в воду улучшает передвижение
+		[i:FargowiltasSouls/MarkoftheMaster] Превращает все эффекты аксессуаров с миньонами в +4% к урону и пустые слоты призыва в +2% к урону за каждый (можно переключить)
 		При выключенном эффекте, призывает на вашу сторону [i:FargowiltasSouls/LithosphericCluster] мрачный фонарь, усиливающийся при парированиях, [i:FargowiltasSouls/NecromanticBrew] руки Скелетрона,
-		[i:FargowiltasSouls/PureHeart] ползунов, блокирующих урон, [i:FargowiltasSouls/HeartoftheMasochist] тарелку, стреляющую пулями, и истинные глаза Ктулху
+		[i:FargowiltasSouls/PureHeart] ползунов, блокирующих урон, [i:FargowiltasSouls/MarkoftheMaster] тарелку, стреляющую пулями, и истинные глаза Ктулху
 		«Прими власть, прими вечность»
 		'''
 	VanityTooltip:
 		'''
 		[i:FargowiltasSouls/BionomicCluster] Вы возрождаетесь быстрее
 		[i:FargowiltasSouls/LithosphericCluster] Стабилизирует гравитацию, уменьшает стоимость перековок, автоматически отправляет деньги в свинью-копилку и использует зелья маны по надобности
-		[i:FargowiltasSouls/HeartoftheMasochist] Даёт эффекты базовых зелий и классовых станций
+		[i:FargowiltasSouls/MarkoftheMaster] Даёт эффекты базовых зелий и классовых станций
 		'''
 }
 
@@ -4123,5 +4119,27 @@ VagrantCurse: {
 		'''
 		Увеличивает магический урон на 5%
 		Даёт эффект зелья восстановления маны
+		'''
+}
+
+SilverSkewer: {
+	DisplayName: Серебряный гарпун
+	Tooltip:
+		'''
+		Заряжает и бросает гарпун
+		Гарпун цепляется за врагов и блоки
+		Нажмите ЛКМ снова, чтобы притянуть себя
+		Нажмите ПКМ, чтобы отменить
+		'''
+}
+
+TungstenSkewer: {
+	DisplayName: Вольфрамовый гарпун
+	Tooltip:
+		'''
+		Заряжает и бросает гарпун
+		Гарпун цепляется за врагов и блоки
+		Нажмите ЛКМ снова, чтобы притянуть себя
+		Нажмите ПКМ, чтобы отменить
 		'''
 }

@@ -143,7 +143,7 @@ IvyVenomEffect: Яд плюща
 LihzahrdBoulders: Валуны и гейзеры топота
 CelestialRuneAttacks: Поддержка небесной руны
 MinionsDeactivatedEffect: Отключить миньонов
-// HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
+// HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
 PrecisionSealHurtbox: Уменьшенный хёртбокс
 PumpkingsCapeEffect: Парирование плаща
 UfoMinionEffect: Прислужник-тарелка

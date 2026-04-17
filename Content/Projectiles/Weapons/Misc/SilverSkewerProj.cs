@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             VerletChain[0].oldPosition = VerletChain[0].Position;
             VerletChain[0].Position = player.RotatedRelativePoint(player.MountedCenter);
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
-            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(18,0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
+            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(24,0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
             VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 3);
 
 
@@ -366,8 +366,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                             float emptyspace = VerletChain[i].Position.Distance(VerletChain[i + 1].Position) - height;
                             if (i == 0)
                             {
-                                scale.Y /= 1.4f;
-                                offset = (emptyspace + height) / height * 10 * Vector2.UnitX.RotatedBy(rotation);
+                                scale.Y /= 1.6f;
+                                offset = (emptyspace + height) / height * 12 * Vector2.UnitX.RotatedBy(rotation);
                             }
                             scale.Y *= ((emptyspace + height) / height) + .01f;
                         }

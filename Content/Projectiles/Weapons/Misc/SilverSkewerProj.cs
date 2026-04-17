@@ -96,8 +96,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             VerletChain[0].oldPosition = VerletChain[0].Position;
             VerletChain[0].Position = player.RotatedRelativePoint(player.MountedCenter);
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
-            VerletChain[VerletChain.Count - 1].Position = Projectile.Center + Projectile.velocity;
-            VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 1);
+            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(18,0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
+            VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 3);
 
 
             Vector2 ownerMountedCenter = player.RotatedRelativePoint(player.MountedCenter);
@@ -384,7 +384,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         //if (Projectile.timeLeft % 30 < 15)
                         //    pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-                        Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                        Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light * Projectile.Opacity, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
                     }
                 }
             }

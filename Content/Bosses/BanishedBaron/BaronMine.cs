@@ -38,7 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -67,6 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public int EndTime => Floating ? 135 : 120;
         public override void AI()
         {
+            Projectile.light = Underwater ? 1 : 0;
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);

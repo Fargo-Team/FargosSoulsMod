@@ -41,7 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = LumUtils.SecondsToFrames(60);
         }
 
@@ -71,6 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool CanHitPlayer(Player target) => Timer > 60;
         public override void AI()
         {
+            Projectile.light = Rocket ? 0 : 1;
             if (Duration < 190) //make sure it doesn't bug out and explode early
             {
                 Duration = 190;
@@ -325,6 +325,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Main.spriteBatch.ResetToDefault();
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+
+            if (Rocket)
+            {
+                Texture2D glow = ModContent.Request<Texture2D>(Texture + "Rocket_glow").Value;
+                Main.EntitySpriteDraw(glow, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            }
 
 
             return false;

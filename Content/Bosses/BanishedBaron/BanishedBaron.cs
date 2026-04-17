@@ -468,7 +468,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.defense = NPC.defDefense;
             NPC.direction = NPC.spriteDirection = NPC.rotation.ToRotationVector2().X > 0 ? 1 : -1;
 
-            if ((HitPlayer || State == (float)StateEnum.Phase2Transition))
+            if (HitPlayer && Phase == 1 || State == (float)StateEnum.Phase2Transition)
             {
                 Lighting.AddLight(NPC.Center, TorchID.Pink);
             }

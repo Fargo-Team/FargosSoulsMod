@@ -38,7 +38,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
 
             Projectile.Opacity = 1f;
         }
@@ -46,6 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         Vector2 HomePos = Vector2.Zero;
         public override void AI()
         {
+            Projectile.light = Rocket ? 0 : 1;
             if (FadingOut)
             {
                 if (Projectile.localAI[0] > 40)
@@ -243,6 +243,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Main.EntitySpriteDraw(texture2D13, center, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, Projectile.scale, effects, 0);
 
+            if (Rocket)
+            {
+                Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
+                Main.EntitySpriteDraw(glow, center, new Rectangle?(rectangle), Color.White, rotation, origin2, Projectile.scale, effects, 0);
+            }
 
             return false;
         }

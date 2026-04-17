@@ -291,12 +291,11 @@ IronEnchant: {
 	DisplayName: Iron Enchantment
 	Tooltip:
 		'''
-		Works from inventory or vanity slots:
-		Your reforges always grant a great prefix for +50% cost
-		Increases item grab range
-		Works when equipped:
 		Item grab range affects pickup items such as Hearts, Mana Stars and Nebula Boosters
 		Picking up an item or pickup increases damage reduction by 14% for 5 seconds
+		Following effects also work passively from inventory or vanity slots:
+		    Your reforges always grant a great prefix for +50% cost
+		    Increases item grab range
 		'Strike while the iron is hot'
 		'''
 	VanityTooltip:
@@ -807,10 +806,12 @@ SquirrelCharm: {
 	DisplayName: Squirrel Charm
 	Tooltip:
 		'''
-		Works from inventory or vanity slots
-		Stand still to expose nearby treasure and enemies
-		Enemies emit light at night
-		Grants autofire to non-weapon items
+		Works when equipped:
+		Increases max life by 40, but cannot exceed 400
+		Following effects also work passively from inventory or vanity slots:
+		    Stand still to expose nearby treasure and enemies
+		    Enemies emit light at night
+		    Grants autofire to non-weapon items
 		'''
 	VanityTooltip:
 		'''
@@ -1548,10 +1549,10 @@ SandsofTime: {
 		'''
 		4% increased damage when equipped
 		Works from inventory or vanity slots:
-		Grants immunity to Mighty Wind
-		You respawn twice as fast when no boss is alive
-		Use and channel for 5 seconds to save your current location
-		You can teleport to this location by clicking it on the map
+		    Grants immunity to Mighty Wind
+		    You respawn twice as fast when no boss is alive
+		    Use and channel for 5 seconds to save your current location
+		    You can teleport to this location by clicking it on the map
 		'Whatever you do, don't drop it'
 		'''
 	VanityTooltip:

@@ -1,6 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -123,7 +124,7 @@ namespace FargowiltasSouls.Content.Tiles
         {
             int potion = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion]);
             int gem = Main.rand.NextFromCollection([ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond]);
-            int coolItem = Main.rand.NextFromCollection([ItemID.AncientChisel, ItemID.ThunderSpear, ItemID.ThunderStaff, ItemID.SandBoots]);
+            int coolItem = Main.rand.NextFromCollection([ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()]);
 
             return [
                 new Item(potion, Main.rand.Next(5, 9)),

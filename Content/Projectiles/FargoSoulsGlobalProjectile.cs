@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
@@ -1862,10 +1863,12 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     if (tile != null 
                         && tile.HasTile 
-                        && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() 
-                        && BounceTimer == 0)
+                        && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>()
+                        && BounceTimer == 0 
+                        )
                     {
-                        SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+                        SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, projectile.position);
+                        Animation.NewTemporaryAnimation(BigBounshroomTile.turningOnAnimationType, tile.TileType, BigBounshroomTile.TileModuloX(x, y), BigBounshroomTile.TileModuloY(x, y));
                         for (int t = 0; t < 4; t++)
                         {
                             Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());

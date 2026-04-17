@@ -1194,14 +1194,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (TwinsInstall)
             {
-                if (Main.rand.NextBool(3) && drawInfo.shadow == 0f && !Main.gamePaused)
+                if (Main.rand.NextBool(1) && drawInfo.shadow == 0f && !Main.gamePaused)
                 {
-                    bool windleft = false;
-                    if (Main.windSpeedCurrent < 0)
-                        windleft = true;
-                    Vector2 spawnpos = windleft ? Player.Right + new Vector2(5, 0) : Player.Left + new Vector2(-5, 0);
+                    bool windleft = Main.windSpeedCurrent < 0;
+                    Vector2 spawnpos = Player.Top + new Vector2(windleft ? -10 : 10, 0);
                     Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
-                    Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
+                    Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
                     float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
                     Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
                     if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))

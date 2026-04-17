@@ -1083,7 +1083,7 @@ BionomicCluster: {
 		    Clique com o botão direito para afastar e melhora consideravelmente as reforjas
 		'O amálgama nascido de mil inimigos comuns'
 		'''
-	// VanityTooltip: "[i:FargowiltasSouls/NymphsPerfume] You respawn with more life and [i:FargowiltasSouls/SandsofTime] when no boss is alive, respawn faster"
+	// VanityTooltip: "[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive"
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
@@ -1511,7 +1511,6 @@ NymphsPerfume: {
 		Seus ataques ocasionalmente produzem corações
 		'O cheiro é um pouco avassalador'
 		'''
-	// VanityTooltip: You respawn with more life
 }
 
 PrecisionSeal: {
@@ -1932,23 +1931,23 @@ MasochistSoul: {
 		[i:FargowiltasSouls/SinisterIcon] Enemies and bosses drop twice as much loot, increases spawn rate
 		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing
 		[i:FargowiltasSouls/BionomicCluster] Attacks occasionally produce lifestealing hearts, enemy attacks have a chance to squeak and enemies drop potions
-		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
+		[i:FargowiltasSouls/BionomicCluster] Use to save your position, granting the ability to teleport to it from the map, you respawn faster
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
 		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
-		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
-		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
-		[i:FargowiltasSouls/HeartoftheMasochist] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
+		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
+		[i:FargowiltasSouls/MarkoftheMaster] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
+		[i:FargowiltasSouls/MarkoftheMaster] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/MarkoftheMaster] an ammo-shooting saucer and the True Eyes of Cthulhu
 		'Embrace mastery, embrace eternity'
 		''' */
 	/* VanityTooltip:
 		'''
-		[i:FargowiltasSouls/BionomicCluster] You respawn faster and with more life
+		[i:FargowiltasSouls/BionomicCluster] Respawn faster when no boss is alive
 		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
-		[i:FargowiltasSouls/HeartoftheMasochist] Grants most standard potion and station buffs
+		[i:FargowiltasSouls/MarkoftheMaster] Grants most standard potion and station buffs
 		''' */
 }
 
@@ -4170,4 +4169,33 @@ Bounshroom: {
 BigBounshroom: {
 	// DisplayName: Big Bounshroom
 	// Tooltip: "'Bouncy Bouncy!'"
+}
+
+VagrantCurse: {
+	// DisplayName: Vagrant Curse
+	/* Tooltip:
+		'''
+		5% increased magic damage
+		Grants the Mana Regeneration potion buff
+		''' */
+}
+
+SilverSkewer: {
+	// DisplayName: Silver Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		''' */
+}
+
+TungstenSkewer: {
+	// DisplayName: Tungsten Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Attack again to pull yourself to it
+		''' */
 }

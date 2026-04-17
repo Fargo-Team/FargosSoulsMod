@@ -67,11 +67,26 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.velocity *= accel;
             else
                 Projectile.velocity = Projectile.velocity.ClampLength(0, maxspd);
+
         }
 
         public override bool CanHitPlayer(Player target)
         {
             Vector2 basePos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * Radius;
+
+            float radius = Radius;
+            float visualWidth = MathF.Sqrt(2 * 50 * 50);
+            float circumference = radius * MathF.Tau;
+            float fraction = visualWidth / circumference;
+            float arcWidth = fraction * MathF.Tau * Projectile.scale;
+            arcWidth *= 2.2f;
+
+            float rot = FargoSoulsUtil.RotationDifference(Projectile.velocity, basePos.DirectionTo(target.Center));
+            rot = Math.Abs(rot);
+
+            if (rot > arcWidth)
+                return false;
+
             if (target.Distance(basePos) < Radius - 20 && target.Distance(basePos) > Radius * 0.75f)
                 return base.CanHitPlayer(target);
             return false;

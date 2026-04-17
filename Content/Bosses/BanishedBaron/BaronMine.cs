@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
+            Projectile.Opacity = 0f;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -63,7 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool Floating => Projectile.ai[0] == 1;
         public bool Flying => Projectile.ai[0] == 2;
         public bool Underwater => Projectile.ai[0] == 3;
-        public int EndTime => Floating ? 135 : 120;
+        public int EndTime => Floating ? 160 : 120;
         public override void AI()
         {
             Projectile.light = Underwater ? 1 : 0;
@@ -83,7 +84,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp(Projectile.localAI[0] / scaleupTime, 0, 1));
             if (Floating)
             {
-                Projectile.Opacity = Projectile.scale;
+                if (++Projectile.localAI[2] < 30)
+                {
+                    Projectile.velocity *= 0;
+                    Projectile.Opacity = 0;
+                }
+                else if (Projectile.Opacity < 1f)
+                    Projectile.Opacity += 0.1f;
                 Projectile.light = Projectile.Opacity > 0.75f ? 1 : 0;
                 Projectile.hide = Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height);
 
@@ -103,7 +110,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
-                
+            else
+            {
+                Projectile.Opacity = 1f;
+            }
+
             if (++Projectile.localAI[0] > EndTime)
             {
                 Projectile.Kill();

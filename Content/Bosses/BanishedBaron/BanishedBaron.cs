@@ -117,6 +117,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public ref float AI2 => ref NPC.ai[2];
         public ref float AI3 => ref NPC.ai[3];
         public ref float AI4 => ref NPC.localAI[0];
+        public bool Desperation => NPC.GetLifePercent() <= 0.15f;
         public int ShakeDuration = 0;
         private bool droppedSummon = false;
         #endregion
@@ -972,7 +973,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int dashTime = 50;
             int midTime = 28;
             int dash2Time = 50;
-            int endlag = WorldSavingSystem.MasochistModeReal ? 15 : 50;
+            int endlag = WorldSavingSystem.MasochistModeReal ? 15 : 40;
             int dashEndTime = startup + dashTime + midTime + dash2Time;
 
             void Rockets()
@@ -1154,7 +1155,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1SeafloorMines()
         {
             int windup = 20;
-            int waitTime = WorldSavingSystem.MasochistModeReal ? 75 : 140;
+            int waitTime = 25 + (WorldSavingSystem.MasochistModeReal ? 75 : 140);
 
             int freq = 12;
             int amt = 5;
@@ -1205,7 +1206,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void P1Shockwave()
         {
             int windupTime = 150;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 40 : 100;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 30 : 50;
             int freqMin = 30;
             int freqMax = 5;
 
@@ -1363,7 +1364,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 else if (fadeTimer == fadeTime)
                 {
-                    NPC.position.Y = MathHelper.Lerp(NPC.Center.Y, player.Center.Y + NPC.height / 2, 0.5f);
+                    NPC.position.Y = MathHelper.Lerp(NPC.Center.Y, player.Center.Y + NPC.height / 2, 0.8f);
                     NPC.velocity = NPC.DirectionTo(player.Center + player.velocity * 40) * 8;
                     NPC.rotation = NPC.velocity.ToRotation();
                 }
@@ -1381,7 +1382,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
-            else if (Timer > windupTime && Timer < windupTime + dashDuration)
+            else if (Timer > windupTime && (Timer < windupTime + dashDuration || Desperation))
             {
                 ShakeDuration = 4;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
@@ -1389,7 +1390,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 1f;
                 NPC.velocity = NPC.velocity.ClampLength(0, 34f);
             }
-            else if (Timer > windupTime + dashDuration)
+            else if (Timer > windupTime + dashDuration && !Desperation)
             {
                 
                 NPC.velocity *= 0.92f;
@@ -1627,16 +1628,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         void P2TornadoPush()
         {
-            float startup = 50;
+            float startup = 60;
             if (Timer == 1)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar, NPC.Center);
                 HeadFrameType = (int)HeadAnimationID.Roar;
             }
-            float windupTime = WorldSavingSystem.MasochistModeReal ? 35 : 46;
+            float windupTime = WorldSavingSystem.MasochistModeReal ? 40 : 50;
             float endlagTime = 30;
             float dashTime = windupTime + endlagTime;
-            int dashes = 4;
+            int dashes = 3;
             if (Timer < startup)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
@@ -1890,6 +1891,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (expertP2 || nonexpertP2)
             {
                 State = (float)StateEnum.Phase2Transition;
+            }
+            if (Desperation)
+            {
+                State = (float)StateEnum.P2TornadoDash;
             }
             Timer = 0;
             AI2 = 0;

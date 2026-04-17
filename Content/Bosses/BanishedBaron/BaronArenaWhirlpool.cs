@@ -135,17 +135,20 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 WaterwallDistance += 10;
             }
-            if (WaterwallDistance > MaxDistance + 6)
+            else if (WaterwallDistance > MaxDistance + 6)
             {
                 WaterwallDistance -= 6;
             }
-            //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
+            else
+                WaterwallDistance = (int)MaxDistance;
+                //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
 
-            WaterWalls(Projectile.Center, WaterwallDistance);
+                WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
 
-            SparkParticles(Projectile.Center, WaterwallDistance);
-        }
+            if (WaterwallDistance == (int)MaxDistance)
+                SparkParticles(Projectile.Center, WaterwallDistance);
+        }   
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
@@ -289,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 float randX = Main.rand.NextFloat(-60, 60);
                 Vector2 pos = location + new Vector2((threshold + centerOffset + randX) * i, Main.rand.NextFloat(-700, 700));
 
-                var p = new LightningBoltParticle(pos, Main.rand.NextVector2Circular(1, 1) + Projectile.velocity, Color.Lerp(Color.Purple, Color.Violet, 0.65f), Main.rand.Next(25, 36), new Vector2(Main.rand.NextFloat(1, 2f), 0.35f));
+                var p = new LightningBoltParticle(pos, Main.rand.NextVector2Circular(1, 1) + Projectile.velocity, Color.Lerp(Color.Purple, Color.Violet, 0.65f) * 0.7f, Main.rand.Next(25, 36), new Vector2(Main.rand.NextFloat(1, 2f), 0.35f));
                 p.Spawn();
             }
         }

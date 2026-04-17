@@ -240,6 +240,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 if (Main.mouseLeft)
                 {
                     ThrowState = pullState;
+                    player.RefreshExtraJumps();
                 }
                 else if (Main.mouseRight)
                 {

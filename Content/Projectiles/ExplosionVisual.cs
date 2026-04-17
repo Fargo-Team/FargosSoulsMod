@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public ref float Radius => ref Projectile.ai[0];
         public ref float Duration => ref Projectile.ai[1];
+        public ref float Intensity => ref Projectile.ai[2];
 
         public ref float Timer => ref Projectile.localAI[0];
         public override bool PreAI()
@@ -50,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles
             var diagonalNoise = FargoAssets.HarshNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
-            var maxOpacity = MathHelper.Lerp(1, 0, MathF.Pow(progress, 2));
+            var maxOpacity = MathHelper.Lerp(1, 0, MathF.Pow(progress, 2)) * Intensity;
 
             Vector4 darkColor = Color.Lerp(Color.Red, Color.Black, 0.5f).ToVector4();
             Vector4 midColor = Color.OrangeRed.ToVector4();

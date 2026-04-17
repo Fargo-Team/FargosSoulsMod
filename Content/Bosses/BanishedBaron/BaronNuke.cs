@@ -229,12 +229,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
         }
 
-        public static void ExplosionVisual(Vector2 center, float radius, IEntitySource source)
+        public static void ExplosionVisual(Vector2 center, float radius, IEntitySource source, float intensity = 1f)
         {
             // fire
             if (FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectile(source, center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40);
+                Projectile.NewProjectile(source, center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40, ai2: intensity);
             }
             //Particle p = new ExpandingBloomParticle(center, Vector2.Zero, Color.OrangeRed, Vector2.One * radius / 18, Vector2.One * radius / 8, 40, true, Color.Red);
             //p.Spawn();
@@ -242,7 +242,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             // sparks
             int sparkDuration = 20;
             float sparkVel = radius / sparkDuration;
-            for (int i = 0; i < 100; i++)
+            int sparkAmt = (int)(100f * intensity);
+            for (int i = 0; i < sparkAmt; i++)
             {
                 Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
                 vel *= 2f;
@@ -256,7 +257,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             // smoke
             int smokeDuration = 50;
             float smokeVel = radius / smokeDuration;
-            for (int i = 0; i < 50; i++)
+            int smokeAmt = (int)(50f * intensity);
+            for (int i = 0; i < smokeAmt; i++)
             {
                 Vector2 vel = Main.rand.NextVector2Circular(smokeVel, smokeVel);
                 vel *= 4f;

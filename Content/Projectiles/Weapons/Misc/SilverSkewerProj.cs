@@ -1,9 +1,11 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -22,6 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
+
 
         public override void SetDefaults()
         {
@@ -56,6 +59,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public static float MaxCharge => 40;
         public float ChargeLevel => Charge / MaxCharge;
+
+        public List<VerletSegment> VerletChain;
+        public int ChainLength = 10;
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
@@ -72,7 +78,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 return false;
             }
 
-            
+            if (VerletChain == null || VerletChain.Count < ChainLength)
+            {
+                VerletChain = new List<VerletSegment>(ChainLength);
+                for (int i = 0; i < ChainLength; i++)
+                {
+                    VerletSegment segment = new(Projectile.Center + Vector2.UnitY * i);
+                    VerletChain.Add(segment);
+                }
+
+                VerletChain[0].Locked = true;
+                VerletChain[VerletChain.Count - 1].Locked = true;
+            }
+
+            VerletChain[0].oldPosition = VerletChain[0].Position;
+            VerletChain[0].Position = player.RotatedRelativePoint(player.MountedCenter);
+            VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
+            VerletChain[VerletChain.Count - 1].Position = Projectile.Center + Projectile.velocity;
+            VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 1);
+
 
             Vector2 ownerMountedCenter = player.RotatedRelativePoint(player.MountedCenter);
             Projectile.direction = player.direction;
@@ -318,36 +342,43 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (ThrowState > 0)
             {
                 Player player = Main.player[Projectile.owner];
-                if (player.Alive())
+                if (player.Alive() && VerletChain != null)
                 {
-                    Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/SkewerChain", AssetRequestMode.ImmediateLoad).Value;
-                    Vector2 position = Projectile.Center;
-                    Vector2 mountedCenter = player.RotatedRelativePoint(player.MountedCenter);
-                    Rectangle? sourceRectangle = new Rectangle?();
-                    Vector2 origin = new(texture.Width * 0.5f, texture.Height * 0.5f);
-                    float num1 = texture.Width;
-                    Vector2 vector24 = mountedCenter - position;
-                    float rotation = (float)Math.Atan2(vector24.Y, vector24.X);
-                    bool flag = true;
-                    if (float.IsNaN(position.X) && float.IsNaN(position.Y))
-                        flag = false;
-                    if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
-                        flag = false;
-                    while (flag)
-                        if (vector24.Length() < num1 + 1.0)
+                    Texture2D chain = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/SkewerChain", AssetRequestMode.ImmediateLoad).Value;
+                    for (int i = 0; i <= VerletChain.Count - 1; i++)
+                    {
+                        Vector2 position = VerletChain[i].Position;
+                        float rotation = i == VerletChain.Count - 1 ? VerletChain[i].Position.AngleFrom(VerletChain[i - 1].Position) : VerletChain[i].Position.AngleTo(VerletChain[i + 1].Position);
+                        Color light = Lighting.GetColor(position.ToTileCoordinates());
+                        Vector2 scale = new(Projectile.scale);
+                        Vector2 offset = Vector2.Zero;
+
+                        if (i != VerletChain.Count - 1)
                         {
-                            flag = false;
+                            float height = chain.Height * Projectile.scale;
+                            float emptyspace = VerletChain[i].Position.Distance(VerletChain[i + 1].Position) - height;
+                            if (i == 0)
+                            {
+                                scale.Y /= 1.4f;
+                                offset = (emptyspace + height) / height * 10 * Vector2.UnitX.RotatedBy(rotation);
+                            }
+                            scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
                         else
                         {
-                            Vector2 vector21 = vector24;
-                            vector21.Normalize();
-                            position += vector21 * num1;
-                            vector24 = mountedCenter - position;
-                            Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
-
-                            Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                            float height = chain.Height * Projectile.scale;
+                            float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
+                            scale.Y /= 1.3f;
+                            offset = (emptyspace + height) / height * -12 * Vector2.UnitX.RotatedBy(rotation);
+                            scale.Y *= ((emptyspace + height) / height) + .01f;
                         }
+
+                        //SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                        //if (Projectile.timeLeft % 30 < 15)
+                        //    pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                        Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                    }
                 }
             }
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: center);

@@ -1,4 +1,4 @@
-GrantsSkill: Даёт активное умение:
+﻿GrantsSkill: Даёт активное умение:
 GrantsSkillsPlural: Даёт активные умения:
 KeybindMenu: Нажмите {0}, чтобы назначить умения
 Unequipped: Не экипировано! Нельзя использовать!
@@ -91,22 +91,22 @@ CosmosMoonEffect: {
 }
 
 AgitatingLensInstall: {
-	// DisplayName: Go Berserk
-	/* Tooltip:
+	DisplayName: Свирепость
+	Tooltip:
 		'''
-		Berserks yourself, increasing attack speed by 35% and increasing movement speed
-		While berserked, greatly reduced defenses and you cannot stop attacking or moving
-		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
-		''' */
+		Вводит вас в состояние свирепости, увеличивая вашу скорость атаки на 35% и скорость передвижения
+		Взамен ослабляет вашу защиту, а также вы не можете перестать атаковать и двигаться 
+		Это состояние длится 8 секунд и по его окончании вы будете оглушены на 2 секунды
+		'''
 }
 
 FusedLensInstall: {
-	// DisplayName: Infuse
-	/* Tooltip:
+	DisplayName: Насыщение
+	Tooltip:
 		'''
-		Inflicts yourself with Cursed Inferno and Ichor
-		Use again to cleanse Cursed Inferno and Ichor
-		''' */
+		Накладывает на вас «Проклятие ада» и «Ихор»
+		Используйте снова, чтобы очистить их с себя
+		'''
 }
 
 RemoteLightningEffect: {

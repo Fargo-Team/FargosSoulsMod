@@ -1,9 +1,9 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System.Linq;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -55,7 +55,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4 && p.owner == player.whoAmI).Count() < 9 && base.CanShoot(player);
         }
 
-
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (!CanShoot(player))
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
+        }
 
         public override void HoldItem(Player player)
         {

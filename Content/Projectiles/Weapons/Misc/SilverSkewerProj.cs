@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
@@ -109,7 +111,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Projectile.timeLeft = 180;
 
                 if (Projectile.owner == Main.myPlayer)
-                    Projectile.rotation = Projectile.SafeDirectionTo(Main.MouseWorld).ToRotation();
+                {
+                    Vector2 mouse = Main.MouseWorld;
+                    if (Projectile.Distance(mouse) < 20)
+                        mouse = player.Center + new Vector2(20, 0).RotatedBy(player.SafeDirectionTo(mouse).ToRotation());
+                    Projectile.rotation = Projectile.SafeDirectionTo(mouse).ToRotation();
+                }
                 Projectile.velocity = Projectile.rotation.ToRotationVector2();
                 Projectile.position -= Projectile.velocity;
                 player.itemRotation = MathHelper.WrapAngle(Projectile.rotation);
@@ -204,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             else if (ThrowState == 5 || ThrowState == 6) // hit a tile | pulling to tile
             {
                 ImpaledLogic(player, 5, 6, Projectile.width * 3);
-                if (player.Hitbox.Intersects(Projectile.Hitbox))
+                if (FargoSoulsUtil.Distance(player.Hitbox, Projectile.Hitbox, false) < 4)
                 {
                     Projectile.Kill();
                     return false;
@@ -223,7 +230,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 dir = player.DirectionTo(Projectile.Center);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, dir.ToRotation() - MathHelper.PiOver2);
 
-            if (!Collision.CanHitLine(player.Center, 1, 1, Projectile.Center - Projectile.rotation.ToRotationVector2() * collisionCheckOffset, 1, 1))
+            if (!Collision.CanHitLine(player.Center, 0, 0, Projectile.Center - Projectile.rotation.ToRotationVector2() * collisionCheckOffset, 0, 0))
             {
                 ThrowState = 3;
                 Projectile.velocity = -Projectile.rotation.ToRotationVector2() * 12;
@@ -246,7 +253,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             else // pulling
             {
                 player.velocity += player.DirectionTo(Projectile.Center) * 8;
-                player.position += player.velocity.SafeNormalize(Vector2.Zero); // clip through platforms
+                player.FargoSouls().FallthroughTimer = 2; // clip through platforms
                 player.velocity = player.velocity.ClampLength(0f, 18f);
 
                 player.direction = player.DirectionTo(Projectile.Center).X.NonZeroSign();
@@ -336,7 +343,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     color = Color.White;
                 }
-                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, color * opacity, Projectile.rotation, new Vector2(0, line.Height() * 0.5f), new Vector2(lineLength, Projectile.scale * 1), SpriteEffects.None);
+                Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, color * opacity, Projectile.rotation, new Vector2(0, line.Height() * 0.5f), new Vector2(lineLength, Projectile.scale), SpriteEffects.None);
 
             }
             if (ThrowState > 0)

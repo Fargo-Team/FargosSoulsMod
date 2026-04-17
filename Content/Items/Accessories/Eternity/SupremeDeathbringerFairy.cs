@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -5,7 +6,6 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -55,9 +55,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
-            //player.GetDamage(DamageClass.Generic) += 0.1f;
-            player.AddEffect<AgitatingLensInstall>(Item);
-            //player.AddEffect<DebuffInstallKeyEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
+            //player.AddEffect<AgitatingLensInstall>(Item);
 
             //queen stinger
             player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
@@ -77,7 +76,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<LensDashBoost>(Item);
             player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps

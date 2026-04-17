@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -19,8 +20,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         }
 
         public override void SetDefaults()
@@ -35,8 +36,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.tileCollide = false;
             Projectile.alpha = 255;
             Projectile.netImportant = true;
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 10;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 30;
             Projectile.FargoSouls().CanSplit = false;
         }
 
@@ -112,11 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         minionSlotsUsed += Main.projectile[i].minionSlots;
                 }
 
-                float modifier = Main.player[Projectile.owner].maxMinions - minionSlotsUsed;
-                if (modifier < 0)
-                    modifier = 0;
-                if (modifier > 3)
-                    modifier = 3;
+                float modifier = Math.Clamp(Main.player[Projectile.owner].maxMinions - minionSlotsUsed, 0, 3);
 
                 //Main.NewText(modifier.ToString() + ", " + minionSlotsUsed.ToString());
 
@@ -124,13 +121,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.netUpdate = true;
 
+                    int body = ModContent.ProjectileType<DestroyerBody>();
+                    int tail = ModContent.ProjectileType<DestroyerTail>();
+
                     int current = Projectile.whoAmI;
                     for (int i = 0; i <= modifier * 3; i++)
-                        current = FargoSoulsUtil.NewSummonProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerBody>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
+                        current = FargoSoulsUtil.NewSummonProjectile(Projectile.InheritSource(Projectile)!, Projectile.Center, Projectile.velocity, body, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
                     int previous = current;
-                    current = FargoSoulsUtil.NewSummonProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerTail>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
-                    Main.projectile[previous].localAI[1] = Main.projectile[current].identity;
-                    Main.projectile[previous].netUpdate = true;
+                    current = FargoSoulsUtil.NewSummonProjectile(Projectile.InheritSource(Projectile)!, Projectile.Center, Projectile.velocity, tail, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
+                    if (previous.IsWithinBounds(Main.maxProjectiles) && current.IsWithinBounds(Main.maxProjectiles))
+                    {
+                        Main.projectile[previous].localAI[1] = Main.projectile[current].identity;
+                        Main.projectile[previous].netUpdate = true;
+                    }
                 }
             }
 
@@ -175,6 +178,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Main.gore[g].rotation = Projectile.rotation;
             }
             SoundEngine.PlaySound(SoundID.NPCDeath14, Projectile.Center);
+        }
+
+        public override bool? CanHitNPC(NPC target)
+        {
+            int index = target.whoAmI;
+            int body = ModContent.ProjectileType<DestroyerBody>();
+            int tail = ModContent.ProjectileType<DestroyerTail>();
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if (p.type != body && p.type != tail)
+                    continue;
+                if (p.ai[2] == Projectile.identity && p.localNPCImmunity[index] != 0)
+                {
+                    return false;
+                }
+            }
+
+            return base.CanHitNPC(target);
         }
     }
 }

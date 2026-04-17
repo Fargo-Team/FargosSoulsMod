@@ -1,4 +1,4 @@
-﻿AbomBoss_April.DisplayName: Босс Джавиз
+AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -319,6 +319,7 @@ BanishedBaron: {
 	}
 
 	Slurp: лизь
+	// FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {

@@ -1,154 +1,379 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain
 {
+    public class HarpySystem : ModSystem
+    {
+        public static List<Vector2> HarpyChests = new();
+        public override void PostWorldGen()
+        {
+            for (int i = 0; i < Main.chest.Length; i++)
+            {
+                Chest chest = Main.chest[i];
+                if(chest == null)
+                {
+                    continue;
+                }
+                Tile chestTile = Main.tile[chest.x, chest.y];
+                //have to check frame because all chests are the same tile ID, frameX 13 is skyware chest
+                if (chestTile.TileType == TileID.Containers && chestTile.TileFrameX == 13 * 36)
+                {
+                    HarpyChests.Add(new Vector2(chest.x, chest.y)*16);
+                }
+            }
+            base.PostWorldGen();
+        }
+        public override void SaveWorldData(TagCompound tag)
+        {
+            tag["HarpyChests"] = HarpyChests;
+        }public override void LoadWorldData(TagCompound tag)
+        {
+            if (tag.TryGet("HarpyChests", out List<Vector2> value))
+            {
+                HarpyChests = value;
+            }
+        }
+        public override void PostUpdateWorld()
+        {
+            //check around every player 
+            for (int p = 0; p < Main.maxPlayers; p++)
+            {
+                Player player = Main.player[p];
+                if (player.Alive())
+                {
+                    //for nearby harpy protected chests
+                    for (int c = 0; c < HarpyChests.Count; c++)
+                    {
+                        Vector2 chest = HarpyChests[c];
+                        bool shouldSpawn = true;
+                        if (chest.Distance(player.Center) > 2000) shouldSpawn = false;
+                        //if there arent any harpies nearby protecting it already
+                        else
+                            for (int n = 0; n < Main.maxNPCs; n++)
+                            {
+                                NPC npc = Main.npc[n];
+                                if (npc.Alive() && npc.type == NPCID.Harpy && npc.GetGlobalNPC<Harpy>().protectedChest == chest)
+                                {
+                                    shouldSpawn = false;
+                                    break;
+                                }
+                            }
+                        //spawn perched harpies
+                        if (shouldSpawn)
+                        {
+                            int count = Main.rand.Next(5, 10);
+                            List<Vector2> treeSpots = new();
+                            //find trees they can perch in
+                            for (int t = -40; t < 40; t++)
+                            {
+                                for (int z = -30; z < 0; z++)
+                                {
+                                    Point point = chest.ToTileCoordinates() + new Point(t, z);
+                                    Tile tile = Main.tile[point];
+                                    // is a tree top or is a tree tile with empty tiles above and below (meaning is probably a branch)
+                                    if (tile.TileType == TileID.Trees && (WorldGen.IsTileALeafyTreeTop(point.X, point.Y) /*|| (!Main.tile[point.X, point.Y+1].HasTile && !Main.tile[point.X, point.Y - 1].HasTile)*/))
+                                    {
+                                        treeSpots.Add(point.ToWorldCoordinates());
+                                    }
+                                }
+                            }
+                            for (int i = 0; i < count; i++)
+                            {
+                                Vector2 pos = chest + new Vector2(Main.rand.NextFloat(-400, 400), -100);
+                                bool tree = false;
+                                if (Main.rand.NextBool() && treeSpots.Count > 0)
+                                {
+                                    tree = true;
+                                    int spot = Main.rand.Next(0, treeSpots.Count);
+                                    pos = treeSpots[spot] + new Vector2(0,-40);
+                                    treeSpots.Remove(treeSpots[spot]);
+                                }
+                                else
+                                {
+                                    int attempts = 15;
+                                    //try to find ground
+                                    while (!Collision.SolidCollision(pos, 1, 1, true) && attempts > 0)
+                                    {
+                                        attempts--;
+                                        pos.Y += 10;
+                                    }
+                                    //dont spawn if failed
+                                    if (attempts == 0)
+                                    {
+                                        continue;
+                                    }
+                                }
+
+                                pos = pos.ToTileCoordinates().ToWorldCoordinates();
+                                pos.Y -= 10;
+                                //pos.X += 8;
+                                NPC h = NPC.NewNPCDirect(NPC.GetSource_NaturalSpawn(), pos, NPCID.Harpy);
+                                Harpy harpy = h.GetGlobalNPC<Harpy>();
+                                harpy.perched = true;
+                                harpy.protectedChest = chest;
+                                harpy.treePerch = tree;
+                            }
+                        }
+                    }
+                }
+            }
+            base.PostUpdateWorld();
+        }
+    }  
     public class Harpy : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Harpy);
 
-        public int SwoopTimer;
-        readonly int swoopStart = 60 * 4;
+        public int FlapTimer;
+        int TimeToNextFlap = 60;
+        public int shootTimer;
+        public bool perched = false;
+        public bool treePerch = false;
+        public Vector2 protectedChest = Vector2.Zero;
+        //relogics dumb ass sets rotation in findframe which i cant do anything about so i have to make my own
+        public float rotation;
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
-            binaryWriter.Write(SwoopTimer);
+            binaryWriter.Write(FlapTimer);
+            binaryWriter.Write(shootTimer);
+            binaryWriter.Write(perched);
+            binaryWriter.Write(treePerch);
+            binaryWriter.WriteVector2(protectedChest);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
-            SwoopTimer = binaryReader.ReadInt32();
+            FlapTimer = binaryReader.ReadInt32();
+            shootTimer = binaryReader.ReadInt32();
+            perched = binaryReader.ReadBoolean();
+            treePerch = binaryReader.ReadBoolean();
+            protectedChest = binaryReader.ReadVector2();
         }
-
-        public override bool SafePreAI(NPC npc)
+        public override void DrawBehind(NPC npc, int index)
         {
-
-            if (SwoopTimer == 0)
+            Main.instance.DrawCacheNPCsMoonMoon.Add(index);
+        }
+        public override void OnKill(NPC npc)
+        {
+            //stop protecting this chest if youve killed all but one harpies protecting it
+            if (protectedChest != Vector2.Zero)
             {
-                SwoopTimer = Main.rand.Next(1, 60 * 3);
-                npc.netUpdate = true;
-            }
-            bool lineOfSight = npc.HasPlayerTarget && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0) && npc.Distance(Main.player[npc.target].Center) < 450;
-            if (!lineOfSight && SwoopTimer > swoopStart - 30 && (SwoopTimer < swoopStart || !npc.HasPlayerTarget))
-            {
-                SwoopTimer = swoopStart - 30 - Main.rand.Next(30, 120);
-            }
                 
-
-            if (SwoopTimer >= swoopStart)
+                int numharps = 0;
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC n = Main.npc[i];
+                    if (n.Alive() && n.type == npc.type && n.TryGetGlobalNPC(out Harpy harpy))
+                    {
+                        if (harpy.protectedChest == protectedChest)
+                        {
+                            numharps++;
+                            if (numharps > 1)
+                                break;
+                        }
+                    }
+                }
+                if (numharps <= 1)
+                {
+                    HarpySystem.HarpyChests.Remove(protectedChest);
+                }
+            }
+        }
+        public override bool CheckActive(NPC npc)
+        {
+            //dont despawn if perched and a player is close by
+            //(trying to prevent them from despawning before the player gets close to the protected chest)
+            if (perched && Player.FindClosest(npc.Center, 1, 1) is byte plr && plr >= 0 && Main.player[plr].Distance(npc.Center) < 2500)
             {
-                npc.knockBackResist = 0f;
-                Player player = Main.player[npc.target];
-                float startupEnd = swoopStart + 60;
-                float telegraphEnd = startupEnd + 15;
-                float swoopEnd = telegraphEnd + 80;
-                float endlagEnd = swoopEnd + 40;
-
-                float xOffset = 300;
-                float yOffset = -200;
-
-                if (SwoopTimer <= startupEnd) // startup movement
-                {
-                    Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
-                    float maxSpeed = 10f;
-                    float accel = 0.2f;
-                    float decel = 0.4f;
-                    float resistance = npc.velocity.Length() * accel / maxSpeed;
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, accel - resistance, decel + resistance);
-                    if (SwoopTimer < startupEnd)
-                    {
-                        SwoopTimer++;
-                    }
-                    else // minimum time succeeded, look for condition
-                    {
-                        if (MathF.Abs(npc.Center.Y - desiredPos.Y) < 50)
-                        {
-                            SwoopTimer = (int)startupEnd + 1;
-                            npc.netUpdate = true;
-                        }
-                    }
-                    npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                }
-                if (SwoopTimer > startupEnd && SwoopTimer <= telegraphEnd) // telegraph, slowdown
-                {
-                    if (SwoopTimer == startupEnd + 1)
-                    {
-                        FargoSoulsUtil.DustRing(npc.Center, 32, DustID.BlueFlare, 10f);
-                    }
-                    npc.velocity *= 0.85f;
-                    npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                    SwoopTimer++;
-                }
-                if (SwoopTimer > telegraphEnd && SwoopTimer <= swoopEnd) // swoop
-                {
-                    if (SwoopTimer == telegraphEnd + 1)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f, PitchVariance = 0.2f }, npc.Center);
-                    }
-                    if (SwoopTimer % 20 == 0)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item32 with { Volume = 5 }, npc.Center);
-                    }
-                    Vector2 dir = Vector2.UnitX * npc.direction;
-                    dir.Normalize();
-                    float angleDown = MathHelper.PiOver4 * 1.2f;
-                    float progress = LumUtils.InverseLerp(telegraphEnd, swoopEnd, SwoopTimer);
-                    // if facing left, rotate clockwise. otherwise, anti-clockwise
-                    angleDown *= npc.direction;
-                    dir = dir.RotatedBy(angleDown - 2 * angleDown * progress);
-                    dir *= 11f;
-                    npc.velocity = Vector2.Lerp(npc.velocity, dir, 0.08f);
-
-                    // feathers
-                    float diff = swoopEnd - telegraphEnd;
-                    int feather1 = (int)(telegraphEnd + diff / 3);
-                    int feather2 = (int)(telegraphEnd + diff * 2 / 3);
-                    if (SwoopTimer == feather1 || SwoopTimer == feather2)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(player.Center) * 4f, ProjectileID.HarpyFeather, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f);
-                        }
-                    }
-
-                    SwoopTimer++;
-                }
-                if (SwoopTimer > swoopEnd && SwoopTimer <= endlagEnd)
-                {
-                    npc.velocity *= 0.96f;
-                    Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * xOffset + Vector2.UnitY * yOffset;
-                    float maxSpeed = 8f;
-                    float accel = 0.25f;
-                    float decel = 0.5f;
-                    float resistance = npc.velocity.Length() * accel / maxSpeed;
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, accel - resistance, decel + resistance);
-                    SwoopTimer++;
-                }
-                if (SwoopTimer > endlagEnd)
-                {
-                    SwoopTimer = -60 * 4;
-                    npc.netUpdate = true;
-                }
                 return false;
+            }
+            return base.CheckActive(npc);
+        }
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Asset<Texture2D> t = TextureAssets.Npc[npc.type];
+            
+            if (perched)
+            {
+                t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched").Asset;
+                npc.frame.Y = 0;
+                npc.spriteDirection = npc.direction;
             }
             else
             {
-                SwoopTimer++;
-                npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
-            }
+                bool shooting = shootTimer > 240 && shootTimer != 283;
+                int timeLingerOnDown = shooting ? 15 : 0;
+                if (FlapTimer > TimeToNextFlap - 10)
+                {
 
-            return base.SafePreAI(npc);
+                    npc.frame.Y = (int)(MathHelper.Lerp(0, 5, (TimeToNextFlap - FlapTimer) / 10f)) * npc.frame.Height;
+                }
+                else if (FlapTimer > TimeToNextFlap - 15 && !shooting)
+                {
+                    npc.frame.Y = 5 * npc.frame.Height;
+
+                }
+                else if (!shooting)
+                {
+                    npc.frame.Y = 0 * npc.frame.Height;
+
+                }
+                else if (FlapTimer > TimeToNextFlap - 10 - 10)
+                {
+                    npc.frame.Y = 4 * npc.frame.Height;
+                }
+                else if (FlapTimer > TimeToNextFlap - 10 - 10 - 5)
+                {
+                    npc.frame.Y = 5 * npc.frame.Height;
+                }
+                else
+                {
+                    npc.frame.Y = 0 * npc.frame.Height;
+                }
+                if (FlapTimer < TimeToNextFlap - 20 && shootTimer > 140)
+                {
+                    //npc.frame.Y = 4 * npc.frame.Height;
+                }
+                if (npc.HasValidTarget)
+                {
+                    Player target = Main.player[npc.target];
+                    int dir = target.Center.X > npc.Center.X ? -1 : 1;
+                    npc.spriteDirection = -dir;
+                }
+            }
+            //funnyrot is some bullshit to make them sway with tree tops they perch in
+            float funnyRot = 0;
+            Rectangle source = new Rectangle(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
+            Vector2 origin = source.Size() / 2 + new Vector2(8 * npc.spriteDirection, -8);
+            if (treePerch && perched)
+            {
+                funnyRot = Main.instance.TilesRenderer.GetWindCycle((int)npc.Center.X / 16, (int)npc.Center.Y / 16 + 3, Main.instance.TilesRenderer._treeWindCounter);
+                funnyRot = funnyRot / 5;
+                origin = source.Size() / 2 + new Vector2(4*npc.spriteDirection, 32);
+            }
+            spriteBatch.Draw(t.Value, npc.Center - Main.screenPosition + new Vector2(0, treePerch ? 28 : 0), source, drawColor, rotation +funnyRot, origin, npc.scale, npc.spriteDirection == 1 ?  SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+            return false;
+        }
+        public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)
+        {
+            perched = false;
+            treePerch = false;
+        }
+        
+        public override bool SafePreAI(NPC npc)
+        {
+            int shootCooldown = 240;
+            npc.TargetClosest();
+            if (!npc.HasValidTarget)
+            {
+                return false;
+            }
+            npc.hide = treePerch && perched;
+            Player target = Main.player[npc.target];
+            if (perched)
+            {
+                if (target.Distance(npc.Center) < 300)
+                {
+                    perched = false;
+                    
+                    shootTimer = shootCooldown;
+                    npc.netUpdate = true;
+                    if (treePerch)
+                    {
+                        Point tree = new((int)npc.Center.X / 16, (int)npc.Center.Y / 16 + 4);
+                        MethodInfo info = typeof(WorldGen).GetMethod("ShakeTree", LumUtils.UniversalBindingFlags);
+                        info.Invoke(null, [tree.X, tree.Y]);
+                        SoundEngine.PlaySound(SoundID.Grass with { Volume = 0.8f}, npc.Center);
+                    }
+                    treePerch = false;
+                }
+                if (treePerch)
+                    npc.GravityMultiplier *= 0;
+                return false;
+            }
+            
+            float targetRot = npc.velocity.X * 0.1f;
+            npc.aiStyle = -1;
+            npc.GravityMultiplier *= 0.5f;
+            npc.GravityIgnoresSpace = true;
+            int dir = target.Center.X > npc.Center.X ? -1 : 1;
+            Vector2 targetPos = target.Center + new Vector2(400 * dir, -160);
+            float ydist = MathF.Abs((npc.Center.Y - targetPos.Y));
+            if (FlapTimer == 0)
+            {
+                if (shootTimer > shootCooldown)
+                {
+                    if (FargoSoulsUtil.HostCheck)
+                        Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center)*6, ProjectileID.HarpyFeather, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
+                    npc.velocity.X += dir * 2;
+                    shootTimer -= 1;
+                }
+                else
+                {
+                    float velAmount = Math.Min(2, npc.Distance(targetPos) / 100);
+
+                    npc.velocity.X += (npc.DirectionTo(targetPos) * velAmount).X;
+                }
+
+                    npc.velocity.Y = -2.4f;
+                TimeToNextFlap = 30;
+                if (npc.Center.Y > targetPos.Y && ydist > 100)
+                {
+                    TimeToNextFlap = 15;
+                    if (ydist > 250) npc.velocity.Y -= 1;
+                }
+                if (npc.Center.Y < targetPos.Y && ydist > 100)
+                {
+                    TimeToNextFlap = 45;
+                }
+
+                FlapTimer = TimeToNextFlap;
+               
+                SoundEngine.PlaySound(SoundID.Item32, npc.Center);
+                if (shootTimer == 0)
+                {
+                    npc.netUpdate = true;
+                    shootTimer = shootCooldown + 3;
+                }
+            }
+            
+            if (shootTimer > shootCooldown-25)
+            {
+                targetRot = MathHelper.ToRadians(dir == 1 ? 180 - 45 : 45) - MathHelper.PiOver2;
+            }else if (shootTimer < shootCooldown)
+            {
+                
+            }
+            
+            float rotChange = rotation.ToRotationVector2().AngleBetween(targetRot.ToRotationVector2()) / 10;
+            rotation = rotation.AngleTowards(targetRot, rotChange);
+            if (FlapTimer > 0) FlapTimer--;
+            if (shootTimer > 0 && shootTimer <= shootCooldown) shootTimer--;
+            npc.velocity.X *= 0.99f;
+            npc.spriteDirection = dir;
+            npc.direction = dir;
+            return false;
         }
         public override bool? CanFallThroughPlatforms(NPC npc)
         {
-            if (SwoopTimer >= swoopStart)
-                return true;
+            return !perched;
             return base.CanFallThroughPlatforms(npc);
         }
 

@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             // fire
             if (FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40, ai2: 1);
             }
 
             // sparks

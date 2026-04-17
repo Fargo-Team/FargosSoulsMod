@@ -53,6 +53,7 @@ namespace FargowiltasSouls.Core.Globals
         public static int skeleBoss = -1;
         public static int deerBoss = -1;
         public static int wallBoss = -1;
+        public static int baronBoss = -1;
         public static int retiBoss = -1;
         public static int spazBoss = -1;
         public static int destroyBoss = -1;

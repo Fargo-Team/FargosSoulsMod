@@ -1876,14 +1876,18 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (projectile.velocity.X != oldVelocity.X)
                         {
                             projectile.velocity.X = oldVelocity.X * -1.2f;
+                            
                         }
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = oldVelocity.Y * -1.2f;
                         }
+                        
                         BounceTimer = 25;
                         return false;
                     }
+                    
+                  
                 }
             }
             return base.OnTileCollide(projectile, oldVelocity);

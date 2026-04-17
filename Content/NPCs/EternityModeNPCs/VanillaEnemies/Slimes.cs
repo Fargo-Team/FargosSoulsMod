@@ -69,11 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
             if (npc.type == NPCID.BlueSlime)
             {
-                if (Main.rand.NextBool(500))
-                {
-                    npc.Transform(NPCID.GoldenSlime);
-                }
-                else if (Main.slimeRain)
+                if (Main.slimeRain)
                 {
                     if (Main.rand.NextBool(8))
                     {

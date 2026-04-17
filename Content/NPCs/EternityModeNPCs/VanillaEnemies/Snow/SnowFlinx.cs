@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 }
                 State = 1;
 
-                if (Math.Abs(npc.velocity.X) < 15)
+                if (Math.Abs(npc.velocity.X) < 8)
                     npc.velocity.X = npc.direction * (float) Math.Pow(1.1, (AttackTimer - 300));
                 else if (AttackTimer % 2 == 0)
                 {
@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51, npc.Center);
                     FargoSoulsUtil.ScreenshakeRumble(2f);
-                    npc.velocity = 10 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
+                    npc.velocity = 6 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
                     npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;
                     State = 0;
                     AttackTimer = 0;

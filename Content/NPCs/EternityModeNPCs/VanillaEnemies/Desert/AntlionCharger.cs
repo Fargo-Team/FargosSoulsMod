@@ -63,6 +63,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     DigTimer = 0;
                     npc.noTileCollide = false;
                     npc.noGravity = false;
+                    npc.rotation = 0;
                 }
             }
             else
@@ -70,6 +71,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 DigTimer = 0;
                 npc.noTileCollide = false;
                 npc.noGravity = false;
+                npc.rotation = 0;
             }
                 
             return base.SafePreAI(npc);

@@ -27,6 +27,9 @@ namespace FargowiltasSouls.Core.Systems
             if (player.whoAmI != Main.myPlayer)
                 return;
 
+            if (Fargowiltas.Fargowiltas.SwarmActive)
+                return;
+
             // Furthest down = highest priority
             // Vanilla dashes are processed before this method
             // Other mods depends on their ordering

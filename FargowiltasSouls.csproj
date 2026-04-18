@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.0.0">
   <Import Project="..\tModLoader.targets" />
   <PropertyGroup>
     <AssemblyName>FargowiltasSouls</AssemblyName>

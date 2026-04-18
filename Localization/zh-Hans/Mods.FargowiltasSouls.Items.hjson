@@ -4250,3 +4250,8 @@ TungstenSkewer: {
 		<right> to cancel
 		''' */
 }
+
+LivingWoodPlanksPlatform: {
+	// DisplayName: Living Wood Plank Platform
+	// Tooltip: ""
+}

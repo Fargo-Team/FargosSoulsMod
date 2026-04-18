@@ -1,13 +1,13 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Challengers
+namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class Soulpiercer : SoulsItem
     {

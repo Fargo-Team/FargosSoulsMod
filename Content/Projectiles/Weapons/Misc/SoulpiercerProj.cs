@@ -14,7 +14,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 {
     public class SoulpiercerProj : ModProjectile
     {

@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public static List<int> Potions => [ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion];
         public static List<int> Gems => [ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond];
-        public static List<int> CoolItems => [ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
+        public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
         public static List<int> Summons => [ModContent.ItemType<ForbiddenScarab>()];
         public static List<int> HealingPotions = [ItemID.LesserHealingPotion];
         public static List<int> Items => [.. Potions, .. Gems, .. CoolItems, .. Summons, .. HealingPotions];

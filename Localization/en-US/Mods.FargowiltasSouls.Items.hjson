@@ -4120,3 +4120,8 @@ LivingWoodPlanksPlatform: {
 	DisplayName: Living Wood Planks Platform
 	Tooltip: ""
 }
+
+Squirrelisa: {
+	DisplayName: Squirrelisa
+	Tooltip: "'Chara Z. Dra'"
+}

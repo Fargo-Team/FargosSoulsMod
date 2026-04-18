@@ -1,8 +1,10 @@
-﻿using Terraria.ID;
-using Terraria.ObjectData;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
-using FargowiltasSouls.Assets.Textures;
+using Terraria.ObjectData;
 
 namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 {
@@ -23,6 +25,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 
             DustType = DustID.Sand;
             TileID.Sets.DisableSmartCursor[Type] = true;
+            AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
         }
     }
 }

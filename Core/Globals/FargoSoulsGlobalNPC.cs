@@ -1051,7 +1051,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             static IItemDropRule BossDrop(int item)
             {
-                return new DropBasedOnEMode(ItemDropRule.Common(item, 3), ItemDropRule.Common(item, 10), ItemDropRule.Common(item, 1));
+                return new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
             }
 
             switch (npc.type)
@@ -1089,7 +1089,7 @@ namespace FargowiltasSouls.Core.Globals
 
                case NPCID.SkeletronHead:
                     int item = ModContent.ItemType<BoneZone>();
-                    var drop = new DropBasedOnEMode(ItemDropRule.Common(item, 3), ItemDropRule.Common(item, 10), ItemDropRule.Common(item, 1));
+                    var drop = new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
                     drop.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BrittleBone>(), 1, 200, 200));
                     npcLoot.Add(drop);
                     break;

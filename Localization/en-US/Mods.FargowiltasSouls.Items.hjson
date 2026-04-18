@@ -4120,3 +4120,13 @@ LivingWoodPlanksPlatform: {
 	DisplayName: Living Wood Planks Platform
 	Tooltip: ""
 }
+
+Soulpiercer: {
+	DisplayName: Soulpiercer
+	Tooltip: ""
+}
+
+Squirrelisa: {
+	DisplayName: Furalisa
+	Tooltip: "'Chara Z. Dra'"
+}

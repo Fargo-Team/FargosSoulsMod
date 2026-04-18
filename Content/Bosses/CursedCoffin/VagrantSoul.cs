@@ -13,6 +13,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -176,6 +177,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
             return false;
+        }
+        // Never runs since the guy never dies. Only exists for drop display.
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            foreach (var item in CursedUrnTile.Items)
+            {
+                npcLoot.Add(ItemDropRule.Common(item));
+            }
         }
         #region AI
         public override void OnSpawn(IEntitySource source)

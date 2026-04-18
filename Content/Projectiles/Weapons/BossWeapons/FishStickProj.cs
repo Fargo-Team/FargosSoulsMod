@@ -13,10 +13,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
     public class FishStickProj : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.FishStick.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fish Stick");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -111,12 +110,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             float rotationModifier = Projectile.spriteDirection > 0 ? MathHelper.PiOver2 : MathHelper.Pi;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 2)
             {
-                Color color27 = Color.White * Projectile.Opacity * 0.75f;
+                Color color27 = lightColor * Projectile.Opacity * 0.75f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i] + rotationModifier;

@@ -1,3 +1,4 @@
+using Fargowiltas.Content.Items.Summons.Abom;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
@@ -5,6 +6,7 @@ using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -123,15 +125,18 @@ namespace FargowiltasSouls.Content.Tiles
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
             int potion = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion]);
+            int scarab = ModContent.ItemType<ForbiddenScarab>();
             int gem = Main.rand.NextFromCollection([ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond]);
             int coolItem = Main.rand.NextFromCollection([ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()]);
 
-            return [
-                new Item(potion, Main.rand.Next(5, 9)),
+            List<Item> items = [new Item(potion, Main.rand.Next(5, 9)),
                 new Item(ItemID.LesserHealingPotion, Main.rand.Next(5, 9)),
                 new Item(gem, Main.rand.Next(5, 9)),
                 new Item(coolItem)
                 ];
+            if (Main.rand.NextBool())
+                items.Add(new Item(scarab, 1));
+            return items;
         }
     }
 }

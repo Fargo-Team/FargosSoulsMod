@@ -3,6 +3,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.Armor;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -121,28 +122,17 @@ namespace FargowiltasSouls.Content.Tiles
             g = 0f;
             b = 0.3f;
         }
-        public static List<int> Potions => [ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion];
-        public static List<int> Gems => [ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond];
-        public static List<int> CoolItems => [ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
-        public static List<int> Summons => [ModContent.ItemType<ForbiddenScarab>()];
-        public static List<int> HealingPotions = [ItemID.LesserHealingPotion];
-        public static List<int> Items => [.. Potions, .. Gems, .. CoolItems, .. Summons, .. HealingPotions];
+
+        public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
+        public static List<int> Items => [.. CoolItems, ItemID.OasisCrate, ModContent.ItemType<ForbiddenScarab>()];
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
-            int potion = Main.rand.NextFromCollection(Potions);
-            int healingPotion = Main.rand.NextFromCollection(HealingPotions);
-            int summonDrop = Main.rand.NextFromCollection(Summons);
-            int gem = Main.rand.NextFromCollection(Gems);
             int coolItem = Main.rand.NextFromCollection(CoolItems);
 
-            List<Item> items = [new Item(potion, Main.rand.Next(5, 9)),
-                new Item(healingPotion, Main.rand.Next(5, 9)),
-                new Item(gem, Main.rand.Next(5, 9)),
-                new Item(coolItem)
-                ];
+            List<Item> items = [new Item(coolItem), new Item(ItemID.OasisCrate)];
             if (Main.rand.NextBool())
-                items.Add(new Item(summonDrop, 1));
+                items.Add(new Item(ModContent.ItemType<ForbiddenScarab>(), 1));
             return items;
         }
     }

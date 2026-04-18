@@ -115,6 +115,8 @@ namespace FargowiltasSouls.Core.Globals
 
         public float defKnockBackResist;
 
+        public float BounceCDNPC = 0;
+
         //        public static bool Revengeance => CalamityMod.World.CalamityWorld.revenge;
 
         static HashSet<int> RareNPCs = [];
@@ -248,6 +250,11 @@ namespace FargowiltasSouls.Core.Globals
                     npc.position = npc.oldPosition;
                     retval = false;
                 }
+            }
+
+            if (BounceCDNPC > 0)
+            {
+                BounceCDNPC--;
             }
             return retval;
         }

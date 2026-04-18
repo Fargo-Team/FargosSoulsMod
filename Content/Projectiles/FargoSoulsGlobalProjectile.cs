@@ -63,6 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public int TikiTagged;
         public int TikiTimer;
         public int BounceTimer;
+        public Vector2 BounceVelocityMult;
         public int spookyCD;
         //        public bool SuperBee;
         public bool ChilledProj;
@@ -620,6 +621,17 @@ namespace FargowiltasSouls.Content.Projectiles
             Player player = Main.player[projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             counter++;
+
+            if (BounceVelocityMult.X != 0)
+            {
+                projectile.velocity.X *= BounceVelocityMult.X;
+                BounceVelocityMult.X = 0;
+            }
+            if (BounceVelocityMult.Y != 0)
+            {
+                projectile.velocity.Y *= BounceVelocityMult.Y;
+                BounceVelocityMult.Y = 0;
+            }
 
             if (IsAHeldProj)
             {
@@ -1856,30 +1868,6 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
-                        }
-                        BounceTimer = 25;
-                        return false;
-                    }
-
-                    if (tile != null 
-                        && tile.HasTile 
-                        && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>()
-                        && BounceTimer == 0 
-                        )
-                    {
-                        SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, projectile.position);
-                        Animation.NewTemporaryAnimation(BigBounshroomTile.turningOnAnimationType, tile.TileType, BigBounshroomTile.TileModuloX(x, y), BigBounshroomTile.TileModuloY(x, y));
-                        for (int t = 0; t < 4; t++)
-                        {
-                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
-                        }
-                        if (projectile.velocity.X != oldVelocity.X)
-                        {
-                            projectile.velocity.X = oldVelocity.X * -1.2f;
-                        }
-                        if (projectile.velocity.Y != oldVelocity.Y)
-                        {
-                            projectile.velocity.Y = oldVelocity.Y * -1.2f;
                         }
                         BounceTimer = 25;
                         return false;

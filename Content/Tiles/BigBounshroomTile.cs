@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -289,8 +291,6 @@ namespace FargowiltasSouls.Content.Tiles
         
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (entity is Projectile _)
-                return false;
             Tile tile = Main.tile[i, j];
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
@@ -322,9 +322,10 @@ namespace FargowiltasSouls.Content.Tiles
                     return false;
                 if (side && !top && Bouncetimer == 0)
                 {
-                    entity.velocity.X *= -mult;
-                    if (Math.Abs(entity.velocity.X) < 3)
-                        entity.velocity.X *= 0;
+                    if (entity is Projectile p)
+                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.X = -mult;
+                    else
+                        entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     Bouncetimer += 10;
@@ -353,9 +354,10 @@ namespace FargowiltasSouls.Content.Tiles
                             mult = 1.2f;
 
                     }
-                    entity.velocity.Y *= -mult;
-                    if (Math.Abs(entity.velocity.Y) < 3)
-                        entity.velocity.Y *= 0;
+                    if (entity is Projectile p)
+                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.Y = -mult;
+                    else
+                        entity.velocity.Y *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     Bouncetimer += 10;

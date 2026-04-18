@@ -62,7 +62,8 @@ namespace FargowiltasSouls.Content.Projectiles
         public float TungstenScale = 1;
         public int TikiTagged;
         public int TikiTimer;
-        public int BounceCDProj;
+
+        public int MushroomBounceCD;
 
         public Vector2 BounceVelocityMult;
         public int spookyCD;
@@ -1771,11 +1772,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                 }
             }
-
-            if (BounceCDProj > 0)
-            {
-                BounceCDProj = 0;
-            }
         }
 
         //        public override void UseGrapple(Player player, ref int type)
@@ -1831,9 +1827,11 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             Point p = (projectile.Center + oldVelocity).ToTileCoordinates();
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
-            {
                 return base.OnTileCollide(projectile, oldVelocity);
-            }
+
+            if (MushroomBounceCD > 0)
+                return base.OnTileCollide(projectile, oldVelocity);
+
             Rectangle futureHitbox = projectile.Hitbox;
             futureHitbox.Offset(oldVelocity.ToPoint());
             futureHitbox.Inflate(1, 1); // rare edge cases without this
@@ -1852,7 +1850,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     Tile tile = Main.tile[x, y];
 
-                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>() && BounceCDProj == 0)
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
                     {
                         // bouncy
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
@@ -1870,7 +1868,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
                         }
-                        BounceCDProj = 20;
+                        MushroomBounceCD = 20;
                         return false;
                     }
                 }

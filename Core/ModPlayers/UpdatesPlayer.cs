@@ -156,11 +156,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
-
-            if (BounceCDPlayer > 0)
-            {
-                BounceCDPlayer--;
-            }
         }
 
         public override void PostUpdate()
@@ -643,6 +638,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (RainDRTimer > 0)
                 RainDRTimer--;
+
+            if (MushroomBounceCD > 0)
+                MushroomBounceCD--;
 
             if (!Player.HasEffect<WretchedPouchEffect>())
                 Player.SetCooldown<WretchedPouchEffect>(0);

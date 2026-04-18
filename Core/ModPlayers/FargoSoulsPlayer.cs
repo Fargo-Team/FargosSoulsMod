@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool FreeEaterSummon = true;
 
-        public float BounceCDPlayer = 0;
+        public int MushroomBounceCD;
 
         public bool RustRifleReloading = false;
         public float RustRifleReloadZonePos = 0;

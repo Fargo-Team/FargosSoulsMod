@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public float defKnockBackResist;
 
-        public float BounceCDNPC = 0;
+        public int MushroomBounceCD;
 
         //        public static bool Revengeance => CalamityMod.World.CalamityWorld.revenge;
 
@@ -252,10 +252,8 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
 
-            if (BounceCDNPC > 0)
-            {
-                BounceCDNPC--;
-            }
+            if (MushroomBounceCD > 0)
+                MushroomBounceCD--;
             return retval;
         }
 

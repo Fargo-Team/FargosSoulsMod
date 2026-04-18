@@ -281,9 +281,31 @@ namespace FargowiltasSouls.Content.Tiles
             }
             return false;
         }
-        
+        public static int GetCD(Entity entity)
+        {
+            if (entity is Projectile p)
+                return p.FargoSouls().MushroomBounceCD;
+            else if (entity is NPC npc)
+                return npc.FargoSouls().MushroomBounceCD;
+            else if (entity is Player player)
+                return player.FargoSouls().MushroomBounceCD;
+
+            return 0;
+        }
+        public static void SetCD(Entity entity, int cd)
+        {
+            if (entity is Projectile p)
+                p.FargoSouls().MushroomBounceCD = cd;
+            else if (entity is NPC npc)
+                npc.FargoSouls().MushroomBounceCD = cd;
+            else if (entity is Player player)
+                player.FargoSouls().MushroomBounceCD = cd;
+        }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
+            if (GetCD(entity) > 0)
+                return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
+
             Tile tile = Main.tile[i, j];
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
@@ -315,15 +337,13 @@ namespace FargowiltasSouls.Content.Tiles
                     return false;
                 if (side && !top)
                 {
-                    if (entity is Projectile p && p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceCDProj == 0)
-                    {
+                    if (entity is Projectile p)
                         p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.X = -mult;
-                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceCDProj = 15;
-                    }
                     else
                         entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
+                    SetCD(entity, 20);
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -348,15 +368,13 @@ namespace FargowiltasSouls.Content.Tiles
                         if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
                             mult = 1.2f;
                     }
-                    if (entity is Projectile p && p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceCDProj == 0)
-                    { 
+                    if (entity is Projectile p)
                         p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.Y = -mult;
-                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceCDProj = 15;
-                    }
-                else
+                    else
                         entity.velocity.Y *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
+                    SetCD(entity, 20);
 
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {

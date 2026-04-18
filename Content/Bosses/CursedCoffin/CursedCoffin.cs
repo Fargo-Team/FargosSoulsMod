@@ -6,8 +6,7 @@ using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
-using FargowiltasSouls.Content.Items.Placables.Trophies;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Core.Systems;
@@ -343,7 +342,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             // when registering loot for an npc, the bestiary checks for the order of loot registered.
             // For parity with vanilla, the order is as follows: Trophy, Classic Loot, Expert Loot, Master loot.
 
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CursedCoffinTrophy>(), 10));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CursedCoffinRelic>(), 10));
 
             LeadingConditionRule rule = new(new Conditions.NotExpert());
 

@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
@@ -28,9 +28,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Terra");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "泰拉英灵");
-
             NPCID.Sets.TrailCacheLength[NPC.type] = 5;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.MPAllowedEnemies[Type] = true;

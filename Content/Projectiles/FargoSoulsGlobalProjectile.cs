@@ -1375,6 +1375,47 @@ namespace FargowiltasSouls.Content.Projectiles
                 if (!Collision.SolidCollision(nextPos, projectile.width, projectile.height))
                     projectile.position = nextPos;
             }
+
+            Point pos = (projectile.Center + projectile.oldVelocity).ToTileCoordinates();
+            Tile tile = Main.tile[pos.X, pos.Y];
+            
+            if (tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>())
+            {
+                var FrameY = tile.TileFrameY;
+                var DividedY = FrameY / 54;
+                switch (DividedY)
+                {
+                    case 0 when 
+                    ((BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 0 
+                    || BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 1 
+                    || BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 2) 
+                    && BigBounshroomTile.TileModuloY(tile.TileFrameX, tile.TileFrameY) == 0):
+                        SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, projectile.position);
+                        Animation.NewTemporaryAnimation(BigBounshroomTile.turningOnAnimationType, tile.TileType, BigBounshroomTile.TileModuloX(pos.X, pos.Y), BigBounshroomTile.TileModuloY(pos.X, pos.Y));
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                        projectile.velocity.Y = -projectile.oldVelocity.Y;
+                        break;
+
+                    case 4 when
+                    ((BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 0
+                    || BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 1
+                    || BigBounshroomTile.TileModuloX(tile.TileFrameX, tile.TileFrameY) / 18 % 3 == 2)
+                    && BigBounshroomTile.TileModuloY(tile.TileFrameX, tile.TileFrameY) == 252):
+                        SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, projectile.position);
+                        Animation.NewTemporaryAnimation(BigBounshroomTile.turningOnAnimationType, tile.TileType, BigBounshroomTile.TileModuloX(pos.X, pos.Y), BigBounshroomTile.TileModuloY(pos.X, pos.Y));
+                        for (int t = 0; t < 4; t++)
+                        {
+                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                        }
+                        projectile.velocity.Y = -projectile.oldVelocity.Y;
+                        break;
+
+                }
+
+            }
         }
 
         public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
@@ -1861,7 +1902,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         return false;
                     }
 
-                    if (tile != null 
+                    /*if (tile != null 
                         && tile.HasTile 
                         && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>()
                         && BounceTimer == 0 
@@ -1886,6 +1927,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         BounceTimer = 25;
                         return false;
                     }
+                    */
                     
                   
                 }

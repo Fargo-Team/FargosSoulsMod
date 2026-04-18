@@ -121,21 +121,28 @@ namespace FargowiltasSouls.Content.Tiles
             g = 0f;
             b = 0.3f;
         }
+        public static List<int> Potions => [ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion];
+        public static List<int> Gems => [ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond];
+        public static List<int> CoolItems => [ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
+        public static List<int> Summons => [ModContent.ItemType<ForbiddenScarab>()];
+        public static List<int> HealingPotions = [ItemID.LesserHealingPotion];
+        public static List<int> Items => [.. Potions, .. Gems, .. CoolItems, .. Summons, .. HealingPotions];
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
-            int potion = Main.rand.NextFromCollection([ItemID.RegenerationPotion, ItemID.SwiftnessPotion, ItemID.IronskinPotion, ItemID.MiningPotion, ItemID.ShinePotion, ItemID.NightOwlPotion]);
-            int scarab = ModContent.ItemType<ForbiddenScarab>();
-            int gem = Main.rand.NextFromCollection([ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Amber, ItemID.Diamond]);
-            int coolItem = Main.rand.NextFromCollection([ItemID.ThunderSpear, ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()]);
+            int potion = Main.rand.NextFromCollection(Potions);
+            int healingPotion = Main.rand.NextFromCollection(HealingPotions);
+            int summonDrop = Main.rand.NextFromCollection(Summons);
+            int gem = Main.rand.NextFromCollection(Gems);
+            int coolItem = Main.rand.NextFromCollection(CoolItems);
 
             List<Item> items = [new Item(potion, Main.rand.Next(5, 9)),
-                new Item(ItemID.LesserHealingPotion, Main.rand.Next(5, 9)),
+                new Item(healingPotion, Main.rand.Next(5, 9)),
                 new Item(gem, Main.rand.Next(5, 9)),
                 new Item(coolItem)
                 ];
             if (Main.rand.NextBool())
-                items.Add(new Item(scarab, 1));
+                items.Add(new Item(summonDrop, 1));
             return items;
         }
     }

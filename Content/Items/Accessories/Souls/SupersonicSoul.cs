@@ -44,8 +44,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             modPlayer.SupersonicSoul = true;
 
-            //calculated to match flight mastery soul, 6.75 same as frostspark
-            player.accRunSpeed = player.AddEffect<RunSpeed>(item) ? 15.6f : 6.75f;
+            //calculated to match flight mastery soul, 7.5 same as aeolus
+            player.accRunSpeed = player.AddEffect<RunSpeed>(item) ? 15.6f : 7.5f;
 
             if (player.AddEffect<NoMomentum>(item))
                 modPlayer.NoMomentum = true;

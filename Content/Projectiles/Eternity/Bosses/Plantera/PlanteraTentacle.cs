@@ -75,10 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.localAI[1] = npc.Center.Y;
 
             counter++;
-            if (WorldSavingSystem.SwarmActive)
-            {
-                attackTime = 100;
-            }
             if (Projectile.velocity == Vector2.Zero)
             {
                 Projectile.frame = 0;

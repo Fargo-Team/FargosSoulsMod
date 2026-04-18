@@ -25,7 +25,6 @@ namespace FargowiltasSouls.Content.Tiles
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
         public static int turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
-        private int Bouncetimer;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
@@ -174,13 +173,6 @@ namespace FargowiltasSouls.Content.Tiles
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
         }
-        public override void AnimateTile(ref int frame, ref int frameCounter)
-        {
-            if (Bouncetimer > 0)
-            {
-                Bouncetimer--;
-            }
-        }
         public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
@@ -320,7 +312,8 @@ namespace FargowiltasSouls.Content.Tiles
                     mult *= npc.knockBackResist;
                 if (mult <= 0)
                     return false;
-                if (side && !top && Bouncetimer == 0)
+
+                if (side && !top)
                 {
                     if (entity is Projectile p)
                         p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.X = -mult;
@@ -328,7 +321,6 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    Bouncetimer += 10;
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -346,7 +338,7 @@ namespace FargowiltasSouls.Content.Tiles
                     }
                     return true;
                 }
-                if (top && !side && Bouncetimer == 0)
+                if (top && !side)
                 {
                     if (entity is Player player)
                     {
@@ -360,7 +352,6 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.Y *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    Bouncetimer += 10;
 
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {

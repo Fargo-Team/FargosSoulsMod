@@ -77,6 +77,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool FreeEaterSummon = true;
 
+        public float BounceCDPlayer = 0;
+
         public bool RustRifleReloading = false;
         public float RustRifleReloadZonePos = 0;
         public float RustRifleTimer = 0;

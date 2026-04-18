@@ -156,6 +156,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
             }
+
+            if (BounceCDPlayer > 0)
+            {
+                BounceCDPlayer--;
+            }
         }
 
         public override void PostUpdate()

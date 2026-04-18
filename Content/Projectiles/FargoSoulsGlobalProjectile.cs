@@ -62,7 +62,8 @@ namespace FargowiltasSouls.Content.Projectiles
         public float TungstenScale = 1;
         public int TikiTagged;
         public int TikiTimer;
-        public int BounceTimer;
+        public int BounceCDProj;
+
         public Vector2 BounceVelocityMult;
         public int spookyCD;
         //        public bool SuperBee;
@@ -1485,11 +1486,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.Kill();
             }
 
-            if (BounceTimer > 0)
-            {
-                BounceTimer--;
-            }
-
             NPC sourceNPC = projectile.GetSourceNPC();
             if (sourceNPC is not null && sourceNPC.FargoSouls().BloodDrinker && projectile.damage > 0 && projectile.hostile)
             {
@@ -1775,6 +1771,11 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                 }
             }
+
+            if (BounceCDProj > 0)
+            {
+                BounceCDProj = 0;
+            }
         }
 
         //        public override void UseGrapple(Player player, ref int type)
@@ -1851,7 +1852,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     Tile tile = Main.tile[x, y];
 
-                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>() && BounceTimer == 0)
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>() && BounceCDProj == 0)
                     {
                         // bouncy
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
@@ -1869,7 +1870,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
                         }
-                        BounceTimer = 25;
+                        BounceCDProj = 20;
                         return false;
                     }
                 }

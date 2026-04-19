@@ -95,9 +95,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         bool startedThrusterLoop = false;
 
-        public int Frame = 0;
         public int Phase = 1;
-        public int Anim = 0;
 
         public int ArenaProjID = -1;
 
@@ -591,7 +589,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void Opening()
         {
             HitPlayer = false;
-            Anim = 1;
+
             if (Timer == 1)
             {
                 HeadFrameType = (int)HeadAnimationID.Mines;
@@ -672,8 +670,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > (fables? 120 : 90))
             {
                 HitPlayer = true;
-                //HeadFrameType = (int)HeadAnimationID.Still;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -711,14 +707,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > 45 && Timer < transTime)
             {
-                Anim = 3;
                 EngineInterpolant += 0.02f;
                 EngineInterpolant = Math.Clamp(EngineInterpolant, 0, 1);
             }
-            else
-            {
-                Anim = 0;
-            }
+
             if (Timer < transTime)
             {
                 if (!Main.dedServ)
@@ -765,17 +757,46 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
 
         }
+        public float camInterpolant;
         void DeathAnimation()
         {
-            const int AnimTime = 200;
+            HeadFrameType = (int)HeadAnimationID.Still;
+            const int AnimTime = 285;
             HitPlayer = false;
             Main.musicFade[Main.curMusic] = (float)Utils.Lerp(1f, 0.3f, Timer / AnimTime);
-            NPC.velocity *= 0.96f;
-            Trail = 8;
-            Anim = 1;
-            NPC.noTileCollide = false;
-            NPC.waterMovementSpeed = 0.75f;
-            if (NPC.velocity.Y < 20)
+            NPC.velocity *= 0.93f;
+
+            NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
+            NPC.rotation = NPC.direction == -1 ? MathHelper.Pi : 0; //(float)Utils.Lerp(NPC.rotation, 0 + NPC.direction == -1 ? 0 : 0, Timer / AnimTime);
+
+            if (Timer <= 25)
+            {
+                NPC.velocity = NPC.SafeDirectionTo(player.Center + new Vector2(200 * -NPC.direction, 0)) * 5;
+                WillburFrameType = (int)WillburAnimationID.Happy;
+            }
+
+            camInterpolant += 0.03f;
+            camInterpolant = MathHelper.Clamp(camInterpolant, 0, 0.7f);
+            CameraPanSystem.PanTowards(NPC.Center, camInterpolant);
+            CameraPanSystem.ZoomIn(0.7f / 8);
+
+            if (Timer == 120)
+            {   
+                if (FargoSoulsUtil.HostCheck)
+                    SoundEngine.PlaySound(FargosSoundRegistry.Thunder with { Volume = 0.6f}, NPC.Center);
+                ShakeDuration = 30;
+                ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
+                WingFrameType = (int)WingAnimationID.InactiveThruster;
+                EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
+                WillburFrameType = (int)WillburAnimationID.Shock;
+            }
+
+            if (Timer == 155)
+                WillburFrameType = (int)WillburAnimationID.Stare;
+
+
+            /*
+            if (NPC.velocity.Y < 5)
             {
                 NPC.velocity.Y += 0.6f;
             }
@@ -807,10 +828,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.rotation.ToRotationVector2() * NPC.velocity.Length(), 0.2f);
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * Math.Sign(NPC.rotation.ToRotationVector2().X), 0.25f);
             }
-            else
+            else if (NPC.velocity.Y < 15)
             {
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitY, 1.2f);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center, 1.2f);
             }
+            */
             if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height) || Timer > AnimTime)
             {
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
@@ -841,14 +863,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer < startup)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
-                Anim = 1;
                 HeadFrameType = (int)HeadAnimationID.Nuke;
 
                 NPC.velocity *= 0.92f;
             }
             else
             {
-                Anim = 0;
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;
 
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
@@ -878,7 +898,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > AI2 + startup && AI2 > 0)
             {
-                Anim = 0;
                 StateReset();
             }
         }
@@ -895,7 +914,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 if (Timer == startup - 10)
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP1, NPC.Center);
-                Anim = 1;
+
                 ThrusterFrameType = (int)ThrusterAnimationID.FastSpinning;
                 WingFrameType = (int)WingAnimationID.FastSpinning;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
@@ -906,7 +925,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else if (Timer < startup + chaseTime)
             {
-                Anim = 0;
                 float rot = 1;
                 float spd = 1.4f;
                 if (!Collision.WetCollision(NPC.position, NPC.width, NPC.height))
@@ -961,7 +979,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > startup + chaseTime + endlagTime)
             {
                 NPC.velocity *= 0;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -1006,7 +1023,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer < startup) // position
             {
-                Anim = 1;
                 ThrusterFrameType = (int)ThrusterAnimationID.FastSpinning;
                 WingFrameType = (int)WingAnimationID.SpinningUp;
                 float rotSpeed = 5;
@@ -1147,7 +1163,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 WingFrameType = (int)WingAnimationID.Spinning;
                 NPC.velocity *= 0;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -1363,7 +1378,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 int fadeTime = 24;
                 if (fadeTimer < fadeTime)
                 {
-                    HeadFrameType = (int)HeadAnimationID.Inactive;
                     EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
                     ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
                     NPC.Opacity -= 0.15f;
@@ -1380,7 +1394,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     NPC.Opacity += 1f / 5;
                     if (NPC.Opacity >= 1)
                     {
-                        HeadFrameType = (int)HeadAnimationID.Roar;
                         EngineFrameType = (int)EngineAnimationID.FastThrusterLoop;
                         ThrusterFrameType = (int)ThrusterAnimationID.FastThrusterLoop;
                         NPC.Opacity = 1;
@@ -1756,7 +1769,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > startup + 50 && AI2 > 0)
             {
-                Anim = 0;
                 StateReset();
             }
         }

@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -8,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
@@ -154,7 +157,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Worried = 4,
             Happy = 5,
             LookBackAndForth = 6,
-            Stare = 7
+            Stare = 7,
+            Shock = 8
         }
         #endregion
 
@@ -164,11 +168,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
+            bool hitByLightning = State == (int)StateEnum.DeathAnimation && Timer >= 120;
             if (ShakeDuration > 0)
             {
                 shakeStrength += 0.15f;
-                if (shakeStrength > 1)
-                    shakeStrength = 1;
+                if (shakeStrength > (hitByLightning? 3 : 1))
+                    shakeStrength = hitByLightning ? 3 : 1;
             }
             else
             {
@@ -212,6 +217,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             ThrusterFrame = new(78 * ThrusterFrameX, 70 * ThrusterFrameY, 78, 70);
             Vector2 thrusterOffset = engineOffset - (new Vector2(61, 0) * NPC.direction) + new Vector2(0, 31);
+
+            if (hitByLightning)
+                color = new Color(15, 15, 15);
 
             //Thrusters
             spriteBatch.Draw(
@@ -293,6 +301,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (WingFrameType is (int)WingAnimationID.Spinning or (int)WingAnimationID.SpinningDown or (int)WingAnimationID.SpinningUp)
                 WingGlowMaskOpacity = 0.5f;
 
+            if (hitByLightning)
+                WingGlowMaskOpacity = 0;
+
             spriteBatch.Draw(
                 texture: BaronWingsBack_Glow.Value,
                 position: bodyPos + backWingOffset.RotatedBy(rot),
@@ -312,7 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 texture: Willbur.Value,
                 position: bodyPos + willburOffset.RotatedBy(rot),
                 sourceRectangle: WillburFrame,
-                color: color,
+                color: hitByLightning? Color.White : color,
                 rotation: rot,
                 origin: WillburFrame.Size() / 2,
                 scale: NPC.scale,
@@ -360,7 +371,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            spriteBatch.Draw(
+            if (!hitByLightning)
+            {
+                spriteBatch.Draw(
                 texture: BaronHead_Glow.Value,
                 position: bodyPos + headOffset.RotatedBy(rot),
                 sourceRectangle: HeadFrame,
@@ -371,16 +384,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            spriteBatch.Draw(
-                texture: BaronHead_Glow2.Value,
-                position: bodyPos + headOffset.RotatedBy(rot),
-                sourceRectangle: HeadFrame,
-                color: Color.White * 0.3f,
-                rotation: rot,
-                origin: HeadFrame.Size() / 2,
-                scale: NPC.scale,
-                effects: flip,
-                layerDepth: 0f);
+                spriteBatch.Draw(
+                    texture: BaronHead_Glow2.Value,
+                    position: bodyPos + headOffset.RotatedBy(rot),
+                    sourceRectangle: HeadFrame,
+                    color: Color.White * 0.3f,
+                    rotation: rot,
+                    origin: HeadFrame.Size() / 2,
+                    scale: NPC.scale,
+                    effects: flip,
+                    layerDepth: 0f);
+            }
 
             if (State == (int)StateEnum.P2LaserSweep && AI3 > 0) // laser telegraph
             {
@@ -392,6 +406,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             return false;
         }
 
+        int blinkAmount;
         public override void FindFrame(int frameHeight)
         {   
             // Body Animation.
@@ -986,14 +1001,29 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
+                        if (WillburFrameY == 5 && WillburFrameCounter <= 0 && FargoSoulsUtil.HostCheck)
+                            SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f}, NPC.Center);
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= WillburFrameMax)
-                            WillburFrameY = 0;
+                        if (WillburFrameY >= 7 && blinkAmount == 1)
+                            WillburFrameY = 6;
+                        if (WillburFrameY >= 7 && blinkAmount != 1)
+                        {
+                            blinkAmount++;
+                            WillburFrameY = 3;
+                        }
+
                         if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;
                             WillburFrameY++;
                         }
+                    }
+                    break;
+                case (int)WillburAnimationID.Shock:
+                    {
+                        WillburFrameX = 0;
+                        WillburFrameY = 1;
+                        WillburFrameCounter = 0;
                     }
                     break;
             }
@@ -1257,63 +1287,5 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             #endregion
         }
-        /*
-        float AnimationSpeed = 1f;
-        public override void FindFrame(int frameHeight)
-        {
-            //FRAMES OF ANIMATIONS:
-            //P1 Normal fly loop: 0-5 (Anim 0)
-            //P1 Open mouth: 6-7 (Anim 1)
-            //Unused: 8-10
-            //P2 Normal fly loop: 11-16 (Anim 0)
-            //P2 Open mouth: 17-18 (Anim 1)
-
-            double fpf = 60 / (10 * AnimationSpeed); //  60/fps
-            int StartFrame = 0;
-            int EndFrame = 5;
-            switch (Phase)
-            {
-                case 1:
-                    switch (Anim)
-                    {
-                        case 0:
-                            //no change required, default values
-                            break;
-                        case 1:
-                            StartFrame = 6;
-                            EndFrame = 7;
-                            break;
-                    }
-                    break;
-                case 2:
-                    switch (Anim)
-                    {
-                        case 0:
-                            StartFrame = 11;
-                            EndFrame = 16;
-                            break;
-                        case 1:
-                            StartFrame = 17;
-                            EndFrame = 18;
-                            break;
-                    }
-                    break;
-            }
-            NPC.spriteDirection = NPC.direction;
-            if (++NPC.frameCounter >= fpf)
-            {
-                if (++Frame > EndFrame || Frame < StartFrame)
-                {
-                    Frame = StartFrame;
-                }
-                NPC.frameCounter = 0;
-            }
-            NPC.frame.Y = frameHeight * 0;
-
-            if (Anim == 3) //phase transition
-            {
-                NPC.frame.Y = frameHeight * 9;
-            }
-        }*/
     }
 }

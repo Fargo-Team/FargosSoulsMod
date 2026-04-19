@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Trojan Squirrel
 	Description: You are riding a squirrel mech
 }
@@ -791,4 +791,9 @@ DeerSinewBuff: {
 		Your damage is reduced to 0.9x
 		All effects negated if toggled off or another dash is already in use
 		'''
+}
+
+AdeptBuff: {
+	DisplayName: Adept Buff
+	Description: Mods.FargowiltasSouls.Buffs.AdeptBuff.Description
 }

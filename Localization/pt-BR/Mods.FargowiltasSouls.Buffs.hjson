@@ -792,3 +792,8 @@ DeerSinewBuff: {
 		All effects negated if toggled off or another dash is already in use
 		''' */
 }
+
+AdeptBuff: {
+	// DisplayName: Adept Buff
+	// Description: Mods.FargowiltasSouls.Buffs.AdeptBuff.Description
+}

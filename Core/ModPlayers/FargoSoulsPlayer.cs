@@ -92,6 +92,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EternalFrameCounter;
         public int EternalFrame;
 
+        public bool AdeptArmor;
+
         public int LeashHit;
 
         public int EgyptianFlailCD = 0;
@@ -318,6 +320,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             QueenStingerItem = null;
             EridanusSet = false;
             BrambleArmor = false;
+            AdeptArmor = false;
             GaiaSet = false;
             StyxSet = false;
             StyxCharge = false;

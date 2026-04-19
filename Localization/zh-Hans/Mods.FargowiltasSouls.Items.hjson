@@ -4237,6 +4237,7 @@ SilverSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
+		'You're not getting away this time.'
 		''' */
 }
 
@@ -4248,6 +4249,7 @@ TungstenSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
+		'You're not getting away this time.'
 		''' */
 }
 
@@ -4258,7 +4260,7 @@ LivingWoodPlanksPlatform: {
 
 Soulpiercer: {
 	// DisplayName: Soulpiercer
-	// Tooltip: ""
+	// Tooltip: Thrown javelins explode after hitting tiles
 }
 
 Squirrelisa: {

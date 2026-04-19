@@ -1888,7 +1888,7 @@ EternitySoul: {
 		// StartsWithFilter: "'"
 		// Tooltips which contain the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
 		// ContainsFilter: Following effects|Grants toggleable
-		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity.'"
+		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity'"
 	}
 }
 
@@ -4097,7 +4097,7 @@ DevianttStarterBag: {
 		'''
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
+		'How'd I get these things? Magic'
 		''' */
 }
 
@@ -4188,7 +4188,7 @@ SilverSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 
@@ -4200,7 +4200,7 @@ TungstenSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 

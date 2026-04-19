@@ -4146,7 +4146,7 @@ DevianttStarterBag: {
 		'''
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
+		'How'd I get these things? Magic'
 		''' */
 }
 
@@ -4237,7 +4237,7 @@ SilverSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 
@@ -4249,7 +4249,7 @@ TungstenSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 

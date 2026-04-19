@@ -1835,7 +1835,7 @@ EternitySoul: {
 		// StartsWithFilter: "'"
 		// Tooltips which contain the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
 		// ContainsFilter: Following effects|Grants toggleable
-		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity.'"
+		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity'"
 	}
 }
 
@@ -2722,7 +2722,7 @@ FleshHand: {
 	// DisplayName: Flesh Hand
 	/* Tooltip:
 		'''
-		Fires lasers and slowly generates rabid Hungry while in use
+		Fires lasers and slowly generates rabid Hungries while in use
 		'The enslaved minions of a defeated foe...'
 		''' */
 }
@@ -3118,7 +3118,7 @@ ComputationOrb: {
 		'''
 		Non-magic/summon attacks deal 1.17x damage but are affected by Mana Sickness
 		Non-magic/summon weapons require mana to use
-		'Within the core, a spark of hope remains.'
+		'Within the core, a spark of hope remains'
 		''' */
 }
 
@@ -3166,7 +3166,7 @@ PiranhaPlantVoodooDoll: {
 	/* Tooltip:
 		'''
 		Toggle that will grant all enemies the ability to...
-		'In loving memory of Masochist mode EX. I always hated you.'
+		'In loving memory of Masochist mode EX. I always hated you'
 		''' */
 	// On: The suffering continues...
 	// Off: The suffering wanes...
@@ -3234,7 +3234,7 @@ NanoCore: {
 		'''
 		When holding this, 7 nano units will appear and construct weapons
 		<left> to attack and <right> to switch weapons
-		'The science sits in our side.'
+		'The science sits in our side'
 		''' */
 }
 
@@ -4033,7 +4033,7 @@ DevianttStarterBag: {
 		'''
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
+		'How'd I get these things? Magic'
 		''' */
 }
 
@@ -4124,7 +4124,7 @@ SilverSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 
@@ -4136,7 +4136,7 @@ TungstenSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
-		'You're not getting away this time.'
+		'You're not getting away this time'
 		''' */
 }
 

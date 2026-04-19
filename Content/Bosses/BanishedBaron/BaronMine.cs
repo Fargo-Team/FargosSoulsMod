@@ -70,6 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
+            Origin = LumUtils.FindGroundVertical(Origin.ToTileCoordinates()).ToWorldCoordinates();
         }
         public override bool? CanDamage()
         {
@@ -191,10 +192,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.dust[d].noGravity = true;
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            for (int j = 0; j < 4; j++)
+            if (!Main.dedServ)
             {
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                for (int j = 0; j < 4; j++)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                }
             }
+            
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)
@@ -212,6 +217,28 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
+
+            if (!Main.dedServ && Floating)
+            {
+                Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronChains", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                int x = texture.Height / 2 - 28;
+                x *= 4;
+                Vector2 pos = Projectile.Center;
+                Vector2 diff = Origin - pos;
+                for (int i = 0; i < 100; i++)
+                {
+                    if (diff.Length() < x + 1)
+                        break;
+
+                    pos += diff.SafeNormalize(Vector2.Zero) * Math.Min(diff.Length(), x);
+                    diff = Origin - pos;
+
+                    int j = Main.rand.Next(4);
+                    if (!Main.dedServ)
+                        Gore.NewGore(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BaronChainGore{j}").Type, Projectile.scale);
+                }
+            }
+            
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

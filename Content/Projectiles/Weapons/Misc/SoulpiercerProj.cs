@@ -1,16 +1,12 @@
+using System;
+using System.IO;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -44,8 +40,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
-
-            Projectile.scale = 1;
         }
         public ref float Charge => ref Projectile.ai[0];
         public ref float ChargeTime => ref Projectile.ai[1];
@@ -158,12 +152,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     int radius = 180;
                     Projectile.Opacity = 0;
                     Projectile.damage = (int)(Projectile.damage * 1.25f);
-                    Projectile.position = Projectile.Center;
-                    Projectile.width = Projectile.height = 80;
-                    Projectile.Center = Projectile.position;
+                    Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
-                    SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot, Projectile.Center);
 
                     for (int i = 0; i < 30; i++)
                     {
@@ -189,6 +181,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.velocity *= 0;
             ThrowState = 3;
             return false;
+        }
+
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 3;
+            height /= 3;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
         public override bool? CanDamage()

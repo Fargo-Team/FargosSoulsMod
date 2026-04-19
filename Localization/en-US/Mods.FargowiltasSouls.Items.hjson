@@ -4125,7 +4125,7 @@ LivingWoodPlanksPlatform: {
 
 Soulpiercer: {
 	DisplayName: Soulpiercer
-	Tooltip: Thrown javelins explode after hitting tiles
+	Tooltip: Explodes after hitting tiles
 }
 
 Squirrelisa: {

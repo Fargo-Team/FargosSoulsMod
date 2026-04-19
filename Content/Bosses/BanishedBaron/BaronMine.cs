@@ -233,8 +233,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Floating)
             {
                 Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronChains", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Vector2 position = Origin;
-                Vector2 mountedCenter = Projectile.Center;
+                Vector2 position = Projectile.Center;
+                Vector2 mountedCenter = Origin;
                 float num1 = texture.Height / 2 - 28;
                 Vector2 vector24 = mountedCenter - position;
                 float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;

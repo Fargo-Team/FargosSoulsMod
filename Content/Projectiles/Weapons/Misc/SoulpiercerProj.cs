@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.DamageType = DamageClass.Ranged;
-            Projectile.timeLeft = 45;
+            Projectile.timeLeft = 1200;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 player.heldProj = Projectile.whoAmI;
                 player.itemTime = player.itemAnimation = 2;
 
-                Projectile.timeLeft = 180;
+                Projectile.timeLeft = 1200;
 
                 if (Projectile.owner == Main.myPlayer)
                 {
@@ -123,6 +123,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * 22f;
                         ThrowState = 1;
                         Projectile.tileCollide = true;
+                        Projectile.aiStyle = -1;
+                        player.heldProj = 0;
+                        Projectile.ignoreWater = false;
+                        Projectile.FargoSouls().DeletionImmuneRank = 0;
                         Projectile.netUpdate = true;
                         Projectile.hide = false;
 
@@ -155,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f}, Projectile.Center);
 
                     for (int i = 0; i < 30; i++)
                     {

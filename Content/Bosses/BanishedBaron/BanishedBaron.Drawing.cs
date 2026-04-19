@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -8,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
@@ -403,6 +406,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             return false;
         }
 
+        int blinkAmount;
         public override void FindFrame(int frameHeight)
         {   
             // Body Animation.
@@ -997,9 +1001,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 case (int)WillburAnimationID.Stare:
                     {
                         WillburFrameX = 7;
+                        if (WillburFrameY == 5 && WillburFrameCounter <= 0 && FargoSoulsUtil.HostCheck)
+                            SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f}, NPC.Center);
                         ++WillburFrameCounter;
-                        if (WillburFrameY >= 6)
+                        if (WillburFrameY >= 7 && blinkAmount == 1)
                             WillburFrameY = 6;
+                        if (WillburFrameY >= 7 && blinkAmount != 1)
+                        {
+                            blinkAmount++;
+                            WillburFrameY = 3;
+                        }
+
                         if (WillburFrameCounter >= 10)
                         {
                             WillburFrameCounter = 0;

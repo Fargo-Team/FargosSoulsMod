@@ -774,8 +774,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Main.musicFade[Main.curMusic] = (float)Utils.Lerp(1f, 0.3f, Timer / AnimTime);
             NPC.velocity *= 0.93f;
 
+            NPC.direction = (NPC.Center.X <= player.Center.X ? 1 : -1);
             NPC.rotation = NPC.direction == -1 ? MathHelper.Pi : 0; //(float)Utils.Lerp(NPC.rotation, 0 + NPC.direction == -1 ? 0 : 0, Timer / AnimTime);
-            NPC.spriteDirection = (NPC.Center.X <= player.Center.X? 1 : -1);
 
             if (Timer <= 25)
             {

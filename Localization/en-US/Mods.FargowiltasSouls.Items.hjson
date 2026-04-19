@@ -2700,7 +2700,7 @@ FleshHand: {
 	DisplayName: Flesh Hand
 	Tooltip:
 		'''
-		Fires lasers and slowly generates rabid Hungry while in use
+		Fires lasers and slowly generates rabid Hungries while in use
 		'The enslaved minions of a defeated foe...'
 		'''
 }

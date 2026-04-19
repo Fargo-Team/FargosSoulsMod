@@ -41,7 +41,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool? CanCutTiles() => false;
 
-        public override void AI()
+        public override bool? CanDamage() => Projectile.scale > 0 ? base.CanDamage() : false;
+
+        public override void  AI()
         {
             Player player = Main.player[Projectile.owner];
             if (player.active && !player.dead && player.FargoSouls().SkeletronArms)
@@ -65,12 +67,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.ai[1] = Projectile.ai[0] == 1 ? 25 : 0;
                 }
                 Projectile.ai[2] = 1;
-                if (Projectile.scale < 1)
+                if (Projectile.scale < 0.2f)
                 {
                     Projectile.ai[1] = 10 + (Projectile.ai[0] == 1 ? 25 : 0);
                 }
-                else 
-                    restingPos = targetPoint + npc.AngleTo(player.Center).ToRotationVector2().RotatedBy(MathHelper.ToRadians(30 * -Projectile.ai[0])) * (170 + npc.width) * scaler;
+                else restingPos = targetPoint + npc.AngleTo(player.Center).ToRotationVector2().RotatedBy(MathHelper.ToRadians(30 * -Projectile.ai[0])) * (170 + npc.width) * scaler;
+
                 Projectile.rotation = npc.AngleTo(Projectile.Center);
                 if (Projectile.ai[1] <= 0)
                 {

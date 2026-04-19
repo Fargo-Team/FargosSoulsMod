@@ -16,8 +16,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch");
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.TrailCacheLength[Type] = 10;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
@@ -85,8 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            Player player = Main.player[Main.myPlayer];
-            Projectile.Kill();
+            Player player = Main.player[Projectile.owner];
             if (Projectile.numHits < 1)
             {
                 player.immune = true;
@@ -95,26 +94,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 player.velocity.X = -player.velocity.X;
                 player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
                 SoundEngine.PlaySound(SoundID.Item175, Projectile.Center);
-                if (player.HasEffect<AgitatingLensInstall>())
-                    player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
+                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
             }
-            /*if (target.knockBackResist == 0)
-            {
-                for (int i = 0; i < 3; i++)
-                {
-                    int p = Projectile.NewProjectile(player.GetSource_EffectItem<SupremeDashEffect>(), player.Center, 16f * Vector2.Normalize(Projectile.velocity.RotatedBy((0.3f * i) -0.15f)), ProjectileID.SharpTears, Projectile.damage / 2, 12f, player.whoAmI, 0f, 1f);
-                    if (p != Main.maxProjectiles)
-                    {
-                        Main.projectile[p].DamageType = DamageClass.Melee;
-                        Main.projectile[p].usesLocalNPCImmunity = false;
-                        Main.projectile[p].usesIDStaticNPCImmunity = true;
-                        Main.projectile[p].idStaticNPCHitCooldown = 10;
-                        Main.projectile[p].FargoSouls().noInteractionWithNPCImmunityFrames = true;
-                        Main.projectile[p].FargoSouls().DeletionImmuneRank = 1;
-                    }
-                }
-            }*/
         }
+
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.Knockback *= 3;

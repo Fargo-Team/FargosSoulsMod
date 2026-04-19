@@ -2,6 +2,7 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron;
 using FargowiltasSouls.Core.Globals;
@@ -86,8 +87,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
 
             if (IsEX)
             {
@@ -1050,7 +1049,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
@@ -1088,7 +1086,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnFirstTick(npc);
 
             npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

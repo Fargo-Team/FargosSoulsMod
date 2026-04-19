@@ -26,9 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
                     BuffID.OnFire,
-                    BuffID.Suffocation,
                     ModContent.BuffType<LightningRodBuff>()
             ]);
         }

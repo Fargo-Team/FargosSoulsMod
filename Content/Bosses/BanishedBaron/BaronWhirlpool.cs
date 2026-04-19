@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
+            //Projectile.light = 0;
             Projectile.alpha = 255;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }

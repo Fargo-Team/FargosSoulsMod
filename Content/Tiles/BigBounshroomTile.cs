@@ -1,6 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Projectiles;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -21,8 +24,7 @@ namespace FargowiltasSouls.Content.Tiles
     {
         private const int FrameXSize = 54;
         private const int FrameYSize = 54;
-        private int turningOnAnimationType;
-        private int Bouncetimer;
+        private static int turningOnAnimationType;
         public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
@@ -92,7 +94,7 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.addTile(Type);
 
             AnimationFrameHeight = 54;
-            turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [0, 1, 2, 3]);
+            turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
         }
 
         private static int TileModuloY (int inputx = 0, int inputy = 0)
@@ -171,13 +173,6 @@ namespace FargowiltasSouls.Content.Tiles
                 r = 0.467f * 0.75f;
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
-        }
-        public override void AnimateTile(ref int frame, ref int frameCounter)
-        {
-            if (Bouncetimer > 0)
-            {
-                Bouncetimer--;
-            }
         }
         public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
@@ -286,11 +281,31 @@ namespace FargowiltasSouls.Content.Tiles
             }
             return false;
         }
-        
+        public static int GetCD(Entity entity)
+        {
+            if (entity is Projectile p)
+                return p.FargoSouls().MushroomBounceCD;
+            else if (entity is NPC npc)
+                return npc.FargoSouls().MushroomBounceCD;
+            else if (entity is Player player)
+                return player.FargoSouls().MushroomBounceCD;
+
+            return 0;
+        }
+        public static void SetCD(Entity entity, int cd)
+        {
+            if (entity is Projectile p)
+                p.FargoSouls().MushroomBounceCD = cd;
+            else if (entity is NPC npc)
+                npc.FargoSouls().MushroomBounceCD = cd;
+            else if (entity is Player player)
+                player.FargoSouls().MushroomBounceCD = cd;
+        }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (entity is Projectile _)
-                return false;
+            if (GetCD(entity) > 0)
+                return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
+
             Tile tile = Main.tile[i, j];
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
@@ -320,14 +335,15 @@ namespace FargowiltasSouls.Content.Tiles
                     mult *= npc.knockBackResist;
                 if (mult <= 0)
                     return false;
-                if (side && !top && Bouncetimer == 0)
+                if (side && !top)
                 {
-                    entity.velocity.X *= -mult;
-                    if (Math.Abs(entity.velocity.X) < 3)
-                        entity.velocity.X *= 0;
-                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    if (entity is Projectile p)
+                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.X = -mult;
+                    else
+                        entity.velocity.X *= -mult;
+                    SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    Bouncetimer += 10;
+                    SetCD(entity, 20);
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -345,20 +361,20 @@ namespace FargowiltasSouls.Content.Tiles
                     }
                     return true;
                 }
-                if (top && !side && Bouncetimer == 0)
+                if (top && !side)
                 {
                     if (entity is Player player)
                     {
                         if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
                             mult = 1.2f;
-
                     }
-                    entity.velocity.Y *= -mult;
-                    if (Math.Abs(entity.velocity.Y) < 3)
-                        entity.velocity.Y *= 0;
-                    SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    if (entity is Projectile p)
+                        p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.Y = -mult;
+                    else
+                        entity.velocity.Y *= -mult;
+                    SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    Bouncetimer += 10;
+                    SetCD(entity, 20);
 
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {

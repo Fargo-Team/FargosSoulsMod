@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework.Graphics;
-using Terraria.DataStructures;
-using Terraria;
-using Terraria.ModLoader;
+﻿using Fargowiltas;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.PlayerDrawLayers
 {
@@ -257,6 +258,69 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             DrawData item = new(texture, Position, textureFrame, drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, textureFrame.Size() / 2f, 1f, drawInfo.playerEffect);
             item.shader = drawInfo.cHead;
+            drawInfo.DrawDataCache.Add(item);
+            return;
+        }
+    }
+    #endregion
+
+    #region Vagrant Curse
+    public class VagrantCurse : PlayerDrawLayer
+    {
+        public int maxFrames = 4;
+        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Leggings);
+
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+            if (drawInfo.shadow != 0)
+                return false;
+
+            if (player.legs != EquipLoader.GetEquipSlot(Mod, "VagrantCurse", EquipType.Legs))
+                return false;
+
+            return true;
+        }
+
+        protected override void Draw(ref PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+            FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
+
+            Rectangle bodyFrame = drawInfo.drawPlayer.bodyFrame;
+
+            Vector2 Position = drawInfo.legsOffset +
+                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) +
+                (float)(drawInfo.drawPlayer.width / 2)),
+                (int)(drawInfo.Position.Y - Main.screenPosition.Y +
+                (float)drawInfo.drawPlayer.height -
+                (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
+                drawInfo.drawPlayer.legPosition +
+                drawInfo.legVect +
+                new Vector2(player.direction == -1 ? 2 : -2, player.gravDir == 1 ? 2 : 10);
+
+            if (!player.isDisplayDollOrInanimate)
+            {
+                if (++fargoplayer.ArmorTailFrameCounter >= 5)
+                {
+                    fargoplayer.ArmorTailFrame++;
+                    fargoplayer.ArmorTailFrameCounter = 0;
+                    if (fargoplayer.ArmorTailFrame >= 4)
+                    {
+                        fargoplayer.ArmorTailFrame = 0;
+                    }
+                }
+            }
+            else
+                fargoplayer.ArmorTailFrame = 0;
+
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor", "VagrantCurse_LegsReal").Value;
+
+            int frame = fargoplayer.ArmorTailFrame;
+            Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
+
+            DrawData item = new(texture, Position, textureFrame, drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorLegs, drawInfo.shadow), drawInfo.drawPlayer.legRotation, textureFrame.Size() / 2f, 1f, drawInfo.playerEffect);
+            item.shader = drawInfo.cLegs;
             drawInfo.DrawDataCache.Add(item);
             return;
         }

@@ -59,6 +59,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             return player.ownedProjectileCounts[Item.shoot] < 3 && base.CanShoot(player);
         }
 
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (!CanShoot(player))
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
+        }
+
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             float rot = (Main.MouseWorld - player.Center).ToRotation();

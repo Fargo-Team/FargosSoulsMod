@@ -6,8 +6,8 @@ using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
-using FargowiltasSouls.Content.Items.Placables.Trophies;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
@@ -551,8 +551,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 vel /= 2;
 
                                 Vector2 pos = NPC.Bottom - Vector2.UnitY * -5;
-                                if (NPC.velocity.X.NonZeroSign() < 0)
-                                    pos -= Vector2.UnitY * 30; // it's weird but trust me
+
                                 Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 60, 0.65f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
                                 p.Spawn();
                             }
@@ -1024,23 +1023,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         private void SmokeVisuals()
         {
-            int headsmokedir = 0;
-            int armsmokedir = 0;
-
-            if (NPC.direction == 1)
-            {
-                headsmokedir = 50;
-                armsmokedir = 5;
-            }
-
-            if (NPC.direction == -1)
-            {
-                headsmokedir = 35;
-                armsmokedir = 40;
-            }
-            Vector2 headsmokepos = NPC.Center + new Vector2(headsmokedir, -35);
-
-            Vector2 armsmokepos = NPC.Center + new Vector2(armsmokedir, -35);
+            int armsmokedir = NPC.direction == 1 ? -25 : 16;
+            Vector2 headsmokepos = NPC.Center + NPC.velocity + new Vector2(7, -63 + bodyOffset.Y);
+            Vector2 armsmokepos = NPC.Center + NPC.velocity + new Vector2(armsmokedir, -58 + bodyOffset.Y);
 
             float rotationOffset = -MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f;
 
@@ -1329,7 +1314,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Texture2D BodyTexture = TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 2, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //NPC.direction = 1;
             //Legs
             Rectangle LegRectangle = LegFrame;
             Vector2 LegOrigin = LegRectangle.Size() / 2f;
@@ -1376,11 +1360,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             
 
-            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 30 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
             Main.EntitySpriteDraw(BodyTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -25f, NPC.gfxOffY - 43 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
 
-            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 30 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
 
             return false;
         }

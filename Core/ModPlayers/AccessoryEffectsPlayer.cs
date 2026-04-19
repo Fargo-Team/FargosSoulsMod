@@ -390,49 +390,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
-        public void DebuffInstallKey()
-        {
-            if (Player.HasEffect<FusedLensInstall>())
-            {
-                int buffType = ModContent.BuffType<TwinsInstallBuff>();
-                if (Player.HasBuff(buffType))
-                {
-                    Player.ClearBuff(buffType);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(FargosSoundRegistry.TrojanCannonDeath with { Volume = 0.5f }, Player.Center);
-
-                    Player.AddBuff(buffType, 2);
-                    for (int i = 0; i < 30; i++)
-                    {
-                        Vector2 dir = new(Main.rand.NextFloat(-18, 22), Main.rand.NextFloat(-4, -22));
-                        Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat(0, 1));
-                        float offset = -MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f;
-                        Particle p = new SmokeParticle(Player.Center, Player.velocity * 0.7f + dir, color, Main.rand.Next(40, 80), Main.rand.NextFloat(0.4f, 0.8f), Main.rand.NextFloat(0.04f, 0.08f), offset, false);
-                        p.Spawn();
-                    }
-                }
-            }
-
-            if (Player.HasEffect<AgitatingLensInstall>())
-            {
-                if (!Player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>())
-                    && !Player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
-                {
-                    SoundEngine.PlaySound(SoundID.Item119, Player.Center);
-                    Player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), LumUtils.SecondsToFrames(8f));
-                    Player.FargoSouls().BerserkedFromAgitation = true;
-                    for (int i = 0; i < 60; i++)
-                    {
-                        int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.RedTorch, 0f, 0f, 0, default, 3f);
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].velocity *= 9;
-                    }
-                }
-            }
-        }
-
         public void AmmoCycleKey()
         {
             SoundEngine.PlaySound(SoundID.Item149, Player.Center);

@@ -64,7 +64,10 @@ namespace FargowiltasSouls.Content.Projectiles
         public float TungstenScale = 1;
         public int TikiTagged;
         public int TikiTimer;
-        public int BounceTimer;
+
+        public int MushroomBounceCD;
+
+        public Vector2 BounceVelocityMult;
         public int spookyCD;
         public bool FrostFreeze;
 
@@ -627,6 +630,17 @@ namespace FargowiltasSouls.Content.Projectiles
             Player player = Main.player[projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             counter++;
+
+            if (BounceVelocityMult.X != 0)
+            {
+                projectile.velocity.X *= BounceVelocityMult.X;
+                BounceVelocityMult.X = 0;
+            }
+            if (BounceVelocityMult.Y != 0)
+            {
+                projectile.velocity.Y *= BounceVelocityMult.Y;
+                BounceVelocityMult.Y = 0;
+            }
 
             if (IsAHeldProj)
             {
@@ -1572,11 +1586,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 projectile.Kill();
             }
 
-            if (BounceTimer > 0)
-            {
-                BounceTimer--;
-            }
-
             NPC sourceNPC = projectile.GetSourceNPC();
             if (sourceNPC is not null && sourceNPC.FargoSouls().BloodDrinker && projectile.damage > 0 && projectile.hostile)
             {
@@ -1780,29 +1789,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 target.AddBuff(BuffID.Frostburn, 150);
             }
 
-            if (FrostFreeze)
-            {
-                target.AddBuff(BuffID.Frostburn2, 360);
-
-                FargoSoulsGlobalNPC globalNPC = target.FargoSouls();
-
-                int debuff = ModContent.BuffType<FrozenBuff>();
-                int duration = target.HasBuff(debuff) ? 5 : 15;
-
-                NPC head = FargoSoulsUtil.NPCExists(target.realLife);
-                if (head != null)
-                {
-                    head.AddBuff(debuff, duration);
-
-                    foreach (NPC n in Main.npc.Where(n => n.active && n.realLife == head.whoAmI && n.whoAmI != head.whoAmI))
-                        n.AddBuff(debuff, duration);
-                }
-                else
-                {
-                    target.AddBuff(debuff, duration);
-                }
-            }
-
             if (projectile.type == ProjectileID.IceBlock && Main.player[projectile.owner].HasEffect<FrigidGraspKeyEffect>())
             {
                 target.AddBuff(BuffID.Frostburn, 360);
@@ -1940,9 +1926,11 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             Point p = (projectile.Center + oldVelocity).ToTileCoordinates();
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
-            {
                 return base.OnTileCollide(projectile, oldVelocity);
-            }
+
+            if (MushroomBounceCD > 0)
+                return base.OnTileCollide(projectile, oldVelocity);
+
             Rectangle futureHitbox = projectile.Hitbox;
             futureHitbox.Offset(oldVelocity.ToPoint());
             futureHitbox.Inflate(1, 1); // rare edge cases without this
@@ -1961,7 +1949,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     Tile tile = Main.tile[x, y];
 
-                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>() && BounceTimer == 0)
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
                     {
                         // bouncy
                         SoundEngine.PlaySound(SoundID.Item56, projectile.position);
@@ -1979,29 +1967,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
                         }
-                        BounceTimer = 25;
-                        return false;
-                    }
-
-                    if (tile != null 
-                        && tile.HasTile 
-                        && tile.TileType == ModContent.TileType<Tiles.BigBounshroomTile>() 
-                        && BounceTimer == 0)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item56, projectile.position);
-                        for (int t = 0; t < 4; t++)
-                        {
-                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
-                        }
-                        if (projectile.velocity.X != oldVelocity.X)
-                        {
-                            projectile.velocity.X = oldVelocity.X * -1.2f;
-                        }
-                        if (projectile.velocity.Y != oldVelocity.Y)
-                        {
-                            projectile.velocity.Y = oldVelocity.Y * -1.2f;
-                        }
-                        BounceTimer = 25;
+                        MushroomBounceCD = 20;
                         return false;
                     }
                 }

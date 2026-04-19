@@ -1,28 +1,110 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using System;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
     public class AntlionCharger : EModeNPCBehaviour
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.WalkingAntlion);
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.WalkingAntlion, NPCID.GiantWalkingAntlion);
+        int DigTimer = 0;
+        int DigCancelTimer = 0;
+        public override bool SafePreAI(NPC npc)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
+            if (npc.HasPlayerTarget)
+            {
+                Player player = Main.player[npc.target];
+                if (player.Alive())
+                {
+                    if (DigTimer >= 0)
+                    {
+                        npc.rotation = 0;
+                        if (npc.Distance(player.Center) < 400 && !Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1) && Main.rand.NextBool(600) && Collision.SolidCollision(npc.Center + npc.DirectionTo(player.Center) * (MathF.Min(npc.width, npc.height) + 10) - Vector2.One * 4, 8, 8))
+                        {
+                            DigTimer = -1;
+                        }
+                    }
+                    else
+                    {
+                        DigTimer--;
+                        if (DigTimer % 10 == 0)
+                            SoundEngine.PlaySound(SoundID.WormDig, npc.Center);
+                        npc.noTileCollide = true;
+                        npc.velocity *= 0.95f;
+                        npc.velocity = npc.velocity.ClampLength(0, 0.3f);
+                        npc.velocity += npc.DirectionTo(player.Center) * 0.1f;
+                        npc.noGravity = true;
+                        npc.spriteDirection = npc.direction = npc.velocity.X.NonZeroSign();
 
-            //target.FargoSouls().AddBuffNoStack(BuffID.Dazed, 60);
-            target.AddBuff(BuffID.Slow, 120);
+                        float desiredRot = npc.velocity.ToRotation();
+                        if (npc.direction < 0)
+                        {
+                            desiredRot += MathHelper.Pi;
+                            desiredRot = MathHelper.WrapAngle(desiredRot);
+                        }
+                            
+                        npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
+
+                        Vector2 mouthpos = npc.Center + new Vector2(30 * npc.direction, npc.height / 10).RotatedBy(npc.rotation);
+                        Dust d = Dust.NewDustPerfect(mouthpos + Main.rand.NextVector2Circular(1, 1), DustID.YellowStarfish, Scale: 1.5f);
+                        if (!Main.rand.NextBool(3))
+                            d.noGravity = true;
+                        else d.scale *= 0.7f;
+                        d.velocity -= 3 * Vector2.UnitX.RotatedBy(npc.rotation) * npc.direction;
+
+                        if (DigCancelTimer++ > 10 && (!Collision.SolidCollision(mouthpos, 8, 8) || Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1)))
+                        {
+                            DigTimer = DigCancelTimer = 0;
+                            npc.noTileCollide = false;
+                            npc.noGravity = false;
+                            Collision.HitTiles(npc.position, npc.velocity, npc.width, npc.height);
+                            npc.position += (mouthpos - npc.position) / 2;
+                        }
+
+                        return false;
+                    }
+                }
+                else
+                {
+                    DigTimer = 0;
+                    npc.noTileCollide = false;
+                    npc.noGravity = false;
+                    npc.rotation = 0;
+                }
+            }
+            else
+            {
+                DigTimer = 0;
+                npc.noTileCollide = false;
+                npc.noGravity = false;
+                npc.rotation = 0;
+            }
+                
+            return base.SafePreAI(npc);
         }
-
-        public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
+        public override void FindFrame(NPC npc, int frameHeight)
         {
-            base.ModifyNPCLoot(npc, npcLoot);
+            int num = 1;
+            if (!Main.dedServ)
+            {
+                if (!TextureAssets.Npc[npc.type].IsLoaded)
+                    return;
 
-
+                num = TextureAssets.Npc[npc.type].Height() / Main.npcFrameCount[npc.type];
+            }
+            if (DigTimer < 0)
+            {
+                int start = 2;
+                int end = Main.npcFrameCount[npc.type];
+                int frame = (int)(DigTimer / 5) % (end - start - 1);
+                frame += start;
+                npc.frame.Y = num * frame;
+            }
         }
     }
 }

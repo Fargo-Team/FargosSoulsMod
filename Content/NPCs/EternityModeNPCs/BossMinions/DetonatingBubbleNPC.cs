@@ -21,8 +21,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.OnFire,
-                BuffID.Suffocation
+                BuffID.OnFire
             ]);
 
             this.ExcludeFromBestiary();

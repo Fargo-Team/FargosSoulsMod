@@ -4,8 +4,6 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
-using FargowiltasSouls.Content.Items.Placables.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles;
@@ -29,6 +27,8 @@ using Terraria.ModLoader;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
@@ -229,9 +229,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                    BuffID.Chilled,
-                    BuffID.Suffocation,
+                BuffID.Confused
             ]);
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

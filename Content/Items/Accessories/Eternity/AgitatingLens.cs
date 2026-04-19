@@ -1,10 +1,13 @@
 ﻿using System.Collections.Generic;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
@@ -14,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>()];
+            [AccessoryEffectLoader.GetEffect<AgitatingLensInstall>()];
 
 
         public override void SetDefaults()
@@ -31,26 +34,29 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
 
             player.AddEffect<AgitatingLensInstall>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
             player.AddEffect<LensDashBoost>(Item);
         }
     }
     public class AgitatingLensInstall : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
-        
-    }
-    public class DebuffInstallKeyEffect : AccessoryEffect
-    {
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
+
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
-            if (stunned)
-                return;
-            player.FargoSouls().DebuffInstallKey();
+            if (!player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>()) && !player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
+            {
+                SoundEngine.PlaySound(SoundID.Item119, player.Center);
+                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), LumUtils.SecondsToFrames(8f));
+                player.FargoSouls().BerserkedFromAgitation = true;
+                for (int i = 0; i < 60; i++)
+                {
+                    int index2 = Dust.NewDust(player.position, player.width, player.height, DustID.RedTorch, 0f, 0f, 0, default, 3f);
+                    Main.dust[index2].noGravity = true;
+                    Main.dust[index2].velocity *= 9;
+                }
+            }
         }
     }
     public class LensDashBoost : AccessoryEffect

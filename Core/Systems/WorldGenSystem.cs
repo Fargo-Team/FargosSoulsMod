@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Tiles;
+using FargowiltasSouls.Content.Tiles.Furniture;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;

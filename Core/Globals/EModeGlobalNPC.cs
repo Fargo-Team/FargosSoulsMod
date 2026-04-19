@@ -6,6 +6,7 @@ using FargowiltasSouls.Content.Achievements;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
@@ -53,6 +54,7 @@ namespace FargowiltasSouls.Core.Globals
         public static int skeleBoss = -1;
         public static int deerBoss = -1;
         public static int wallBoss = -1;
+        public static int baronBoss = -1;
         public static int retiBoss = -1;
         public static int spazBoss = -1;
         public static int destroyBoss = -1;

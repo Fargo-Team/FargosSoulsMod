@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
     public class BaronShrapnel : ModProjectile
     {
+        public bool FadingOut => Projectile.localAI[2] > 0;
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
@@ -41,6 +42,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
 
+            if (FadingOut)
+            {
+                Projectile.Opacity -= 0.15f;
+                if (Projectile.Opacity <= 0.05f)
+                {
+                    Projectile.active = false;
+                    return;
+                }
+            }
+
             if (++Projectile.localAI[0] > 600f)
             {
                 Projectile.Kill();
@@ -61,6 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.dust[d].noGravity = true;
             }
         }
+        private float glowTimer;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -69,20 +81,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+            glowTimer += Main.gamePaused? 0 : 0.025f;
+            if (glowTimer >= 1)
+                glowTimer = 1;
+            Color color26 = Color.Lerp(Color.Red, Projectile.GetAlpha(lightColor), glowTimer);
 
             SpriteEffects effects = SpriteEffects.None;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = lightColor * 0.75f;
+                Color color27 = color26 * 0.75f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

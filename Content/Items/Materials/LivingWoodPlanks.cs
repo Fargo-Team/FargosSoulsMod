@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -21,6 +22,13 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 0, 0);
             Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.LivingWoodPlanksTile>());
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<LivingWoodPlanksPlatform>(2)
+                .Register();
         }
     }
 }

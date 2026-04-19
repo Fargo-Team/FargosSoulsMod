@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Sky
 
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
-            if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
+            if (maxDepth < 0 || minDepth >= float.MaxValue)
                 return;
 
             Vector2 auraPos = Main.screenPosition + new Vector2(Main.screenWidth / 2, Main.screenHeight * 1.6f);
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Sky
             var target = Main.LocalPlayer;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.PerlinNoise;
-            var maxOpacity = intensity * 1f;
+            var maxOpacity = intensity * 0.5f;
 
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;

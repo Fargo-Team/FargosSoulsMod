@@ -150,6 +150,8 @@ namespace FargowiltasSouls.Content.Tiles
         {
             if (entity is Projectile _)
                 return false;
+            if (BigBounshroomTile.GetCD(entity) > 0)
+                return false;
             Tile tile = Main.tile[i, j];
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
@@ -171,6 +173,7 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    BigBounshroomTile.SetCD(entity, 20);
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
                         for (int t = 0; t < 4; t++)
@@ -199,6 +202,7 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
+                    BigBounshroomTile.SetCD(entity, 20);
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

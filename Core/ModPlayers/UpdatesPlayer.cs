@@ -464,13 +464,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Player.miscCounter % 2 == 0)
                 {
-                    Vector2 pos = Player.Center + new Vector2(16 * Player.direction, Main.rand.NextFloat(-3, 3)) + Player.velocity;
-                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * 1.5f * Main.rand.NextFloatDirection() * Main.rand.NextFloat(0.5f, 1));
+                    Vector2 pos = Player.Center + new Vector2(16 * Player.velocity.Y.NonZeroSign(), Main.rand.NextFloat(-3, 3)) + Player.velocity;
+                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * Main.rand.NextFloatDirection() / 2);
                     Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
                     float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                     Color c = Color.Lerp(Color.DarkRed, Color.White, 0.25f) * lightLevel;
                     Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
-                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.direction;
+                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.velocity.X.NonZeroSign();
                     p.Spawn();
                 }
             }
@@ -638,6 +638,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (RainDRTimer > 0)
                 RainDRTimer--;
+
+            if (MushroomBounceCD > 0)
+                MushroomBounceCD--;
 
             if (!Player.HasEffect<WretchedPouchEffect>())
                 Player.SetCooldown<WretchedPouchEffect>(0);

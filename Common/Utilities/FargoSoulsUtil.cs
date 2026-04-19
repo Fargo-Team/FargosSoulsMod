@@ -653,9 +653,9 @@ namespace FargowiltasSouls //lets everything access it without using
             }
         }
 
-        public static int NewSummonProjectile(IEntitySource source, Vector2 spawn, Vector2 velocity, int type, int rawBaseDamage, float knockback, int owner = 255, float ai0 = 0, float ai1 = 0)
+        public static int NewSummonProjectile(IEntitySource source, Vector2 spawn, Vector2 velocity, int type, int rawBaseDamage, float knockback, int owner = 255, float ai0 = 0, float ai1 = 0, float ai2 = 0)
         {
-            int p = Projectile.NewProjectile(source, spawn, velocity, type, rawBaseDamage, knockback, owner, ai0, ai1);
+            int p = Projectile.NewProjectile(source, spawn, velocity, type, rawBaseDamage, knockback, owner, ai0, ai1, ai2);
             if (p != Main.maxProjectiles)
             {
                 Main.projectile[p].originalDamage = rawBaseDamage;

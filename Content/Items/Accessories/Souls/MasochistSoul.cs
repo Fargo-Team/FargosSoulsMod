@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
-             AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>(),
+             AccessoryEffectLoader.GetEffect<FusedLensInstall>(),
              AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
@@ -103,12 +103,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<PlatformFallthroughEffect>(Item);
 
             //if (player.AddEffect<SlimyShieldEffect>(Item))
-                //player.FargoSouls().SlimyShieldItem = Item;
+            //player.FargoSouls().SlimyShieldItem = Item;
 
             //agitating lens
             //player.AddEffect<AgitatingLensEffect>(Item);
             //player.AddEffect<AgitatingLensInstall>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
 
             //queen stinger
             //player.honey = true;
@@ -125,7 +125,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //necromantic brew
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<LensDashBoost>(Item);
 
             //deerclawps
             player.buffImmune[BuffID.Slow] = true;
@@ -192,7 +191,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             fargoPlayer.DubiousCircuitry = true;
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
             player.AddEffect<RemoteControlDR>(Item);
             //player.AddEffect<ProbeMinionEffect>(Item);
             player.AddEffect<RemoteLightningEffect>(Item);

@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
 using FargowiltasSouls.Core.Globals;
@@ -27,8 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Shadow");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "暗影英灵");
             Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -38,9 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()

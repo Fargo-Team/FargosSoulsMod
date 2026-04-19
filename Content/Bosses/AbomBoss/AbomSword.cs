@@ -263,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             FargoSoulsUtil.SetTexture1(fademap);
             for (int j = 0; j < 2; j++)
             {
-                PrimitiveSettings primSettings = new(widthFunction, ColorFunction, Shader: shader);
+                PrimitiveSettings primSettings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Shader: shader);
                 PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
                 /*
                 for (int i = 0; i < baseDrawPoints.Length / 2; i++)
@@ -287,12 +287,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 6f;
                     Color glowColor = darkColor;
 
-                    Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, glowColor,
+                    Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(glowColor),
                         direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
                 }
                 Main.spriteBatch.ResetToDefault();
 
-                Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, lightColor,
+                Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(lightColor),
                     direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
             }
             else

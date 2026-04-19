@@ -28,7 +28,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             [
                 BuffID.OnFire,
                 BuffID.Confused,
-                BuffID.Suffocation,
                 BuffID.CursedInferno,
                 BuffID.Burning,
             ]);

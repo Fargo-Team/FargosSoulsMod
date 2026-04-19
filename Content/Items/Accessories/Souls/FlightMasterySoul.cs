@@ -28,11 +28,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             modPlayer.FlightMasterySoul = true;
-            player.wingTime = player.wingTimeMax;
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
+                player.wingTime = player.wingTimeMax;
             player.ignoreWater = true;
 
             player.AddEffect<FlightMasteryInsignia>(item);
-            player.AddEffect<FlightMasteryGravity>(item);
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
+                player.AddEffect<FlightMasteryGravity>(item);
 
             //hover
             if (player.wingTime > 0 && player.controlDown && player.controlJump && !player.mount.Active)

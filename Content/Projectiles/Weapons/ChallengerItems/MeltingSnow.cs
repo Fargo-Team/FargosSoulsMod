@@ -193,7 +193,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             Projectile.velocity.X *= 0.5f;
 
-            foreach (NPC n in Main.npc.Where(n => n.active && n.Hostile() && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail))
+            foreach (NPC n in Main.npc.Where(n => n.active && n.Hostile() && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail && n.knockBackResist > 0))
             {
                 if (FargoSoulsUtil.Distance(Projectile.Hitbox, n.Hitbox, false) == 0 && n.FargoSouls().SnowChilledTimer < 59)
                 {

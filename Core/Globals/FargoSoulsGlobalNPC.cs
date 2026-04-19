@@ -82,8 +82,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool OceanicMaul;
         public int LifePrevious = -1;
         public bool GodEater;
-        public bool Suffocation;
-        public int SuffocationTimer;
         public bool DeathMarked;
         public bool DeathMarkedSkullPresent;
         public bool Fused;
@@ -97,7 +95,6 @@ namespace FargowiltasSouls.Core.Globals
         public bool SnowChilled;
         public int SnowChilledTimer;
 
-        public bool Chilled;
         public bool Smite;
         public bool MoltenAmplify;
         public bool Anticoagulation;
@@ -117,6 +114,8 @@ namespace FargowiltasSouls.Core.Globals
         public int GrazeCD;
 
         public float defKnockBackResist;
+
+        public int MushroomBounceCD;
 
         //        public static bool Revengeance => CalamityMod.World.CalamityWorld.revenge;
 
@@ -154,12 +153,10 @@ namespace FargowiltasSouls.Core.Globals
             Sadism = false;
             OceanicMaul = false;
             GodEater = false;
-            Suffocation = false;
             Sublimation = false;
             DeathMarked = false;
             Fused = false;
             // SnowChilled = false;
-            Chilled = false;
             Smite = false;
             MoltenAmplify = false;
             Anticoagulation = false;
@@ -254,6 +251,9 @@ namespace FargowiltasSouls.Core.Globals
                     retval = false;
                 }
             }
+
+            if (MushroomBounceCD > 0)
+                MushroomBounceCD--;
             return retval;
         }
 
@@ -272,10 +272,6 @@ namespace FargowiltasSouls.Core.Globals
                 TimberArmorPen -= 1f / 220;
             else
                 TimberArmorPen = 0;
-
-            SuffocationTimer += Suffocation ? 1 : -3;
-            if (SuffocationTimer < 0)
-                SuffocationTimer = 0;
 
             if (SqueakyToyTimer > 0)
                 SqueakyToyTimer--;
@@ -465,9 +461,6 @@ namespace FargowiltasSouls.Core.Globals
                 Lighting.AddLight(npc.Center, TorchID.Ice);
             }
 
-            if (Suffocation)
-                drawColor = Colors.RarityPurple;
-
             if (Electrified)
             {
                 if (Main.rand.NextBool(3))
@@ -515,22 +508,6 @@ namespace FargowiltasSouls.Core.Globals
                     p.Spawn();
                 }
                 Lighting.AddLight(npc.Center, TorchID.Rainbow);
-            }
-
-            if (Chilled)
-            {
-                int d = Dust.NewDust(npc.Center, 0, 0, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].scale += 0.5f;
-
-                if (Main.rand.Next(4) < 3)
-                {
-                    d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.MagicMirror, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity.Y -= 1f;
-                    Main.dust[d].velocity *= 2f;
-                }
             }
 
             if (FlamesoftheCosmos)
@@ -646,11 +623,6 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override Color? GetAlpha(NPC npc, Color drawColor)
         {
-            if (Chilled)
-            {
-                drawColor = Color.LightBlue;
-                return drawColor;
-            }
 
             return null;
         }
@@ -847,15 +819,6 @@ namespace FargowiltasSouls.Core.Globals
 
                 if (damage < 777)
                     damage = 777;
-            }
-
-            if (Suffocation)
-            {
-                if (npc.lifeRegen > 0)
-                    npc.lifeRegen = 0;
-                npc.lifeRegen -= (int)(40f * Math.Min(1f, 1f * SuffocationTimer / 480));
-                if (damage < 5)
-                    damage = 5;
             }
 
             if (FlamesoftheCosmos)
@@ -1093,7 +1056,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             static IItemDropRule BossDrop(int item)
             {
-                return new DropBasedOnEMode(ItemDropRule.Common(item, 3), ItemDropRule.Common(item, 10), ItemDropRule.Common(item, 1));
+                return new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
             }
 
             switch (npc.type)
@@ -1131,7 +1094,7 @@ namespace FargowiltasSouls.Core.Globals
 
                case NPCID.SkeletronHead:
                     int item = ModContent.ItemType<BoneZone>();
-                    var drop = new DropBasedOnEMode(ItemDropRule.Common(item, 3), ItemDropRule.Common(item, 10), ItemDropRule.Common(item, 1));
+                    var drop = new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
                     drop.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BrittleBone>(), 1, 200, 200));
                     npcLoot.Add(drop);
                     break;

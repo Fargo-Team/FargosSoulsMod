@@ -1,7 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -29,7 +27,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             Projectile.DamageType = DamageClass.Generic;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 15;
-            Projectile.penetrate = -1;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;

@@ -95,9 +95,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         bool startedThrusterLoop = false;
 
-        public int Frame = 0;
         public int Phase = 1;
-        public int Anim = 0;
 
         public int ArenaProjID = -1;
 
@@ -591,7 +589,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         void Opening()
         {
             HitPlayer = false;
-            Anim = 1;
+
             if (Timer == 1)
             {
                 HeadFrameType = (int)HeadAnimationID.Mines;
@@ -672,8 +670,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > (fables? 120 : 90))
             {
                 HitPlayer = true;
-                //HeadFrameType = (int)HeadAnimationID.Still;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -711,14 +707,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > 45 && Timer < transTime)
             {
-                Anim = 3;
                 EngineInterpolant += 0.02f;
                 EngineInterpolant = Math.Clamp(EngineInterpolant, 0, 1);
             }
-            else
-            {
-                Anim = 0;
-            }
+
             if (Timer < transTime)
             {
                 if (!Main.dedServ)
@@ -871,14 +863,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer < startup)
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
-                Anim = 1;
                 HeadFrameType = (int)HeadAnimationID.Nuke;
 
                 NPC.velocity *= 0.92f;
             }
             else
             {
-                Anim = 0;
                 HeadFrameType = (int)HeadAnimationID.ClosingMouth;
 
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
@@ -908,7 +898,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > AI2 + startup && AI2 > 0)
             {
-                Anim = 0;
                 StateReset();
             }
         }
@@ -925,7 +914,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 if (Timer == startup - 10)
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP1, NPC.Center);
-                Anim = 1;
+
                 ThrusterFrameType = (int)ThrusterAnimationID.FastSpinning;
                 WingFrameType = (int)WingAnimationID.FastSpinning;
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 4);
@@ -936,7 +925,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else if (Timer < startup + chaseTime)
             {
-                Anim = 0;
                 float rot = 1;
                 float spd = 1.4f;
                 if (!Collision.WetCollision(NPC.position, NPC.width, NPC.height))
@@ -991,7 +979,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > startup + chaseTime + endlagTime)
             {
                 NPC.velocity *= 0;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -1036,7 +1023,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             if (Timer < startup) // position
             {
-                Anim = 1;
                 ThrusterFrameType = (int)ThrusterAnimationID.FastSpinning;
                 WingFrameType = (int)WingAnimationID.SpinningUp;
                 float rotSpeed = 5;
@@ -1177,7 +1163,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 WingFrameType = (int)WingAnimationID.Spinning;
                 NPC.velocity *= 0;
-                Anim = 0;
                 StateReset();
             }
         }
@@ -1784,7 +1769,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Timer > startup + 50 && AI2 > 0)
             {
-                Anim = 0;
                 StateReset();
             }
         }

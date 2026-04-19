@@ -1180,9 +1180,16 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 i -= 2;
 
                 Vector2 pos = LockVector1 + Vector2.UnitX * spacing * i * NPC.HorizontalDirectionTo(LockVector1);
+                pos.Y -= 500;
 
-                int maxDistY = 550;
-                pos = FindSeafloor(pos + Vector2.UnitY * maxDistY);
+                int maxDistY = 550 + 500;
+                for (int j = 0; j < maxDistY; j += 16)
+                {
+                    if (Collision.SolidCollision(pos, 8, 8))
+                        break;
+                    pos.Y += 16;
+                }
+                pos = FindSeafloor(pos);
 
                 if (FargoSoulsUtil.HostCheck)
                 {

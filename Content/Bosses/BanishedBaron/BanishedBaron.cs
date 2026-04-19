@@ -1305,6 +1305,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 EngineFrameType = (int)EngineAnimationID.ThrusterLoop;
                 ThrusterFrameType = (int)ThrusterAnimationID.ThrusterLoop;
                 WingFrameType = (int)WingAnimationID.InactiveThruster;
+                HeadFrameType = (int)HeadAnimationID.OpeningMouth;
             }
             if (Timer == windupTime + 15) // animation
             {
@@ -1399,6 +1400,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     ThrusterFrameType = (int)ThrusterAnimationID.InactiveThruster;
                     WillburFrameType = (int)WillburAnimationID.Idle;
                     WingFrameType = (int)WingAnimationID.ThrusterLoop;
+                    HeadFrameType = (int)HeadAnimationID.Still;
                 }
                 if (Timer > windupTime + dashDuration + endlag)
                 {
@@ -1632,6 +1634,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.BaronRoar, NPC.Center);
                 HeadFrameType = (int)HeadAnimationID.Roar;
+                WillburFrameType = (int)WillburAnimationID.Happy;
             }
             float windupTime = WorldSavingSystem.MasochistModeReal ? 40 : 50;
             float endlagTime = 30;
@@ -1754,6 +1757,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         {
             // change laser -> starts at 0 length, extends; doesn't reposition to center of arena but just repositions a little bit
 
+            HeadFrameType = (int)HeadAnimationID.LaserLoop;
+
             const int PositioningTime = 60;
             int WindupTime = WorldSavingSystem.MasochistModeReal ? 65 : 95;
             int AttackTime = 120;
@@ -1829,6 +1834,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else if (Timer > PositioningTime + WindupTime + AttackTime + Endlag)
             {
                 NPC.velocity = Vector2.Zero;
+                HeadFrameType = (int)HeadAnimationID.Still;
                 StateReset();
             }
         }

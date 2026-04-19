@@ -49,7 +49,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Mines = 4,
             ClosingMouth = 5,
             Roar = 6,
-            Inactive = 7
+            Inactive = 7,
+            OpeningMouth = 8
         }
         #endregion
 
@@ -1233,6 +1234,24 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         HeadFrameX = 7;
                         HeadFrameY = 0;
                         HeadFrameCounter = 0;
+                    }
+                    break;
+
+                case (int)HeadAnimationID.OpeningMouth:
+                    {
+                        if (HeadFrameX != 5)
+                        {
+                            HeadFrameX = 5;
+                            HeadFrameY = 6;
+                        }
+                        ++HeadFrameCounter;
+                        if (HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            HeadFrameY--;
+                        }
+                        if (HeadFrameY <= 2)
+                            HeadFrameY = 2;
                     }
                     break;
             }

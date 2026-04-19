@@ -71,6 +71,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle BaronNukeExplosion = new(SoundsPath + "Challengers/Baron/NukeExplosion");
         public static readonly SoundStyle BaronDashP1 = new(SoundsPath + "Challengers/Baron/BaronP1Dash");
         public static readonly SoundStyle BaronDashP2 = new(SoundsPath + "Challengers/Baron/BaronP2Dash");
+        public static readonly SoundStyle plink = new(SoundsPath + "Challengers/Baron/plink");
 
         // Lifelight
         public static readonly SoundStyle LifelightDash = new(SoundsPath + "Challengers/Lifelight/LifelightDash");

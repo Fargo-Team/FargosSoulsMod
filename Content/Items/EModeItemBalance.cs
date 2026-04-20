@@ -33,10 +33,10 @@ namespace FargowiltasSouls.Content.Items
             {
                 case ItemID.RodofDiscord:
                     balanceTextKeys = ["RodofDiscord"];
-                    return EModeChange.ReworkNerf;
+                    return EModeChange.Nerf;
                 case ItemID.RodOfHarmony:
                     balanceTextKeys = ["RodOfHarmony"];
-                    return EModeChange.ReworkNeutral;
+                    return EModeChange.Neutral;
 
                 /*case ItemID.WaterBolt:
                     if (!NPC.downedBoss3)
@@ -262,47 +262,47 @@ namespace FargowiltasSouls.Content.Items
                     }*/
                 case ItemID.DD2ElderCrystal:
                     balanceTextKeys = ["OOAWaves"];
-                    return EModeChange.ReworkNeutral;
+                    return EModeChange.Neutral;
 
                 case ItemID.CrossNecklace:
                     balanceTextKeys = ["CrossNecklaceNerf"];
-                    return EModeChange.ReworkNerf;
+                    return EModeChange.Nerf;
 
                 #region Sword and Spear Reworks
                 case ItemID.CobaltNaginata:
                     balanceNumber = -1;
                     balanceTextKeys = ["SpearRework", "CobaltNaginataRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.CobaltSword:
                     balanceNumber = 1.25f;
                     balanceTextKeys = ["Speed", "CobaltNaginataRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.MythrilHalberd:
                     balanceNumber = -1;
                     balanceTextKeys = ["SpearRework", "MythrilHalberdRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.MythrilSword:
                     balanceNumber = 1.25f;
                     balanceTextKeys = ["Speed", "MythrilHalberdRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.OrichalcumHalberd:
                     balanceNumber = -1;
                     balanceTextKeys = ["SpearRework", "OrichalcumHalberdRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.OrichalcumSword:
                     balanceNumber = 1.25f;
                     balanceTextKeys = ["Speed", "OrichalcumHalberdRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.PalladiumPike:
                     balanceNumber = -1;
                     extra = "0.4";
                     balanceTextKeys = ["SpearRework", "Scale", "PalladiumPikeRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.PalladiumSword:
                     balanceNumber = 1.25f;
                     extra = "0.4";
                     balanceTextKeys = ["Speed", "Scale", "PalladiumPikeRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.CopperBroadsword:
                 case ItemID.TinBroadsword:
@@ -333,13 +333,13 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.ChlorophytePartisan:
                     balanceNumber = 1;
                     balanceTextKeys = ["SpearRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.AdamantiteGlaive:
                 case ItemID.TitaniumTrident:
                     balanceNumber = 1.25f;
                     balanceTextKeys = ["SpearRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 /*case ItemID.Excalibur:
                 case ItemID.TrueExcalibur:
@@ -351,7 +351,7 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.ObsidianSwordfish:
                     balanceNumber = 1;
                     balanceTextKeys = ["SpearRework"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 #endregion
 
                 case ItemID.WarmthPotion:
@@ -360,7 +360,7 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.FeatherfallPotion:
                     balanceTextKeys = ["FeatherfallPotionNerf"];
-                    return EModeChange.Nerf;
+                    return EModeChange.Neutral;
 
                 case ItemID.ManaRegenerationPotion:
                     balanceTextKeys = ["ManaRegenPotion"];
@@ -372,17 +372,17 @@ namespace FargowiltasSouls.Content.Items
                     if (!NPC.downedBoss2)
                     {
                         balanceTextKeys = ["EarlyPotions"];
-                        return EModeChange.ReworkNerf;
+                        return EModeChange.Nerf;
                     }
                     return EModeChange.None;
 
                 case ItemID.JungleRose:
                     balanceTextKeys = ["JungleRose"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.SniperRifle:
                     balanceTextKeys = ["SniperRifle"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.ChlorophyteSaber:
                     balanceTextKeys = ["Damage", "ChlorophyteSaber"];
@@ -395,7 +395,7 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.GolemFist:
                     balanceTextKeys = ["GolemFist"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.JackOLanternLauncher:
                     balanceTextKeys = ["JackOLanternLauncher"];
@@ -525,7 +525,7 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.MedusaHead:
                     balanceTextKeys = ["MedusaHead"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.DD2BetsyBow: //aerial bane
                     balanceTextKeys = ["AerialBane"];
@@ -546,22 +546,22 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.AmethystStaff:
                     balanceTextKeys = ["AmethystStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.TopazStaff:
                     balanceTextKeys = ["TopazStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.SapphireStaff:
                     balanceTextKeys = ["SapphireStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.EmeraldStaff:
                     balanceTextKeys = ["EmeraldStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.AmberStaff:
                     balanceTextKeys = ["AmberStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
                 case ItemID.RubyStaff:
                     balanceTextKeys = ["RubyStaff"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.VortexHelmet:
                 case ItemID.VortexBreastplate:
@@ -577,7 +577,7 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.PossessedHatchet:
                     balanceTextKeys = ["PossessedHatchet"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.ApprenticeStaffT3: //betsys wrath
                     balanceTextKeys = ["BetsysCurse"];
@@ -585,7 +585,7 @@ namespace FargowiltasSouls.Content.Items
 
                 case ItemID.ScourgeoftheCorruptor:
                     balanceTextKeys = ["ScourgeoftheCorruptor"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.BookofSkulls:
                     balanceTextKeys = ["BookofSkulls"];
@@ -594,7 +594,7 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.Flamelash:
                 case ItemID.RainbowRod:
                     balanceTextKeys = ["AntiSpam"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.Handgun:
                     balanceTextKeys = ["Damage"];
@@ -628,7 +628,7 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.DD2FlameburstTowerT2Popper:
                 case ItemID.DD2FlameburstTowerT3Popper:
                     balanceTextKeys = ["FlameburstSentry"];
-                    return EModeChange.ReworkBuff;
+                    return EModeChange.Buff;
 
                 case ItemID.SpiderStaff:
                     balanceTextKeys = ["ImprovedGroundMinion"];
@@ -713,26 +713,12 @@ namespace FargowiltasSouls.Content.Items
             Nerf,
             Buff,
             Neutral,
-            ReworkNerf,
-            ReworkBuff,
-            ReworkNeutral
         }
-        public static EModeChange ConvertToNonRework(EModeChange change)
-        {
-            if (change == EModeChange.ReworkNerf)
-                return EModeChange.Nerf;
-            if (change == EModeChange.ReworkBuff)
-                return EModeChange.Buff;
-            if (change == EModeChange.ReworkNeutral)
-                return EModeChange.Neutral;
-            return change;
-        }
-        public static bool ShouldDisplayTooltip(EModeChange change) => ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.All || (ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.Reworks && change is EModeChange.ReworkNerf or EModeChange.ReworkBuff or EModeChange.ReworkNeutral);
+        public static bool ShouldDisplayTooltip(EModeChange change) => ClientConfig.Instance.ItemBalanceTooltip;
         static void ItemBalance(List<TooltipLine> tooltips, EModeChange change, string key, int amount = 0)
         {
             if (!ShouldDisplayTooltip(change))
                 return;
-            change = ConvertToNonRework(change);
             string hexToUse = change == EModeChange.Buff ? "b3ffb3" : change == EModeChange.Nerf ? "ffb3b3" : "ffffb3";
             string info = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}", amount == 0 ? null : amount);
             tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"[s:FargowiltasSouls/EModeIcon] [c/{hexToUse}:{info}]"));
@@ -742,7 +728,6 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!ShouldDisplayTooltip(change))
                 return;
-            change = ConvertToNonRework(change);
             string prefix = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{change}");
             string nerf = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}");
             tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"{prefix}{nerf}{extra}"));
@@ -754,7 +739,7 @@ namespace FargowiltasSouls.Content.Items
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.None)
+            if (!ClientConfig.Instance.ItemBalanceTooltip)
                 return;
 
             //if (item.damage > 0 && (item.ammo == AmmoID.Arrow || item.ammo == AmmoID.Bullet || item.ammo == AmmoID.Dart))
@@ -774,8 +759,6 @@ namespace FargowiltasSouls.Content.Items
                     {
                         case "Damage":
                             {
-                                if (ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.Reworks)
-                                    break;
                                 EModeChange change = balanceNumber > 1 ? EModeChange.Buff : balanceNumber < 1 ? EModeChange.Nerf : EModeChange.Neutral;
                                 int amount = change == EModeChange.Buff ? (int)Math.Round((balanceNumber - 1f) * 100f) : (int)Math.Round((1f - balanceNumber) * 100f);
                                 string key = change == EModeChange.Buff ? "DamagePositive" : "Damage";
@@ -785,8 +768,6 @@ namespace FargowiltasSouls.Content.Items
 
                         case "Speed":
                             {
-                                if (ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.Reworks)
-                                    break;
                                 EModeChange change = balanceNumber > 1 ? EModeChange.Buff : balanceNumber < 1 ? EModeChange.Nerf : EModeChange.Neutral;
                                 int amount = change == EModeChange.Buff ? (int)Math.Round((balanceNumber - 1f) * 100f) : (int)Math.Round((1f - balanceNumber) * 100f);
                                 string key = change == EModeChange.Buff ? "SpeedPositive" : "Speed";
@@ -796,8 +777,6 @@ namespace FargowiltasSouls.Content.Items
 
                         case "Scale":
                             {
-                                if (ClientConfig.Instance.ItemBalanceTooltip == BalanceTooltipSetting.Reworks)
-                                    break;
                                 float scaleNumber = float.Parse(extra, System.Globalization.NumberStyles.Float, CultureInfo.InvariantCulture);
                                 EModeChange change = scaleNumber > 0 ? EModeChange.Buff : scaleNumber < 1 ? EModeChange.Nerf : EModeChange.Neutral;
                                 int amount = (int)Math.Round(scaleNumber * 100f);
@@ -842,7 +821,7 @@ namespace FargowiltasSouls.Content.Items
             */
             if (SwordGlobalItem.BroadswordRework(item))
             {
-                ItemBalance(tooltips, EModeChange.ReworkBuff, "SwordRework");
+                ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
             }
             if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
             {

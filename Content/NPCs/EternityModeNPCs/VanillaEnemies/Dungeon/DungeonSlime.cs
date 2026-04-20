@@ -13,7 +13,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             npc.lifeMax *= 3;
             npc.knockBackResist = 0f;
-            npc.scale *= 2;
+
+            if (!npc.IsABestiaryIconDummy)
+                npc.scale *= 2;
         }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {

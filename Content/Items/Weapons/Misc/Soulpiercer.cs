@@ -1,5 +1,4 @@
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -14,8 +13,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 5));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 5));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.shootSpeed = 1f;
             Item.width = 64;
             Item.height = 64;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Blue;
             //Item.UseSound = SoundID.Item1;
             
             Item.value = Item.sellPrice(0, 0, 40);

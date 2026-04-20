@@ -1,19 +1,19 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using System;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
     public class AntlionCharger : EModeNPCBehaviour
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.WalkingAntlion);
+        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.WalkingAntlion, NPCID.GiantWalkingAntlion);
         int DigTimer = 0;
+        int DigCancelTimer = 0;
         public override bool SafePreAI(NPC npc)
         {
             if (npc.HasPlayerTarget)
@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     else
                     {
                         DigTimer--;
-                        if (DigTimer % 40 == 0)
+                        if (DigTimer % 10 == 0)
                             SoundEngine.PlaySound(SoundID.WormDig, npc.Center);
                         npc.noTileCollide = true;
                         npc.velocity *= 0.95f;
@@ -49,12 +49,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         }
                             
                         npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
-                        if (!Collision.SolidCollision(npc.position, npc.width, npc.height) && Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1))
+
+                        Vector2 mouthpos = npc.Center + new Vector2(30 * npc.direction, npc.height / 10).RotatedBy(npc.rotation);
+                        Dust d = Dust.NewDustPerfect(mouthpos + Main.rand.NextVector2Circular(1, 1), DustID.YellowStarfish, Scale: 1.5f);
+                        if (!Main.rand.NextBool(3))
+                            d.noGravity = true;
+                        else d.scale *= 0.7f;
+                        d.velocity -= 3 * Vector2.UnitX.RotatedBy(npc.rotation) * npc.direction;
+
+                        if (DigCancelTimer++ > 10 && (!Collision.SolidCollision(mouthpos, 8, 8) || Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1)))
                         {
-                            DigTimer = 0;
+                            DigTimer = DigCancelTimer = 0;
                             npc.noTileCollide = false;
                             npc.noGravity = false;
+                            Collision.HitTiles(npc.position, npc.velocity, npc.width, npc.height);
+                            npc.position += (mouthpos - npc.position) / 2;
                         }
+
                         return false;
                     }
                 }

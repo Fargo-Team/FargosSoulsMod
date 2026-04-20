@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -65,6 +66,18 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool Flying => Projectile.ai[0] == 2;
         public bool Underwater => Projectile.ai[0] == 3;
         public int EndTime => Floating ? 160 : 120;
+        Vector2 Origin =  Vector2.Zero;
+        public override void OnSpawn(IEntitySource source)
+        {
+            Origin = Projectile.Center;
+            Origin = LumUtils.FindGroundVertical(Origin.ToTileCoordinates()).ToWorldCoordinates();
+        }
+        public override bool? CanDamage()
+        {
+            if (Floating && Projectile.localAI[2] < 60)
+                return false;
+            return base.CanDamage();
+        }
         public override void AI()
         {
             Projectile.light = Underwater ? 1 : 0;
@@ -80,19 +93,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 ++Projectile.frame;
                 Projectile.localAI[1] = 0;
             }
-            int scaleupTime = Floating ? 45 : 15;
-            Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp(Projectile.localAI[0] / scaleupTime, 0, 1));
             if (Floating)
             {
                 if (++Projectile.localAI[2] < 30)
                 {
                     Projectile.velocity *= 0;
                     Projectile.Opacity = 0;
+                    Projectile.scale = 0;
                 }
-                else if (Projectile.Opacity < 1f)
-                    Projectile.Opacity += 0.1f;
+                else if (Projectile.localAI[2] > 40)
+                {
+                    Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp((Projectile.localAI[0] - 40) / 30, 0, 1));
+                    if (Projectile.Opacity < 1f)
+                        Projectile.Opacity += 0.1f;
+                }
                 Projectile.light = Projectile.Opacity > 0.75f ? 1 : 0;
-                Projectile.hide = Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height);
+                Projectile.hide = true;
 
                 if (Projectile.Opacity < 0.75f)
                 {
@@ -113,6 +129,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else
             {
                 Projectile.Opacity = 1f;
+                int scaleupTime = 15;
+                Projectile.scale = (float)Utils.Lerp(0, 1, Math.Clamp(Projectile.localAI[0] / scaleupTime, 0, 1));
             }
 
             if (++Projectile.localAI[0] > EndTime)
@@ -174,10 +192,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.dust[d].noGravity = true;
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            for (int j = 0; j < 4; j++)
+            if (!Main.dedServ)
             {
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                for (int j = 0; j < 4; j++)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                }
             }
+            
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)
@@ -195,6 +217,28 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
+
+            if (!Main.dedServ && Floating)
+            {
+                Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronChains", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                int x = texture.Height / 2 - 28;
+                x *= 4;
+                Vector2 pos = Projectile.Center;
+                Vector2 diff = Origin - pos;
+                for (int i = 0; i < 100; i++)
+                {
+                    if (diff.Length() < x + 1)
+                        break;
+
+                    pos += diff.SafeNormalize(Vector2.Zero) * Math.Min(diff.Length(), x);
+                    diff = Origin - pos;
+
+                    int j = Main.rand.Next(4);
+                    if (!Main.dedServ)
+                        Gore.NewGore(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BaronChainGore{j}").Type, Projectile.scale);
+                }
+            }
+            
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -213,21 +257,59 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            /*float timeLeft = EndTime - Projectile.localAI[0];
-            float fadeinTime = 50;
-            if (timeLeft < fadeinTime)
+            if (Floating)
             {
+                Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronChains", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Vector2 position = Projectile.Center;
+                Vector2 mountedCenter = Origin;
+                float num1 = texture.Height / 2 - 28;
+                Vector2 vector24 = mountedCenter - position;
+                float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
+                bool flag = true;
+                if (float.IsNaN(position.X) && float.IsNaN(position.Y))
+                    flag = false;
+                if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
+                    flag = false;
 
-                float opacity = MathHelper.Lerp(1, 0, timeLeft / fadeinTime);
-                float baseOffset = Projectile.rotation;
-                int spikes = 8;
-                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                for (int j = 0; j < spikes; j++)
+                int i = 0;
+                List<Vector2> positions = [];
+                while (flag)
+                    if (vector24.Length() < num1 + 1.0)
+                    {
+                        flag = false;
+                    }
+                    else
+                    {
+                        int frameX = i % 3 == 0 ? 1 : 0;
+                        int frameY = i % 2;
+                        Rectangle sourceRectangle = new(frameX * (texture.Width - 12) / 2, frameY * texture.Height / 2, texture.Width / 2, texture.Height / 2);
+                        Vector2 origin = new(sourceRectangle.Width * 0.5f, sourceRectangle.Height * 0.5f);
+
+                        Vector2 vector21 = vector24;
+                        vector21.Normalize();
+                        position += vector21 * num1;
+                        vector24 = mountedCenter - position;
+                        Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
+                        color2 *= Projectile.Opacity;
+                        if (frameY == 0)
+                            Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                        else
+                            positions.Add(position);
+                        i++;
+                    }
+                i = 0;
+                foreach (var pos in positions)
                 {
-                    Vector2 dir = (baseOffset + MathF.Tau * j / spikes).ToRotationVector2();
-                    Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Lerp(Color.LightBlue, Color.Blue, 0.25f) * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(0.2f, Projectile.scale * 1), SpriteEffects.None);
+                    int frameX = i % 4 != 0 ? 1 : 0;
+                    int frameY = 1;
+                    Rectangle sourceRectangle = new(frameX * (texture.Width - 12) / 2, frameY * texture.Height / 2, texture.Width / 2, texture.Height / 2);
+                    Vector2 origin = new(sourceRectangle.Width * 0.5f, sourceRectangle.Height * 0.5f);
+                    Color color2 = Lighting.GetColor((int)pos.X / 16, (int)(pos.Y / 16.0));
+                    Main.EntitySpriteDraw(texture, pos - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                    i++;
                 }
-            }*/
+            }
+
             Texture2D spikesGlow = ModContent.Request<Texture2D>(Texture + "_spikesglow").Value;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)

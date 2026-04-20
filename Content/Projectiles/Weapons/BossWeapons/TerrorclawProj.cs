@@ -1,0 +1,300 @@
+﻿using FargowiltasSouls.Assets.Textures;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
+{
+
+    public class TerrorclawProj : ModProjectile
+    {
+        public bool Swinging = false;
+        public bool FirstSwing = true;
+        public float SlashOpacity = 0f;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", "Terrorclaw");
+        int TrailLength = 20;
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Projectile.type] = 1;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = TrailLength;
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+        }
+        public override void SetDefaults()
+        {
+            Projectile.width = 150;
+            Projectile.height = 150;
+            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+            //Projectile.light = 2f;
+            Projectile.friendly = true;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
+            Projectile.penetrate = -1;
+            Projectile.scale = 1f;
+            Projectile.DamageType = DamageClass.Magic;
+
+            Projectile.ownerHitCheck = true;
+        }
+        public ref float ItemTime => ref Projectile.ai[0];
+        public ref float FreezeTime => ref Projectile.ai[1];
+        public ref float SwingRotation => ref Projectile.ai[2];
+        public ref float HitsLeft => ref Projectile.localAI[2];
+
+        float[] OldRotations = null;
+        public override bool? CanDamage() => Swinging ? base.CanDamage() : false;
+        public override void ModifyDamageHitbox(ref Rectangle hitbox)
+        {
+            Point p = (Projectile.rotation.ToRotationVector2() * 250 * Projectile.scale).ToPoint();
+            hitbox.Offset(p);
+        }
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (HitsLeft <= 0)
+                return false;
+            return base.CanHitNPC(target);
+        }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            HitsLeft--;
+
+            target.AddBuff(BuffID.Frostburn, 120);
+        }
+        public override bool PreAI()
+        {
+            Player player = Main.player[Projectile.owner];
+            const int SwingTime = 50;
+            float progress = ItemTime / SwingTime;
+            progress %= 1;
+
+            const float swingDuration = 0.25f;
+            const float pauseDuration = 0.25f;
+
+            const float prepEnd = 1 - (2 * swingDuration + pauseDuration);
+            const float firstSwingEnd = prepEnd + swingDuration;
+            const float pauseEnd = firstSwingEnd + pauseDuration;
+
+            if (FreezeTime > 0)
+                FreezeTime--;
+
+            if (!Swinging) // reset hits
+                HitsLeft = 4;
+
+            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+
+            ItemTime += increment * (FreezeTime <= 0 ? 1f : 0.25f);
+
+
+            float maxAngle = MathHelper.PiOver2 * 0.88f;
+            bool flip = false;
+
+            OldRotations ??= new float[TrailLength];
+            float oldRotation = 0f;
+            float maxDif = 0.6f;
+
+            if (progress < prepEnd) // prep
+            {
+
+                float lerp = 0.2f;
+                lerp *= increment;
+                SwingRotation = MathHelper.Lerp(SwingRotation, -maxAngle, 0.2f);
+                Swinging = false;
+
+                float animProgress = progress / prepEnd;
+                if (animProgress < 0.2f && !FirstSwing)
+                    flip = true;
+                Projectile.ResetLocalNPCHitImmunity();
+
+                Projectile.damage = player.GetWeaponDamage(player.HeldItem);
+                Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
+            }
+            else if (progress < firstSwingEnd) // first swing
+            {
+                float swingProgress = (progress - prepEnd) / swingDuration;
+                if (swingProgress > 0.3f)
+                {
+                    if (!Swinging)
+                    {
+                        Swinging = true;
+                        Projectile.netUpdate = true;
+                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                    }
+                }
+                SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
+
+                float difMult = MathF.Sin(swingProgress * MathHelper.Pi);
+                float oldProgress = swingProgress - maxDif * difMult;
+                oldRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, oldProgress);
+
+            }
+            else if (progress < pauseEnd) // pause
+            {
+                float animProgress = (progress - firstSwingEnd) / pauseDuration;
+                SwingRotation = maxAngle;
+                if (animProgress > 0.5f)
+                    flip = true;
+                Swinging = false;
+                Projectile.ResetLocalNPCHitImmunity();
+                Projectile.damage = player.GetWeaponDamage(player.HeldItem);
+                Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
+            }
+            else // second swing
+            {
+                float swingProgress = (progress - pauseEnd) / swingDuration;
+                if (swingProgress > 0.3f)
+                {
+                    if (!Swinging)
+                    {
+                        Swinging = true;
+                        Projectile.netUpdate = true;
+                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                    }
+                }
+                SwingRotation = MathHelper.SmoothStep(maxAngle, -maxAngle * 0.8f, swingProgress);
+                flip = true;
+                FirstSwing = false;
+
+                float difMult = MathF.Sin(swingProgress * MathHelper.Pi);
+                float oldProgress = swingProgress - maxDif * difMult;
+                oldRotation = MathHelper.SmoothStep(maxAngle, -maxAngle, oldProgress);
+            }
+
+            bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
+            if (player.channel)
+                manualStop = false;
+            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem.mana, false);
+            if (cancel || manualStop)
+            {
+                Projectile.Kill();
+                return false;
+            }
+            Vector2 playerRotatedPoint = player.RotatedRelativePoint(player.MountedCenter, true);
+            if (Main.myPlayer == Projectile.owner)
+            {
+                Projectile.velocity = player.DirectionTo(Main.MouseWorld);
+            }
+
+            float velocityAngle = Projectile.velocity.ToRotation();
+            Projectile.rotation = velocityAngle; // + (Projectile.direction == -1).ToInt() * MathHelper.Pi;
+            Projectile.rotation += SwingRotation * Projectile.direction;
+
+            if (oldRotation == 0)
+                oldRotation = SwingRotation;
+
+            for (int i = OldRotations.Length - 1; i > 0; i--)
+            {
+                OldRotations[i] = OldRotations[i - 1];
+            }
+
+            OldRotations[0] = oldRotation;
+
+            Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
+
+            float offset = 32f * Projectile.scale;
+            Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
+
+            player.ChangeDir(Projectile.direction);
+            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation - MathHelper.PiOver2);
+
+            if (flip)
+                Projectile.spriteDirection *= -1;
+
+            Projectile.timeLeft = 2;
+
+            //player.itemRotation = (Projectile.velocity * Projectile.direction).ToRotation();
+            player.heldProj = Projectile.whoAmI;
+            player.itemTime = 2;
+            player.itemAnimation = 2;
+            
+
+            return false;
+        }
+
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.scale * 12f;
+            float threshold = 0.1f;
+            if (completionRatio < threshold)
+            {
+
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+            }
+            completionRatio = (completionRatio - threshold) / (1 - threshold);
+            return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
+        }
+
+        public static Color ColorFunction(float completionRatio)
+        {
+            Color color = Color.Lerp(Color.DarkSlateBlue, Color.Black, 0.2f);
+            return Color.Lerp(color, Color.Black, completionRatio) * 0.7f;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+            Rectangle rectangle = new(0, y3, texture.Width, num156);
+            Vector2 origin = rectangle.Size() / 2f;
+            SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            Color color26 = lightColor;
+            color26 = Projectile.GetAlpha(color26);
+            Vector2 pos = Projectile.Center - Main.screenPosition;
+            float rotation = Projectile.rotation + MathHelper.PiOver2 / 2f;
+            if (effects != SpriteEffects.None)
+                rotation += MathHelper.PiOver2;
+
+            if (Swinging)
+            {
+                SlashOpacity = MathHelper.Lerp(SlashOpacity, 1f, 0.1f);
+            }
+            else
+            {
+                if (SlashOpacity > 0f)
+                    SlashOpacity -= 0.08f;
+                else
+                    SlashOpacity = 0f;
+            }
+
+            if (true)
+            {
+                int start = 200;
+                int end = 355;
+                int slashes = 4;
+                float oldRotLast = OldRotations[OldRotations.Length - 1] * Projectile.direction + Projectile.velocity.ToRotation();
+                for (int i = 0; i < slashes; i++)
+                {
+
+                    var positions = (Vector2[])Projectile.oldPos.Clone();
+                    for (int j = 0; j < positions.Length; j++)
+                    {
+                        float dist = MathHelper.Lerp(start, end, (float)i / slashes) * Projectile.scale;
+                        dist += Main.rand.Next(-2, 2);
+                        float oldRot = OldRotations[i] * Projectile.direction + Projectile.velocity.ToRotation();
+                        float rot = MathHelper.Lerp(Projectile.rotation, oldRot, (float)j / positions.Length);
+                        positions[j] = Projectile.Center + rot.ToRotationVector2() * dist;
+                    }
+                    ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+                    FargoAssets.FadedStreak.Value.SetTexture1();
+                    PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
+                }
+            }
+            
+
+            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+            return false;
+        }
+    }
+}

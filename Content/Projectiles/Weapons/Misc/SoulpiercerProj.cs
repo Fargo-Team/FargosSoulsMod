@@ -1,16 +1,12 @@
+using System;
+using System.IO;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -39,13 +35,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.DamageType = DamageClass.Ranged;
-            Projectile.timeLeft = 45;
+            Projectile.timeLeft = 1200;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
-
-            Projectile.scale = 1;
         }
         public ref float Charge => ref Projectile.ai[0];
         public ref float ChargeTime => ref Projectile.ai[1];
@@ -78,6 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             Projectile.Animate(3);
+            Lighting.AddLight(Projectile.oldPosition, TorchID.Purple);
 
             if (ThrowState == 0) //while held
             {
@@ -86,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 player.heldProj = Projectile.whoAmI;
                 player.itemTime = player.itemAnimation = 2;
 
-                Projectile.timeLeft = 180;
+                Projectile.timeLeft = 1200;
 
                 if (Projectile.owner == Main.myPlayer)
                 {
@@ -129,6 +124,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * 22f;
                         ThrowState = 1;
                         Projectile.tileCollide = true;
+                        Projectile.aiStyle = -1;
+                        player.heldProj = 0;
+                        Projectile.ignoreWater = false;
+                        Projectile.FargoSouls().DeletionImmuneRank = 0;
                         Projectile.netUpdate = true;
                         Projectile.hide = false;
 
@@ -157,13 +156,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     int radius = 180;
                     Projectile.Opacity = 0;
-                    Projectile.damage = (int)(Projectile.damage * 1.25f);
-                    Projectile.position = Projectile.Center;
-                    Projectile.width = Projectile.height = 80;
-                    Projectile.Center = Projectile.position;
+                    Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
-                    SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f}, Projectile.Center);
 
                     for (int i = 0; i < 30; i++)
                     {
@@ -191,9 +187,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             return false;
         }
 
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 3;
+            height /= 3;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
         public override bool? CanDamage()
         {
             return ThrowState == 1 || ThrowState >= ExplosionDelay ? base.CanDamage() : false;
+        }
+
+        public override bool? CanHitNPC(NPC target)
+        {
+
+            return base.CanHitNPC(target);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -230,7 +239,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 Main.spriteBatch.ResetToDefault();
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture, drawPos: center, rotation: rotation);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Lighting.GetColor((int)Projectile.oldPosition.X / 16, (int)Projectile.oldPosition.Y / 16), texture, drawPos: center, rotation: rotation);
             return false;
         }
     }

@@ -1611,7 +1611,7 @@ CrystalSkull: {
 	/* Tooltip:
 		'''
 		Grants immunity to Dazed and Webbed
-		Increases damage dealt by 15% and damage taken by 20%
+		Increases damage dealt by 15%, but increases damage taken by 15%
 		Enemies are less likely to target you
 		Summons a crystal skull that charges energy as you attack, releasing a barrage once energy is fully charged
 		'Part of a collective consciousness'
@@ -1835,7 +1835,7 @@ EternitySoul: {
 		// StartsWithFilter: "'"
 		// Tooltips which contain the text in filter won't be included in the SoE tooltip, filters are seperated with "|"
 		// ContainsFilter: Following effects|Grants toggleable
-		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity.'"
+		// Flavor: "'Mortal or Immortal, all things acknowledge your claim to divinity'"
 	}
 }
 
@@ -3118,7 +3118,7 @@ ComputationOrb: {
 		'''
 		Non-magic/summon attacks deal 1.17x damage but are affected by Mana Sickness
 		Non-magic/summon weapons require mana to use
-		'Within the core, a spark of hope remains.'
+		'Within the core, a spark of hope remains'
 		''' */
 }
 
@@ -3166,7 +3166,7 @@ PiranhaPlantVoodooDoll: {
 	/* Tooltip:
 		'''
 		Toggle that will grant all enemies the ability to...
-		'In loving memory of Masochist mode EX. I always hated you.'
+		'In loving memory of Masochist mode EX. I always hated you'
 		''' */
 	// On: The suffering continues...
 	// Off: The suffering wanes...
@@ -3234,7 +3234,7 @@ NanoCore: {
 		'''
 		When holding this, 7 nano units will appear and construct weapons
 		<left> to attack and <right> to switch weapons
-		'The science sits in our side.'
+		'The science sits in our side'
 		''' */
 }
 
@@ -3948,7 +3948,7 @@ TigerFood: {
 }
 
 TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
+	// DisplayName: Splintering Chainsaw
 	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 
@@ -3995,7 +3995,7 @@ TrojanPet: {
 	/* Tooltip:
 		'''
 		Summons miniature Trojan Squirrel
-		'It fits more squirrels that it appears'
+		'Can still fit more squirrels than it appears, somehow...'
 		''' */
 }
 
@@ -4004,7 +4004,7 @@ EarthRock: {
 	/* Tooltip:
 		'''
 		Summons Baby Earth
-		'The keepsake from the core itself!'
+		'A keepsake from the core itself!'
 		''' */
 }
 
@@ -4023,7 +4023,7 @@ BiteSizeBait: {
 	/* Tooltip:
 		'''
 		Summons Baronet, The Banished One
-		'The great warrior from the great Willbur's bloodline!'
+		'A great warrior descendant from Willbur's bloodline!'
 		''' */
 }
 
@@ -4033,7 +4033,7 @@ DevianttStarterBag: {
 		'''
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
+		'How'd I get these things? Magic'
 		''' */
 }
 
@@ -4124,6 +4124,7 @@ SilverSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
+		'You're not getting away this time'
 		''' */
 }
 
@@ -4135,6 +4136,7 @@ TungstenSkewer: {
 		Skewer sticks to enemies and tiles
 		<left> again to pull yourself to it
 		<right> to cancel
+		'You're not getting away this time'
 		''' */
 }
 
@@ -4145,10 +4147,15 @@ LivingWoodPlanksPlatform: {
 
 Soulpiercer: {
 	// DisplayName: Soulpiercer
-	// Tooltip: Thrown javelins explode after hitting tiles
+	// Tooltip: Explodes after hitting tiles
 }
 
 Squirrelisa: {
 	// DisplayName: Furalisa
 	// Tooltip: "'Chara Z. Dra'"
+}
+
+Terrorclaw: {
+	// DisplayName: Terrorclaw
+	// Tooltip: ""
 }

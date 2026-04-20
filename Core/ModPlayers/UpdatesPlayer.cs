@@ -508,10 +508,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (Shadowflame)
-                DamageOverTime(16);
+                DamageOverTime(16, fireDebuff: true);
 
             if (Daybroken)
-                DamageOverTime(30);
+                DamageOverTime(30, fireDebuff: true);
 
             if (GodEater)
             {
@@ -530,7 +530,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 DamageOverTime(100, true);
 
             if (FlamesoftheCosmos)
-                DamageOverTime(50, true);
+                DamageOverTime(50, true, true);
 
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);

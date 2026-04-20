@@ -201,8 +201,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
         public override bool? CanHitNPC(NPC target)
         {
-            if (ThrowState >= ExplosionDelay && !Collision.CanHitLine(Projectile.Center, 1, 1, target.Center, 1, 1))
-                return false;
+
             return base.CanHitNPC(target);
         }
 

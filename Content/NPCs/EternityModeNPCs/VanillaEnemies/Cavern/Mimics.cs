@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void FindFrame(NPC npc, int frameHeight)
         {
             //pretending to be chest
-            if (npc.ai[0] == 0)
+            if (npc.ai[0] == 0 && !npc.IsABestiaryIconDummy)
             {
                 npc.frame.Y = 0;
                 npc.frameCounter = 0;

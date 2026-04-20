@@ -41,7 +41,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.IsABestiaryIconDummy) return false;
+            if (npc.IsABestiaryIconDummy) 
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
             Rectangle source = new(0, 0, t.Width(), t.Height() / 21);
             if (shooting)

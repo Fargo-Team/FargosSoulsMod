@@ -72,6 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             Projectile.Animate(3);
+            Lighting.AddLight(Projectile.oldPosition, TorchID.Purple);
 
             if (ThrowState == 0) //while held
             {
@@ -233,7 +234,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 Main.spriteBatch.ResetToDefault();
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture, drawPos: center, rotation: rotation);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Lighting.GetColor((int)Projectile.oldPosition.X / 16, (int)Projectile.oldPosition.Y / 16), texture, drawPos: center, rotation: rotation);
             return false;
         }
     }

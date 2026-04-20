@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.MiningShirt)
                 .AddIngredient(ItemID.MiningPants)
                 .AddIngredient(ItemID.CopperPickaxe)
-                .AddIngredient(ItemID.DiamondMinecart)
+                .AddIngredient(ItemID.Geode)
                 .AddIngredient(ItemID.MagicLantern)
 
                 .AddTile<EnchantedTreeSheet>()

@@ -4159,3 +4159,13 @@ Terrorclaw: {
 	// DisplayName: Terrorclaw
 	// Tooltip: ""
 }
+
+WiffleBat: {
+	// DisplayName: Wiffle Bat
+	/* Tooltip:
+		'''
+		Inflicts heavy chain knockback
+		Knock enemies into other enemies to deal extra damage
+		<right> to throw a ball into the air which can be hit by the bat
+		''' */
+}

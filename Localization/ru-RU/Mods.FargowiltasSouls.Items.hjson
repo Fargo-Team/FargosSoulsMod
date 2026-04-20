@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4164,4 +4164,14 @@ Squirrelisa: {
 Terrorclaw: {
 	DisplayName: Страхоклешня
 	Tooltip: Режет врагов на средней дистанции
+}
+
+WiffleBat: {
+	// DisplayName: Wiffle Bat
+	/* Tooltip:
+		'''
+		Inflicts heavy chain knockback
+		Knock enemies into other enemies to deal extra damage
+		<right> to throw a ball into the air which can be hit by the bat
+		''' */
 }

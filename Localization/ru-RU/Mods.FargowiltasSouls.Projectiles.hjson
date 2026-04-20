@@ -1,4 +1,4 @@
-﻿AbomDeathScythe.DisplayName: Коса Отвратта
+AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -981,3 +981,5 @@ BaronShockwave.DisplayName: Водная шоковая волна
 UndeadMinerBomb.DisplayName: Бомба скелета-шахтёра
 SoulpiercerProj.DisplayName: Пронзатель душ
 TerrorclawProj.DisplayName: Страхоклешня
+// WiffleBatProj.DisplayName: Wiffle Bat Proj
+// WiffleBall.DisplayName: Wiffle Ball

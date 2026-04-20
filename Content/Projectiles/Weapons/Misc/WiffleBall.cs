@@ -1,0 +1,125 @@
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
+{
+    public class WiffleBall : ModProjectile, IPixelatedPrimitiveRenderer
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons", Name);
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            Projectile.width = Projectile.height = 20;
+            Projectile.friendly = true;
+            Projectile.hostile = false;
+            Projectile.timeLeft = 180;
+            Projectile.DamageType = DamageClass.Melee;
+            ProjectileID.Sets.TrailCacheLength[Type] = 9;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+        }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
+            return true;
+        }
+        public override void OnKill(int timeLeft)
+        {
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+        }
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            if (Hit > 0)
+            {
+                float n = 0;
+                if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center - Projectile.velocity, Projectile.width, ref n))
+                {
+                    return true;
+                }
+            }
+            return base.Colliding(projHitbox, targetHitbox);
+        }
+        public ref float Hit => ref Projectile.ai[2];
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (Hit == 0)
+                return false;
+            return base.CanHitNPC(target);
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            target.AddBuff(BuffID.OnFire, 120);
+
+            for (int i = 0; i < 24; i++)
+            {
+                int p = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+                Main.dust[p].velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(0.1f, 0.5f);
+            }
+        }
+        public override void AI()
+        {
+            Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.X*2);
+            if (Projectile.velocity.Y < 20)
+            {
+                Projectile.velocity.Y += 0.3f;
+            }
+            if (Hit != 0)
+            {
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+            }
+            base.AI();
+        }
+
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+        }
+
+        public static Color ColorFunction(float completionRatio)
+        {
+            Color color = Color.OrangeRed;
+            if (completionRatio < 0.25f)
+            {
+                color = Color.Lerp(Color.Lerp(Color.Yellow, Color.White, 0.6f), Color.OrangeRed, MathF.Pow(completionRatio / 0.25f, 0.5f));
+
+            }
+            
+            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Asset<Texture2D> t = TextureAssets.Projectile[Type];
+            if (Hit == 0)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+                for (int i = 0; i < Projectile.oldPos.Length; i++)
+                {
+                    Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, lightColor with { A = 150 } * MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), Projectile.oldRot[i], t.Size() / 2, MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), SpriteEffects.None);
+                }
+                Main.spriteBatch.ResetToDefault();
+            }
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
+        }
+        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        {
+            if (Hit == 0)
+                return;
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+            FargoAssets.FadedStreak.Value.SetTexture1();
+            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+        }
+    }
+}

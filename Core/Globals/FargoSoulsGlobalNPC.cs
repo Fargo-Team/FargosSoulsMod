@@ -110,6 +110,9 @@ namespace FargowiltasSouls.Core.Globals
         public int PureGazeTime;
         public bool SinisterIconFullFight;
         public float TimberArmorPen;
+        public int HeavyKnockbackTimer;
+        public int HeavyKnockbackDamage;
+        public int HeavyKnockbackPlayer;
 
         public int GrazeCD;
 
@@ -254,9 +257,40 @@ namespace FargowiltasSouls.Core.Globals
 
             if (MushroomBounceCD > 0)
                 MushroomBounceCD--;
+
+            HeavyKnockbackLogic(npc);
+            
             return retval;
         }
 
+        void HeavyKnockbackLogic(NPC npc)
+        {
+            if (HeavyKnockbackTimer > 0)
+            {
+                HeavyKnockbackTimer--;
+                if (!HeavyKnockbackPlayer.IsWithinBounds(Main.maxPlayers))
+                    return;
+                Player player = Main.player[HeavyKnockbackPlayer];
+                if (player == null)
+                    return;
+
+                foreach (var n in Main.ActiveNPCs)
+                {
+                    if (npc.whoAmI != n.whoAmI && n.Hostile())
+                    {
+                        var hitbox = npc.Hitbox;
+                        hitbox.Inflate(12, 12);
+                        if (hitbox.Intersects(n.Hitbox))
+                        {
+                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.HorizontalDirectionTo(npc.Center).NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.HorizontalDirectionTo(n.Center).NonZeroSign(), true, DamageClass.Melee);
+                            HeavyKnockbackTimer = 0;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
 
         public override void PostAI(NPC npc)
         {

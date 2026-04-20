@@ -1192,6 +1192,11 @@ namespace FargowiltasSouls.Core.Globals
                         ItemID.ThornHook));
                     break;
 
+
+                case NPCID.Nymph:
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 4));
+                    break;
+
                 default:
                     break;
             }

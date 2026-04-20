@@ -4218,3 +4218,8 @@ Squirrelisa: {
 	// DisplayName: Furalisa
 	// Tooltip: "'Chara Z. Dra'"
 }
+
+Terrorclaw: {
+	// DisplayName: Terrorclaw
+	// Tooltip: Slash enemies at close range
+}

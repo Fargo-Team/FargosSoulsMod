@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Player player = Main.LocalPlayer;
             bool wiz = player.ForceEffect<GladiatorSpears>();
             bool buff = player.HasBuff<GladiatorBuff>();
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged)) / (buff ? 4 : 6);
+            scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) / (buff ? 4 : 6);
             if (scaling < 0)
                 scaling = 0;
             if (wiz)
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             scaling = (int)Math.Round((decimal)scaling, MidpointRounding.AwayFromZero);
 
             int divisor = (buff ? 4 : 6) / (player.ForceEffect<GladiatorSpears>() ? 2 : 1);
-            damageClass = DamageClass.Ranged;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             return 100 / divisor;
         }

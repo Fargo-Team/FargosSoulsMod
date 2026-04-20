@@ -4108,7 +4108,7 @@ TrojanPet: {
 	/* Tooltip:
 		'''
 		Summons miniature Trojan Squirrel
-		'It fits more squirrels that it appears'
+		'Can still fit more squirrels than it appears, somehow...'
 		''' */
 }
 
@@ -4117,7 +4117,7 @@ EarthRock: {
 	/* Tooltip:
 		'''
 		Summons Baby Earth
-		'The keepsake from the core itself!'
+		'A keepsake from the core itself!'
 		''' */
 }
 
@@ -4136,7 +4136,7 @@ BiteSizeBait: {
 	/* Tooltip:
 		'''
 		Summons Baronet, The Banished One
-		'The great warrior from the great Willbur's bloodline!'
+		'A great warrior descendant from Willbur's bloodline!'
 		''' */
 }
 
@@ -4270,5 +4270,5 @@ Squirrelisa: {
 
 Terrorclaw: {
 	// DisplayName: Terrorclaw
-	// Tooltip: Slash enemies at close range
+	// Tooltip: ""
 }

@@ -1685,7 +1685,7 @@ CrystalSkull: {
 	/* Tooltip:
 		'''
 		Grants immunity to Dazed and Webbed
-		Increases damage dealt by 15% and damage taken by 20%
+		Increases damage dealt by 15%, but increases damage taken by 15%
 		Enemies are less likely to target you
 		Summons a crystal skull that charges energy as you attack, releasing a barrage once energy is fully charged
 		'Part of a collective consciousness'

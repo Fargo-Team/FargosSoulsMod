@@ -343,7 +343,7 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    SetCD(entity, 20);
+                    SetCD(entity, 10);
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -379,8 +379,8 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.Y *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    SetCD(entity, 20);
-
+                    SetCD(entity, 10);
+                    
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

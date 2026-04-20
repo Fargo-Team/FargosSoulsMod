@@ -393,6 +393,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.GraniteFlyer:
                     {
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Geode, 10, 1, 3));
+                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.NightVisionHelmet, 20));
                     }
                     break;
                 case NPCID.Raven:

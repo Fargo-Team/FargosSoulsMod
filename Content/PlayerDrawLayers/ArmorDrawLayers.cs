@@ -297,7 +297,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
                 drawInfo.drawPlayer.legPosition +
                 drawInfo.legVect +
-                new Vector2(player.direction == -1 ? 2 : -2, player.gravDir == 1 ? 2 : 10);
+                new Vector2(player.direction == -1 ? 0 : 0, player.gravDir == 1 ? -12 : -16)
+                + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height] * player.gravDir;
 
             if (!player.isDisplayDollOrInanimate)
             {

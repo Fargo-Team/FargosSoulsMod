@@ -4135,7 +4135,7 @@ Squirrelisa: {
 
 Terrorclaw: {
 	DisplayName: Terrorclaw
-	Tooltip: ""
+	Tooltip: "Slash enemies at medium range"
 }
 
 WiffleBat: {

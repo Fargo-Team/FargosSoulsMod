@@ -8,12 +8,12 @@ ClientConfig: {
 
 	ItemDisabledTooltip: {
 		Label: Disabled Effect Tooltip
-		Tooltip: If true, items with any effects disabled by the Effect Toggler will have a tooltip line stating this.
+		Tooltip: Items with any effects disabled by the Effect Toggler have a tooltip line for this.
 	}
 
 	ItemBalanceTooltip: {
 		Label: Item Change Tooltips
-		Tooltip: Determines which items with changed effects will have a tooltip line stating this.
+		Tooltip: Items that are changed in Eternity Mode have a tooltip line explaining the change.
 	}
 
 	RainbowHealThreshold: {
@@ -68,12 +68,12 @@ ClientConfig: {
 
 	WikiNotification: {
 		Label: Wiki Notification
-		Tooltip: When enabled, a chat notification for the wiki is sent on entering the world
+		Tooltip: A notification for the Wiki is sent on entering the world
 	}
 
 	MusicModNotification: {
 		Label: Music Mod Notification
-		Tooltip: When enabled, a chat notification for the music mod is sent on entering the world
+		Tooltip: A notification for the Music Mod is sent on entering the world
 	}
 
 	CooldownBarInformationStyle: {

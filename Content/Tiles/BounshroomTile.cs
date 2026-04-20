@@ -202,7 +202,7 @@ namespace FargowiltasSouls.Content.Tiles
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    BigBounshroomTile.SetCD(entity, 20);
+                    BigBounshroomTile.SetCD(entity, 10);
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

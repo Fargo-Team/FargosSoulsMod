@@ -1383,6 +1383,11 @@ namespace FargowiltasSouls.Content.Projectiles
                 }
             }
 
+            if (MushroomBounceCD > 0)
+            {
+                MushroomBounceCD--;
+            }
+
             if (projectile.friendly && projectile.aiStyle == ProjAIStyleID.Yoyo && player.HasEffect<NinjaEffect>() && NinjaEffect.PlayerCanHaveBuff(player))
             {
                 Vector2 nextPos = projectile.position + projectile.velocity;
@@ -1868,7 +1873,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
                         }
-                        MushroomBounceCD = 20;
+                        MushroomBounceCD = 10;
                         return false;
                     }
                 }

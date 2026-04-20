@@ -4209,7 +4209,7 @@ LivingWoodPlanksPlatform: {
 
 Soulpiercer: {
 	// DisplayName: Soulpiercer
-	// Tooltip: ""
+	// Tooltip: Thrown javelins explode after hitting tiles
 }
 
 Squirrelisa: {

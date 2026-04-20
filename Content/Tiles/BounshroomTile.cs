@@ -194,9 +194,12 @@ namespace FargowiltasSouls.Content.Tiles
                 {
                     if (entity is Player player)
                     {
-                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
-                            mult = 1.2f;
-
+                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above 
+                        {
+                            if (player.controlJump)
+                                mult = 1.2f;
+                            player.RefreshExtraJumps();
+                        }
                     }
                     entity.velocity.Y *= -mult;
                     if (Math.Abs(entity.velocity.Y) < 3)

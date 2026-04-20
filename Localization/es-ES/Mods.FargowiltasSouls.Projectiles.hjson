@@ -210,7 +210,7 @@
 // DeviDeathray.DisplayName: Love Ray
 // DeviDeathraySmall.DisplayName: Love Ray
 // DeviLightBeam.DisplayName: Light Ray
-// GolemBeam.DisplayName: Blazing Deathray
+// GolemBeam.DisplayName: Metal Crusher
 // PhantasmalDeathrayML.DisplayName: Phantasmal Deathray II
 // PhantasmalDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 // PhantasmalDeathrayWOF.DisplayName: Divine Deathray
@@ -307,7 +307,7 @@
 // GoldenShowerHoming.DisplayName: Golden Shower
 // GoldenShowerWOF.DisplayName: Golden Shower
 // GolemBoulder.DisplayName: Boulder
-// GolemDeathraySmall.DisplayName: Blazing Deathray
+// GolemDeathraySmall.DisplayName: Metal Crusher
 // GolemFireball.DisplayName: Fireball
 // GolemGeyser.DisplayName: Geyser
 // GolemGeyser2.DisplayName: Geyser
@@ -930,7 +930,7 @@
 // BabyEarth.DisplayName: Baby Earth
 // ProbeLaserHostile.DisplayName: Death Laser
 // Rambo.DisplayName: Rambo
-// TreeChainsawProj.DisplayName: Tree Chainsaw
+// TreeChainsawProj.DisplayName: Splintering Chainsaw
 // TreeChainsawSplinter.DisplayName: Wooden Splinter
 // FleshHandHeld.DisplayName: Flesh Hand
 // FleshHandLaser.DisplayName: Hand Laser
@@ -958,26 +958,26 @@
 // SquirrelScratch.DisplayName: Dynamite Squirrel
 // DynamiteSquirrel.DisplayName: Dynamite Squirrel
 // QueenSlimeFlash.DisplayName: Queen Slime Flash
-// CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+// CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 // BloodyGore.DisplayName: Bloody Gore
 // SwordHitbox.DisplayName: Sword
 // HazardCircle.DisplayName: Hazard Circle
 // SlimeBloodsplosion.DisplayName: Slime Explosion
 // ShadowflameSlash.DisplayName: Shadowflame Slash
 // ShadowflameStab.DisplayName: Shadowflame Stab
-// BrambleLeaf.DisplayName: Bramble Leaf
-// GolemDeathrayBig.DisplayName: Golem Deathray Big
+// BrambleLeaf.DisplayName: Magical Leaf
+// GolemDeathrayBig.DisplayName: Metal Crusher
 // BloodyTeeth.DisplayName: Bloody Teeth
-// RuneWizardStaffHeld.DisplayName: Rune Wizard Staff Held
-// RuneWizardAura.DisplayName: Rune Wizard Aura
-// RuneWizardStaffHostile.DisplayName: Rune Wizard Staff Hostile
-// RuneWizardStaffShot.DisplayName: Rune Wizard Staff Shot
-// RuneWizardStaffHostileShot.DisplayName: Rune Wizard Staff Hostile Shot
-// DemonFireballDash.DisplayName: Demon Fireball Dash
-// DeviMedusaTelegraph.DisplayName: Devi Medusa Telegraph
-// SilverSkewerProj.DisplayName: Silver Skewer Proj
-// TungstenSkewerProj.DisplayName: Tungsten Skewer Proj
-// BaronShockwave.DisplayName: Baron Shockwave
+// RuneWizardStaffHeld.DisplayName: Runeflame Staff
+// RuneWizardAura.DisplayName: Rune Ritual
+// RuneWizardStaffHostile.DisplayName: Runeflame Staff
+// RuneWizardStaffShot.DisplayName: Rune
+// RuneWizardStaffHostileShot.DisplayName: Rune
+// DemonFireballDash.DisplayName: Demon Dash
+// DeviMedusaTelegraph.DisplayName: Medusa Telegraph
+// SilverSkewerProj.DisplayName: Silver Skewer
+// TungstenSkewerProj.DisplayName: Tungsten Skewer
+// BaronShockwave.DisplayName: Water Shockwave
 // UndeadMinerBomb.DisplayName: Undead Miner Bomb
-// SoulpiercerProj.DisplayName: Soulpiercer Proj
-// TerrorclawProj.DisplayName: Terrorclaw Proj
+// SoulpiercerProj.DisplayName: Soulpiercer
+// TerrorclawProj.DisplayName: Terrorclaw

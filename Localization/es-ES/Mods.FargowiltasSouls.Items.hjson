@@ -3948,7 +3948,7 @@ TigerFood: {
 }
 
 TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
+	// DisplayName: Splintering Chainsaw
 	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 

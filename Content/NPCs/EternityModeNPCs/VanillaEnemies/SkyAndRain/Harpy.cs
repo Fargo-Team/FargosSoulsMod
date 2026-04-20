@@ -208,8 +208,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy) 
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
-            
+
             if (perched)
             {
                 t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched").Asset;

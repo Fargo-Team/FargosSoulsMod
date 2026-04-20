@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.UltrabrightHelmet)
                 .AddIngredient(ItemID.MiningShirt)
                 .AddIngredient(ItemID.MiningPants)
-                .AddIngredient(ItemID.CopperPickaxe)
+                .AddIngredient(ItemID.IronPickaxe)
                 .AddIngredient(ItemID.Geode)
                 .AddIngredient(ItemID.MagicLantern)
 

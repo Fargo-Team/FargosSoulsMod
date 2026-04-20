@@ -156,7 +156,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     int radius = 180;
                     Projectile.Opacity = 0;
-                    Projectile.damage = (int)(Projectile.damage * 1.25f);
                     Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
@@ -198,6 +197,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public override bool? CanDamage()
         {
             return ThrowState == 1 || ThrowState >= ExplosionDelay ? base.CanDamage() : false;
+        }
+
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (ThrowState >= ExplosionDelay && !Collision.CanHitLine(Projectile.Center, 1, 1, target.Center, 1, 1))
+                return false;
+            return base.CanHitNPC(target);
         }
 
         public override bool PreDraw(ref Color lightColor)

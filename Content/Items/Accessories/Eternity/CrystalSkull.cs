@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetDamage(DamageClass.Generic) += 0.15f;
-            player.endurance -= 0.2f;
+            player.endurance -= 0.15f;
             ActiveEffects(player, Item, true);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)

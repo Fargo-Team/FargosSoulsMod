@@ -4163,3 +4163,8 @@ Terrorclaw: {
 	// DisplayName: Terrorclaw
 	// Tooltip: ""
 }
+
+DesertEagle: {
+	// DisplayName: Desert Eagle
+	// Tooltip: ""
+}

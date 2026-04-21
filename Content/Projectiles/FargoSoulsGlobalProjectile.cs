@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
@@ -1834,7 +1835,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
                 return base.OnTileCollide(projectile, oldVelocity);
 
-            if (MushroomBounceCD > 0)
+            if (MushroomBounceCD > 0 || SoulsProjectileSets.FallingTileProjectile[projectile.type])
                 return base.OnTileCollide(projectile, oldVelocity);
 
             Rectangle futureHitbox = projectile.Hitbox;

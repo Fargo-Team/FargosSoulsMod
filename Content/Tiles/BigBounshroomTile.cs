@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles;
@@ -303,7 +304,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (GetCD(entity) > 0)
+            if (GetCD(entity) > 0 || (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
                 return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
 
             Tile tile = Main.tile[i, j];

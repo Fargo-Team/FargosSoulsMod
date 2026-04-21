@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             target.AddBuff(BuffID.Frostburn, 120);
             // Flask debuff support is abysmal so here's what I could best gather.
-            Player player = Main.player[Projectile.owner];
+            /*Player player = Main.player[Projectile.owner];
             if (player != null && player.active && player.meleeEnchant != 0)
             {
                 int type = (player.meleeEnchant switch
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 {
                     target.AddBuff(type, duration);
                 }
-            }
+            }*/
         }
         public override bool PreAI()
         {

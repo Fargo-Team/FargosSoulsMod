@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (!Swinging) // reset hits
                 HitsLeft = 4;
 
-            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+            float increment = player.FargoSouls().CachedAttackSpeed;
 
             ItemTime += increment * (FreezeTime <= 0 ? 1f : 0.25f);
 

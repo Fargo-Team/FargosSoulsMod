@@ -14,5 +14,20 @@ namespace FargowiltasSouls.Common.Collections
                 ProjectileID.CoolWhipProj,
                 ProjectileID.WeatherPainShot
                 );
+        public static bool[] FallingTileProjectile = ProjectileFactory.CreateBoolSet(false);
+    }
+
+    public class SoulsProjectileSystem : ModSystem
+    {
+        public override void PostSetupContent()
+        {
+            foreach (var TileInfo in TileID.Sets.FallingBlockProjectile)
+            {
+                if (TileInfo != null)
+                {
+                    SoulsProjectileSets.FallingTileProjectile[TileInfo.FallingProjectileType] = true;
+                }
+            }
+        }
     }
 }

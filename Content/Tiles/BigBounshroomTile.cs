@@ -308,6 +308,10 @@ namespace FargowiltasSouls.Content.Tiles
                 return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
 
             Tile tile = Main.tile[i, j];
+            if (tile.IsActuated)
+            {
+                return false;
+            }
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);

@@ -304,6 +304,9 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.GiantWormHead or NPCID.DiggerHead:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.WormTooth, 1, 3, 9));
                     break;
+                case NPCID.UndeadMiner:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(4, ItemID.MiningPants, ItemID.MiningShirt));
+                    break;
                 case var _ when Mimics.Contains(npc.type):
                     switch (npc.type)
                     {
@@ -390,6 +393,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.GraniteFlyer:
                     {
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Geode, 10, 1, 3));
+                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.NightVisionHelmet, 20));
                     }
                     break;
                 case NPCID.Raven:

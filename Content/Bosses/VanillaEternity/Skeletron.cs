@@ -1016,6 +1016,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC otherHand = Main.npc.First(n => n.type == npc.type && n.ai[0] != npc.ai[0] && npc.ai[1] == n.ai[1]);
             if (otherHand == null || !otherHand.active || otherHand.type != npc.type)
             {
+                npc.realLife = -1;
                 npc.StrikeInstantKill();
                 return;
             }

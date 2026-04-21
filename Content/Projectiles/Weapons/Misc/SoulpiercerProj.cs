@@ -72,6 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             Projectile.Animate(3);
+            Lighting.AddLight(Projectile.oldPosition, TorchID.Purple);
 
             if (ThrowState == 0) //while held
             {
@@ -155,7 +156,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     int radius = 180;
                     Projectile.Opacity = 0;
-                    Projectile.damage = (int)(Projectile.damage * 1.25f);
                     Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
@@ -199,6 +199,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             return ThrowState == 1 || ThrowState >= ExplosionDelay ? base.CanDamage() : false;
         }
 
+        public override bool? CanHitNPC(NPC target)
+        {
+
+            return base.CanHitNPC(target);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
             var texture = Projectile.GetTexture();
@@ -233,7 +239,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 Main.spriteBatch.ResetToDefault();
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture, drawPos: center, rotation: rotation);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Lighting.GetColor((int)Projectile.oldPosition.X / 16, (int)Projectile.oldPosition.Y / 16), texture, drawPos: center, rotation: rotation);
             return false;
         }
     }

@@ -125,7 +125,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         //        #endregion
 
         #region maso acc
-
         public void OnLandingEffects()
         {
             if (Falling) //landing

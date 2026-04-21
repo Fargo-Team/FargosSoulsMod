@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
             return (int)(AncientShadowBolt.BaseDamage(Main.LocalPlayer));
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 AshadowProc(player, target);
             }
         }
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<AncientShadowBolt>() ? 105 : 20) * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<AncientShadowBolt>() ? 105 : 20);
         public static void AshadowProc(Player player, NPC target)
         {
             if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())

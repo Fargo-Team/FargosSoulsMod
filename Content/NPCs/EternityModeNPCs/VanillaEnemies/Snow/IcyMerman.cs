@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             // reduced opacity when hiding
-            if (State == 0)
+            if (State == 0 && !npc.IsABestiaryIconDummy)
             {
                 Texture2D texture = TextureAssets.Npc[npc.type].Value;
                 Rectangle frame = npc.frame;

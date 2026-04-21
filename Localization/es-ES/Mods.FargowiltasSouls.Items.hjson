@@ -1611,7 +1611,7 @@ CrystalSkull: {
 	/* Tooltip:
 		'''
 		Grants immunity to Dazed and Webbed
-		Increases damage dealt by 15% and damage taken by 20%
+		Increases damage dealt by 15%, but increases damage taken by 15%
 		Enemies are less likely to target you
 		Summons a crystal skull that charges energy as you attack, releasing a barrage once energy is fully charged
 		'Part of a collective consciousness'
@@ -4157,7 +4157,22 @@ Squirrelisa: {
 
 Terrorclaw: {
 	// DisplayName: Terrorclaw
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Slash enemies at medium range
+		'The sinister appendage of a defeated foe...'
+		''' */
+}
+
+WiffleBat: {
+	// DisplayName: Wiffle Bat
+	/* Tooltip:
+		'''
+		Inflicts heavy chain knockback
+		Knock enemies into other enemies to deal extra damage
+		<right> to throw a ball into the air which can be hit by the bat
+		'The blood is gushing bright'
+		''' */
 }
 
 DesertEagle: {

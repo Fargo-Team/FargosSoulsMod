@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Player player = Main.LocalPlayer;
             scaling = BorealEffect.BaseDamage(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
             if (scaling < 0) scaling = 0;
-            damageClass = DamageClass.Ranged;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             return 50;
         }
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             float snowballDamage = baseDamage / 2;
             if (player.HeldItem != null && player.HeldItem.IsWeaponWithDamageClass())
             {
-                snowballDamage *= player.ActualClassDamage(DamageClass.Ranged) / player.ActualClassDamage(player.HeldItem.DamageType);
+                snowballDamage = FargoSoulsUtil.HighestDamageTypeScaling(player, (int)snowballDamage) / player.ActualClassDamage(player.HeldItem.DamageType);
                 float softcap = player.ForceEffect<BorealEffect>() ? 60f : 12f;
                 if (snowballDamage > softcap) // diminishing returns
                     snowballDamage = (float)Math.Round(((2f * softcap) + snowballDamage) / 3f); // (https://www.desmos.com/calculator/vyaqqoegxq)

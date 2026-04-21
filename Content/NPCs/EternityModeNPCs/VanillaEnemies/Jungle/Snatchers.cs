@@ -681,6 +681,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+
             Asset<Texture2D> vine = npc.type == NPCID.AngryTrapper ? TextureAssets.Chain14 : npc.type == NPCID.Snatcher ? TextureAssets.Chain5 : TextureAssets.Chain4;
             Asset<Texture2D> t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Jungle", "Snatchers").Asset;
             Rectangle JawLeft = new();

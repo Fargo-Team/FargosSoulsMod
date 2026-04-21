@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<DarkArtistEnchant>();
         public override bool MinionEffect => true;
-        public static int BaseDamage(Player player) => (int)(72 * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)(72 * player.ActualClassDamage(DamageClass.Summon));
         public override void PostUpdateEquips(Player player)
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<FlameburstMinion>()] == 0)

@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Tiles
             }
         }
 
-        // thank you random ass person on tmod discord
+        // adapted from https://hst.sh/egaqereboy.cs by putan
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Tiles
             }
         }
 
-        //wow thanks calamity mod (i dont know how to code)
+        // referenced AstralGrass from Calamity here
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);
@@ -153,6 +153,10 @@ namespace FargowiltasSouls.Content.Tiles
             if (BigBounshroomTile.GetCD(entity) > 0)
                 return false;
             Tile tile = Main.tile[i, j];
+            if (tile.IsActuated)
+            {
+                return false;
+            }
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
@@ -194,15 +198,18 @@ namespace FargowiltasSouls.Content.Tiles
                 {
                     if (entity is Player player)
                     {
-                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
-                            mult = 1.2f;
-
+                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above 
+                        {
+                            if (player.controlJump)
+                                mult = 1.2f;
+                            player.RefreshExtraJumps();
+                        }
                     }
                     entity.velocity.Y *= -mult;
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    BigBounshroomTile.SetCD(entity, 20);
+                    BigBounshroomTile.SetCD(entity, 10);
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

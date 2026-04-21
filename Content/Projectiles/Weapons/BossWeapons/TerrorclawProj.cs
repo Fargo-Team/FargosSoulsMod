@@ -21,9 +21,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         int TrailLength = 20;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 1;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = TrailLength;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 1;
+            ProjectileID.Sets.TrailCacheLength[Type] = TrailLength;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -69,6 +69,39 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             HitsLeft--;
 
             target.AddBuff(BuffID.Frostburn, 120);
+            // Flask debuff support is abysmal so here's what I could best gather.
+            /*Player player = Main.player[Projectile.owner];
+            if (player != null && player.active && player.meleeEnchant != 0)
+            {
+                int type = (player.meleeEnchant switch
+                {
+                    1 => BuffID.Venom,
+                    2 => BuffID.CursedInferno,
+                    3 => BuffID.OnFire,
+                    4 => BuffID.Midas,
+                    5 => BuffID.Ichor,
+                    6 => BuffID.Confused,
+                    7 => -1,
+                    8 => BuffID.Poisoned,
+                    _ => -1
+                });
+                int duration = (type switch
+                {
+                    -1 => -1,
+                    BuffID.Venom => 60 * Main.rand.Next(5, 10),
+                    BuffID.CursedInferno => 60 * Main.rand.Next(3, 7),
+                    BuffID.OnFire => 60 * Main.rand.Next(3, 7),
+                    BuffID.Midas => 60 * 2,
+                    BuffID.Ichor => 60 * Main.rand.Next(10, 20),
+                    BuffID.Confused => 60 * Main.rand.Next(1, 4),
+                    BuffID.Poisoned => 60 * Main.rand.Next(5, 10),
+                    _ => -1
+                });
+                if (type != -1 && duration != -1)
+                {
+                    target.AddBuff(type, duration);
+                }
+            }*/
         }
         public override bool PreAI()
         {
@@ -90,7 +123,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (!Swinging) // reset hits
                 HitsLeft = 4;
 
-            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+            float increment = player.FargoSouls().CachedAttackSpeed;
 
             ItemTime += increment * (FreezeTime <= 0 ? 1f : 0.25f);
 
@@ -242,8 +275,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture.Width, num156);
             Vector2 origin = rectangle.Size() / 2f;

@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Tiles
             }
         }
 
-        // thank you random ass person on tmod discord
+        // adapted from https://hst.sh/egaqereboy.cs by putan
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Tiles
             }
         }
 
-        //wow thanks calamity mod (i dont know how to code)
+        // referenced AstralGrass from Calamity here
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);

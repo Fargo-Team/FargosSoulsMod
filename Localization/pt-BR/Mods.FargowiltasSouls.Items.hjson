@@ -4221,7 +4221,11 @@ Squirrelisa: {
 
 Terrorclaw: {
 	// DisplayName: Terrorclaw
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Slash enemies at medium range"
+		'The sinister appendage of a defeated foe...'
+		''' */
 }
 
 WiffleBat: {
@@ -4231,5 +4235,6 @@ WiffleBat: {
 		Inflicts heavy chain knockback
 		Knock enemies into other enemies to deal extra damage
 		<right> to throw a ball into the air which can be hit by the bat
+		'The blood is gushing bright'
 		''' */
 }

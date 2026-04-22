@@ -17,7 +17,6 @@ using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Furniture.MusicBoxes;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
@@ -175,7 +174,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedDevi,
                     () => true,
                     [
-                        ModContent.ItemType<DeviMusicBox>(),
+                        ModContent.Find<ModItem>("FargowiltasMusic", "DeviMusicBox").Type,
                         ModContent.ItemType<DeviatingEnergy>(),
                         ModContent.ItemType<DeviTrophy>(),
                         ModContent.ItemType<ChibiHat>(),
@@ -191,7 +190,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedAbom,
                     () => true,
                     [
-                        ModContent.ItemType<AbominationnP1MusicBox>(),
+                        ModContent.Find<ModItem>("FargowiltasMusic", "AbominationnP1MusicBox").Type,
                         ModContent.ItemType<AbomEnergy>(),
                         ModContent.ItemType<AbomTrophy>(),
                         ModContent.ItemType<BabyScythe>(),
@@ -207,7 +206,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedMutant,
                     () => true,
                     [
-                        ModContent.ItemType<MutantMusicBox>(),
+                        ModContent.Find<ModItem>("FargowiltasMusic", "MutantMusicBox").Type,
                         ModContent.ItemType<EternalEnergy>(),
                         ModContent.ItemType<MutantTrophy>(),
                         ModContent.ItemType<SpawnSack>(),
@@ -220,12 +219,14 @@ namespace FargowiltasSouls
 
                 #region champions
 
+                int championMusicBox = ModContent.Find<ModItem>("FargowiltasMusic", "ChampionMusicBox").Type;
+
                 Add("MiniBoss",
                     "TimberChampion",
                     [ModContent.NPCType<TimberChampion>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TimberChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<TimberForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<TimberForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false
                 );
@@ -234,7 +235,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<TerraChampion>(), ModContent.NPCType<TerraChampionBody>(), ModContent.NPCType<TerraChampionTail>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TerraChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<TerraForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<TerraForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false,
                     "Content/Bosses/Champions/Terra/TerraChampion_Still"
@@ -244,7 +245,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<EarthChampion>(), ModContent.NPCType<EarthChampionHand>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.EarthChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<EarthForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<EarthForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false,
                     "Content/Bosses/Champions/Earth/EarthChampion_Still"
@@ -254,7 +255,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<NatureChampion>(), ModContent.NPCType<NatureChampionHead>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.NatureChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<NatureForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<NatureForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false,
                     "Content/Bosses/Champions/Nature/NatureChampion_Still"
@@ -264,7 +265,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<LifeChampion>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.LifeChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<LifeForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<LifeForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false,
                     "Content/Bosses/Champions/Life/LifeChampion_Still"
@@ -274,7 +275,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<ShadowChampion>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.ShadowChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<DeathForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<DeathForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false
                 );
@@ -283,7 +284,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<SpiritChampion>(), ModContent.NPCType<SpiritChampionHand>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.SpiritChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<SpiritForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<SpiritForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false,
                     "Content/Bosses/Champions/Spirit/SpiritChampion_Still"
@@ -293,7 +294,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<WillChampion>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.WillChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<WillForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<WillForce>()).Append(championMusicBox).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     false
                 );
@@ -303,7 +304,7 @@ namespace FargowiltasSouls
                     [ModContent.NPCType<CosmosChampion>()],
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion],
                     () => true,
-                    new List<int>(BaseForce.EnchantsIn<CosmoForce>()).Append(ModContent.ItemType<ChampionMusicBox>()).ToList(),
+                    new List<int>(BaseForce.EnchantsIn<CosmoForce>()).Append(ModContent.Find<ModItem>("FargowiltasMusic", "EridanusMusicBox").Type).ToList(),
                     [ModContent.ItemType<SigilOfChampions>()],
                     true
                 );
@@ -319,6 +320,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel],
                     () => true,
                     [
+                        ModContent.Find<ModItem>("FargowiltasMusic", "TrojanMusicBox").Type,
                         ModContent.ItemType<TrojanSquirrelTrophy>(),
                         ModContent.ItemType<TreeChainsaw>(),
                         ModContent.ItemType<AcornCannon>(),
@@ -335,6 +337,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight],
                     () => true,
                     [
+                        ModContent.Find<ModItem>("FargowiltasMusic", "LifelightMusicBox").Type,
                         ModContent.ItemType<LifelightTrophy>(),
                         ModContent.ItemType<EnchantedLifeblade>(),
                         ModContent.ItemType<Lightslinger>(),
@@ -353,6 +356,7 @@ namespace FargowiltasSouls
                     () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.BanishedBaron],
                     () => true,
                     [
+                        ModContent.Find<ModItem>("FargowiltasMusic", "BaronP1MusicBox").Type,
                         ModContent.ItemType<BaronTrophy>(),
                         ModContent.ItemType<TheBaronsTusk>(),
                         ModContent.ItemType<RoseTintedVisor>(),

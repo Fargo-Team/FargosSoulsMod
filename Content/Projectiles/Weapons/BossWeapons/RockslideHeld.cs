@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
 
                 //dust
-                Projectile p = Main.projectile.FirstOrDefault(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI, null);
+                Projectile p = Main.projectile.FirstOrDefault(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI, null)!;
                 if (p != null && owner.CheckMana(owner.HeldItem))
                 {
                     shakeAmount = p.ai[1] - 4f;

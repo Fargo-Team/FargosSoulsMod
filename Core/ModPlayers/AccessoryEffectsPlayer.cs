@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.GetCooldown<FrigidGraspKeyEffect>() > 0)
                 return;
 
-            if (!Player.CheckMana(6, true))
+            if (!Player.CheckMana(6, true)) // schmoov is probably reworking this so I'm not fixing it lol
                 return;
 
             Player.SetCooldown<FrigidGraspKeyEffect>(20);

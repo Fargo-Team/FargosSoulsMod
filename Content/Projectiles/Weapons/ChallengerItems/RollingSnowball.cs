@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             Player player = Main.player[Projectile.owner];
 
-            if (player.dead || !player.active || player.HeldItem.type != ModContent.ItemType<SnowballStaff>() || !player.channel || !player.CheckMana(player.HeldItem.mana))
+            if (player.dead || !player.active || player.HeldItem.type != ModContent.ItemType<SnowballStaff>() || !player.channel || !player.CheckMana(player.HeldItem))
             {
                 Projectile.Kill();
                 return;

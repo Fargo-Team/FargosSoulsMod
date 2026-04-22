@@ -157,9 +157,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 if (timer % 6 == 0)
                 {
-                    if (player.inventory[player.selectedItem].UseSound != null)
-                        SoundEngine.PlaySound(player.inventory[player.selectedItem].UseSound.Value, Projectile.Center);
-                    bool checkmana = player.CheckMana(player.inventory[player.selectedItem].mana, true, false);
+                    if (player.HeldItem.UseSound != null)
+                        SoundEngine.PlaySound(player.HeldItem.UseSound.Value, Projectile.Center);
+                    bool checkmana = player.CheckMana(player.HeldItem, -1, true, false);
                     if (!checkmana)
                     {
                         Projectile.Kill();

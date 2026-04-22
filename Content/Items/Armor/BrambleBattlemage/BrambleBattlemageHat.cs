@@ -93,8 +93,12 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 if (item.useAnimation < item.useTime) 
                     useTime = item.useAnimation;
                 int manaCost = (int)Math.Ceiling(50f * useTime / 60f);
+                float reduce = 1f;
+                float mult = 1f;
+                CombinedHooks.ModifyManaCost(player, item, ref reduce, ref mult);
+                manaCost = (int)(manaCost * reduce * mult);
 
-                if (player.CheckMana(manaCost, true, false))
+                if (player.CheckMana(item, manaCost, true, false))
                 {
                     if (player.whoAmI == Main.myPlayer)
                     {

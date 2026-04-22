@@ -60,9 +60,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 return false;
             return base.CanHitNPC(target);
         }
+        public override bool CanHitPvp(Player target)
+        {
+            if (HitsLeft <= 0)
+                return false;
+            return base.CanHitPvp(target);
+        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             
+        }
+        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        {
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -102,6 +111,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     target.AddBuff(type, duration);
                 }
             }*/
+        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            HitsLeft--;
+
+            target.AddBuff(BuffID.Frostburn, 120);
         }
         public override bool PreAI()
         {
@@ -161,7 +176,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                        player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
@@ -192,7 +207,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                        player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
                 SwingRotation = MathHelper.SmoothStep(maxAngle, -maxAngle * 0.8f, swingProgress);
@@ -207,7 +222,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
             if (player.channel)
                 manualStop = false;
-            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem.mana, false);
+            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem, -1, false);
             if (cancel || manualStop)
             {
                 Projectile.Kill();
@@ -250,7 +265,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             player.heldProj = Projectile.whoAmI;
             player.itemTime = 2;
             player.itemAnimation = 2;
-            
+
 
             return false;
         }
@@ -324,7 +339,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
                 }
             }
-            
+
 
             Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
             return false;

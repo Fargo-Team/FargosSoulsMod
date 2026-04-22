@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using log4net.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -9,6 +10,7 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -488,6 +490,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
+
+            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
             //TODO: Add loot
             /*
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<BanishedBaronBag>()));

@@ -1,10 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
@@ -19,16 +21,30 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
     public class DesertEagle : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", Name);
+
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+        }
         public override void SetDefaults()
         {
-            Item.damage = 13;
+            Item.damage = 24;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
             Item.shoot = ModContent.ProjectileType<DesertEagleHoldout>();
             Item.channel = true;
             Item.noUseGraphic = true;
+            Item.rare = ItemRarityID.Blue;
+            Item.autoReuse = true;
         }
         public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanUseItem(Player player)
+        {
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<DesertEagleHoldout>()] >= 1)
+                return false;
+            return true;
+        }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -48,73 +64,116 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public int frameX = 0;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 17;
+            Main.projFrames[Type] = 18;
         }
         public override void SetDefaults()
         {
+            Projectile.width = 52;
+            Projectile.height = 50;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.tileCollide = false;
             Projectile.friendly = true;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.penetrate = -1;
+            Projectile.hide = true;
         }
         public bool justFiredShot;
-        public override void AI()
+
+        public float recoilTime;
+        public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
             DesertEagleModPlayer mp = player.GetModPlayer<DesertEagleModPlayer>();
 
-            Projectile.direction = player.direction;
             player.ChangeDir(player.DirectionTo(Main.MouseWorld).X.NonZeroSign());
-
-            if (Projectile.direction > 0)
-                Projectile.rotation += MathHelper.Pi;
+            Projectile.direction = Projectile.spriteDirection = player.direction;
 
             Projectile.rotation = Projectile.SafeDirectionTo(Main.MouseWorld).ToRotation();
+
+            if (Projectile.direction == -1)
+                Projectile.rotation -= MathHelper.Pi;
+
+            if (recoilTime >= 0)
+            {
+                recoilTime -= 0.18f;
+            }
+
+            Projectile.rotation += (recoilTime * -0.1f * Projectile.direction);
+
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
-            Projectile.Center += (Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 24);
+            Projectile.Center += (Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 12 - (Vector2.UnitY * 6));
 
-
-            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation);
+            float armRot = Projectile.rotation - (Projectile.direction == -1 ? -MathHelper.PiOver2 : MathHelper.PiOver2);
+            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRot);
 
             if (justFiredShot && Projectile.ai[0] != 1)
             {
-                if (++Projectile.frameCounter >= 7)
+                if (++Projectile.frameCounter >= 3)
                 {
                     Projectile.frameCounter = 0;
                     if (Projectile.frame++ >= 3)
                     {
-                        Projectile.frame = player.channel? 0 : 3;
+                        frameX = 0;
+                        Projectile.frame = 3;
                         justFiredShot = false;
                     }
                 }
             }
 
-            if (player.channel)
+            //goto reload
+            if (mp.shotsFired >= mp.MaxShots && Projectile.frame == 3)
             {
-                Projectile.timeLeft += 2;
-                player.heldProj = Projectile.whoAmI;
-                player.SetDummyItemTime(30);
+                Projectile.ai[0] = 1;
             }
-            Main.NewText("shots fired: " + mp.shotsFired);
-            Main.NewText("max shots: 8");
+
             //force reload
             if (Projectile.ai[2] == 1)
                 Projectile.ai[0] = 1;
+
+            if (player.channel)
+            {
+                Projectile.localAI[0] = 0;
+                player.heldProj = Projectile.whoAmI;
+                player.SetDummyItemTime(30);
+            }
+            else
+            {
+                if (Projectile.ai[0] != 1)
+                    ++Projectile.localAI[0];
+                if (Projectile.localAI[0] >= 25)
+                    Projectile.Kill();
+            }
+
+            if (Projectile.owner == Main.myPlayer)
+            {
+                if (!Main.mouseLeft)
+                    Projectile.hide = false;
+            }
+
             switch (Projectile.ai[0])
             {
                 case 0: //firing bullets
                     {
                         frameX = 0;
 
-                        if (--Projectile.ai[1] <= 0)
-                        {   
+                        if (player.channel)
+                            Projectile.ai[1]--;
+
+
+                        if (Projectile.ai[1] <= 0)
+                        {
+                            Projectile.frame = 0;
                             justFiredShot = true;
                             mp.shotsFired++;
-                            SoundEngine.PlaySound(SoundID.Item11, Projectile.Center);
+                            recoilTime = 4;
 
-                            if (mp.shotsFired >= mp.MaxShots)
-                                Projectile.ai[0] = 1; // goto spinny reload
+                            SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
+                            if (FargoSoulsUtil.HostCheck)
+                            {   
+                                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(Main.MouseWorld) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI); 
+                                int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
+                                Main.gore[i].timeLeft = 5;
+                            }
                             Projectile.ai[1] = 45;
                         }
                     }
@@ -122,33 +181,59 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                 case 1: //spinny reload
                     {
-                        frameX = 1;
-                        if (++Projectile.frameCounter >= 7)
+                        if (frameX != 1)
+                        {
+                            frameX = 1;
+                            Projectile.frame = 0;
+                        }
+                        if (++Projectile.frameCounter >= 3)
                         {
                             Projectile.frameCounter = 0;
-                            if (Projectile.frame++ >= Main.projFrames[Type])
+                            if (Projectile.frame++ >= Main.projFrames[Type] - 1)
                             {
-                                Projectile.frame = 0;
-                                Projectile.ai[0] = 0;
                                 mp.shotsFired = 0;
-
                                 if (Projectile.ai[2] == 1)
+                                {
                                     Projectile.Kill();
+                                    return false;
+                                }
+
+                                Projectile.frame = 3;
+                                frameX--;
+                                Projectile.ai[0] = 0;
                             }
                         }
                     }
                     break;
             }
+            return false;
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Rectangle rect = new(65 * frameX, 50 * Projectile.frame, 65, 50);
+            Texture2D glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", Name + "_glow").Value;
+            Rectangle rect = new(52 * frameX, 50 * Projectile.frame, 52, 50);
 
-            SpriteEffects effect = Projectile.direction == -1 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+
+            Player player = Main.player[Projectile.owner];
+            SpriteEffects effect = player.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
+            Main.EntitySpriteDraw(glowMask, Projectile.Center - Main.screenPosition, rect, Color.White, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
+
+            Texture2D muzzleFlash = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", "DesertEagleMuzzleFlash").Value;
+            if (Projectile.frame == 0)
+            {
+                Rectangle muzzleRect = new(0, 26 * Main.rand.Next(0, 3), 24, 26);
+
+                Vector2 flashPos = Projectile.Center +
+                    new Vector2(36 * player.direction, -6).RotatedBy(Projectile.rotation) +
+                    -
+                    Main.screenPosition;
+
+                Main.EntitySpriteDraw(muzzleFlash, flashPos, muzzleRect, Color.White, Projectile.rotation, muzzleRect.Size() / 2f, Projectile.scale, effect);
+            }
             return false;
         }
     }

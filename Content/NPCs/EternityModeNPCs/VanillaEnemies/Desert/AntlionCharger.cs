@@ -7,6 +7,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
@@ -22,7 +23,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             {
                 Player player = Main.player[npc.target];
                 Projectile spike = null;
-                if (TyrantlionTimer == 0)
+                if (TyrantlionTimer == 0 && NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
                 {
                     float dist = -1;
                     foreach (var p in Main.ActiveProjectiles)
@@ -72,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         {
                             if (npc.HasPlayerTarget)
                             {
-                                npc.velocity.X = npc.HorizontalDirectionTo(player.Center) * Math.Abs(player.Center.X - npc.Center.X) * 0.015f;
+                                npc.velocity.X = npc.HorizontalDirectionTo(player.Center) * Math.Abs(player.Center.X - npc.Center.X) * 0.01f;
                                 npc.velocity.Y = -10f;
                             }
                             TyrantlionTimer = 1;
@@ -98,7 +99,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                     if (Collision.SolidCollision(npc.position, npc.width, npc.height))
                     {
-                        npc.StrikeInstantKill();
+                        npc.rotation = 0;
+                        TyrantlionTimer = 0;
+                        npc.noTileCollide = false;
+                        npc.position.Y -= npc.velocity.Y;
+                        npc.noGravity = false;
                         return false;
                     }
                 }

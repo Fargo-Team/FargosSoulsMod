@@ -37,7 +37,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             Projectile.hide = true;
         }
-        public ref float Timer => ref Projectile.ai[0];
+        public ref float ShatterTimer => ref Projectile.ai[0];
+        public ref float Timer => ref Projectile.localAI[0];
+        public ref float Direction => ref Projectile.ai[1];
         public ref float Owner => ref Projectile.ai[2];
 
         public ref float SpriteVariant => ref Projectile.localAI[2];
@@ -87,6 +89,37 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     p.Spawn();
                 }
             }
+
+            if (ShatterTimer > 0)
+            {
+                int telegraphTime = 90;
+                ShatterTimer++;
+
+                Vector2 dustPos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+                Vector2 vel = -Direction * Vector2.UnitX;
+                vel *= Main.rand.NextFloat(1f, 14f);
+                vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                p.Spawn();
+
+                if (ShatterTimer >= telegraphTime)
+                {
+                    ShatterTimer = 0;
+                    Projectile.netUpdate = true;
+
+
+                    for (int i = 0; i < 16; i++)
+                    {
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            vel = -Direction * Vector2.UnitX;
+                            vel *= Main.rand.NextFloat(1f, 10f);
+                            vel = vel.RotateTowards(-Vector2.UnitY.ToRotation(), 0.2f);
+                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), vel, ModContent.ProjectileType<SandstoneRocks>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        }
+                    }
+                }
+            }
             Timer++;
         }   
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -103,7 +136,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (Main.rand.NextBool(500))
                     Projectile.frame = 3;
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Vector2 drawCenter = Projectile.Center;
+            if (ShatterTimer > 0)
+                drawCenter.X += Main.rand.NextFloat(-4, 4);
+            Projectile.direction = Projectile.spriteDirection = Direction.NonZeroSign();
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: drawCenter);
             return false;
         }
     }

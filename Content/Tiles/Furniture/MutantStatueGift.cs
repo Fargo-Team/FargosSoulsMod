@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
 {
     public class MutantStatueGift : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.MutantStatueGift.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

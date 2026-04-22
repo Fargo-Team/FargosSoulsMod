@@ -80,5 +80,13 @@ namespace FargowiltasSouls.Content.Items
         {
             return !LumUtils.AnyBosses();
         }
+
+        public override void AddRecipes()
+        {
+            Recipe.Create(ModContent.Find<ModItem>("FargowiltasMusic", "MainMenuMusicBox").Type)
+            .AddIngredient(this)
+            .AddIngredient(ItemID.MusicBox)
+            .Register();
+        }
     }
 }

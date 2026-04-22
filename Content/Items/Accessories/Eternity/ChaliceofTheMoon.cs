@@ -1,5 +1,8 @@
-﻿using Fargowiltas.Common.Systems.Collections;
+﻿using Fargowiltas;
+using Fargowiltas.Common.Systems;
+using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Buffs;
+using Fargowiltas.Utilities.Extensions;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -10,6 +13,7 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -124,9 +128,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override void PostUpdateEquips(Player player)
         {
-
+            Dictionary<int, PotionToggle> toggles = player.TryGetModPlayer(out FargoPlayer fPlayer) ? fPlayer.PotionToggler.Toggles : null!;
             foreach (int buff in ChaliceBuffs)
             {
+                if (toggles != null && toggles.Values.FirstOrDefault(v => v.BuffID == buff) is PotionToggle toggle && !toggle.ToggleBool)
+                    continue;
                 int duration = buff == BuffID.Lucky ? 60 * 60 * 15 : 2;
                 player.AddBuff(buff, duration);
             }

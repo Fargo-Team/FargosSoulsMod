@@ -46,6 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public ref float FreezeTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float HitsLeft => ref Projectile.localAI[2];
+        public const int HitCap = 10;
 
         float[] OldRotations = null;
         public override bool? CanDamage() => Swinging ? base.CanDamage() : false;
@@ -68,10 +69,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            
+            if (HitsLeft != HitCap)
+            {
+                modifiers.FinalDamage *= (float)Math.Pow(0.95d, (double)(HitCap - HitsLeft));
+            }
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
+            if (HitsLeft != HitCap)
+            {
+                modifiers.FinalDamage *= (float)Math.Pow(0.95d, (double)(HitCap - HitsLeft));
+            }
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -136,7 +144,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 FreezeTime--;
 
             if (!Swinging) // reset hits
-                HitsLeft = 4;
+                HitsLeft = HitCap;
 
             float increment = player.FargoSouls().CachedAttackSpeed;
 

@@ -478,10 +478,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     pos.Y -= 24f;
                     return pos;
                 }
-                for (int i = 0; i < antlions; i++)
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 pos = GetPos(i);
-                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)pos.X, (int)pos.Y, NPCID.WalkingAntlion);
+                    for (int i = 0; i < antlions; i++)
+                    {
+                        Vector2 pos = GetPos(i);
+                        NPC.NewNPC(NPC.GetSource_FromThis(), (int)pos.X, (int)pos.Y, NPCID.WalkingAntlion);
+                    }
                 }
             }
             if (Timer > Duration)

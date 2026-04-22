@@ -58,6 +58,7 @@ using static Terraria.GameContent.Creative.CreativePowers;
 [assembly: InternalsVisibleTo("FargoSeeds")]
 [assembly: InternalsVisibleTo("FargowiltasCrossmod")]
 [assembly: InternalsVisibleTo("FargowiltasSoulsDLC")]
+[assembly: InternalsVisibleTo("Satanist")]
 namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod

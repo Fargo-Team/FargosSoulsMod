@@ -220,7 +220,7 @@ namespace FargowiltasSouls
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"] = new MiscShaderData(Main.PixelShaderRef, "QueenSlime");
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityQueenSlime"));
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"].UseImage2("Images/Extra_" + 179);
-                
+
                 GameShaders.Misc["FargowiltasSouls:KingSlime"] = new MiscShaderData(Main.PixelShaderRef, "QueenSlime");
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityKingSlime"));
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage2("Images/Extra_" + 179);
@@ -610,8 +610,8 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW.Call("AddWorldGenToggle", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
-                BOBW.Call("SetCategoryPriority", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", -9999f);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
+                BOBW?.Call("SetCategoryPriority", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", -9999f);
 
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
@@ -1101,7 +1101,7 @@ namespace FargowiltasSouls
         public static bool NoBiomeNormalSpawn(NPCSpawnInfo spawnInfo) => NormalSpawn(spawnInfo) && NoBiome(spawnInfo) && NoZone(spawnInfo);
 
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
-        {   
+        {
             //yummy vanilla code 
             Asset<Texture2D> val = FargoAssets.UI.MainMenu.TitleLinkButtons;
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
@@ -1124,7 +1124,7 @@ namespace FargowiltasSouls
             List<TitleLinkButton> titleLinks = fargoTitleLinks;
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 85 - 22) - upBump);
             for (int i = 0; i < titleLinks.Count; i++)
-            {          
+            {
                 titleLinks[i].Draw(Main.spriteBatch, anchorPosition);
                 anchorPosition.X += 30f;
             }

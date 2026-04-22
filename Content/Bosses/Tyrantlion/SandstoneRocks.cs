@@ -25,7 +25,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void SetDefaults()
         {
-            Main.projFrames[Type] = 8;
             Projectile.width = 16;
             Projectile.height = 16;
             Projectile.aiStyle = -1;

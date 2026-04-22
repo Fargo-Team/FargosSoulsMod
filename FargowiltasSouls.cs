@@ -38,6 +38,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
@@ -52,7 +53,11 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 
-
+[assembly: InternalsVisibleTo("Fargowiltas")]
+[assembly: InternalsVisibleTo("FargowiltasMusic")]
+[assembly: InternalsVisibleTo("FargoSeeds")]
+[assembly: InternalsVisibleTo("FargowiltasCrossmod")]
+[assembly: InternalsVisibleTo("FargowiltasSoulsDLC")]
 namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod

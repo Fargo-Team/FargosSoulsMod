@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
@@ -42,8 +43,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Eyeleash>())
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerEye"))
+            .AddIngredient<Eyeleash>()
+            .AddIngredient<EnergizerEye>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

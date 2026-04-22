@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             .Register();
 
             Recipe.Create(ItemID.GrilledSquirrel, 1)
-            .AddIngredient(ModContent.ItemType<TopHatSquirrelCaught>())
+            .AddIngredient<TopHatSquirrelCaught>()
             .AddTile(TileID.CookingPots)
             .Register();
         }

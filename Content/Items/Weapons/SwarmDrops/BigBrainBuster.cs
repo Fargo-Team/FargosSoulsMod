@@ -1,6 +1,8 @@
+using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -53,8 +55,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "BrainStaff")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerBrain"))
+            .AddIngredient<BrainStaff>()
+            .AddIngredient<EnergizerBrain>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

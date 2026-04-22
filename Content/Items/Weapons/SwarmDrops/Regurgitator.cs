@@ -1,5 +1,7 @@
+using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -47,8 +49,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "FleshHand")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerWall"))
+            .AddIngredient<FleshHand>()
+            .AddIngredient<EnergizerWall>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

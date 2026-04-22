@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddRecipeGroup("FargowiltasSouls:AnyCobaltHead")
                 .AddIngredient(ItemID.CobaltBreastplate)
                 .AddIngredient(ItemID.CobaltLeggings)
-                .AddIngredient(null, "AncientCobaltEnchant")
+                .AddIngredient<AncientCobaltEnchant>()
                 .AddIngredient(ItemID.ScarabBomb, 10)
                 .AddIngredient(ItemID.ExplosivePowder, 50)
 

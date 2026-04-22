@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -244,13 +246,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerMoon"))
-                .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<BrokenSpearhead>())
-                .AddIngredient(ModContent.ItemType<MutantEye>())
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                //.AddIngredient<EnergizerMoon>()
+                .AddIngredient<EternalEnergy>(30)
+                .AddIngredient<AbomEnergy>(30)
+                .AddIngredient<DeviatingEnergy>(30)
+                .AddIngredient<BrokenSpearhead>()
+                .AddIngredient<MutantEye>()
+                .AddTile<CrucibleCosmosSheet>()
                 .Register();
         }
     }

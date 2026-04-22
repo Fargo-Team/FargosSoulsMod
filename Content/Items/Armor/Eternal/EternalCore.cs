@@ -43,11 +43,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NekomiHoodie>())
-            .AddIngredient(ModContent.ItemType<GaiaPlate>())
-            .AddIngredient(ModContent.ItemType<StyxChestplate>())
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 16)
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddIngredient<NekomiHoodie>()
+            .AddIngredient<GaiaPlate>()
+            .AddIngredient<StyxChestplate>()
+            .AddIngredient<EternalEnergy>(16)
+            .AddTile<CrucibleCosmosSheet>()
             .Register();
         }
     }

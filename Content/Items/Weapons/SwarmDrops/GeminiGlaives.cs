@@ -1,5 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -93,10 +97,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "TwinRangs")         
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerTwins"))
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<TwinRangs>()         
+            .AddIngredient<EnergizerTwins>()
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

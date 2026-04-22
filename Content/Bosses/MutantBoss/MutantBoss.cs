@@ -225,19 +225,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnSpawn(IEntitySource source)
         {
-            if (ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC modNPC))
+            int n = NPC.FindFirstNPC(ModContent.NPCType<Mutant>());
+            if (n != -1 && n != Main.maxNPCs)
             {
-                int n = NPC.FindFirstNPC(modNPC.Type);
-                if (n != -1 && n != Main.maxNPCs)
-                {
-                    NPC.Bottom = Main.npc[n].Bottom;
-                    TownNPCName = Main.npc[n].GivenName;
+                NPC.Bottom = Main.npc[n].Bottom;
+                TownNPCName = Main.npc[n].GivenName;
 
-                    Main.npc[n].life = 0;
-                    Main.npc[n].active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                }
+                Main.npc[n].life = 0;
+                Main.npc[n].active = false;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
             }
             AuraCenter = NPC.Center;
         }
@@ -785,11 +782,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         EdgyBossText(GFBQuote(36));
                         if (NPC.position.Y < 0)
                             NPC.position.Y = 0;
-                        if (FargoSoulsUtil.HostCheck && ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                        if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()))
                         {
                             FargoSoulsUtil.ClearHostileProjectiles(2, NPC.whoAmI);
 
-                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Mutant>());
                             if (n != Main.maxNPCs)
                             {
                                 Main.npc[n].homeless = true;
@@ -4427,9 +4424,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.life = 0;
                 NPC.dontTakeDamage = false;
                 NPC.checkDead();
-                if (FargoSoulsUtil.HostCheck && ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                if (FargoSoulsUtil.HostCheck && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()))
                 {
-                    int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                    int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Mutant>());
                     if (n != Main.maxNPCs)
                     {
                         Main.npc[n].homeless = true;

@@ -1,4 +1,5 @@
 ﻿
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -110,13 +111,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             CreateRecipe()
 
             //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerMoon"));
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<BrokenBlade>())
-            .AddIngredient(ModContent.ItemType<BurningDesire>())
+            .AddIngredient<EternalEnergy>(30)
+            .AddIngredient<AbomEnergy>(30)
+            .AddIngredient<DeviatingEnergy>(30)
+            .AddIngredient<BrokenBlade>()
+            .AddIngredient<BurningDesire>()
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

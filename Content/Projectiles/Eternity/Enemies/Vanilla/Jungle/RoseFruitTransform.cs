@@ -6,6 +6,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using ReLogic.Content;
 using Terraria.GameContent;
+using Fargowiltas.Content.Items.Summons.Mutant;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 {
@@ -61,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 case States.Fruit:
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int i = Item.NewItem(Projectile.InheritSource(Projectile), Projectile.Center, ModContent.Find<ModItem>("Fargowiltas", "PlanterasFruit").Type);
+                        int i = Item.NewItem(Projectile.InheritSource(Projectile), Projectile.Center, ModContent.ItemType<PlanterasFruit>());
                         Main.item[i].velocity = 10 * Vector2.UnitX.RotatedBy(npc.rotation);
                     }
                     Projectile.Kill();

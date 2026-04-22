@@ -1,4 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -44,10 +48,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "Dicer")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerPlant"))
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<Dicer>()
+            .AddIngredient<EnergizerPlant>()
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

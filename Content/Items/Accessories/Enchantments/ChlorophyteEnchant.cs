@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddRecipeGroup("FargowiltasSouls:AnyChloroHead")
                 .AddIngredient(ItemID.ChlorophytePlateMail)
                 .AddIngredient(ItemID.ChlorophyteGreaves)
-                .AddIngredient(null, "JungleEnchant")
+                .AddIngredient<JungleEnchant>()
                 .AddIngredient(ItemID.ChlorophyteClaymore)
                 .AddIngredient(ItemID.JungleRose) // replace later
 

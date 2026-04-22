@@ -17,8 +17,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<MutantStatue>())
-                .AddIngredient(ModContent.ItemType<Masochist>())
+                .AddIngredient<MutantStatue>()
+                .AddIngredient<Masochist>()
                 .Register();
         }
     }

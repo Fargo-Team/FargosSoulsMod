@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.XenoStaff)
             //.AddIngredient(ItemID.EmpressBlade) //terraprisma
 
-            .AddTile(ModContent.TileType<LuminiteOmniforgeTile>())
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
 
             //alt recipe with abom energy instead of weapons
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnySentryAccessory")
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
             .AddIngredient(ItemID.EmpressBlade) // Terraprisma
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

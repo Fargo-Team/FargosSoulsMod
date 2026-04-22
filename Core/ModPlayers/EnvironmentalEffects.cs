@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             //TryBouncingBlocks();
         }
 
-        
+
 
         private void EvilWaterDust(int dustId)
         {
@@ -543,14 +543,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         private void SpaceBreathMeter()
         {
-            if (!Player.buffImmune[BuffID.Suffocation] && Player.whoAmI == Main.myPlayer)
+            Item helm = Player.armor[0];
+            bool SpaceBreathImmune = helm.type == ItemID.FishBowl || helm.type == ItemID.GoldGoldfishBowl || Player.accDivingHelm || Player.spaceGun || Player.buffImmune[BuffID.Suffocation];
+            if (!SpaceBreathImmune && Player.whoAmI == Main.myPlayer)
             {
-                bool immunity = !Player.armor[0].IsAir && (Player.armor[0].type == ItemID.FishBowl || Player.armor[0].type == ItemID.GoldGoldfishBowl);
-                if (Player.accDivingHelm || Player.spaceGun)
-                    immunity = true;
-
                 bool inLiquid = Collision.DrownCollision(Player.position, Player.width, Player.height, Player.gravDir);
-                if (!inLiquid && !immunity)
+                if (!inLiquid)
                 {
                     Player.breath -= 3;
                     if (++MasomodeSpaceBreathTimer > 20)

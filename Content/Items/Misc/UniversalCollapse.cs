@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<GalacticReformer>(), 100)
+            .AddIngredient<GalacticReformer>(100)
             .AddTile<LuminiteOmniforgeTile>()
 
             .Register();

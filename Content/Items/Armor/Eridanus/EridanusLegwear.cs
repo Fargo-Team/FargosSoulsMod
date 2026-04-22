@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Eridanium>(), 5)
+            .AddIngredient<Eridanium>(5)
             .AddIngredient(ItemID.FragmentSolar, 5)
             .AddIngredient(ItemID.FragmentVortex, 5)
             .AddIngredient(ItemID.FragmentNebula, 5)

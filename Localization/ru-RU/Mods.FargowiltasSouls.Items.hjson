@@ -4112,8 +4112,8 @@ DesertEagle: {
 	/* Tooltip:
 		'''
 		<left> to fire a Bullet
+		<right> to twirl the gun and refill ammo
 		Needs to be reloaded every 8 shots
-		<right> to forcefully reload the gun
 
 		''' */
 }

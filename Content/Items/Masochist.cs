@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items
 
         public override void AddRecipes()
         {
-            Recipe.Create(ModContent.Find<ModItem>("FargowiltasMusic", "MainMenuMusicBox").Type)
+            Recipe.Create(ModContent.TryFind("FargowiltasMusic", "MainMenuMusicBox", out ModItem box) ? box.Type : ItemID.MusicBox)
             .AddIngredient(this)
             .AddIngredient(ItemID.MusicBox)
             .Register();

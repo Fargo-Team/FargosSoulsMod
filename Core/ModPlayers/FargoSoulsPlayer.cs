@@ -238,11 +238,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     EternityDifficultyOption.EnableEternity();
             }
 
-            if (ClientConfig.Instance.MusicModNotification && !ModLoader.TryGetMod("FargowiltasMusic", out Mod _))
-            {
-                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoMusic1"), Color.LimeGreen);
-                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoMusic2"), Color.LimeGreen);
-            }
             if (!ModLoader.TryGetMod("FargowiltasCrossmod", out Mod soulsDLC))
             {
                 List<string> supportedMods = [];

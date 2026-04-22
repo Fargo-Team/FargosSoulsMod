@@ -1,3 +1,5 @@
+using Fargowiltas.Content.Projectiles;
+using Fargowiltas.Content.Projectiles.Explosives;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
@@ -1139,7 +1141,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
         {
-            if (ModContent.TryFind("Fargowiltas", "SpawnProj", out ModProjectile spawnProj) && projectile.type == spawnProj.Type)
+            if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
                 return null;
             }
@@ -1577,7 +1579,7 @@ namespace FargowiltasSouls.Content.Projectiles
             ProjectileID.StickyDynamite,
             ProjectileID.WetBomb,
             ProjectileID.Explosives,
-            ModContent.Find<ModProjectile>("Fargowiltas", "ShurikenProj").Type
+            ModContent.ProjectileType<ShurikenProj>()
         ];
 
         public override bool CanHitPlayer(Projectile projectile, Player target)

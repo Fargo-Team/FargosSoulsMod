@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -143,7 +144,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.bloodMoon)
                 {
                     if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || Main.LocalPlayer.statLifeMax < 200) //pre boss, disable some events
-                        && ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC abom) && !NPC.AnyNPCs(abom.Type))
+                        && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                     {
                         FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));
                         Main.bloodMoon = false;

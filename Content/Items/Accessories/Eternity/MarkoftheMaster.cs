@@ -119,15 +119,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<PumpkingsCape>())
-            .AddIngredient(ModContent.ItemType<IceQueensShield>())
-            .AddIngredient(ModContent.ItemType<SaucerControlConsole>())
-            .AddIngredient(ModContent.ItemType<BetsysHeart>())
-            .AddIngredient(ModContent.ItemType<MutantAntibodies>())
-            .AddIngredient(ModContent.ItemType<PrecisionSeal>())
-            .AddIngredient(ModContent.ItemType<ChaliceofTheMoon>())
+            .AddIngredient<PumpkingsCape>()
+            .AddIngredient<IceQueensShield>()
+            .AddIngredient<SaucerControlConsole>()
+            .AddIngredient<BetsysHeart>()
+            .AddIngredient<MutantAntibodies>()
+            .AddIngredient<PrecisionSeal>()
+            .AddIngredient<ChaliceofTheMoon>()
             .AddIngredient(ItemID.LunarBar, 15)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+            .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile<LuminiteOmniforgeTile>()
             .Register();

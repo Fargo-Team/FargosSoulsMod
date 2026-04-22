@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -700,7 +701,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // Dont do the anim if mutant already exists
             if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
-                || (ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC mutant) && NPC.AnyNPCs(mutant.Type)) || !SoulConfig.Instance.BossRecolors)
+                || NPC.AnyNPCs(ModContent.NPCType<Mutant>()) || !SoulConfig.Instance.BossRecolors)
             {
                 return true;
             }
@@ -728,7 +729,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (FargoSoulsUtil.HostCheck
                 && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
-                && ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC mutant) && !NPC.AnyNPCs(mutant.Type) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
+                && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
             {   
                 
                 // manual gore spawn

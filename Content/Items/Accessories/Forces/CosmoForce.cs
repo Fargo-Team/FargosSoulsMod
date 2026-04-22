@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
 
-            recipe.AddIngredient(ModContent.ItemType<Eridanium>(), 5);
+            recipe.AddIngredient<Eridanium>(5);
 
             recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();

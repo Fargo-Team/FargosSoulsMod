@@ -56,8 +56,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<TheSmallSting>())
-            .AddIngredient(ModContent.ItemType<EnergizerBee>())
+            .AddIngredient<TheSmallSting>()
+            .AddIngredient<EnergizerBee>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

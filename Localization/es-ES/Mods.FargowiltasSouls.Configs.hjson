@@ -71,11 +71,6 @@ ClientConfig: {
 		// Tooltip: A notification for the Wiki is sent on entering the world
 	}
 
-	MusicModNotification: {
-		// Label: Music Mod Notification
-		// Tooltip: A notification for the Music Mod is sent on entering the world
-	}
-
 	CooldownBarInformationStyle: {
 		// Label: Cooldown Bar Information
 		// Tooltip: Determines what extra information is displayed on the Cooldown Bars

@@ -4173,9 +4173,8 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		<left> to fire a Bullet
-		<right> to twirl the gun and refill ammo
-		Needs to be reloaded every 8 shots
-
+		Converts musket balls into special rounds that deal extra damage if you hit the center
+		Reloads every 8 shots
+		<right> to manually reload
 		''' */
 }

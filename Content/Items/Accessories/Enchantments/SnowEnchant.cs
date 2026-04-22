@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damage += (int)(damage * buildup * MULT_CAP(player)) / 2;
             return damage;
         }
-        public const int SNOW_DELAY = 70;
+        public const int SNOW_DELAY = 60;
         public static int MULT_CAP(Player player) => player.HasEffect<NatureEffect>() ? 16 : 8;
         public static int SNOW_CAP(Player player) => SNOW_DELAY * MULT_CAP(player);
         public override void PostUpdateEquips(Player player)
@@ -135,7 +135,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP(player);
                         int type = nature ? ModContent.ProjectileType<NatureSporeCloud>() : ModContent.ProjectileType<SnowEnchantMist>();
                         int dmg = nature ? NatureEffect.DamageFormula(player) : DamageFormula(player);
-                        Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, type, DamageFormula(player), 2f, player.whoAmI, ai2: buildup);
+                        Vector2 pos = Vector2.Lerp(player.Center, target.Center, 0.5f);
+                        Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, type, DamageFormula(player), 2f, player.whoAmI, ai2: buildup);
 
                         modPlayer.SnowEnchantBuildup -= SNOW_CAP(player);
                         if (modPlayer.SnowEnchantBuildup < 0)

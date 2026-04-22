@@ -80,8 +80,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Unburrow = 1,
             Scream = 2
         }
+        public static Asset<Texture2D>[] TyrantlionUpperArm;
+        public static Asset<Texture2D>[] TyrantlionLowerArm;
 
-        public static Asset<Texture2D> TyrantlionLimbs;
+        public float[,] UpperArmRotations = new float[2, 2];
+        public float[,] LowerArmRotations = new float[2, 3];
+
+        public int[] UpperArmDirections = [-1, 1];
+        public int[] LowerArmDirections = [-1, 1];
 
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
@@ -104,7 +110,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (!Main.dedServ)
             {
                 TyrantlionHead = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionHead").Asset;
-                TyrantlionLimbs = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionLimbs").Asset;
+                TyrantlionUpperArm = new Asset<Texture2D>[2];
+                for (int i = 0; i < 2; i++)
+                    TyrantlionUpperArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Upper{i}").Asset;
+                TyrantlionLowerArm = new Asset<Texture2D>[3];
+                for (int i = 0; i < 3; i++)
+                    TyrantlionLowerArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Lower{i}").Asset;
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -276,7 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             else if (Timer < burrowTime + telegraphTime) // unburrow
             {
                 HeadFrameType = (int)HeadAnimationID.Unburrow;
-                int unburrowTime = 30;
+                int unburrowTime = Enraged ? 10 : 30;
 
                 float burrowStart = burrowTime + telegraphTime - unburrowTime;
                 if (Timer == burrowStart)
@@ -519,6 +530,76 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             
             HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
             spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
+
+            // ARMS
+
+            // offset from npc.center
+            Vector2[] basePositions = [new Vector2(NPC.width * -0.25f, NPC.height * -0.0f), new Vector2(NPC.width * 0.25f, NPC.height * -0.0f), new Vector2(NPC.width * -0.3f, NPC.height * 0.2f), new Vector2(NPC.width * 0.3f, NPC.height * 0.2f)];
+
+            // to make the overlap correct
+            int[] armLengthsUpper = [16, 28];
+            int[] armLengthsLower = [24, 32, 40];
+
+            UpperArmRotations[0, 0] = -MathHelper.PiOver2 * 0.1f;
+            UpperArmRotations[0, 1] = -MathHelper.PiOver2 * 0.6f;
+
+            UpperArmRotations[1, 0] = -MathHelper.PiOver2 * 0.1f;
+            UpperArmRotations[1, 1] = -MathHelper.PiOver2 * 0.6f;
+
+            LowerArmRotations[0, 0] = 0;
+            LowerArmRotations[0, 1] = -MathHelper.PiOver2 * 0.7f;
+            LowerArmRotations[0, 2] = MathHelper.PiOver2 * 0.85f;
+
+            LowerArmRotations[1, 0] = 0;
+            LowerArmRotations[1, 1] = -MathHelper.PiOver2 * 0.7f;
+            LowerArmRotations[1, 2] = MathHelper.PiOver2 * 0.85f;
+
+            // UPPER
+            for (int i = 0; i < 2; i++)
+            {
+                int d = UpperArmDirections[i];
+                Vector2 armPos = drawPos + basePositions[i];
+                for (int j = 0; j < 2; j++)
+                {
+                    var tex = TyrantlionUpperArm[j].Value;
+                    var origin = tex.Size() / 2;
+                    float armRot = UpperArmRotations[i, j];
+                    if (d < 0)
+                    {
+                        armRot = MathHelper.Pi - armRot;
+                    }
+                    armRot += rot;
+                    SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+                    float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
+
+                    spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
+
+                    armPos += armRot.ToRotationVector2() * armLengthsUpper[j] * NPC.scale;
+                }
+            }
+            // LOWER
+            for (int i = 0; i < 2; i++)
+            {
+                int d = LowerArmDirections[i];
+                Vector2 armPos = drawPos + basePositions[i + 2];
+                for (int j = 0; j < 3; j++)
+                {
+                    var tex = TyrantlionLowerArm[j].Value;
+                    var origin = tex.Size() / 2;
+                    float armRot = LowerArmRotations[i, j];
+                    if (d < 0)
+                    {
+                        armRot = MathHelper.Pi - armRot;
+                    }
+                    armRot += rot;
+                    SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+                    float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
+
+                    spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
+
+                    armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
+                }
+            }
             return false;
         }
 

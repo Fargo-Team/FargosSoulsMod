@@ -1,4 +1,5 @@
 ﻿using System;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -14,12 +15,94 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.WalkingAntlion, NPCID.GiantWalkingAntlion);
         int DigTimer = 0;
         int DigCancelTimer = 0;
+        int TyrantlionTimer = 0;
         public override bool SafePreAI(NPC npc)
         {
             if (npc.HasPlayerTarget)
             {
                 Player player = Main.player[npc.target];
-                if (player.Alive())
+                Projectile spike = null;
+                if (TyrantlionTimer == 0)
+                {
+                    float dist = -1;
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive<TyrantlionSpike>())
+                        {
+                            float dist2 = npc.Distance(p.Center);
+                            if ((dist < 0 || dist2 < dist) && dist2 < 3000)
+                            {
+                                dist = dist2;
+                                spike = p;
+                            }
+                        }
+
+                    }
+                }
+                if (spike != null)
+                {
+                    if (Math.Abs(npc.Center.X - spike.Center.X) < spike.width / 2)
+                    {
+                        DigTimer--;
+
+                        Vector2 desiredPos = spike.Top;
+                        npc.velocity *= 0.95f;
+                        npc.velocity = npc.velocity.ClampLength(0, 3f);
+                        npc.velocity += npc.DirectionTo(desiredPos) * 0.2f;
+                        npc.noGravity = true;
+                        npc.spriteDirection = npc.direction = npc.velocity.X.NonZeroSign();
+
+                        float desiredRot = npc.velocity.ToRotation();
+                        if (npc.direction < 0)
+                        {
+                            desiredRot += MathHelper.Pi;
+                            desiredRot = MathHelper.WrapAngle(desiredRot);
+                        }
+
+                        npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
+
+                        Vector2 mouthpos = npc.Center + new Vector2(30 * npc.direction, npc.height / 10).RotatedBy(npc.rotation);
+                        Dust d = Dust.NewDustPerfect(mouthpos + Main.rand.NextVector2Circular(1, 1), DustID.YellowStarfish, Scale: 1.5f);
+                        if (!Main.rand.NextBool(3))
+                            d.noGravity = true;
+                        else d.scale *= 0.7f;
+                        d.velocity -= 3 * Vector2.UnitX.RotatedBy(npc.rotation) * npc.direction;
+
+                        if (npc.Distance(desiredPos) < 20)
+                        {
+                            if (npc.HasPlayerTarget)
+                            {
+                                npc.velocity.X = npc.HorizontalDirectionTo(player.Center) * Math.Abs(player.Center.X - npc.Center.X) * 0.015f;
+                                npc.velocity.Y = -10f;
+                            }
+                            TyrantlionTimer = 1;
+                            DigTimer = 0;
+                            npc.noGravity = false;
+                            npc.noTileCollide = true;
+                        }
+
+                        return false;
+                    }
+                }
+                else if (TyrantlionTimer > 0)
+                {
+                    npc.spriteDirection = npc.direction = npc.velocity.X.NonZeroSign();
+                    float desiredRot = npc.velocity.ToRotation();
+                    if (npc.direction < 0)
+                    {
+                        desiredRot += MathHelper.Pi;
+                        desiredRot = MathHelper.WrapAngle(desiredRot);
+                    }
+
+                    npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
+
+                    if (Collision.SolidCollision(npc.position, npc.width, npc.height))
+                    {
+                        npc.StrikeInstantKill();
+                        return false;
+                    }
+                }
+                else if (player.Alive())
                 {
                     if (DigTimer >= 0)
                     {
@@ -47,7 +130,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                             desiredRot += MathHelper.Pi;
                             desiredRot = MathHelper.WrapAngle(desiredRot);
                         }
-                            
+
                         npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
 
                         Vector2 mouthpos = npc.Center + new Vector2(30 * npc.direction, npc.height / 10).RotatedBy(npc.rotation);

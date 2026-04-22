@@ -1,18 +1,23 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Particles;
+using log4net.Core;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 
-namespace FargowiltasSouls.Content.Bosses.Magmaw
+namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
     public class Tyrantlion : ModNPC
     {
-        public const bool LoadThis = false;
+        public const bool LoadThis = true;
         public override bool IsLoadingEnabled(Mod mod) => LoadThis;
         #region Variables
         public enum States
@@ -20,14 +25,22 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             RepositionWalls,
             Antlions,
             SandSpikes,
-            ClawSwipe
+            Summon
         }
+        public List<int> Attacks =>
+            [
+                (int)States.Antlions,
+                (int)States.SandSpikes,
+                (int)States.Summon
+            ];
         // AI-related
         /// <summary>
         /// The player the boss is targeting
         /// </summary>
         Player player => Main.player[NPC.target];
         public List<int> AvailableStates = [];
+        public bool FirstAppearance = true;
+        public bool Enraged = false;
         public ref float State => ref NPC.localAI[0];
         public ref float Timer => ref NPC.ai[0];
         public ref float AI1 => ref NPC.ai[1];
@@ -38,8 +51,15 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
         /// Contact damage
         /// </summary>
         public bool HitPlayer = true;
+        public int SummonCooldown = SummonCooldownMax;
+        public int PillarCooldown = PillarCooldownMax;
 
-        public Vector2 LockVector1 = Vector2.Zero;
+        public Vector2 LockVector1 = Vector2.Zero; // arena center 
+
+        public static int PillarDistance => 580;
+        public static int SummonCooldownMax => 5;
+        public static int PillarCooldownMax => 7;
+        public static Color DustColor => Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f);
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -61,6 +81,8 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
         }
+        public static int BaseWidth => 88;
+        public static int BaseHeight => 128;
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
@@ -71,10 +93,10 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
 
             NPC.knockBackResist = 0f;
 
-            NPC.width = 125;
-            NPC.height = 92;
+            NPC.width = 88;
+            NPC.height = 128;
 
-            NPC.boss = true;
+            //NPC.boss = true;
 
             NPC.lavaImmune = true;
             NPC.noGravity = true;
@@ -87,6 +109,8 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             SceneEffectPriority = SceneEffectPriority.BossLow;*/
 
             NPC.value = Item.buyPrice(0, 2);
+
+            NPC.hide = true;
 
         }
         public override Color? GetAlpha(Color drawColor)
@@ -147,26 +171,267 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
                 case States.SandSpikes:
                     SandSpikes();
                     break;
-                case States.ClawSwipe:
-                    ClawSwipe();
+                case States.Summon:
+                    Summon();
                     break;
             }
+            
+            NPC.position = NPC.Center;
+            NPC.width = (int)(NPC.scale * BaseWidth);
+            NPC.height = (int)(NPC.scale * BaseHeight);
+            NPC.Center = NPC.position;
+            Vector2 ground = FindGround(NPC.Bottom);
+            ground.Y += 8;
+            NPC.Bottom = new Vector2(NPC.Bottom.X, MathHelper.Lerp(MathF.Max(NPC.Bottom.Y, ground.Y - 16f), ground.Y, 0.5f));
+            NPC.velocity.Y *= 0;
+
+            if (Math.Abs(NPC.velocity.X) > 1)
+            {
+                Vector2 pos = NPC.Bottom - Vector2.UnitX * NPC.width / 2;
+                pos.X += Main.rand.NextFloat(NPC.width);
+                pos = FindGround(pos) - Vector2.UnitY * 8f;
+                Dust.NewDust(pos, 0, 8, DustID.Sand);
+            }
+
         }
         public void RepositionWalls()
         {
+            // burrow down
+            // burrow up (telegraph)
+            // spawn walls
+            // endlag
+            int burrowTime = 60;
+            int telegraphTime = Enraged ? 25 : FirstAppearance ? 180 : 70;
+            int endlagTime = Enraged ? 10 : 30;
 
+
+            if (Timer < burrowTime) // burrow
+            {
+                HitPlayer = false;
+                if (FirstAppearance)
+                {
+                    Timer = burrowTime;
+                    NPC.scale = 0;
+                    return;
+                }
+                float progress = Timer / burrowTime;
+                NPC.scale = MathHelper.SmoothStep(1, 0, progress);
+            }
+            else if (Timer == burrowTime) // get new position
+            {
+                HitPlayer = false;
+                NPC.Bottom = player.Bottom;
+                NPC.Bottom = FindGround(NPC.Bottom);
+                NPC.netUpdate = true;
+
+                foreach (var p in Main.ActiveProjectiles)
+                {
+                    if (p.TypeAlive<TyrantlionSpike>())
+                    {
+                        p.Kill();
+                    }
+                }
+            }
+            else if (Timer < burrowTime + telegraphTime) // unburrow
+            {
+                int unburrowTime = 30;
+
+                float burrowStart = burrowTime + telegraphTime - unburrowTime;
+                if (Timer == burrowStart)
+                {
+                    LockVector1 = NPC.Center;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            Vector2 pos = NPC.Center + Vector2.UnitX * i * PillarDistance;
+                            pos = FindGround(pos);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<TyrantlionSpike>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 1), 1f, Main.myPlayer, ai2: NPC.whoAmI);
+                        }
+                    }
+                }
+
+                if (Timer < burrowStart)
+                {
+                    HitPlayer = false;
+                    TelegraphDust(1, NPC.Bottom, BaseWidth);
+
+                    for (int i = -1; i <= 1; i += 2)
+                        TelegraphDust(1, NPC.Bottom + i * Vector2.UnitX * PillarDistance, 80);
+                }
+                else
+                {
+                    HitPlayer = true;
+                    float unbProgress = LumUtils.InverseLerp(burrowStart, burrowStart + unburrowTime, Timer);
+                    NPC.scale = MathHelper.SmoothStep(0, 1, unbProgress);
+
+                    for (int i = -1; i <= 1; i += 2)
+                    {
+                        Vector2 pos = NPC.Bottom + i * Vector2.UnitX * NPC.width / 2;
+                        Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
+                        vel *= Main.rand.NextFloat(2f, 6f) * NPC.scale;
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
+                        Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                        p.Spawn();
+                    }
+                }
+                    
+            }
+            else if (Timer == burrowTime + telegraphTime) // spike spawn, just erupted
+            {
+                NPC.scale = 1;
+            }
+            else // endlag
+            {
+                if (Timer >= burrowTime + telegraphTime + endlagTime)
+                {
+                    FirstAppearance = false;
+                    StateReset();
+                    return;
+                }
+            }
+            Timer++;
         }
         public void Antlions()
         {
+            int windup = 45;
+            int antlions = 2;
+            int antlionDelay = 70;
+            int endlag = 80;
+            if (Timer < windup)
+            {
+                if (Timer == windup - 1)
+                    AI2 = player.Center.X;
 
+                
+            }
+            else if (Timer >= windup && Timer < windup + antlions * antlionDelay)
+            {
+                int aTimer = (int)Timer - windup;
+                if (aTimer % antlionDelay == antlionDelay - 1)
+                {
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 pos = new(AI2, player.Center.Y);
+                        pos = FindGround(pos);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, -Vector2.UnitY * 18f, ModContent.ProjectileType<TyrantlionAntlion>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 1f), 2f, Main.myPlayer);
+                    }
+                    AI2 = player.Center.X;
+                }
+
+                Vector2 tpos = new(AI2, player.Center.Y);
+                tpos = FindGround(tpos);
+                TelegraphDust(1, tpos, 40);
+            }
+            else
+            {
+                if (Timer > windup + antlions * antlionDelay + endlag)
+                {
+                    StateReset();
+                    return;
+                }
+            }
+            Timer++;
         }
         public void SandSpikes()
         {
+            int attacks = 2;
+            int repositionTime = 40;
+            int telegraphTime = 50;
+            int midTime = 50;
+            int attackTime = repositionTime + telegraphTime + midTime; 
 
+            int endlagTime = 80;
+            ref float direction = ref AI2;
+            float attackTimer = Timer % attackTime;
+            if (attackTimer == repositionTime / 2)
+            {
+                direction = NPC.HorizontalDirectionTo(player.Center);
+            }
+            Vector2 startPos = NPC.Bottom + Vector2.UnitX * direction * NPC.width / 2;
+            float atkWidth = TyrantlionSpikeDiagonal.BaseWidth;
+            if (attackTimer < repositionTime)
+            {
+                Vector2 dest = player.Center + player.DirectionTo(NPC.Center) * (atkWidth / 2 + NPC.width / 2);
+                NPC.velocity.X = MathHelper.Lerp(NPC.velocity.X, (dest.X - NPC.Center.X) * 0.06f, 0.06f);
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -7f, 7f);
+            }
+            else if (attackTimer < repositionTime + telegraphTime)
+            {
+                NPC.velocity *= 0.86f;
+                if (Timer < attackTime * attacks)
+                {
+                    int amt = 1;
+
+                    for (int i = 0; i < amt; i++)
+                    {
+                        Vector2 pos = startPos + Vector2.UnitX * direction * Main.rand.NextFloat(0, atkWidth);
+                        pos = FindGround(pos) - Vector2.UnitY * 8;
+                        Vector2 vel = -Vector2.UnitY + Vector2.UnitX * direction;
+                        vel *= Main.rand.NextFloat(1f, 10);
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
+                        Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                        p.Spawn();
+                    }
+                }
+               
+            }
+            else if (attackTimer == repositionTime + telegraphTime)
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Vector2 pos = startPos;
+                    pos.X += direction * NPC.width;
+                    pos = FindGround(pos);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<TyrantlionSpikeDiagonal>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 1), 1f, Main.myPlayer, ai2: direction);
+                }
+            }
+            else
+            {
+                NPC.velocity *= 0.86f;
+            }
+            if (Timer > attackTime * attacks + endlagTime)
+            {
+                StateReset();
+                return;
+            }
+            Timer++;
         }
-        public void ClawSwipe()
+        public void Summon()
         {
+            int Duration = 120;
 
+            if (Timer == 0)
+            {
+                int antlions = Main.rand.Next(2, 5);
+                int tumbleweeds = 5 - antlions;
+                Vector2 GetPos()
+                {
+                    Vector2 pos = NPC.Bottom;
+                    pos.X += (Main.rand.NextBool() ? 1 : -1) * 1600;
+                    pos.X += Main.rand.NextFloat(-300f, 300f);
+                    pos = FindGround(pos);
+                    pos.Y -= 24f;
+                    return pos;
+                }
+                for (int i = 0; i < antlions; i++)
+                {
+                    Vector2 pos = GetPos();
+                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)pos.X, (int)pos.Y, NPCID.WalkingAntlion);
+                }
+                for (int i = 0; i <  tumbleweeds; i++)
+                {
+                    Vector2 pos = GetPos();
+                    NPC.NewNPC(NPC.GetSource_FromThis(), (int)pos.X, (int)pos.Y, NPCID.Tumbleweed);
+                }
+            }
+            if (Timer > Duration)
+            {
+                StateReset();
+                SummonCooldown = SummonCooldownMax;
+                return;
+            }
+            Timer++;
         }
         #endregion
         #region Overrides
@@ -189,11 +454,17 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
         }
         #endregion
 
+        public override void DrawBehind(int index)
+        {
+            if (NPC.hide)
+                Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 drawPos = NPC.Center - screenPos;
             float rot = NPC.rotation;
+            rot += NPC.velocity.X / 80f;
             SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
@@ -242,6 +513,80 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
         #endregion
 
         #region Help Methods
+        public static Vector2 FindGround(Vector2 pos) => new Vector2(pos.X, LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y);
+        void StateReset(bool randomizeState = true)
+        {
+            NPC.TargetClosest(false);
+            if (Math.Abs(player.Center.X - LockVector1.X) > PillarDistance)
+            {
+                PillarCooldown = PillarCooldownMax;
+                randomizeState = false;
+                State = (int)States.RepositionWalls;
+                Enraged = true;
+            }
+            else if (PillarCooldown <= 0f)
+            {
+                PillarCooldown = PillarCooldownMax;
+                randomizeState = false;
+                State = (int)States.RepositionWalls;
+            }
+            if (randomizeState)
+            {
+                RandomizeState();
+                if (SummonCooldown > 0)
+                    SummonCooldown--;
+                if (PillarCooldown > 0)
+                    PillarCooldown--;
+            }
+                
+
+            Timer = 0;
+            AI2 = 0;
+            AI3 = 0;
+        }
+        void RandomizeState() // cycles between attacks in a random order: for increased variety
+        {
+            List<int> GetAttacks()
+            {
+                List<int> attacks = AvailableStates.ToArray().ToList(); // copy
+
+                attacks.Remove((int)State); // just to make sure
+
+                if (SummonCooldown > 0)
+                    attacks.Remove((int)States.Summon);
+
+                if (attacks.Count == 0)
+                {
+                    AvailableStates.Clear();
+                    AvailableStates.AddRange(Attacks);
+                    AvailableStates.Remove((int)State); //avoid possible repeat after refilling list
+                    attacks = GetAttacks();
+                }
+                return attacks;
+            }
+
+            int index;
+            var attacks = GetAttacks();
+            if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
+            {
+                index = Main.rand.Next(attacks.Count);
+                State = attacks[index];
+                AvailableStates.Remove((int)State);
+            }
+            NPC.netUpdate = true;
+        }
+        private static void TelegraphDust(int amt, Vector2 position, int width)
+        {
+            for (int i = 0; i < amt; i++)
+            {
+                Vector2 bottomleft = position - Vector2.UnitX * width / 2;
+                Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
+                pos = FindGround(pos) - Vector2.UnitY * 8;
+                Vector2 vel = -Vector2.UnitY * Main.rand.NextFloat(1, 10);
+                Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                p.Spawn();
+            }
+        }
         #endregion
     }
 }

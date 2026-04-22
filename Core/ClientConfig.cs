@@ -20,9 +20,6 @@ namespace FargowiltasSouls.Core
         public bool WikiNotification;
 
         [DefaultValue(true)]
-        public bool MusicModNotification;
-
-        [DefaultValue(true)]
         public bool ItemDisabledTooltip;
 
         public bool ItemBalanceTooltip;

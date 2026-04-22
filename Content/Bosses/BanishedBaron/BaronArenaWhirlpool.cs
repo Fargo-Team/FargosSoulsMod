@@ -249,7 +249,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (ValidProjs.Contains(p.type))
+                if (ValidProjs.AsReadOnly().Contains(p.type))
                 {
                     int dir = p.velocity.X.NonZeroSign();
                     if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X < location.X - threshold))

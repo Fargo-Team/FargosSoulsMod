@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,6 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
     public class TyrantlionAntlion : ModProjectile
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;

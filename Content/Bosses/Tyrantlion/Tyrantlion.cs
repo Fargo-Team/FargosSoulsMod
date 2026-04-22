@@ -1,9 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using log4net.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,6 +21,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
     public class Tyrantlion : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
+
         public const bool LoadThis = true;
         public override bool IsLoadingEnabled(Mod mod) => LoadThis;
         #region Variables
@@ -58,6 +62,24 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
         public Vector2 LockVector1 = Vector2.Zero; // arena center 
 
+        public static Asset<Texture2D> TyrantlionHead;
+        public int HeadFrameCounter;
+        public int HeadFrame;
+        public const int HeadFrameMax = 19;
+        public Rectangle HeadRect;
+        public int HeadFrameType;
+
+        public bool SideView;
+
+        public enum HeadAnimationID
+        {
+            Idle = 0,
+            Unburrow = 1,
+            Scream = 2
+        }
+
+        public static Asset<Texture2D> TyrantlionLimbs;
+
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
         public static int PillarCooldownMax => 7;
@@ -66,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         #region Standard
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = 1;
+            Main.npcFrameCount[NPC.type] = 9;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
 
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
@@ -75,6 +97,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             [
                 
             ]);
+
+            if (!Main.dedServ)
+            {
+                TyrantlionHead = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionHead").Asset;
+                TyrantlionLimbs = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionLimbs").Asset;
+            }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
@@ -236,6 +264,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             else if (Timer < burrowTime + telegraphTime) // unburrow
             {
+                HeadFrameType = (int)HeadAnimationID.Unburrow;
                 int unburrowTime = 30;
 
                 float burrowStart = burrowTime + telegraphTime - unburrowTime;
@@ -337,11 +366,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public void SandSpikes()
         {
+            SideView = true;
             int attacks = 2;
             int repositionTime = 40;
             int telegraphTime = 50;
             int midTime = 50;
-            int attackTime = repositionTime + telegraphTime + midTime; 
+            int attackTime = repositionTime + telegraphTime + midTime;
+
+            NPC.direction = NPC.DirectionTo(player.Center).X.NonZeroSign();
 
             int endlagTime = 80;
             ref float direction = ref AI2;
@@ -394,6 +426,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             if (Timer > attackTime * attacks + endlagTime)
             {
+                SideView = false;
                 StateReset();
                 return;
             }
@@ -467,14 +500,76 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Vector2 drawPos = NPC.Center - screenPos;
             float rot = NPC.rotation;
             rot += NPC.velocity.X / 80f;
-            SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
+            
+            HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
+            spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
             return false;
         }
 
         public override void FindFrame(int frameHeight)
-        {
+        {   
+            if (SideView)
+            {
+                NPC.frame.Y = frameHeight * 8;
+                HeadFrame = 18;
+                return;
+            }
+            switch (HeadFrameType)
+            {
+                case 0: //idle
+                    {
+                        if (++HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            if (HeadFrame++ >= 5)
+                                HeadFrame = 0;
+                        }
+                    }
+                    break;
+                case 1: //unburrow
+                    {
+                        if (HeadFrame < 6)
+                            HeadFrame = 6;
+                        if (++HeadFrameCounter >= 3)
+                        {
+                            HeadFrameCounter = 0;
+                            if (HeadFrame++ >= 10)
+                            {
+                                HeadFrame = 0;
+                                HeadFrameType = FirstAppearance? 2 : 0;
+                            }
+                        }
+                    }
+                    break;
+                case 2: //scream
+                    {
+                        if (HeadFrame < 10)
+                            HeadFrame = 10;
+                        if (++HeadFrameCounter >= 5)
+                        {
+                            HeadFrameCounter = 0;
+                            if (HeadFrame++ >= 17)
+                            {
+                                HeadFrame = 0;
+                                HeadFrameType = 0;
+                            }
+                        }
+                    }
+                    break;
+            }
+
+            if (++NPC.frameCounter >= 5)
+            {
+                NPC.frameCounter = 0;
+                NPC.frame.Y += frameHeight;
+                if (NPC.frame.Y >= frameHeight * (Main.npcFrameCount[Type] - 2))
+                {
+                    NPC.frame.Y = 0;
+                }
+            }
         }
         public override void OnKill()
         {

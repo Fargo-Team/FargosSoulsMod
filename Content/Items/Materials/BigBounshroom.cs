@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Bounshroom>(), 25)
+                .AddIngredient<Bounshroom>(25)
                 .AddTile(TileID.WorkBenches)
                 .AddCondition(Condition.InGraveyard)
                 .Register();

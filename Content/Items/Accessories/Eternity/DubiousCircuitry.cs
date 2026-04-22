@@ -61,14 +61,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<FusedLens>())
-            .AddIngredient(ModContent.ItemType<RemoteControl>())
-            .AddIngredient(ModContent.ItemType<ReinforcedPlating>())
+            .AddIngredient<FusedLens>()
+            .AddIngredient<RemoteControl>()
+            .AddIngredient<ReinforcedPlating>()
             .AddIngredient(ItemID.HallowedBar, 10)
             .AddIngredient(ItemID.SoulofFright, 5)
             .AddIngredient(ItemID.SoulofMight, 5)
             .AddIngredient(ItemID.SoulofSight, 5)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+            .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile(TileID.MythrilAnvil)
 

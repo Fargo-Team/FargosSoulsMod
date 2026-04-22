@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Buffs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -119,8 +120,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         ];
         public override void SetStaticDefaults()
         {
-            if (ModContent.TryFind("Fargowiltas", "Omnistation", out ModBuff omnibuff))
-                ChaliceBuffs.Add(omnibuff.Type);
+            ChaliceBuffs.Add(ModContent.BuffType<Omnistation>());
         }
         public override void PostUpdateEquips(Player player)
         {

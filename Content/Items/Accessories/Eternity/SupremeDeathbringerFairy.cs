@@ -89,13 +89,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SlimyShield>())
-            .AddIngredient(ModContent.ItemType<AgitatingLens>())
-            .AddIngredient(ModContent.ItemType<QueenStinger>())
-            .AddIngredient(ModContent.ItemType<Deerclawps>())
-            .AddIngredient(ModContent.ItemType<NecromanticBrew>())
+            .AddIngredient<SlimyShield>()
+            .AddIngredient<AgitatingLens>()
+            .AddIngredient<QueenStinger>()
+            .AddIngredient<Deerclawps>()
+            .AddIngredient<NecromanticBrew>()
             .AddIngredient(ItemID.HellstoneBar, 10)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
 
             .AddTile(TileID.DemonAltar)
 

@@ -1,3 +1,4 @@
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -137,9 +138,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool CanHitNPC(NPC target)
         {
-            if (target.type == ModContent.Find<ModNPC>("Fargowiltas", "Deviantt").Type
-                || target.type == ModContent.Find<ModNPC>("Fargowiltas", "Abominationn").Type
-                || target.type == ModContent.Find<ModNPC>("Fargowiltas", "Mutant").Type)
+            if (target.type == ModContent.NPCType<Deviantt>()
+                || target.type == ModContent.NPCType<Abominationn>()
+                || target.type == ModContent.NPCType<Mutant>())
                 return false;
 
             return base.CanHitNPC(target);
@@ -171,19 +172,16 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Main.projectile[i].Kill();
                 }
             }
-            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC))
+            int n = NPC.FindFirstNPC(ModContent.NPCType<Abominationn>());
+            if (n != -1 && n != Main.maxNPCs)
             {
-                int n = NPC.FindFirstNPC(modNPC.Type);
-                if (n != -1 && n != Main.maxNPCs)
-                {
-                    NPC.Bottom = Main.npc[n].Bottom;
-                    TownNPCName = Main.npc[n].GivenName;
+                NPC.Bottom = Main.npc[n].Bottom;
+                TownNPCName = Main.npc[n].GivenName;
 
-                    Main.npc[n].life = 0;
-                    Main.npc[n].active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                }
+                Main.npc[n].life = 0;
+                Main.npc[n].active = false;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
             }
         }
 
@@ -344,9 +342,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                     0f, Main.myPlayer);
                             }
 
-                            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                            if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                             {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Abominationn>());
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;
@@ -1582,9 +1580,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             FargoSoulsUtil.ClearHostileProjectiles(2, NPC.whoAmI);
 
-                            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                            if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                             {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Abominationn>());
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;

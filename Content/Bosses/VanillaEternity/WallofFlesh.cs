@@ -22,6 +22,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Color = Microsoft.Xna.Framework.Color;
 using System.Linq;
+using Fargowiltas.Content.Items.Misc;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -401,7 +402,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 WorldSavingSystem.WOFDroppedDeviGift2 = true;
 
                 npc.DropItemInstanced(npc.position, npc.Size, ItemID.GreaterHealingPotion, 15);
-                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.Find<ModItem>("Fargowiltas", "PylonCleaner").Type);
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<PylonCleaner>());
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ItemID.HallowedSeeds, 30);
             }
         }

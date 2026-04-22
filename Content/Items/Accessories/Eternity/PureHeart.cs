@@ -69,13 +69,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<RottingHeart>())
-            .AddIngredient(ModContent.ItemType<GuttedHeart>())
-            .AddIngredient(ModContent.ItemType<GelicWings>())
-            .AddIngredient(ModContent.ItemType<PungentEyeball>())
+            .AddIngredient<RottingHeart>()
+            .AddIngredient<GuttedHeart>()
+            .AddIngredient<GelicWings>()
+            .AddIngredient<PungentEyeball>()
             .AddIngredient(ItemID.ChlorophyteBar, 12)
             .AddIngredient(ItemID.GreenSolution, 50)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+            .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile(TileID.MythrilAnvil)
 

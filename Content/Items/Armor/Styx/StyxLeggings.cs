@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
@@ -32,8 +33,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             CreateRecipe()
             .AddIngredient(ItemID.SoulofFright, 15)
             .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

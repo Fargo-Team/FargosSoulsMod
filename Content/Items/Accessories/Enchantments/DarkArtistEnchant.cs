@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ApprenticeAltHead)
                 .AddIngredient(ItemID.ApprenticeAltShirt)
                 .AddIngredient(ItemID.ApprenticeAltPants)
-                .AddIngredient(null, "ApprenticeEnchant")
+                .AddIngredient<ApprenticeEnchant>()
                 .AddIngredient(ItemID.DD2FlameburstTowerT3Popper)
                 //.AddIngredient(ItemID.ShadowbeamStaff);
                 .AddIngredient(ItemID.InfernoFork)

@@ -1,3 +1,5 @@
+using Fargowiltas.Content.Items.Weapons;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Utilities;
@@ -333,19 +335,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void OnSpawn(IEntitySource source)
         {
-            if (ModContent.TryFind("Fargowiltas", "Squirrel", out ModNPC modNPC))
+            int n = NPC.FindFirstNPC(ModContent.NPCType<Squirrel>());
+            if (n != -1 && n != Main.maxNPCs)
             {
-                int n = NPC.FindFirstNPC(modNPC.Type);
-                if (n != -1 && n != Main.maxNPCs)
-                {
-                    NPC.Bottom = Main.npc[n].Bottom;
-                    TownNPCName = Main.npc[n].GivenName;
+                NPC.Bottom = Main.npc[n].Bottom;
+                TownNPCName = Main.npc[n].GivenName;
 
-                    Main.npc[n].life = 0;
-                    Main.npc[n].active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                }
+                Main.npc[n].life = 0;
+                Main.npc[n].active = false;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
             }
 
             //spawnfrag fix
@@ -1391,9 +1390,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel], -1);
 
-            if (ModContent.TryFind("Fargowiltas", "Squirrel", out ModNPC squrrl) && !NPC.AnyNPCs(squrrl.Type))
+            if (!NPC.AnyNPCs(ModContent.NPCType<Squirrel>()))
             {
-                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, squrrl.Type);
+                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Squirrel>());
                 if (n != Main.maxNPCs)
                 {
                     Main.npc[n].homeless = true;
@@ -1435,7 +1434,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             rule.OnSuccess(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             rule.OnSuccess(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SquirrelCharm>()));
-            rule.OnSuccess(ItemDropRule.Common(ModContent.Find<ModItem>("Fargowiltas", "LumberJaxe").Type, 10));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LumberJaxe>(), 10));
 
             npcLoot.Add(rule);
 

@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             .AddIngredient(ItemID.MagnetSphere)
             .AddIngredient(ItemID.FragmentVortex, 35)
             .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<CelestialRune>())
+            .AddIngredient<CelestialRune>()
             //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerCultist"))
 
             .AddTile<LuminiteOmniforgeTile>()

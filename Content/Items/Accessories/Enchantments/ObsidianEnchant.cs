@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ObsidianHelm)
                 .AddIngredient(ItemID.ObsidianShirt)
                 .AddIngredient(ItemID.ObsidianPants)
-                .AddIngredient(null, "AshWoodEnchant")
+                .AddIngredient<AshWoodEnchant>()
                 .AddIngredient(ItemID.ObsidianHorseshoe) 
                 .AddIngredient(ItemID.Obsidifish)      //.AddIngredient(ItemID.Cascade)
 

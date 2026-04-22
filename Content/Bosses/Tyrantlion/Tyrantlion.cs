@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             NPC.aiStyle = -1;
 
-            NPC.lifeMax = 1600;
+            NPC.lifeMax = 2000;
             NPC.defense = 10;
             NPC.damage = 22;
 

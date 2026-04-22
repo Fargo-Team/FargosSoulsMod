@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -175,7 +175,7 @@ CrimsonEnchant: {
 }
 
 CrystalAssassinEnchant: {
-	DisplayName: Зачарование хрустального убийцы
+	DisplayName: Зачарование кристального убийцы
 	Tooltip:
 		'''
 		Позволяет делать рывок
@@ -1630,7 +1630,7 @@ CrystalSkull: {
 	Tooltip:
 		'''
 		Даёт иммунитет к «Ошеломлению» и «Паутине»
-		Увеличивает наносимый урон на 15% и получаемый урон на 20%
+		Увеличивает наносимый урон на 15% и получаемый урон на 15%
 		Враги с меньшей вероятностью нацеливаются на вас
 		Призывает хрустальный череп, который заряжется энергией, пока вы атакуете, и выпускает её при полном заряде
 		«Часть коллективного сознания»
@@ -4093,27 +4093,30 @@ Squirrelisa: {
 
 Terrorclaw: {
 	DisplayName: Страхоклешня
-	Tooltip: Режет врагов на средней дистанции
+	Tooltip:
+		'''
+		Режет врагов на средней дистанции
+		«Жуткая конечность побеждённого врага...»
+		'''
 }
 
 WiffleBat: {
-	// DisplayName: Wiffle Bat
-	/* Tooltip:
+	DisplayName: Бита для виффлболла
+	Tooltip:
 		'''
-		Inflicts heavy chain knockback
-		Knock enemies into other enemies to deal extra damage
-		<right> to throw a ball into the air which can be hit by the bat
+		Бита с тяжёлым отбрасыванием, которое можно перенести на других врагов
+		Запускайте врагов друг в друга, чтобы нанести больше урона
+		Нажмите <right>, чтобы кинуть в воздух мяч, который можно ударить битой
 		'The blood is gushing bright'
-		''' */
+		'''
 }
 
 DesertEagle: {
-	// DisplayName: Desert Eagle
-	/* Tooltip:
+	DisplayName: Пустынный орёл
+	Tooltip:
 		'''
-		<left> to fire a Bullet
-		<right> to twirl the gun and refill ammo
-		Needs to be reloaded every 8 shots
-
-		''' */
+		Превращает мушкетные пули в специальные выстрелы, наносящие больше урона при попадании в центр
+		Перезаряжается каждые 8 выстрелов
+		Нажмите <right>, чтобы перезарядить вручную
+		'''
 }

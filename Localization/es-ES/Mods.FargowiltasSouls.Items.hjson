@@ -4104,3 +4104,14 @@ WiffleBat: {
 		'The blood is gushing bright'
 		''' */
 }
+
+DesertEagle: {
+	// DisplayName: Desert Eagle
+	/* Tooltip:
+		'''
+		<left> to fire a Bullet
+		Needs to be reloaded every 8 shots
+		<right> to forcefully reload the gun
+
+		''' */
+}

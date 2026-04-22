@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 {
     public class TophatSquirrelBanner : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Banners.TophatSquirrelBanner.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
 
         public override void SetDefaults()
         {

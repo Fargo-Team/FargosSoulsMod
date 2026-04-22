@@ -2,7 +2,6 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
-global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;

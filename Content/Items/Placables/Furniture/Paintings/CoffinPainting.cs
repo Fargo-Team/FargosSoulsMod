@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class CoffinPainting : ModItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.CoffinPainting.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
 
         public override void SetDefaults()
         {

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Tiles.Furniture.LivingWoodPlanks;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
     public class LivingWoodPlanksPlatform : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.LivingWoodPlanksPlatform.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
 
         public override void SetStaticDefaults()
         {

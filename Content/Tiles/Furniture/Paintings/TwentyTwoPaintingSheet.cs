@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 {
     public class TwentyTwoPaintingSheet : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.Paintings.TwentyTwoPaintingSheet.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/Paintings", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

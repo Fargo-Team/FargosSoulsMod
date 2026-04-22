@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 {
     public class ScremPaintingSheet : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.Paintings.ScremPaintingSheet.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/Paintings", Name);
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

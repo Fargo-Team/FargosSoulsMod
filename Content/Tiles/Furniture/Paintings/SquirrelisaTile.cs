@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 {
     public class SquirrelisaTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.Paintings.SquirrelisaTile.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/Paintings", Name);
 
         public override void SetStaticDefaults()
         {

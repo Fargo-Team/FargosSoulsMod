@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.MusicBoxes
 {
     public class MutantMusicBoxSheet : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.MusicBoxes.MutantMusicBoxSheet.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/MusicBoxes", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

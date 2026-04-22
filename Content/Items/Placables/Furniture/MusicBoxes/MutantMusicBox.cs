@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.MusicBoxes
 {
     public class MutantMusicBox : ModItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.MusicBoxes.MutantMusicBox.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/MusicBoxes", Name);
         public override void SetStaticDefaults()
         {           
 

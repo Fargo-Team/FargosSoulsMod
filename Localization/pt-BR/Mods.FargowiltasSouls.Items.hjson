@@ -4241,5 +4241,11 @@ WiffleBat: {
 
 DesertEagle: {
 	// DisplayName: Desert Eagle
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		<left> to fire a Bullet
+		Needs to be reloaded every 8 shots
+		<right> to forcefully reload the gun
+
+		''' */
 }

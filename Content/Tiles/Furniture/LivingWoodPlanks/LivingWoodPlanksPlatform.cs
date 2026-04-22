@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.LivingWoodPlanks
 {
     public class LivingWoodPlanksPlatform : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.LivingWoodPlanks.LivingWoodPlanksPlatform.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/LivingWoodPlanks", Name);
 
         public override void SetStaticDefaults()
         {

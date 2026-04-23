@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         public Dictionary<int, int> LootPool = [];
         public ref float LootChest => ref NPC.ai[3];
         public bool DontSyncLoot;
-        public override string Texture => $"Terraria/{TextureAssets.Npc[NPCID.Mimic].Name}"; // Fix this later
+        public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Mimic);
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CantTakeLunchMoney[Type] = true;

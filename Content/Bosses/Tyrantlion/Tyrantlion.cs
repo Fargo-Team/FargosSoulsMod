@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+using FargowiltasSouls.Core.Systems;
 using log4net.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -13,6 +15,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -85,8 +88,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static Asset<Texture2D>[] TyrantlionUpperArm;
         public static Asset<Texture2D>[] TyrantlionLowerArm;
 
-        public float[,] UpperArmRotations = new float[2, 2];
-        public float[,] LowerArmRotations = new float[2, 3];
+        public float[,] UpperArmRotations;
+        public float[,] LowerArmRotations;
 
         public int[] UpperArmDirections = [-1, 1];
         public int[] LowerArmDirections = [-1, 1];
@@ -102,6 +105,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             PullUp,
             Scream,
             PointUp,
+            Burrow,
         }
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
@@ -147,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             NPC.lifeMax = 2000;
             NPC.defense = 10;
-            NPC.damage = 22;
+            NPC.damage = 26;
 
             NPC.knockBackResist = 0f;
 
@@ -272,7 +276,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             // burrow up (telegraph)
             // spawn walls
             // endlag
-            int burrowTime = 60;
+            int burrowTime = Enraged ? 20 : 60;
             int unburrowTime = Enraged ? 10 : 20;
             int telegraphTime = (Enraged ? 20 : FirstAppearance ? 150 : 40) + unburrowTime;
             int endlagTime = 8;
@@ -280,6 +284,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             if (Timer < burrowTime) // burrow
             {
+                if (Timer == 0)
+                {
+                    StartArmAnimation(ArmAnimationID.Burrow);
+                    ArmAnimationTimeOverride = burrowTime / 2;
+                }
                 HitPlayer = false;
                 if (FirstAppearance)
                 {
@@ -367,6 +376,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 if (Timer >= burrowTime + telegraphTime + endlagTime)
                 {
+                    Enraged = false;
                     FirstAppearance = false;
                     StateReset(false);
                     State = (int)States.SandSpikes;
@@ -460,6 +470,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             else if (Timer == telegraphTime)
             {
+                SoundEngine.PlaySound(SoundID.Item70, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Vector2 pos = startPos;
@@ -592,16 +603,16 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             float timer = ArmIdleTimer;
             float period = 35f;
-            float sine = MathF.Sin(timer * MathF.PI / period);
+            float sine = MathF.Pow(MathF.Sin(timer * MathF.PI / period), 2f);
 
             float up1 = PI2 * MathHelper.Lerp(-0.1f, -0.16f, sine);
             float up2 = PI2 * MathHelper.Lerp(-0.6f, -0.55f, sine);
 
             float period2 = 42f;
-            float sine2 = MathF.Sin(timer * MathF.PI / period2);
+            float sine2 = MathF.Pow(MathF.Sin(timer * MathF.PI / period2), 2f);
 
-            float low1 = PI2 * MathHelper.Lerp(0, -0.12f, sine2);
-            float low2 = PI2 * MathHelper.Lerp(-0.7f, -0.64f, sine2);
+            float low1 = PI2 * MathHelper.Lerp(0, -0.05f, sine2);
+            float low2 = PI2 * MathHelper.Lerp(-0.7f, -0.66f, sine2);
             float low3 = PI2 * MathHelper.Lerp(0.85f, 0.8f, sine2);
 
             return [up1, up2, low1, low2, low3];
@@ -618,7 +629,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             float[] defs = DefaultIdlePose();
             for (int i = 0; i < defs.Length; i++)
             {
-                rots[i] = MathHelper.Lerp(rots[i], defs[i], lerper);
+                rots[i] = MathHelper.SmoothStep(rots[i], defs[i], lerper);
             }
             Mirror(rots);
         }
@@ -641,6 +652,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public void DoArmAnimation()
         {
+            if (UpperArmRotations == null || LowerArmRotations == null)
+            {
+                UpperArmRotations = new float[2, 2];
+                LowerArmRotations = new float[2, 3];
+                DefaultIdlePose();
+            }
             ref int timer = ref ArmAnimationTimer;
             float duration = ArmAnimationTimeOverride;
             float duration2 = ArmAnimationTimeOverride2;
@@ -742,12 +759,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         {
                             float lerper = (timer - time1) / duration3;
 
-                            float up1 = MathHelper.Lerp(up1Down, up1Up, lerper);
-                            float up2 = MathHelper.Lerp(up2Down, up2Up, lerper);
+                            float up1 = MathHelper.SmoothStep(up1Down, up1Up, lerper);
+                            float up2 = MathHelper.SmoothStep(up2Down, up2Up, lerper);
 
-                            float low1 = MathHelper.Lerp(low1Down, low1Up, lerper);
-                            float low2 = MathHelper.Lerp(low2Down, low2Up, lerper);
-                            float low3 = MathHelper.Lerp(low3Down, low3Up, lerper);
+                            float low1 = MathHelper.SmoothStep(low1Down, low1Up, lerper);
+                            float low2 = MathHelper.SmoothStep(low2Down, low2Up, lerper);
+                            float low3 = MathHelper.SmoothStep(low3Down, low3Up, lerper);
 
                             Mirror([up1, up2, low1, low2, low3]);
                         }
@@ -774,7 +791,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             duration = 60;
                         float progress = timer / duration;
 
-                        float frac = 0.12f;
+                        float frac = 0.08f;
 
                         float up1 = PI2 * 0.65f;
                         float up2 = PI2 * 1.4f;
@@ -836,12 +853,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         {
                             float lerper = timer / duration;
 
-                            up1 = MathHelper.Lerp(idle[0], up1Down, lerper);
-                            up2 = MathHelper.Lerp(idle[1], up2Down, lerper);
+                            up1 = MathHelper.SmoothStep(idle[0], up1Down, lerper);
+                            up2 = MathHelper.SmoothStep(idle[1], up2Down, lerper);
 
-                            low1 = MathHelper.Lerp(idle[2], low1Down, lerper);
-                            low2 = MathHelper.Lerp(idle[3], low2Down, lerper);
-                            low3 = MathHelper.Lerp(idle[4], low3Down, lerper);
+                            low1 = MathHelper.SmoothStep(idle[2], low1Down, lerper);
+                            low2 = MathHelper.SmoothStep(idle[3], low2Down, lerper);
+                            low3 = MathHelper.SmoothStep(idle[4], low3Down, lerper);
                             
                         }
                         else // point up
@@ -851,24 +868,24 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                                 float lerper = (timer - duration) / 10f;
                                 lerper = LumUtils.Saturate(lerper);
 
-                                up1 = MathHelper.Lerp(up1Down, up1Up, lerper);
-                                up2 = MathHelper.Lerp(up2Down, up2Up, lerper);
+                                up1 = MathHelper.SmoothStep(up1Down, up1Up, lerper);
+                                up2 = MathHelper.SmoothStep(up2Down, up2Up, lerper);
 
-                                low1 = MathHelper.Lerp(low1Down, low1Up, lerper);
-                                low2 = MathHelper.Lerp(low2Down, low2Up, lerper);
-                                low3 = MathHelper.Lerp(low3Down, low3Up, lerper);
+                                low1 = MathHelper.SmoothStep(low1Down, low1Up, lerper);
+                                low2 = MathHelper.SmoothStep(low2Down, low2Up, lerper);
+                                low3 = MathHelper.SmoothStep(low3Down, low3Up, lerper);
                             }
                             else // return to idle
                             {
                                 float lerper = (timer - duration2) / 20f;
                                 lerper = LumUtils.Saturate(lerper);
 
-                                up1 = MathHelper.Lerp(up1Up, idle[0], lerper);
-                                up2 = MathHelper.Lerp(low1Up, idle[1], lerper);
+                                up1 = MathHelper.SmoothStep(up1Up, idle[0], lerper);
+                                up2 = MathHelper.SmoothStep(low1Up, idle[1], lerper);
 
-                                low1 = MathHelper.Lerp(low1Up, idle[2], lerper);
-                                low2 = MathHelper.Lerp(low2Up, idle[3], lerper);
-                                low3 = MathHelper.Lerp(low3Up, idle[4], lerper);
+                                low1 = MathHelper.SmoothStep(low1Up, idle[2], lerper);
+                                low2 = MathHelper.SmoothStep(low2Up, idle[3], lerper);
+                                low3 = MathHelper.SmoothStep(low3Up, idle[4], lerper);
 
                                 if (lerper >= 1f)
                                 {
@@ -895,6 +912,29 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             LowerArmRotations[0, 1] = low2;
                             LowerArmRotations[0, 2] = low3;
                         }
+                    }
+                    break;
+                case ArmAnimationID.Burrow:
+                    {
+                        if (duration == 0)
+                            duration = 20;
+
+                        float lerper = timer / duration;
+                        lerper = LumUtils.Saturate(lerper);
+
+                        float up1 = PI2 * 0.5f;
+                        float up2 = PI2;
+                        float low1 = PI2 * 0.5f;
+                        float low2 = PI2;
+                        float low3 = PI2;
+                        float[] pose = [up1, up2, low1, low2, low3];
+
+                        UpperArmDirections[0] = 1;
+                        UpperArmDirections[1] = -1;
+                        LowerArmDirections[0] = 1;
+                        LowerArmDirections[1] = -1;
+
+                        MirrorLerpToDefault(pose, 1f - lerper);
                     }
                     break;
             }
@@ -969,12 +1009,24 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+            if (UpperArmRotations == null || LowerArmRotations == null)
+            {
+                UpperArmRotations = new float[2, 2];
+                LowerArmRotations = new float[2, 3];
+                Mirror(DefaultIdlePose());
+            }
+
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 drawPos = NPC.Center - screenPos;
             float rot = NPC.rotation;
             rot += NPC.velocity.X / 80f;
             SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+            if (NPC.IsABestiaryIconDummy)
+            {
+                drawPos.Y += 30f;
+                Mirror(DefaultIdlePose());
+            }
 
             List<int> armsToDrawBefore = [];
             if (SideView)
@@ -1025,6 +1077,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
         public override void FindFrame(int frameHeight)
         {   
+            if (NPC.IsABestiaryIconDummy)
+                ArmIdleTimer++;
             if (SideView)
             {
                 NPC.frame.Y = frameHeight * 8;
@@ -1087,7 +1141,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void OnKill()
         {
-            
+            NPC.SetEventFlagCleared(ref WorldSavingSystem.downedTyrantlion, -1);
         }
         public override void BossLoot(ref int potionType)
         {
@@ -1099,28 +1153,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-
+            npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
+            npcLoot.Add(ItemDropRule.Common(ItemID.OasisCrate, 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
-            //TODO: Add loot
-            /*
-            npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<BanishedBaronBag>()));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BaronTrophy>(), 10));
-
-            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<BaronRelic>()));
-
-            LeadingConditionRule rule = new LeadingConditionRule(new Conditions.NotExpert());
-            rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
-            rule.OnSuccess(ItemDropRule.OneFromOptions(3, ItemID.Sextant, ItemID.WeatherRadio, ItemID.FishermansGuide));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingBobber, 4, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishingPotion, 3, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.SonarPotion, 2, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.CratePotion, 5, 2, 5));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenBugNet, 50, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.FishHook, 50, 1, 1));
-            rule.OnSuccess(ItemDropRule.Common(ItemID.GoldenFishingRod, 150, 1, 1));
-            
-            npcLoot.Add(rule);
-            */
         }
 
         #endregion
@@ -1163,8 +1199,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
                 attacks.Remove((int)State); // just to make sure
 
-                if (SummonCooldown > 0 || NPC.CountNPCS(NPCID.WalkingAntlion) >= 3)
+                if (SummonCooldown > 0 || NPC.CountNPCS(NPCID.WalkingAntlion) >= 3 || State == (int)States.WallShatter)
                     attacks.Remove((int)States.Summon);
+
+                if (State == (int)States.Summon)
+                    attacks.Remove((int)States.WallShatter);
 
                 if (!NPC.HasPlayerTarget || Math.Abs(NPC.Center.X - player.Center.X) > 200f)
                     attacks.Remove((int)States.SandSpikes);

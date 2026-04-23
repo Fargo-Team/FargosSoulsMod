@@ -14,12 +14,15 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -61,7 +64,8 @@ namespace FargowiltasSouls
         {
             // pre hm
             {"TrojanSquirrel", 0.5f},
-            {"CursedCoffin", 2.1f},
+            {"Tyrantlion", 2.1f },
+            {"CursedCoffin", 2.7f},
             {"DeviBoss", 7f - 1e-4f},
             // hm
             {"BanishedBaron", 8.7f},
@@ -383,6 +387,21 @@ namespace FargowiltasSouls
                 }
 
                 #endregion challengers
+
+                #region minibosses
+                Add("MiniBoss",
+                    "Tyrantlion",
+                    [ModContent.NPCType<Tyrantlion>()],
+                    () => WorldSavingSystem.DownedTyrantlion,
+                    () => true,
+                    [
+                        ModContent.ItemType<SandsofTime>(),
+                        ModContent.ItemType<DesertEagle>(),
+                    ],
+                    [ModContent.ItemType<AbominationnVoodooDoll>()],
+                    true
+                );
+                #endregion
             }
         }
     }

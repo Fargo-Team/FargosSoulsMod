@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (Math.Abs(ShatterTimer) >= telegraphTime)
                 {
                     Projectile.netUpdate = true;
-
+                    SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
 
                     for (int i = 0; i < 16; i++)
                     {

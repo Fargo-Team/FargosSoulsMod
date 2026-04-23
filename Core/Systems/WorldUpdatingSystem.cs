@@ -2,6 +2,7 @@
 using System.Linq;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
@@ -330,7 +331,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, NPCID.SandElemental);
+                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, ModContent.NPCType<Tyrantlion>());
                         SandElementalTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);

@@ -80,7 +80,6 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.ZombieMushroom,
             NPCID.ZombieMushroomHat,
             NPCID.IceGolem,
-            NPCID.SandElemental,
             NPCID.RedDevil
         ];
         static List<int> Hornets =

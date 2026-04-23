@@ -402,6 +402,17 @@ ReleasedAbom: {
 	Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
+Tyrantlion: {
+	DisplayName: Муравьиный лев-тиран
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm
+		// DespawnMessage: Tyrantlion burrows back into the sand...
+		// KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
 BloodPuddle.DisplayName: Кровавая лужица
 SoulVortex.DisplayName: Вихрь душ
 CactusMimic.DisplayName: Мимик-кактус
@@ -411,5 +422,4 @@ GoblinFlag.DisplayName: Флаг гоблинов
 GoblinBarrel.DisplayName: Бочка с гоблинами
 AbomCage.DisplayName: Отвратт в клетке
 VagrantSoul.DisplayName: Странствующая душа
-Tyrantlion.DisplayName: Муравьиный лев-тиран
 // ShadowMaster.DisplayName: Shadow Master

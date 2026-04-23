@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -55,6 +56,7 @@ namespace FargowiltasSouls.Core.Systems
         private static bool shiftingSandEvent;
         private static bool haveForcedMutantFromKS;
         private static int vagrantSoulCount;
+        internal static bool downedTyrantlion;
         private static bool tavernkeepPortalEvent;
 
         public static bool QueueEnableEternityMode;
@@ -108,6 +110,8 @@ namespace FargowiltasSouls.Core.Systems
         public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value;}
 
         public static int VagrantSoulCount { get => vagrantSoulCount; set => vagrantSoulCount = value; }
+
+        public static bool DownedTyrantlion { get => downedTyrantlion; set => downedTyrantlion = value; }
 
         public static bool PlacedMutantStatue;
 
@@ -226,6 +230,9 @@ namespace FargowiltasSouls.Core.Systems
             if (PlacedMutantStatue)
                 downed.Add("PlacedMutantStatue");
 
+            if (DownedTyrantlion)
+                downed.Add("DownedTyrantlion");
+
             for (int i = 0; i < DownedBoss.Length; i++)
             {
                 if (DownedBoss[i])
@@ -236,6 +243,7 @@ namespace FargowiltasSouls.Core.Systems
             tag.Add("downed", downed);
             tag.Add("mutantP1", SkipMutantP1);
             tag.Add("VagrantSoulCount", VagrantSoulCount);
+            
             tag.Add("CoffinArenaCenterX", CoffinArenaCenter.X);
             tag.Add("CoffinArenaCenterY", CoffinArenaCenter.Y);
             tag.Add("IceGolemTimer", WorldUpdatingSystem.IceGolemTimer);
@@ -268,6 +276,7 @@ namespace FargowiltasSouls.Core.Systems
             WOFDroppedDeviGift2 = downed.Contains("WOFDroppedDeviGift2");
             ShiftingSandEvent = downed.Contains("ShiftingSandEvent");
             PlacedMutantStatue = downed.Contains("PlacedMutantStatue");
+            DownedTyrantlion = downed.Contains("DownedTyrantlion");
 
             for (int i = 0; i < DownedBoss.Length; i++)
                 DownedBoss[i] = downed.Contains($"downedBoss{i}") || downed.Contains($"downedChampion{i}");
@@ -299,6 +308,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             SkipMutantP1 = reader.ReadInt32();
             VagrantSoulCount = reader.ReadInt32();
+            DownedTyrantlion = reader.ReadBoolean();
 
             BitsByte flags = reader.ReadByte();
             DownedBetsy = flags[0];
@@ -348,6 +358,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             writer.Write(SkipMutantP1);
             writer.Write(VagrantSoulCount);
+            writer.Write(DownedTyrantlion);
 
             writer.Write(new BitsByte
             {

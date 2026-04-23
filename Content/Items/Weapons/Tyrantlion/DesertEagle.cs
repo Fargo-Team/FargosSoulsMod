@@ -68,7 +68,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Projectile.friendly = true;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.penetrate = -1;
-            Projectile.hide = true;
         }
         public bool justFiredShot;
 
@@ -89,6 +88,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         {
             Player player = Main.player[Projectile.owner];
             DesertEagleModPlayer mp = player.GetModPlayer<DesertEagleModPlayer>();
+
+            player.heldProj = Projectile.whoAmI;
 
             player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).X.NonZeroSign());
             Projectile.direction = Projectile.spriteDirection = player.direction;
@@ -126,19 +127,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             }
 
             //goto reload
-            if (mp.shotsFired >= mp.MaxShots && Projectile.frame == 3)
+            if ((mp.shotsFired >= mp.MaxShots && Projectile.frame == 3) || Projectile.ai[2] == 1 && Projectile.ai[0] != 1)
             {
+                SoundEngine.PlaySound(SoundID.Item149, Projectile.Center);
                 Projectile.ai[0] = 1;
             }
 
-            //force reload
-            if (Projectile.ai[2] == 1)
-                Projectile.ai[0] = 1;
 
             if (player.channel)
             {
                 Projectile.localAI[0] = 0;
-                player.heldProj = Projectile.whoAmI;
                 player.SetDummyItemTime(30);
             }
             else
@@ -147,12 +145,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                     ++Projectile.localAI[0];
                 if (Projectile.localAI[0] >= 25)
                     Projectile.Kill();
-            }
-
-            if (Projectile.owner == Main.myPlayer)
-            {
-                if (!Main.mouseLeft)
-                    Projectile.hide = false;
             }
 
             switch (Projectile.ai[0])
@@ -227,7 +219,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Main.EntitySpriteDraw(glowMask, Projectile.Center - Main.screenPosition, rect, Color.White, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
 
             Texture2D muzzleFlash = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", "DesertEagleMuzzleFlash").Value;
-            if (Projectile.frame == 0)
+            if (Projectile.frame == 0 && Projectile.ai[2] != 1)
             {
                 Rectangle muzzleRect = new(0, 26 * Main.rand.Next(0, 3), 24, 26);
 

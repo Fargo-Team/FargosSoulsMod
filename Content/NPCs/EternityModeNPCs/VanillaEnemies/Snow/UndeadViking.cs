@@ -54,6 +54,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 }
                 SoundEngine.PlaySound(SoundID.Unlock with { Volume = 0.5f}, npc.Center);
             }
+            if (AttackTimer >= 150)
+                npc.velocity *= 0.92f;
             // end
             if (AttackTimer == 180)
             {

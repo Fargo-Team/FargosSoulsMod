@@ -6,7 +6,9 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -91,10 +93,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 }
             }
 
-            if (ShatterTimer > 0)
+            if (ShatterTimer != 0)
             {
                 int telegraphTime = 90;
-                ShatterTimer++;
+                ShatterTimer += Math.Sign(ShatterTimer);
 
                 Vector2 dustPos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
                 Vector2 vel = -Direction * Vector2.UnitX;
@@ -103,9 +105,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
                 p.Spawn();
 
-                if (ShatterTimer >= telegraphTime)
+                if (Math.Abs(ShatterTimer) >= telegraphTime)
                 {
-                    ShatterTimer = 0;
                     Projectile.netUpdate = true;
 
 
@@ -119,10 +120,28 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             Projectile.NewProjectile(Projectile.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), vel, ModContent.ProjectileType<SandstoneRocks>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                         }
                     }
+
+                    if (ShatterTimer < 0)
+                    {
+                        Projectile.Kill();
+                        return;
+                    }
+
+                    ShatterTimer = 0;
                 }
             }
             Timer++;
-        }   
+        }
+        public override void OnKill(int timeLeft)
+        {
+            SoundEngine.PlaySound(SoundID.NPCDeath43, Projectile.Center);
+
+            if (!Main.dedServ)
+            {
+                for (int i = 0; i < 12; i++)
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BrickGore{Main.rand.Next(5, 7)}").Type, 1f);
+            }
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)

@@ -1,7 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
+using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using log4net.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -59,7 +60,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         /// <summary>
         /// Contact damage
         /// </summary>
-        public bool HitPlayer = true;
+        public bool HitPlayer = false;
+        public bool Ground = true;
         public int SummonCooldown = SummonCooldownMax;
         public int PillarCooldown = PillarCooldownMax;
 
@@ -88,10 +90,22 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
         public int[] UpperArmDirections = [-1, 1];
         public int[] LowerArmDirections = [-1, 1];
-
+        public int ArmAnimation;
+        public int ArmIdleTimer;
+        public int ArmAnimationTimer;
+        public int ArmAnimationTimeOverride;
+        public int ArmAnimationTimeOverride2;
+        public enum ArmAnimationID
+        {
+            Idle,
+            Unburrow,
+            PullUp,
+            Scream,
+            PointUp,
+        }
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
-        public static int PillarCooldownMax => 7;
+        public static int PillarCooldownMax => 3;
         public static Color DustColor => Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f);
         #endregion
         #region Standard
@@ -227,15 +241,21 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Summon();
                     break;
             }
-            
+
+            DoArmAnimation();
+
             NPC.position = NPC.Center;
             NPC.width = (int)(NPC.scale * BaseWidth);
             NPC.height = (int)(NPC.scale * BaseHeight);
             NPC.Center = NPC.position;
-            Vector2 ground = FindGround(NPC.Bottom);
-            ground.Y += 8;
-            NPC.Bottom = new Vector2(NPC.Bottom.X, MathHelper.Lerp(MathF.Max(NPC.Bottom.Y, ground.Y - 16f), ground.Y, 0.5f));
-            NPC.velocity.Y *= 0;
+            if (Ground)
+            {
+                Vector2 ground = FindGround(NPC.Bottom);
+                ground.Y += 8;
+                NPC.Bottom = new Vector2(NPC.Bottom.X, MathHelper.Lerp(MathF.Max(NPC.Bottom.Y, ground.Y - 16f), ground.Y, 0.5f));
+                NPC.velocity.Y *= 0;
+            }
+            Ground = true;
 
             if (Math.Abs(NPC.velocity.X) > 1)
             {
@@ -253,8 +273,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             // spawn walls
             // endlag
             int burrowTime = 60;
-            int telegraphTime = Enraged ? 25 : FirstAppearance ? 180 : 70;
-            int endlagTime = 5;
+            int unburrowTime = Enraged ? 10 : 20;
+            int telegraphTime = (Enraged ? 20 : FirstAppearance ? 150 : 40) + unburrowTime;
+            int endlagTime = 8;
 
 
             if (Timer < burrowTime) // burrow
@@ -263,17 +284,19 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (FirstAppearance)
                 {
                     Timer = burrowTime;
-                    NPC.scale = 0;
                     return;
                 }
                 float progress = Timer / burrowTime;
-                NPC.scale = MathHelper.SmoothStep(1, 0, progress);
+                Ground = false;
+                NPC.position.Y += NPC.height * 1.2f / burrowTime;
             }
             else if (Timer == burrowTime) // get new position
             {
                 HitPlayer = false;
                 NPC.Bottom = player.Bottom;
                 NPC.Bottom = FindGround(NPC.Bottom);
+                NPC.position.Y += NPC.height * 1.2f;
+                Ground = false;
                 NPC.netUpdate = true;
 
                 foreach (var p in Main.ActiveProjectiles)
@@ -286,12 +309,17 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             else if (Timer < burrowTime + telegraphTime) // unburrow
             {
+                Ground = false;
+
                 HeadFrameType = (int)HeadAnimationID.Unburrow;
-                int unburrowTime = Enraged ? 10 : 30;
+
+                ArmAnimationTimeOverride = unburrowTime + endlagTime;
 
                 float burrowStart = burrowTime + telegraphTime - unburrowTime;
                 if (Timer == burrowStart)
                 {
+                    StartArmAnimation(ArmAnimationID.Unburrow);
+
                     LockVector1 = NPC.Center;
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -316,7 +344,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 {
                     HitPlayer = true;
                     float unbProgress = LumUtils.InverseLerp(burrowStart, burrowStart + unburrowTime, Timer);
-                    NPC.scale = MathHelper.SmoothStep(0, 1, unbProgress);
+                    Ground = false;
+                    NPC.position.Y -= NPC.height * 1.2f / unburrowTime;
 
                     for (int i = -1; i <= 1; i += 2)
                     {
@@ -352,6 +381,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             int antlions = 2;
             int antlionDelay = 70;
             int endlag = 80;
+            if (Timer == 0)
+            {
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                StartArmAnimation(ArmAnimationID.PointUp);
+                ArmAnimationTimeOverride = windup - 15;
+                ArmAnimationTimeOverride2 = windup + antlions * antlionDelay;
+                SideView = true;
+            }
             if (Timer < windup)
             {
                 if (Timer == windup - 1)
@@ -379,6 +416,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             else
             {
+                SideView = false;
                 if (Timer > windup + antlions * antlionDelay + endlag)
                 {
                     StateReset();
@@ -397,7 +435,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             if (Timer == 0)
             {
+                StartArmAnimation(ArmAnimationID.PullUp);
+                ArmAnimationTimeOverride = telegraphTime - 5;
                 direction = NPC.HorizontalDirectionTo(player.Center);
+                NPC.direction = NPC.spriteDirection = (int)direction;
             }
             Vector2 startPos = NPC.Bottom + Vector2.UnitX * direction * NPC.width / 2;
             float atkWidth = TyrantlionSpikeDiagonal.BaseWidth;
@@ -433,6 +474,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             if (Timer > telegraphTime + endlagTime)
             {
+                SideView = false;
                 StateReset();
                 return;
             }
@@ -443,15 +485,27 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             int windup = 30;
             int endlag = 70;
 
+            if (Timer == 0)
+            {
+                ArmAnimationTimeOverride = windup + endlag;
+                StartArmAnimation(ArmAnimationID.Scream);
+            }
+
             if (Timer == windup)
             {
+                NPC.netUpdate = true;
+                PillarCooldown--;
                 foreach (var p in Main.ActiveProjectiles)
                 {
                     if (p.TypeAlive<TyrantlionSpike>() && p.ai[2] == NPC.whoAmI)
                     {
-                        p.ai[0] = 1;
+                        if (PillarCooldown <= 0)
+                            p.ai[0] = -1;
+                        else
+                            p.ai[0] = 1;
                         p.netUpdate = true;
                     }
+                    
                 }
             }
             if (Timer > windup + endlag)
@@ -466,8 +520,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             int Duration = 120;
 
+
             if (Timer == 0)
             {
+                ArmAnimationTimeOverride = Duration;
+                StartArmAnimation(ArmAnimationID.Scream);
+
                 int antlions = 2;
                 Vector2 GetPos(int i)
                 {
@@ -521,87 +579,446 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (NPC.hide)
                 Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
         }
+        #region Arm Animation
+        public void StartArmAnimation(ArmAnimationID id)
+        {
+            ArmAnimationTimer = 0;
+            ArmAnimation = (int)id;
+            NPC.netUpdate = true;
+        }
+        public static float PI2 => MathHelper.PiOver2;
+        // returns float[5]: [up1, up2, low1, low2, low3]
+        public float[] DefaultIdlePose()
+        {
+            float timer = ArmIdleTimer;
+            float period = 35f;
+            float sine = MathF.Sin(timer * MathF.PI / period);
+
+            float up1 = PI2 * MathHelper.Lerp(-0.1f, -0.16f, sine);
+            float up2 = PI2 * MathHelper.Lerp(-0.6f, -0.55f, sine);
+
+            float period2 = 42f;
+            float sine2 = MathF.Sin(timer * MathF.PI / period2);
+
+            float low1 = PI2 * MathHelper.Lerp(0, -0.12f, sine2);
+            float low2 = PI2 * MathHelper.Lerp(-0.7f, -0.64f, sine2);
+            float low3 = PI2 * MathHelper.Lerp(0.85f, 0.8f, sine2);
+
+            return [up1, up2, low1, low2, low3];
+        }
+        public void DefaultArmDirections()
+        {
+            UpperArmDirections[0] = -1;
+            UpperArmDirections[1] = 1;
+            LowerArmDirections[0] = -1;
+            LowerArmDirections[1] = 1;
+        }
+        public void MirrorLerpToDefault(float[] rots, float lerper)
+        {
+            float[] defs = DefaultIdlePose();
+            for (int i = 0; i < defs.Length; i++)
+            {
+                rots[i] = MathHelper.Lerp(rots[i], defs[i], lerper);
+            }
+            Mirror(rots);
+        }
+        public void Mirror(float[] rots)
+        {
+            UpperArmRotations[0, 0] = rots[0];
+            UpperArmRotations[0, 1] = rots[1];
+
+            UpperArmRotations[1, 0] = rots[0];
+            UpperArmRotations[1, 1] = rots[1];
+
+
+            LowerArmRotations[0, 0] = rots[2];
+            LowerArmRotations[0, 1] = rots[3];
+            LowerArmRotations[0, 2] = rots[4];
+
+            LowerArmRotations[1, 0] = rots[2];
+            LowerArmRotations[1, 1] = rots[3];
+            LowerArmRotations[1, 2] = rots[4];
+        }
+        public void DoArmAnimation()
+        {
+            ref int timer = ref ArmAnimationTimer;
+            float duration = ArmAnimationTimeOverride;
+            float duration2 = ArmAnimationTimeOverride2;
+
+            timer++;
+
+
+            switch ((ArmAnimationID)ArmAnimation)
+            {
+                case ArmAnimationID.Idle:
+                    {
+                        float[] rots = DefaultIdlePose();
+                        Mirror(rots);
+                        ArmIdleTimer++;
+                    }
+                    break;
+                case ArmAnimationID.Unburrow:
+                    {
+                        if (duration == 0)
+                            duration = 30;
+                        float progress = timer / duration;
+                        float upFrac = 0.75f;
+
+                        if (progress < upFrac)
+                        {
+                            UpperArmDirections[0] = 1;
+                            UpperArmDirections[1] = -1;
+                            LowerArmDirections[0] = 1;
+                            LowerArmDirections[1] = -1;
+
+                            float up1 = PI2 * 0.5f;
+                            float up2 = PI2;
+                            float low1 = PI2 * 0.5f;
+                            float low2 = PI2;
+                            float low3 = PI2;
+
+                            Mirror([up1, up2, low1, low2, low3]);
+                        }
+                        else
+                        {
+                            DefaultArmDirections();
+
+                            float lerper = (progress - upFrac) / (1f - upFrac);
+
+                            float up1 = PI2 * 0.5f;
+                            float up2 = PI2;
+                            float low1 = PI2 * 0.5f;
+                            float low2 = PI2;
+                            float low3 = PI2;
+
+                            MirrorLerpToDefault([up1, up2, low1, low2, low3], lerper);
+                        }
+
+                        if (progress >= 1)
+                        {
+                            StartArmAnimation(ArmAnimationID.Idle);
+                        }
+                    }
+                    break;
+                case ArmAnimationID.PullUp:
+                    {
+                        if (duration == 0)
+                            duration = 70;
+                        int dir = NPC.spriteDirection;
+                        UpperArmDirections[0] = dir;
+                        UpperArmDirections[1] = dir;
+                        LowerArmDirections[0] = dir;
+                        LowerArmDirections[1] = dir;
+
+                        float up1Down = PI2 * -0.05f;
+                        float up2Down = PI2 * 0.25f;
+                        float low1Down = PI2 * 0.25f;
+                        float low2Down = PI2 * -0.35f;
+                        float low3Down = PI2 * 0.9f;
+
+                        float up1Up = PI2 * -0.5f;
+                        float up2Up = PI2 * -1f;
+                        float low1Up = PI2 * -0.5f;
+                        float low2Up = PI2 * -1.12f;
+                        float low3Up = PI2 * -1.34f;
+
+                        float duration3 = 5f; // pullup time
+                        float duration4 = 15f; // idle time after pullup
+                        float duration5 = 10f; // reset time;
+
+                        float time1 = duration;
+                        float time2 = time1 + duration3;
+                        float time3 = time2 + duration4;
+                        float time4 = time3 + duration5;
+
+                        if (Timer < time1)
+                        {
+                            float lerper = timer / (duration * 0.5f);
+                            lerper = LumUtils.Saturate(lerper);
+
+                            MirrorLerpToDefault([up1Down, up2Down, low1Down, low2Down, low3Down], 1 - lerper);
+                        }
+                        else if (Timer < time2) // pullup
+                        {
+                            float lerper = (timer - time1) / duration3;
+
+                            float up1 = MathHelper.Lerp(up1Down, up1Up, lerper);
+                            float up2 = MathHelper.Lerp(up2Down, up2Up, lerper);
+
+                            float low1 = MathHelper.Lerp(low1Down, low1Up, lerper);
+                            float low2 = MathHelper.Lerp(low2Down, low2Up, lerper);
+                            float low3 = MathHelper.Lerp(low3Down, low3Up, lerper);
+
+                            Mirror([up1, up2, low1, low2, low3]);
+                        }
+                        else if (Timer < time3) // idle up
+                        {
+                            Mirror([up1Up, up2Up, low1Up, low2Up, low3Up]);
+                        }
+                        else // back to idle
+                        {
+                            float lerper = (timer - time3) / duration5;
+
+                            MirrorLerpToDefault([up1Up, up2Up, low1Up, low2Up, low3Up], lerper);
+                            if (lerper >= 1f)
+                            {
+                                DefaultArmDirections();
+                                StartArmAnimation(ArmAnimationID.Idle);
+                            }
+                        }
+                    }
+                    break;
+                case ArmAnimationID.Scream:
+                    {
+                        if (duration == 0)
+                            duration = 60;
+                        float progress = timer / duration;
+
+                        float frac = 0.12f;
+
+                        float up1 = PI2 * 0.65f;
+                        float up2 = PI2 * 1.4f;
+                        float low1 = PI2 * -0.2f;
+                        float low2 = PI2 * -1f;
+                        float low3 = PI2 * -0.4f;
+                        float[] pose = [up1, up2, low1, low2, low3];
+
+                        if (progress < frac)
+                        {
+                            float lerper = progress / frac;
+                            MirrorLerpToDefault(pose, 1f - lerper);
+                        }
+                        else if (progress < 1f - frac)
+                        {
+                            Mirror(pose);
+                        }
+                        else
+                        {
+                            float lerper = (progress - (1f - frac)) / frac;
+                            MirrorLerpToDefault(pose, lerper);
+                        }
+                        if (progress >= 1f)
+                        {
+                            StartArmAnimation(ArmAnimationID.Idle);
+                        }
+                    }
+                    break;
+                case ArmAnimationID.PointUp:
+                    {
+                        // duration here is time until point-up start
+                        if (duration == 0)
+                            duration = 60;
+                        if (duration2 == 0)
+                            duration2 = 180;
+
+                        float up1Down = PI2 * 1.1f;
+                        float up2Down = PI2 * -0.12f;
+
+                        float low1Down = PI2 * 1.35f;
+                        float low2Down = PI2 * 0f;
+                        float low3Down = PI2 * -0.12f;
+
+                        float up1Up = PI2 * -0.22f;
+                        float up2Up = PI2 * -0.8f;
+
+                        float low1Up = PI2 * -0.4f;
+                        float low2Up = PI2 * -0.55f;
+                        float low3Up = PI2 * -0.95f;
+
+                        float low1;
+                        float low2;
+                        float low3;
+
+                        float up1;
+                        float up2;
+                        float[] idle = DefaultIdlePose();
+                        if (timer < duration) // telegraph, arm held low
+                        {
+                            float lerper = timer / duration;
+
+                            up1 = MathHelper.Lerp(idle[0], up1Down, lerper);
+                            up2 = MathHelper.Lerp(idle[1], up2Down, lerper);
+
+                            low1 = MathHelper.Lerp(idle[2], low1Down, lerper);
+                            low2 = MathHelper.Lerp(idle[3], low2Down, lerper);
+                            low3 = MathHelper.Lerp(idle[4], low3Down, lerper);
+                            
+                        }
+                        else // point up
+                        {
+                            if (timer < duration2)
+                            {
+                                float lerper = (timer - duration) / 10f;
+                                lerper = LumUtils.Saturate(lerper);
+
+                                up1 = MathHelper.Lerp(up1Down, up1Up, lerper);
+                                up2 = MathHelper.Lerp(up2Down, up2Up, lerper);
+
+                                low1 = MathHelper.Lerp(low1Down, low1Up, lerper);
+                                low2 = MathHelper.Lerp(low2Down, low2Up, lerper);
+                                low3 = MathHelper.Lerp(low3Down, low3Up, lerper);
+                            }
+                            else // return to idle
+                            {
+                                float lerper = (timer - duration2) / 20f;
+                                lerper = LumUtils.Saturate(lerper);
+
+                                up1 = MathHelper.Lerp(up1Up, idle[0], lerper);
+                                up2 = MathHelper.Lerp(low1Up, idle[1], lerper);
+
+                                low1 = MathHelper.Lerp(low1Up, idle[2], lerper);
+                                low2 = MathHelper.Lerp(low2Up, idle[3], lerper);
+                                low3 = MathHelper.Lerp(low3Up, idle[4], lerper);
+
+                                if (lerper >= 1f)
+                                {
+                                    StartArmAnimation(ArmAnimationID.Idle);
+                                }
+                            }
+                        }
+                        Mirror(DefaultIdlePose());
+                        if (NPC.spriteDirection > 0) // right arm
+                        {
+                            UpperArmRotations[1, 0] = up1;
+                            UpperArmRotations[1, 1] = up2;
+
+                            LowerArmRotations[1, 0] = low1;
+                            LowerArmRotations[1, 1] = low2;
+                            LowerArmRotations[1, 2] = low3;
+                        }
+                        else // left arm
+                        {
+                            UpperArmRotations[0, 0] = up1;
+                            UpperArmRotations[0, 1] = up2;
+
+                            LowerArmRotations[0, 0] = low1;
+                            LowerArmRotations[0, 1] = low2;
+                            LowerArmRotations[0, 2] = low3;
+                        }
+                    }
+                    break;
+            }
+        }
+        #endregion
+        public void DrawUpperArm(SpriteBatch spriteBatch, Vector2 drawPos, Vector2[] basePositions, Color drawColor, int[] armLengthsUpper, float rot, int i)
+        {
+            Vector2 armPos = drawPos + basePositions[i];
+            for (int j = 0; j < 2; j++)
+            {
+                int d = UpperArmDirections[i];
+                var tex = TyrantlionUpperArm[j].Value;
+                var origin = tex.Size() / 2;
+                float armRot = UpperArmRotations[i, j];
+                if (d < 0)
+                {
+                    armRot = MathHelper.Pi - armRot;
+                }
+                if (ArmAnimation == (int)ArmAnimationID.PointUp && j != 0)
+                {
+                    if (NPC.spriteDirection > 0 && i == 1 || NPC.spriteDirection < 0 && i == 0)
+                    {
+                        d *= -1;
+                    }
+                }
+                if (ArmAnimation == (int)ArmAnimationID.PullUp && ArmAnimationTimer > ArmAnimationTimeOverride && j != 0 )
+                {
+                    d *= -1;
+                }
+                armRot += rot;
+                SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+                float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
+
+                spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
+
+                armPos += armRot.ToRotationVector2() * armLengthsUpper[j] * NPC.scale;
+            }
+        }
+        public void DrawLowerArm(SpriteBatch spriteBatch, Vector2 drawPos, Vector2[] basePositions, Color drawColor, int[] armLengthsLower, float rot, int i)
+        {
+            Vector2 armPos = drawPos + basePositions[i + 2];
+            for (int j = 0; j < 3; j++)
+            {
+                int d = LowerArmDirections[i];
+                var tex = TyrantlionLowerArm[j].Value;
+                var origin = tex.Size() / 2;
+                float armRot = LowerArmRotations[i, j];
+
+                if (d < 0)
+                {
+                    armRot = MathHelper.Pi - armRot;
+                }
+                if (ArmAnimation == (int)ArmAnimationID.PointUp && j != 0)
+                {
+                    if (NPC.spriteDirection > 0 && i == 1 || NPC.spriteDirection < 0 && i == 0)
+                    {
+                        d *= -1;
+                    }
+                }
+                if (ArmAnimation == (int)ArmAnimationID.PullUp && ArmAnimationTimer > ArmAnimationTimeOverride && j != 0)
+                {
+                    d *= -1;
+                }
+                armRot += rot;
+                SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
+                float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
+
+                spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
+
+                armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
+            }
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 drawPos = NPC.Center - screenPos;
             float rot = NPC.rotation;
             rot += NPC.velocity.X / 80f;
             SpriteEffects flip = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
-            
-            HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
-            spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
+            List<int> armsToDrawBefore = [];
+            if (SideView)
+            {
+                int i = NPC.spriteDirection == 1 ? 1 : 0;
+                armsToDrawBefore.Add(i);
+            }
 
             // ARMS
 
             // offset from npc.center
             Vector2[] basePositions = [new Vector2(NPC.width * -0.25f, NPC.height * -0.0f), new Vector2(NPC.width * 0.25f, NPC.height * -0.0f), new Vector2(NPC.width * -0.3f, NPC.height * 0.2f), new Vector2(NPC.width * 0.3f, NPC.height * 0.2f)];
+            if (SideView)
+            {
+                basePositions = [new Vector2(NPC.width * -0.22f, NPC.height * -0.0f), new Vector2(NPC.width * 0.22f, NPC.height * -0.0f), new Vector2(NPC.width * -0.24f, NPC.height * 0.2f), new Vector2(NPC.width * 0.24f, NPC.height * 0.2f)];
+            }
 
             // to make the overlap correct
             int[] armLengthsUpper = [16, 28];
             int[] armLengthsLower = [24, 32, 40];
 
-            UpperArmRotations[0, 0] = -MathHelper.PiOver2 * 0.1f;
-            UpperArmRotations[0, 1] = -MathHelper.PiOver2 * 0.6f;
 
-            UpperArmRotations[1, 0] = -MathHelper.PiOver2 * 0.1f;
-            UpperArmRotations[1, 1] = -MathHelper.PiOver2 * 0.6f;
-
-            LowerArmRotations[0, 0] = 0;
-            LowerArmRotations[0, 1] = -MathHelper.PiOver2 * 0.7f;
-            LowerArmRotations[0, 2] = MathHelper.PiOver2 * 0.85f;
-
-            LowerArmRotations[1, 0] = 0;
-            LowerArmRotations[1, 1] = -MathHelper.PiOver2 * 0.7f;
-            LowerArmRotations[1, 2] = MathHelper.PiOver2 * 0.85f;
-
-            // UPPER
+            // ARMS PRE DRAW
             for (int i = 0; i < 2; i++)
             {
-                int d = UpperArmDirections[i];
-                Vector2 armPos = drawPos + basePositions[i];
-                for (int j = 0; j < 2; j++)
-                {
-                    var tex = TyrantlionUpperArm[j].Value;
-                    var origin = tex.Size() / 2;
-                    float armRot = UpperArmRotations[i, j];
-                    if (d < 0)
-                    {
-                        armRot = MathHelper.Pi - armRot;
-                    }
-                    armRot += rot;
-                    SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-                    float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
-
-                    spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
-
-                    armPos += armRot.ToRotationVector2() * armLengthsUpper[j] * NPC.scale;
-                }
+                if (!armsToDrawBefore.Contains(i))
+                    continue;
+                DrawUpperArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsUpper, rot, i);
+                DrawLowerArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsLower, rot, i);
             }
-            // LOWER
+
+            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
+            
+            HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
+            spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
+
+
+            // ARMS POST DRAW
             for (int i = 0; i < 2; i++)
             {
-                int d = LowerArmDirections[i];
-                Vector2 armPos = drawPos + basePositions[i + 2];
-                for (int j = 0; j < 3; j++)
-                {
-                    var tex = TyrantlionLowerArm[j].Value;
-                    var origin = tex.Size() / 2;
-                    float armRot = LowerArmRotations[i, j];
-                    if (d < 0)
-                    {
-                        armRot = MathHelper.Pi - armRot;
-                    }
-                    armRot += rot;
-                    SpriteEffects armEf = d < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-                    float rotOff = MathHelper.PiOver2 + (d < 0 ? 0 : MathHelper.Pi);
-
-                    spriteBatch.Draw(tex, armPos + armRot.ToRotationVector2() * tex.Height / 2, null, NPC.GetAlpha(drawColor), armRot + rotOff, origin, NPC.scale, armEf, default);
-
-                    armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
-                }
+                if (armsToDrawBefore.Contains(i))
+                    continue;
+                DrawUpperArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsUpper, rot, i);
+                DrawLowerArm(spriteBatch, drawPos, basePositions, drawColor, armLengthsLower, rot, i);
             }
             return false;
         }
@@ -731,8 +1148,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 RandomizeState();
                 if (SummonCooldown > 0)
                     SummonCooldown--;
-                if (PillarCooldown > 0)
-                    PillarCooldown--;
             }
                 
 

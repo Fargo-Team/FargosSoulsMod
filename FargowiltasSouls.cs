@@ -20,6 +20,7 @@ using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;
@@ -706,6 +707,7 @@ namespace FargowiltasSouls
             ClearNPCBuffFromClient,
             GoblinDodgeRoll,
             SyncLocalMousePosition,
+            RequestShadowChestRemoval,
             SpawnNPCFromClient
         }
 
@@ -1089,6 +1091,25 @@ namespace FargowiltasSouls
                         }
                         break;
 
+                    case PacketID.RequestShadowChestRemoval:
+                        {
+                            int i = reader.ReadInt32();
+                            int j = reader.ReadInt32();
+                            int shadowClient = reader.ReadByte();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket packet = Instance.GetPacket();
+                                packet.Write((byte)PacketID.RequestShadowChestRemoval);
+                                packet.Write(i);
+                                packet.Write(j);
+                                packet.Send(-1, shadowClient);
+                            }
+                            else
+                            {
+                                LockedShadowChestSystem.ShadowChests.Remove(new(i, j));
+                            }
+                        }
+                        break;
 
                     case PacketID.SpawnNPCFromClient:
                         {

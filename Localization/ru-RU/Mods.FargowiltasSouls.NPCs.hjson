@@ -1,4 +1,4 @@
-﻿AbomBoss_April.DisplayName: Босс Джавиз
+AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -412,3 +412,4 @@ GoblinBarrel.DisplayName: Бочка с гоблинами
 AbomCage.DisplayName: Отвратт в клетке
 VagrantSoul.DisplayName: Странствующая душа
 Tyrantlion.DisplayName: Муравьиный лев-тиран
+// ShadowMaster.DisplayName: Shadow Master

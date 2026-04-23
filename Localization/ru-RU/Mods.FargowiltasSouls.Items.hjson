@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4076,9 +4076,9 @@ TungstenSkewer: {
 		'''
 }
 
-LivingWoodPlanksPlatform: {
-	DisplayName: Платформа из досок из живой древесины
-	Tooltip: ""
+PlanksPlatform: {
+	// DisplayName: Living Wood Planks Platform
+	// Tooltip: ""
 }
 
 Soulpiercer: {
@@ -4119,4 +4119,46 @@ DesertEagle: {
 		Перезаряжается каждые 8 выстрелов
 		Нажмите <right>, чтобы перезарядить вручную
 		'''
+}
+
+// CycleStyle: Press Up/Down to cycle through styles
+
+PlanksTable: {
+	// DisplayName: Living Wood Planks Table
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	// DisplayName: Living Wood Planks Bookcase
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	// DisplayName: Living Wood Planks Chair
+	// Tooltip: ""
+}
+
+PlanksDresser: {
+	// DisplayName: Living Wood Planks Dresser
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	// DisplayName: Living Wood Planks Piano
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	// DisplayName: Living Wood Planks Sink
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	// DisplayName: Living Wood Planks Sofa
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	// DisplayName: Living Wood Planks Workbench
+	// Tooltip: ""
 }

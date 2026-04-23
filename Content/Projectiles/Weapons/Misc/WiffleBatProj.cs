@@ -204,15 +204,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     if (p.type == ModContent.ProjectileType<WiffleBall>() && p.owner == Projectile.owner && Projectile.Colliding(Projectile.Hitbox, p.Hitbox))
                     {
-                        if (Main.myPlayer == player.whoAmI)
-                        {
-                            p.velocity = p.DirectionTo(Main.MouseWorld) * 30f;
-                            p.ai[2] = 1;
-                            SoundEngine.PlaySound(SoundID.Item126, Projectile.Center);
-                            SoundEngine.PlaySound(SoundID.Item45, Projectile.Center);
-                            p.netUpdate = true;
-                        }
-                       
+                        player.FargoSouls().SyncLocalMousePosition();
+                        p.velocity = p.DirectionTo(player.FargoSouls().GetLocalMousePosition()) * 30f;
+                        p.ai[2] = 1;
+                        SoundEngine.PlaySound(SoundID.Item126, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item45, Projectile.Center);
+                        p.netUpdate = true;
                     }
                 }
             }

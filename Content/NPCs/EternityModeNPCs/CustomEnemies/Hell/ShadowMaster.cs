@@ -1,0 +1,236 @@
+﻿using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Terraria.ObjectData;
+using Vector2 = Microsoft.Xna.Framework.Vector2;
+
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
+{
+    public class LockedShadowChestSystem : ModSystem
+    {
+        public static List<Point16> ShadowChests = new();
+        public override void PostWorldGen()
+        {
+            for (int i = 0; i < Main.maxChests; i++)
+            {
+                Chest chest = Main.chest[i];
+                if (chest == null)
+                {
+                    continue;
+                }
+                Tile chestTile = Main.tile[chest.x, chest.y];
+                if (chestTile.TileType == TileID.Containers && chestTile.TileFrameX / 36 == 4)
+                {
+                    ShadowChests.Add(new Point16(chest.x, chest.y));
+                }
+            }
+        }
+        public override void SaveWorldData(TagCompound tag)
+        {
+            tag.Add("FargowiltasSouls_LockedShadowChestSystem_ShadowChests", ShadowChests);
+        }
+        public override void LoadWorldData(TagCompound tag)
+        {
+            tag.TryGet("FargowiltasSouls_LockedShadowChestSystem_ShadowChests", out ShadowChests);
+        }
+    }
+    public class LockedShadowChestTile : GlobalTile
+    {
+        public static bool AppliesToTile(int i, int j) => LockedShadowChestSystem.ShadowChests.Contains(TileObjectData.TopLeft(i, j));
+        public static void RemoveChest(int i, int j) => LockedShadowChestSystem.ShadowChests.Remove(TileObjectData.TopLeft(i, j));
+        public override bool PreDraw(int i, int j, int type, SpriteBatch spriteBatch)
+        {
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && AppliesToTile(i, j))
+            {
+                Point16 point = TileObjectData.TopLeft(i, j);
+                int index = Chest.FindChest(point.X, point.Y);
+                foreach (NPC shadowMaster in Main.ActiveNPCs)
+                {
+                    if (shadowMaster.type == ModContent.NPCType<ShadowMaster>() && shadowMaster.ai[3] - 1 == index)
+                        return false;
+                }
+            }
+            return base.PreDraw(i, j, type, spriteBatch);
+        }
+        public override void MouseOver(int i, int j, int type)
+        {
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && AppliesToTile(i, j))
+            {
+                Point16 point = TileObjectData.TopLeft(i, j);
+                int index = Chest.FindChest(point.X, point.Y);
+                Player p = Main.LocalPlayer;
+                foreach (NPC shadowMaster in Main.ActiveNPCs)
+                {
+                    if (shadowMaster.type == ModContent.NPCType<ShadowMaster>() && shadowMaster.ai[3] - 1 == index)
+                    {
+                        if (p.cursorItemIconID == ItemID.ShadowKey)
+                            p.cursorItemIconID = -1;
+                        p.tileInteractAttempted = false;
+                    }
+                }
+            }
+        }
+        public override bool? IsTileDangerous(int i, int j, int type, Player player)
+        {
+            if (WorldSavingSystem.EternityMode && AppliesToTile(i, j) && !NPC.AnyNPCs(ModContent.NPCType<ShadowMaster>()))
+            {
+                return true;
+            }
+            return base.IsTileDangerous(i, j, type, player);
+        }
+        public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged)
+        {
+            if (WorldSavingSystem.EternityMode && type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && AppliesToTile(i, j))
+                return false;
+            return base.CanKillTile(i, j, type, ref blockDamaged);
+        }
+        public override void RightClick(int i, int j, int type)
+        {
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 3 && AppliesToTile(i, j))
+            {
+                Point16 point = TileObjectData.TopLeft(i, j);
+                Vector2 spawn = point.ToWorldCoordinates(16, 32);
+                int chestIndex = Chest.FindChest(point.X, point.Y);
+                if (WorldSavingSystem.EternityMode)
+                {
+                    for (int h = point.X; h <= point.X + 1; h++)
+                    {
+                        for (int k = point.Y; k <= point.Y + 1; k++)
+                        {
+                            Tile t = Main.tile[h, k];
+                            t.TileFrameX += 36;
+                        }
+                    }
+                    foreach (NPC shadowMaster in Main.ActiveNPCs)
+                    {
+                        if (shadowMaster.type == ModContent.NPCType<ShadowMaster>() && shadowMaster.ai[3] - 1 == chestIndex)
+                            return;
+                    }
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        ModPacket spawnNPC = Mod.GetPacket();
+                        spawnNPC.Write((byte)Main.myPlayer);
+                        spawnNPC.WriteVector2(spawn);
+                        spawnNPC.Write(ModContent.NPCType<ShadowMaster>());
+                        spawnNPC.Write((byte)0);
+                        spawnNPC.Write((byte)0);
+                        spawnNPC.Write((byte)0);
+                        spawnNPC.Write((byte)0);
+                        spawnNPC.Write(chestIndex + 1);
+                        spawnNPC.Write((byte)255);
+                        spawnNPC.Write("GetSource_TileInteraction");
+                        spawnNPC.Write(i);
+                        spawnNPC.Write(j);
+                        spawnNPC.Write("ShadowChestMimic");
+                    }
+                    else
+                    {
+                        NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(i, j, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ShadowMaster>(), ai3: chestIndex + 1);
+                    }
+                }
+                else
+                {
+                    RemoveChest(i, j);
+                }
+            }
+        }
+    }
+    public class ShadowMaster : ModNPC
+    {
+        public Dictionary<int, int> LootPool = [];
+        public ref float LootChest => ref NPC.ai[3];
+        public bool DontSyncLoot;
+        public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Mimic);
+        public override void SetStaticDefaults()
+        {
+            NPCID.Sets.CantTakeLunchMoney[Type] = true;
+            NPCID.Sets.ShimmerTransformToItem[Type] = ItemID.HellCake;
+        }
+        public override void SetDefaults()
+        {
+            NPC.width = 32;
+            NPC.height = 32;
+            NPC.lifeMax = 500;
+            NPC.aiStyle = NPCAIStyleID.Mimic;
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (LootChest - 1 >= 0)
+            {
+                Item[] items = Main.chest[(int)LootChest - 1].item;
+                foreach (Item item in items)
+                {
+                    if (!item.IsAir)
+                        LootPool.Add(item.type, item.stack);
+                }
+            }
+        }
+        public override void FindFrame(int frameHeight)
+        {
+            base.FindFrame(frameHeight);
+        }
+        public override void AI()
+        {
+            
+        }
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            npcLoot.Add(ItemDropRule.Common(ItemID.LavaCrate));
+        }
+        public override void OnKill()
+        {
+            foreach (KeyValuePair<int, int> pair in LootPool)
+            {
+                Item.NewItem(NPC.GetSource_Death("RollPrefixFavorably"), NPC.position, new Vector2(NPC.width, NPC.height), pair.Key, pair.Value);
+            }
+
+
+            if (LootChest - 1 >= 0)
+            {
+                Chest chest = Main.chest[(int)LootChest - 1];
+                if (chest != null)
+                {
+                    for (int h = chest.x; h <= chest.x + 1; h++)
+                    {
+                        for (int k = chest.y; k <= chest.y + 1; k++)
+                        {
+                            Tile t = Main.tile[h, k];
+                            t.Clear(TileDataType.TilePaint);
+                            t.Clear(TileDataType.Tile);
+                        }
+                    }
+                    LockedShadowChestSystem.ShadowChests.Remove(new(chest.x, chest.y));
+                    chest = null!;
+                    Main.chest[(int)LootChest - 1] = null;
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        ModPacket removeChest = Mod.GetPacket();
+                        removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
+                        removeChest.Write(chest.x);
+                        removeChest.Write(chest.y);
+                        removeChest.Write((byte)Main.myPlayer);
+                    }
+                }
+            }
+        }
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            
+        }
+    }
+}

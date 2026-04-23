@@ -2,6 +2,7 @@ using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core.Systems;
@@ -33,6 +34,29 @@ namespace FargowiltasSouls.Content.Items
         }
         const float newViolentBaseAttackSpeed = 0.005f;
         public const int AdamantiteBuildupMax = 60 * 5;
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if (!WorldSavingSystem.EternityMode)
+                return;
+            if (source.Context == "RollPrefixFavorably")
+            {
+                List<int> positives = FargoGlobalItem.PositivePrefixes(item);
+                positives.RemoveAll(p => !item.Prefix(p));
+                positives.Sort();
+                if (positives.Count > 0)
+                {
+                    if (positives.Count == 1)
+                    {
+                        item.Prefix(positives.First());
+                    }
+                    else
+                    {
+                        int prefix = Main.rand.Next(positives);
+                        item.Prefix(prefix);
+                    }
+                }
+            }
+        }
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
         {
             orig(self, item);

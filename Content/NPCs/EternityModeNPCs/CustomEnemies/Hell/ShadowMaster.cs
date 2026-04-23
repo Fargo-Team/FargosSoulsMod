@@ -80,7 +80,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                     }
                 }
             }
-            base.MouseOver(i, j, type);
         }
         public override bool? IsTileDangerous(int i, int j, int type, Player player)
         {

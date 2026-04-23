@@ -19,6 +19,15 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<PlanksSinkTile>(), Item.placeStyle);
         }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>(), 6)
+                .AddIngredient(ItemID.WaterBucket)
+                .AddTile(TileID.WorkBenches)
+                .Register();
+        }
     }
 
     public class PlanksSinkTile : ModTile

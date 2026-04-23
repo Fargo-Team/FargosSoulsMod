@@ -19,6 +19,13 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<PlanksWorkbenchTile>());
         }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>(), 10)
+                .Register();
+        }
     }
 
     public class PlanksWorkbenchTile : ModTile

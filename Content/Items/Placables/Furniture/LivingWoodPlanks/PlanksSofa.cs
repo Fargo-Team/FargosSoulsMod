@@ -28,6 +28,15 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         {
             Item.placeStyle = Player.FlexibleWandCycleOffset.ModulusPositive(2);
         }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>(), 5)
+                .AddIngredient(ItemID.Silk, 2)
+                .AddTile(TileID.Sawmill)
+                .Register();
+        }
     }
 
     public class PlanksSofaTile : ModTile

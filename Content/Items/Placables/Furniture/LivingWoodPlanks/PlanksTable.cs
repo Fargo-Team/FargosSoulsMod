@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             TileObjectData.newTile.Direction = Terraria.Enums.TileObjectDirection.PlaceLeft;
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.StyleMultiplier = 2;
-            TileObjectData.newTile.StyleWrapLimit = 2;
+            TileObjectData.newTile.StyleWrapLimit = 4;
             TileObjectData.newTile.CoordinateHeights = [16, 18];
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);

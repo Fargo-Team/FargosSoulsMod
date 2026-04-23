@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             AdjTiles = [TileID.Bookcases];
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x4);
-            TileObjectData.newTile.StyleHorizontal = false;
+            TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16];
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);

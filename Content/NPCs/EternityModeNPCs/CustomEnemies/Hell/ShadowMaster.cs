@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 3 && AppliesToTile(i, j))
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
-                Vector2 spawn = point.ToWorldCoordinates(0, 32);
+                Vector2 spawn = point.ToWorldCoordinates(16, 32);
                 int chestIndex = Chest.FindChest(point.X, point.Y);
                 if (WorldSavingSystem.EternityMode)
                 {

@@ -1,14 +1,7 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
+﻿using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -80,15 +73,27 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public bool justFiredShot;
 
         public float recoilTime;
+        public override bool? CanDamage() => false;
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(justFiredShot);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            justFiredShot = reader.ReadBoolean();
+        }
+
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
             DesertEagleModPlayer mp = player.GetModPlayer<DesertEagleModPlayer>();
 
-            player.ChangeDir(player.DirectionTo(Main.MouseWorld).X.NonZeroSign());
+            player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).X.NonZeroSign());
             Projectile.direction = Projectile.spriteDirection = player.direction;
 
-            Projectile.rotation = Projectile.SafeDirectionTo(Main.MouseWorld).ToRotation();
+            Projectile.rotation = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).ToRotation();
 
             if (Projectile.direction == -1)
                 Projectile.rotation -= MathHelper.Pi;
@@ -168,13 +173,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                             recoilTime = 4;
 
                             SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
-                            if (FargoSoulsUtil.HostCheck)
-                            {   
-                                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(Main.MouseWorld) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI); 
-                                int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
-                                Main.gore[i].timeLeft = 5;
-                            }
+                            player.FargoSouls().SyncLocalMousePosition();
+                            FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI); 
+                            int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
+                            Main.gore[i].timeLeft = 5;
                             Projectile.ai[1] = 45;
+                            Projectile.netUpdate = true;
                         }
                     }
                     break;

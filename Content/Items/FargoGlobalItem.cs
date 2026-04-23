@@ -651,15 +651,20 @@ namespace FargowiltasSouls.Content.Items
         {
             Reforging = true;
         }
+        internal static List<int> PositivePrefixes(Item item)
+        {
+            List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
+            if (item.accessory)
+                allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
+            if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
+                allowed.Add(PrefixID.Light);
+            return allowed;
+        }
         public override bool AllowPrefix(Item item, int pre)
         {
             if (!Main.gameMenu && Main.LocalPlayer.active && Main.LocalPlayer.HasEffect<IronPassiveEffect>() && Reforging)
             {
-                List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
-                if (item.accessory)
-                    allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
-                if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
-                    allowed.Add(PrefixID.Light);
+                List<int> allowed = PositivePrefixes(item);
                 allowed.Remove(item.prefix);
                 if (pre < 85 && !allowed.Contains(pre))
                 {

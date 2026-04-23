@@ -20,6 +20,7 @@ using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;
@@ -705,7 +706,9 @@ namespace FargowiltasSouls
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
             GoblinDodgeRoll,
-            SyncLocalMousePosition
+            SyncLocalMousePosition,
+            RequestShadowChestRemoval,
+            SpawnNPCFromClient
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1068,20 +1071,67 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
+                            int mouser = reader.ReadByte();
+                            Vector2 mousePos = reader.ReadVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                Player player = Main.player[reader.ReadByte()];
-                                player.FargoSouls().LocalMousePosition = reader.ReadVector2();
+                                Player player = Main.player[mouser];
+                                player.FargoSouls().LocalMousePosition = mousePos;
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                                packet.Write((byte)player.whoAmI);
+                                packet.Write((byte)mouser);
                                 packet.WriteVector2(player.FargoSouls().LocalMousePosition);
-                                packet.Send(-1, player.whoAmI);
+                                packet.Send(-1, mouser);
                             }
                             else
                             {
-                                Player player = Main.player[reader.ReadByte()];
-                                player.FargoSouls().LocalMousePosition = reader.ReadVector2();
+                                Player player = Main.player[mouser];
+                                player.FargoSouls().LocalMousePosition = mousePos;
+                            }
+                        }
+                        break;
+
+                    case PacketID.RequestShadowChestRemoval:
+                        {
+                            int i = reader.ReadInt32();
+                            int j = reader.ReadInt32();
+                            int shadowClient = reader.ReadByte();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket packet = Instance.GetPacket();
+                                packet.Write((byte)PacketID.RequestShadowChestRemoval);
+                                packet.Write(i);
+                                packet.Write(j);
+                                packet.Send(-1, shadowClient);
+                            }
+                            else
+                            {
+                                LockedShadowChestSystem.ShadowChests.Remove(new(i, j));
+                            }
+                        }
+                        break;
+
+                    case PacketID.SpawnNPCFromClient:
+                        {
+                            int spawnerClient = reader.ReadByte();
+                            Vector2 spawn = reader.ReadVector2();
+                            int type = reader.ReadInt32();
+                            int Start = reader.ReadByte();
+                            int ai0 = reader.ReadByte();
+                            int ai1 = reader.ReadByte();
+                            int ai2 = reader.ReadByte();
+                            int ai3 = reader.ReadInt32();
+                            int Target = reader.ReadByte();
+                            switch (reader.ReadString()) // Have to handle source with arbitrary strings. CARE for packet size here
+                            {
+                                case "GetSource_TileInteraction":
+                                    {
+                                        int i = reader.ReadInt32();
+                                        int j = reader.ReadInt32();
+                                        string context = reader.ReadString();
+                                        NPC.NewNPC(Main.player[spawnerClient].GetSource_TileInteraction(i, j, context), (int)spawn.X, (int)spawn.Y, type, Start, ai0, ai1, ai2, ai3, Target);
+                                    }
+                                    break;
                             }
                         }
                         break;

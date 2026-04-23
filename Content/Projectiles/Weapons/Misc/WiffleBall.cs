@@ -1,10 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.width = Projectile.height = 20;
             Projectile.friendly = true;
             Projectile.hostile = false;
-            Projectile.timeLeft = 180;
+            Projectile.timeLeft = 1800;
             Projectile.DamageType = DamageClass.Melee;
             ProjectileID.Sets.TrailCacheLength[Type] = 9;
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -31,15 +30,41 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
-            return true;
+
+            if (Projectile.ai[0] != 1 && Hit > 0 && Projectile.velocity != oldVelocity)
+            {
+                if (Projectile.velocity.X != oldVelocity.X)
+                    Projectile.velocity.X = -oldVelocity.X / 2;
+                if (Projectile.velocity.Y != oldVelocity.Y)
+                    Projectile.velocity.Y = -oldVelocity.Y / 2;
+                Projectile.ai[0] = 1;
+                Projectile.netUpdate = true;
+                return false;
+            }
+
+            return base.OnTileCollide(oldVelocity);
         }
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            if (Hit != 0)
+            {
+                for (int i = 0; i < 24; i++)
+                {
+                    int p = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+                    Main.dust[p].velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(0.1f, 0.5f);
+                }
+            }
+            for (int i = 0; i < 10; i++)
+            {
+                int p = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GolfPaticle);
+                Main.dust[p].noGravity = true;
+                Main.dust[p].velocity = Main.dust[p].velocity / 2 + Projectile.velocity / 2;
+            }
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            if (Hit > 0)
+            if (Hit != 0)
             {
                 float n = 0;
                 if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), Projectile.Center, Projectile.Center - Projectile.velocity, Projectile.width, ref n))
@@ -59,16 +84,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.OnFire, 120);
-
-            for (int i = 0; i < 24; i++)
-            {
-                int p = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
-                Main.dust[p].velocity = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * Main.rand.NextFloat(0.1f, 0.5f);
-            }
         }
         public override void AI()
         {
-            Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.X*2);
+            Projectile.rotation += 0.1f * Projectile.direction;
             if (Projectile.velocity.Y < 20)
             {
                 Projectile.velocity.Y += 0.3f;

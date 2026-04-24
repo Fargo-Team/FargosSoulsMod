@@ -4134,3 +4134,13 @@ PlanksWorkbench: {
 	DisplayName: Living Wood Planks Workbench
 	Tooltip: ""
 }
+
+PlanksLamp: {
+	DisplayName: Living Wood Planks Lamp
+	Tooltip: ""
+}
+
+PlanksLantern: {
+	DisplayName: Living Wood Planks Lantern
+	Tooltip: ""
+}

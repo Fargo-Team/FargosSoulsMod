@@ -76,14 +76,13 @@ namespace FargowiltasSouls.Content.Items
                 }
 
                 mplayer.useDirection = -1;
-                if (Main.MouseWorld.X >= player.Center.X)
+                if (player.FargoSouls().GetLocalMousePosition().X >= player.Center.X)
                 {
                     mplayer.useDirection = 1;
 
                 }
                 player.direction = mplayer.useDirection;
-                mplayer.useRotation = player.Center.AngleTo(Main.MouseWorld);
-
+                mplayer.useRotation = player.Center.AngleTo(player.FargoSouls().GetLocalMousePosition());
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
                     //netcode

@@ -40,6 +40,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool DukeFishron;
         public bool GelatinMinion;
         public bool OmniscienceMinion;
+        public bool JungleKeyMinion;
         #endregion
 
         #region mount

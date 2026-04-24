@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     {
                         Projectile.tileCollide = false;
                         Projectile.noEnchantmentVisuals = true;
-                        if (EmbeddedNPC.active)
+                        if (EmbeddedNPC != null && EmbeddedNPC.Alive())
                         {
                             Projectile.Center = EmbeddedNPC.Center + embedOffset;
                             Projectile.rotation = embedOffset.ToRotation();

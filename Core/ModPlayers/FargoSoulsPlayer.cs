@@ -472,6 +472,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             AbomMinion = false;
             PhantasmalRing = false;
             OmniscienceMinion = false;
+            JungleKeyMinion = false;
             TimsConcoction = false;
             DeviGraze = false;
             Graze = false;

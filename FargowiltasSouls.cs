@@ -710,8 +710,7 @@ namespace FargowiltasSouls
             WakeUpMutant,
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
-
-            RequestDeviQuestReward
+            RequestDeviQuestReward,
             ClearNPCBuffFromClient,
             GoblinDodgeRoll,
             SyncLocalMousePosition,

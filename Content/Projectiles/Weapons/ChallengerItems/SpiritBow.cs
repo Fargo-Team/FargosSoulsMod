@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             Main.projFrames[Projectile.type] = 5;
         }
-        public override void SetDefaults() 
+        public override void SetDefaults()
         {
             Projectile.width = 30;
             Projectile.height = 68;

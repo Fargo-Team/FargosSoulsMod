@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
@@ -15,6 +11,9 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -161,7 +160,7 @@ namespace FargowiltasSouls.Core.Globals
                     }
                     if (npc.aiStyle == NPCAIStyleID.Fighter)
                     {
-                        if (Math.Abs(npc.velocity.X) < 2 && Math.Abs(npc.velocity.X) > 0.1f && npc.ai[1] == 0) 
+                        if (Math.Abs(npc.velocity.X) < 2 && Math.Abs(npc.velocity.X) > 0.1f && npc.ai[1] == 0)
                             npc.velocity.X += 0.5f * npc.direction; //flat speed increase
                     }
                 }
@@ -231,7 +230,7 @@ namespace FargowiltasSouls.Core.Globals
                     Particle p = new RectangleParticle(pos, vel, Color.DarkCyan, scale / 4, Main.rand.Next(20, 30), Main.rand.NextBool());
                     p.Spawn();
                 }
-                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with {Pitch = 0.8f, MaxInstances = 1}, npc.Center);
+                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with { Pitch = 0.8f, MaxInstances = 1 }, npc.Center);
             }
         }
         public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
@@ -247,7 +246,7 @@ namespace FargowiltasSouls.Core.Globals
             OnHitEither(npc, player, damageDone);
         }
 
-        public static bool DemonCondition(Player player) =>  !Main.remixWorld || MathF.Abs(player.Center.X / 16f - Main.spawnTileX) > Main.maxTilesX / 3;
+        public static bool DemonCondition(Player player) => !Main.remixWorld || MathF.Abs(player.Center.X / 16f - Main.spawnTileX) > Main.maxTilesX / 3;
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             if (WorldSavingSystem.EternityMode)
@@ -375,7 +374,7 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.GoblinScout] = scoutRate;
                         }
-                            
+
 
                     }
                     else if (wideUnderground)
@@ -461,7 +460,7 @@ namespace FargowiltasSouls.Core.Globals
                             {
                                 pool[NPCID.BloodSquid] = .03f;
                             }
-                                
+
                             if (normalSpawn)
                             {
                                 if (noBiome)
@@ -567,7 +566,7 @@ namespace FargowiltasSouls.Core.Globals
         public static List<int> CrimsonEnemies =
         [
             NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.BloodCrawler, NPCID.BloodCrawlerWall, NPCID.CrimsonGoldfish, NPCID.CrimsonBunny, NPCID.CrimsonPenguin,
-            NPCID.Herpling, NPCID.Crimslime, NPCID.BigCrimslime, NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.DesertLamiaDark, NPCID.DesertGhoulCrimson, 
+            NPCID.Herpling, NPCID.Crimslime, NPCID.BigCrimslime, NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.DesertLamiaDark, NPCID.DesertGhoulCrimson,
             NPCID.DesertDjinn, NPCID.SandsharkCrimson, NPCID.IchorSticker, NPCID.FloatyGross, NPCID.CrimsonAxe, NPCID.PigronCrimson, NPCID.BigMimicCrimson
         ];
 
@@ -592,10 +591,10 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     Projectile.NewProjectileDirect(npc.GetSource_Death(), npc.Center, new Vector2(0, Main.rand.NextFloat(-14, -4)).RotatedByRandom(MathHelper.ToRadians(35)), ModContent.ProjectileType<BloodDroplet>(), 0, 0);
                 }
-            }         
+            }
         }
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
-        {          
+        {
             if (npc.boss && npc.life <= 0 && WorldSavingSystem.EternityMode)
             {
                 if (npc.ModNPC == null || npc.ModNPC.Mod == Mod)
@@ -603,13 +602,13 @@ namespace FargowiltasSouls.Core.Globals
                     for (int i = 0; i < Main.maxPlayers; i++)
                     {
                         if (Main.myPlayer == Main.player[i].whoAmI)
-                            ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();                        
+                            ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();
                     }
                 }
             }
             base.HitEffect(npc, hit);
         }
-        
+
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             #region tim's concoction drops
@@ -621,7 +620,7 @@ namespace FargowiltasSouls.Core.Globals
                 conditionalRule.OnSuccess(rule);
                 npcLoot.Add(conditionalRule);
             }
-            
+
             switch (npc.type)
             {
                 case NPCID.BlueSlime:
@@ -1248,7 +1247,7 @@ namespace FargowiltasSouls.Core.Globals
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(type);
                 shader.Apply(npc, new Terraria.DataStructures.DrawData?());
             }
-            
+
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
 
@@ -1320,6 +1319,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             });
         }
-        
+
     }
 }

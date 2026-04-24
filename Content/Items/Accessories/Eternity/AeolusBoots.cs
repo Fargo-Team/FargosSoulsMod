@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<AeolusBoots>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             if (!player.flowerBoots)

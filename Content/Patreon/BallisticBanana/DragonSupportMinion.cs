@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 Projectile.direction = (int)Projectile.HorizontalDirectionTo(closestMinion.Center);
 
                 float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5;
-                Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset/2), Projectile.Center.Y + offset);
+                Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset / 2), Projectile.Center.Y + offset);
 
                 if (ShotTimer-- <= ShotCooldown(Projectile) / 4)
                 {
@@ -281,10 +281,10 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 }
 
                 //degradation time scales with minion count, to not fuck over optic staff likes and not be single minion op
-                if (MinionSlots == 0) 
+                if (MinionSlots == 0)
                     MinionSlots = projectile.minionSlots;
                 float divisor = 1.5f; //decrease this to decrease buff time on segmented minions
-                DragonBuffTime -= (int)(1/divisor + (MinionSlots/divisor));
+                DragonBuffTime -= (int)(1 / divisor + (MinionSlots / divisor));
 
                 if (projectile.aiStyle != ProjAIStyleID.DesertTigerBall)
                 {
@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
         {
             FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
             if (sourceProj != null && sourceProj.IsMinionOrSentryRelated && sourceProj.GetGlobalProjectile(this).DragonBuffTime > 0)
-            { 
+            {
                 DragonBuffTime += 180;
             }
         }

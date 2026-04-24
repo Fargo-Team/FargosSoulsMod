@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         if (Projectile.position.X < p.position.X)
                             Projectile.velocity.X -= 1f;
                         else Projectile.velocity.X += 1f;
-                        if (Projectile.position.Y < p.position.Y) 
+                        if (Projectile.position.Y < p.position.Y)
                             Projectile.velocity.Y -= 1f;
                         else Projectile.velocity.Y += 1f;
                     }
@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = 0.2f }, Projectile.Center);
 
                         Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
-                        if (!Main.rand.NextBool(3)) 
+                        if (!Main.rand.NextBool(3))
                             d.noGravity = true;
                         else d.scale = 1f;
                         d.velocity += Projectile.velocity / 2;
@@ -230,10 +230,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     d.noGravity = true;
                     d.velocity *= 2f;
                 }
-                else 
+                else
                 {
                     d.fadeIn = 1;
-                    d.scale = 2f; 
+                    d.scale = 2f;
                 }
                 d.velocity += Projectile.velocity / 2;
             }
@@ -300,7 +300,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, pulse);
                 }
             }
-            
+
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }

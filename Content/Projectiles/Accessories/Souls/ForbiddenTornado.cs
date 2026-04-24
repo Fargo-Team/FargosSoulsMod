@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.velocity = Vector2.UnitY;
                 Projectile.position -= Projectile.velocity;
             }
-                
+
             if (Projectile.ai[0] >= num1123)
             {
                 Projectile.Kill();
@@ -185,7 +185,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     Projectile.velocity = (Projectile.velocity * (inertia - 1f) + toIdlePosition) / inertia;
                     if (Projectile.velocity == Vector2.Zero)
                     {
-                        
+
                         Projectile.velocity.X = -0.15f;
                         Projectile.velocity.Y = -0.05f;
                     }
@@ -194,7 +194,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     Target = -2;
             }
 
-            
+
         }
 
         public override bool PreDraw(ref Color lightColor)

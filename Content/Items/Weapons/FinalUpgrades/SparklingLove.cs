@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true;
-            
+
         }
 
         public override bool AltFunctionUse(Player player)

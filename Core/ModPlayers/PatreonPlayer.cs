@@ -15,7 +15,6 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static AssGen.Assets;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -372,7 +371,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Lumina_ResetPotionStacks(Player);
         }
-        
+
         public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
         {
             if (SoulConfig.Instance.PatreonDragon && attempt.inLava && attempt.CanFishInLava

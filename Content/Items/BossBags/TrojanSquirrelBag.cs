@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
         protected override bool IsPreHMBag => true;
 
         public override void ModifyItemLoot(ItemLoot itemLoot)
-        {   
+        {
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<TrojanMask>(), 7));
 
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<LivingWoodPlanks>(), 1, 50, 50));

@@ -71,6 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<SparklingAdoration>();
-        
+
     }
 }

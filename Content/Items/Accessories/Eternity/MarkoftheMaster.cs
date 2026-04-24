@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 32));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            ItemID.Sets.ItemNoGravity[Item.type] = true;           
+            ItemID.Sets.ItemNoGravity[Item.type] = true;
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;

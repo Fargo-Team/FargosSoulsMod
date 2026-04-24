@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
             }
             else
             {
-                
+
                 NPC owner = Main.npc[(int)Projectile.ai[0]];
                 ArmedFighter fighter = null;
                 for (int i = 0; i < owner.EntityGlobals.Length; i++)
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
                     {
                         fighter = fighter2;
                     }
-                    
+
                 }
                 if (fighter == null)
                 {
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
                 Vector2 handPos = armPos + armrot.RotatedBy(owner.spriteDirection == -1 ? MathF.PI : 0) * armSource.Width * 0.6f * owner.scale;
 
                 Projectile.Center = handPos;
-                Projectile.rotation = owner.rotation + armrot.ToRotation() + MathHelper.ToRadians(owner.spriteDirection == 1 ? 225 : 225+90) + (fighter.swordRotation + Projectile.localAI[0]) * owner.spriteDirection;
+                Projectile.rotation = owner.rotation + armrot.ToRotation() + MathHelper.ToRadians(owner.spriteDirection == 1 ? 225 : 225 + 90) + (fighter.swordRotation + Projectile.localAI[0]) * owner.spriteDirection;
 
                 if (Projectile.localAI[1] == 1)
                 {

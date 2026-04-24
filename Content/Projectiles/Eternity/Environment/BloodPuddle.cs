@@ -11,7 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
-{   
+{
     // TODO: Move to NPCs Folder.
     public class BloodPuddle : ModNPC
     {
@@ -154,9 +154,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                         Dust.NewDustDirect(target.Center + target.AngleTo(NPC.Center).ToRotationVector2() * i, 1, 1, DustID.Blood);
                     }
                 }
-                
+
             }
-            
+
         }
         public override void FindFrame(int frameHeight)
         {
@@ -195,9 +195,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             }
             else
             {
-                
+
             }
-                
+
             spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition - new Vector2(0, 5), new Rectangle(0, frameHeight * Frame, t.Width(), frameHeight), drawColor, NPC.rotation, new Vector2(t.Width(), frameHeight) / 2, NPC.scale, SpriteEffects.None, 0);
 
             // the famous "please pay attention to me" glow

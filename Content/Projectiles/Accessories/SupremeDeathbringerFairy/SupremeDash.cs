@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             //player.controlMount = false;
 
             //if (player.mount.Active)
-                //player.mount.Dismount(player);
+            //player.mount.Dismount(player);
 
             if (Projectile.velocity != Vector2.Zero)
                 Projectile.rotation = Projectile.velocity.ToRotation();

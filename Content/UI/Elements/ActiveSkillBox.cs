@@ -1,13 +1,13 @@
-﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework.Graphics;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
-using Terraria.ID;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.Audio;
+using Terraria.GameContent.UI.Elements;
+using Terraria.ID;
 using Terraria.Localization;
-using FargowiltasSouls.Assets.Textures;
 using Terraria.ModLoader.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 scale = 1.2f;
             if (item > -1)
             {
-                
+
                 Vector2 scaleOffset = -Vector2.One * 10 * (scale - 1);
                 Color color = Color.White;
                 Utils.DrawBorderString(spriteBatch, $"[i:{item}]", itemPos + scaleOffset, color, scale);
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     if (!Main.LocalPlayer.AccessoryEffects().Equipped(effect))
                         text = "[c/BC5252:" + unequipped + "]" + "\n" + text;
 
-                    
+
                     if (!text.Contains($"Mods.{effect.Mod.Name}"))
                     {
                         UICommon.TooltipMouseText(text);
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     }
                 }
             }
-            
+
 
         }
     }
@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public int Slot;
 
-        public EquippedSkillBox(int slot,  float width)
+        public EquippedSkillBox(int slot, float width)
         {
             Slot = slot;
 

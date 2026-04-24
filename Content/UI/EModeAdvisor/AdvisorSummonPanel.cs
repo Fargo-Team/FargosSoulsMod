@@ -3,14 +3,11 @@ using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using ReLogic.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {

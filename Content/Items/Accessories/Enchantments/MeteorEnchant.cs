@@ -141,8 +141,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.SetCooldown<MeteorEffect>(Cooldown);
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MeteorEnchant").Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f), 
-                    () => 1f - Main.LocalPlayer.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>()); 
+                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MeteorEnchant").Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
+                    () => 1f - Main.LocalPlayer.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>());
 
             Vector2 pos = new(player.Center.X + Main.rand.NextFloat(-1000, 1000), player.Center.Y - 1000);
             Vector2 vel = new(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(8, 12));

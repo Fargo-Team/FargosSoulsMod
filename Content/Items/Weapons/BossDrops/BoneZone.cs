@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;          
+            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
         }
         private static readonly int[] RiffVariants = [1, 2, 3, 4];
         private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.15f };
@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
                 Main.projectile[i].localNPCHitCooldown = 10;
                 Main.projectile[i].usesLocalNPCImmunity = true;
             }
-            
+
 
             counter++;
 

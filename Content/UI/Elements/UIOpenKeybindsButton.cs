@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public UIOpenKeybindsButton(Asset<Texture2D> texture, Rectangle frame) : base(texture, frame)
         {
-            
+
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)

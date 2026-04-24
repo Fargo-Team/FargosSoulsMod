@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 int damage = BaseDamage(player);
 
-                Projectile.NewProjectile(player.GetSource_EffectItem<CopperEffect>(), target.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<CopperLightning>(), 
+                Projectile.NewProjectile(player.GetSource_EffectItem<CopperEffect>(), target.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<CopperLightning>(),
                     damage, 0f, modPlayer.Player.whoAmI, player.DirectionTo(target.Center).ToRotation(), damage, ai2: arcs);
 
                 player.SetCooldown<CopperEffect>(cdLength);

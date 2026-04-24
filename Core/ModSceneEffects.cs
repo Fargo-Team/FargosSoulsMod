@@ -198,7 +198,8 @@ namespace FargowiltasSouls.Core
         public override float GetWeight(Player player) => 0.515f;
     }
     internal class TimberChampionSceneEffect : ChampionSceneEffect
-    {        public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
+    {
+        public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
         public override float GetWeight(Player player) => 0.516f;
     }
     internal class TimberChampionHeadSceneEffect : ChampionSceneEffect

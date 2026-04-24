@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 for (int curXSearch = -xSearchWidth; curXSearch <= xSearchWidth; curXSearch++)
                 {
                     bool validSpot = CheckSpot(pyramidTop.X + curXSearch, pyramidTop.Y + curYSearch);
-                    if (!validSpot) 
+                    if (!validSpot)
                         continue;
                     Point arenaTopCenter = new(pyramidTop.X + curXSearch, pyramidTop.Y + curYSearch);
                     ExtendPyramid(pyramidTop, arenaTopCenter.Y + StructureSize.Y + 4);
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
             // Search for passage, horizontally
             for (int xOff = 1; xOff < 150; xOff++) // Start at 2 because otherwise it detects the wall inside the arena and breaks
             {
-                Tile left = Main.tile[arenaLeft - xOff,  arenaBottom];
+                Tile left = Main.tile[arenaLeft - xOff, arenaBottom];
                 Tile right = Main.tile[arenaRight + xOff, arenaBottom];
 
                 if (!left.HasTile && left.WallType == WallID.SandstoneBrick) // Search left for passage
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                     Point point = new(arenaTopCenter.X + dir * ((Width / 2) + pX + extraX), arenaBottom - pY);
                     Tile tile = Main.tile[point.X, point.Y];
                     WorldGen.KillTile(point.X, point.Y);
-      
+
                 }
             }
         }

@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         private bool? runkeymode = false;
         public bool Runkeymode
         {
-            get 
+            get
             {
                 if (!runkeymode.HasValue)
                 {

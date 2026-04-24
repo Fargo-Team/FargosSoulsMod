@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             recipe.Register();
         }
     }
-    
+
     public class UniverseSpeedEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<UniverseHeader>();
@@ -89,5 +89,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.FargoSouls().AttackSpeed += speed;
         }
     }
-    
+
 }

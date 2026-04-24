@@ -1877,9 +1877,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     }
                     break;
 
-                        default:
+                default:
                     break;
-                }
+            }
 
             if (Main.projectile.Any(p => p.TypeAlive<GlowRing>() && p.ai[0] == NPC.whoAmI && (p.ai[1] == -23 || p.ai[1] == -20)))
             {
@@ -2082,7 +2082,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 float strength = LumUtils.InverseLerp(end, start, timer);
                 float easeoutTime = end - start;
-                    
+
                 EridanusSky.ScrollVector += strength * NPC.velocity * 0.035f / 30;
             }
         }

@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             for (int i = 0; i < count; i++)
             {
                 float opac = (i + 1) / count;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition, rectangle, 
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition, rectangle,
                     origColor * opac, Projectile.rotation, origin2, opac * Projectile.scale, spriteEffects, 0);
             }
             return false;

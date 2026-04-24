@@ -1,8 +1,8 @@
 ﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using FargowiltasSouls.Assets.Textures;
 using System;
 using System.Collections.Generic;
 using System.Linq;

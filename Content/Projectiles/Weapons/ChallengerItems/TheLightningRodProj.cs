@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             const float maxRotation = MathHelper.Pi / 6.85f / 1.1f; //spin up to full speed
             float modifier = maxRotation * (Projectile.ai[0] == 0 ? Math.Min(1f, Projectile.localAI[0] / 80f) : 1f);
-            
+
             if (Projectile.ai[0] == 0f) //while held
             {
                 Projectile.localAI[0] += player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     if (Projectile.ai[1] != 1)
                         SoundEngine.PlaySound(SoundID.Item122, Projectile.Center);
-                    Projectile.ai[1] = 1f;   
+                    Projectile.ai[1] = 1f;
                 }
 
                 if (Projectile.localAI[0] > 120) //time to throw
@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Main.EntitySpriteDraw(outline, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
                 color26, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
-        
+
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
                 Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),

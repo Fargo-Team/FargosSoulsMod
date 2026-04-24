@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     return true; // run vanilla despawn code
                 }
             }
-            
+
             // Scaling (from vanilla)
             float num255 = (float)npc.life / (float)npc.lifeMax;
             num255 = num255 * 0.5f + 0.75f;
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.position.X += npc.width / 2;
                 npc.position.Y += npc.height;
-                var minScale =  33 / 92f;
+                var minScale = 33 / 92f;
                 if (num255 < minScale)
                     num255 = minScale;
                 npc.scale = num255;
@@ -302,7 +302,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                         }
                     }
-                    
+
                 }
                 else
                 {
@@ -311,7 +311,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else if (NPC.velocity.Y < 18)
                         NPC.velocity.Y += 1;
                 }
-                    
+
             }
             else // after jump
             {
@@ -360,7 +360,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Timer++;
                     NPC.velocity.X *= 0.96f;
                 }
-                    
+
                 NPC.noGravity = NPC.velocity.Y > 0;
                 if (NPC.velocity.Y == 0)
                 {
@@ -451,7 +451,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         teleX = Target.Bottom.X;
                         teleY = Target.Bottom.Y;
                     }
-                        
+
                 }
                 NPC.scale *= 1f - Timer / fadeTime;
 
@@ -730,8 +730,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (FargoSoulsUtil.HostCheck
                 && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
                 && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
-            {   
-                
+            {
+
                 // manual gore spawn
                 Gore.NewGore(npc.GetSource_FromThis(), npc.Center, -15 * Vector2.UnitY, GoreID.KingSlimeCrown);
 
@@ -761,7 +761,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public float StretchX = 0;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {  
+        {
             NPC = npc;
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
 
@@ -770,7 +770,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             ninjaOffset /= 3;
             var ninjaRotation = npc.velocity.X * 0.05f;
             ninjaRotation /= 2;
-            
+
             switch (npc.frame.Y)
             {
                 case 120:
@@ -785,9 +785,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ninjaOffset.Y -= 6f;
                     break;
             }
-            
+
             spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
-            
+
             // We have to manually set drawing to immediate mode when rendering
             // the NPC normally.  Bestiary icons don't have this requirement.
             if (!npc.IsABestiaryIconDummy && resprite)
@@ -798,7 +798,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // Can also use npc.type instead.
             var ksTexture = TextureAssets.Npc[NPCID.KingSlime].Value;
-            
+
             // Render KS through DrawData since we need to apply a game shader.
             // We also want to stretch him.
             var frameCount = Main.npcFrameCount[npc.type];
@@ -840,7 +840,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (resprite)
                 Main.pixelShader.CurrentTechnique.Passes[0].Apply();
 
-            
+
             // Render the crown normally without the shader.
             var crownTexture = TextureAssets.Extra[ExtrasID.KingSlimeCrown].Value;
             var center = npc.IsABestiaryIconDummy ? npc.Bottom - screenPos + new Vector2(212f, 20f) : npc.Center;
@@ -874,17 +874,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
             spriteBatch.ResetToDefault();
-            
+
             if (!npc.IsABestiaryIconDummy)
-            spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+                spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
             else
-            spriteBatch.Draw(crownTexture, (npc.Top + new Vector2(0, yOffset + npc.gfxOffY) - screenPos) * Main.UIScale, null, drawColor, 0f, crownTexture.Size() / 2f, 1f * Main.UIScale, spriteEffects, 0f);
+                spriteBatch.Draw(crownTexture, (npc.Top + new Vector2(0, yOffset + npc.gfxOffY) - screenPos) * Main.UIScale, null, drawColor, 0f, crownTexture.Size() / 2f, 1f * Main.UIScale, spriteEffects, 0f);
             return false;
         }
 
         public void DeathAnimation(NPC npc)
         {
-            
+
             Particle p;
             float scaleMult;
             int screenshake = 3;
@@ -893,18 +893,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.noTileCollide = false;
             npc.velocity.Y = npc.velocity.ClampLength(0, 35).Y;
 
-            Vector2 mutantEyePos = npc.Center + new Vector2(-5f, -12f);         
+            Vector2 mutantEyePos = npc.Center + new Vector2(-5f, -12f);
 
             // stall death animation whilst in the air
             if (npc.velocity.Y != 0)
             {
                 DeathTimer--;
-               
+
             }
 
             // Dust
             if (Main.rand.NextBool(5))
-            {          
+            {
                 SoundEngine.PlaySound(npc.HitSound, npc.Center);
             }
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -914,7 +914,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 screenshake += 2;
                 FargoSoulsUtil.ScreenshakeRumble(screenshake);
-                SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 0.6f}, npc.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 0.6f }, npc.Center);
             }
 
             // initial charge up
@@ -940,7 +940,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 // explosions
                 if (DeathTimer % 5 == 0)
                 {
-                    if (FargoSoulsUtil.HostCheck) 
+                    if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 spawnPos = npc.position + new Vector2(Main.rand.Next(npc.width), Main.rand.Next(npc.height));
                         int type = ModContent.ProjectileType<MutantBombSmall>();

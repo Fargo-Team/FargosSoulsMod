@@ -1,13 +1,7 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
+﻿using FargowiltasSouls.Assets.Textures;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -42,7 +36,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             Projectile.velocity.Y += 0.3f;
             Projectile.rotation += Projectile.velocity.X / 70f;
-            
+
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -58,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
-            
+
             if (Projectile.hide)
                 behindNPCsAndTiles.Add(index);
         }

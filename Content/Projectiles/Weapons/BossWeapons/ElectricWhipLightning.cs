@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
-	public class ElectricWhipLightning : BaseDeathray
+    public class ElectricWhipLightning : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
         public ref float Length => ref Projectile.ai[2];
@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (Projectile.scale > num801)
                 Projectile.scale = num801;
             //if (Projectile.localAI[0] > maxTime / 2)
-                //Projectile.Opacity = MathHelper.Clamp(Projectile.scale, 0f, 1f);
+            //Projectile.Opacity = MathHelper.Clamp(Projectile.scale, 0f, 1f);
 
             float num804 = Projectile.velocity.ToRotation();
             num804 += Projectile.ai[0];

@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ModLoader;

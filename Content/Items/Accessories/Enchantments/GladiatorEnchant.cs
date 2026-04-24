@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     player.SetCooldown<GladiatorBanner>(LumUtils.SecondsToFrames(15));
 
                     if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("GladiatorStandardCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "GladiatorEnchant").Value, new(156, 146, 78), 
+                        CooldownBarManager.Activate("GladiatorStandardCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "GladiatorEnchant").Value, new(156, 146, 78),
                             () => 1f - (float)Main.LocalPlayer.GetCooldown<GladiatorBanner>() / LumUtils.SecondsToFrames(15), activeFunction: () => player.HasEffect<GladiatorBanner>());
                 }
             }

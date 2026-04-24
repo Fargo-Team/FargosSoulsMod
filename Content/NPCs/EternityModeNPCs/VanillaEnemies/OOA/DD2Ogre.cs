@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public override void SetStaticDefaults()
         {
-            
+
             base.SetStaticDefaults();
         }
 
@@ -131,14 +131,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             switch ((AttackStates)State)
             {
                 case AttackStates.Spawning:
-                {
-                    AnimState = (int)AnimationStates.Idle;
-                    if (Timer < 60 || npc.velocity.Y != 0)
-                        return base.SafePreAI(npc);
-                    State = (int)AttackStates.Bowling;
-                    Timer = -1;
-                    break;
-                }
+                    {
+                        AnimState = (int)AnimationStates.Idle;
+                        if (Timer < 60 || npc.velocity.Y != 0)
+                            return base.SafePreAI(npc);
+                        State = (int)AttackStates.Bowling;
+                        Timer = -1;
+                        break;
+                    }
                 case AttackStates.Idle:
                     AnimState = (int)AnimationStates.None;
                     if (HasAttackTarget(npc))
@@ -235,7 +235,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 Vector2 pos = npc.Center + ((npc.direction * npc.width / 2) - 15) * Vector2.UnitX - 4 * Vector2.UnitY;
                 FargoSoulsUtil.DustRing(pos, 30, DustID.JungleTorch, 4);
                 if (FargoSoulsUtil.HostCheck)
-                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), pos, ModContent.NPCType<BowlingSpit>(), velocity: new (npc.direction * 3.5f, -8));
+                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), pos, ModContent.NPCType<BowlingSpit>(), velocity: new(npc.direction * 3.5f, -8));
             }
 
             if (Timer > 75)
@@ -327,11 +327,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             }
             else
             {
-               if (Timer >= 15)
-               {
+                if (Timer >= 15)
+                {
                     ResetAnimation(npc);
                     ResetToIdle(npc);
-               }
+                }
             }
         }
 
@@ -404,7 +404,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 {
                     npc.velocity.X = 20 * npc.direction;
                     for (int i = 0; i < 2; i++)
-                        new SparkParticle(npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Main.rand.NextFloat(1,3) * Vector2.UnitX, Color.White, 0.7f, 13).Spawn();
+                        new SparkParticle(npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Main.rand.NextFloat(1, 3) * Vector2.UnitX, Color.White, 0.7f, 13).Spawn();
                 }
                 if (Timer > 15)
                 {
@@ -597,8 +597,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public void Animate_Jump(NPC npc)
         {
             npc.frame.X = 2;
-            float yVel = - npc.velocity.Y;
-            
+            float yVel = -npc.velocity.Y;
+
             if (yVel > 7)
                 npc.frame.Y = 44;
             else if (yVel > -2)
@@ -621,7 +621,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 ResetAnimation(npc);
         }
 
-        private int Find_Frame(int startFrame, int timePerFrame) 
+        private int Find_Frame(int startFrame, int timePerFrame)
             => startFrame + (int)Math.Floor((decimal)(Timer - AnimStartTime) / timePerFrame);
         #endregion
 

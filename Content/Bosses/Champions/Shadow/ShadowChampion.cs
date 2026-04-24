@@ -536,7 +536,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                                 Dust.NewDust(NPC.Center + dir * NPC.width / 2 - Vector2.One * 15, 30, 30, DustID.Shadowflame, shotVel.X * Main.rand.NextFloat(0.8f, 1f), shotVel.Y * Main.rand.NextFloat(0.8f, 1f), Scale: 2f);
                             }
                         }
-                        
+
                     }
                     if (++NPC.ai[2] > threshold && NPC.ai[1] < 330) //fire a little faster depending on phase
                     {

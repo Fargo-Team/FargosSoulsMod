@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Core.Systems
                     success = true;
                     break;
                 }
-                   
+
             }
             //if (!success)
             //    throw new Exception("Fargo's Souls: Pyramid position could not be correctly designated. Post a bug report in Fargo's Mods Discord and provide this world's seed and your modlist.");
@@ -217,7 +217,7 @@ namespace FargowiltasSouls.Core.Systems
         public static bool ValidatePosition(int x, int y, int index)
         {
             // Checks built into Pyramids pass.
-            
+
             if (
                 x <= 300
              || x >= Main.maxTilesX - 300
@@ -258,14 +258,14 @@ namespace FargowiltasSouls.Core.Systems
             }
 
             y--;
-            
+
             // Checks built into WorldGen::Pyramid
 
             if (Main.tile[x, y].TileType == TileID.SandstoneBrick || Main.tile[x, y].WallType == WallID.PalmWood)
             {
                 return false;
             }
-            
+
             return true;
         }
         public bool SaveDrunkWorldGen;
@@ -275,7 +275,7 @@ namespace FargowiltasSouls.Core.Systems
                 return;
 
             ShouldWaitForPasses = tasks.Any(x => PassesToWaitFor.Contains(x.Name));
-            
+
             // Find index of Dunes pass
             int dunesIndex = tasks.FindIndex(g => g.Name == "Dunes");
             // After Dunes pass, generate a Dunes biome and designate a Pyramid spot if no pyramid spot was designated
@@ -287,12 +287,12 @@ namespace FargowiltasSouls.Core.Systems
                     // Don't force a pyramid normally if we have to wait.
                     return;
                 }
-                
+
                 if (GenVars.numPyr <= 0)
                     GenerateDunesWithPyramid();
             }));
             // Find index of Pyramid pass
-            
+
             // Find latest pass after pyramid generation.
             int pyramidIndex = tasks.FindIndex(p => p.Name.Equals("Pyramids"));
             // Before Pyramid pass, if there's STILL no valid pyramid spot, keep designating Pyramid spots until one works.
@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     // In the event that there were no valid pyramids generated,
                     // attempt to force one.
-                    
+
                     // Generate at entrace.
                     Rectangle undergroundDesertLocation = GenVars.UndergroundDesertLocation;
                     int x = undergroundDesertLocation.Center.X;

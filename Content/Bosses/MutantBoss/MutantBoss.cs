@@ -428,11 +428,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (player.immune || player.hurtCooldowns[0] != 0 || player.hurtCooldowns[1] != 0)
                 playerInvulTriggered = true;
             //drop summon
-            if (WorldSavingSystem.EternityMode &&  NPC.HasPlayerTarget)
+            if (WorldSavingSystem.EternityMode && NPC.HasPlayerTarget)
             {
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<MutantsCurse>(), WorldSavingSystem.DownedMutant, ref droppedSummon, NPC.downedMoonlord);
             }
-            
+
 
             if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ++hyper > HyperMax + 1)
             {
@@ -524,7 +524,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
                             Main.LocalPlayer.AddBuff(ModContent.BuffType<MutantDesperationBuff>(), 2);
                         }
-                            
+
                     }
                     //if (FargowiltasSouls.Instance.CalamityLoaded)
                     //{
@@ -1248,7 +1248,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (Phase2Check())
                 return;
-            
+
             if (NPC.ai[3] == 0)
             {
                 if (!AliveCheck(player))
@@ -1257,9 +1257,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearSpin>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 240, ai2: 1); // 250);
-                    TelegraphSound = SoundEngine.PlaySound(FargosSoundRegistry.MutantUnpredictive with {Volume = 2f}, NPC.Center);
+                    TelegraphSound = SoundEngine.PlaySound(FargosSoundRegistry.MutantUnpredictive with { Volume = 2f }, NPC.Center);
                 }
-                    
+
 
                 EdgyBossText(GFBQuote(4));
             }
@@ -1727,7 +1727,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (WorldSavingSystem.EternityMode)
                 {
                     NPC.life = NPC.lifeMax;
-                    AttackChoice = Main.rand.Next(new int[] { /*11, */13, 16, 19, 20, 21, 24, 26, 29, 31, 35, 37, 39, 42, 11}); //force a random choice
+                    AttackChoice = Main.rand.Next(new int[] { /*11, */13, 16, 19, 20, 21, 24, 26, 29, 31, 35, 37, 39, 42, 11 }); //force a random choice
                 }
                 else
                 {
@@ -1813,7 +1813,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearSpin>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 180); // + 60);
                     TelegraphSound = SoundEngine.PlaySound(FargosSoundRegistry.MutantPredictive with { Volume = 8f }, NPC.Center);
                 }
-                    
+
                 EdgyBossText(GFBQuote(9));
             }
 
@@ -1934,7 +1934,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     NPC.velocity = NPC.SafeDirectionTo(player.Center) * 16f;
             }
         }
-        
+
         void BoundaryBulletHellP2()
         {
             int endTime = 300 + 60 + (int)(360 * endTimeVariance);
@@ -2197,13 +2197,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.ai[3] = 1;
                 if (WorldSavingSystem.MasochistModeReal)
                     NPC.localAI[0] = Main.rand.Next(2);
-                
+
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantSpearSpin>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, 180);// + (WorldSavingSystem.MasochistMode ? 10 : 20));
                     TelegraphSound = SoundEngine.PlaySound(FargosSoundRegistry.MutantUnpredictive with { Volume = 2f }, NPC.Center);
                 }
-                    
+
                 EdgyBossText(GFBQuote(14));
             }
 
@@ -2584,7 +2584,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float xWallStopOffset = WorldSavingSystem.MasochistModeReal ? 450 : 500;
 
             NPC.ai[3] = xWallStopOffset; //for wof eyes to know
-            
+
             const float xWallSpawnOffset = 2200f;
             const float yWallEyeOffset = 600;
 
@@ -2620,7 +2620,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/Golem/GolemBeam"), NPC.Center);
             }
-            
+
             if (NPC.ai[1] == chainTimeToTravel)
             {
                 if (!Main.dedServ)
@@ -3784,7 +3784,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         }
                     }
                 }
-                
+
             }
 
             if (++NPC.ai[1] > endTime)

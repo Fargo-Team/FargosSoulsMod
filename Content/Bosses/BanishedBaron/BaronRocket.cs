@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Projectile.localAI[2] = 0;
                 }
-                
+
             }
             Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
             if (Main.rand.NextBool(6) && Projectile.velocity.LengthSquared() > 9)
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Projectile.ai[0] == 2) //accelerating rocket
             {
                 if (Projectile.velocity.Length() < 30)
-                 Projectile.velocity *= 1.05f;
+                    Projectile.velocity *= 1.05f;
             }
             if (VPattern) // funky accelerating rocket
             {

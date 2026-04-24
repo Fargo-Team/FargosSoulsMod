@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         private bool launched = false;
         private int bounceCount = 0;
 
-        public override void SetDefaults() 
+        public override void SetDefaults()
         {
             Projectile.width = 40;
             Projectile.height = 40;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 }
                 Projectile.velocity.Y += 0.75f;
                 Projectile.rotation += 0.2f;
-                
+
             }
         }
         public override bool? CanHitNPC(NPC target)
@@ -128,10 +128,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             for (int i = 0; i < shrapnelCount; i++)
             {
                 float direction = Main.rand.NextFloatDirection();
-                if (Main.myPlayer == Projectile.owner) {
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, -14f).RotatedBy(direction), ModContent.ProjectileType<SandstoneShrapnel>(), damage, 0.25f, Projectile.owner, ai1: Main.rand.Next(1,5));
+                if (Main.myPlayer == Projectile.owner)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, -14f).RotatedBy(direction), ModContent.ProjectileType<SandstoneShrapnel>(), damage, 0.25f, Projectile.owner, ai1: Main.rand.Next(1, 5));
                     ScreenShakeSystem.StartShake(2, shakeStrengthDissipationIncrement: 0.1f);
-                } 
+                }
             }
             base.OnKill(timeLeft);
         }

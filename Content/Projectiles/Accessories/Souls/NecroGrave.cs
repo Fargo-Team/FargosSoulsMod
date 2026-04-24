@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 {
                     float speed = 1;
                     Projectile.velocity = Projectile.SafeDirectionTo(player.Center) * speed;
-                } 
+                }
                 else //float in place ominously
                 {
                     Projectile.velocity = Vector2.Zero;

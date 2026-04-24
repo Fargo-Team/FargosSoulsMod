@@ -1,5 +1,6 @@
-using FargowiltasSouls.Assets.Textures;
+using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -13,6 +14,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -21,8 +23,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Color = Microsoft.Xna.Framework.Color;
-using System.Linq;
-using Fargowiltas.Content.Items.Misc;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -327,7 +327,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
-                            ScreenShakeSystem.StartShake(20, shakeStrengthDissipationIncrement: 20f  / 180);
+                            ScreenShakeSystem.StartShake(20, shakeStrengthDissipationIncrement: 20f / 180);
                     }
                 }
             }
@@ -387,8 +387,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             EModeUtils.DropSummon(npc, "FleshyDoll", Main.hardMode, ref DroppedSummon);
-            
-            
+
+
 
             return result;
         }
@@ -569,7 +569,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (TelegraphTimer < npc.localAI[1])
                     TelegraphTimer = (int)npc.localAI[1];
 
-                
+
                 const float TelegraphFraction = 0.2f; // time fraction that actual telegraph lasts for
 
                 float totalProgress = (float)Math.Cos(Math.PI / 2f / TelegraphTime * TelegraphTimer);
@@ -839,7 +839,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.active = false;
                         return false;
                     }
-                        
+
                 }
                 else
                 {
@@ -855,7 +855,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     if (attachEye.IsWithinBounds(Main.maxNPCs) && Main.npc[attachEye].TypeAlive(NPCID.WallofFleshEye))
                         eye = Main.npc[attachEye];
-                        
+
                 }
                 if (eye != null)
                 {
@@ -953,7 +953,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-;
+            ;
             target.AddBuff(BuffID.Bleeding, 180);
         }
 

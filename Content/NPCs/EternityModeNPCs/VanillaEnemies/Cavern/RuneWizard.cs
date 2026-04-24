@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if (!npc.HasPlayerTarget)
                 return false;
 
-            
+
 
             Player target = Main.player[npc.target];
 
@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<RuneWizardAura>(), 30, 0f, Main.myPlayer, npc.whoAmI);
                     }
-                    
+
                     Projectile proj = null;
                     foreach (var p in Main.ActiveProjectiles)
                     {
@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                             proj = p;
                             break;
                         }
-                           
+
                     }
                     if (AttackTimer > startup && proj == null)
                         AttackTimer++;
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void AI(NPC npc)
         {
-            
+
         }
     }
 }

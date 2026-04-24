@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.ai[0]++;
             if (Projectile.ai[0] <= 50)
             {
-                
+
                 if (Main.rand.NextBool(4))
                 {
                     Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.scale = (Projectile.ai[0] - 50) / 40 * maxScale;
                 Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
                 Projectile.rotation = Projectile.rotation - 0.1570796f;
-                
+
                 if (Main.rand.NextBool())
                 {
                     Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;

@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Core.Globals
         /// numbers should be -1 or 1, x = -1 means left, x = 1 means right
         /// for getting which corner the origin of the sword sprite should be
         /// </summary>
-        public Vector2 swordOriginSide = new Vector2(-1,1); 
+        public Vector2 swordOriginSide = new Vector2(-1, 1);
         public string armTexture = "";
         public Rectangle? armSource = null;
         public string swordTexture = "";
@@ -64,8 +64,8 @@ namespace FargowiltasSouls.Core.Globals
             float armrot = armrotvec.ToRotation();
 
             //getting positions
-            bool upShoulder = (frameNumber >=3 && frameNumber <= 5) || frameNumber == 11 || frameNumber == 12; //based on goblin warrior sheet seeing where the shoulder is up 2 pixels
-            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X *npc.scale * npc.spriteDirection, ShoulderOffset.Y*npc.scale + (upShoulder ? 2 : 0));
+            bool upShoulder = (frameNumber >= 3 && frameNumber <= 5) || frameNumber == 11 || frameNumber == 12; //based on goblin warrior sheet seeing where the shoulder is up 2 pixels
+            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
             Vector2 handPos = armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
 
             Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? swordHandleIndent : sword.Size().X - swordHandleIndent, swordOriginSide.Y == -1 ? swordHandleIndent : sword.Size().Y - swordHandleIndent);
@@ -84,8 +84,8 @@ namespace FargowiltasSouls.Core.Globals
                 spriteBatch.Draw(sword.Value, handPos - Main.screenPosition, null, telegraphColor.Value * whiteTelegraph, npc.rotation + armrot + swordRotation * npc.spriteDirection, swordOrigin, npc.scale, swordEffects, 1);
                 spriteBatch.ResetToDefault();
             }
-            
-            spriteBatch.Draw(arm.Value, armPos - Main.screenPosition, source, drawColor, npc.rotation + armrot, new Vector2(npc.spriteDirection == -1 ? source.Width-2 : 2, source.Height/2), npc.scale, effects, 1);
+
+            spriteBatch.Draw(arm.Value, armPos - Main.screenPosition, source, drawColor, npc.rotation + armrot, new Vector2(npc.spriteDirection == -1 ? source.Width - 2 : 2, source.Height / 2), npc.scale, effects, 1);
 
         }
         /// <summary>

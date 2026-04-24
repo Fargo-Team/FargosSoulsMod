@@ -39,16 +39,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override void HoldItem(Player player) //fancy momentum swing, this should be generalized and applied to other swords imo
         {
-            
+
 
         }
         public override void ModifyHitNPC(Player player, NPC target, ref NPC.HitModifiers modifiers)
         {
-            
+
         }
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            
+
         }
 
         public override void AddRecipes()

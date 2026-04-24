@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion with {MaxInstances = 2, Volume = 0.5f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion with { MaxInstances = 2, Volume = 0.5f }, Projectile.Center);
             if (Projectile.owner == Main.myPlayer && Projectile.localAI[1] == 1)
             {
                 Projectile[] projs = FargoSoulsUtil.XWay(Main.rand.Next(1, 3), Projectile.GetSource_FromThis(), Projectile.Center, Projectile.type, 6, Projectile.damage, Projectile.knockBack);

@@ -1,8 +1,8 @@
 using FargowiltasSouls.Assets.Textures;
-using Terraria.ID;
-using Terraria;
-using Terraria.ModLoader;
 using FargowiltasSouls.Content.Tiles.Furniture.Paintings;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {

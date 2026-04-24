@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
                 Vector2 offset = (Vector2.UnitY * 150 * player.gravDir).RotatedBy(-drawInfo.rotation);
 
-                int barWidth = (int)((barRectangle.Width - 32));   
+                int barWidth = (int)((barRectangle.Width - 32));
 
                 Vector2 barPos = pos + offset;
                 Vector2 barPos0 = barPos - (Vector2.UnitX * barWidth / 2).RotatedBy(-drawInfo.rotation);

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Vanity/Masks", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
 

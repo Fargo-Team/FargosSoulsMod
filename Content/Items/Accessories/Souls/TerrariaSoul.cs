@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
              AccessoryEffectLoader.GetEffect<StardustEffect>(),
              AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
 
-        public static List<int> Forces = 
+        public static List<int> Forces =
             [
             ModContent.ItemType<TimberForce>(),
             ModContent.ItemType<TerraForce>(),
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ModContent.GetInstance<WillForce>().UpdateAccessory(player, hideVisual);
             //COSMOS
             ModContent.GetInstance<CosmoForce>().UpdateAccessory(player, hideVisual);
-            
+
         }
 
         public override void UpdateVanity(Player player)

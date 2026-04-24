@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements;
@@ -25,6 +21,9 @@ using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameInput;
@@ -658,7 +657,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 foreach (NPC n in Main.ActiveNPCs)
                 {
                     if (n.Distance(Player.Center) < 2500 && n.Hostile() && !n.dontTakeDamage)
-                       n.AddBuff(BuffID.Cursed, 360);
+                        n.AddBuff(BuffID.Cursed, 360);
                 }
             }
         }

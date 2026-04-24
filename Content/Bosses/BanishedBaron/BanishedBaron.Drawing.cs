@@ -1,19 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -164,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public float shakeStrength = 0;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {   
+        {
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Vector2 bodyPos = NPC.Center - screenPos;
@@ -172,7 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (ShakeDuration > 0)
             {
                 shakeStrength += 0.15f;
-                if (shakeStrength > (hitByLightning? 3 : 1))
+                if (shakeStrength > (hitByLightning ? 3 : 1))
                     shakeStrength = hitByLightning ? 3 : 1;
             }
             else
@@ -233,12 +225,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 effects: flip,
                 layerDepth: 0f);
 
-            
+
             spriteBatch.Draw(
                 texture: BaronThruster_Glow.Value,
                 position: bodyPos + thrusterOffset.RotatedBy(rot),
                 sourceRectangle: ThrusterFrame,
-                color: ThrusterFrameType == (int)ThrusterAnimationID.Spinning? Color.White * 0.5f : Color.White,
+                color: ThrusterFrameType == (int)ThrusterAnimationID.Spinning ? Color.White * 0.5f : Color.White,
                 rotation: rot,
                 origin: ThrusterFrame.Size() / 2,
                 scale: NPC.scale,
@@ -271,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 layerDepth: 0f);
 
             //Body
-            spriteBatch.Draw(          
+            spriteBatch.Draw(
                 texture: bodytexture,
                 position: bodyPos,
                 sourceRectangle: NPC.frame,
@@ -316,14 +308,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 layerDepth: 0f);
 
             WillburFrame = new(36 * WillburFrameX, 32 * WillburFrameY, 36, 32);
-            Vector2 willburOffset = -(new Vector2(7,0) * NPC.direction) - new Vector2(0, 49);
+            Vector2 willburOffset = -(new Vector2(7, 0) * NPC.direction) - new Vector2(0, 49);
 
             //Willbur
             spriteBatch.Draw(
                 texture: Willbur.Value,
                 position: bodyPos + willburOffset.RotatedBy(rot),
                 sourceRectangle: WillburFrame,
-                color: hitByLightning? Color.White : color,
+                color: hitByLightning ? Color.White : color,
                 rotation: rot,
                 origin: WillburFrame.Size() / 2,
                 scale: NPC.scale,
@@ -408,7 +400,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         int blinkAmount;
         public override void FindFrame(int frameHeight)
-        {   
+        {
             // Body Animation.
             if (Phase == 2)
             {
@@ -513,7 +505,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 case (int)ThrusterAnimationID.DownThrusterTransition:
                     {
-                       
+
                         if (ThrusterFrameX != 5)
                         {
                             ThrusterFrameX = 5;
@@ -668,7 +660,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     break;
 
                 case (int)WingAnimationID.PhaseTransition:
-                    {                           
+                    {
                         if (WingFrameX != 6 && WingFrameX != 7)
                         {
                             WingFrameX = 6;
@@ -723,7 +715,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             WingFrameCounter = 0;
                             WingFrameY++;
                         }
-                        if (WingFrameY >= WingFrameMax - 12) 
+                        if (WingFrameY >= WingFrameMax - 12)
                             WingFrameY = 0;
                     }
                     break;
@@ -766,7 +758,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
                             BackWingFrameY = 0;
-                        
+
                     }
                     break;
 
@@ -803,7 +795,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
                             BackWingFrameY = 0;
-                        
+
                     }
                     break;
 
@@ -840,7 +832,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
                             BackWingFrameY = 0;
-                        
+
                     }
                     break;
 
@@ -859,7 +851,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             if (BackWingFrameY >= BackWingFrameMax && BackWingFrameX == 6)
                             {
                                 BackWingFrameX = 7;
-                                BackWingFrameY = 0;                            
+                                BackWingFrameY = 0;
                             }
 
                             if (BackWingFrameY >= BackWingFrameMax - 5 && BackWingFrameX == 7)
@@ -902,7 +894,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (BackWingFrameCounter >= 5)
                         {
                             BackWingFrameCounter = 0;
-                            BackWingFrameY++;   
+                            BackWingFrameY++;
                         }
                         if (BackWingFrameY >= BackWingFrameMax - 5)
                             BackWingFrameY = 0;
@@ -1002,7 +994,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     {
                         WillburFrameX = 7;
                         if (WillburFrameY == 5 && WillburFrameCounter <= 0 && FargoSoulsUtil.HostCheck)
-                            SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f}, NPC.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.plink with { Volume = 0.3f }, NPC.Center);
                         ++WillburFrameCounter;
                         if (WillburFrameY >= 7 && blinkAmount == 1)
                             WillburFrameY = 6;
@@ -1057,7 +1049,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             EngineFrameCounter = 0;
                             ++EngineFrameY;
 
-                            if (EngineFrameY >= EngineFrameMax - 2  && EngineFrameX == 1)
+                            if (EngineFrameY >= EngineFrameMax - 2 && EngineFrameX == 1)
                             {
                                 EngineFrameY = 0;
                                 EngineFrameX = 2;
@@ -1065,7 +1057,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                             if (EngineFrameY >= EngineFrameMax && EngineFrameX == 2)
                                 EngineFrameY = EngineFrameMax - 1;
-                                
+
                         }
                     }
                     break;
@@ -1139,7 +1131,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             #region Head Animation
             switch (HeadFrameType)
             {
-                
+
                 case (int)HeadAnimationID.Still:
                     {
                         HeadFrameX = HeadFrameY = 0;
@@ -1165,7 +1157,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                             HeadFrameY = HeadFrameMax - 4;
                             HeadFrameType = (int)HeadAnimationID.LaserLoop;
                         }
-                            
+
                     }
                     break;
 
@@ -1192,7 +1184,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (HeadFrameX != 3)
                         {
                             HeadFrameX = 3;
-                            HeadFrameY = 0;                      
+                            HeadFrameY = 0;
                         }
                         ++HeadFrameCounter;
                         if (HeadFrameCounter >= 5)

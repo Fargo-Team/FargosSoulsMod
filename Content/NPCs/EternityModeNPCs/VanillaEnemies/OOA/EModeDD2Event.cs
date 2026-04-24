@@ -1,14 +1,14 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Events;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ID;
 using static Terraria.ID.NPCID;
-using Microsoft.Xna.Framework.Graphics;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 {
@@ -159,8 +159,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         #region SpawnMonsterFromGate
         private static void Difficulty_1_EMode_SpawnMonsterFromGate(Vector2 gateBottom)
         {
-            int x = (int) gateBottom.X;
-            int y = (int) gateBottom.Y;
+            int x = (int)gateBottom.X;
+            int y = (int)gateBottom.Y;
             int num1 = 50;
             int num2 = 6;
             if (NPC.waveNumber > 4)
@@ -508,7 +508,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     }
                     else if (Main.rand.NextBool(17) && NPC.CountNPCS(DD2WitherBeastT3) < num4)
                     {
-                        num8 =  OOANPC(x, y, DD2WitherBeastT3);
+                        num8 = OOANPC(x, y, DD2WitherBeastT3);
                     }
                     else if (Main.rand.NextBool(20) && NPC.CountNPCS(DD2WyvernT3) < num2)
                     {
@@ -550,7 +550,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         #region GetWaveText
         private static short[] Difficulty_1_EMode_GetWaveText(int wave)
         {
-            switch(wave)
+            switch (wave)
             {
                 case 1:
                     return [
@@ -609,7 +609,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         DD2WyvernT2,
                         DD2JavelinstT2,
                         DD2DrakinT2
-                        
+
                     ];
                 case 4:
                     return [
@@ -618,7 +618,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         DD2DrakinT2,
                         DD2KoboldWalkerT2,
                         DD2KoboldFlyerT2
-                        
+
                     ];
                 case 5:
                     return [
@@ -628,7 +628,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         DD2WitherBeastT2,
                         DD2KoboldWalkerT2,
                         DD2KoboldFlyerT2
-                        
+
                     ];
                 case 6:
                     return [
@@ -640,14 +640,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         DD2KoboldFlyerT2
                     ];
                 case 7:
-                    return [ 
+                    return [
                         DD2GoblinT2,
                         DD2GoblinBomberT2,
                         DD2WyvernT2,
                         DD2JavelinstT2,
                         DD2DrakinT2,
                         DD2KoboldWalkerT2,
-                        DD2OgreT2    
+                        DD2OgreT2
                     ];
             }
             return [];

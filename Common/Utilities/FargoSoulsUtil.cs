@@ -14,7 +14,6 @@ using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Capture;
@@ -626,7 +625,7 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static float ProjectileRotateTowards(Projectile projectile, Vector2 target, float speed, float rotation = default)
         {
-            float rot = rotation != default ? rotation : projectile.rotation; 
+            float rot = rotation != default ? rotation : projectile.rotation;
             Vector2 LV = rot.ToRotationVector2();
             Vector2 PV = projectile.SafeDirectionTo(target);
             float anglediff = RotationDifference(LV, PV);

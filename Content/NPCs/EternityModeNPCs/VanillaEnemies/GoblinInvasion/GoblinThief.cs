@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             swordTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "ThiefKnife");
             armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Arm");
             flipSword = true;
-            
+
             base.SetDefaults(entity);
         }
         public override void OnKill(NPC npc)
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy) return true;
-            
+
             Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Armless").Asset;
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
@@ -91,20 +91,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 {
                     StabTimer++;
                 }
-                if (npc.Distance(player.Center) < 100 && StabTimer == cooldown) { StabTimer++;
-                    
+                if (npc.Distance(player.Center) < 100 && StabTimer == cooldown)
+                {
+                    StabTimer++;
+
                 }
-                if (StabTimer == cooldown+windup) SpawnHitbox(npc, 15, 10, MathHelper.ToRadians(90));
+                if (StabTimer == cooldown + windup) SpawnHitbox(npc, 15, 10, MathHelper.ToRadians(90));
                 if (StabTimer <= cooldown)
                 {
-                    
-                }else if (StabTimer < cooldown + windup)
+
+                }
+                else if (StabTimer < cooldown + windup)
                 {
                     npc.velocity.X *= 0.8f;
                     float x = (StabTimer - cooldown) / (float)windup;
                     armRotation = Utils.AngleLerp(MathHelper.ToRadians(10), MathHelper.ToRadians(90), x);
                 }
-                else if ( StabTimer < cooldown + stab + windup)
+                else if (StabTimer < cooldown + stab + windup)
                 {
                     if (StabTimer == cooldown + windup)
                     {
@@ -120,15 +123,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     swordRotation = Utils.AngleLerp(0, MathHelper.ToRadians(60), x);
                     ShoulderOffset = Vector2.Lerp(new Vector2(8, 2), new Vector2(-4, 2), x * x * x * x);
                 }
-                else if ( StabTimer < cooldown + windup + stab+endLag)
+                else if (StabTimer < cooldown + windup + stab + endLag)
                 {
-                    float x = (StabTimer - cooldown-stab-windup) / (float)endLag;
+                    float x = (StabTimer - cooldown - stab - windup) / (float)endLag;
                     armRotation = Utils.AngleLerp(0, MathHelper.ToRadians(10), 1 - (1 - x) * (1 - x));
                     swordRotation = Utils.AngleLerp(MathHelper.ToRadians(60), 0, 1 - (1 - x) * (1 - x));
-                    ShoulderOffset = Vector2.Lerp(new Vector2(-4, 2), new Vector2(8, 2),  x);
+                    ShoulderOffset = Vector2.Lerp(new Vector2(-4, 2), new Vector2(8, 2), x);
                 }
-              
-                if (StabTimer == cooldown + windup + stab+endLag) StabTimer = 0;
+
+                if (StabTimer == cooldown + windup + stab + endLag) StabTimer = 0;
             }
             else
             {
@@ -146,7 +149,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     if (proj != null)
                     {
                         walkNormal = false;
-                        FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed  * 0.6f, 9, 0.2f, proj.Hitbox);
+                        FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed * 0.6f, 9, 0.2f, proj.Hitbox);
                         //pick up possible weapon (becomes held weapon)
                         if (npc.Hitbox.Intersects(proj.Hitbox))
                         {
@@ -174,8 +177,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     Player player = Main.player[npc.target];
 
                     walkNormal = false;
-                    FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed , 9, 0.2f);
-                    
+                    FargoSoulsUtil.FighterAI(npc, Goblins.ThiefSpeed, 9, 0.2f);
+
                     swordTexture = "Terraria/Images/Gore_410";
                     swordOriginSide = new Vector2(1, 1);
                     flipSword = false;
@@ -191,13 +194,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         float x = (Timer - cooldown) / (float)windup;
                         armRotation = Utils.AngleLerp(MathHelper.ToRadians(10), MathHelper.ToRadians(-120), x);
-                    } else if (Timer > cooldown+windup && Timer < cooldown + windup + swing)
+                    }
+                    else if (Timer > cooldown + windup && Timer < cooldown + windup + swing)
                     {
-                        float x = (Timer - cooldown-windup) / (float)swing;
+                        float x = (Timer - cooldown - windup) / (float)swing;
                         armRotation = Utils.AngleLerp(MathHelper.ToRadians(-120), MathHelper.ToRadians(10), x);
                         if (Timer == (cooldown + windup) + swing / 2)
                         {
-                            
+
                             SoundEngine.PlaySound(SoundID.Item1, npc.Center);
                             Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(player.Center + new Microsoft.Xna.Framework.Vector2(0, -20)) * 12, ModContent.ProjectileType<GoblinSword>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1, 1, 0, WeaponDurability + 1);
                         }
@@ -208,7 +212,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                             flipSword = true;
                         }
                     }
-                    if (Timer == cooldown + windup + swing-1)
+                    if (Timer == cooldown + windup + swing - 1)
                     {
                         Timer = 0;
                         WeaponDurability = -1;
@@ -216,9 +220,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 
                         npc.netUpdate = true;
                     }
-                    
+
                 }
-                
+
             }
             if (walkNormal)
             {

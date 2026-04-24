@@ -102,10 +102,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
             if (State == 1)
             {
-                
+
                 float rollTime = 30;
                 npc.dontTakeDamage = true;
-                npc.rotation = Timer * npc.spriteDirection * (2f/rollTime) * MathHelper.TwoPi;
+                npc.rotation = Timer * npc.spriteDirection * (2f / rollTime) * MathHelper.TwoPi;
                 Dust d = Dust.NewDustDirect(npc.Bottom, 1, 1, DustID.Smoke, Scale: 2f);
                 d.noGravity = true;
                 d.velocity *= 0.7f;

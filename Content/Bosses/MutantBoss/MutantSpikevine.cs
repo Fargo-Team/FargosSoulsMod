@@ -241,7 +241,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     else
                         break;
                 }
-               
+
                 int frame = i % 4;
                 height = texture.Height / 4;
                 rectangle = new(0, height * frame, texture.Width, height);

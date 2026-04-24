@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Core.ModSupport
             AddMusic("Assets/Music/TrojanSquirrel", "NutsAndBolts");
             AddMusic("Assets/Music/ShiftingSands", "ShiftingSands");
             AddMusic("Assets/Music/Strawberry_Sparkly_Sunrise", "SparklyStrawberrySunrise");
-            AddMusic("Assets/Music/Baron", "WilloftheWaves");            
+            AddMusic("Assets/Music/Baron", "WilloftheWaves");
             AddMusic(musicMod.Version >= Version.Parse("0.1.7.4") ? "Assets/Music/Lifelight" : "Assets/Music/LieflightNoCum", "IllustriousIlluminescence");
             AddMusic("Assets/Music/PlatinumStar", "PlatinumStar");
             AddMusic("Assets/Music/Laevateinn_P1", "Laevateinn");

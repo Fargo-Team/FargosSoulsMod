@@ -1,8 +1,8 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         {
             base.OnFirstTick(npc);
             //if (Main.rand.NextBool(5) && npc.FargoSouls().CanHordeSplit)
-                //EModeGlobalNPC.Horde(npc, 3);
+            //EModeGlobalNPC.Horde(npc, 3);
         }
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     if (SwoopTimer == startupEnd + 1)
                     {
                         FargoSoulsUtil.DustRing(npc.Center, 32, DustID.InfernoFork, 10f);
-                        SoundEngine.PlaySound(SoundID.Macaw with {Pitch = -0.25f, Volume = 1.5f, MaxInstances = 2}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Macaw with { Pitch = -0.25f, Volume = 1.5f, MaxInstances = 2 }, npc.Center);
                     }
                     npc.velocity *= 0.85f;
                     npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Darkness, 60*10);
+            FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Darkness, 60 * 10);
         }
     }
 }

@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 for (int i = 0; i < Charges; i++)
                 {
                     Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center).RotatedByRandom(MathHelper.Pi / 32) * Item.shootSpeed;
-                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), pos with { X = player.MountedCenter.X}, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
+                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), pos with { X = player.MountedCenter.X }, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
                     player.velocity -= vel * 0.8f;
                 }
                 if (Charges >= 6)

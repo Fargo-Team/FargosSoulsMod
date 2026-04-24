@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             else
             {
                 Projectile.ai[1]++;
-                float speed = (Projectile.ai[1] * Projectile.ai[1])/120 - 4f;
+                float speed = (Projectile.ai[1] * Projectile.ai[1]) / 120 - 4f;
                 Projectile.velocity = speed * Vector2.UnitX.RotatedBy(target);
             }
         }
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
             for (int k = Projectile.oldPos.Length - 1; k >= 0; k--)
             {
-                Vector2 drawPos = Projectile.oldPos[k] - Main.screenPosition + origin2/2 + new Vector2(0f, Projectile.gfxOffY);
+                Vector2 drawPos = Projectile.oldPos[k] - Main.screenPosition + origin2 / 2 + new Vector2(0f, Projectile.gfxOffY);
                 Color color = Projectile.GetAlpha(Color.White) * ((Projectile.oldPos.Length - k) / ((float)Projectile.oldPos.Length * 1.5f));
                 Main.EntitySpriteDraw(texture, drawPos, frame, color, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
             }

@@ -380,7 +380,7 @@ namespace FargowiltasSouls.Core.Globals
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));
                     break;
                 case NPCID.PirateShipCannon:
-                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
                     break;
                 case NPCID.PirateCaptain:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 15));
@@ -603,7 +603,7 @@ namespace FargowiltasSouls.Core.Globals
             }
             else if (npc.type == ModContent.NPCType<CursedCoffin>())
             {
-                rules.Add(FirstKillDrop(5, ItemID.OasisCrate)); 
+                rules.Add(FirstKillDrop(5, ItemID.OasisCrate));
             }
             else if (npc.type == ModContent.NPCType<BanishedBaron>())
             {
@@ -776,7 +776,7 @@ namespace FargowiltasSouls.Core.Globals
                 NPCID.HallowBoss => !NPC.downedEmpressOfLight,
                 NPCID.CultistBoss => !NPC.downedAncientCultist,
                 _ => ModdedCanDrop(info.npc.type)
-                    
+
             };
 
         public bool ModdedCanDrop(int type)

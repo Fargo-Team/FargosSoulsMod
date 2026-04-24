@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
@@ -106,7 +105,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             float offset = 300;
             float topPos = Main.screenPosition.Y - offset;
             int minRadius = 1100;
-            
+
             float radius = Projectile.Center.Y - topPos;
             if (radius < 0)
                 return false;
@@ -128,7 +127,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 return false;
             }
             float maxOpacity = 0.5f;
-            
+
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.DeviMedusaTelegraph");
             shader.TrySetParameter("colorMult", 7.35f);
             shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);

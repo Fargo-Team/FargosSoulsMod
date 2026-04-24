@@ -251,7 +251,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 Vector2 pos = GetDimensions().Center().Floor();
                 Rectangle frame = medalTexture.Frame();
                 spriteBatch.Draw(medalTexture.Value, pos, frame, drawColor, 0f, frame.Size() / 2, scale, SpriteEffects.None, 0f);
-            
+
                 if (progress == 1)
                     DrawSparkles(spriteBatch);
             }

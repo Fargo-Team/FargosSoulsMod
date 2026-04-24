@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Buffs.Eternity
 {
     public class VortexStealthCDBuff : ModBuff
-    {   
+    {
         //if changing this, remember to update localization and vice versa
         public static int STEALTH_UPTIME => 420;
         public static int STEALTH_DOWNTIME => 1080;

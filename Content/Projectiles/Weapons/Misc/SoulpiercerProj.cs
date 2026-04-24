@@ -1,10 +1,10 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -46,12 +46,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ThrowState => ref Projectile.ai[2]; // 0 : holding, 1 : flying, 2 : impaled
         public override void SendExtraAI(BinaryWriter writer)
         {
-            
+
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            
+
         }
         public static int ExplosionDelay => 30;
         public override bool PreAI()
@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             else // hit tile
             {
                 ThrowState++;
-                
+
                 if (ThrowState < ExplosionDelay)
                 {
                     var metaball = ModContent.GetInstance<CoffinMetaball>();
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f}, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f }, Projectile.Center);
 
                     for (int i = 0; i < 30; i++)
                     {

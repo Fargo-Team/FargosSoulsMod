@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
                     if (player.ownedProjectileCounts[ModContent.ProjectileType<MiniSaucer>()] < 1)
                         FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<MiniSaucer>(), damage, 3f, player.whoAmI);
                 }
-                
+
                 if (player.AddEffect<MasoTrueEyeMinion>(item))
                 {
                     fargoPlayer.TrueEyes = true;
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
                     if (player.ownedProjectileCounts[ModContent.ProjectileType<TrueEyeS>()] < 1)
                         FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<TrueEyeS>(), damage, 3f, player.whoAmI, -1f);
                 }
-                
+
             }
         }
     }

@@ -1,10 +1,7 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
@@ -13,6 +10,8 @@ using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
@@ -276,7 +275,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, time - 5);
                     }
                 }
-                
+
                 if (npc.ai[0] == 0 && npc.ai[1] == 1f) //if qb tries to start doing dashes of her own volition
                 {
                     npc.ai[0] = 3f;
@@ -750,7 +749,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             target.AddBuff(BuffID.Poisoned, Main.rand.Next(120, 181));
             if (npc.ai[0] == 0 && WorldSavingSystem.MasochistModeReal) //in dash mode
-            { 
+            {
                 target.AddBuff(BuffID.BrokenArmor, 60 * 5);
             }
         }

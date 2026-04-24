@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     {
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(num404, num405), ProjectileID.CrystalLeafShot, Projectile.damage, Projectile.knockBack, Projectile.owner);
                     }
-                        
+
                     Projectile.ai[0] = Cooldown;
                 }
             }

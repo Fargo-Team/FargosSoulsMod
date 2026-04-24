@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
-               
+
 
             string text = Effect.ToggleDescription;
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
@@ -247,7 +247,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
-                
+
 
             string text = Language.GetTextValue($"Mods.FargowiltasSouls.Toggler.DisableAllMinionEffects");
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
@@ -292,7 +292,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
                 }
             }
-                
+
 
             string text = Language.GetTextValue($"Mods.FargowiltasSouls.Toggler.DisableAllExtraJumpEffects");
             position += new Vector2(Width.Pixels * Main.UIScale, 0);

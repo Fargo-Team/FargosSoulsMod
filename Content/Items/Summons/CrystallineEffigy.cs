@@ -9,7 +9,7 @@ using static Terraria.ModLoader.ModContent;
 
 namespace FargowiltasSouls.Content.Items.Summons
 {
-    [LegacyName("FragilePixieLamp")]   
+    [LegacyName("FragilePixieLamp")]
     public class CrystallineEffigy : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);

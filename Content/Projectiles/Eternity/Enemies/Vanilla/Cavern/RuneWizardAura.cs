@@ -1,19 +1,19 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Terraria.ModLoader;
-using Terraria;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
-using Terraria.GameContent;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using Terraria.ID;
-using Terraria.Audio;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public ref float FadeIn => ref Projectile.localAI[2];
         public bool Devi
         {
-            get 
+            get
             {
                 int npcIndex = (int)NPCIndex;
                 if (!npcIndex.IsWithinBounds(Main.maxNPCs))
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 if (allIn)
                     Projectile.timeLeft = 90;
             }
-            
+
 
             if (Projectile.timeLeft == ExplosionTime)
             {
@@ -244,7 +244,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 }
                 Main.spriteBatch.ResetToDefault();
                 Main.EntitySpriteDraw(runes, drawPos + drawOffset * dist, frame, Color.White * Projectile.Opacity, rotation + MathF.PI / 2, origin, 1f, SpriteEffects.None, 0);
-                
+
             }
             amt *= 2;
             baseRot += MathF.PI / amt;

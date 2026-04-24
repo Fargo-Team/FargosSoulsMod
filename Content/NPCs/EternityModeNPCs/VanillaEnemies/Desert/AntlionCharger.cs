@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Content.Bosses.Tyrantlion;
+﻿using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 npc.noGravity = false;
                 npc.rotation = 0;
             }
-                
+
             return base.SafePreAI(npc);
         }
         public override void FindFrame(NPC npc, int frameHeight)

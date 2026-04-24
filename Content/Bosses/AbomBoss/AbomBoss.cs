@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnSpawn(IEntitySource source)
         {
             int[] rituals = [ModContent.ProjectileType<AbomRitual>(), ModContent.ProjectileType<AbomRitualMaso>(), ModContent.ProjectileType<AbomRitualFTW>(), ModContent.ProjectileType<AbomRitual2>()];
-            for (int i = 0; i <  Main.projectile.Length; i++)
+            for (int i = 0; i < Main.projectile.Length; i++)
             {
                 if (Main.projectile[i] != null && Main.projectile[i].active && rituals.Contains(Main.projectile[i].type))
                 {
@@ -314,7 +314,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
             Vector2 targetPos;
             float speedModifier;
-           
+
 
             switch ((int)NPC.ai[0])
             {
@@ -1331,9 +1331,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         const int max = 4;
                         for (int i = 0; i < max; i++)
                         {
-                                int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.PurpleCrystalShard, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
-                                Main.dust[d].noGravity = true;
-                                Main.dust[d].scale = 6f - 4f * modifier;
+                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.PurpleCrystalShard, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
+                            Main.dust[d].noGravity = true;
+                            Main.dust[d].scale = 6f - 4f * modifier;
                         }
                     }
 
@@ -1806,7 +1806,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
                 return false;
             }
-                
+
             /*Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;

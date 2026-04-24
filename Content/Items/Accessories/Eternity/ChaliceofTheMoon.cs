@@ -2,7 +2,6 @@
 using Fargowiltas.Common.Systems;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.Buffs;
-using Fargowiltas.Utilities.Extensions;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override void SetStaticDefaults()
-        {        
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
-            
+
         }
         public override bool CanShoot(Player player)
         {

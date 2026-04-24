@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             Main.tileNoAttach[Type] = true;
             TileID.Sets.PreventsTileRemovalIfOnTopOfIt[Type] = true;
 
-            
+
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.StyleMultiplier = 2;
             TileObjectData.newTile.StyleHorizontal = true;
@@ -57,8 +57,8 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             //add offset to get middle bottom tile
             j += 2;
             int x = (i - (tile.TileFrameX / 18)) + (tile.TileFrameX >= 54 ? 5 : 2);
-            
-            
+
+
             WorldGen.KillTile(x, j, noItem: true);
 
             if (Main.netMode != NetmodeID.SinglePlayer)
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             //add offset to get middle bottom tile
             i += 1;
             j += 2;
-            
+
 
             WorldGen.PlaceTile(i, j, ModContent.TileType<MutantStatue>(), false, false, -1, 0);
         }

@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (byIdentity != -1)
             {
                 NPC npc = FargoSoulsUtil.NPCExists(Main.projectile[byIdentity].localAI[2]);
-                if (npc != null) 
+                if (npc != null)
                     num804 = Projectile.velocity.ToRotation().AngleLerp(Projectile.DirectionTo(npc.Center).ToRotation(), 1f) - 1.57079637f;
             }
 

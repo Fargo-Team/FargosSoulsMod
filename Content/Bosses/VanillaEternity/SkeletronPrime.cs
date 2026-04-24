@@ -611,7 +611,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         npc.velocity = toPlayer * 3;
                     }
-                        
+
                     if (headEmode.AttackTimer == 75)
                         SoundEngine.PlaySound(SoundID.Item18 with { Volume = 1.25f }, npc.Center);
                     if (headEmode.AttackTimer < 90)

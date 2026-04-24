@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.OnFire3, 600);
-        } 
+        }
 
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 100) * Projectile.Opacity;
     }

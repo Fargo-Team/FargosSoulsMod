@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             int length = Projectile.oldPos.Length;
             for (int i = 0; i < length; i++)
             {
-                float opac = Projectile.Opacity * (length-i) / length;
+                float opac = Projectile.Opacity * (length - i) / length;
                 Main.EntitySpriteDraw(text, Projectile.oldPos[i] - Main.screenPosition + origin2, frame, lightColor * opac * 0.7f, 0, origin2, Projectile.scale, flip);
             }
 

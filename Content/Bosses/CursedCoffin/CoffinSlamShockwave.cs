@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 oldPos = Projectile.position;
             // lock on block grid
             Projectile.position.Y = (MathF.Floor((Projectile.position.Y + Projectile.height) / 16) * 16) - Projectile.height;
-             
+
             int i = 0;
             const int maxIter = 10;
             do

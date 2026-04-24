@@ -1,5 +1,4 @@
-﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
@@ -27,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 
-            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;            
+            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
         }
 
         public override void SetDefaults()

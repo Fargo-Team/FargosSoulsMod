@@ -3,9 +3,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Core.Systems;
-using log4net.Core;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -43,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             [
                 (int)States.Antlions,
                 (int)States.SandSpikes,
-                (int)States.WallShatter, 
+                (int)States.WallShatter,
                 (int)States.Summon
             ];
         // AI-related
@@ -122,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             NPC.AddDebuffImmunities(
             [
-                
+
             ]);
 
             if (!Main.dedServ)
@@ -366,7 +364,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         p.Spawn();
                     }
                 }
-                    
+
             }
             else if (Timer == burrowTime + telegraphTime) // spike spawn, just erupted
             {
@@ -404,7 +402,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (Timer == windup - 1)
                     AI2 = player.Center.X;
 
-                
+
             }
             else if (Timer >= windup && Timer < windup + antlions * antlionDelay)
             {
@@ -452,7 +450,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
             Vector2 startPos = NPC.Bottom + Vector2.UnitX * direction * NPC.width / 2;
             float atkWidth = TyrantlionSpikeDiagonal.BaseWidth;
-            if (Timer <  telegraphTime)
+            if (Timer < telegraphTime)
             {
                 int amt = 1;
 
@@ -516,7 +514,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             p.ai[0] = 1;
                         p.netUpdate = true;
                     }
-                    
+
                 }
             }
             if (Timer > windup + endlag)
@@ -859,7 +857,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             low1 = MathHelper.SmoothStep(idle[2], low1Down, lerper);
                             low2 = MathHelper.SmoothStep(idle[3], low2Down, lerper);
                             low3 = MathHelper.SmoothStep(idle[4], low3Down, lerper);
-                            
+
                         }
                         else // point up
                         {
@@ -960,7 +958,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         d *= -1;
                     }
                 }
-                if (ArmAnimation == (int)ArmAnimationID.PullUp && ArmAnimationTimer > ArmAnimationTimeOverride && j != 0 )
+                if (ArmAnimation == (int)ArmAnimationID.PullUp && ArmAnimationTimer > ArmAnimationTimeOverride && j != 0)
                 {
                     d *= -1;
                 }
@@ -1059,7 +1057,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
 
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), rot, new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, flip, 0f);
-            
+
             HeadRect = new Rectangle(0, 160 * HeadFrame, 88, 160);
             spriteBatch.Draw(TyrantlionHead.Value, drawPos, HeadRect, NPC.GetAlpha(drawColor), rot, HeadRect.Size() / 2f, NPC.scale, flip, default);
 
@@ -1076,7 +1074,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
 
         public override void FindFrame(int frameHeight)
-        {   
+        {
             if (NPC.IsABestiaryIconDummy)
                 ArmIdleTimer++;
             if (SideView)
@@ -1107,7 +1105,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             if (HeadFrame++ >= 10)
                             {
                                 HeadFrame = 0;
-                                HeadFrameType = FirstAppearance? 2 : 0;
+                                HeadFrameType = FirstAppearance ? 2 : 0;
                             }
                         }
                     }
@@ -1149,7 +1147,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void HitEffect(NPC.HitInfo hit)
         {
-            
+
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
@@ -1185,7 +1183,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (SummonCooldown > 0)
                     SummonCooldown--;
             }
-                
+
 
             Timer = 0;
             AI2 = 0;

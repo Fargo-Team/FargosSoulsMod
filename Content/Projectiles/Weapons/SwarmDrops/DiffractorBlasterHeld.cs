@@ -22,8 +22,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnSpawn(IEntitySource source)
         {
             Player player = Main.player[Projectile.owner];
-            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f}, Projectile.Center);
-            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true}, player.Center, delegate (ActiveSound s)
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true }, player.Center, delegate (ActiveSound s)
             {
                 s.Volume = Main.gamePaused ? 0 : 0.6f;
                 s.Position = player.Center;

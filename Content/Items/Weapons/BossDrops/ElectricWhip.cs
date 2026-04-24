@@ -1,8 +1,8 @@
-﻿using Terraria.ModLoader;
-using Terraria.ID;
-using Terraria;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Assets.Textures;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {

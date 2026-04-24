@@ -1,6 +1,5 @@
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -9,7 +8,6 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -39,7 +37,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -550,7 +547,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player)
                 || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
@@ -1315,7 +1312,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
 
-            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
                 && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && !projectile.minion && !projectile.sentry
                 && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false)
             {
@@ -1599,7 +1596,7 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-                //modifiers.SourceDamage *= 0.75f;
+            //modifiers.SourceDamage *= 0.75f;
 
             if (TikiTagged != 0)
             {
@@ -1871,7 +1868,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.X = -oldVelocity.X;
                         }
-                           
+
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = -oldVelocity.Y;

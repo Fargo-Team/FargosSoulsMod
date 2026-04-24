@@ -7,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.ResourceOverlays
-{   
+{
     public class HealthOverlays : ModResourceOverlay
     {
         private Dictionary<string, Asset<Texture2D>> vanillaAssetCache = new();
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
 
             if (Main.LocalPlayer.FargoSouls().MagicSoul != true && Main.LocalPlayer.FargoSouls().UniverseSoul != true)
                 return;
-            
+
             if (AssetString() != string.Empty)
             {
                 if (asset == TextureAssets.Mana)

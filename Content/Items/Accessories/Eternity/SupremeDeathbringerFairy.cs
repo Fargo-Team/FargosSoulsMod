@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -6,6 +5,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             fargoPlayer.QueenStingerItem = Item;
             player.AddEffect<SupremeDashEffect>(Item);
             //if (player.honey)
-                //player.GetArmorPenetration(DamageClass.Generic) += 5;
+            //player.GetArmorPenetration(DamageClass.Generic) += 5;
 
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;

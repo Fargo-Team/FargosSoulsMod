@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             }
 
             //if (Projectile.timeLeft <= 120) //about to erupt, make more dust
-                //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+            //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
 
             /*NPC golem = Main.npc[ai0];
             if (golem.GetGlobalNPC<NPCs.FargoSoulsGlobalNPC>().Counter == 2 && FargoSoulsUtil.HostCheck) //when golem does second stomp, erupt
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 for (int i = 0; i < 4; i++)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center - Vector2.UnitY * i * 180, Vector2.UnitY * -20, ProjectileID.GeyserTrap, Projectile.damage, 0f, Main.myPlayer);
             }
-                
+
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             float opacity = LumUtils.Saturate(Projectile.localAI[2] / 60f);
-            
+
             Main.EntitySpriteDraw(line.Value, Projectile.Center + Vector2.UnitY * 8 - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.OrangeRed * opacity, dir.ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1.8f, Projectile.scale * 18), SpriteEffects.None);
 
             return false;

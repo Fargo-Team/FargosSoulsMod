@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
     public class SniperLaser : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.SniperBullet;
-        
+
         public override void SetDefaults()
         {
             Projectile.tileCollide = false;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         {
             Vector2 pos = new Vector2(Projectile.ai[1], Projectile.ai[2]);
             float size = Projectile.timeLeft / (Projectile.localAI[0]);
-            Utils.DrawLine(Main.spriteBatch, Projectile.Center, pos, Color.Yellow, Color.Yellow, size*4);
+            Utils.DrawLine(Main.spriteBatch, Projectile.Center, pos, Color.Yellow, Color.Yellow, size * 4);
             return false;
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Projectile.velocity = Vector2.Zero;
             for (int i = 0; i < 1500; i++)
             {
-                spot = Projectile.Center + Projectile.rotation.ToRotationVector2()*i;
+                spot = Projectile.Center + Projectile.rotation.ToRotationVector2() * i;
                 if (Collision.SolidCollision(spot, 1, 1))
                 {
                     break;
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         }
         public override void AI()
         {
-            
+
             base.AI();
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

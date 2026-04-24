@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<NatureExplosionTelegraph>(), 0, 0f, Main.myPlayer, NPC.whoAmI, 400, 240);
-                            
+
                         }
                     }
                     if (++NPC.localAI[0] < 240) //stay near

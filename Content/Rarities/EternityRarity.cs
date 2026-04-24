@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Rarities
 
             InsideColor = Color.Lerp(electricblue, Color.Turquoise, sin);
             BorderColor = Color.Lerp(Color.Cyan, Color.CornflowerBlue, sin);
-           
+
             Utils.DrawBorderStringFourWay(sb, font, text, position.X + xOffset, position.Y + yOffset, BorderColor, BorderColor, origin, scale.X);
             Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, InsideColor, Color.Black, origin, scale.X);
         }

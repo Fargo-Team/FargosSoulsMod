@@ -1,12 +1,12 @@
 ﻿using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
 
 namespace FargowiltasSouls.Content.BossBars
 {
@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.BossBars
         public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
         {
             (Texture2D barTexture, Vector2 barCenter, _, _, Color iconColor, float life, float lifeMax, float shield, float shieldMax, float iconScale, bool showText, Vector2 textOffset) = drawParams;
-          
+
             Frame = ModContent.Request<Texture2D>("FargowiltasSouls/Content/BossBars/TrojanSquirrelFrame", AssetRequestMode.ImmediateLoad);
             Bars = ModContent.Request<Texture2D>("FargowiltasSouls/Content/BossBars/TrojanSquirrelBars", AssetRequestMode.ImmediateLoad);
 
@@ -32,18 +32,18 @@ namespace FargowiltasSouls.Content.BossBars
                 if (headTextureIndex == -1)
                     return false;
             }
-            
+
             float lifeRatio = LumUtils.Saturate(life / lifeMax);
 
             Texture2D iconTexture = TextureAssets.NpcHeadBoss[headTextureIndex].Value;
             Rectangle iconFrame = iconTexture.Frame();
 
             Point barSize = new(456, 22);
-            Point topLeftOffset = new(32, 24);          
+            Point topLeftOffset = new(32, 24);
 
             Rectangle bgFrame = Bars.Frame(verticalFrames: 3, frameY: 0);
             bgFrame.Width = Bars.Width();
-            
+
             Rectangle barFrame = Bars.Frame(verticalFrames: 3, frameY: 0);
             barFrame.Y += topLeftOffset.Y;
             barFrame.Width = (int)(Bars.Width() * lifeRatio);

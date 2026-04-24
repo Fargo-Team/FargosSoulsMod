@@ -23,12 +23,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            
+
             Vector2 sideScale = new Vector2(0.4f, 0.8f);
 
             float x = 1 - (Projectile.timeLeft / 20f);
-            Color color = Color.Lerp(Color.MediumPurple, Color.MediumPurple * 0, x*x*x*x);
-            float angle = MathHelper.ToRadians(MathHelper.Lerp(20, 0, x*x*x*x));
+            Color color = Color.Lerp(Color.MediumPurple, Color.MediumPurple * 0, x * x * x * x);
+            float angle = MathHelper.ToRadians(MathHelper.Lerp(20, 0, x * x * x * x));
 
             Asset<Texture2D> extra98 = TextureAssets.Extra[98];
             Vector2 origin = new Vector2(extra98.Width() / 2, 14);

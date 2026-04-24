@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
 
         public override void SetDefaults()
         {
-            Projectile.width = 18*2;
+            Projectile.width = 18 * 2;
             Projectile.height = 2;
             Projectile.hostile = true;
             Projectile.aiStyle = -1;

@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{
-                //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
+            //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
             //}
 
             if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3500)
@@ -302,8 +302,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 NoSelfDestructTimer--;
             }
-            
-            
+
+
             bool ret = false;
 
             NPC = npc;
@@ -463,8 +463,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (Math.Abs(NPC.Center.X - Target.Center.X) < 700)
                         NPC.position.X += Target.HorizontalDirectionTo(NPC.Center) * 12f;
                 }
-                    
-                    
+
+
             }
             else if (Timer == prepTime + upTime)
             {
@@ -836,7 +836,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 NPC.velocity.X -= NPC.HorizontalDirectionTo(Target.Center) * 0.4f;
                 NPC.velocity.Y += 0.12f;
-                
+
             }
             else
             {

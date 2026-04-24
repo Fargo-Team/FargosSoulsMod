@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            
+
             Main.projFrames[Projectile.type] = 11;
 
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (!Main.getGoodWorld)
                 return;
-            if (Projectile.hostile && !Projectile.friendly 
+            if (Projectile.hostile && !Projectile.friendly
                 && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost
                 && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), 300);
                 }
             }
-            
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

@@ -1,16 +1,16 @@
-﻿using System;
-using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.Audio;
-using Terraria.ID;
-using Microsoft.Xna.Framework.Graphics;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 return Main.npc[npcIndex].TypeAlive<DeviBoss>();
             }
         }
-        public override bool? CanDamage() =>  false;
+        public override bool? CanDamage() => false;
         public override bool CanHitPlayer(Player target)
         {
             return false;
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
                         }
                     }
-                    
+
                 }
                 ProjectileCheck = 1;
             }
@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        
+
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Projs(npc);
                     }
                 }
-                    
+
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
             }
             else if (progress < pauseEnd)

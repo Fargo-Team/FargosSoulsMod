@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             if (followMouse && Projectile.owner == Main.myPlayer)
                 Projectile.rotation = (Main.MouseWorld - Projectile.Center).ToRotation() + (float)Math.PI;
-    }
+        }
 
         public override bool? CanHitNPC(NPC target) => false;
         public override bool? CanCutTiles() => false;

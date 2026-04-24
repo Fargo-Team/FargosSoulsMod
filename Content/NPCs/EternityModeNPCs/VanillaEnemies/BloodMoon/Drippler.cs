@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
 
                     // hover towards nearby alive demon eyes
-                    if (n.Distance(npc.Center) < 16*8 && Collision.CanHitLine(npc.Center, 0, 0, n.Center, 0, 0) && CurrentScrumptiousDemonEye == null)
+                    if (n.Distance(npc.Center) < 16 * 8 && Collision.CanHitLine(npc.Center, 0, 0, n.Center, 0, 0) && CurrentScrumptiousDemonEye == null)
                     {
                         CurrentScrumptiousDemonEye = n;
                     }

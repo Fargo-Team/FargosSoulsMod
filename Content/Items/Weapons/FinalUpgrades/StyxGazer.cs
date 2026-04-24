@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public bool flip;
 
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 

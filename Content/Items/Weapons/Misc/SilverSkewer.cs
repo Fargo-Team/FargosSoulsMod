@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.height = 42;
             Item.rare = ItemRarityID.Green;
             //Item.UseSound = SoundID.Item1;
-            
+
             Item.value = Item.sellPrice(0, 0, 40);
             Item.noMelee = true;
             Item.noUseGraphic = true;

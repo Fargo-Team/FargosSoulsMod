@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     }
                 }
             }
-                
+
         }
         public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (player.GetCooldown<PearlwoodManaEffect>() <= 0 && !target.immortal)
             {
-                player.SetCooldown<PearlwoodManaEffect>(60*6);
+                player.SetCooldown<PearlwoodManaEffect>(60 * 6);
 
                 if (Main.netMode == NetmodeID.SinglePlayer)
                 {

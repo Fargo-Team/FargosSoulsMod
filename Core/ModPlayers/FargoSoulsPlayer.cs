@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -36,6 +33,9 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -730,7 +730,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
                     {
                         //if (MutantFang) //update faster
-                            //LifeReductionUpdateTimer = threshold - 10;
+                        //LifeReductionUpdateTimer = threshold - 10;
 
                         int newLifeReduction = CurrentLifeReduction + 5;
                         if (newLifeReduction > MaxLifeReduction)
@@ -744,7 +744,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                             CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
 
                             if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f}, Player.Center);
+                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f }, Player.Center);
                             for (int i = 0; i < 12; i++)
                             {
                                 int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
@@ -1132,7 +1132,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
 
-                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.7f);
+                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY * 2), DustID.Vortex, Scale: 0.7f);
                 e.rotation = -MathHelper.PiOver4;
                 e.noGravity = true;
                 e.velocity *= 0;
@@ -1638,7 +1638,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         layer.Hide();
                 }
             }
-                
+
 
             /*if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
             {
@@ -1840,7 +1840,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void TryAdditionalAttacks(int damage, DamageClass damageType)
         {
-            
+
         }
 
         public Rectangle GetPrecisionHurtbox()

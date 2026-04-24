@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             Main.tileObsidianKill[Type] = true;
             Main.tileNoAttach[Type] = true;
 
-            
+
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.StyleMultiplier = 2;

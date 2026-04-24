@@ -194,7 +194,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public void DrawPixelPrimitives(SpriteBatch spriteBatch)
         {
-            
+
 
         }
     }

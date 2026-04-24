@@ -1,9 +1,9 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Assets.Textures;
 //using System.Drawing;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy

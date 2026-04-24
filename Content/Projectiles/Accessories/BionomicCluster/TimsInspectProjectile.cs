@@ -148,12 +148,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
                 Rectangle rect = potText.Frame();
                 Vector2 pos = dist > radius ? Projectile.Center + (0.97f * radius * Vector2.UnitX.RotatedBy((n.Center - Projectile.Center).ToRotation()) - rect.Size()) + rect.Size() / 2 : n.Center - rect.Size() / 2;
 
-                
-                float distOpac = MathHelper.Min(1, 1 - MathHelper.Lerp(0f, 0.9f, (dist - radius)/(radius * 0.9f)));
+
+                float distOpac = MathHelper.Min(1, 1 - MathHelper.Lerp(0f, 0.9f, (dist - radius) / (radius * 0.9f)));
                 float actualOpac = 0.8f * Projectile.Opacity * oScale * distOpac;
                 Main.EntitySpriteDraw(potText, pos - Main.screenPosition + potText.Size() / 2, rect, Color.White * actualOpac, 0, rect.Size() / 2, distOpac * oScale, SpriteEffects.None);
             }
-            
+
             return false;
         }
     }

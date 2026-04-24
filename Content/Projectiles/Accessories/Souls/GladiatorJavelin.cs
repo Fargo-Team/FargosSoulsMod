@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.tileCollide = false;
             Projectile.extraUpdates = 1;
             Projectile.penetrate = 1;
-            
+
             FargowiltasSouls.MutantMod.Call("LowRenderProj", Projectile);
         }
         public override void OnSpawn(IEntitySource source)

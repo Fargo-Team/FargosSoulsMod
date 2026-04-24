@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.whoAmI == Main.myPlayer && player.HasEffect<GoldToPiggy>())
                 modPlayer.GoldEnchMoveCoins = true;
-            
+
             if (ItemID.Sets.IsAPickup[item.type] || item.type == ItemID.ManaCloakStar) //only vanilla pickup that doesnt set IsAPickup
             {
                 OnRetrievePickup(player);
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items
                     damage.Flat += 1;
                     break;
                 case ItemID.GemTreeTopazSeed:
-                    damage.Flat += 2; 
+                    damage.Flat += 2;
                     break;
                 case ItemID.GemTreeSapphireSeed:
                     damage.Flat += 3;
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
-                
+
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }
@@ -328,8 +328,8 @@ namespace FargowiltasSouls.Content.Items
             {
                 player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
-               // if (player.FargoSouls().CrystalEnchantActive)
-               //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
+                // if (player.FargoSouls().CrystalEnchantActive)
+                //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
             }
             if (modPlayer.BrambleArmor)
             {

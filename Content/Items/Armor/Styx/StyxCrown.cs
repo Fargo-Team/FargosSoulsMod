@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
         public override void SetStaticDefaults()
-        {           
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 

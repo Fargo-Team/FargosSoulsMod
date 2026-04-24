@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -49,12 +49,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ThrowState => ref Projectile.ai[2]; // 0 : holding, 1 : flying, 2 : impaled
         public override void SendExtraAI(BinaryWriter writer)
         {
-            
+
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            
+
         }
         public static float MaxCharge => 40;
         public float ChargeLevel => Charge / MaxCharge;
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             VerletChain[0].oldPosition = VerletChain[0].Position;
             VerletChain[0].Position = player.RotatedRelativePoint(player.MountedCenter);
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
-            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(24,0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
+            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(24, 0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
             VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 3);
 
 
@@ -338,7 +338,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             if (ThrowState == 0)
             {
-                
+
 
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = LumUtils.Saturate(ChargeLevel * 5);

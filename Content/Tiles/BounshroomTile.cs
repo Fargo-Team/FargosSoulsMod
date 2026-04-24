@@ -24,13 +24,13 @@ namespace FargowiltasSouls.Content.Tiles
             TileID.Sets.NegatesFallDamage[Type] = true;
             TileID.Sets.GemsparkFramingTypes[Type] = Type;
             TileID.Sets.MushroomBiome[Type] = 1;
-            
+
             DustType = ModContent.DustType<BounshroomDust>();
             VanillaFallbackOnModDeletion = TileID.MushroomBlock;
 
             AddMapEntry(Color.MediumPurple);
         }
-        
+
         public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
         {
             Framing.SelfFrame8Way(i, j, Main.tile[i, j], resetFrame);
@@ -54,12 +54,12 @@ namespace FargowiltasSouls.Content.Tiles
                 b = 0f;
 
             }
-             else
+            else
             {
                 r = 0.467f * 0.75f;
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
-              
+
             }
         }
 
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Tiles
             float drawX = i * 16 - (int)Main.screenPosition.X - (tileWidth - 16f) / 2f;
             int drawY = j * 16 - (int)Main.screenPosition.Y;
             Vector2 drawPos = new Vector2(drawX, drawY + tileTop + halfBrickHeight) + zero;
-            
+
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
@@ -91,8 +91,8 @@ namespace FargowiltasSouls.Content.Tiles
             else if (tile.IsHalfBlock)
             {
                 spriteBatch.Draw(
-                    texture2D, new Vector2(drawX, drawY + 10) + zero, 
-                    new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6), 
+                    texture2D, new Vector2(drawX, drawY + 10) + zero,
+                    new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6),
                     Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
             }
             else
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Tiles
                     }
 
                     spriteBatch.Draw(
-                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame, 
+                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame,
                         Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
                 }
             }
@@ -163,7 +163,7 @@ namespace FargowiltasSouls.Content.Tiles
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                
+
                 bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
                 bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
                 float mult = 0.8f;

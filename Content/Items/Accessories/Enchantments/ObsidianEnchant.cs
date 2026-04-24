@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.ObsidianShirt)
                 .AddIngredient(ItemID.ObsidianPants)
                 .AddIngredient<AshWoodEnchant>()
-                .AddIngredient(ItemID.ObsidianHorseshoe) 
+                .AddIngredient(ItemID.ObsidianHorseshoe)
                 .AddIngredient(ItemID.Obsidifish)      //.AddIngredient(ItemID.Cascade)
 
                 .AddTile<EnchantedTreeSheet>()

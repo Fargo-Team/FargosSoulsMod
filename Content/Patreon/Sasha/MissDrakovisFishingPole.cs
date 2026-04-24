@@ -1,9 +1,9 @@
-﻿using System;
-using System.IO;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
                             for (int j = 0; j < 3; j++)
                             {
-                                Vector2 dvel = bubbleVel.RotatedByRandom(MathHelper.Pi / 5) * Main.rand.NextFloat(0.5f, 1); 
+                                Vector2 dvel = bubbleVel.RotatedByRandom(MathHelper.Pi / 5) * Main.rand.NextFloat(0.5f, 1);
                                 Dust d = Dust.NewDustPerfect(position, DustID.BubbleBurst_Pink, dvel * 2, Alpha: 100, Scale: 1.4f);
                                 d.noGravity = true;
                             }

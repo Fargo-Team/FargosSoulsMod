@@ -7,7 +7,6 @@ using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -63,7 +62,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override bool RightClick(int i, int j)
         {
-            
+
             return SpawnSoul(i, j);
         }
         public bool SpawnSoul(int i, int j)
@@ -101,7 +100,7 @@ namespace FargowiltasSouls.Content.Tiles
                 animationTimer++;
                 animationTimer %= (frames * frameSpeed);
                 int frame = 1 + (int)((float)animationTimer / frameSpeed);
-                
+
                 frameYOffset += frame * AnimationFrameHeight;
             }
             else
@@ -111,7 +110,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override void AnimateTile(ref int frame, ref int frameCounter)
         {
-            
+
         }
         public override bool IsTileSpelunkable(int i, int j) => true;
         public override bool CanExplode(int i, int j) => false;

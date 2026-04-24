@@ -1,13 +1,13 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Terraria.ModLoader;
-using Terraria;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
-using Terraria.GameContent;
-using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {

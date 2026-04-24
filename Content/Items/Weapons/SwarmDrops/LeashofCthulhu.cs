@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {           
+        {
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 

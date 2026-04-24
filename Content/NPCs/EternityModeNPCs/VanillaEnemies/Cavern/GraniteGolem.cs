@@ -72,7 +72,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         }
 
                         SoundEngine.PlaySound(SoundID.MaxMana with { MaxInstances = 2 }, npc.Center);
-                        if (projCount < 10) {
+                        if (projCount < 10)
+                        {
 
                             if (FargoSoulsUtil.HostCheck)
                             {

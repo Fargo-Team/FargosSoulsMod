@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .Register();
         }
 
-        
+
         /*public static MethodInfo ApprenticeShootMethod
         {
             get;
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             object[] args = new object[] { playerWhoAmI, item, weaponDamage };
             ApprenticeShootMethod.Invoke(player, args);
         }*/
-        
+
     }
     public class ApprenticeSupport : AccessoryEffect
     {
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static MethodInfo shootMethod;
         public override void Load()
         {
-            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot",  BindingFlags.NonPublic | BindingFlags.Instance);
+            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
             base.Load();
         }
         public override void PostUpdateEquips(Player player)

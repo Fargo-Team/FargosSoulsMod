@@ -35,21 +35,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void OnFirstTick(NPC npc)
         {
-            
-            if (!groupSpawned )
+
+            if (!groupSpawned)
             {
                 if (NPC.CountNPCS(NPCID.GoblinArcher) > Goblins.ArcherGroupAmount)
-                npc.active = false;
+                    npc.active = false;
                 else if (FargoSoulsUtil.HostCheck)
                 {
-                    for (int i = 0; i < Goblins.ArcherGroupAmount-1; i++)
+                    for (int i = 0; i < Goblins.ArcherGroupAmount - 1; i++)
                     {
-                        NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X + Main.rand.Next(-30, 30), (int)npc.Center.Y - 16, npc.type, ai0:1);
+                        NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X + Main.rand.Next(-30, 30), (int)npc.Center.Y - 16, npc.type, ai0: 1);
                     }
                 }
             }
-            
-                base.OnFirstTick(npc);
+
+            base.OnFirstTick(npc);
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {

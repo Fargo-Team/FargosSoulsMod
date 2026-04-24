@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                     FargoSoulsUtil.DustRing(Projectile.Center, 20, DustID.Torch, 4f, scale: 2);
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Variants = [2], Pitch = 1f }, Projectile.Center);
                 }
-                    
+
             }
             else
             {
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                         for (int i = 0; i < 7; i++)
                             Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, 0.4f * Projectile.velocity.RotatedBy(Main.rand.NextFloat(-spread, spread)), ModContent.ProjectileType<SnotBaseballSplit>(), Projectile.damage, 1f);
                     Projectile.Kill();
-                }   
+                }
             }
         }
 

@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ItemTime => ref Projectile.ai[0];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
-        public override bool? CanDamage() =>  false;
+        public override bool? CanDamage() => false;
         public override bool? CanHitNPC(NPC target)
         {
             return false;
@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        
+
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;

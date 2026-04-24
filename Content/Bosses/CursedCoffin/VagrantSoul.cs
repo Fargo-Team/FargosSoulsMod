@@ -117,11 +117,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            
+
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            
+
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
@@ -160,11 +160,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 if (WorldSavingSystem.VagrantSoulCount < 3)
                     WorldSavingSystem.VagrantSoulCount += 1;
 
-                string txt = WorldSavingSystem.VagrantSoulCount switch 
-                { 
+                string txt = WorldSavingSystem.VagrantSoulCount switch
+                {
                     1 => "1",
                     2 => "2",
-                    _ => "" 
+                    _ => ""
                 };
 
                 if (txt != "")
@@ -303,7 +303,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     AttackMemory[1] = (int)State;
 
                 }
-                    
+
                 Timer = 0;
                 NPC.netUpdate = true;
             }
@@ -420,7 +420,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 drawOffset = NPC.rotation.ToRotationVector2() * (texture2D13.Width - NPC.width) / 2;
             SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            
+
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 
             for (int j = 0; j < 12; j++)
@@ -433,7 +433,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
             Main.spriteBatch.ResetToDefault();
-            
+
 
             Main.EntitySpriteDraw(texture2D13, NPC.Center + drawOffset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(Color.White), NPC.rotation, origin2, NPC.scale, effects, 0);
             return false;

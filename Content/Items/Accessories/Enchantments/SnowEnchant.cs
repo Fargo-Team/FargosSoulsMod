@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
                 if (target != null)
                 {
-                    if (modPlayer.SnowDelay == 0) 
+                    if (modPlayer.SnowDelay == 0)
                         modPlayer.SnowDelay = 1; //tell it to start charging
                 }
 

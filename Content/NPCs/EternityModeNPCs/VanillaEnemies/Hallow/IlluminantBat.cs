@@ -1,9 +1,9 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 {
                     npc.active = false;
                     if (npc.DeathSound != null)
-                        SoundEngine.PlaySound(npc.DeathSound.Value with {Pitch = 0.6f}, npc.Center);
+                        SoundEngine.PlaySound(npc.DeathSound.Value with { Pitch = 0.6f }, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         for (int i = -2; i < 3; i += 2)
@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
             {
                 npc.active = false;
                 if (npc.DeathSound != null)
-                    SoundEngine.PlaySound(npc.DeathSound.Value with { Pitch = 0.6f}, npc.Center);
+                    SoundEngine.PlaySound(npc.DeathSound.Value with { Pitch = 0.6f }, npc.Center);
                 for (int i = 0; i < 12; i++)
                 {
                     Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));

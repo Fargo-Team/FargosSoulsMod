@@ -17,7 +17,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
         private bool IsWhiteListed(int type) => type == ModContent.ItemType<AutoSummoner>();
 
-        public bool IsItemGizmoStorable(Item item) {
+        public bool IsItemGizmoStorable(Item item)
+        {
             if (item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
                 return false;
 
@@ -57,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
             Item.expert = true;
         }
-        
+
 
         public override bool AltFunctionUse(Player player) => true;
 
@@ -82,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 storedItems.Clear();
             }
         }
-        
+
         public override bool? UseItem(Player player)
         {
             if (player.altFunctionUse == 2)

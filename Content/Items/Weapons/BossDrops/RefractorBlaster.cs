@@ -28,8 +28,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.shoot = ModContent.ProjectileType<PrimeLaser>();
             Item.UseSound = SoundID.Item12 with { Volume = 0.5f };
             Item.mana = 15;
-            
-            
+
+
         }
 
         public override Vector2? HoldoutOffset()
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             const int NumProjectiles = 1;
-            
+
             for (int i = 0; i < NumProjectiles; i++)
             {
                 Vector2 newVelocity = velocity.RotatedBy(MathHelper.ToRadians(28 + Main.rand.NextFloat(1f, 35f)));

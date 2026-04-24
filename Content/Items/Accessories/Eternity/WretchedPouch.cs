@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     Main.dust[d].velocity *= 5f;
                 }
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("WretchedPouchCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "WretchedPouch").Value, Color.DarkMagenta, 
+                    CooldownBarManager.Activate("WretchedPouchCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "WretchedPouch").Value, Color.DarkMagenta,
                         () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
             }
             else

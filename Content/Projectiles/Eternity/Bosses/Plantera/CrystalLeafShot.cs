@@ -98,14 +98,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Player player = Main.player[(int)Projectile.ai[2]];
                     if (player.Alive())
                     {
-                        
+
                         Vector2 LV = Projectile.velocity;
                         Vector2 PV = Projectile.SafeDirectionTo(player.Center);
                         float anglediff = FargoSoulsUtil.RotationDifference(LV, PV);
                         //change rotation towards target
                         Projectile.velocity = Projectile.velocity.RotatedBy(Math.Sign(anglediff) * Math.Min(Math.Abs(anglediff), MathHelper.Pi / redirectTime));
                         Projectile.rotation = Projectile.velocity.ToRotation();
-                        
+
                         /*
                         float angledif = FargoSoulsUtil.RotationDifference(Projectile.rotation.ToRotationVector2(), Projectile.SafeDirectionTo(player.Center));
                         float amt = MathHelper.Min(Math.Abs(angledif), MathHelper.Pi / redirectTime);
@@ -166,7 +166,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            float rotation = Projectile.rotation - MathHelper.PiOver2 + (Projectile.ai[1] > 0 || hasRedirect == true? 0 : ((float)Math.Sin(15 * Main.GlobalTimeWrappedHourly) * 0.15f));
+            float rotation = Projectile.rotation - MathHelper.PiOver2 + (Projectile.ai[1] > 0 || hasRedirect == true ? 0 : ((float)Math.Sin(15 * Main.GlobalTimeWrappedHourly) * 0.15f));
             if (hasRedirect)
             {
                 float extrarotation = Projectile.ai[2] * MathHelper.Lerp(0.1f, 0.34f, ++rotLerp * 0.03f);
@@ -175,7 +175,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     extrarotation = Projectile.ai[2] * 0.34f;
                 }
                 rotation += extrarotation;
-                
+
             }
             SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 

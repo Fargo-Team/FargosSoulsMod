@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
 
-         
+
 
             DrawSwordArm(npc, spriteBatch, drawColor);
             return false;
@@ -81,7 +81,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 npc.rotation += MathHelper.ToRadians(5 * npc.direction);
                 npc.spriteDirection = npc.direction;
-            }else if (npc.collideY && spinning)
+            }
+            else if (npc.collideY && spinning)
             {
                 npc.rotation = 0;
                 spinning = false;
@@ -96,9 +97,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!spinning)
             {
                 if (npc.localAI[0] > 0) npc.localAI[0]--;
-                
+
                 float walkSpeed = Goblins.PeonSpeed;
-                
+
                 if (npc.HasValidTarget)
                 {
                     Player target = Main.player[npc.target];
@@ -118,7 +119,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                             float x = (Timer - cooldown) / (float)windup;
                             armRotation = Utils.AngleLerp(MathHelper.ToRadians(10), MathHelper.ToRadians(80), x);
                         }
-                        else if (Timer < cooldown+windup+ punchUp)
+                        else if (Timer < cooldown + windup + punchUp)
                         {
                             float x = (Timer - cooldown - windup) / (float)punchUp;
                             armRotation = Utils.AngleLerp(MathHelper.ToRadians(80), MathHelper.ToRadians(-50), 1 - MathF.Pow(1 - x, 3));

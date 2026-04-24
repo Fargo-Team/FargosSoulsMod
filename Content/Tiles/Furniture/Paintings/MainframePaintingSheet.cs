@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.StyleWrapLimit = 36;
             TileObjectData.addTile(Type);
-            
+
             DustType = DustID.WoodFurniture;
             AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
         }

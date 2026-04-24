@@ -7,8 +7,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Face)]   
-    
+    [AutoloadEquip(EquipType.Face)]
+
     public class ConjuristsSoul : BaseSoul
     {
 

@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         public ref float State => ref Projectile.ai[0];
         public override void OnSpawn(IEntitySource source)
         {
-            Projectile.position.Y -= 16; 
+            Projectile.position.Y -= 16;
         }
         public override void AI()
         {

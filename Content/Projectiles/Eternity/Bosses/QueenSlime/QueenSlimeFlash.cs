@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime
         public override string Texture => FargoSoulsUtil.EmptyTexture;
         public override void SetStaticDefaults()
         {
-            
+
         }
         public override void SetDefaults()
         {

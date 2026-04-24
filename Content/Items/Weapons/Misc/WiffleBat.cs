@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
                 return false;
             }
 
-            
+
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }
     }

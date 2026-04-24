@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<DragonBreath>()        
+            .AddIngredient<DragonBreath>()
             .AddIngredient<EnergizerBetsy>()
             .AddIngredient<AbomEnergy>(10)
             .AddTile<CrucibleCosmosSheet>()

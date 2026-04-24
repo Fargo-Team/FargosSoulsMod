@@ -50,11 +50,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 x = (npc.ai[0] - 15) / 30f;
                 scale.X = MathHelper.Lerp(2 / (portal.Width()), defaultscale.X, 1 + c3 * MathF.Pow(x - 1, 3) + c1 * MathF.Pow(x - 1, 2));
-            }else if (npc.ai[0] >= 45)
+            }
+            else if (npc.ai[0] >= 45)
             {
                 scale.X = defaultscale.X;
             }
-            
+
             if (npc.ai[0] > 60 && npc.ai[0] < 80)
             {
                 x = (npc.ai[0] - 60) / 20;
@@ -108,7 +109,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 SoundEngine.PlaySound(SoundID.Item8, npc.Center);
                 for (int i = 0; i < 20; i++)
                 {
-                    Vector2 vel = npc.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-20, 20)))*Main.rand.NextFloat(0.5f, 2.5f);
+                    Vector2 vel = npc.velocity.RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-20, 20))) * Main.rand.NextFloat(0.5f, 2.5f);
                     Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.ShadowbeamStaff, vel.X, vel.Y);
                 }
                 npc.netUpdate = true;
@@ -139,7 +140,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             return npc.ai[0] > 60;
         }
-        
+
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);

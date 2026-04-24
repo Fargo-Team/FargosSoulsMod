@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Boss", Name);
         public override void SetStaticDefaults()
-        { 
+        {
             Main.debuff[Type] = true;
             Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;

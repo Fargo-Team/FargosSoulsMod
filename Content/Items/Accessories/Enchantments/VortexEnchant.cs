@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
             .Register();
         }
-        public override int DamageTooltip(out DamageClass damageClass,  out Color? tooltipColor, out int? scaling)
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             damageClass = DamageClass.Ranged;
             tooltipColor = null;
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     public class VortexProjGravity : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             foreach (Projectile toProj in Main.projectile.Where(p => p != null && p.active && p.friendly && p.owner == player.whoAmI))
@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.SetCooldown<VortexEffect>(cd);
 
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("VortexEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "VortexEnchant").Value, new(0, 242, 170), 
+                    CooldownBarManager.Activate("VortexEnchantCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "VortexEnchant").Value, new(0, 242, 170),
                         () => 1f - Main.LocalPlayer.GetCooldown<VortexEffect>() / cd, activeFunction: player.HasEffect<VortexEffect>);
             }
         }

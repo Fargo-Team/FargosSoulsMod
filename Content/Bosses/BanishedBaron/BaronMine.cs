@@ -3,13 +3,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -66,7 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool Flying => Projectile.ai[0] == 2;
         public bool Underwater => Projectile.ai[0] == 3;
         public int EndTime => Floating ? 160 : 120;
-        Vector2 Origin =  Vector2.Zero;
+        Vector2 Origin = Vector2.Zero;
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
@@ -176,7 +174,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         Projectile.velocity.Y += 0.3f;
                     }
                 }
-                
+
                 Projectile.velocity.X *= 0.97f;
             }
             if (Flying || Underwater) //slowing down
@@ -199,7 +197,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
                 }
             }
-            
+
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)
@@ -238,7 +236,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         Gore.NewGore(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BaronChainGore{j}").Type, Projectile.scale);
                 }
             }
-            
+
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

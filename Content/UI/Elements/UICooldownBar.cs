@@ -95,8 +95,8 @@ namespace FargowiltasSouls.Content.UI.Elements
                 float percentRatio = (FillRatio.Invoke() / 1f) * 100f;
                 percentRatio = Math.Clamp(percentRatio, 0, 100);
                 string text = (int)percentRatio + "%";
-                
-                Vector2 textPos = position + 
+
+                Vector2 textPos = position +
                     new Vector2(42, ClientConfig.Instance.CooldownBarInformationStyle == CooldownInformationStyle.Both ? -12 : 4);
 
                 ChatManager.DrawColorCodedStringWithShadow(

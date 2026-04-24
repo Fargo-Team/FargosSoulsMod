@@ -15,7 +15,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-	public class MutantHeal : ModProjectile, IPixelatedPrimitiveRenderer
+    public class MutantHeal : ModProjectile, IPixelatedPrimitiveRenderer
     {
 
         public override void SetStaticDefaults()

@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6 }, Projectile.Center);
             Timer = -15;
 
             for (int i = 0; i < 20; i++)

@@ -1,12 +1,17 @@
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
@@ -24,11 +29,6 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
@@ -39,11 +39,11 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         #region Variables
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
 
-        public static readonly SoundStyle ScreechSound1 = FargosSoundRegistry.LifelightScreech1 with { Volume = 1.5f};
+        public static readonly SoundStyle ScreechSound1 = FargosSoundRegistry.LifelightScreech1 with { Volume = 1.5f };
         public static readonly SoundStyle DashSound1 = FargosSoundRegistry.LifelightDash with { Volume = 1.5f };
-        public static readonly SoundStyle DashSound2 = FargosSoundRegistry.LifelightPixieDash with { Volume = 1.5f};
+        public static readonly SoundStyle DashSound2 = FargosSoundRegistry.LifelightPixieDash with { Volume = 1.5f };
         public static readonly SoundStyle RuneSound1 = FargosSoundRegistry.LifelightRuneSound with { Volume = 1.5f };
-        public static readonly SoundStyle TelegraphSound1 = FargosSoundRegistry.LifelightShotPrep with { Volume = 1.5f};
+        public static readonly SoundStyle TelegraphSound1 = FargosSoundRegistry.LifelightShotPrep with { Volume = 1.5f };
 
         const int DefaultHeight = 200;
         const int DefaultWidth = 200;
@@ -481,8 +481,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 case States.LifeBlades:
                     LifeBlades();
                     break;
-                case States.ShotBarrage: 
-                    ShotBarrage(); 
+                case States.ShotBarrage:
+                    ShotBarrage();
                     break;
                 case States.Charge:
                     Charge();
@@ -981,7 +981,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             //if (NPC.velocity.Length() > 20f)
             //    NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * 20f;
 
-            
+
             bool Close = Math.Abs(AbovePlayer.Y - NPC.Center.Y) < 32f && Math.Abs(AbovePlayer.X - NPC.Center.X) < 160f;
             if (!Close && NPC.Distance(AbovePlayer) < 500f)
             {
@@ -1008,7 +1008,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Vector2 flyabovePlayer = NPC.SafeDirectionTo(AbovePlayer) * flySpeed;
                 NPC.velocity = flyabovePlayer;
             }
-            
+
 
             //orientation
             if (orient)
@@ -1087,7 +1087,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), runePos, Vector2.Zero, ModContent.ProjectileType<LifeRuneHitbox>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, NPC.whoAmI, i);
 
                 }
-                    
+
                 //decrease size to size of triangle
                 NPC.position = NPC.Center;
                 NPC.Size = new Vector2(DefaultChunkDistance * 2, DefaultChunkDistance * 2);
@@ -1228,7 +1228,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (AttackF1)
             {
                 AttackF1 = false;
-                
+
                 NPC.netUpdate = true;
 
                 RuneFormation = Formations.Scattered;
@@ -1269,7 +1269,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                             CustomRunePositions[i] = Player.Center + offset;
                             break;
                         }
-                            
+
                     }
                     if (offset.Length() < 120f)
                         offset += offset.SafeNormalize(Vector2.Zero) * 100;
@@ -1309,7 +1309,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     }
                 }
             }
-                
+
             if (AI_Timer == startup) // put hitboxes and eventual explosion
             {
                 SoundEngine.PlaySound(RuneSound1, NPC.Center);
@@ -1465,7 +1465,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                     for (int i = -1; i <= 1; i++)
                     {
-                        Vector2 finalVel = vel.RotatedBy(rotationToUse * i );
+                        Vector2 finalVel = vel.RotatedBy(rotationToUse * i);
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), GunCircleCenter(0) + finalVel * 2, finalVel, projType, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                     }
@@ -1517,7 +1517,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 AI_Timer = -20;
             }
             Flying = false;
-            
+
             HitPlayer = true;
             AuraCenter = LockVector3; //lock arena in place during charges
 
@@ -1534,7 +1534,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
 
             if (AttackCount < chargecount)
-            { 
+            {
                 if (AI_Timer == StartTime - 30 && AttackCount == 0 && WorldSavingSystem.EternityMode) // bomb
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
@@ -1570,7 +1570,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
                 else
                     GunRotation = NPC.velocity.ToRotation();
-                
+
 
                 if (AI_Timer > StartTime * 0.5f) // movement
                 {
@@ -1616,9 +1616,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), TpPos, Vector2.Zero, ModContent.ProjectileType<LifeTpTelegraph>(), 0, 0f, Main.myPlayer, -tpTelegraph, NPC.whoAmI);
                                 //if (WorldSavingSystem.MasochistModeReal)
-                                    //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.2f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                                //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.2f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                             }
-                                
+
                         }
                     }
 
@@ -1654,7 +1654,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     AttackCount += 1f;
                 }
             }
-            
+
             if (AttackCount >= chargecount)
             {
                 NPC.velocity *= 0.96f;
@@ -1976,7 +1976,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 HitPlayer = false;
                 Flying = true;
                 Charging = false;
-                
+
             }
             if (AI_Timer >= StartTime + neutralTime + FormationTime + 10)
             {
@@ -2043,7 +2043,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     float extraMinus = PhaseOne ? 0 : retractTime;
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<LifeRunespearHitbox>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, AttackTime + (StartTime - FormationTime) - extraMinus);
-                    
+
                     if (WorldSavingSystem.MasochistModeReal)
                     {
                         SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
@@ -2126,7 +2126,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                                 LockVector1 += LockVector2 * throwSpeed;
 
                                 //if (WorldSavingSystem.MasochistModeReal)
-                                    //LockVector2 = LockVector2.RotateTowards((NPC.Center + LockVector1).DirectionTo(player.Center).ToRotation(), 0.01f);
+                                //LockVector2 = LockVector2.RotateTowards((NPC.Center + LockVector1).DirectionTo(player.Center).ToRotation(), 0.01f);
                             }
                             else
                             {
@@ -2193,9 +2193,9 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         }
                     }
                 }
-                
-            }   
-                
+
+            }
+
             Flying = false;
 
             // little stab charge
@@ -2213,7 +2213,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 StateReset();
             }
         }
-        
+
         public void CrystallineCongregation()
         {
             ref float SlurpTimer = ref NPC.ai[2];
@@ -2747,7 +2747,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                                     {
                                         return circlePos;
                                     }
-                            };
+                            }
+                            ;
                         }
                         Vector2 previousPos = GetFormationPosition(OldRuneFormation);
                         Vector2 newPos = GetFormationPosition(RuneFormation);
@@ -2801,7 +2802,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                                 glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
 
                             Utilities.Draw(spriteBatch, RuneTexture, drawPos + afterimageOffset, null, glowColor, RuneRotation, RuneTexture.Size * 0.5f, new Vector2(NPC.scale), SpriteEffects.None);
-                        }                       
+                        }
                         Utilities.Draw(spriteBatch, RuneTexture, drawPos, null, Color.White, RuneRotation, new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), new Vector2(NPC.scale), SpriteEffects.None);
                     }
                 }
@@ -2830,7 +2831,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         float wingLRotation = NPC.rotation - MathHelper.PiOver2 + MathHelper.ToRadians(110 * i);
                         float wingURotation = NPC.rotation - MathHelper.PiOver2 + MathHelper.ToRadians(70 * i);
                         SpriteEffects flip = i == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-                     
+
                         Utilities.Draw(spriteBatch, wingUtexture, wingdrawPos + wingURotation.ToRotationVector2() * (distance + 30), wingURectangle, drawColor, wingURotation, wingUOrigin, new Vector2(NPC.scale), flip);
                         Utilities.Draw(spriteBatch, wingLtexture, wingdrawPos + wingLRotation.ToRotationVector2() * (distance + 30), wingLRectangle, drawColor, wingLRotation, wingLOrigin, new Vector2(NPC.scale), flip);
                     }
@@ -2945,10 +2946,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
         }
         AtlasTexture GetTexture(string name) => AtlasManager.GetTexture(name);
-            //Main.zenithWorld || (Main.getGoodWorld && ((States)State == States.FTWDesperation
-            //|| (States)State == States.P1Transition
-            //|| (States)State == States.Opening))
-            //? "FargowiltasSouls.Lifelight_Full" : name);
+        //Main.zenithWorld || (Main.getGoodWorld && ((States)State == States.FTWDesperation
+        //|| (States)State == States.P1Transition
+        //|| (States)State == States.Opening))
+        //? "FargowiltasSouls.Lifelight_Full" : name);
         private void DrawRune(Rune rune, SpriteBatch spriteBatch, Color drawColor)
         {
             int i = rune.Index;
@@ -2975,7 +2976,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 float modifier = RuneBlinkTimer / 40f;
                 color *= modifier;
-                
+
                 Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
                 Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
                 Vector2 ringorigin = ringrect.Size() / 2f;
@@ -3096,7 +3097,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public void StateReset()
         {
             NPC.TargetClosest(true);
-            
+
             ChooseState();
             ResetVariables();
 

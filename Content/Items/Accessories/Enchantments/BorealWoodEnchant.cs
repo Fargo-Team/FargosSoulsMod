@@ -1,9 +1,9 @@
-﻿using System;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (modPlayer.BorealVolleyTimer % modPlayer.BorealDelay == 0 && player.whoAmI == Main.myPlayer)
                 {
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(SoundID.Item1 with {Pitch = 0.5f, MaxInstances = 1}, player.Center);
+                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = 0.5f, MaxInstances = 1 }, player.Center);
                     Vector2 vel = (Vector2.Normalize(Main.MouseWorld - player.Center) * 12f).RotatedByRandom(MathHelper.Pi / 20);
                     Projectile.NewProjectile(player.GetSource_EffectItem<BorealEffect>(), player.Center, vel, ModContent.ProjectileType<BorealSnowball>(), BaseDamage(player, modPlayer.BorealDamage), 1f, Main.myPlayer, -10);
                 }

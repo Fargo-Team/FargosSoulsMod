@@ -1,7 +1,7 @@
-﻿using System.IO;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             Player target = Main.player[npc.target];
             bool piranha = npc.type == NPCID.Piranha;
             bool arapaima = npc.type == NPCID.Arapaima;
-            Vector2 mouthpos = npc.Center + npc.velocity + new Vector2(npc.width/2 * npc.direction, npc.height/4 + npc.rotation * 30 * npc.spriteDirection);
+            Vector2 mouthpos = npc.Center + npc.velocity + new Vector2(npc.width / 2 * npc.direction, npc.height / 4 + npc.rotation * 30 * npc.spriteDirection);
             bool vulnerableTarget = npc.HasValidTarget && (target.bleed || !piranha && npc.GetLifePercent() < 0.5f);
             const float time = 20;
             const float grav = 0.5f;

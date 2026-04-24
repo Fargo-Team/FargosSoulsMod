@@ -1,16 +1,16 @@
-﻿using Terraria.ModLoader;
-using Terraria.ID;
-using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Items.Materials;
-using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
-using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Rarities;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {

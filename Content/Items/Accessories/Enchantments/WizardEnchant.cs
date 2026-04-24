@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.WizardBuffItem != null && modPlayer.WizardBuffItem == Item)
             {
-                float lScale = MathHelper.Clamp(timeSinceBoost/40f, 0, 4);
+                float lScale = MathHelper.Clamp(timeSinceBoost / 40f, 0, 4);
                 Rectangle tFrame = wizTexture.Value.Frame();
                 for (int i = 0; i < 5; i++)
                 {
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 // item
                 float growth = 1f + 0.05f * MathF.Sin(MathHelper.TwoPi * (timeSinceBoost / 360f));
                 Color color = Color.White with { A = 120 };
-                float opac = 0.7f * MathHelper.Clamp((timeSinceBoost-timeToFog)/timeToEnch, 0, 1);
+                float opac = 0.7f * MathHelper.Clamp((timeSinceBoost - timeToFog) / timeToEnch, 0, 1);
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth * 1.3f);
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth * 1.15f);
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth);
@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     float fogScale = 0.90f + 0.1f * MathF.Sin(MathHelper.TwoPi * (timeSinceBoost / 180f));
                     spriteBatch.Draw(fogTexture.Value, drawPos + 0.35f * count * Vector2.UnitX.RotatedBy(rot + MathHelper.PiOver2), fogFrame, Color.White * fogOpac, rot, fogFrame.Size() / 2, scale * fogScale, SpriteEffects.None, 0f);
                 }
-                
+
 
                 spriteBatch.End();
                 spriteBatch.Begin(ss);

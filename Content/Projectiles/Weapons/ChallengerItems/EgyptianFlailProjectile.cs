@@ -1,15 +1,15 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using Terraria.GameContent;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Audio;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Assets.Sounds;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     WhipExplosion(target);
                     modPlayer.EgyptianFlailCD = EgyptianFlail.maxCooldown;
                     if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("NekhakhaCooldown", FargoAssets.GetTexture2D("Content/Items/Weapons/Challengers", "EgyptianFlail").Value, Color.DarkMagenta, 
+                        CooldownBarManager.Activate("NekhakhaCooldown", FargoAssets.GetTexture2D("Content/Items/Weapons/Challengers", "EgyptianFlail").Value, Color.DarkMagenta,
                             () => 1 - (float)modPlayer.EgyptianFlailCD / EgyptianFlail.maxCooldown, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<EgyptianFlail>());
                 }
             }
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public void WhipExplosion(NPC target)
         {
-            SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.8f}, target.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.8f }, target.Center);
             int dam = Projectile.damage * 3;
             Projectile.NewProjectile(target.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<NekhakhaExplosion>(), dam, 4f, Projectile.owner);
 

@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 color = Color.Lerp(Color.Lerp(Color.Yellow, Color.White, 0.6f), Color.OrangeRed, MathF.Pow(completionRatio / 0.25f, 0.5f));
 
             }
-            
+
             return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
 

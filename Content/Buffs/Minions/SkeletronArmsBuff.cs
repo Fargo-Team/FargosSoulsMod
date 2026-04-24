@@ -23,9 +23,9 @@ namespace FargowiltasSouls.Content.Buffs.Minions
             {
                 if (player.ownedProjectileCounts[ModContent.ProjectileType<SkeletronArm>()] < 2)
                 {
-                    if (player.ownedProjectileCounts[ModContent.ProjectileType<SkeletronArm>()]  == 1)
+                    if (player.ownedProjectileCounts[ModContent.ProjectileType<SkeletronArm>()] == 1)
                     {
-                        
+
                         for (int i = 0; i < Main.maxProjectiles; i++)
                         {
                             if (Main.projectile[i].active && Main.projectile[i].owner == player.whoAmI && Main.projectile[i].type == ModContent.ProjectileType<SkeletronArm>())

@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnKill(int timeLeft)
         {
-            
+
             int dustMax = 4;
             float speed = 3;
             for (int i = 0; i < dustMax; i++)
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.dust[d].velocity *= speed;
                 Main.dust[d].noGravity = true;
             }
-            
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

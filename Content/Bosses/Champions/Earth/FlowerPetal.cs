@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             Main.dust[dust].velocity *= 0.1f;
             */
             //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, Projectile.velocity.X, Projectile.velocity.Y);
-            
+
         }
 
         public override void OnKill(int timeLeft)

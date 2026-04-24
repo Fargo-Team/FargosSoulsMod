@@ -1,5 +1,5 @@
-﻿using Terraria.ModLoader;
-using Terraria.GameContent.UI;
+﻿using Terraria.GameContent.UI;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.Emotes
 {

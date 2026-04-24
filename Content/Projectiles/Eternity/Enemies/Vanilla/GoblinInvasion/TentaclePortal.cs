@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             if (Projectile.ai[0] > 100)
             {
                 x = (Projectile.ai[0] - 100) / 20;
-                scale = Vector2.Lerp(defaultscale, Vector2.Zero, x *x);
+                scale = Vector2.Lerp(defaultscale, Vector2.Zero, x * x);
             }
 
             Main.EntitySpriteDraw(portal.Value,
@@ -69,11 +69,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             if (Projectile.ai[0] < 90)
             {
                 //whiteness = MathHelper.Lerp(0, 0.5f, MathF.Sin(Projectile.ai[0]/10));
-            }else if (Projectile.ai[0] < 120)
+            }
+            else if (Projectile.ai[0] < 120)
             {
                 //float y = (Projectile.ai[0] - 90) / 30;
                 //whiteness = MathHelper.Lerp(0, 0.9f, y);
-            }else if (Projectile.ai[0] > 80)
+            }
+            else if (Projectile.ai[0] > 80)
             {
                 float y = (Projectile.ai[0] - 80) / 40;
                 whiteness = MathHelper.Lerp(0.9f, 0f, y);
@@ -92,13 +94,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Main.spriteBatch.ResetToDefault();
             }
 
-                return false;
+            return false;
         }
         public override void AI()
         {
             Projectile.velocity *= 0.96f;
             Projectile.ai[0]++;
-            
+
             if (Projectile.ai[0] == 80)
             {
                 Projectile.velocity = Vector2.Zero;
@@ -115,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Vector2 dustpos = new Vector2(0, 80).RotatedBy(MathHelper.ToRadians(Projectile.ai[0] * 3));
                 Vector2 dustvel = (Projectile.Center + dustpos).DirectionTo(Projectile.Center) * 4;
                 Dust d = Dust.NewDustDirect(Projectile.Center + dustpos, 0, 0, DustID.Shadowflame, dustvel.X, dustvel.Y);
-                 dustvel = (Projectile.Center - dustpos).DirectionTo(Projectile.Center) * 4;
+                dustvel = (Projectile.Center - dustpos).DirectionTo(Projectile.Center) * 4;
                 d = Dust.NewDustDirect(Projectile.Center - dustpos, 0, 0, DustID.Shadowflame, dustvel.X, dustvel.Y);
                 //d.velocity = dustvel;
             }

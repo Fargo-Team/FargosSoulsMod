@@ -1,7 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
+using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture

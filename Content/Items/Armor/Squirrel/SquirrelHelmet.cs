@@ -1,5 +1,4 @@
-﻿using System;
-using FargowiltasSouls.Assets.Particles;
+﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -7,6 +6,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public override void UpdateEquip(Player player)
         {
-            
+
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)

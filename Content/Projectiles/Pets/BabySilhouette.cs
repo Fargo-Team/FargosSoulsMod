@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             if (Main.dayTime && DayTimer < 120 && Projectile.Center.ToTileCoordinates().Y <= Main.worldSurface && Main.wallLight[Framing.GetTileSafely(Projectile.Center).WallType])
                 DayTimer++;
-            else if (DayTimer > 0) 
+            else if (DayTimer > 0)
                 DayTimer--;
 
             if (++realFrameCounter > 4)

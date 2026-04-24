@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -106,8 +105,8 @@ namespace FargowiltasSouls.Core.Systems
         public static bool DownedEater { get => downedEater; set => downedEater = value; }
 
         public static bool SwarmActive { get => swarmActive; set => swarmActive = value; }
-        
-        public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value;}
+
+        public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value; }
 
         public static int VagrantSoulCount { get => vagrantSoulCount; set => vagrantSoulCount = value; }
 
@@ -243,7 +242,7 @@ namespace FargowiltasSouls.Core.Systems
             tag.Add("downed", downed);
             tag.Add("mutantP1", SkipMutantP1);
             tag.Add("VagrantSoulCount", VagrantSoulCount);
-            
+
             tag.Add("CoffinArenaCenterX", CoffinArenaCenter.X);
             tag.Add("CoffinArenaCenterY", CoffinArenaCenter.Y);
             tag.Add("IceGolemTimer", WorldUpdatingSystem.IceGolemTimer);
@@ -319,7 +318,7 @@ namespace FargowiltasSouls.Core.Systems
             DownedMutant = flags[5];
             AngryMutant = flags[6];
             HaveForcedAbomFromGoblins = flags[7];
-            
+
 
             flags = reader.ReadByte();
             ReceivedTerraStorage = flags[0];
@@ -420,7 +419,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             NPC.SetEventFlagCleared(ref downedAbom, -1);
         }
-        
+
         public static void SetMutantDowned()
         {
             NPC.SetEventFlagCleared(ref downedMutant, -1);

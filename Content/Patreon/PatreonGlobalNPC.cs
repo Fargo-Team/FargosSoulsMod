@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Patreon.Catsounds;
 using FargowiltasSouls.Content.Patreon.Daawnz;
@@ -15,6 +13,8 @@ using FargowiltasSouls.Content.Patreon.Squeaker;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Patreon
             if (FirstFrame)
             {
                 FirstFrame = false;
-                if ((npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail) &&  
+                if ((npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail) &&
                     Main.player.Any(p => p.active && p.Patreon().Lumina))
                 {
                     float lifeFraction = npc.GetLifePercent();
@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Patreon
                     npc.life = (int)Math.Round(npc.lifeMax * lifeFraction);
                 }
             }
-            
+
         }
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
@@ -126,11 +126,11 @@ namespace FargowiltasSouls.Content.Patreon
             }
             if (npc.type == ModContent.NPCType<MutantBoss>())
             {
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && WorldSavingSystem.MasochistModeReal,
-                        ModContent.ItemType<TigerFood>(),
-                        1,
-                        "PatreonEMode");
+                AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonDogs && !npc.As<MutantBoss>().playerInvulTriggered && Main.getGoodWorld && Main.masterMode && WorldSavingSystem.MasochistModeReal,
+                    ModContent.ItemType<TigerFood>(),
+                    1,
+                    "PatreonEMode");
             }
         }
     }

@@ -317,7 +317,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     NPC.netUpdate = true;
                 }
                 TeleportDust();
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.5f}, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.5f }, NPC.Center);
             };
 
             // Set this to false, it will be set to true below if needed.
@@ -756,7 +756,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.DeviMimicSmall, NPC.Center);
                         }
-                        
+
 
                         int delay = Phase > 1 ? 45 : 60;
                         Vector2 target = player.Center;
@@ -782,7 +782,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                 }
                 else if (Timer == 180) //big wave of mimics, aimed ahead of you
-                {   
+                {
                     if (Phase > 1)
                     {
                         SoundEngine.PlaySound(FargosSoundRegistry.DeviMimicBig, NPC.Center);
@@ -1320,7 +1320,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                     TeleportDust();
 
-                    SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.7f}, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.7f }, NPC.Center);
 
                     WallDirection = Main.rand.NextBool() ? -1 : 1; //randomly decide initial wall direction
                 }
@@ -1684,7 +1684,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (PulseCounter < 4 && DeviCanPetrify(Main.LocalPlayer))
                 {
                     //for (int i = 0; i < 10; i++)
-                        //Dust.NewDust(Main.LocalPlayer.EyePosition(), 0, 0, DustID.GoldFlame, player.direction * Main.rand.NextFloat(5f, 25f));
+                    //Dust.NewDust(Main.LocalPlayer.EyePosition(), 0, 0, DustID.GoldFlame, player.direction * Main.rand.NextFloat(5f, 25f));
 
                     Vector2 target = Main.LocalPlayer.Center - Vector2.UnitY * 12;
                     Vector2 source = NPC.Center - Vector2.UnitY * 6;
@@ -1694,12 +1694,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     Vector2 offset = Vector2.Normalize(distance) * 10f;
                     for (int i = 0; i <= length; i++) //dust indicator
                     {
-                        
+
                         int d = Dust.NewDust(source + offset * i, 0, 0, DustID.GoldFlame, 0f, 0f, 0, new Color());
                         Main.dust[d].noLight = true;
                         Main.dust[d].noGravity = true;
                         Main.dust[d].scale = 1f;
-                        
+
                     }
                 }
 
@@ -1837,7 +1837,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (FirstFrameCheck == 0)
                 {
                     StrongAttackTeleport(player.Center + new Vector2(300 * Math.Sign(NPC.Center.X - player.Center.X), -100));
-                  
+
                     FirstFrameCheck = 1;
 
                     if (WorldSavingSystem.EternityMode && FargoSoulsUtil.HostCheck) //spawn ritual for strong attacks
@@ -1864,9 +1864,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         const int loveOffset = 90;
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            
+
                             int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + -Vector2.UnitY.RotatedBy(angle) * loveOffset, Vector2.Zero, ModContent.ProjectileType<DeviSparklingLove>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 2), 0f, Main.myPlayer, NPC.whoAmI, loveOffset);
-                                
+
                         }
 
                         //spawn hitboxes
@@ -1888,7 +1888,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             }
                         }
 
-                        
+
                         if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck && Main.getGoodWorld)
                         {
                             for (int i = 0; i < 4; i++)
@@ -1904,7 +1904,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                     damage, 0f, Main.myPlayer, 0, acceleration);
                             }
                         }
-                        
+
                         if (WorldSavingSystem.MasochistModeReal)
                             Timer += 60;
                     }
@@ -1942,7 +1942,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else
                 {
-                    if (WorldSavingSystem.MasochistModeReal )
+                    if (WorldSavingSystem.MasochistModeReal)
                     {
                         if (MasoSwingCount == 0)
                         {
@@ -1952,10 +1952,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 {
                                     //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)), NPC.Center);
                                     proj.Kill();
-                                    
+
                                 }
                                 NPC.velocity = Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center) * 12 + Vector2.UnitY * -12;
-                                
+
                             }
                             if (Timer >= 200) // restart phase
                             {
@@ -1968,7 +1968,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                                 return;
                             }
                         }
-                        
+
                     }
 
                     targetPos = player.Center + player.SafeDirectionTo(NPC.Center) * 400;
@@ -2320,7 +2320,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 float radius = FargoAssets.HardEdgeRing.Width() / 2;
                 int size = WorldSavingSystem.MasochistModeReal ? 200 : 150;
                 float scale = size / radius;
-                
+
                 spriteBatch.Draw(FargoAssets.HardEdgeRing.Value, position, null, innerColor * 0.7f, 0f, FargoAssets.HardEdgeRing.Value.Size() * 0.5f, scale, SpriteEffects.None, 0f);
 
                 // Outer ring.

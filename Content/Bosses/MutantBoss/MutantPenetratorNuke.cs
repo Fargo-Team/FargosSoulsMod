@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
         public override void OnKill(int timeLeft)
         {
-            
+
         }
 
         public override Color? GetAlpha(Color lightColor)

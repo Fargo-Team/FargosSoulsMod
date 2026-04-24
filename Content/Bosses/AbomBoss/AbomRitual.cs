@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
         public override bool PreDraw(ref Color lightColor)
         {
-           // base.PreDraw(ref lightColor);
+            // base.PreDraw(ref lightColor);
             Vector2 auraPos = Projectile.Center;
 
             float leeway = Projectile.width / 2 * Projectile.scale;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             float radius = threshold - leeway;
 
             var target = Main.LocalPlayer;
-             
+
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;
 

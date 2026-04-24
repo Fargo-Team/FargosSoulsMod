@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Collections
 {
-    [ReinitializeDuringResizeArrays]     
+    [ReinitializeDuringResizeArrays]
     public static class SoulsProjectileSets
     {
         public static SetFactory ProjectileFactory = new SetFactory(ProjectileLoader.ProjectileCount, "FargowiltasSouls/ProjectileID", Search);

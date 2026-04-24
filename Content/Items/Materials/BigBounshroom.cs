@@ -31,8 +31,8 @@ namespace FargowiltasSouls.Content.Items.Materials
             {
                 return;
             }
-                player.itemLocation = player.HandPosition.Value - Vector2.UnitX * player.direction;
-                player.itemLocation += (Vector2.UnitY * player.gfxOffY) * player.direction;
+            player.itemLocation = player.HandPosition.Value - Vector2.UnitX * player.direction;
+            player.itemLocation += (Vector2.UnitY * player.gfxOffY) * player.direction;
 
         }
         public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)

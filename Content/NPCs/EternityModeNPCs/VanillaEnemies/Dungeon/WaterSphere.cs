@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 if (Bounces == 0) npc.StrikeInstantKill();
             }
-                base.AI(npc);
+            base.AI(npc);
         }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {

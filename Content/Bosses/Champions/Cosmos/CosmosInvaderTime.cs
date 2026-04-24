@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             float multiplier = WorldSavingSystem.MasochistModeReal ? 1.15f : 1f;
             if (Projectile.localAI[0]++ == 0)
                 Projectile.timeLeft = (int)(Projectile.timeLeft / multiplier);
-            
+
             if (Projectile.localAI[0] == 10)
                 Projectile.velocity = Vector2.Zero;
 

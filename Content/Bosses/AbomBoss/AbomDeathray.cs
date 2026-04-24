@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            
+
             return false;
         }
 

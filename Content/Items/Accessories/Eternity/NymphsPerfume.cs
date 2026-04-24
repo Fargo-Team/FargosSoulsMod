@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Rarities;
@@ -50,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             int healamount = 10;
-            if (player.GetCooldown<NymphPerfumeEffect>() <= 0 && !target.immortal && !player.moonLeech && target.canGhostHeal)
+            if (player.GetCooldown<NymphPerfumeEffect>() <= 0 && player.statLife + healamount <= player.statLifeMax2 && !target.immortal && !player.moonLeech && target.canGhostHeal)
             {
                 Projectile.NewProjectile(player.GetSource_EffectItem<NymphPerfumeEffect>(), target.Center, Vector2.Zero, ModContent.ProjectileType<NymphHeart>(), 0, 0, player.whoAmI, player.whoAmI, healamount);
                 player.SetCooldown<NymphPerfumeEffect>(600);

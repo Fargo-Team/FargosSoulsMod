@@ -29,15 +29,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (npc.velocity != npc.oldVelocity)
                 {
                     BounceCount++;
-                    if (!Main.dedServ) 
-                        SoundEngine.PlaySound(SoundID.GlommerBounce with {MaxInstances = 1}, npc.Center);
+                    if (!Main.dedServ)
+                        SoundEngine.PlaySound(SoundID.GlommerBounce with { MaxInstances = 1 }, npc.Center);
                 }
                 if (npc.velocity.X != npc.oldVelocity.X)
                     npc.velocity.X = -npc.oldVelocity.X;
                 if (npc.velocity.Y != npc.oldVelocity.Y)
                     npc.velocity.Y = -npc.oldVelocity.Y;
             }
-            if (npc.ai[0] == 4) 
+            if (npc.ai[0] == 4)
                 BounceCount = 0;
         }
 

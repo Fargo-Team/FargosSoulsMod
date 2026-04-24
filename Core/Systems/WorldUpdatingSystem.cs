@@ -1,11 +1,13 @@
-﻿using System;
-using System.Linq;
+﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -57,7 +59,7 @@ namespace FargowiltasSouls.Core.Systems
                                 if (Main.netMode == NetmodeID.Server)
                                     NetMessage.SendData(MessageID.WorldData);
                                 ScreenShakeSystem.StartShake(5f, shakeStrengthDissipationIncrement: 5f / 200);
-                                
+
                                 for (int x = -10; x < 10; x++)
                                 {
                                     for (int y = 0; y < 50; y++)
@@ -73,9 +75,9 @@ namespace FargowiltasSouls.Core.Systems
                                         }
                                     }
                                 }
-                                
+
                             }
-                    }
+                        }
                     }
                 }
             }
@@ -143,7 +145,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.bloodMoon)
                 {
                     if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || Main.LocalPlayer.statLifeMax < 200) //pre boss, disable some events
-                        && ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC abom) && !NPC.AnyNPCs(abom.Type))
+                        && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                     {
                         FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));
                         Main.bloodMoon = false;
@@ -298,7 +300,7 @@ namespace FargowiltasSouls.Core.Systems
         public void PostUpdateWorld_Eternity()
         {
             // ice golem, sand elemental and wyvern early spawn
-            if (!Main.hardMode &&  !LumUtils.AnyBosses())
+            if (!Main.hardMode && !LumUtils.AnyBosses())
             {
                 int baseCooldown = LumUtils.SecondsToFrames(40);
                 int postSpawnCooldown = LumUtils.MinutesToFrames(5);
@@ -329,7 +331,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, NPCID.SandElemental);
+                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, ModContent.NPCType<Tyrantlion>());
                         SandElementalTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);

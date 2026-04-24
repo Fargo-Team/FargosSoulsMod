@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     */
                 }
             }
-           
+
         }
     }
 
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
                     CustomTexturePath = $"Terraria/Images/UI/Bestiary/NPCs/NPC_{type[i]}"
                 };
-            }           
+            }
         }
         public override void OnClicked()
         {
@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
                     CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}"
                 };
-            }                           
+            }
         }
         public override void OnClicked()
         {

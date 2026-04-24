@@ -4,9 +4,13 @@ MutantStatueGift.MapEntry: Estátua do Mutante
 SquidwardDoorClosed.MapEntry: Porta do Lula Molusco
 SquidwardDoorOpen.MapEntry: Porta do Lula Molusco
 // LifeRevitalizerPlaced.MapEntry: Life Revitalizer
-// ChampionMusicBoxSheet.MapEntry: Music Box
-// MutantMusicBoxSheet.MapEntry: Music Box
 // CrackedSandstoneBricks.MapEntry: Cracked Sandstone Bricks
 // CursedUrn.MapEntry: Cursed Urn
 // CursedUrnTile.MapEntry: Cursed Urn
 // BigBounshroomTile.MapEntry: Big Bounshroom
+// PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+
+PlanksChestTile: {
+	// MapEntry0: Living Wood Planks Chest
+	// MapEntry1: Living Wood Planks Chest
+}

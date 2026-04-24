@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
             }
 
             int ownerID = (int)OwnerID;
-            
+
             if (!ownerID.IsWithinBounds(Main.maxNPCs) || !Main.npc[ownerID].Alive() || (Main.npc[ownerID].type != NPCID.CultistBoss && Main.npc[ownerID].type != NPCID.CultistBossClone))
             {
                 Projectile.Kill();

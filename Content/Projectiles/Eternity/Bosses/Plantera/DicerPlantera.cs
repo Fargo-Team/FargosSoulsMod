@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Projectile.netUpdate = true;
 
                     SoundEngine.PlaySound(SoundID.Item14, Projectile.Center); //spray
-                 
+
                     if (FargoSoulsUtil.HostCheck)
                     {
                         bool planteraAlive = NPC.plantBoss > -1 && NPC.plantBoss < Main.maxNPCs && Main.npc[NPC.plantBoss].active && Main.npc[NPC.plantBoss].type == NPCID.Plantera;
@@ -198,7 +198,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                             Projectile.rotation = Main.rand.Next(360);
                         }
 
-                        
+
                         if (Projectile.localAI[1]-- < -3)
                             Projectile.Kill();
                     }
@@ -216,7 +216,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             SoundEngine.PlaySound(SoundID.NPCDeath1, Projectile.Center);
         }
 
-        
+
 
         public override bool PreDraw(ref Color lightColor)
         {
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             color26 = Projectile.GetAlpha(color26);
 
             float scale = Projectile.scale;
-           
+
             if (lastFrame == Projectile.frame)
             {
                 if (!Main.gamePaused)
@@ -250,9 +250,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 }
                 if (scale <= 1)
                     scale = 1;
-            
+
             }
-            
+
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, spriteEffects, 0);
             return false;
         }

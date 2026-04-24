@@ -472,7 +472,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                         NPC.localAI[0] = 2;
                         NPC.netUpdate = true;
                     }
-                    
+
                     break;
 
                 case 2: //arena bomb

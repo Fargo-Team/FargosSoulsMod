@@ -66,14 +66,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<MagicalBulb>())
-            .AddIngredient(ModContent.ItemType<LihzahrdTreasureBox>())
-            .AddIngredient(ModContent.ItemType<CelestialRune>())
+            .AddIngredient<MagicalBulb>()
+            .AddIngredient<LihzahrdTreasureBox>()
+            .AddIngredient<CelestialRune>()
             .AddIngredient(ItemID.FragmentSolar, 1)
             .AddIngredient(ItemID.FragmentVortex, 1)
             .AddIngredient(ItemID.FragmentNebula, 1)
             .AddIngredient(ItemID.FragmentStardust, 1)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+            .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile(TileID.LunarCraftingStation)
 

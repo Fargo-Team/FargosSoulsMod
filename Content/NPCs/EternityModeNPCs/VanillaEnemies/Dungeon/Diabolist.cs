@@ -27,14 +27,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 {
                     opacity = MathHelper.Lerp(1, 0, (AttackTimer - 300) / 60f);
                 }
-                spriteBatch.Draw(glow.Value, npc.Center - Main.screenPosition,null, Color.Orange * (MathHelper.Lerp(0, 0.3f, AttackTimer / 300f)) * opacity, 0, glow.Size()/2, 8.3f, SpriteEffects.None, 1);
+                spriteBatch.Draw(glow.Value, npc.Center - Main.screenPosition, null, Color.Orange * (MathHelper.Lerp(0, 0.3f, AttackTimer / 300f)) * opacity, 0, glow.Size() / 2, 8.3f, SpriteEffects.None, 1);
                 spriteBatch.UseBlendState(BlendState.AlphaBlend);
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override void AI(NPC npc)
         {
-            
+
             int radius = 450;
             if (npc.ai[0] == 2)
             {

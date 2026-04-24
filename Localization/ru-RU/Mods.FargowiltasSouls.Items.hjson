@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -175,7 +175,7 @@ CrimsonEnchant: {
 }
 
 CrystalAssassinEnchant: {
-	DisplayName: Зачарование хрустального убийцы
+	DisplayName: Зачарование кристального убийцы
 	Tooltip:
 		'''
 		Позволяет делать рывок
@@ -1630,7 +1630,7 @@ CrystalSkull: {
 	Tooltip:
 		'''
 		Даёт иммунитет к «Ошеломлению» и «Паутине»
-		Увеличивает наносимый урон на 15% и получаемый урон на 20%
+		Увеличивает наносимый урон на 15% и получаемый урон на 15%
 		Враги с меньшей вероятностью нацеливаются на вас
 		Призывает хрустальный череп, который заряжется энергией, пока вы атакуете, и выпускает её при полном заряде
 		«Часть коллективного сознания»
@@ -3284,31 +3284,6 @@ LifeRevitalizer: {
 		'''
 }
 
-ChampionMusicBox: {
-	DisplayName: Музыкальная шкатулка (Чемпионы)
-	Tooltip: Проигрывает «Ordeal» от Sakuzyo
-}
-
-DeviMusicBox: {
-	DisplayName: Музыкальная шкатулка (Девиантт)
-	Tooltip: Проигрывает «Sparkly Strawberry Sunrise» от Yuri O
-}
-
-MutantMusicBox: {
-	DisplayName: Музыкальная шкатулка (Мутант)
-	Tooltip: Проигрывает «Steel Red» от Sakuzyo
-}
-
-RePrologueMusicBox: {
-	DisplayName: Музыкальная шкатулка (???)
-	Tooltip: Проигрывает «rePrologue» от Sakuzyo
-}
-
-StoriaMusicBox: {
-	DisplayName: Музыкальная шкатулка (???)
-	Tooltip: Проигрывает «Storia» от Xi vs Sakuzyo
-}
-
 LifelightRelic: {
 	DisplayName: Реликвия Жизнесвета
 	Tooltip: ""
@@ -3718,51 +3693,6 @@ TouhouStaff: {
 	Tooltip: Призывает до пяти ёкаев и фей, сражающихся за вас
 }
 
-BaronP1MusicBox: {
-	DisplayName: Музыкальная шкатулка (Бранный Барон — 1-я фаза)
-	Tooltip: Проигрывает «Will of the Waves» от zentaque & Azathoth
-}
-
-BaronP2MusicBox: {
-	DisplayName: Музыкальная шкатулка (Бранный Барон — 2-я фаза)
-	Tooltip: Проигрывает «Will of the Waves» от zentaque & Azathoth
-}
-
-TrojanMusicBox: {
-	DisplayName: Музыкальная шкатулка (Троянская белка)
-	Tooltip: Проигрывает «Nuts And Bolts» от ProduceVGM
-}
-
-AbominationnP1MusicBox: {
-	DisplayName: Музыкальная шкатулка (Отвратт — 1-я фаза)
-	Tooltip: Проигрывает «Laevateinn» от Yuri O
-}
-
-AbominationnP2MusicBox: {
-	DisplayName: Музыкальная шкатулка (Отвратт — 2-я фаза)
-	Tooltip: Проигрывает «Laevateinn» от Yuri O
-}
-
-CoffinMusicBox: {
-	DisplayName: Музыкальная шкатулка (Скверный Саркофаг)
-	Tooltip: Проигрывает «Shifting Sands» от zentaque & Azathoth
-}
-
-EridanusMusicBox: {
-	DisplayName: Музыкальная шкатулка (Эридан)
-	Tooltip: Проигрывает «Platinum Star» от Yuri O
-}
-
-LifelightMusicBox: {
-	DisplayName: Музыкальная шкатулка (Жизнесвет)
-	Tooltip: Проигрывает «Illustrious Illuminescence» от ProduceVGM
-}
-
-MainMenuMusicBox: {
-	DisplayName: Музыкальная шкатулка (Главное меню)
-	Tooltip: Проигрывает «Nein» от Sakuzyo
-}
-
 BaronMask: {
 	DisplayName: Маска Бранного Барона
 	Tooltip: ""
@@ -4146,9 +4076,9 @@ TungstenSkewer: {
 		'''
 }
 
-LivingWoodPlanksPlatform: {
-	DisplayName: Платформа из досок из живой древесины
-	Tooltip: ""
+PlanksPlatform: {
+	// DisplayName: Living Wood Planks Platform
+	// Tooltip: ""
 }
 
 Soulpiercer: {
@@ -4163,5 +4093,164 @@ Squirrelisa: {
 
 Terrorclaw: {
 	DisplayName: Страхоклешня
-	Tooltip: Режет врагов на средней дистанции
+	Tooltip:
+		'''
+		Режет врагов на средней дистанции
+		«Жуткая конечность побеждённого врага...»
+		'''
+}
+
+WiffleBat: {
+	DisplayName: Бита для виффлболла
+	Tooltip:
+		'''
+		Бита с тяжёлым отбрасыванием, которое можно перенести на других врагов
+		Запускайте врагов друг в друга, чтобы нанести больше урона
+		Нажмите <right>, чтобы кинуть в воздух мяч, который можно ударить битой
+		'The blood is gushing bright'
+		'''
+}
+
+DesertEagle: {
+	DisplayName: Пустынный орёл
+	Tooltip:
+		'''
+		Превращает мушкетные пули в специальные выстрелы, наносящие больше урона при попадании в центр
+		Перезаряжается каждые 8 выстрелов
+		Нажмите <right>, чтобы перезарядить вручную
+		'''
+}
+
+// CycleStyle: Press Up/Down to cycle through styles
+
+PlanksTable: {
+	// DisplayName: Living Wood Planks Table
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	// DisplayName: Living Wood Planks Bookcase
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	// DisplayName: Living Wood Planks Chair
+	// Tooltip: ""
+}
+
+PlanksDresser: {
+	// DisplayName: Living Wood Planks Dresser
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	// DisplayName: Living Wood Planks Piano
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	// DisplayName: Living Wood Planks Sink
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	// DisplayName: Living Wood Planks Sofa
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	// DisplayName: Living Wood Planks Workbench
+	// Tooltip: ""
+}
+
+PlanksLamp: {
+	// DisplayName: Living Wood Planks Lamp
+	// Tooltip: ""
+}
+
+PlanksLantern: {
+	// DisplayName: Living Wood Planks Lantern
+	// Tooltip: ""
+}
+
+PlanksBathtub: {
+	// DisplayName: Living Wood Planks Bathtub
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksCandelabra: {
+	// DisplayName: Living Wood Planks Candelabra
+	// Tooltip: ""
+}
+
+PlanksCandle: {
+	// DisplayName: Living Wood Planks Candle
+	// Tooltip: ""
+}
+
+PlanksChest: {
+	// DisplayName: Living Wood Planks Chest
+	// Tooltip: ""
+}
+
+PlanksClock: {
+	// DisplayName: Living Wood Planks Clock
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksDoor: {
+	// DisplayName: Living Wood Planks Door
+	// Tooltip: ""
+}
+
+PlanksToilet: {
+	// DisplayName: Living Wood Planks Toilet
+	// Tooltip: ""
+}
+
+PlanksBed: {
+	// DisplayName: Living Wood Planks Bed
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChandelier: {
+	// DisplayName: Living Wood Planks Ceiling Fan
+	// Tooltip: ""
+}
+
+InteractReset: {
+	// DisplayName: Interact Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all quest interations
+		''' */
+}
+
+SubmitReset: {
+	// DisplayName: Submit Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all claimed quests
+		''' */
+}
+
+BlockWorldSave: {
+	// DisplayName: Block World Save
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggle quests ability to save
+		Set to false and then rebuild to reset all quest progress
+		''' */
+}
+
+DeviQuestToggle: {
+	// DisplayName: Devi Quest Toggle
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggles the Deviantt Quest Board UI
+		''' */
 }

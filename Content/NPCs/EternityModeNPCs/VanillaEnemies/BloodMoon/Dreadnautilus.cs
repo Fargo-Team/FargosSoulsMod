@@ -1,13 +1,13 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     {
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 1350);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 1500);
-                        SoundEngine.PlaySound(SoundID.Zombie93 with {Pitch = 0.5f}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Zombie93 with { Pitch = 0.5f }, npc.Center);
                     }
                     if (npc.ai[2] >= 110)
                     {
@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     npc.velocity *= npc.Center.Distance(target.Center) < 16 * 6 ? 0.7f : 0.95f;
                     if (npc.ai[1] == 1 && !Main.dedServ)
                     {
-                        SoundEngine.PlaySound(SoundID.Zombie94 with {Pitch = 0.5f}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Zombie94 with { Pitch = 0.5f }, npc.Center);
                         SoundEngine.PlaySound(SoundID.Item170, npc.Center);
                     }
                     if (npc.ai[1] < 160) //accelerating
@@ -252,7 +252,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             float speed = MathHelper.Lerp(0, 2.5f, distance) * (coag ? 1.3f : 1);
                             npc.velocity += speed * npc.SafeDirectionTo(Main.player[npc.target].Center);
                         }
-                        if (npc.Center.Distance(target.Center) < 16*16 && npc.ai[1] >= 60)
+                        if (npc.Center.Distance(target.Center) < 16 * 16 && npc.ai[1] >= 60)
                             npc.ai[1] = 160;
                     }
                     if (npc.ai[1] >= 160) //preparing to fire
@@ -315,7 +315,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         //spawn portals in even spread, rather than at random spots and failing in tiles
                         if (npc.ai[1] <= 30f && npc.ai[1] % 10 == 0 && NPC.CountNPCS(NPCID.BloodSquid) < 3)
                         {
-                            Vector2 pos = npc.Center - 200 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 3 * npc.ai[1]/10f);
+                            Vector2 pos = npc.Center - 200 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 3 * npc.ai[1] / 10f);
                             int p = Projectile.NewProjectile(npc.GetSource_FromThis(), pos, Vector2.Zero, ProjectileID.BloodNautilusTears, 0, 0f, Main.myPlayer);
                             if (p.IsWithinBounds(Main.maxProjectiles))
                                 Main.projectile[p].extraUpdates = 1;

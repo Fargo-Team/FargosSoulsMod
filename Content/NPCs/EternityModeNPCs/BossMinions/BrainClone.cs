@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     NPC.velocity += NPC.DirectionTo(player.Center) * 0.28f;
                     NPC.ai[1] = 1; // lock to "dashing state" for rest of duration
                 }
-                   
+
             }
             else
             {

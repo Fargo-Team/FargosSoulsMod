@@ -1,21 +1,21 @@
-using System.IO;
-using Terraria.ModLoader.IO;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops;
+using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.localAI[2]++; //cry about it
 
             const int TeleportThreshold = 800;
-            
+
             if (npc.ai[0] != 0)
             {
                 npc.alpha -= 10;
@@ -339,8 +339,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             npc.ai[1] += 0.5f;
                             npc.frameCounter += 0.5;
-                            
-                            
+
+
                         }
                     }
                     break;
@@ -389,7 +389,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Main.dust[d].noGravity = false;
                         }
                     }
-                        
+
 
                     break;
 
@@ -590,7 +590,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     npc.frameCounter = 8;
                 }
-                    
+
             }
         }
         public static void SpawnFreezeHands(Entity source, Player targetPlayer)

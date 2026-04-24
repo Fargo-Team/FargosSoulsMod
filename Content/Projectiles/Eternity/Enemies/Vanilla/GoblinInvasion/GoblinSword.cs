@@ -38,23 +38,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            
+
             if (Projectile.ai[0] == 1)
             {
-                float brightness = (lightColor.R + lightColor.G + lightColor.B) / 3 /255f;
-                Color color = (Color.IndianRed * brightness) with { A = 255 }; 
+                float brightness = (lightColor.R + lightColor.G + lightColor.B) / 3 / 255f;
+                Color color = (Color.IndianRed * brightness) with { A = 255 };
                 for (int i = 0; i < 5; i++)
                 {
-                    Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size/2 - Main.screenPosition, null, Projectile.GetAlpha(color * (1 - i/5f)), Projectile.oldRot[i], t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+                    Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, Projectile.GetAlpha(color * (1 - i / 5f)), Projectile.oldRot[i], t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
                 }
             }
-            
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size()/2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+
+            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
             return false;
         }
         public override void OnSpawn(IEntitySource source)
         {
-            
+
             base.OnSpawn(source);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Projectile.ai[0] = 0;
                 Projectile.ai[1] = 1;
             }
-            return false ;
+            return false;
         }
         public override bool CanHitPlayer(Player target)
         {

@@ -36,13 +36,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 Projectile.velocity.Y = -oldVelocity.Y * 0.8f;
             if (oldVelocity.X != Projectile.velocity.X)
                 Projectile.velocity.X = -oldVelocity.X;
-            
+
             return false;
         }
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            if (Main.myPlayer == Projectile.owner) {
+            if (Main.myPlayer == Projectile.owner)
+            {
                 for (int i = 0; i < 5; i++)
                 {
                     Projectile p = Projectile.NewProjectileDirect(Projectile.GetSource_Death(), Projectile.Center, new Vector2(Main.rand.NextFloat(2, 5), 0).RotatedByRandom(MathHelper.TwoPi), ModContent.ProjectileType<CactusNeedle>(), Projectile.damage / 2, Projectile.knockBack / 3, Projectile.owner);
@@ -53,11 +54,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            
+
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {
-                Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, lightColor with { A = 150 } * MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), Projectile.oldRot[i], t.Size() / 2, MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), SpriteEffects.None);  
+                Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, lightColor with { A = 150 } * MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), Projectile.oldRot[i], t.Size() / 2, MathHelper.Lerp(1f, 0.5f, (float)i / Projectile.oldPos.Length), SpriteEffects.None);
             }
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
@@ -69,8 +70,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         }
         public override void AI()
         {
-            Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.X*2);
-            if (Projectile.velocity.Y < 20 && Projectile.timeLeft <80 )
+            Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.X * 2);
+            if (Projectile.velocity.Y < 20 && Projectile.timeLeft < 80)
             {
                 Projectile.velocity.Y += 0.3f;
             }

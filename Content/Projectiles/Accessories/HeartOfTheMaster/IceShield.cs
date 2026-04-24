@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using Fargowiltas.Common.Configs;
+﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
@@ -9,6 +6,9 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Main.dust[d].velocity = (Main.dust[d].position - player.Center).SafeNormalize(Vector2.UnitX) * Main.rand.NextFloat(7, 9);
                         Main.dust[d].noGravity = true;
                     }
-                        
+
                 }
                 float shatterEnd = 6;
                 if (ShatterTimer >= ShatterTime)

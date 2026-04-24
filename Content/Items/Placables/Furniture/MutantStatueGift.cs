@@ -5,7 +5,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class MutantStatueGift : MutantStatue
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.MutantStatueGift.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
 
         public override void SetDefaults()
         {
@@ -17,8 +17,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<MutantStatue>())
-                .AddIngredient(ModContent.ItemType<Masochist>())
+                .AddIngredient<MutantStatue>()
+                .AddIngredient<Masochist>()
                 .Register();
         }
     }

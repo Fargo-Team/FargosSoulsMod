@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI) => behindProjectiles.Add(index);
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(Projectile.ai[2] == 0 ? SoundID.Item147 : SoundID.NPCDeath1 with {Pitch = 0.5f, Volume = 0.6f}, Projectile.Center);
+            SoundEngine.PlaySound(Projectile.ai[2] == 0 ? SoundID.Item147 : SoundID.NPCDeath1 with { Pitch = 0.5f, Volume = 0.6f }, Projectile.Center);
             for (int i = 0; i < 12; i++)
             {
                 int type = Projectile.ai[2] == 0 ? DustID.BrownMoss : DustID.GoldCritter_LessOutline;

@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void SetDefaults()
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             player.manaCost -= 0.25f;
             player.ammoCost75 = true;
 
-            
+
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -87,11 +87,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NekomiHood>())
-            .AddIngredient(ModContent.ItemType<GaiaHelmet>())
-            .AddIngredient(ModContent.ItemType<StyxCrown>())
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 8)
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddIngredient<NekomiHood>()
+            .AddIngredient<GaiaHelmet>()
+            .AddIngredient<StyxCrown>()
+            .AddIngredient<EternalEnergy>(8)
+            .AddTile<CrucibleCosmosSheet>()
             .Register();
         }
     }

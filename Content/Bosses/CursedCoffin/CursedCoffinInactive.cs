@@ -17,15 +17,15 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         public override void SetStaticDefaults()
-		{
-			Main.npcFrameCount[NPC.type] = 1;
+        {
+            Main.npcFrameCount[NPC.type] = 1;
 
-			NPCID.Sets.MPAllowedEnemies[Type] = true;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
 
             this.ExcludeFromBestiary();
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
-		}
-		public const int BaseHP = 3333;
+        }
+        public const int BaseHP = 3333;
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.lavaImmune = true;
             NPC.noGravity = false;
             NPC.noTileCollide = false;
-            NPC.HitSound = SoundID.NPCHit4; 
+            NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath6;
             NPC.dontTakeDamage = true;
             NPC.immortal = true;
@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             //Music = MusicID.OtherworldlyBoss1;
             //SceneEffectPriority = SceneEffectPriority.BossLow;
             NPC.value = 0;
-			//NPC.value = Item.buyPrice(0, 2);
+            //NPC.value = Item.buyPrice(0, 2);
 
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
@@ -81,13 +81,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-		{
-			if (NPC.IsABestiaryIconDummy)
-				return true;
-			Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-			Vector2 drawPos = NPC.Center - screenPos;
-			SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-			Vector2 origin = new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
+        {
+            if (NPC.IsABestiaryIconDummy)
+                return true;
+            Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
+            Vector2 drawPos = NPC.Center - screenPos;
+            SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            Vector2 origin = new Vector2(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
 
             if (WorldSavingSystem.VagrantSoulCount >= 2)
             {
@@ -105,6 +105,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
 
             return false;
-		}
-	}
+        }
+    }
 }

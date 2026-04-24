@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Dusts
                     orbit = headpos;
                     dust.scale -= 0.02f * Speed;
                 }
-                dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, orbit, dust.velocity, 0.3f*Speed, 0.3f*Speed);
+                dust.velocity = FargoSoulsUtil.SmartAccel(dust.position, orbit, dust.velocity, 0.3f * Speed, 0.3f * Speed);
                 dust.position += dust.velocity + p.position - p.oldPosition;
             }
 

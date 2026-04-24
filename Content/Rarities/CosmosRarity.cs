@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Rarities
             time *= MathHelper.TwoPi;
             float sin = (float)Math.Sin(time) + 1;
             sin /= 2;
-            
+
             Color electricblue = new(125, 249, 255);
 
             InsideColor = Color.Black;

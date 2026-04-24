@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
 
             }
-            
+
 
             base.AI();
         }

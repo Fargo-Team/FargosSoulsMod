@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -1876,9 +1877,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     }
                     break;
 
-                        default:
+                default:
                     break;
-                }
+            }
 
             if (Main.projectile.Any(p => p.TypeAlive<GlowRing>() && p.ai[0] == NPC.whoAmI && (p.ai[1] == -23 || p.ai[1] == -20)))
             {
@@ -1945,7 +1946,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<CosmoForce>()));
 
             npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<Eridanium>(), 1, 5, 10));
-            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.Find<ModItem>("Fargowiltas", "CrucibleCosmos").Type));
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<CrucibleCosmos>()));
 
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<CosmosBag>()));
 
@@ -2081,7 +2082,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 float strength = LumUtils.InverseLerp(end, start, timer);
                 float easeoutTime = end - start;
-                    
+
                 EridanusSky.ScrollVector += strength * NPC.velocity * 0.035f / 30;
             }
         }

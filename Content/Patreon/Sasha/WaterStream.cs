@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
             AIType = ProjectileID.WaterStream;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = 1;
-            
+
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 60;
         }

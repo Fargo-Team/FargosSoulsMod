@@ -69,10 +69,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<TheBigSting>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<TheBigSting>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

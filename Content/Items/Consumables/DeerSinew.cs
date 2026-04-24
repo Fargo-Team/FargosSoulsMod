@@ -48,10 +48,10 @@ namespace FargowiltasSouls.Content.Items.Consumables
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<DeerSinew>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
-            
+
         }
         public static void AddDash(Player player)
         {

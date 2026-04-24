@@ -1,7 +1,7 @@
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

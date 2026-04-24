@@ -1,13 +1,11 @@
-﻿using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles;
-using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -34,11 +32,11 @@ namespace FargowiltasSouls.Content.Tiles
             Main.tileNoAttach[Type] = true;
             TileID.Sets.NegatesFallDamage[Type] = true;
             TileID.Sets.MushroomBiome[Type] = 1;
-            
+
             DustType = ModContent.DustType<BounshroomDust>();
             RegisterItemDrop(ModContent.ItemType<BigBounshroom>());
             LocalizedText name = CreateMapEntryName();
-            AddMapEntry(new Color (102, 52, 209), name);
+            AddMapEntry(new Color(102, 52, 209), name);
 
             //shared placement
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
@@ -52,8 +50,8 @@ namespace FargowiltasSouls.Content.Tiles
             TileObjectData.newTile.AnchorBottom = AnchorData.Empty;
 
             // style
-            TileObjectData.newTile.StyleMultiplier = 1; 
-            TileObjectData.newTile.RandomStyleRange = 3; 
+            TileObjectData.newTile.StyleMultiplier = 1;
+            TileObjectData.newTile.RandomStyleRange = 3;
             TileObjectData.newTile.StyleWrapLimit = 3;
             TileObjectData.newTile.StyleLineSkip = 4;
 
@@ -97,7 +95,7 @@ namespace FargowiltasSouls.Content.Tiles
             turningOnAnimationType = Animation.RegisterTemporaryAnimation(frameRate: 8, frames: [1, 2, 3, 0]);
         }
 
-        private static int TileModuloY (int inputx = 0, int inputy = 0)
+        private static int TileModuloY(int inputx = 0, int inputy = 0)
         {
             int i = inputx;
             int j = inputy;
@@ -129,7 +127,7 @@ namespace FargowiltasSouls.Content.Tiles
                 || !WorldGen.SolidTileAllowLeftSlope(TileModuloX(i, j) - 1, j) && DividedY == 8
                 || !WorldGen.SolidTileAllowRightSlope(TileModuloX(i, j) + 3, j) && DividedY == 12)
             {
-                WorldGen.KillTile(i,j);
+                WorldGen.KillTile(i, j);
             }
 
             return true;
@@ -137,14 +135,14 @@ namespace FargowiltasSouls.Content.Tiles
         public override bool CanPlace(int i, int j)
         {
             Tile tile = Main.tile[i, j];
-            if (WorldGen.SolidTileAllowLeftSlope(i - 1, j) 
+            if (WorldGen.SolidTileAllowLeftSlope(i - 1, j)
                 || WorldGen.SolidTileAllowRightSlope(i + 1, j)
                 || WorldGen.SolidTileAllowTopSlope(i, j - 1)
                 || WorldGen.SolidTileAllowBottomSlope(i, j + 1))
             {
                 return true;
             }
-          
+
             if (WorldGen.IsBelowANonHammeredPlatform(i, j)
                 || WorldGen.IsBelowANonHammeredPlatform(i, j + 2))
             {
@@ -169,10 +167,10 @@ namespace FargowiltasSouls.Content.Tiles
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             Tile tile = Main.tile[i, j];
-  
-                r = 0.467f * 0.75f;
-                g = 0.255f * 0.75f;
-                b = 0.784f * 0.75f;
+
+            r = 0.467f * 0.75f;
+            g = 0.255f * 0.75f;
+            b = 0.784f * 0.75f;
         }
         public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
         {
@@ -190,7 +188,7 @@ namespace FargowiltasSouls.Content.Tiles
             }
             var offsetY = 0;
             int frameYOffset = (Main.tileFrame[Type]) * AnimationFrameHeight;
-            if (Animation.GetTemporaryFrame(TileModuloX(i,j), TileModuloY(i,j), out int frameData))
+            if (Animation.GetTemporaryFrame(TileModuloX(i, j), TileModuloY(i, j), out int frameData))
             {
                 frameYOffset = frameData * AnimationFrameHeight;
             }
@@ -198,7 +196,7 @@ namespace FargowiltasSouls.Content.Tiles
             switch (DividedY)
             {
                 case 0: //bottom
-                    if (WorldGen.SolidTile(TileModuloX(i,j), TileModuloY(i, j) + 3))
+                    if (WorldGen.SolidTile(TileModuloX(i, j), TileModuloY(i, j) + 3))
                     {
                         offsetY += 2;
                     }
@@ -303,10 +301,14 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (GetCD(entity) > 0)
+            if (GetCD(entity) > 0 || (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
                 return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
 
             Tile tile = Main.tile[i, j];
+            if (tile.IsActuated)
+            {
+                return false;
+            }
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
@@ -343,7 +345,7 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    SetCD(entity, 20);
+                    SetCD(entity, 10);
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -371,7 +373,7 @@ namespace FargowiltasSouls.Content.Tiles
                                 mult = 1.2f;
                             player.RefreshExtraJumps();
                         }
-                            
+
                     }
                     if (entity is Projectile p)
                         p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.Y = -mult;
@@ -379,7 +381,7 @@ namespace FargowiltasSouls.Content.Tiles
                         entity.velocity.Y *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
-                    SetCD(entity, 20);
+                    SetCD(entity, 10);
 
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {

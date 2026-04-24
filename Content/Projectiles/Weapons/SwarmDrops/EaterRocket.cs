@@ -47,10 +47,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Opacity = 1f;
                 return;
             }
-                
+
             //dust!
             Projectile.ai[1]++;
-            int width = 3;   
+            int width = 3;
             Vector2 dustCenter = Projectile.Center - Vector2.UnitX * width;
             Vector2 dustSpinny = Projectile.velocity;
             dustSpinny.Normalize();
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             if (!sweetspot)
                 SoundEngine.PlaySound(SoundID.DD2_LightningBugZap with { Volume = 0.5f }, Projectile.Center);
-            else SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { MaxInstances = 2}, Projectile.Center);
+            else SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { MaxInstances = 2 }, Projectile.Center);
 
             for (int j = 0; j < (sweetspot ? 4 : 2); j++)
             {

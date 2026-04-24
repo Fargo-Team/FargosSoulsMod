@@ -49,7 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 (Projectile.Center.X > target.Center.X ? -1 : 1) == (Projectile.velocity.X > 0 ? 1 : -1))
             {
                 targetPos = target.Center;
-            }else if (Projectile.velocity.Y < 10)
+            }
+            else if (Projectile.velocity.Y < 10)
             {
                 targetPos = Projectile.Center + new Vector2(0, 20);
             }

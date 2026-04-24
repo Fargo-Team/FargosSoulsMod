@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
 
 
             //if (Main.rand.NextBool(4) && npc.FargoSouls().CanHordeSplit && WorldSavingSystem.DownedAnyBoss)
-                //EModeGlobalNPC.Horde(npc, Main.rand.Next(1, 5));
+            //EModeGlobalNPC.Horde(npc, Main.rand.Next(1, 5));
 
         }
         public override bool SafePreAI(NPC npc)

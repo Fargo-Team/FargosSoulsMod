@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             AddEffects(player, Item);
         }
-        public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<AncientHallowEnchant>()? 350 : 200;
+        public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<AncientHallowEnchant>() ? 350 : 200;
         public static void AddEffects(Player player, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();

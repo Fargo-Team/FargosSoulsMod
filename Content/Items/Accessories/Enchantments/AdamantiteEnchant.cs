@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             var modProj = projectile.FargoSouls();
             var modPlayer = player.FargoSouls();
-            return 
+            return
                 projectile.owner == Main.myPlayer && FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                 && modProj.CanSplit && Array.IndexOf(FargoSoulsGlobalProjectile.NoSplit, projectile.type) <= -1
                 && projectile.aiStyle != ProjAIStyleID.Spear
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.AdamantiteItem = player.HeldItem;
             }
 
-            int adaCap = (int)SpreadCap; 
+            int adaCap = (int)SpreadCap;
 
             const float incSeconds = 10;
             const float decSeconds = 1.5f;

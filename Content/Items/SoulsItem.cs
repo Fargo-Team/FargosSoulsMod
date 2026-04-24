@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items
         /// <summary>
         /// The amount of frames in the item's animation. <br />
         /// </summary>
-        public int FrameCount => Main.itemAnimations[Type] != null? Main.itemAnimations[Type].FrameCount : 1;
+        public int FrameCount => Main.itemAnimations[Type] != null ? Main.itemAnimations[Type].FrameCount : 1;
 
         /// <summary>
         /// Whether this item currently has togglable effects that are disabled. Used for tooltip. <br />
@@ -69,12 +69,12 @@ namespace FargowiltasSouls.Content.Items
         /// Allows you to draw things in front of this item. This method is called even if PreDrawInWorld returns false. <br />
         /// Runs directly after the code for PostDrawInWorld in SoulsItem.
         /// </summary>
-        public virtual void SafePostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI) 
-        { 
+        public virtual void SafePostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
+        {
         }
 
         public sealed override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-        {   
+        {
             if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
             {
                 Texture2D texture = asset.Value;

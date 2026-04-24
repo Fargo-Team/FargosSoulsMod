@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     Projectile.Kill();
                 return;
             }
-            
+
             Lighting.AddLight(Projectile.Center, TorchID.Orange);
             if (Projectile.localAI[0] == 0)
             {

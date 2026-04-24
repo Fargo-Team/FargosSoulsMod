@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = recolor? Color.Blue : Color.IndianRed;
+                Color glowColor = recolor ? Color.Blue : Color.IndianRed;
 
                 Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + afterimageOffset, rectangle, Projectile.GetAlpha(glowColor), Projectile.rotation, rectangle.Size() / 2, Projectile.scale, SpriteEffects.None);
             }

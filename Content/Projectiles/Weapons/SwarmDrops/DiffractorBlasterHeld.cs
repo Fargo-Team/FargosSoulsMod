@@ -22,8 +22,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnSpawn(IEntitySource source)
         {
             Player player = Main.player[Projectile.owner];
-            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f}, Projectile.Center);
-            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true}, player.Center, delegate (ActiveSound s)
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorStart with { Volume = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true }, player.Center, delegate (ActiveSound s)
             {
                 s.Volume = Main.gamePaused ? 0 : 0.6f;
                 s.Position = player.Center;
@@ -157,9 +157,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 if (timer % 6 == 0)
                 {
-                    if (player.inventory[player.selectedItem].UseSound != null)
-                        SoundEngine.PlaySound(player.inventory[player.selectedItem].UseSound.Value, Projectile.Center);
-                    bool checkmana = player.CheckMana(player.inventory[player.selectedItem].mana, true, false);
+                    if (player.HeldItem.UseSound != null)
+                        SoundEngine.PlaySound(player.HeldItem.UseSound.Value, Projectile.Center);
+                    bool checkmana = player.CheckMana(player.HeldItem, -1, true, false);
                     if (!checkmana)
                     {
                         Projectile.Kill();

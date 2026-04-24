@@ -22,8 +22,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6;
 
-            Item.value = Item.sellPrice(0, 10); 
-            Item.rare = ModContent.RarityType<CosmosRarity>(); 
+            Item.value = Item.sellPrice(0, 10);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
 
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;

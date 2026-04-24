@@ -40,6 +40,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool DukeFishron;
         public bool GelatinMinion;
         public bool OmniscienceMinion;
+        public bool JungleKeyMinion;
         #endregion
 
         #region mount
@@ -220,6 +221,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         // supreme deathbringer fairy
         public Item SlimyShieldItem;
+        public bool OnGround;
         public bool Falling;
         public bool BerserkedFromAgitation = false;
         public Item QueenStingerItem;
@@ -268,7 +270,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item ChaliceofTheMoonItem;
         public bool TrueEyes;
         public bool HeartofTheMaster;
-        public bool MiniSaucer;        
+        public bool MiniSaucer;
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
 

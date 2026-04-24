@@ -10,8 +10,8 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
 {
     public abstract class TouhouMinionBase : ModProjectile
     {
-        public abstract int frameCount { get;}
-        public abstract int attackSpeed { get;}
+        public abstract int frameCount { get; }
+        public abstract int attackSpeed { get; }
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;

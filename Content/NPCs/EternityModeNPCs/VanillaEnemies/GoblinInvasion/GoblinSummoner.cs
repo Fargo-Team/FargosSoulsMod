@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             AttackTimer = binaryReader.Read7BitEncodedInt();
-            CloseAttack = (AttackState) binaryReader.Read7BitEncodedInt();
+            CloseAttack = (AttackState)binaryReader.Read7BitEncodedInt();
             MidAttack = (AttackState)binaryReader.Read7BitEncodedInt();
             MidAttack2 = (AttackState)binaryReader.Read7BitEncodedInt();
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 AttackState attack = (AttackState)npc.ai[0];
                 switch (attack)
                 {
-                    
+
                     case AttackState.Walking:
                         Walking(npc);
                         break;
@@ -110,14 +110,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         Shotgunning(npc);
                         break;
                 }
-                
+
             }
             return false;
         }
         public override bool? CanFallThroughPlatforms(NPC npc)
         {
             AttackState attack = (AttackState)npc.ai[0];
-            if ( attack == AttackState.Portals)
+            if (attack == AttackState.Portals)
             {
                 return false;
             }
@@ -154,11 +154,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public void FlyingWithProj(NPC npc)
         {
             Flying(npc);
-            if ((npc.ai[3] == -2 || (npc.ai[3] == -1 && AttackTimer > 20) || (npc.ai[3] == -3 && AttackTimer < 60)) && AttackTimer%10 == 0)
+            if ((npc.ai[3] == -2 || (npc.ai[3] == -1 && AttackTimer > 20) || (npc.ai[3] == -3 && AttackTimer < 60)) && AttackTimer % 10 == 0)
             {
                 SoundEngine.PlaySound(SoundID.Item20, npc.Center);
                 if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(-3, 3), -7), ModContent.ProjectileType<ChaosBallWarlock>(), FargoSoulsUtil.ScaledProjectileDamage(60), 1, -1, (int)ChaosBallWarlock.AIType.Fall, npc.whoAmI, npc.target);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, new Vector2(Main.rand.NextFloat(-3, 3), -7), ModContent.ProjectileType<ChaosBallWarlock>(), FargoSoulsUtil.ScaledProjectileDamage(60), 1, -1, (int)ChaosBallWarlock.AIType.Fall, npc.whoAmI, npc.target);
             }
         }
         public void Shotgunning(NPC npc)
@@ -215,7 +215,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     for (int i = 0; i < 30; i++)
                     {
 
-                        Dust.NewDustDirect(npc.Center - new Vector2(0, 40), 1, 1, DustID.Shadowflame, Main.rand.NextFloat(-5,5), Main.rand.NextFloat(-5, 5));
+                        Dust.NewDustDirect(npc.Center - new Vector2(0, 40), 1, 1, DustID.Shadowflame, Main.rand.NextFloat(-5, 5), Main.rand.NextFloat(-5, 5));
                     }
                     int count = 5;
                     if (FargoSoulsUtil.HostCheck)
@@ -262,7 +262,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             }
             if (AttackTimer == 10 && npc.ai[3] == -2)
             {
-                
+
                 npc.velocity = new Vector2(3 * (npc.Center.X > target.Center.X ? -1 : 1), 20);
                 SoundEngine.PlaySound(SoundID.Item103, npc.Center);
                 npc.netUpdate = true;
@@ -313,13 +313,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             AttackTimer++;
             FargoSoulsUtil.FighterAI(npc, 0.1f, 8, 0.001f);
             npc.ai[3] = 1;
-            
-            if (AttackTimer  == 40)
+
+            if (AttackTimer == 40)
             {
                 SoundEngine.PlaySound(SoundID.Item20, npc.Center);
                 Vector2 pos = npc.Center - new Vector2(0, 60);
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center) * pos.Distance(target.Center)/18, ModContent.ProjectileType<TentaclePortal>(), FargoSoulsUtil.ScaledProjectileDamage(100), 1, -1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center) * pos.Distance(target.Center) / 18, ModContent.ProjectileType<TentaclePortal>(), FargoSoulsUtil.ScaledProjectileDamage(100), 1, -1);
             }
             if (AttackTimer == 60)
             {
@@ -389,14 +389,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 AttackTimer = 0;
                 npc.ai[0] = (int)AttackState.Walking;
             }
-                npc.rotation = Utils.AngleLerp(0, MathHelper.ToRadians(25) * -npc.spriteDirection * -dir, -MathF.Pow(2 * x - 1, 2) + 1);
+            npc.rotation = Utils.AngleLerp(0, MathHelper.ToRadians(25) * -npc.spriteDirection * -dir, -MathF.Pow(2 * x - 1, 2) + 1);
             void Spawn()
             {
                 npc.velocity.X *= 0.9f;
-                if ((AttackTimer+dir) % 2 == 0 && FargoSoulsUtil.HostCheck)
+                if ((AttackTimer + dir) % 2 == 0 && FargoSoulsUtil.HostCheck)
                 {
                     bool startUp = dir == npc.direction;
-                    Vector2 pos = npc.Center + new Vector2(160 * npc.direction + Main.rand.NextFloat(-20,20), 0).RotatedBy(MathHelper.ToRadians(MathHelper.Lerp(-30, 30, startUp ? x : 1 - x)));
+                    Vector2 pos = npc.Center + new Vector2(160 * npc.direction + Main.rand.NextFloat(-20, 20), 0).RotatedBy(MathHelper.ToRadians(MathHelper.Lerp(-30, 30, startUp ? x : 1 - x)));
                     NPC.NewNPCDirect(npc.GetSource_FromAI(), pos, NPCID.ShadowFlameApparition, ai1: pos.AngleFrom(npc.Center));
                 }
             }
@@ -407,12 +407,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             npc.velocity.X *= 0.9f;
             npc.ai[3] = 1;
             AttackTimer++;
-            if (AttackTimer > 60 && AttackTimer  % 5 == 0)
+            if (AttackTimer > 60 && AttackTimer % 5 == 0)
             {
                 SoundEngine.PlaySound(SoundID.Item8 with { MaxInstances = 5 }, npc.Center);
                 Vector2 pos = npc.Center - new Vector2(0, 20);
                 if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-25, 25))) * 10, ModContent.ProjectileType<ChaosBallWarlock>(), FargoSoulsUtil.ScaledProjectileDamage(60), 1, -1, (int)ChaosBallWarlock.AIType.Normal, npc.whoAmI, target.whoAmI);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos, pos.DirectionTo(target.Center).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-25, 25))) * 10, ModContent.ProjectileType<ChaosBallWarlock>(), FargoSoulsUtil.ScaledProjectileDamage(60), 1, -1, (int)ChaosBallWarlock.AIType.Normal, npc.whoAmI, target.whoAmI);
             }
             if (AttackTimer >= 120)
             {
@@ -431,7 +431,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 AttackTimer = 0;
                 if (npc.HasValidTarget && FargoSoulsUtil.HostCheck)
                     ChooseNext(npc);
-                
+
             }
         }
         public void Flying(NPC npc, int height = 200)
@@ -465,7 +465,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (npc.ai[2] == 1 && npc.velocity.X < maxVertSpeed)
                 {
                     npc.velocity.X += 0.3f;
-                }else if (npc.ai[2] == -1 && npc.velocity.X > -maxVertSpeed)
+                }
+                else if (npc.ai[2] == -1 && npc.velocity.X > -maxVertSpeed)
                 {
                     npc.velocity.X -= 0.3f;
                 }

@@ -1,5 +1,6 @@
-using FargowiltasSouls.Assets.Textures;
+using Fargowiltas.Content.Items.Misc;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -13,6 +14,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -21,7 +23,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Color = Microsoft.Xna.Framework.Color;
-using System.Linq;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -326,30 +327,27 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
-                            ScreenShakeSystem.StartShake(20, shakeStrengthDissipationIncrement: 20f  / 180);
+                            ScreenShakeSystem.StartShake(20, shakeStrengthDissipationIncrement: 20f / 180);
                     }
                 }
             }
 
             float maxSpeed = WorldSavingSystem.MasochistModeReal ? 4f : 3.5f; //don't let wof move faster than this normally
-            if (!Main.getGoodWorld)
+            if (npc.HasPlayerTarget && (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000))
             {
-                if (npc.HasPlayerTarget && (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000))
-                {
-                    npc.TargetClosest(true);
-                    //if (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000)
-                    //{
-                    //    npc.position.X += 60 * Math.Sign(npc.velocity.X); //move faster to despawn
-                    //}
-                    //else if (Math.Abs(npc.velocity.X) > maxSpeed)
-                    //{
-                    //    npc.position.X -= (Math.Abs(npc.velocity.X) - maxSpeed) * Math.Sign(npc.velocity.X);
-                    //}
-                }
-                else if (Math.Abs(npc.velocity.X) > maxSpeed)
-                {
-                    npc.position.X -= (Math.Abs(npc.velocity.X) - maxSpeed) * Math.Sign(npc.velocity.X);
-                }
+                npc.TargetClosest(true);
+                //if (Main.player[npc.target].dead || Vector2.Distance(npc.Center, Main.player[npc.target].Center) > 3000)
+                //{
+                //    npc.position.X += 60 * Math.Sign(npc.velocity.X); //move faster to despawn
+                //}
+                //else if (Math.Abs(npc.velocity.X) > maxSpeed)
+                //{
+                //    npc.position.X -= (Math.Abs(npc.velocity.X) - maxSpeed) * Math.Sign(npc.velocity.X);
+                //}
+            }
+            else if (Math.Abs(npc.velocity.X) > maxSpeed)
+            {
+                npc.position.X -= (Math.Abs(npc.velocity.X) - maxSpeed) * Math.Sign(npc.velocity.X);
             }
 
             if (Main.LocalPlayer.active & !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost && Main.LocalPlayer.ZoneUnderworldHeight)
@@ -386,8 +384,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             EModeUtils.DropSummon(npc, "FleshyDoll", Main.hardMode, ref DroppedSummon);
-            
-            
+
+
 
             return result;
         }
@@ -401,7 +399,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 WorldSavingSystem.WOFDroppedDeviGift2 = true;
 
                 npc.DropItemInstanced(npc.position, npc.Size, ItemID.GreaterHealingPotion, 15);
-                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.Find<ModItem>("Fargowiltas", "PylonCleaner").Type);
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<PylonCleaner>());
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ItemID.HallowedSeeds, 30);
             }
         }
@@ -568,7 +566,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (TelegraphTimer < npc.localAI[1])
                     TelegraphTimer = (int)npc.localAI[1];
 
-                
+
                 const float TelegraphFraction = 0.2f; // time fraction that actual telegraph lasts for
 
                 float totalProgress = (float)Math.Cos(Math.PI / 2f / TelegraphTime * TelegraphTimer);
@@ -838,7 +836,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.active = false;
                         return false;
                     }
-                        
+
                 }
                 else
                 {
@@ -854,7 +852,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     if (attachEye.IsWithinBounds(Main.maxNPCs) && Main.npc[attachEye].TypeAlive(NPCID.WallofFleshEye))
                         eye = Main.npc[attachEye];
-                        
+
                 }
                 if (eye != null)
                 {
@@ -952,7 +950,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-;
+            ;
             target.AddBuff(BuffID.Bleeding, 180);
         }
 

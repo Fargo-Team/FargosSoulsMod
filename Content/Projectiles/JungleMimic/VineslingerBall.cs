@@ -1,7 +1,7 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
                     {
                         bool shouldSwitchToRetracting = StateTimer++ >= launchTimeLimit;
                         shouldSwitchToRetracting |= Projectile.Distance(mountedCenter) >= maxLaunchLength;
-                        if (player.controlUseItem) 
+                        if (player.controlUseItem)
                         {
                             CurrentAIState = AIState.Dropping;
                             StateTimer = 0f;
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
                             Projectile.Kill();
                             return;
                         }
-                        if (player.controlUseItem) 
+                        if (player.controlUseItem)
                         {
                             CurrentAIState = AIState.Dropping;
                             StateTimer = 0f;

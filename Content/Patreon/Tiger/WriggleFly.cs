@@ -7,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
-    
+
     public class WriggleFly : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Firefly);

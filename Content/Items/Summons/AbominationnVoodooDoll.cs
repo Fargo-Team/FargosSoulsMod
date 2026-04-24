@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
@@ -31,12 +33,11 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.value = Item.sellPrice(gold: 1);
         }
 
-        public override bool CanUseItem(Player player) => ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type);
+        public override bool CanUseItem(Player player) => !NPC.AnyNPCs(ModContent.NPCType<Abominationn>());
 
         public override bool? UseItem(Player player)
         {
-            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC))
-                NPC.SpawnOnPlayer(player.whoAmI, modNPC.Type);
+            NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Abominationn>());
 
             return true;
         }
@@ -47,34 +48,31 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             if (Item.lavaWet && FargoSoulsUtil.HostCheck)
             {
-                if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC a))
+                int p = Player.FindClosest(Item.Center, 0, 0);
+                int abom = NPC.FindFirstNPC(ModContent.NPCType<Abominationn>());
+                if (p != -1)
                 {
-                    int p = Player.FindClosest(Item.Center, 0, 0);
-                    NPC abom = FargoSoulsUtil.NPCExists(NPC.FindFirstNPC(a.Type));
-                    if (p != -1)
+                    if (Main.player[p].Center.Y / 16 > Main.worldSurface)
                     {
-                        if (Main.player[p].Center.Y / 16 > Main.worldSurface)
+                        if (!hasDeclaredTeleport)
                         {
-                            if (!hasDeclaredTeleport)
-                            {
-                                hasDeclaredTeleport = true;
-                                FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.AbominationnVoodooDoll.Fail", new Color(175, 75, 255));
-                            }
-
-                            Item.Center = Main.player[p].Center;
-                            Item.noGrabDelay = 0;
+                            hasDeclaredTeleport = true;
+                            FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.AbominationnVoodooDoll.Fail", new Color(175, 75, 255));
                         }
-                        else if (abom != null)
-                        {
-                            abom.life = 0;
-                            abom.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
 
-                            FargoSoulsUtil.SpawnBossNetcoded(Main.player[p], ModContent.NPCType<MutantBoss>(), false);
+                        Item.Center = Main.player[p].Center;
+                        Item.noGrabDelay = 0;
+                    }
+                    else if (abom != -1)
+                    {
+                        Main.npc[abom].life = 0;
+                        Main.npc[abom].SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
 
-                            Item.active = false;
-                            Item.type = ItemID.None;
-                            Item.stack = 0;
-                        }
+                        FargoSoulsUtil.SpawnBossNetcoded(Main.player[p], ModContent.NPCType<MutantBoss>(), false);
+
+                        Item.active = false;
+                        Item.type = ItemID.None;
+                        Item.stack = 0;
                     }
                 }
             }
@@ -94,9 +92,9 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void AddRecipes()
         {
             CreateRecipe(5)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 5)
+            .AddIngredient<AbomEnergy>(5)
             .AddIngredient(ItemID.GuideVoodooDoll)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
             .DisableDecraft()
             .Register();
         }

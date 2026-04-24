@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             int lifetime = Main.rand.Next(16, 24);
                             new SmokeParticle(position, player.velocity + vel * Main.rand.NextFloat(0.3f, 0.65f), color, lifetime, 0.5f, 0.02f, MathF.Tau / 4 + Main.rand.NextFloat(MathF.Tau / 4)).Spawn();
                         }
-                        
+
                     }
 
                 }
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
 
 
-                
+
             }
             else
             {
@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Main.EntitySpriteDraw(texture, drawPos, null, lightColor, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
                 Main.EntitySpriteDraw(glowTexture, drawPos, null, Color.White, rot, new Vector2(42, player.direction > 0 ? 42 : 12), Projectile.scale, flip);
-            }      
+            }
             return false;
         }
     }

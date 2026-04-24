@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.frame = 0;
             }
 
-            
+
 
             if (Projectile.frame >= 3)
                 Projectile.frame = 0;

@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -22,31 +22,20 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+                    SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
+
+                    for (int i = 0; i < 5; i++)
                     {
-                        Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY, ModContent.ProjectileType<DeviDeathray>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        float speed = 4f + i * 8f;
+                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        if (p != Main.maxProjectiles)
+                            Main.projectile[p].timeLeft = 20;
+
                         if (Main.player[npc.target].Center.Y > Projectile.Center.Y)
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitY, ModContent.ProjectileType<DeviDeathray>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * 88, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                    }
-
-                    else
-                    {
-                        SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
-
-                        for (int i = 0; i < 5; i++)
                         {
-                            float speed = 4f + i * 8f;
-                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                            p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                             if (p != Main.maxProjectiles)
                                 Main.projectile[p].timeLeft = 20;
-
-                            if (Main.player[npc.target].Center.Y > Projectile.Center.Y)
-                            {
-                                p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = 20;
-                            }
                         }
                     }
                 }

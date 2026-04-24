@@ -191,7 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 {
 
                     //if (Math.Abs(npc.velocity.ToRotation() - npc.SafeDirectionTo(player.Center).ToRotation()) > Math.PI) //if velociting in the wrong direction, change direction toward player
-                        //npc.velocity = npc.SafeDirectionTo(player.Center);
+                    //npc.velocity = npc.SafeDirectionTo(player.Center);
 
                     //npc.velocity += npc.SafeDirectionTo(player.Center) * 0.5f;
                     FlyToward(player.Center);

@@ -1,8 +1,5 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -52,12 +49,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ThrowState => ref Projectile.ai[2]; // 0 : holding, 1 : flying, 2 : impaled
         public override void SendExtraAI(BinaryWriter writer)
         {
-            
+
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            
+
         }
         public static float MaxCharge => 40;
         public float ChargeLevel => Charge / MaxCharge;
@@ -96,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             VerletChain[0].oldPosition = VerletChain[0].Position;
             VerletChain[0].Position = player.RotatedRelativePoint(player.MountedCenter);
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
-            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(24,0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
+            VerletChain[VerletChain.Count - 1].Position = (Projectile.Center - new Vector2(24, 0).RotatedBy(Projectile.rotation)) + Projectile.velocity;
             VerletChain = VerletSegment.VerletSimulation(VerletChain, 5, 3);
 
 
@@ -108,22 +105,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             if (ThrowState == 0) //while held
             {
-                Projectile.timeLeft = 180;
-
-                if (Projectile.owner == Main.myPlayer)
+                if (Projectile.timeLeft <= 160)
                 {
-                    Vector2 mouse = Main.MouseWorld;
-                    if (Projectile.Distance(mouse) < 20)
-                        mouse = player.Center + new Vector2(20, 0).RotatedBy(player.SafeDirectionTo(mouse).ToRotation());
-                    Projectile.rotation = Projectile.SafeDirectionTo(mouse).ToRotation();
+                    Projectile.timeLeft = 180;
+                    Projectile.netUpdate = true;
                 }
-                Projectile.velocity = Projectile.rotation.ToRotationVector2();
+
+                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(20));
+                Projectile.rotation = Projectile.velocity.ToRotation();
                 Projectile.position -= Projectile.velocity;
                 player.itemRotation = MathHelper.WrapAngle(Projectile.rotation);
 
                 Projectile.Center = ownerMountedCenter;
 
-                player.ChangeDir(player.DirectionTo(Main.MouseWorld).X.NonZeroSign());
+                player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(20)).X.NonZeroSign());
                 int dir = player.direction;
                 float rot = Projectile.rotation;
                 if (dir > 0)
@@ -148,6 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     if (!Main.mouseLeft && Charge > 25)
                     {
+                        player.FargoSouls().SyncLocalMousePosition();
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * (8f + 15f * ChargeLevel);
                         Projectile.damage = (int)(Projectile.damage * (1f + LumUtils.InverseLerp(25f / MaxCharge, 1f, ChargeLevel))); //modify this to change damage charge
                         ThrowState = 1;
@@ -313,14 +309,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.tileCollide = false;
             Projectile.position += oldVelocity;
             ThrowState = 5;
+            Projectile.netUpdate = true;
             return false;
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.HitDirectionOverride = Math.Sign(target.Center.X - Main.player[Projectile.owner].Center.X);
+        }
 
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
             ThrowState = 2;
             ImpaledNPCID = target.whoAmI;
+            Projectile.netUpdate = true;
         }
 
         public override bool? CanDamage()
@@ -337,7 +338,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             if (ThrowState == 0)
             {
-                
+
 
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = LumUtils.Saturate(ChargeLevel * 5);

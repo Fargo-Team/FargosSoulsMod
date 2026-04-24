@@ -1,10 +1,7 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenBee;
@@ -13,6 +10,8 @@ using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
@@ -206,22 +205,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.HitSound = SoundID.NPCHit4;
                 npc.chaseable = false;
 
-                if (!Main.getGoodWorld)
+                //if in dash mode, but not actually dashing right this second
+                if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
                 {
-                    //if in dash mode, but not actually dashing right this second
-                    if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
-                    {
-                        npc.ai[0] = 3; //dont
-                        npc.ai[1] = 0;
-                        npc.netUpdate = true;
-                    }
+                    npc.ai[0] = 3; //dont
+                    npc.ai[1] = 0;
+                    npc.netUpdate = true;
+                }
 
-                    //shoot stingers mode
-                    if (npc.ai[0] == 3)
-                    {
-                        if (npc.ai[1] > 1 && !WorldSavingSystem.MasochistModeReal)
-                            npc.ai[1] -= 0.5f; //slower stingers
-                    }
+                //shoot stingers mode
+                if (npc.ai[0] == 3)
+                {
+                    if (npc.ai[1] > 1 && !WorldSavingSystem.MasochistModeReal)
+                        npc.ai[1] -= 0.5f; //slower stingers
                 }
             }
             else
@@ -276,7 +272,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, time - 5);
                     }
                 }
-                
+
                 if (npc.ai[0] == 0 && npc.ai[1] == 1f) //if qb tries to start doing dashes of her own volition
                 {
                     npc.ai[0] = 3f;
@@ -500,10 +496,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         float spreadProgress = (progress - straightFrac) / (1f - straightFrac);
                         float spread = MathHelper.PiOver2 * 1.4f * spreadProgress;
 
-                        float baseFrequency = 5;
+                        float baseFrequency = 6;
                         float frequency = (int)Math.Round(baseFrequency / durationDiv);
-                        if (frequency < 4)
-                            frequency = 4;
+                        if (frequency < 5)
+                            frequency = 5;
                         if (timer % frequency == 0)
                         {
                             float angleTimer = timer - straightFrac * duration;
@@ -750,7 +746,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             target.AddBuff(BuffID.Poisoned, Main.rand.Next(120, 181));
             if (npc.ai[0] == 0 && WorldSavingSystem.MasochistModeReal) //in dash mode
-            { 
+            {
                 target.AddBuff(BuffID.BrokenArmor, 60 * 5);
             }
         }

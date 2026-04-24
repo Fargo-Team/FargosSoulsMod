@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             TargetPlayer = reader.ReadInt32();
             FrameX = reader.ReadInt32();
         }
-        
+
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             if (target.HasBuff<GrabbedBuff>())
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = 1;
                 Projectile.netUpdate = true;
             }
-                
+
             if (State != 1 && State != 10)
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         if (!coffin.StateMachine.StateStack.Any() || coffin.StateMachine.CurrentState.Identifier != CursedCoffin.BehaviorStates.GrabbyHands)
                             Projectile.Kill();
                     }
-                    break;  
+                    break;
                 case 10:
                     {
                         float divisor = WorldSavingSystem.MasochistModeReal ? 2f : 3f;
@@ -194,10 +194,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             Projectile.velocity.X = -0.15f;
                             Projectile.velocity.Y = -0.05f;
                         }
-                        
+
                     }
                     break;
-                
+
                 case 66: // pull back into arena
                 case 100: //grabbed player, toss
                     {
@@ -261,7 +261,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                                     NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                             }
                         }
-                        
+
                         Timer++;
                     }
                     break;

@@ -3,8 +3,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.AubreyFlower
 {
-    [AutoloadEquip(EquipType.Legs)]   
-    
+    [AutoloadEquip(EquipType.Legs)]
+
     public class AzureknightsLeggings : PatreonModItem
     {
         public override void SetDefaults()

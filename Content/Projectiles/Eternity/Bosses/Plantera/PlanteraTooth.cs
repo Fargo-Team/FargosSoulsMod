@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         //ref float OriginalVelY => ref Projectile.ai[1];
         public override void AI()
         {
-            
+
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
             if (recolor)
                 Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             {
                 Alts.BigAlt => "2",
                 Alts.Small => "Small",
-                _ =>  ""
+                _ => ""
             };
             Texture2D texture = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Plantera", $"PlanteraTooth{suffix}").Value;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)

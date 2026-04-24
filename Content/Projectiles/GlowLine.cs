@@ -1,5 +1,15 @@
 //using FargowiltasSouls.EternityMode.Content.Boss.HM;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Projectiles.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,16 +19,6 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
-using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -343,7 +343,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             Projectile.localAI[0] = Main.rand.NextFloat(0.9f, 1.1f);
                             Projectile.netUpdate = true;
                         }
-                            
+
 
                         color = npc.ai[2] == 0 ? Color.Cyan : Color.Blue;
                         if (!(WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors))

@@ -33,6 +33,30 @@ namespace FargowiltasSouls.Content.Items
         }
         const float newViolentBaseAttackSpeed = 0.005f;
         public const int AdamantiteBuildupMax = 60 * 5;
+        public const string FavorablePrefixContext = "RollPrefixFavorably";
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if (!WorldSavingSystem.EternityMode)
+                return;
+            if (source.Context == FavorablePrefixContext)
+            {
+                List<int> positives = FargoGlobalItem.PositivePrefixes(item);
+                positives.RemoveAll(p => !item.Prefix(p));
+                positives.Sort();
+                if (positives.Count > 0)
+                {
+                    if (positives.Count == 1)
+                    {
+                        item.Prefix(positives.First());
+                    }
+                    else
+                    {
+                        int prefix = Main.rand.Next(positives);
+                        item.Prefix(prefix);
+                    }
+                }
+            }
+        }
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
         {
             orig(self, item);
@@ -283,7 +307,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            
+
             return base.ConsumeItem(item, player);
         }
         public override void ModifyItemScale(Item item, Player player, ref float scale)
@@ -436,7 +460,7 @@ namespace FargowiltasSouls.Content.Items
             if (!WorldSavingSystem.EternityMode)
                 return;
             switch (item.type)
-            {                    
+            {
                 case ItemID.ChlorophyteSaber:
                     if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("ChlorophyteSaber"))
                     {

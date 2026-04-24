@@ -1,18 +1,18 @@
 ﻿using Daybreak.Common.Features.ModPanel;
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using Terraria.GameContent.UI.Elements;
-using Terraria.GameContent;
-using Microsoft.Xna.Framework;
-using Terraria.UI;
 using Terraria;
+using Terraria.GameContent;
+using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
+using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI
 {
     internal sealed class SoulsPanelStyle : ModPanelStyle
-    {       
+    {
         public class SoulsModIcon : UIImage
         {
             private readonly Asset<Texture2D> ModIcon;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.UI
                 Left = modIcon.Left,
                 Top = modIcon.Top,
                 Width = modIcon.Width,
-                Height = modIcon.Height 
+                Height = modIcon.Height
             };
 
         }

@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 target.ClearBuff(BuffID.Webbed);
                 target.AddBuff(BuffID.Venom, 180);
-                SoundEngine.PlaySound(SoundID.NPCDeath22 with {Pitch = 0.5f}, npc.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath22 with { Pitch = 0.5f }, npc.Center);
                 target.longInvince = true;
             }
         }

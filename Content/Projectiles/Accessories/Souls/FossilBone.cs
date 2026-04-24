@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         }
                     }
                 }
-               
+
             }
 
             if (slowdown)

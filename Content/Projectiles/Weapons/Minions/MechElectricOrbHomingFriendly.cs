@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class MechElectricOrbHomingFriendly : MechElectricOrb
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MechanicalBosses","MechElectricOrb");
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/MechanicalBosses", "MechElectricOrb");
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -56,9 +56,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.velocity *= 1.065f;
         }
 
-      /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.immune[Projectile.owner] = 6;
-        }*/
+        /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+          {
+              target.immune[Projectile.owner] = 6;
+          }*/
     }
 }

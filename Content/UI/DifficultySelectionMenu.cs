@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnClose()
         {
-            
+
         }
         public void UpdateElements()
         {

@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Achievements
             if (player.whoAmI != Main.myPlayer)
                 return;
 
-            if (!WorldSavingSystem.EternityMode) 
+            if (!WorldSavingSystem.EternityMode)
                 return;
 
             if (npcId == ModContent.NPCType<MutantBoss>())

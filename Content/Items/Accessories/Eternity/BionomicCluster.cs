@@ -15,11 +15,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];
 
         public override void SetStaticDefaults()
-        {        
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }

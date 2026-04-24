@@ -103,10 +103,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         for (int i = 0; i < 10; i++)
                         {
-                            Vector2 vel = new Vector2(1, 0).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-10,10)));
+                            Vector2 vel = new Vector2(1, 0).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-10, 10)));
                             vel.X *= Main.rand.Next([1, -1]);
                             vel *= Main.rand.NextFloat(0.2f, 0.5f);
-                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(20), 1,ai0:1);
+                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(20), 1, ai0: 1);
                         }
                     }
                     if (attack == 2)
@@ -119,7 +119,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     }
 
                 }
-                    NPC.velocity.X *= 0.8f;
+                NPC.velocity.X *= 0.8f;
 
             }
             if (NPC.velocity.Y != 0 && !NPC.collideY)
@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             Vector2 abomPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
             Vector2 abomVel = new Vector2(NPC.localAI[2], NPC.localAI[3]);
             int padding = 20;
-            Rectangle abomBounds = new Rectangle((int)NPC.TopLeft.X + padding, (int)NPC.TopLeft.Y + padding, NPC.width-padding*2, NPC.height-padding*2);
+            Rectangle abomBounds = new Rectangle((int)NPC.TopLeft.X + padding, (int)NPC.TopLeft.Y + padding, NPC.width - padding * 2, NPC.height - padding * 2);
             if (abomVel.Y < 10) abomVel.Y += 0.1f;
             abomPos += abomVel;
             if (abomPos.Y < abomBounds.Y)
@@ -137,12 +137,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 //Main.NewText(abomBounds.Y - abomPos.Y);
                 abomVel.Y = (abomBounds.Y - abomPos.Y) * 0.8f;
                 abomPos.Y = abomBounds.Y;
-                
+
             }
-            if (abomPos.Y > abomBounds.Y+abomBounds.Height)
+            if (abomPos.Y > abomBounds.Y + abomBounds.Height)
             {
                 abomVel.Y = (abomBounds.Y + abomBounds.Height - abomPos.Y) * 0.8f;
-                abomPos.Y = abomBounds.Y+abomBounds.Height;
+                abomPos.Y = abomBounds.Y + abomBounds.Height;
             }
             if (abomPos.X < abomBounds.X)
             {
@@ -204,7 +204,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 NPC.life = 1;
                 NPC.dontTakeDamage = true;
                 NPC.ai[0]++;
-                
+
             }
             base.HitEffect(hit);
         }

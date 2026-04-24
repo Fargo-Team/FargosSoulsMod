@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.scale = 1;
             Projectile.timeLeft = 6000;
         }
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) 
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             return Projectile.Distance(FargoSoulsUtil.ClosestPointInHitbox(targetHitbox, Projectile.Center)) < projHitbox.Width / 2;
         }
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         );
                     p.Spawn();
                 }
-                
+
             }
 
             if (Timer > explosionTime + 10)
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
-        
+
 
         public float WidthFunction(float progress) => Projectile.scale * 2 * ExplosionSize;
 
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (Timer >= Projectile.ai[2])
                 return false;
 
-            
+
             //draw glow ring
             Color RingColor = ColorFunction(1);
             Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;

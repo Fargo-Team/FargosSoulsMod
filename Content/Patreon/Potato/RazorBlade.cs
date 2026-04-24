@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Patreon.Potato
         {
             Player player = Main.player[Projectile.owner];
 
-            if (!player.Alive() || !player.GetModPlayer<PatreonPlayer>().RazorContainer  || Projectile.hostile) // if it was turned hostile by something
+            if (!player.Alive() || !player.GetModPlayer<PatreonPlayer>().RazorContainer || Projectile.hostile) // if it was turned hostile by something
                 Projectile.Kill();
 
             if (Main.projectile.Any(p => p.TypeAlive(Type) && p.owner == Projectile.owner && p.whoAmI < Projectile.whoAmI)) // if this is a duplicate
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Patreon.Potato
                     break;
             }
             //if (Collision.SolidTiles(Projectile.position - Projectile.velocity, Projectile.width, Projectile.height))
-                //Projectile.tileCollide = false;
+            //Projectile.tileCollide = false;
         }
         public static void Launch(Player player, Projectile projectile)
         {

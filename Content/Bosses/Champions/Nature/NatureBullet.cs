@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             target.AddBuff(BuffID.Frostburn, 180);
             //if (WorldSavingSystem.EternityMode)
-                //target.AddBuff(BuffID.Chilled, 180);
+            //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override void OnKill(int timeLeft)

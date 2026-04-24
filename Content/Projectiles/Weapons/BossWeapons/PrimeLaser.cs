@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     modifiers.SourceDamage *= 0.4f + 0.6f * modifier;
                 }
             }
-            
+
             base.ModifyHitNPC(target, ref modifiers);
         }
         public override void OnKill(int timeLeft)

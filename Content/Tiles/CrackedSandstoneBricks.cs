@@ -1,7 +1,7 @@
-﻿using Terraria;
-using Terraria.ModLoader;
+﻿using FargowiltasSouls.Assets.Textures;
+using Terraria;
 using Terraria.ID;
-using FargowiltasSouls.Assets.Textures;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Tiles
 {

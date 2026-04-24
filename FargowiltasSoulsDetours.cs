@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Reflection;
-using FargowiltasSouls.Common.Collections;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -18,6 +15,9 @@ using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
+using System;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -64,6 +64,7 @@ namespace FargowiltasSouls
 
             On_NPC.AI_123_Deerclops += AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
 
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
@@ -364,7 +365,7 @@ namespace FargowiltasSouls
 
         public bool SpecialAmmosDontDropIntoAmmoSlot(On_Item.orig_CanFillEmptyAmmoSlot orig, Item self)
         {
-            if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed 
+            if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed
                 or ItemID.RottenChunk or ItemID.Bone)
                 return false;
 
@@ -598,6 +599,13 @@ namespace FargowiltasSouls
                 num++;
             }
             return num;
+        }
+
+        private static void SpawnPassiveShadowHands(On_NPC.orig_SpawnPassiveShadowHands orig, NPC self, float lifePercent, int shadowHandDamage)
+        {
+            if (self.TryGetGlobalNPC(out Deerclops clops) && clops.RunEmodeAI)
+                return;
+            orig(self, lifePercent, shadowHandDamage);
         }
 
         private static void PreventGillsDrowning(On_Player.orig_CheckDrowning orig, Player player)

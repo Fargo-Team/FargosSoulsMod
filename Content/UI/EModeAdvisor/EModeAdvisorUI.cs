@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;

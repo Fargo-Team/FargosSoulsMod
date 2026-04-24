@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Vector2 PV = rotToAlignWith.ToRotationVector2();
             Vector2 LV = Projectile.rotation.ToRotationVector2();
             float anglediff = (float)Math.Atan2(PV.Y * LV.X - PV.X * LV.Y, LV.X * PV.X + LV.Y * PV.Y); //real
-                                                                                                         //change rotation towards target
+                                                                                                       //change rotation towards target
             Projectile.rotation = Projectile.rotation.ToRotationVector2().RotatedBy(Math.Sign(anglediff) * Math.Min(Math.Abs(anglediff), speed * MathHelper.Pi / 180)).ToRotation();
         }
         private int GetSide(Player player)

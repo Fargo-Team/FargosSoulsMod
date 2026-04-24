@@ -274,7 +274,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Texture2D text = TextureAssets.Projectile[Type].Value;
             int height = text.Height / Main.projFrames[Type];
-            Rectangle frame = new (0, Projectile.frame * height, text.Width, height);
+            Rectangle frame = new(0, Projectile.frame * height, text.Width, height);
 
             //float count = 10;
             //for (int i = 0; i < count; i++)

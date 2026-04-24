@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
     {
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override int NPCType => NPCID.EaterofWorldsHead;

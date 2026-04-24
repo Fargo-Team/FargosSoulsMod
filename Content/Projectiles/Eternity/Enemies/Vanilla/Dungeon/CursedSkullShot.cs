@@ -1,9 +1,9 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
-using Terraria.Audio;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 {
@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.Shadowflames);
-            
+
             Projectile.aiStyle = -1;
             base.SetDefaults();
         }
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Projectile.ai[1]++;
             if (Projectile.ai[1] > 60)
             {
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(owner.Center + owner.velocity*10) * 3, 0.08f);
+                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(owner.Center + owner.velocity * 10) * 3, 0.08f);
                 if (Projectile.Hitbox.Intersects(owner.Hitbox))
                 {
                     owner.ai[2] = 0;
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     Projectile.Kill();
                 }
             }
-            
+
         }
     }
 }

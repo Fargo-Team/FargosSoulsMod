@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
                     }
                 }
-            } 
+            }
         }
     }
     public class CrystalDiagonalDash : AccessoryEffect

@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
 
         public override bool AltFunctionUse(Player player)
-        {   
+        {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] >= 3)
             {
                 return false;
@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool CanUseItem(Player player)
         {
             if (player.altFunctionUse == 2 && player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] < 3)
-            {   
+            {
                 Item.shoot = ModContent.ProjectileType<Retirang>();
                 Item.shootSpeed = 10;
             }

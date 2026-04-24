@@ -1,12 +1,12 @@
-using System;
-using System.IO;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (Projectile.velocity.X == 0 && Projectile.velocity.Y == 0.4f && !Latched) //grounded
             {
-                if (Projectile.velocity.X == 0) 
+                if (Projectile.velocity.X == 0)
                     realFrame = 0;
             }
             else if (!Latched) //running

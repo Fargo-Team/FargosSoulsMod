@@ -92,19 +92,20 @@ namespace FargowiltasSouls.Content.NPCs
             else
                 position.X += 5;
 
-            
+
         }
 
         public override void OnSpawn(IEntitySource source)
         {
             for (int index1 = 0; index1 < 25; ++index1)
-            {   Particle p1 = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
+            {
+                Particle p1 = new SmallSparkle(NPC.Center, Main.rand.NextVector2Circular(8, 8), Color.Pink, 1, 50, 0, 0, false);
                 Particle p2 = new HeartParticle(NPC.Center, Main.rand.NextVector2Circular(12, 12), Color.Red, 1.5f, 35, false);
                 p1.Spawn();
                 p2.Spawn();
             }
-                
-            SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 2f}, NPC.Center);
+
+            SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 2f }, NPC.Center);
             int p = Player.FindClosest(NPC.Center, 3000, 3000);
             if (p.IsWithinBounds(Main.maxPlayers) && Main.player[p] is Player player && player.Alive() && NPC.Center.X < player.Center.X)
             {
@@ -116,8 +117,8 @@ namespace FargowiltasSouls.Content.NPCs
                 NPC.spriteDirection = -1;
                 number = -5;
             }
-                
-                
+
+
             base.OnSpawn(source);
         }
 
@@ -150,7 +151,7 @@ namespace FargowiltasSouls.Content.NPCs
                 {
                     textpopup = 0;
                     int i = CombatText.NewText(NPC.Hitbox, Color.Pink, "A", true);
-                   
+
                 }
             }
             if (NPC.ai[0] == 1)
@@ -196,10 +197,10 @@ namespace FargowiltasSouls.Content.NPCs
                     Gore gore1 = Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(-5, 0), Main.rand.Next(11, 14), Scale: 0.8f);
                 }
             }
-        }      
+        }
 
         public override void FindFrame(int frameHeight)
-        {   
+        {
             if (NPC.velocity.Y > 0)
             {
                 NPC.frame.Y = 0 * frameHeight;
@@ -234,7 +235,7 @@ namespace FargowiltasSouls.Content.NPCs
                 Vector2 origin2 = rectangle.Size() / 2f;
                 spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(0, -50), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
             }
-           
+
             base.PostDraw(spriteBatch, screenPos, drawColor);
         }
 

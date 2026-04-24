@@ -3,7 +3,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -21,9 +20,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         int TrailLength = 20;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 1;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = TrailLength;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 1;
+            ProjectileID.Sets.TrailCacheLength[Type] = TrailLength;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -46,6 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public ref float FreezeTime => ref Projectile.ai[1];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float HitsLeft => ref Projectile.localAI[2];
+        public const int HitCap = 10;
 
         float[] OldRotations = null;
         public override bool? CanDamage() => Swinging ? base.CanDamage() : false;
@@ -60,11 +60,66 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 return false;
             return base.CanHitNPC(target);
         }
+        public override bool CanHitPvp(Player target)
+        {
+            if (HitsLeft <= 0)
+                return false;
+            return base.CanHitPvp(target);
+        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            
+            if (HitsLeft != HitCap)
+            {
+                modifiers.FinalDamage *= (float)Math.Pow(0.95d, (double)(HitCap - HitsLeft));
+            }
+        }
+        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        {
+            if (HitsLeft != HitCap)
+            {
+                modifiers.FinalDamage *= (float)Math.Pow(0.95d, (double)(HitCap - HitsLeft));
+            }
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            HitsLeft--;
+
+            target.AddBuff(BuffID.Frostburn, 120);
+            // Flask debuff support is abysmal so here's what I could best gather.
+            /*Player player = Main.player[Projectile.owner];
+            if (player != null && player.active && player.meleeEnchant != 0)
+            {
+                int type = (player.meleeEnchant switch
+                {
+                    1 => BuffID.Venom,
+                    2 => BuffID.CursedInferno,
+                    3 => BuffID.OnFire,
+                    4 => BuffID.Midas,
+                    5 => BuffID.Ichor,
+                    6 => BuffID.Confused,
+                    7 => -1,
+                    8 => BuffID.Poisoned,
+                    _ => -1
+                });
+                int duration = (type switch
+                {
+                    -1 => -1,
+                    BuffID.Venom => 60 * Main.rand.Next(5, 10),
+                    BuffID.CursedInferno => 60 * Main.rand.Next(3, 7),
+                    BuffID.OnFire => 60 * Main.rand.Next(3, 7),
+                    BuffID.Midas => 60 * 2,
+                    BuffID.Ichor => 60 * Main.rand.Next(10, 20),
+                    BuffID.Confused => 60 * Main.rand.Next(1, 4),
+                    BuffID.Poisoned => 60 * Main.rand.Next(5, 10),
+                    _ => -1
+                });
+                if (type != -1 && duration != -1)
+                {
+                    target.AddBuff(type, duration);
+                }
+            }*/
+        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             HitsLeft--;
 
@@ -88,9 +143,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 FreezeTime--;
 
             if (!Swinging) // reset hits
-                HitsLeft = 4;
+                HitsLeft = HitCap;
 
-            float increment = player.GetAttackSpeed(DamageClass.Melee) + player.FargoSouls().CachedAttackSpeed - 1f;
+            float increment = player.FargoSouls().CachedAttackSpeed;
 
             ItemTime += increment * (FreezeTime <= 0 ? 1f : 0.25f);
 
@@ -128,7 +183,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                        player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
@@ -159,7 +214,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false);
+                        player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
                 SwingRotation = MathHelper.SmoothStep(maxAngle, -maxAngle * 0.8f, swingProgress);
@@ -174,7 +229,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
             if (player.channel)
                 manualStop = false;
-            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem.mana, false);
+            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem, -1, false);
             if (cancel || manualStop)
             {
                 Projectile.Kill();
@@ -217,7 +272,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             player.heldProj = Projectile.whoAmI;
             player.itemTime = 2;
             player.itemAnimation = 2;
-            
+
 
             return false;
         }
@@ -242,8 +297,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture.Width, num156);
             Vector2 origin = rectangle.Size() / 2f;
@@ -291,7 +346,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
                 }
             }
-            
+
 
             Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
             return false;

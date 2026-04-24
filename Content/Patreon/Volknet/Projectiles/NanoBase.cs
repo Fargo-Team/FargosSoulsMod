@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             if (AllSet(owner))
                             {
 
-                                if (!owner.CheckMana(2, true))
+                                if (!owner.CheckMana(owner.HeldItem, 2, true))
                                 {
                                     owner.channel = false;
                                     AtkTimer = 180;
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (owner.channel)
                         {
-                            if (!owner.CheckMana(2, true))
+                            if (!owner.CheckMana(owner.HeldItem, 2, true))
                             {
                                 owner.channel = false;
                                 AtkTimer = 0;

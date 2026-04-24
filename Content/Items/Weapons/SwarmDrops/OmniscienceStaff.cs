@@ -11,13 +11,13 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
-    [LegacyName("OpticStaffEX")]   
-    
+    [LegacyName("OpticStaffEX")]
+
     public class OmniscienceStaff : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<GeminiGlaives>();
         }

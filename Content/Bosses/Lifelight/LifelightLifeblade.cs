@@ -1,10 +1,10 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     modifier = 1 - modifier;
                     Projectile.velocity -= Projectile.DirectionTo(target.Center) * 1.2f * modifier;
                 }
-                
+
 
                 //Vector2 desiredPos = target.Center + target.DirectionTo(Projectile.Center) * 300f;
                 //Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, desiredPos, Projectile.velocity, 2f, 2f);

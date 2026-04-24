@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             if (Projectile.ai[1] > 30)
             {
 
-                Projectile.rotation += MathHelper.Lerp(0f, 1.03f, Projectile.ai[1]-60);
+                Projectile.rotation += MathHelper.Lerp(0f, 1.03f, Projectile.ai[1] - 60);
                 if (Projectile.ai[1] >= 90)
                     new SparkParticle(Projectile.Center, 5 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)), Color.Brown, 0.3f, 7).Spawn();
             }
@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             Projectile.hostile = true;
             Projectile.width = 10;
             Projectile.height = 10;
-            
+
         }
 
         public override void AI()

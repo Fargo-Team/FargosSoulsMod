@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.MythrilTimer = mythrilEndTime;
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MythrilEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MythrilEnchant").Value, MythrilEnchant.NameColor, 
+                CooldownBarManager.Activate("MythrilEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MythrilEnchant").Value, MythrilEnchant.NameColor,
                     () => (float)Main.LocalPlayer.FargoSouls().MythrilTimer / Main.LocalPlayer.FargoSouls().MythrilMaxTime, true, 60 * 10, activeFunction: () => player.HasEffect<MythrilEffect>() && player.HasEffectEnchant<MythrilEffect>());
         }
     }

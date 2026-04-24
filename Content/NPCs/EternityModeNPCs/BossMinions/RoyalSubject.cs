@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.defense = 8;
             NPC.lifeMax = 440;
             NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath16 with { Pitch = -0.6f};
+            NPC.DeathSound = SoundID.NPCDeath16 with { Pitch = -0.6f };
             NPC.knockBackResist = 0f;
             NPC.noGravity = true;
             NPC.noTileCollide = true;

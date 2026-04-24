@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.whoAmI == Main.myPlayer && player.HasEffect<GoldToPiggy>())
                 modPlayer.GoldEnchMoveCoins = true;
-            
+
             if (ItemID.Sets.IsAPickup[item.type] || item.type == ItemID.ManaCloakStar) //only vanilla pickup that doesnt set IsAPickup
             {
                 OnRetrievePickup(player);
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items
                     damage.Flat += 1;
                     break;
                 case ItemID.GemTreeTopazSeed:
-                    damage.Flat += 2; 
+                    damage.Flat += 2;
                     break;
                 case ItemID.GemTreeSapphireSeed:
                     damage.Flat += 3;
@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
-                
+
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }
@@ -328,8 +328,8 @@ namespace FargowiltasSouls.Content.Items
             {
                 player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
-               // if (player.FargoSouls().CrystalEnchantActive)
-               //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
+                // if (player.FargoSouls().CrystalEnchantActive)
+                //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
             }
             if (modPlayer.BrambleArmor)
             {
@@ -651,15 +651,20 @@ namespace FargowiltasSouls.Content.Items
         {
             Reforging = true;
         }
+        internal static List<int> PositivePrefixes(Item item)
+        {
+            List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
+            if (item.accessory)
+                allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
+            if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
+                allowed.Add(PrefixID.Light);
+            return allowed;
+        }
         public override bool AllowPrefix(Item item, int pre)
         {
             if (!Main.gameMenu && Main.LocalPlayer.active && Main.LocalPlayer.HasEffect<IronPassiveEffect>() && Reforging)
             {
-                List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
-                if (item.accessory)
-                    allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
-                if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
-                    allowed.Add(PrefixID.Light);
+                List<int> allowed = PositivePrefixes(item);
                 allowed.Remove(item.prefix);
                 if (pre < 85 && !allowed.Contains(pre))
                 {

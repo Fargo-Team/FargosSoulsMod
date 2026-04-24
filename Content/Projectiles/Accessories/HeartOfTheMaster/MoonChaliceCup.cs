@@ -1,8 +1,8 @@
-using System;
-using System.Collections.Generic;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
                 Projectile.spriteDirection = -Projectile.direction;
             }
             int spriteDir = Projectile.spriteDirection;
-            
+
             player.ChangeDir(-spriteDir);
 
             float xOffset = spriteDir * -14f;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 
             if (count <= 120f && (count % 60) > 30)
                 rot += spriteDir;
-            
+
             float handRotation = -spriteDir * 30 + (rot * MathHelper.Pi / 630);
             player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, handRotation);
             player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Quarter, handRotation);
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             Vector2 drawPos = Projectile.Center - Main.screenPosition;
             float rot = Projectile.rotation;
             SpriteEffects flip = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            if (player.gravDir == -1) 
+            if (player.gravDir == -1)
                 flip |= SpriteEffects.FlipVertically;
             Main.EntitySpriteDraw(texture, drawPos, texture.Frame(), lightColor, rot, new Vector2(texture.Width / 2, texture.Height / 2), Projectile.scale, flip);
             return false;

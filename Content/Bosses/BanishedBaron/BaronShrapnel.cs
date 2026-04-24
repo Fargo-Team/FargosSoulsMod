@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            glowTimer += Main.gamePaused? 0 : 0.025f;
+            glowTimer += Main.gamePaused ? 0 : 0.025f;
             if (glowTimer >= 1)
                 glowTimer = 1;
             Color color26 = Color.Lerp(Color.Red, Projectile.GetAlpha(lightColor), glowTimer);

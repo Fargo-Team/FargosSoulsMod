@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                 Projectile.rotation = RotateTowards(RotatePos, owner.ai[0] == 2 ? 100 : 10);
                 if (owner.ai[0] == 1 && !owner.noTileCollide)
                 {
-                    Particle p = new SparkParticle(Projectile.position + new Vector2(Main.rand.Next(0, Projectile.width), Main.rand.Next(0, Projectile.height)), new (0, -2), Color.DarkRed, 0.5f, 25);
+                    Particle p = new SparkParticle(Projectile.position + new Vector2(Main.rand.Next(0, Projectile.width), Main.rand.Next(0, Projectile.height)), new(0, -2), Color.DarkRed, 0.5f, 25);
                     if (Main.rand.NextBool(3)) p.Spawn();
                 }
                 if (owner.ai[0] == 2)

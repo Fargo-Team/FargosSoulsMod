@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 NPC.frameCounter = 0;
             }
-            
+
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -61,10 +61,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             int pieces = 25;
             for (int i = 1; i <= pieces; i++)
             {
-                Rectangle pource = new(0, source.Y + (t.Height()/6) - (int)(source.Height / (float)pieces * (i)), source.Width, source.Height / pieces);
+                Rectangle pource = new(0, source.Y + (t.Height() / 6) - (int)(source.Height / (float)pieces * (i)), source.Width, source.Height / pieces);
                 float x = NPC.ai[1] / 60;
                 float rotation = Utils.AngleLerp(0, MathHelper.ToRadians(i) * NPC.spriteDirection, MathF.Sin(5 * MathF.PI * x) * x);
-                Vector2 drawpos = NPC.Bottom + new Vector2(0, - (i)*((float)source.Height /pieces-0.4f)+7).RotatedBy(rotation/2);
+                Vector2 drawpos = NPC.Bottom + new Vector2(0, -(i) * ((float)source.Height / pieces - 0.4f) + 7).RotatedBy(rotation / 2);
                 //Main.NewText(rotation);
                 spriteBatch.Draw(t.Value, drawpos - screenPos, pource, drawColor, rotation, new Vector2(pource.Width / 2, pource.Height / 2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
             }
@@ -124,13 +124,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 Gore.NewGore(NPC.GetSource_Death(), NPC.Top, NPC.velocity + new Vector2(value * hit.HitDirection * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore2").Type);
                 Gore.NewGore(NPC.GetSource_Death(), NPC.Top + new Vector2(0, 20), NPC.velocity + new Vector2(value * hit.HitDirection * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore1").Type);
-                for (int i = 0; i < NPC.height-20; i += 20)
+                for (int i = 0; i < NPC.height - 20; i += 20)
                 {
-                    int g = Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom - new Vector2(0, i), NPC.velocity + new Vector2(value * hit.HitDirection / ((NPC.height - i)/20)*0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore3").Type);
+                    int g = Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom - new Vector2(0, i), NPC.velocity + new Vector2(value * hit.HitDirection / ((NPC.height - i) / 20) * 0.2f, 0), ModContent.Find<ModGore>(Mod.Name, "GoblinFlagGore3").Type);
                     Main.gore[g].drawOffset = new Vector2(0, -14);
                 }
             }
-            
+
             if (value > NPC.ai[1])
                 NPC.ai[1] = value;
         }
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             base.ModifyIncomingHit(ref modifiers);
         }
-        
+
         public override bool? CanFallThroughPlatforms()
         {
             return true;
@@ -205,7 +205,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (NPC.ai[2] == 1)
             {
 
-                
+
                 NPC.noTileCollide = false;
                 if (NPC.collideY && Collision.SolidCollision(NPC.BottomLeft, NPC.width, 5, true))
                 {
@@ -221,9 +221,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         int y = LumUtils.FindGroundVertical(new Vector2(i, NPC.Bottom.Y).ToTileCoordinates()).Y;
                         if (y > NPC.localAI[1] / 16)
                         {
-                            
-                            NPC.localAI[1] = y*16+16;
-                            
+
+                            NPC.localAI[1] = y * 16 + 16;
+
                         }
                         //Dust.QuickDust((int)i / 16, y, Color.Red);
 
@@ -234,17 +234,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 }
                 if (NPC.localAI[2] > 0) NPC.localAI[2]--;
                 NPC.velocity.Y += 0.3f;
-                
+
             }
             else if (NPC.ai[2] == 0)
             {
-                
+
                 NPC.spriteDirection = -owner.spriteDirection;
-                NPC.Bottom = owner.Center + new Vector2(0 * owner.spriteDirection, -(owner.frame.Y/owner.frame.Height/2)%4);
+                NPC.Bottom = owner.Center + new Vector2(0 * owner.spriteDirection, -(owner.frame.Y / owner.frame.Height / 2) % 4);
             }
             if (NPC.ai[1] > 0)
                 NPC.ai[1] -= 1.5f;
-            
+
             //NPC.life = NPC.lifeMax;
             base.AI();
         }

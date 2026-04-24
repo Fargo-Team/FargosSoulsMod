@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
                     Main.EntitySpriteDraw(texture, NPC.Center - screenPos + offset + 4 * Vector2.UnitX.RotatedBy(rot), frame, Color.Pink * 0.3f, 0, origin2, scale, SpriteEffects.None);
                 }
                 Main.EntitySpriteDraw(texture, NPC.Center - screenPos + offset, frame, Color.Pink, 0, origin2, scale, SpriteEffects.None);
-                
+
                 return false;
             }
 
@@ -239,7 +239,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             frameY = (int)Math.Floor(timer / 8) % 8;
             frame = texture.Frame(1, 8, 0, frameY);
             origin2 = frame.Size() / 2;
-            switch(state)
+            switch (state)
             {
                 case 2:
                 case 6:
@@ -259,7 +259,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             if (state == 5)
                 opac *= MathHelper.Clamp((60 - timer) / 60, 0f, 1f);
 
-            offset = new Vector2(0, - NPC.scale / 4 * NPC.height);
+            offset = new Vector2(0, -NPC.scale / 4 * NPC.height);
             Main.EntitySpriteDraw(texture, NPC.Center - screenPos, frame, Color.Pink * opac, 0, origin2 + 10 * Vector2.UnitY, scale, SpriteEffects.None);
 
             if (state == 4)

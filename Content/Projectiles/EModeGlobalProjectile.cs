@@ -599,8 +599,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         break;
 
                     case ProjectileID.PhantasmalBolt:
-                        if (NonSwarmFight(projectile, NPCID.MoonLordHand, NPCID.MoonLordHead, NPCID.MoonLordFreeEye)
-                            && !(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
+                        if (NonSwarmFight(projectile, NPCID.MoonLordHand, NPCID.MoonLordHead, NPCID.MoonLordFreeEye))
                         {
                             if (FargoSoulsUtil.HostCheck)
                             {
@@ -878,7 +877,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                default:
+                 default:
                     break;
 
             }
@@ -966,23 +965,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
-
                     if (Main.player[projectile.owner].ownedProjectileCounts[projectile.type] >= 4)
                     {
                         projectile.extraUpdates = 1;
                         projectile.position += projectile.velocity * 0.5f;
                         EModeCanHurt = true;
                         counter = -600;
-                    }
-                    else if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-                    {
-                        EModeCanHurt = false;
-                        projectile.position -= projectile.velocity;
-                        projectile.ai[0]--;
-                        projectile.alpha = 255;
-
-                        if (counter > 30 && Main.player[projectile.owner].ownedProjectileCounts[projectile.type] <= 1)
-                            projectile.timeLeft = 0;
                     }
                     break;
 
@@ -1402,43 +1390,36 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.PhantasmalSphere:
-                    if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
+                    EModeCanHurt = projectile.alpha == 0;
+
+                    //when from hand, nerf with telegraph and accel startup
+                    if (sourceNPC is NPC && sourceNPC.type == NPCID.MoonLordHand)
                     {
-                        EModeCanHurt = projectile.alpha == 0;
-
-                        //when from hand, nerf with telegraph and accel startup
-                        if (sourceNPC is NPC && sourceNPC.type == NPCID.MoonLordHand)
+                        if (projectile.ai[0] == -1) //sent to fly
                         {
-                            if (projectile.ai[0] == -1) //sent to fly
+                            if (++projectile.localAI[1] < 150)
+                                projectile.velocity *= 1.018f;
+
+                            if (projectile.localAI[0] == 0 && projectile.velocity.Length() > 11) //only do this once
                             {
-                                if (++projectile.localAI[1] < 150)
-                                    projectile.velocity *= 1.018f;
+                                projectile.localAI[0] = 1;
+                                projectile.velocity.Normalize();
 
-                                if (projectile.localAI[0] == 0 && projectile.velocity.Length() > 11) //only do this once
+                                /*
+                                if (FargoSoulsUtil.HostCheck && !WorldSavingSystem.MasochistModeReal)
                                 {
-                                    projectile.localAI[0] = 1;
-                                    projectile.velocity.Normalize();
-
-                                    /*
-                                    if (FargoSoulsUtil.HostCheck && !WorldSavingSystem.MasochistModeReal)
-                                    {
-                                        Projectile.NewProjectile(Entity.InheritSource(projectile), projectile.Center, projectile.velocity, ModContent.ProjectileType<PhantasmalSphereDeathray>(),
-                                            0, 0f, Main.myPlayer, 0f, projectile.identity);
-                                    }
-                                    */
-
-                                    projectile.netUpdate = true;
+                                    Projectile.NewProjectile(Entity.InheritSource(projectile), projectile.Center, projectile.velocity, ModContent.ProjectileType<PhantasmalSphereDeathray>(),
+                                        0, 0f, Main.myPlayer, 0f, projectile.identity);
                                 }
-                                if (projectile.localAI[0] != 0 && projectile.velocity.Length() > 9)
-                                {
-                                    projectile.velocity = projectile.velocity.ClampLength(0, 9);
-                                }
+                                */
+
+                                projectile.netUpdate = true;
+                            }
+                            if (projectile.localAI[0] != 0 && projectile.velocity.Length() > 9)
+                            {
+                                projectile.velocity = projectile.velocity.ClampLength(0, 9);
                             }
                         }
-                    }
-                    else
-                    {
-                        EModeCanHurt = true;
                     }
                     break;
 
@@ -2047,9 +2028,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
-                    if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                        Deerclops.SpawnFreezeHands(projectile, target);
-                    goto case ProjectileID.DeerclopsIceSpike;
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
                     target.AddBuff(BuffID.Frostburn, 150);

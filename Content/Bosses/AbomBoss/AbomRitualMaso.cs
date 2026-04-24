@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Timer++;
                 threshold = MathHelper.Lerp(2000f, 1100f, (float)Timer / StartTime);
             }
-                
+
         }
 
         public override Color? GetAlpha(Color lightColor)

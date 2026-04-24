@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override void SetDefaults()

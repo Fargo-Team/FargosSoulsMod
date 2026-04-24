@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 float angleOffsetMax = 0.2f;
                 float magicDepthNumber = 0.3f;
 
-                float yOffset = MathF.Cos(i  * 7.32f + MathF.Tau * player.miscCounter / 300f); // random bullshit
+                float yOffset = MathF.Cos(i * 7.32f + MathF.Tau * player.miscCounter / 300f); // random bullshit
                 yOffset *= yOffsetMax;
                 float angleOffset = MathF.Sin(i * 4.63f + MathF.Tau * player.miscCounter / 300f); // random bullshit
                 angleOffset *= angleOffsetMax;

@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Tiles
 {
     public class LivingWoodPlanksTile : ModTile
     {
-    public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;

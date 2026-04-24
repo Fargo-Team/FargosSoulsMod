@@ -1611,7 +1611,7 @@ CrystalSkull: {
 	/* Tooltip:
 		'''
 		Grants immunity to Dazed and Webbed
-		Increases damage dealt by 15% and damage taken by 20%
+		Increases damage dealt by 15%, but increases damage taken by 15%
 		Enemies are less likely to target you
 		Summons a crystal skull that charges energy as you attack, releasing a barrage once energy is fully charged
 		'Part of a collective consciousness'
@@ -3278,31 +3278,6 @@ LifeRevitalizer: {
 		''' */
 }
 
-ChampionMusicBox: {
-	// DisplayName: Music Box (Champions)
-	// Tooltip: Sakuzyo 'Ordeal'
-}
-
-DeviMusicBox: {
-	// DisplayName: Music Box (Deviantt)
-	// Tooltip: Yuri O 'Sparkly Strawberry Sunrise'
-}
-
-MutantMusicBox: {
-	// DisplayName: Music Box (Mutant)
-	// Tooltip: Sakuzyo 'Steel Red'
-}
-
-RePrologueMusicBox: {
-	// DisplayName: Music Box (???)
-	// Tooltip: Sakuzyo 'rePrologue'
-}
-
-StoriaMusicBox: {
-	// DisplayName: Music Box (???)
-	// Tooltip: Xi vs Sakuzyo 'Storia'
-}
-
 LifelightRelic: {
 	// DisplayName: Lifelight Relic
 	// Tooltip: ""
@@ -3712,51 +3687,6 @@ TouhouStaff: {
 	// Tooltip: Summons up to five yokais and fairies to fight for you
 }
 
-BaronP1MusicBox: {
-	// DisplayName: Music Box (Banished Baron - Phase 1)
-	// Tooltip: zentaque & Azathoth 'Will of the Waves'
-}
-
-BaronP2MusicBox: {
-	// DisplayName: Music Box (Banished Baron - Phase 2)
-	// Tooltip: zentaque & Azathoth 'Will of the Waves'
-}
-
-TrojanMusicBox: {
-	// DisplayName: Music Box (Trojan Squirrel)
-	// Tooltip: ProduceVGM 'Nuts And Bolts'
-}
-
-AbominationnP1MusicBox: {
-	// DisplayName: Music Box (Abominationn - Phase 1)
-	// Tooltip: Yuri O 'Laevateinn'
-}
-
-AbominationnP2MusicBox: {
-	// DisplayName: Music Box (Abominationn - Phase 2)
-	// Tooltip: Yuri O 'Laevateinn'
-}
-
-CoffinMusicBox: {
-	// DisplayName: Music Box (Cursed Coffin)
-	// Tooltip: zentaque & Azathoth 'Shifting Sands'
-}
-
-EridanusMusicBox: {
-	// DisplayName: Music Box (Eridanus)
-	// Tooltip: Yuri O 'Platinum Star'
-}
-
-LifelightMusicBox: {
-	// DisplayName: Music Box (Lifelight)
-	// Tooltip: ProduceVGM 'Illustrious Illuminescence'
-}
-
-MainMenuMusicBox: {
-	// DisplayName: Music Box (Main Menu)
-	// Tooltip: Sakuzyo 'Nein'
-}
-
 BaronMask: {
 	// DisplayName: Banished Baron Mask
 	// Tooltip: ""
@@ -4140,7 +4070,7 @@ TungstenSkewer: {
 		''' */
 }
 
-LivingWoodPlanksPlatform: {
+PlanksPlatform: {
 	// DisplayName: Living Wood Planks Platform
 	// Tooltip: ""
 }
@@ -4157,5 +4087,164 @@ Squirrelisa: {
 
 Terrorclaw: {
 	// DisplayName: Terrorclaw
+	/* Tooltip:
+		'''
+		Slash enemies at medium range
+		'The sinister appendage of a defeated foe...'
+		''' */
+}
+
+WiffleBat: {
+	// DisplayName: Wiffle Bat
+	/* Tooltip:
+		'''
+		Inflicts heavy chain knockback
+		Knock enemies into other enemies to deal extra damage
+		<right> to throw a ball into the air which can be hit by the bat
+		'The blood is gushing bright'
+		''' */
+}
+
+DesertEagle: {
+	// DisplayName: Desert Eagle
+	/* Tooltip:
+		'''
+		Converts musket balls into special rounds that deal extra damage if you hit the center
+		Reloads every 8 shots
+		<right> to manually reload
+		''' */
+}
+
+// CycleStyle: Press Up/Down to cycle through styles
+
+PlanksTable: {
+	// DisplayName: Living Wood Planks Table
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	// DisplayName: Living Wood Planks Bookcase
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	// DisplayName: Living Wood Planks Chair
 	// Tooltip: ""
+}
+
+PlanksDresser: {
+	// DisplayName: Living Wood Planks Dresser
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	// DisplayName: Living Wood Planks Piano
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	// DisplayName: Living Wood Planks Sink
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	// DisplayName: Living Wood Planks Sofa
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	// DisplayName: Living Wood Planks Workbench
+	// Tooltip: ""
+}
+
+PlanksLamp: {
+	// DisplayName: Living Wood Planks Lamp
+	// Tooltip: ""
+}
+
+PlanksLantern: {
+	// DisplayName: Living Wood Planks Lantern
+	// Tooltip: ""
+}
+
+PlanksBathtub: {
+	// DisplayName: Living Wood Planks Bathtub
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksCandelabra: {
+	// DisplayName: Living Wood Planks Candelabra
+	// Tooltip: ""
+}
+
+PlanksCandle: {
+	// DisplayName: Living Wood Planks Candle
+	// Tooltip: ""
+}
+
+PlanksChest: {
+	// DisplayName: Living Wood Planks Chest
+	// Tooltip: ""
+}
+
+PlanksClock: {
+	// DisplayName: Living Wood Planks Clock
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksDoor: {
+	// DisplayName: Living Wood Planks Door
+	// Tooltip: ""
+}
+
+PlanksToilet: {
+	// DisplayName: Living Wood Planks Toilet
+	// Tooltip: ""
+}
+
+PlanksBed: {
+	// DisplayName: Living Wood Planks Bed
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChandelier: {
+	// DisplayName: Living Wood Planks Ceiling Fan
+	// Tooltip: ""
+}
+
+InteractReset: {
+	// DisplayName: Interact Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all quest interations
+		''' */
+}
+
+SubmitReset: {
+	// DisplayName: Submit Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all claimed quests
+		''' */
+}
+
+BlockWorldSave: {
+	// DisplayName: Block World Save
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggle quests ability to save
+		Set to false and then rebuild to reset all quest progress
+		''' */
+}
+
+DeviQuestToggle: {
+	// DisplayName: Devi Quest Toggle
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggles the Deviantt Quest Board UI
+		''' */
 }

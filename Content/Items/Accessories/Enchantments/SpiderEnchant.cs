@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 player.SetCooldown<SpiderEffect>(30);
                 Vector2 spawnPos = Main.rand.NextVector2FromRectangle(target.Hitbox);
-                SoundEngine.PlaySound(SoundID.NPCHit29 with { Pitch = 0.1f}, spawnPos);
+                SoundEngine.PlaySound(SoundID.NPCHit29 with { Pitch = 0.1f }, spawnPos);
                 int count = Main.rand.Next(2, 4);
                 for (int i = 0; i < count; i++)
                 {

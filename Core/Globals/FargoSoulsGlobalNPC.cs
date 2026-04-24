@@ -110,6 +110,9 @@ namespace FargowiltasSouls.Core.Globals
         public int PureGazeTime;
         public bool SinisterIconFullFight;
         public float TimberArmorPen;
+        public int HeavyKnockbackTimer;
+        public int HeavyKnockbackDamage;
+        public int HeavyKnockbackPlayer;
 
         public int GrazeCD;
 
@@ -254,9 +257,40 @@ namespace FargowiltasSouls.Core.Globals
 
             if (MushroomBounceCD > 0)
                 MushroomBounceCD--;
+
+            HeavyKnockbackLogic(npc);
+
             return retval;
         }
 
+        void HeavyKnockbackLogic(NPC npc)
+        {
+            if (HeavyKnockbackTimer > 0)
+            {
+                HeavyKnockbackTimer--;
+                if (!HeavyKnockbackPlayer.IsWithinBounds(Main.maxPlayers))
+                    return;
+                Player player = Main.player[HeavyKnockbackPlayer];
+                if (player == null)
+                    return;
+
+                foreach (var n in Main.ActiveNPCs)
+                {
+                    if (npc.whoAmI != n.whoAmI && n.Hostile())
+                    {
+                        var hitbox = npc.Hitbox;
+                        hitbox.Inflate(12, 12);
+                        if (hitbox.Intersects(n.Hitbox))
+                        {
+                            player.ApplyDamageToNPC(npc, HeavyKnockbackDamage, 12f, n.HorizontalDirectionTo(npc.Center).NonZeroSign(), true, DamageClass.Melee);
+                            player.ApplyDamageToNPC(n, HeavyKnockbackDamage, 12f, npc.HorizontalDirectionTo(n.Center).NonZeroSign(), true, DamageClass.Melee);
+                            HeavyKnockbackTimer = 0;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
 
         public override void PostAI(NPC npc)
         {
@@ -314,7 +348,7 @@ namespace FargowiltasSouls.Core.Globals
                     if (Vector2.Distance(Main.MouseWorld, FargoSoulsUtil.ClosestPointInHitbox(npc.Hitbox, Main.MouseWorld)) < 80)
                     {
                         if (modPlayer.SoulofTheMaster) PureGazeTime = PungentGazeBuff.MAX_TIME;
-                        else PureGazeTime ++;
+                        else PureGazeTime++;
                     }
                     else if (PureGazeTime >= 3) PureGazeTime -= 3;
 
@@ -394,14 +428,14 @@ namespace FargowiltasSouls.Core.Globals
                 else c = Color.Lerp(titanium, cobalt, (decider - 50) / 10f);
 
                 drawColor = Color.Lerp(Color.White, c, 0.5f);
-                Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, c.R/255f, c.G/255f, c.B/255f);
+                Lighting.AddLight((int)npc.Center.X / 16, (int)npc.Center.Y / 16, c.R / 255f, c.G / 255f, c.B / 255f);
             }
 
             if (IvyVenom)
             {
                 int type = IvyVenomTime >= 420 ? DustID.JungleSpore : DustID.DryadsWard;
                 int frequency = IvyVenomTime >= 420 ? 4 : 8;
-                if (MagicalCurse) 
+                if (MagicalCurse)
                     frequency /= 2;
 
                 if (Main.rand.NextBool(frequency))
@@ -564,7 +598,7 @@ namespace FargowiltasSouls.Core.Globals
                 Vector2 vel = Main.rand.NextVector2Circular(2, 2);
                 vel.Y -= npc.height / 10;
                 Vector2 scale = Vector2.One * Main.rand.NextFloat(0.5f, 1.5f);
-                if (Main.rand.NextBool()) 
+                if (Main.rand.NextBool())
                     new ExpandingBloomParticle(randompos, vel, Color.DarkRed, scale, Vector2.Zero, 30).Spawn();
                 Lighting.AddLight(npc.position, TorchID.Crimson);
             }
@@ -579,7 +613,7 @@ namespace FargowiltasSouls.Core.Globals
                     Vector2 sparkCenter = npc.Center + sparkDir * sparkDistance * 2;
                     float sparkTime = 15;
                     Vector2 sparkVel = (npc.Center - sparkCenter) / sparkTime;
-                    float sparkScale = MathHelper.Lerp(0.25f, 1.5f,ratio);
+                    float sparkScale = MathHelper.Lerp(0.25f, 1.5f, ratio);
                     Particle spark = new SmallSparkle(npc.Center, sparkVel, Color.Red, sparkScale, (int)sparkTime);
                     spark.Spawn();
                 }
@@ -726,7 +760,7 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (npc.lifeRegen > 0)
                     npc.lifeRegen = 0;
-                int dmg = 60 + (IvyVenomTime/3);
+                int dmg = 60 + (IvyVenomTime / 3);
                 npc.lifeRegen -= dmg;
                 if (damage < dmg / 4)
                     damage = (dmg / 4);
@@ -973,7 +1007,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             // copied from NPCLoot
             // unnecessary from OnKill but still
-            if (Main.netMode == NetmodeID.MultiplayerClient || (Main.getGoodWorld && !NPC.downedBoss3 && 
+            if (Main.netMode == NetmodeID.MultiplayerClient || (Main.getGoodWorld && !NPC.downedBoss3 &&
                 (npc.type == NPCID.AngryBones || npc.type == NPCID.AngryBonesBig || npc.type == NPCID.AngryBonesBigHelmet || npc.type == NPCID.AngryBonesBigMuscle || npc.type == NPCID.DarkCaster || npc.type == NPCID.CursedSkull || npc.type == NPCID.DungeonSlime)))
                 return;
 
@@ -1054,9 +1088,9 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-            static IItemDropRule BossDrop(int item)
+            static IItemDropRule BossDrop(int item, bool guaranteeInEmode = false)
             {
-                return new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
+                return new DropBasedOnEMode(ItemDropRule.Common(item, guaranteeInEmode ? 1 : 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
             }
 
             switch (npc.type)
@@ -1085,7 +1119,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.DD2DarkMageT1:
                 case NPCID.DD2DarkMageT3:
-                    npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>()));
+                    npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>(), true));
                     break;
 
                 case NPCID.QueenBee:
@@ -1158,6 +1192,11 @@ namespace FargowiltasSouls.Core.Globals
                         ItemID.ThornHook));
                     break;
 
+
+                case NPCID.Nymph:
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 4));
+                    break;
+
                 default:
                     break;
             }
@@ -1214,7 +1253,7 @@ namespace FargowiltasSouls.Core.Globals
         public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
         {
             OnHitByEither(npc, Main.player[projectile.owner], damageDone);
-            
+
         }
 
         // TODO: damageDone or hitInfo.Damage ?
@@ -1281,7 +1320,7 @@ namespace FargowiltasSouls.Core.Globals
                     divisor = 35;
                     mult = 1f;
                 }
-                modifiers.FlatBonusDamage += (int) (mult * player.GetCooldown<EbonwoodEffect>() / divisor);
+                modifiers.FlatBonusDamage += (int)(mult * player.GetCooldown<EbonwoodEffect>() / divisor);
             }
 
             if (TimberArmorPen > 0)

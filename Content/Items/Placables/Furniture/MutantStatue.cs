@@ -1,14 +1,14 @@
 using FargowiltasSouls.Assets.Textures;
+using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class MutantStatue : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.MutantStatue.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
         public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;

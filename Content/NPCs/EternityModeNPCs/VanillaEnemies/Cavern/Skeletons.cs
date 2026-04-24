@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
 
         }
-        
+
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
             return false;
@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 return true;
             }
             string name = "Skeleton_Armless";
-            Rectangle armSource = new Rectangle(0,0,16,8);
+            Rectangle armSource = new Rectangle(0, 0, 16, 8);
             switch (npc.type)
             {
                 case NPCID.HeadacheSkeleton:
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     armSource.Y = 60;
                     break;
             }
-            Asset<Texture2D> skele =  FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", name).Asset;
+            Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", name).Asset;
             Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms").Asset;
             Asset<Texture2D> sword = TextureAssets.Item[ItemID.BoneSword];
             if (npc.type == NPCID.SkeletonAstonaut) sword = TextureAssets.Item[ItemID.GreenPhaseblade];
@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
             float x = (1 - AttackTimer / (float)TelegraphTime) * 0.8f;
             DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime && AttackTimer > 0 ? x : 0);
-            
+
             return false;
         }
         public override bool SafePreAI(NPC npc)
@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 return base.SafePreAI(npc);
             }
-            
+
             npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
             if (AttackTimer < 0) // cd
                 AttackTimer++;
@@ -160,14 +160,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             if (AttackTimer > 0)
             {
-                
+
                 if (!npc.HasPlayerTarget)
                 {
                     AttackTimer = 0;
                     npc.netUpdate = true;
                     NetSync(npc);
                 }
-                
+
                 else if (Main.player[npc.target] is Player player && player.Alive())
                 {
                     npc.knockBackResist = 0f;
@@ -215,16 +215,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             else
             {
-                Point tile = (npc.BottomLeft + new Vector2(0,1)).ToTileCoordinates() + new Point(-4 * npc.spriteDirection, 0);
+                Point tile = (npc.BottomLeft + new Vector2(0, 1)).ToTileCoordinates() + new Point(-4 * npc.spriteDirection, 0);
                 if (Collision.SolidCollision(tile.ToWorldCoordinates(), 1, 1, true))
                 {
                     Dust d = Dust.NewDustDirect(tile.ToWorldCoordinates() - new Vector2(0, 10), 16, 1, DustID.Bone);
                     d.velocity *= 0;
                     d.noGravity = true;
                 }
-                
+
             }
-                return base.SafePreAI(npc);
+            return base.SafePreAI(npc);
         }
     }
 }

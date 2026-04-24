@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         private Vector2 originPos = Vector2.Zero;
         public override void AI()
-        {   
+        {
             if (Projectile.localAI[0] < 6)
             {
                 Projectile.localAI[0]++;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 #endregion
                 if (foundTarget && Projectile.ai[0] > 0)
                 {
-                    
+
                     NPC npc = Main.npc[(int)Projectile.ai[0]];
                     if (npc.active && npc.CanBeChasedBy()) //target is still valid
                     {

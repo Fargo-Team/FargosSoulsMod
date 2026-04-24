@@ -1,9 +1,9 @@
-﻿using System.Linq;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -27,13 +27,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (npc.velocity.Y == 0)
                     Timer++;
 
-                if (Timer % 10 == 0 && Timer != 0) 
-                    SoundEngine.PlaySound(SoundID.Zombie55 with {Pitch = MathHelper.Lerp(0, 1, Timer/15f)}, npc.Center);
+                if (Timer % 10 == 0 && Timer != 0)
+                    SoundEngine.PlaySound(SoundID.Zombie55 with { Pitch = MathHelper.Lerp(0, 1, Timer / 15f) }, npc.Center);
                 if (Timer > 0)
                 {
                     //rapid flashing
                     if (Timer % 5 > 2.5f) npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.25f, 0.2f);
-                    else npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.75f, 0.2f);;
+                    else npc.Opacity = MathHelper.Lerp(npc.Opacity, 0.75f, 0.2f); ;
 
                     if (Timer >= 30)
                     {

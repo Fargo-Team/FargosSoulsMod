@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.height = 42;
             Item.rare = ItemRarityID.Green;
             //Item.UseSound = SoundID.Item1;
-            
+
             Item.value = Item.sellPrice(0, 0, 40);
             Item.noMelee = true;
             Item.noUseGraphic = true;
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             CreateRecipe()
             .AddIngredient(ItemID.TungstenBar, 10)
             .AddIngredient(ItemID.Sapphire, 1)
-            .AddIngredient(ModContent.ItemType<LivingWoodPlanks>(), 15)
+            .AddIngredient<LivingWoodPlanks>(15)
             .AddIngredient(ItemID.Chain, 15)
             .AddTile(TileID.Anvils)
             .Register();
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             CreateRecipe()
             .AddIngredient(ItemID.SilverBar, 10)
             .AddIngredient(ItemID.Sapphire, 1)
-            .AddIngredient(ModContent.ItemType<LivingWoodPlanks>(), 15)
+            .AddIngredient<LivingWoodPlanks>(15)
             .AddIngredient(ItemID.Chain, 15)
             .AddTile(TileID.Anvils)
             .Register();

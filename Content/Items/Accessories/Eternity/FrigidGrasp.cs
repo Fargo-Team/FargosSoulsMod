@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
 
         public override void SetStaticDefaults()
-        {            
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         //public override bool CanRightClick() => true;
         //public override void RightClick(Player player)
         //{
-            //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
+        //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
         //}
     }
     /*

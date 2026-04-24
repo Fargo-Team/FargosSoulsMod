@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.TurtleShellBroken = false;
                 modPlayer.TurtleShellHP = TurtleShellMaxHP;
             }
-               
+
 
             if (modPlayer.ShellHide == true)
             {
@@ -238,7 +238,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
         }
-        
+
         public static float TurtleDR(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();

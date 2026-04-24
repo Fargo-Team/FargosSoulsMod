@@ -1,12 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Home(target, 20 - slow + Timer);
                     if (Timer > 30 + slow)
                         Timer = 30 + slow;
-                break;
+                    break;
 
                 case 2: //vel starts upwards
                 case 3: //vel starts downwards
@@ -135,8 +135,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                     if (Timer > 15 && Timer < 30)
                         Projectile.velocity *= 0.95f;
-                    else if (Timer == 30) 
-                    { 
+                    else if (Timer == 30)
+                    {
                         Projectile.velocity *= 0.3f;
                         Projectile.ResetLocalNPCHitImmunity();
                     }

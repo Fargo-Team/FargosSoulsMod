@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient(null, "MinerEnchant")
+            .AddIngredient<MinerEnchant>()
             .AddIngredient(ItemID.HandOfCreation)
             .AddIngredient(ItemID.Toolbelt)
             .AddIngredient(ItemID.Toolbox)

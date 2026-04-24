@@ -1,12 +1,12 @@
-﻿using System;
-using System.Linq;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             float endMult = forceEffect ? 1f : (4f / 5);
             player.endurance += 0.01f * endMult * player.GetCooldown<EbonwoodEffect>() / 50;
 
-            
+
             CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "EbonwoodEnchant").Value, EbonwoodEnchant.NameColor,
                 () => Main.LocalPlayer.GetCooldown<EbonwoodEffect>() / chargeCap, true, activeFunction: () => player.HasEffect<EbonwoodEffect>());
 

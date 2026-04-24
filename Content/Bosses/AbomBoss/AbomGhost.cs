@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
-            
+
             ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.WispDye);
             shader.Apply(Projectile, new Terraria.DataStructures.DrawData?());
 

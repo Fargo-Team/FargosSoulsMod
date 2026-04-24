@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Nekomi", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 
@@ -168,7 +168,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             .AddIngredient(ItemID.Silk, 10)
             .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 6)
             .AddIngredient(ItemID.PinkGel, 5)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
             .AddTile(TileID.Loom)
 
             .Register();

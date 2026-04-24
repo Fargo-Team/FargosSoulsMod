@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
     public class MainframePainting : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.MainframePainting.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
 
         public override void SafeModifyTooltips(List<TooltipLine> list)
         {

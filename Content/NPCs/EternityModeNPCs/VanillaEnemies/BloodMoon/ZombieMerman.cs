@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                                 npc.MaxFallSpeedMultiplier *= 1f;
                                 npc.ai[1]++;
                             }
-                                
+
                         }
                     }
                     JumpTimer = 0;

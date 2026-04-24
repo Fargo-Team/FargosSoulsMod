@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             FargoSoulsPlayer localModPlayer = Main.LocalPlayer.FargoSouls();
 
-            
+
 
             //FargoSoulsUtil.AuraDust(Projectile, AuraSize, DustID.GoldCoin);
             if (FargoSoulsUtil.ClosestPointInHitbox(Main.LocalPlayer.Hitbox, Projectile.Center).Distance(Projectile.Center) < AuraSize(player))

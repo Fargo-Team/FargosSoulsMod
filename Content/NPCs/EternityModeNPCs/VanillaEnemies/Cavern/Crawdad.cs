@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (npc.type != NPCID.Crab && AttackTimer > AttackThreshold - Telegraph && AttackTimer < AttackThreshold) 
+            if (npc.type != NPCID.Crab && AttackTimer > AttackThreshold - Telegraph && AttackTimer < AttackThreshold)
                 npc.frame.Y = Frame * frameHeight;
         }
     }

@@ -141,14 +141,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else
                 WaterwallDistance = (int)MaxDistance;
-                //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
+            //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
 
-                WaterWalls(Projectile.Center, WaterwallDistance);
+            WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
 
             if (WaterwallDistance == (int)MaxDistance)
                 SparkParticles(Projectile.Center, WaterwallDistance);
-        }   
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
@@ -249,7 +249,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (ValidProjs.Contains(p.type))
+                if (ValidProjs.AsReadOnly().Contains(p.type))
                 {
                     int dir = p.velocity.X.NonZeroSign();
                     if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X < location.X - threshold))

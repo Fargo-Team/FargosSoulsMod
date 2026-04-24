@@ -3,8 +3,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.AubreyFlower
 {
-    [AutoloadEquip(EquipType.Head)]   
-    
+    [AutoloadEquip(EquipType.Head)]
+
     public class FortissimoHairpin : PatreonModItem
     {
         public override void SetDefaults()

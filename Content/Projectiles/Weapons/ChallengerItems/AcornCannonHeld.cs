@@ -1,10 +1,10 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
                 }
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(SoundID.Item61 with { Pitch = -0.3f}, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Item61 with { Pitch = -0.3f }, Projectile.Center);
                 RotationTimer = 10;
             }
             else

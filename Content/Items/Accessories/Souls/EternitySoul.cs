@@ -223,14 +223,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                     }
                 }
             }
-            
+
         }
     }
     public class EternityTin : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternitySoul>();
-        
+
     }
 
 }

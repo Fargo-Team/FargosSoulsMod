@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Projectile.scale = MathHelper.Lerp(Projectile.scale, 3f, 0.1f);
                 Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1f, 0.1f);
             }
-                
+
             Projectile.rotation += Projectile.velocity.Length() * 0.075f * Math.Sign(Projectile.velocity.X);
             Projectile.alpha = (int)(150 * Math.Sin(++Projectile.localAI[0] / 3));
 
@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 offset = Main.rand.NextVector2Circular(10, 10) * interpolant;
                 //drawColor = Color.Lerp(drawColor, Color.White, interpolant);
             }
-                
+
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), drawColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             Main.spriteBatch.ResetToDefault();
             return false;

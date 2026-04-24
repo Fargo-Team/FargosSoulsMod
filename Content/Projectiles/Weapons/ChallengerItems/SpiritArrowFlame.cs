@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 {
                     if (Main.npc[(int)Projectile.ai[1]].active) //nestled for no index error
                     {
-                        
+
                         Vector2 vectorToIdlePosition = Main.npc[(int)Projectile.ai[1]].Center - Projectile.Center;
                         float distance = vectorToIdlePosition.Length();
                         float speed = 20000f / (2000f + distance * distance);

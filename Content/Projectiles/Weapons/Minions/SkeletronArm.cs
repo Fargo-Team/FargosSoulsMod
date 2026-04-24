@@ -1,7 +1,7 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            
+
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool? CanDamage() => Projectile.scale > 0 ? base.CanDamage() : false;
 
-        public override void  AI()
+        public override void AI()
         {
             Player player = Main.player[Projectile.owner];
             if (player.active && !player.dead && player.FargoSouls().SkeletronArms)
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 else
                 {
                     Projectile.ai[1]--;
-                    
+
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.08f);
                 }
             }
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.scale -= 0.05f;
                 else
                     Projectile.scale = 0;
-                    Projectile.ai[2] = 0;
+                Projectile.ai[2] = 0;
                 Projectile.ai[1] = -2;
                 Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.08f);
                 Projectile.rotation = MathHelper.ToRadians(90);
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.Distance(player.Center) > 300)
             {
                 Projectile.Center = player.Center + Projectile.AngleFrom(player.Center).ToRotationVector2() * 300;
-                
+
             }
         }
 
@@ -141,18 +141,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             var arm = FargoAssets.GetTexture2D(path, "NecroBrewArmInner");
             var arm2 = FargoAssets.GetTexture2D(path, "NecroBrewArmOuter");
 
-            Vector2 wrist = Projectile.Center + new Vector2(0, Projectile.height/2).RotatedBy(Projectile.rotation - MathHelper.PiOver2);
+            Vector2 wrist = Projectile.Center + new Vector2(0, Projectile.height / 2).RotatedBy(Projectile.rotation - MathHelper.PiOver2);
 
             float distPlayer = wrist.Distance(player.Center);
             float armlength = 64 * Projectile.scale;
             float armlengthsqr = MathF.Pow(armlength, 2);
-            
-            float forarmAngle = MathF.Acos((MathF.Pow(distPlayer, 2)) / (2*distPlayer*armlength));
+
+            float forarmAngle = MathF.Acos((MathF.Pow(distPlayer, 2)) / (2 * distPlayer * armlength));
             if (MathHelper.ToDegrees(forarmAngle) is float.NaN) forarmAngle = 0;
-            
+
             //if (Projectile.ai[0] == 1)
             //Main.NewText(MathHelper.ToDegrees(forarmAngle));
-            Vector2 jointPos = wrist + (wrist.AngleTo(player.Center) + forarmAngle * -Projectile.ai[0]).ToRotationVector2()*armlength;
+            Vector2 jointPos = wrist + (wrist.AngleTo(player.Center) + forarmAngle * -Projectile.ai[0]).ToRotationVector2() * armlength;
             float armScale = Projectile.scale;
 
             Main.EntitySpriteDraw(arm2.Value, wrist - Main.screenPosition, null, Projectile.GetAlpha(lightColor), wrist.AngleTo(jointPos) - MathHelper.PiOver2, new Vector2(arm2.Value.Width, -20) / 2, armScale, SpriteEffects.None);

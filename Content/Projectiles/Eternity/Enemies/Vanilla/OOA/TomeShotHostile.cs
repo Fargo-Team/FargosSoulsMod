@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                 drawColor = Projectile.GetAlpha(Color.White);
             Main.EntitySpriteDraw(texture2D13, drawPosition, rectangle, drawColor, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
-            
+
             return false;
         }
     }

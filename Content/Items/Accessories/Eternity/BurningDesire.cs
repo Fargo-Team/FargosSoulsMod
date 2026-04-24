@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 26));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-           
+
         }
 
         public override void SetDefaults()

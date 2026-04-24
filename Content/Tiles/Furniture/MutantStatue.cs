@@ -9,14 +9,14 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
 {
     public class MutantStatue : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.MutantStatue.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
             Main.tileObsidianKill[Type] = true;
             Main.tileNoAttach[Type] = true;
 
-            
+
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
             TileObjectData.newTile.StyleMultiplier = 2;

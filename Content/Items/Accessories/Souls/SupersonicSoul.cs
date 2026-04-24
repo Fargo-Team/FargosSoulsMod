@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             if (player.AddEffect<SupersonicRocketBoots>(item))
             {
                 player.rocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
-                player.vanityRocketBoots = ArmorIDs.RocketBoots.SimpleRocketBoots; 
+                player.vanityRocketBoots = ArmorIDs.RocketBoots.SimpleRocketBoots;
                 player.rocketTimeMax = 14;
             }
 
@@ -135,20 +135,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class RunSpeed : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
-        
+
         public override int ToggleItemType => ModContent.ItemType<SupersonicSoul>();
     }
     public class NoMomentum : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ModContent.ItemType<SupersonicSoul>();
-        
+
     }
     public class SupersonicRocketBoots : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ItemID.RocketBoots;
-        
+
     }
     public class SupersonicJumps : AccessoryEffect
     {
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ItemID.FlyingCarpet;
-        
+
     }
     public class SupersonicDashEffect : AccessoryEffect
     {

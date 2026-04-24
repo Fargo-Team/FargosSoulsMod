@@ -1,7 +1,7 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -95,9 +95,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 if (Timer == 0)
                     SwingDirection = 1;
                 float Swing = 13; //higher value = less swing
-                //Projectile.localNPCHitCooldown = OrigAnimMax;   //only hit once per swing
-                                                                //projectile.ai[1] is time from spawn
-                                                                //Extension is between 0 and 1
+                                  //Projectile.localNPCHitCooldown = OrigAnimMax;   //only hit once per swing
+                                  //projectile.ai[1] is time from spawn
+                                  //Extension is between 0 and 1
                 if (Projectile.timeLeft > OrigAnimMax)
                 {
                     Projectile.timeLeft = OrigAnimMax;
@@ -158,7 +158,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            
+
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         ModContent.ProjectileType<TreeChainsawSplinter>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
                 }
             }
-            
+
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {

@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Terraria;
 using Terraria.GameContent.Bestiary;

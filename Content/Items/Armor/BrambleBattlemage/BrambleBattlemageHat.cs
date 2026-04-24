@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 
@@ -90,11 +90,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 int useTime = item.useTime;
                 // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
                 // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
-                if (item.useAnimation < item.useTime) 
+                if (item.useAnimation < item.useTime)
                     useTime = item.useAnimation;
                 int manaCost = (int)Math.Ceiling(50f * useTime / 60f);
+                float reduce = 1f;
+                float mult = 1f;
+                CombinedHooks.ModifyManaCost(player, item, ref reduce, ref mult);
+                manaCost = (int)(manaCost * reduce * mult);
 
-                if (player.CheckMana(manaCost, true, false))
+                if (player.CheckMana(item, manaCost, true, false))
                 {
                     if (player.whoAmI == Main.myPlayer)
                     {
@@ -104,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float damage = item.damage * 2f / 3f;
                             damage *= player.ActualClassDamage(DamageClass.Magic) / player.ActualClassDamage(DamageClass.Melee);
                             int p = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
-                            
+
                         }
                     }
                     player.manaRegenDelay = player.maxRegenDelay;
@@ -137,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 if (item.useAnimation < item.useTime)
                     useSpeed = item.useAnimation;
             }
-                
+
             else if (projectile != null && player.HeldItem != null)
             {
                 useSpeed = player.HeldItem.useTime;
@@ -146,7 +150,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 if (projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown > 0 && projectile.localNPCHitCooldown < useSpeed)
                     useSpeed = projectile.localNPCHitCooldown;
             }
-               
+
 
             float gen = 100f * useSpeed / 60f;
             player.statMana += (int)gen;

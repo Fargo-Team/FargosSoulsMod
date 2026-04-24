@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
-    }   
+    }
 }
 
 

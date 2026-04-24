@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Achievements
             Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Collector);
 
             // infinite torture nexus.
-            AddItemCraftCondition("CraftEnchantmentCondition", 
+            AddItemCraftCondition("CraftEnchantmentCondition",
                 [
                 ModContent.ItemType<AdamantiteEnchant>(),
                 ModContent.ItemType<AncientCobaltEnchant>(),

@@ -149,7 +149,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 DrinkStart = Timer;
                 SoundEngine.PlaySound(SoundID.Item3, npc.Center);
             }
-            else if (pColor.HasValue && Timer > timer) {
+            else if (pColor.HasValue && Timer > timer)
+            {
                 Vector2 pos = npc.TopLeft + Main.rand.NextFloat(0, npc.width) * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY;
                 new SparkParticle(pos, -1 * Vector2.UnitY, pColor.Value, 0.2f, 9).Spawn();
             }
@@ -307,7 +308,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             Vector2 offset = npc.spriteDirection * npc.scale * 10 * Vector2.UnitX.RotatedBy(rot);
 
             Main.EntitySpriteDraw(texture, npc.Center - screenPos + offset, frame, new(255, 255, 255), rot, frame.Size() / 2, npc.scale * 1.2f, flip);
-            Main.EntitySpriteDraw(texture, npc.Center - screenPos + offset, frame, drawColor, rot, frame.Size()/2, npc.scale, flip);
+            Main.EntitySpriteDraw(texture, npc.Center - screenPos + offset, frame, drawColor, rot, frame.Size() / 2, npc.scale, flip);
             return false;
         }
     }

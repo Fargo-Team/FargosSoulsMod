@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 Projectile.Kill();
             }
 
-                Timer++;
+            Timer++;
             Projectile.Opacity = Timer / Duration;
             if (Timer >= Duration)
             {

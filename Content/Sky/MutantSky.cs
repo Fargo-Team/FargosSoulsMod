@@ -239,7 +239,7 @@ namespace FargowiltasSouls.Content.Sky
 
             // aurora
 
-            
+
             spriteBatch.UseBlendState(BlendState.Additive);
 
             int timer = (int)(Main.GlobalTimeWrappedHourly * 60f);
@@ -256,11 +256,11 @@ namespace FargowiltasSouls.Content.Sky
                 var ray = new LightRay(rayPos, velocity, rayRot, rayRotSpeed, rayTime);
                 LightRays.Add(ray);
             }
-            
+
 
             Vector2 lightRayOrigin = Vector2.UnitX * rayTexture.Width() / 2;
             List<LightRay> removeRays = [];
-            for (int i = 0; i <  LightRays.Count; i++)
+            for (int i = 0; i < LightRays.Count; i++)
             {
                 var ray = LightRays[i];
                 ray.TimeLeft--;
@@ -329,7 +329,7 @@ namespace FargowiltasSouls.Content.Sky
 
             spriteBatch.Draw(
                 ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value,
-                new Rectangle((int)(zoomedScreenPos.X - Main.screenPosition.X), (int)(zoomedScreenPos.Y - Main.screenPosition.Y), (int)zoomedScreenWidth, (int)zoomedScreenHeight), 
+                new Rectangle((int)(zoomedScreenPos.X - Main.screenPosition.X), (int)(zoomedScreenPos.Y - Main.screenPosition.Y), (int)zoomedScreenWidth, (int)zoomedScreenHeight),
                 (FargoSoulsUtil.AprilFools ? Color.Red : Color.Blue) * shaderIntensity * 0.15f);
         }
 

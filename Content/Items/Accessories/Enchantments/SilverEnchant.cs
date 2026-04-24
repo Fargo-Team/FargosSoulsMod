@@ -14,12 +14,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     [AutoloadEquip(EquipType.Shield)]
     public class SilverEnchant : BaseEnchant
     {
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<ParryEffect>()];
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            
+
         }
 
         public override Color nameColor => new(180, 180, 204);

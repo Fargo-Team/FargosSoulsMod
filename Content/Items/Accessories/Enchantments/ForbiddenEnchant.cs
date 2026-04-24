@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     CooldownBarManager.Activate("ForbiddenTornadoCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ForbiddenEnchant").Value, new(231, 178, 28),
                         () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / Cooldown(Main.LocalPlayer), activeFunction: Main.LocalPlayer.HasEffectEnchant<ForbiddenEffect>, displayAtFull: false);
             }
-                
+
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {

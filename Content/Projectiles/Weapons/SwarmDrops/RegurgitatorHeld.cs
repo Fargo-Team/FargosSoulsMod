@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
@@ -7,6 +5,8 @@ using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         else vel *= 1.5f;
                         if (HungryCounter == 4)
                             vel /= 3;
-                        
+
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, vel, ModContent.ProjectileType<RegurgitatorMass>(), Projectile.damage * 10, Projectile.knockBack, Projectile.owner, HungryCounter);
                         HungryCounter++;
                         ReleaseHungry--;
@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 scale += ReleaseHungry / 20f;
             }
 
-            if (shake < 0) 
+            if (shake < 0)
                 shake = 0;
             drawPos += Main.rand.NextVector2CircularEdge(shake, shake);
 

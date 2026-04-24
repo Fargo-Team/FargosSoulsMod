@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
                         Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
                     }
-                
+
                 /*Texture2D texture = TextureAssets.Chain12.Value;
                 Vector2 connector = Projectile.Center;
                 Vector2 myOrigin = ChainOrigin;

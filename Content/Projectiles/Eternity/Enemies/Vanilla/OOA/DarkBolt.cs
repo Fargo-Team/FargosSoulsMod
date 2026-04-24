@@ -1,10 +1,10 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria.ID;
-using Terraria;
-using Terraria.ModLoader;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Terraria;
 using Terraria.Audio;
-using FargowiltasSouls.Content.Buffs.Eternity;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 {
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             Projectile.rotation += 0.05f;
             Player player = Main.player[(int)target];
             Lighting.AddLight(Projectile.Center, TorchID.Pink);
-            
+
             if (state == 0)
             {
                 Projectile.velocity *= 1.03f;

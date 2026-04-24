@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         {
             Main.projFrames[Projectile.type] = 5;
         }
-        public override void SetDefaults() 
+        public override void SetDefaults()
         {
             Projectile.width = 30;
             Projectile.height = 68;
@@ -42,11 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Player player = Main.player[Projectile.owner];
 
             Vector2 playerRotatedPoint = player.RotatedRelativePoint(player.MountedCenter, true);
-            if (Main.myPlayer == Projectile.owner)
-            {
-                Projectile.velocity = player.DirectionTo(Main.MouseWorld);
-            }
-
+            Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
             float rot = Projectile.velocity.ToRotation();
 
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);

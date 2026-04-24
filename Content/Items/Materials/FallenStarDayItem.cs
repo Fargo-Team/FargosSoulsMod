@@ -1,13 +1,13 @@
-﻿using Terraria.ID;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ModLoader;
 using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
     public class FallenStarDayItem : ModItem
-    {   
+    {
         public override string Texture => "Terraria/Images/Item_75";
 
         public override void SetStaticDefaults()

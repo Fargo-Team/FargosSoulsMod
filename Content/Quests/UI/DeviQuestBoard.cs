@@ -44,10 +44,14 @@ namespace FargowiltasSouls.Content.Quests.UI
         {
 
         }
+        public override void OnLoad()
+        {
+            CombinedUI.AddUI<DeviQuestBoard>(Language.GetText("Mods.FargowiltasSouls.UI.DeviQuestBoard.Menu"), 5);
+        }
 
         public override void UpdateUI()
         {
-            if (Main.gameMenu || Main.playerInventory)
+            if (Main.gameMenu || !Main.playerInventory)
                 FargoUIManager.Close(this);
         }
         public override void OnOpen()

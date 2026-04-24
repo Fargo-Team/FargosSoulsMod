@@ -10,7 +10,67 @@ QuestComplete: Quest Complete!
 
 // DO NOT ADD QUESTS ABOVE
 // Fargo Quests
+Dandelion: {
+	Name: Angry Dandelion
+	Description: TODO
+}
 
+Pinky: {
+	Name: Pinky
+	Description: TODO
+}
+
+Nymph: {
+	Name: With You in the Dark
+	Description: TODO
+}
+
+Tim: {
+	Name: I Can Smell You From A Mile Away
+	Description: TODO
+}
+
+Mimic: {
+	Name: Mimic
+	Description: TODO
+}
+
+UndeadMiners: {
+	Name: Undead Miners
+	Description: TODO
+}
+
+Tyrantlion: {
+	Name: Ruler of the Sands
+	Description: TODO
+}
+
+DoctorBones: {
+	Name: Finder's Keepers
+	Description: TODO
+}
+
+RainbowSlime: {
+	Name: Gelatin Parfait
+	Description: TODO
+}
+
+RuneWizard: {
+	Name: Rune Wizard
+	Description: TODO
+}
+
+DungeonGuardian: {
+	Name: Dungeon Guardian
+	Description: TODO
+}
+
+Dreadnautilus: {
+	Name: Dreadnautilus
+	Description: TODO
+}
+
+// TESTING
 Tutorial1: {
 	Name: Tutorial Quest
 	Description: My first tutorial quest!

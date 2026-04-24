@@ -267,7 +267,7 @@ namespace FargowiltasSouls.Content.Quests
         {
             foreach (var reward in rewards)
             {
-                Item.NewItem(null, player.Center, reward.GetItem(), reward.GetStack());
+                Item.NewItem(player.GetSource_GiftOrReward(), player.Center, reward.GetItem(), reward.GetStack());
             }
         }
         #endregion

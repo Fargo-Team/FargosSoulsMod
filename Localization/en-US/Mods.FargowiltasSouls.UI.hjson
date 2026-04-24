@@ -1,5 +1,17 @@
 SoulToggler: "[s:FargowiltasSouls/EffectToggler] Effect Toggles"
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Active Skills"
+
+DeviQuestBoard: {
+	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
+	Title: Quest Board
+	InfoBlank: Select a Quest!
+	TaskButton: Tasks
+	RewardButton: Rewards
+	SubmitButton: Submit
+	TasksHeader: Current Tasks
+	RewardsHeader: Completion Rewards
+}
+
 Standard: Standard Mode
 Eternity: Eternity Mode
 Masochist: Masochist Mode
@@ -108,14 +120,4 @@ Categories: {
 	Ranged: Ranged
 	Magic: Magic
 	Summon: Summoner
-}
-
-DeviQuestBoard: {
-	Title: Quest Board
-	InfoBlank: Select a Quest!
-	TaskButton: Tasks
-	RewardButton: Rewards
-	SubmitButton: Submit
-	TasksHeader: Current Tasks
-	RewardsHeader: Completion Rewards
 }

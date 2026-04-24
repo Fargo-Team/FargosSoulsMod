@@ -11,6 +11,8 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using System;
+using Terraria.ModLoader;
+using FargowiltasSouls.Content.Items.Consumables;
 
 namespace FargowiltasSouls.Content.Quests
 {
@@ -49,12 +51,30 @@ namespace FargowiltasSouls.Content.Quests
              */
             SortedQuests = new List<DeviQuest>
             {
+                NewQuest("Dandelion", TaskSingle("Hunt", NPCID.Dandelion, 1), RewardSingle(ItemID.HerbBag, 2)),
+                NewQuest("Pinky", TaskSingle("Hunt", NPCID.Pinky, 1), RewardSingle(ItemID.HerbBag, 2)),
+                //NewQuest("Flonx", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
+                //NewQuest("SquirrelWorkshop", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
+                //NewQuest("CursedUrns", TaskSingle("Hunt", NPCType<VagrantSoul>(), 3), RewardSingle(ItemID.OasisCrate, 3)), //needs a custom method, since vagrant souls don't die
+                NewQuest("Nymph", TaskSingle("Collect", ItemType<NymphsPerfume>(), 1), RewardSingle(ItemID.GoldenCrate, 2)),
+                NewQuest("Tim", TaskSingle("Collect", ItemType<TimsConcoction>(), 1), RewardSingle(ItemID.GoldenCrate, 2)),
+                NewQuest("Mimic", TaskSingle("Hunt", NPCID.Mimic, 1), RewardSingle(ItemID.GoldenCrate, 2)),
+                NewQuest("UndeadMiners", TaskSingle("Hunt", NPCID.UndeadMiner, 3), RewardSingle(ItemID.WoodenCrate, 5)),
+                NewQuest("Tyrantlion", TaskSingle("Collect", ItemType<SandsofTime>(), 1), RewardSingle(ItemID.OasisCrate, 3)),
+                //NewQuest("Escarghost", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
+                NewQuest("DoctorBones", TaskSingle("Collect", ItemType<CrystalSkull>(), 1), RewardSingle(ItemID.JungleFishingCrate, 3)),
+                NewQuest("RainbowSlime", TaskSingle("Collect", ItemType<ConcentratedRainbowMatter>(), 1), RewardSingle(ItemID.HallowedFishingCrate, 3)),
+                NewQuest("RuneWizard", TaskSingle("Collect", ItemType<RunicCandle>(), 1), RewardSingle(ItemID.HallowedFishingCrate, 3)),
+                NewQuest("DungeonGuardian", TaskSingle("Collect", ItemType<SinisterIcon>(), 1), RewardSingle(ItemID.DungeonFishingCrate, 5)),
+                NewQuest("Dreadnautilus", TaskSingle("Collect", ItemType<DreadShell>(), 1), RewardSingle(ItemID.OceanCrate, 5)),
+                /*
                 NewQuest("Tutorial1", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
                 NewQuest("Tutorial2", TaskSingle("Hunt", NPCType<CursedCoffin>(), 1), RewardDouble(ItemType<SoulLantern>(), ItemID.SandBlock, 1, 30)),
                 NewQuest("CustomTest", TaskSingle("Custom", () => WorldSavingSystem.DownedBetsy, () => "Murder Betsy!!!"), RewardSingle(ItemID.DefendersForge), () => NPC.downedBoss1),
                 NewQuest("CraftTest", TaskSingle("Craft", ItemType<ZephyrBoots>()), RewardSingle(ItemID.GoldCoin, 10)),
                 NewQuest("Tutorial3", TaskSingle("Collect", ItemID.DirtBlock, 50), RewardSingle(ItemType<DeviatingEnergy>(), 5)),
                 NewQuest("CollectTest", TaskSingle("Collect", ItemType<DimensionSoul>()), RewardDouble(ItemID.FartInABalloon, ItemID.LuckyHorseshoe)),
+                */
             };
         }
 

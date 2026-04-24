@@ -711,7 +711,6 @@ namespace FargowiltasSouls
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
             RequestDeviQuestReward,
-            ClearNPCBuffFromClient,
             GoblinDodgeRoll,
             SyncLocalMousePosition,
             RequestShadowChestRemoval,

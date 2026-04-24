@@ -68,6 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     if (Projectile.ai[0] == 0)
                     {
                         Projectile.ai[0] = SpinTime;
+                        Projectile.netUpdate = true;
                     }
                     if (Projectile.ai[0] == SpinTime)
                     {
@@ -78,6 +79,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                             AimDir = Vector2.UnitX * player.direction;
                         AimDir = AimDir.RotatedByRandom(MathHelper.ToRadians(10));
                         SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash with { MaxInstances = 4 }, player.Center + Position);
+                        Projectile.netUpdate = true;
                     }
                     if (Projectile.ai[0] >= SpinTime)
                     {
@@ -92,6 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                             Projectile.velocity = Vector2.Zero; //move independently
                         Projectile.ai[0] = 1;
                         Projectile.ai[1]++; //number of charges
+                        Projectile.netUpdate = true;
                     }
                 }
                 else //if no longer holding, die
@@ -117,6 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (Projectile.ai[0] == SpinTime)
             {
                 Projectile.rotation = AimDir.ToRotation() + MathHelper.PiOver4;
+                Projectile.netUpdate = true;
             }
 
             player.ChangeDir(Aim.X < 0 ? -1 : 1);

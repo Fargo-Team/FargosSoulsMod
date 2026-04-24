@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
@@ -16,6 +17,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
     {
+        public override void Load()
+        {
+            On_NPC.UpdateNPC += UpdateNPC;
+        }
+#pragma warning disable CA1822 // Mark members as static
+        public void UpdateNPC(On_NPC.orig_UpdateNPC orig, NPC self, int whoAmI)
+        {
+            if (!self.active && self.ai[2] != 0 && self.ai[3] - 1 >= 0 && self.type == ModContent.NPCType<ShadowMaster>())
+            {
+                Chest chest = Main.chest[(int)self.ai[3] - 1];
+                if (chest != null)
+                {
+                    LockedShadowChestTile.ChestVisibility(chest.x, chest.y, false);
+                    self.ai[3] = 0;
+                }
+            }
+            orig(self, whoAmI);
+        }
+#pragma warning restore CA1822 // Mark members as static
         public static Dictionary<Point16, bool> ShadowChests = new(0);
         public override void PostWorldGen()
         {
@@ -199,7 +219,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                             }
                             else
                             {
-                                NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(i, j, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ShadowMaster>(), ai3: chestIndex + 1);
+                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(i, j, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ShadowMaster>(), ai2: 0f, ai3: chestIndex + 1);
                             }
                         }
                     }
@@ -223,7 +243,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
     }
     public class ShadowMaster : ModNPC
     {
+        public enum LootType
+        {
+            Sunfury = ItemID.Sunfury,
+            FlowerofFire = ItemID.FlowerofFire,
+            UnholyTrident = ItemID.UnholyTrident, // Remix/Zenith seeds, prob just ignore
+            Flamelash = ItemID.Flamelash,
+            DarkLance = ItemID.DarkLance,
+            HellwingBow = ItemID.HellwingBow
+        }
         public Dictionary<int, int> LootPool = [];
+        public ref float AttackType => ref NPC.ai[2];
         public ref float LootChest => ref NPC.ai[3];
         public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Mimic);
         public override void SetStaticDefaults()
@@ -236,7 +266,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             NPC.width = 32;
             NPC.height = 32;
             NPC.lifeMax = 500;
-            NPC.aiStyle = NPCAIStyleID.Mimic;
+            //NPC.aiStyle = NPCAIStyleID.Mimic; // Also this increments ai[2] so kinda annoying for testing AttackType
         }
         public override void OnSpawn(IEntitySource source)
         {
@@ -249,7 +279,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                     foreach (Item item in items)
                     {
                         if (!item.IsAir)
+                        {
                             LootPool.Add(item.type, item.stack);
+                            if (AttackType == 0 && Enum.IsDefined(typeof(LootType), item.type))
+                            {
+                                AttackType = item.type;
+                            }
+                        }
                     }
                 }
             }

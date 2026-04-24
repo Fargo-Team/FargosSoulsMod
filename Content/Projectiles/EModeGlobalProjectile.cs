@@ -878,7 +878,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                default:
+                 default:
                     break;
 
             }
@@ -966,23 +966,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
-
                     if (Main.player[projectile.owner].ownedProjectileCounts[projectile.type] >= 4)
                     {
                         projectile.extraUpdates = 1;
                         projectile.position += projectile.velocity * 0.5f;
                         EModeCanHurt = true;
                         counter = -600;
-                    }
-                    else if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-                    {
-                        EModeCanHurt = false;
-                        projectile.position -= projectile.velocity;
-                        projectile.ai[0]--;
-                        projectile.alpha = 255;
-
-                        if (counter > 30 && Main.player[projectile.owner].ownedProjectileCounts[projectile.type] <= 1)
-                            projectile.timeLeft = 0;
                     }
                     break;
 
@@ -2047,9 +2036,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.InsanityShadowHostile:
-                    if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                        Deerclops.SpawnFreezeHands(projectile, target);
-                    goto case ProjectileID.DeerclopsIceSpike;
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
                     target.AddBuff(BuffID.Frostburn, 150);

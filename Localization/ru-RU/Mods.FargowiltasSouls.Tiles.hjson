@@ -9,3 +9,8 @@ CursedUrn.MapEntry: Скверная урна
 CursedUrnTile.MapEntry: Скверная урна
 BigBounshroomTile.MapEntry: Большой прыгогриб
 // PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+
+PlanksChestTile: {
+	// MapEntry0: Living Wood Planks Chest
+	// MapEntry1: Living Wood Planks Chest
+}

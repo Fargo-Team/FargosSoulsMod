@@ -9,3 +9,8 @@
 // CursedUrnTile.MapEntry: Cursed Urn
 // BigBounshroomTile.MapEntry: Big Bounshroom
 // PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+
+PlanksChestTile: {
+	// MapEntry0: Living Wood Planks Chest
+	// MapEntry1: Living Wood Planks Chest
+}

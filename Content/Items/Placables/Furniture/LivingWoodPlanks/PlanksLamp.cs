@@ -44,6 +44,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             Main.tileWaterDeath[Type] = true;
             Main.tileLavaDeath[Type] = true;
 
+            DustType = DustID.WoodFurniture;
+
             TileID.Sets.DisableSmartCursor[Type] = true;
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1xX);

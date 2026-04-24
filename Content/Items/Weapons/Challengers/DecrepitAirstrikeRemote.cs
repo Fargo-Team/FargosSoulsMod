@@ -43,15 +43,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.noMelee = true;
         }
 
-        public override Vector2? HoldoutOffset()
-        {
-            return new Vector2(-0, -0);
-        }
+        public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
-        public override bool CanUseItem(Player player)
-        {
-            return player.ownedProjectileCounts[Item.shoot] < 1;
-        }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             Vector2 mouse = Main.MouseWorld;
@@ -73,11 +66,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             player.UpdateMaxTurrets();
             return false;
         }
-        public override bool? UseItem(Player player)
-        {
 
-            return base.UseItem(player);
-        }
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<BanishedBaronBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();

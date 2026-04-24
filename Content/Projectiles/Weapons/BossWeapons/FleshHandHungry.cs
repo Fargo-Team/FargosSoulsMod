@@ -60,10 +60,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
-            if (owner.whoAmI == Main.myPlayer)
-                mousePos = Main.MouseWorld;
             Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
-            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(State == 0 ? mousePos : Projectile.Center, 1200, true));
+            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(State == 0 ? owner.FargoSouls().GetLocalMousePosition() : Projectile.Center, 1200, true));
 
             if (Projectile.frameCounter++ >= 4 && Main.projFrames[Type] > 1)
             {
@@ -88,10 +86,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Timer % 30 == 0 || Timer == 1)
                     RandomHoverSide = Main.rand.NextVector2Circular(20, 20);
 
-                float distance = Math.Min(320, owner.Distance(mousePos));
-                Vector2 desiredPos = owner.Center + (Vector2.Normalize(mousePos - owner.Center) * distance) + RandomHoverMain + RandomHoverSide;
+                float distance = Math.Min(320, owner.Distance(owner.FargoSouls().GetLocalMousePosition()));
+                Vector2 desiredPos = owner.Center + (Vector2.Normalize(owner.FargoSouls().GetLocalMousePosition() - owner.Center) * distance) + RandomHoverMain + RandomHoverSide;
 
-                if (target.Alive() && target.Distance(mousePos) < 300) //small homing/auto assist effect
+                if (target.Alive() && target.Distance(owner.FargoSouls().GetLocalMousePosition()) < 300) //small homing/auto assist effect
                     desiredPos = Vector2.Lerp(desiredPos, target.Hitbox.ClosestPointInRect(desiredPos), 0.5f);
 
                 if (Timer % 100 < 50) //real hungries alternate between having high range and low range, this mimics that but less extreme

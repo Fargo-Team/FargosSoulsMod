@@ -49,7 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void AI()
         {
-            float rot = (Main.MouseWorld - Projectile.Center).ToRotation();
+            Player player = Main.player[Projectile.owner];
+            float rot = (player.FargoSouls().GetLocalMousePosition() - Projectile.Center).ToRotation();
             timer++;
             Frame();
             Projectile.rotation = rot + MathHelper.Pi;
@@ -64,7 +65,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 SoundEngine.PlaySound(SoundID.Item24 with { Volume = 0.4f }, Projectile.Center);
             }
-            Player player = Main.player[Projectile.owner];
             Lighting.AddLight(Projectile.Center, TorchID.Shimmer);
             if (state == 0)
             {
@@ -74,9 +74,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     timer = 0;
                     state = 1;
                 }
-                Vector2 vectorToMousePosition = Projectile.position - Main.MouseWorld;
-                float f = Projectile.Center.Distance(Main.MouseWorld) / 2000f;
-
+                Vector2 vectorToMousePosition = Projectile.position - player.FargoSouls().GetLocalMousePosition();
+                float f = Projectile.Center.Distance(player.FargoSouls().GetLocalMousePosition()) / 2000f;
+                
                 if (Projectile.velocity.Length() <= 14.5f)
                     Projectile.velocity += f * Vector2.One.RotatedBy(vectorToMousePosition.ToRotation() + 3 * MathHelper.PiOver4);
                 else
@@ -114,7 +114,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 float spread = MathHelper.Pi / 24 * (3 - player.ownedProjectileCounts[Type]);
                 float randRot = Main.rand.NextFloat(-spread, spread);
 
-                Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, vel.RotatedBy(randRot),
+                if (FargoSoulsUtil.HostCheck)
+                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromAI(), Projectile.Center, vel.RotatedBy(randRot),
                     ModContent.ProjectileType<TomeShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 
                 // Self-knockback

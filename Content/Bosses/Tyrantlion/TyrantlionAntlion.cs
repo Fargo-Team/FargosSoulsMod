@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -15,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 5;
+            Main.projFrames[Type] = 9;
         }
         public override void SetDefaults()
         {
@@ -24,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.penetrate = 1;
-            Projectile.tileCollide = true;
+            Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.timeLeft = 60 * 60;
@@ -33,8 +35,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public ref float Timer => ref Projectile.ai[0];
         public ref float PlayerID => ref Projectile.ai[1];
+        public ref float SpriteVariant => ref Projectile.localAI[2];
         public override void AI()
         {
+            if (SpriteVariant == 0)
+                SpriteVariant = Main.rand.Next(1, 3);
             Projectile.velocity.Y += 0.4f;
 
             Player player = FargoSoulsUtil.PlayerExists(PlayerID);
@@ -47,10 +52,22 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (++Projectile.frameCounter > 5)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
+                if (++Projectile.frame >= Main.projFrames[Type] - (SpriteVariant - 1 == 0? 2 : 1))
+                {   
+                    if (SpriteVariant - 1 == 1)
+                    {
+                        Projectile.frame = Main.projFrames[Type] - 1;
+                    }
+                    if (SpriteVariant - 1 == 0)
+                        Projectile.frame = 0;
+                }
             }
-            Timer++;
+            if (Timer > 10)
+                Projectile.tileCollide = true;
+            if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            {
+                Timer++;
+            }
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -68,7 +85,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            Rectangle rect = new(65 * ((int)SpriteVariant - 1), (texture.Height / Main.projFrames[Type]) * Projectile.frame, texture.Width / 2, texture.Height / Main.projFrames[Type]);
+
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

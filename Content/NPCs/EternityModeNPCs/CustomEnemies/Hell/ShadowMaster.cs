@@ -72,16 +72,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             tag.TryGet(TagString + "_Keys", out List<Point16> keys);
             tag.TryGet(TagString + "_Values", out List<bool> values);
             ShadowChests = new(0);
-            if (keys.Count == values.Count)
+            if (keys != null && values != null)
             {
-                for (int i = 0; i < keys.Count; i++)
+                if (keys.Count == values.Count)
                 {
-                    ShadowChests.Add(keys[i], values[i]);
+                    for (int i = 0; i < keys.Count; i++)
+                    {
+                        ShadowChests.Add(keys[i], values[i]);
+                    }
                 }
-            }
-            else
-            {
-                FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag"); // Get localization for this later
+                else
+                {
+                    FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag"); // Get localization for this later
+                }
             }
         }
     }

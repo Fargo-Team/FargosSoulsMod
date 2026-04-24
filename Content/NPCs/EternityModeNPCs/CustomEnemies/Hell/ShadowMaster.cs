@@ -80,9 +80,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
     }
     public class LockedShadowChestTile : GlobalTile
     {
-        public static bool AppliesToTile(int i, int j, out bool hide, out Tile t)
+        public static bool AppliesToTile(int i, int j, out bool hide)
         {
-            t = Main.tile[i, j];
+            Tile t = Main.tile[i, j];
             if (t == null)
                 return hide = false;
             int index = Chest.FindChest(i, j);
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         public static void ChestVisibility(int i, int j, bool hide)
         {
             Point16 point = TileObjectData.TopLeft(i, j);
-            if (AppliesToTile(i, j, out bool hidden, out _) && hide != hidden && LockedShadowChestSystem.ShadowChests.Remove(point))
+            if (AppliesToTile(i, j, out bool hidden) && hide != hidden && LockedShadowChestSystem.ShadowChests.Remove(point))
             {
                 LockedShadowChestSystem.ShadowChests.Add(point, hide);
             }
@@ -104,102 +104,118 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool PreDraw(int i, int j, int type, SpriteBatch spriteBatch)
         {
-            Point16 point = TileObjectData.TopLeft(i, j);
-            if (AppliesToTile(point.X, point.Y, out bool hide, out Tile t) && hide && t.TileFrameX / 36 == 4)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4)
             {
-                return false;
+                Point16 point = TileObjectData.TopLeft(i, j);
+                if (AppliesToTile(point.X, point.Y, out bool hide) && hide)
+                    return false;
             }
             return base.PreDraw(i, j, type, spriteBatch);
         }
         public override void MouseOver(int i, int j, int type)
         {
-            Point16 point = TileObjectData.TopLeft(i, j);
-            if (AppliesToTile(point.X, point.Y, out bool hide, out Tile t) && hide && t.TileFrameX / 36 == 4)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4)
             {
-                Player p = Main.LocalPlayer;
-                if (p.cursorItemIconID == ItemID.ShadowKey)
+                Point16 point = TileObjectData.TopLeft(i, j);
+                if (AppliesToTile(point.X, point.Y, out bool hide) && hide)
                 {
-                    p.cursorItemIconID = -1;
-                    p.tileInteractAttempted = false;
+                    Player p = Main.LocalPlayer;
+                    if (p.cursorItemIconID == ItemID.ShadowKey)
+                    {
+                        p.cursorItemIconID = -1;
+                        p.tileInteractAttempted = false;
+                    }
                 }
             }
         }
         public override bool? IsTileDangerous(int i, int j, int type, Player player)
         {
-            Point16 point = TileObjectData.TopLeft(i, j);
-            if (WorldSavingSystem.EternityMode && AppliesToTile(point.X, point.Y, out bool hide, out Tile t) && !hide && t.TileFrameX / 36 == 4)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
             {
-                return true;
+                Point16 point = TileObjectData.TopLeft(i, j);
+                if (AppliesToTile(point.X, point.Y, out bool hide) && !hide)
+                {
+                    return true;
+                }
             }
             return base.IsTileDangerous(i, j, type, player);
         }
         public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged)
         {
-            Point16 point = TileObjectData.TopLeft(i, j);
-            if (WorldSavingSystem.EternityMode && AppliesToTile(point.X, point.Y, out _, out Tile t) && t.TileFrameX / 36 == 4)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
             {
-                return false;
+                Point16 point = TileObjectData.TopLeft(i, j);
+                if (AppliesToTile(point.X, point.Y, out _))
+                {
+                    return false;
+                }
             }
             return base.CanKillTile(i, j, type, ref blockDamaged);
         }
         public override void RightClick(int i, int j, int type)
         {
-            Point16 point = TileObjectData.TopLeft(i, j);
-            if (AppliesToTile(point.X, point.Y, out bool hide, out Tile t) && !hide && t.TileFrameX / 36 == 3)
+            if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 3)
             {
-                Vector2 spawn = point.ToWorldCoordinates(16, 32);
-                int chestIndex = Chest.FindChest(point.X, point.Y);
-                if (WorldSavingSystem.EternityMode)
+                Point16 point = TileObjectData.TopLeft(i, j);
+                if (AppliesToTile(point.X, point.Y, out bool hide))
                 {
-                    ChestVisibility(point.X, point.Y, true);
-                    for (int h = point.X; h <= point.X + 1; h++)
+                    Vector2 spawn = point.ToWorldCoordinates(16, 32);
+                    int chestIndex = Chest.FindChest(point.X, point.Y);
+                    if (WorldSavingSystem.EternityMode)
                     {
-                        for (int k = point.Y; k <= point.Y + 1; k++)
+                        ChestVisibility(point.X, point.Y, true);
+                        for (int h = point.X; h <= point.X + 1; h++)
                         {
-                            Tile t2 = Main.tile[h, k];
-                            if (t2 != null)
+                            for (int k = point.Y; k <= point.Y + 1; k++)
                             {
-                                t2.TileFrameX += 36;
+                                Tile t2 = Main.tile[h, k];
+                                if (t2 != null)
+                                {
+                                    t2.TileFrameX += 36;
+                                }
+                            }
+                        }
+                        if (!hide)
+                        {
+                            if (Main.netMode == NetmodeID.MultiplayerClient)
+                            {
+                                NetMessage.SendData(MessageID.LockAndUnlock, -1, -1, null, 0, 3, point.X, point.Y);
+                                ModPacket spawnNPC = Mod.GetPacket();
+                                spawnNPC.Write((byte)FargowiltasSouls.PacketID.SpawnNPCFromClient);
+                                spawnNPC.Write((byte)Main.myPlayer);
+                                spawnNPC.WriteVector2(spawn);
+                                spawnNPC.Write(ModContent.NPCType<ShadowMaster>());
+                                spawnNPC.Write((byte)0);
+                                spawnNPC.Write(0f);
+                                spawnNPC.Write(0f);
+                                spawnNPC.Write(0f);
+                                spawnNPC.Write((float)(chestIndex + 1));
+                                spawnNPC.Write((byte)255);
+                                spawnNPC.Write("GetSource_TileInteraction");
+                                spawnNPC.Write(i);
+                                spawnNPC.Write(j);
+                                spawnNPC.Write("ShadowChestMimic");
+                                spawnNPC.Send();
+                            }
+                            else
+                            {
+                                NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(i, j, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ShadowMaster>(), ai3: chestIndex + 1);
                             }
                         }
                     }
-                    if (Main.netMode == NetmodeID.MultiplayerClient)
-                    {
-                        NetMessage.SendData(MessageID.LockAndUnlock, -1, -1, null, 0, 3, point.X, point.Y);
-                        ModPacket spawnNPC = Mod.GetPacket();
-                        spawnNPC.Write((byte)FargowiltasSouls.PacketID.SpawnNPCFromClient);
-                        spawnNPC.Write((byte)Main.myPlayer);
-                        spawnNPC.WriteVector2(spawn);
-                        spawnNPC.Write(ModContent.NPCType<ShadowMaster>());
-                        spawnNPC.Write((byte)0);
-                        spawnNPC.Write(0f);
-                        spawnNPC.Write(0f);
-                        spawnNPC.Write(0f);
-                        spawnNPC.Write((float)(chestIndex + 1));
-                        spawnNPC.Write((byte)255);
-                        spawnNPC.Write("GetSource_TileInteraction");
-                        spawnNPC.Write(i);
-                        spawnNPC.Write(j);
-                        spawnNPC.Write("ShadowChestMimic");
-                        spawnNPC.Send();
-                    }
                     else
                     {
-                        NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(i, j, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ShadowMaster>(), ai3: chestIndex + 1);
-                    }
-                }
-                else
-                {
-                    RemoveChest(i, j);
-                    if (Main.netMode == NetmodeID.MultiplayerClient)
-                    {
-                        ModPacket removeChest = Mod.GetPacket();
-                        removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
-                        removeChest.Write(point.X);
-                        removeChest.Write(point.Y);
-                        removeChest.Write(false);
-                        removeChest.Write((byte)Main.myPlayer);
-                        removeChest.Send();
+                        RemoveChest(i, j);
+                        if (Main.netMode == NetmodeID.MultiplayerClient)
+                        {
+                            ModPacket removeChest = Mod.GetPacket();
+                            removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
+                            removeChest.Write(point.X);
+                            removeChest.Write(point.Y);
+                            removeChest.Write(false);
+                            removeChest.Write((byte)Main.myPlayer);
+                            removeChest.Send();
+                        }
                     }
                 }
             }
@@ -226,11 +242,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         {
             if (LootChest - 1 >= 0)
             {
-                Item[] items = Main.chest[(int)LootChest - 1].item;
-                foreach (Item item in items)
+                Chest chest = Main.chest[(int)LootChest - 1];
+                if (chest != null)
                 {
-                    if (!item.IsAir)
-                        LootPool.Add(item.type, item.stack);
+                    Item[] items = chest.item;
+                    foreach (Item item in items)
+                    {
+                        if (!item.IsAir)
+                            LootPool.Add(item.type, item.stack);
+                    }
                 }
             }
         }
@@ -257,33 +277,36 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             if (LootChest - 1 >= 0)
             {
                 Chest chest = Main.chest[(int)LootChest - 1];
-                if (chest != null && LockedShadowChestTile.AppliesToTile(chest.x, chest.y, out _, out Tile t) && t.TileFrameX / 36 == 4)
+                if (chest != null && Main.tile[chest.x, chest.y].TileType == TileID.Containers && Main.tile[chest.x, chest.y].TileFrameX / 36 == 4)
                 {
-                    for (int h = chest.x; h <= chest.x + 1; h++)
+                    if (LockedShadowChestTile.AppliesToTile(chest.x, chest.y, out bool hide) && hide)
                     {
-                        for (int k = chest.y; k <= chest.y + 1; k++)
+                        for (int h = chest.x; h <= chest.x + 1; h++)
                         {
-                            Tile t2 = Main.tile[h, k];
-                            if (t2 != null)
+                            for (int k = chest.y; k <= chest.y + 1; k++)
                             {
-                                t2.Clear(TileDataType.TilePaint);
-                                t2.Clear(TileDataType.Tile);
+                                Tile t2 = Main.tile[h, k];
+                                if (t2 != null)
+                                {
+                                    t2.Clear(TileDataType.TilePaint);
+                                    t2.Clear(TileDataType.Tile);
+                                }
                             }
                         }
+                        LockedShadowChestTile.RemoveChest(chest.x, chest.y);
+                        if (Main.netMode == NetmodeID.Server)
+                        {
+                            ModPacket removeChest = Mod.GetPacket();
+                            removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
+                            removeChest.Write(chest.x);
+                            removeChest.Write(chest.y);
+                            removeChest.Write(true);
+                            removeChest.Write((byte)Main.myPlayer);
+                            removeChest.Send();
+                        }
+                        chest = null!;
+                        Main.chest[(int)LootChest - 1] = null;
                     }
-                    LockedShadowChestTile.RemoveChest(chest.x, chest.y);
-                    if (Main.netMode == NetmodeID.Server)
-                    {
-                        ModPacket removeChest = Mod.GetPacket();
-                        removeChest.Write((byte)FargowiltasSouls.PacketID.RequestShadowChestRemoval);
-                        removeChest.Write(chest.x);
-                        removeChest.Write(chest.y);
-                        removeChest.Write(true);
-                        removeChest.Write((byte)Main.myPlayer);
-                        removeChest.Send();
-                    }
-                    chest = null!;
-                    Main.chest[(int)LootChest - 1] = null;
                 }
             }
         }

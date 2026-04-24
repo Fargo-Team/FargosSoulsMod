@@ -123,13 +123,13 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
-        public static List<int> Items => [.. CoolItems, ItemID.OasisCrate, ModContent.ItemType<ForbiddenScarab>()];
+        public static List<int> Items => [.. CoolItems, ModContent.ItemType<ForbiddenScarab>()];
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
             int coolItem = Main.rand.NextFromCollection(CoolItems);
 
-            List<Item> items = [new Item(coolItem), new Item(ItemID.OasisCrate)];
+            List<Item> items = [new Item(coolItem)];
             if (Main.rand.NextBool())
                 items.Add(new Item(ModContent.ItemType<ForbiddenScarab>(), 1));
             return items;

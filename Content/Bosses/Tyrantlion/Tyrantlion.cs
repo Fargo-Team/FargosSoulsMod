@@ -1187,7 +1187,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
-            npcLoot.Add(ItemDropRule.Common(ItemID.OasisCrate, 1));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
         }

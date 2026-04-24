@@ -2,7 +2,6 @@ using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
 using FargowiltasSouls.Content.Items.Summons;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Core.Systems;
@@ -34,11 +33,12 @@ namespace FargowiltasSouls.Content.Items
         }
         const float newViolentBaseAttackSpeed = 0.005f;
         public const int AdamantiteBuildupMax = 60 * 5;
+        public const string FavorablePrefixContext = "RollPrefixFavorably";
         public override void OnSpawn(Item item, IEntitySource source)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (source.Context == "RollPrefixFavorably")
+            if (source.Context == FavorablePrefixContext)
             {
                 List<int> positives = FargoGlobalItem.PositivePrefixes(item);
                 positives.RemoveAll(p => !item.Prefix(p));
@@ -307,7 +307,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            
+
             return base.ConsumeItem(item, player);
         }
         public override void ModifyItemScale(Item item, Player player, ref float scale)
@@ -460,7 +460,7 @@ namespace FargowiltasSouls.Content.Items
             if (!WorldSavingSystem.EternityMode)
                 return;
             switch (item.type)
-            {                    
+            {
                 case ItemID.ChlorophyteSaber:
                     if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("ChlorophyteSaber"))
                     {

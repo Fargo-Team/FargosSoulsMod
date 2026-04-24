@@ -75,8 +75,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             Angle = binaryReader.ReadSingle();
             Counter = binaryReader.ReadInt32();
             int demonCount = binaryReader.ReadInt32();
+            DevilDemons = new(demonCount);
             for (int i = 0; i < demonCount; i++)
-                DevilDemons[i] = binaryReader.ReadInt32();
+                DevilDemons.Insert(i, binaryReader.ReadInt32());
         }
         public override void OnFirstTick(NPC npc)
         {
@@ -159,7 +160,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         if (timer < windupTime) // windup
                         {
                             if (timer == 2 && FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(), 
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ModContent.ProjectileType<DemonFireballDash>(),
                                     FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, Main.myPlayer, npc.whoAmI, windupTime, windupTime + chargeTime - 30);
 
                             Vector2 angle = Main.player[npc.target].HorizontalDirectionTo(npc.Center) * Vector2.UnitX; //.RotatedBy(Angle);

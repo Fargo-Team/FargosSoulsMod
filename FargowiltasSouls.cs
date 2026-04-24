@@ -708,7 +708,8 @@ namespace FargowiltasSouls
             GoblinDodgeRoll,
             SyncLocalMousePosition,
             RequestShadowChestRemoval,
-            SpawnNPCFromClient
+            SpawnNPCFromClient,
+            SyncShadowChestsList
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1091,10 +1092,11 @@ namespace FargowiltasSouls
                         }
                         break;
 
-                    case PacketID.RequestShadowChestRemoval:
+                    /*case PacketID.RequestShadowChestRemoval:
                         {
                             int i = reader.ReadInt32();
                             int j = reader.ReadInt32();
+                            bool clearTile = reader.ReadBoolean();
                             int shadowClient = reader.ReadByte();
                             if (Main.netMode == NetmodeID.Server)
                             {
@@ -1102,14 +1104,49 @@ namespace FargowiltasSouls
                                 packet.Write((byte)PacketID.RequestShadowChestRemoval);
                                 packet.Write(i);
                                 packet.Write(j);
+                                packet.Write(clearTile);
                                 packet.Send(-1, shadowClient);
+                                if (shadowClient != Main.myPlayer)
+                                {
+                                    LockedShadowChestTile.RemoveChest(i, j);
+                                }
+                                if (clearTile)
+                                {
+                                    for (int h = i; h <= i + 1; h++)
+                                    {
+                                        for (int k = j; k <= j + 1; k++)
+                                        {
+                                            Tile t = Main.tile[h, k];
+                                            if (t != null)
+                                            {
+                                                t.Clear(TileDataType.TilePaint);
+                                                t.Clear(TileDataType.Tile);
+                                            }
+                                        }
+                                    }
+                                }
                             }
                             else
                             {
-                                LockedShadowChestSystem.ShadowChests.Remove(new(i, j));
+                                LockedShadowChestTile.RemoveChest(i, j);
+                                if (clearTile)
+                                {
+                                    for (int h = i; h <= i + 1; h++)
+                                    {
+                                        for (int k = j; k <= j + 1; k++)
+                                        {
+                                            Tile t = Main.tile[h, k];
+                                            if (t != null)
+                                            {
+                                                t.Clear(TileDataType.TilePaint);
+                                                t.Clear(TileDataType.Tile);
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
-                        break;
+                        break;*/
 
                     case PacketID.SpawnNPCFromClient:
                         {
@@ -1117,12 +1154,13 @@ namespace FargowiltasSouls
                             Vector2 spawn = reader.ReadVector2();
                             int type = reader.ReadInt32();
                             int Start = reader.ReadByte();
-                            int ai0 = reader.ReadByte();
-                            int ai1 = reader.ReadByte();
-                            int ai2 = reader.ReadByte();
-                            int ai3 = reader.ReadInt32();
+                            float ai0 = reader.ReadSingle();
+                            float ai1 = reader.ReadSingle();
+                            float ai2 = reader.ReadSingle();
+                            float ai3 = reader.ReadSingle();
                             int Target = reader.ReadByte();
-                            switch (reader.ReadString()) // Have to handle source with arbitrary strings. CARE for packet size here
+                            string source = reader.ReadString();
+                            switch (source) // Have to handle source with arbitrary strings. CARE for packet size here
                             {
                                 case "GetSource_TileInteraction":
                                     {
@@ -1135,6 +1173,34 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
+
+                    /*case PacketID.SyncShadowChestsList:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                byte whoAreThey = reader.ReadByte();
+                                ModPacket sendBack = Instance.GetPacket();
+                                sendBack.Write((byte)PacketID.SyncShadowChestsList);
+                                sendBack.Write((byte)LockedShadowChestSystem.ShadowChests.Count);
+                                foreach (KeyValuePair<Point16, bool> pair in LockedShadowChestSystem.ShadowChests)
+                                {
+                                    sendBack.Write(pair.Key.X);
+                                    sendBack.Write(pair.Key.Y);
+                                    sendBack.Write(pair.Value);
+                                }
+                                sendBack.Send(whoAreThey);
+                            }
+                            else
+                            {
+                                byte chestCount = reader.ReadByte();
+                                LockedShadowChestSystem.ShadowChests = new(0);
+                                for (int i = 0; i < chestCount; i++)
+                                {
+                                    LockedShadowChestSystem.ShadowChests.Add(new(reader.ReadInt16(), reader.ReadInt16()), reader.ReadBoolean());
+                                }
+                            }
+                        }
+                        break;*/
 
                     default:
                         break;

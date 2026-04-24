@@ -4146,46 +4146,46 @@ PlanksLantern: {
 }
 
 PlanksBathtub: {
-	DisplayName: Planks Bathtub
-	Tooltip: ""
+	DisplayName: Living Wood Planks Bathtub
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: Planks Candelabra
+	DisplayName: Living Wood Planks Candelabra
 	Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: Planks Candle
+	DisplayName: Living Wood Planks Candle
 	Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: Planks Chest
+	DisplayName: Living Wood Planks Chest
 	Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: Planks Clock
-	Tooltip: ""
+	DisplayName: Living Wood Planks Clock
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: Planks Door
+	DisplayName: Living Wood Planks Door
 	Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: Planks Toilet
+	DisplayName: Living Wood Planks Toilet
 	Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: Planks Bed
-	Tooltip: ""
+	DisplayName: Living Wood Planks Bed
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: Planks Chandelier
+	DisplayName: Living Wood Planks Ceiling Fan
 	Tooltip: ""
 }

@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
     {
-        /*public static Dictionary<Point16, bool> ShadowChests = new(0);
+        public static Dictionary<Point16, bool> ShadowChests = new(0);
         public override void PostWorldGen()
         {
             for (int i = 0; i < Main.maxChests; i++)
@@ -63,11 +63,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             {
                 FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag"); // Get localization for this later
             }
-        }*/
+        }
     }
     public class ShadowChestSyncPlayer : ModPlayer
     {
-        /*public override void OnEnterWorld()
+        public override void OnEnterWorld()
         {
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
@@ -76,11 +76,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                 syncList.Write((byte)Player.whoAmI);
                 syncList.Send();
             }
-        }*/
+        }
     }
     public class LockedShadowChestTile : GlobalTile
     {
-        /*public static bool AppliesToTile(int i, int j, out bool hide, out Tile t)
+        public static bool AppliesToTile(int i, int j, out bool hide, out Tile t)
         {
             t = Main.tile[i, j];
             if (t == null)
@@ -203,14 +203,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                     }
                 }
             }
-        }*/
+        }
     }
     public class ShadowMaster : ModNPC
     {
-        //public Dictionary<int, int> LootPool = [];
-        //public ref float LootChest => ref NPC.ai[3];
+        public Dictionary<int, int> LootPool = [];
+        public ref float LootChest => ref NPC.ai[3];
         public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Mimic);
-        /*public override void SetStaticDefaults()
+        public override void SetStaticDefaults()
         {
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPCID.Sets.ShimmerTransformToItem[Type] = ItemID.HellCake;
@@ -294,6 +294,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         public override void ReceiveExtraAI(BinaryReader reader)
         {
 
-        }*/
+        }
     }
 }

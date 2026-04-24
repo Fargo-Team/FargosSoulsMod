@@ -794,15 +794,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                                 k -= 2;
                             }
                         }
+                        Color color = Lighting.GetColor(drawPoints[i].ToTileCoordinates());
                         framecounter += vine.Height() / disections;
                         Rectangle vource = new Rectangle(0, vine.Height() / disections * (framecounter / 8 % disections), vine.Width(), vine.Height() / disections);
-                        spriteBatch.Draw(vine.Value, drawPoints[i] + drawPoints[i].DirectionTo(nextPoint) * k - Main.screenPosition, vource, drawColor, drawPoints[i].AngleTo(nextPoint) - MathHelper.PiOver2, vource.Size() / 2, scale, SpriteEffects.None, 1);
+                        spriteBatch.Draw(vine.Value, drawPoints[i] + drawPoints[i].DirectionTo(nextPoint) * k - Main.screenPosition, vource, color, drawPoints[i].AngleTo(nextPoint) - MathHelper.PiOver2, vource.Size() / 2, scale, SpriteEffects.None, 1);
                     }
                     //vinepartcounter += (int)drawPoints[i].Distance(nextPoint);
                 }
             }
 
-            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, drawColor, 0, bush.Size() / 2, 1, SpriteEffects.None, 1);
+            Color bushLight = Lighting.GetColor(OriginPoint.ToTileCoordinates());
+            spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, bushLight, 0, bush.Size() / 2, 1, SpriteEffects.None, 1);
             if (EatingState != EatingStates.None)
             {
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

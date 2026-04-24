@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
             spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, source.Height * npc.scale / 2 - 4), source, drawColor, npc.rotation, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
 
             float x = ((AttackTimer - TelegraphTime) / (float)AttackTime) * 0.8f;
-            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, Color.Lerp(drawColor, Color.White, 0.33f), Color.Blue);
+            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, drawColor, Color.Blue * 0.5f);
 
             return false;
         }

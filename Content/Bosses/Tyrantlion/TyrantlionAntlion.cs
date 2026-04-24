@@ -39,17 +39,23 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void AI()
         {
             if (SpriteVariant == 0)
-                SpriteVariant = Main.rand.Next(1, 3);
+                SpriteVariant = 1;
             Projectile.velocity.Y += 0.4f;
+
+            if (Projectile.velocity.Y > -3 && Projectile.frame == 0)
+            {
+                SpriteVariant = 2;
+            }
 
             Player player = FargoSoulsUtil.PlayerExists(PlayerID);
 
-            Projectile.velocity.X += Math.Sign(Projectile.HorizontalDirectionTo(player.Center)) * 0.2f;
+            if (player != null && player.Alive())
+               Projectile.velocity.X += Math.Sign(Projectile.HorizontalDirectionTo(player.Center)) * 0.2f;
             Projectile.velocity.X = MathHelper.Clamp(Projectile.velocity.X, -6, 6);
 
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
-            if (++Projectile.frameCounter > 5)
+            if (++Projectile.frameCounter > 4)
             {
                 Projectile.frameCounter = 0;
                 if (++Projectile.frame >= Main.projFrames[Type] - (SpriteVariant - 1 == 0? 2 : 1))
@@ -62,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Projectile.frame = 0;
                 }
             }
-            if (Timer > 10)
+            if (Timer > 5)
                 Projectile.tileCollide = true;
             if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
             {

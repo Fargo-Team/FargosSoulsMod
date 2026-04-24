@@ -35,7 +35,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Antlions,
             SandSpikes,
             WallShatter,
-            Summon
+            Summon,
+            Despawn
         }
         public List<int> Attacks =>
             [
@@ -212,11 +213,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 Player p = Main.player[NPC.target];
                 if (!p.active || p.dead || Vector2.Distance(NPC.Center, p.Center) > 2500f)
                 {
-                    NPC.noTileCollide = true;
-                    if (NPC.timeLeft > 30)
-                        NPC.timeLeft = 30;
-                    NPC.velocity.Y += 1f;
-                    return;
+                    if (State != (int)States.Despawn)
+                    {
+                        StateReset(false);
+                        State = (int)States.Despawn;
+                    }
                 }
             }
 
@@ -242,6 +243,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 case States.Summon:
                     Summon();
                     break;
+                case States.Despawn:
+                    Despawn();
+                    break;
             }
 
             DoArmAnimation();
@@ -258,6 +262,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 NPC.velocity.Y *= 0;
             }
             Ground = true;
+
+            if (Collision.SolidCollision(NPC.Center, 1, 1))
+            {
+                NPC.Opacity -= 0.2f;
+            }
+            else
+                NPC.Opacity += 0.1f;
+            NPC.Opacity = MathHelper.Clamp(NPC.Opacity, 0f, 1f);
 
             if (Math.Abs(NPC.velocity.X) > 1)
             {
@@ -561,6 +573,23 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 return;
             }
             Timer++;
+        }
+        public void Despawn()
+        {
+            int burrowTime = 30;
+            if (Timer == 0)
+            {
+                StartArmAnimation(ArmAnimationID.Burrow);
+                ArmAnimationTimeOverride = burrowTime;
+            }
+            HitPlayer = false;
+            float progress = Timer / burrowTime;
+            Ground = false;
+            NPC.position.Y += NPC.height * 1.2f / burrowTime;
+            if (progress >= 1f)
+            {
+                NPC.active = false;
+            }
         }
         #endregion
         #region Overrides
@@ -1007,6 +1036,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            drawColor = Lighting.GetColor(LumUtils.FindGroundVertical(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
+            
+                
             if (UpperArmRotations == null || LowerArmRotations == null)
             {
                 UpperArmRotations = new float[2, 2];

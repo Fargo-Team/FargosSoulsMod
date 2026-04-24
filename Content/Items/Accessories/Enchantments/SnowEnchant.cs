@@ -135,7 +135,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP(player);
                         int type = nature ? ModContent.ProjectileType<NatureSporeCloud>() : ModContent.ProjectileType<SnowEnchantMist>();
                         int dmg = nature ? NatureEffect.DamageFormula(player) : DamageFormula(player);
-                        Vector2 pos = Vector2.Lerp(player.Center, target.Center, 0.5f);
+                        Vector2 pos = player.Center;
+                        if (target != null)
+                            pos = Vector2.Lerp(player.Center, target.Center, 0.5f);
                         Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, type, DamageFormula(player), 2f, player.whoAmI, ai2: buildup);
 
                         modPlayer.SnowEnchantBuildup -= SNOW_CAP(player);

@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 10);
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
                 target.AddBuff(ModContent.BuffType<UnstableBuff>(), 300);
         }
 

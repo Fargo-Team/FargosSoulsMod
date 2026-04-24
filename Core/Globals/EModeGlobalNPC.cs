@@ -404,11 +404,6 @@ namespace FargowiltasSouls.Core.Globals
                     }
 
                     //height-independent biomes
-                    if (jungle)
-                    {
-                        if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && normalSpawn)
-                            pool[NPCID.Parrot] = .01f;
-                    }
 
                     if (mushroom && normalSpawn)
                     {

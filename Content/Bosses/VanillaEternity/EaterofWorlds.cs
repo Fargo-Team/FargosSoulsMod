@@ -217,12 +217,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.damage = (int)(npc.damage * 4.0 / 3.0);
         }
 
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            if (Main.getGoodWorld)
-                cooldownSlot = ImmunityCooldownID.Bosses;
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
-        }
 
         public override bool SafePreAI(NPC npc)
         {
@@ -997,16 +991,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return p;
         }
         #endregion
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.EOW");
-            if (Main.getGoodWorld)
-            {
-                target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
-            }
-        }
 
         public override void LoadSprites(NPC npc, bool recolor)
         {

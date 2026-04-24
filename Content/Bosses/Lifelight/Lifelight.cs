@@ -2491,16 +2491,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         #endregion
         #endregion
         #region Overrides
-        public override bool CheckDead()
-        {
-            if (!Main.getGoodWorld)
-                return base.CheckDead();
-            if ((States)State == States.FTWDesperation && AI_Timer < -100)
-                return base.CheckDead();
-            NPC.life = 1;
-            NPC.active = true;
-            return false;
-        }
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
             if (phaseProtectionDR)
@@ -3135,8 +3125,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (PhaseOne && NPC.life < P2Threshold)
                 State = (int)States.P1Transition;
-            else if (Main.getGoodWorld && NPC.life < 1000)
-                State = (int)States.FTWDesperation;
             else
             {
                 if (FargoSoulsUtil.HostCheck)

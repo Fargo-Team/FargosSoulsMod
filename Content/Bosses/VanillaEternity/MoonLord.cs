@@ -221,8 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<PoweroftheCosmosBuff>(), 2);
 
-            if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-                npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
+            npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
 
             if (npc.dontTakeDamage)
             {
@@ -769,21 +768,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NetSync(npc);
             }
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && LastState != npc.ai[0])
-            {
-                LastState = npc.ai[0];
-
-                for (int i = 0; i < Main.maxNPCs; i++) //gradually desync from each other
-                {
-                    if (Main.npc[i].active && Main.npc[i].type == NPCID.MoonLordFreeEye && Main.npc[i].ai[3] == npc.ai[3])
-                    {
-                        if (i == npc.whoAmI)
-                            break;
-
-                        npc.ai[1] += 1;
-                    }
-                }
-            }
             bool slow = false;
             if (core.dontTakeDamage) //behave slower until p2 proper
             {

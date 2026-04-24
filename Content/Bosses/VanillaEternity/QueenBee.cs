@@ -205,22 +205,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.HitSound = SoundID.NPCHit4;
                 npc.chaseable = false;
 
-                if (!Main.getGoodWorld)
+                //if in dash mode, but not actually dashing right this second
+                if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
                 {
-                    //if in dash mode, but not actually dashing right this second
-                    if (npc.ai[0] == 0 && npc.ai[1] % 2 == 0)
-                    {
-                        npc.ai[0] = 3; //dont
-                        npc.ai[1] = 0;
-                        npc.netUpdate = true;
-                    }
+                    npc.ai[0] = 3; //dont
+                    npc.ai[1] = 0;
+                    npc.netUpdate = true;
+                }
 
-                    //shoot stingers mode
-                    if (npc.ai[0] == 3)
-                    {
-                        if (npc.ai[1] > 1 && !WorldSavingSystem.MasochistModeReal)
-                            npc.ai[1] -= 0.5f; //slower stingers
-                    }
+                //shoot stingers mode
+                if (npc.ai[0] == 3)
+                {
+                    if (npc.ai[1] > 1 && !WorldSavingSystem.MasochistModeReal)
+                        npc.ai[1] -= 0.5f; //slower stingers
                 }
             }
             else

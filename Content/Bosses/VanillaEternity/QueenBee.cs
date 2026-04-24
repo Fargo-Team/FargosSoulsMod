@@ -499,10 +499,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         float spreadProgress = (progress - straightFrac) / (1f - straightFrac);
                         float spread = MathHelper.PiOver2 * 1.4f * spreadProgress;
 
-                        float baseFrequency = 5;
+                        float baseFrequency = 6;
                         float frequency = (int)Math.Round(baseFrequency / durationDiv);
-                        if (frequency < 4)
-                            frequency = 4;
+                        if (frequency < 5)
+                            frequency = 5;
                         if (timer % frequency == 0)
                         {
                             float angleTimer = timer - straightFrac * duration;

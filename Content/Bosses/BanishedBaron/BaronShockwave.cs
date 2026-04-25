@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             int maxspd = 20;
             float scaler = 0.033f;
-            float accel = 1.036f;
+            float accel = 1.034f;
             if (Telegraph > 0)
                 accel = 0.96f;
 

@@ -4248,3 +4248,8 @@ DeviQuestToggle: {
 		Toggles the Deviantt Quest Board UI
 		''' */
 }
+
+PlanksPanel: {
+	// DisplayName: Planks Panel
+	// Tooltip: ""
+}

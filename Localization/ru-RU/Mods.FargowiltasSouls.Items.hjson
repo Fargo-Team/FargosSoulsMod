@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4077,8 +4077,8 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	// DisplayName: Living Wood Planks Platform
-	// Tooltip: ""
+	DisplayName: Платформа из досок из живой древесины
+	Tooltip: ""
 }
 
 Soulpiercer: {
@@ -4101,13 +4101,13 @@ Terrorclaw: {
 }
 
 WiffleBat: {
-	DisplayName: Бита для виффлболла
+	DisplayName: Игрушечная бита
 	Tooltip:
 		'''
 		Бита с тяжёлым отбрасыванием, которое можно перенести на других врагов
 		Запускайте врагов друг в друга, чтобы нанести больше урона
 		Нажмите <right>, чтобы кинуть в воздух мяч, который можно ударить битой
-		'The blood is gushing bright'
+		«Хлещет алой лентой кровь»
 		'''
 }
 
@@ -4121,100 +4121,100 @@ DesertEagle: {
 		'''
 }
 
-// CycleStyle: Press Up/Down to cycle through styles
+CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стилей размещения
 
 PlanksTable: {
-	// DisplayName: Living Wood Planks Table
+	DisplayName: Стол из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	// DisplayName: Living Wood Planks Bookcase
+	DisplayName: Книжный шкаф из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	// DisplayName: Living Wood Planks Chair
+	DisplayName: Стул из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksDresser: {
-	// DisplayName: Living Wood Planks Dresser
+	DisplayName: Комод из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksPiano: {
-	// DisplayName: Living Wood Planks Piano
+	DisplayName: Пианино из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksSink: {
-	// DisplayName: Living Wood Planks Sink
+	DisplayName: Раковина из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksSofa: {
-	// DisplayName: Living Wood Planks Sofa
+	DisplayName: Диван из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	// DisplayName: Living Wood Planks Workbench
+	DisplayName: Верстак из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksLamp: {
-	// DisplayName: Living Wood Planks Lamp
+	DisplayName: Лампа из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksLantern: {
-	// DisplayName: Living Wood Planks Lantern
+	DisplayName: Светильник из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksBathtub: {
-	// DisplayName: Living Wood Planks Bathtub
+	DisplayName: Ванна из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	// DisplayName: Living Wood Planks Candelabra
+	DisplayName: Канделябр из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksCandle: {
-	// DisplayName: Living Wood Planks Candle
+	DisplayName: Свеча из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksChest: {
-	// DisplayName: Living Wood Planks Chest
+	DisplayName: Сундук из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksClock: {
-	// DisplayName: Living Wood Planks Clock
+	DisplayName: Напольные часы из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	// DisplayName: Living Wood Planks Door
+	DisplayName: Дверь из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksToilet: {
-	// DisplayName: Living Wood Planks Toilet
+	DisplayName: Унитаз из досок из живой древесины
 	// Tooltip: ""
 }
 
 PlanksBed: {
-	// DisplayName: Living Wood Planks Bed
+	DisplayName: Кровать из досок из живой древесины
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	// DisplayName: Living Wood Planks Ceiling Fan
+	DisplayName: Потолочный вентилятор из досок из живой древесины
 	// Tooltip: ""
 }
 

@@ -382,7 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             int num4 = sourceTileCoords.Y + i;
                             Vector2 pos = new(num3 * 16 + 8, num4 * 16 - 8);
                             pos.Y -= 200;
-                            pos.Y = LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y;
+                            pos.Y = FargoSoulsUtil.FindGround(pos).Y;
                             pos.X += Main.rand.NextFloat(-30, 30);
                             int d = Dust.NewDust(pos, 0, 0, DustID.SnowSpray);
                             Main.dust[d].velocity = new(Main.rand.NextFloat(-1, 1), Main.rand.NextFloat(-2, -1));

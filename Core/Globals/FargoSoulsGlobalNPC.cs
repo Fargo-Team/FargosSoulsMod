@@ -50,7 +50,6 @@ namespace FargowiltasSouls.Core.Globals
 #pragma warning disable CA2211
 
         public static int boss = -1;
-        public static int vagrantSoul = -1;
 #pragma warning restore CA2211
 
         public bool BrokenArmor;
@@ -216,8 +215,6 @@ namespace FargowiltasSouls.Core.Globals
                 boss = npc.whoAmI;
             if (!LumUtils.AnyBosses())
                 boss = -1;
-            if (!NPC.AnyNPCs(ModContent.NPCType<VagrantSoul>()))
-                vagrantSoul = -1;
 
             bool retval = base.PreAI(npc);
             if (TimeFrozen)

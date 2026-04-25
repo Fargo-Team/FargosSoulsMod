@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         }
     }
 
+    [LegacyName("LivingWoodPlanksPlatform")]
     public class PlanksPlatformTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);

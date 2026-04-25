@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             glowTimer += Main.gamePaused ? 0 : 0.025f;
             if (glowTimer >= 1)
                 glowTimer = 1;
-            Color color26 = Color.Lerp(Color.Red, Projectile.GetAlpha(lightColor), glowTimer);
+            Color color26 = Color.Lerp(Color.DeepPink, Projectile.GetAlpha(lightColor), glowTimer);
 
             SpriteEffects effects = SpriteEffects.None;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)

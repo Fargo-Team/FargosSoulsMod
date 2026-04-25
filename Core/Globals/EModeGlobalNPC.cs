@@ -659,13 +659,13 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Demon:
                 case NPCID.VoodooDemon:
-                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 1, 2));
+                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 2, 3));
                     break;
 
                 case NPCID.Hellbat:
                 case NPCID.Lavabat:
                 case NPCID.LavaSlime:
-                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 2));
+                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 4));
                     break;
 
                 case NPCID.SnowFlinx:

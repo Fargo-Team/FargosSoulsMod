@@ -1021,7 +1021,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 float rotSpeed = 5;
 
 
-                Vector2 target = player.Center - Vector2.UnitY * 400 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 100;
+                Vector2 target = player.Center + (NPC.Center.Y - player.Center.Y).NonZeroSign() * Vector2.UnitY * 400 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 100;
+                target = FindSeafloor(target);
 
                 for (int i = 0; i < 400 / 16; i++)
                 {
@@ -1165,8 +1166,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int waitTime = 25 + (WorldSavingSystem.MasochistModeReal ? 75 : 140);
 
             int freq = 12;
-            int amt = 5;
-            int spacing = 370;
+            int amt = 4;
+            int spacing = 430;
 
             NPC.velocity *= 0.95f;
             HeadFrameType = (int)HeadAnimationID.Roar;
@@ -1179,7 +1180,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 LockVector1 = player.Center;
                 ScreenShakeSystem.StartShakeAtPoint(NPC.Center, 4f);
-
             }
 
             if (Timer >= windup && Timer < windup + freq * amt && Timer % freq == 0)
@@ -1226,6 +1226,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             ref float shockwaveTimer = ref AI3;
 
+            if (Timer == 1)
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + NPC.rotation.ToRotationVector2() * NPC.width * 0.5f, NPC.rotation.ToRotationVector2() * 2, ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, -(windupTime - 1), ai2: NPC.whoAmI);
+                }
+            }
+
             if (Timer < windupTime)
             {
                 HeadFrameType = (int)HeadAnimationID.LaserPrep;
@@ -1241,11 +1249,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (++shockwaveTimer > freq)
                 {
                     SoundEngine.PlaySound(SoundID.Item15 with { Pitch = -0.25f + 1f * lerper, MaxInstances = 0 }, NPC.Center);
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -24);
-                    }
                     shockwaveTimer = 0;
                 }
             }
@@ -1253,10 +1256,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 HeadFrameType = (int)HeadAnimationID.Still;
                 SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2() * 2, ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                }
                 NPC.velocity -= NPC.rotation.ToRotationVector2() * 40;
             }
             else
@@ -1379,7 +1378,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 else if (fadeTimer == fadeTime)
                 {
                     NPC.position.Y = MathHelper.Lerp(NPC.Center.Y, player.Center.Y + NPC.height / 2, 0.8f);
-                    NPC.velocity = NPC.DirectionTo(player.Center + player.velocity * 40) * 8;
+                    NPC.velocity = NPC.DirectionTo(player.Center) * 4;
                     NPC.rotation = NPC.velocity.ToRotation();
                 }
                 else if (fadeTimer > fadeTime)
@@ -1398,7 +1397,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else if (Timer > windupTime && (Timer < windupTime + dashDuration || Desperation))
             {
                 ShakeDuration = 4;
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.25f);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 0.35f);
                 NPC.velocity = NPC.velocity.Length() * NPC.rotation.ToRotationVector2();
                 NPC.velocity += NPC.rotation.ToRotationVector2() * 1f;
                 NPC.velocity = NPC.velocity.ClampLength(0, 34f);
@@ -1619,7 +1618,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 SoundEngine.PlaySound(SoundID.Item61, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    int amt = WorldSavingSystem.MasochistModeReal ? 5 : 4;
+                    int amt = WorldSavingSystem.MasochistModeReal ? 4 : 3;
                     float spread = (WorldSavingSystem.MasochistModeReal ? 660 : 660) / amt;
                     Vector2 center = NPC.Center - NPC.rotation.ToRotationVector2() * 0.2f * NPC.width;
                     Vector2 dir = NPC.rotation.ToRotationVector2();
@@ -1810,9 +1809,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserTelegraph with { Volume = 1.25f }, NPC.Center);
                     NPC.netUpdate = true;
+                    
+                    LockVector2 = player.Center;
                 }
                 AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity
-                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center) + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - player.Center.Y), 1f);
+                NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, NPC.Center + Vector2.UnitX * NPC.HorizontalDirectionTo(LockVector2) + 1f * Vector2.UnitY * Math.Sign(NPC.Center.Y - LockVector2.Y), 1f);
             }
             else if (Timer < PositioningTime + WindupTime + AttackTime) //rotate back with attack deathray
             {
@@ -1828,9 +1829,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 if (Timer == PositioningTime + WindupTime)
                 {
-
-                    AI4 = FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), (player.Center - NPC.Center)); //cache rotation direction towards player
-
+                    AI4 = FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), (LockVector2 - NPC.Center)); //cache rotation direction towards player
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserSoundSlow with { Pitch = -0.2f }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -1862,7 +1861,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         Vector2 FindSeafloor(Vector2 target, float offsetUp = 0, bool forceToFloor = false)
         {
-            var pos = LumUtils.FindGroundVertical(target.ToTileCoordinates()).ToWorldCoordinates();
+            var pos = FargoSoulsUtil.FindGround(target);
             if (forceToFloor)
                 return new Vector2(pos.X, pos.Y - offsetUp);
             return new Vector2(pos.X, Math.Min(pos.Y - offsetUp, target.Y));
@@ -1925,6 +1924,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 attacks.Remove(LastState); // just to make sure
                 // remove bad combos
+                if (LastState == (int)StateEnum.P1BigNuke)
+                    attacks.Remove((int)StateEnum.P1Shockwave);
+                if (LastState == (int)StateEnum.P1Shockwave)
+                    attacks.Remove((int)StateEnum.P1BigNuke);
+
                 if (LastState == (int)StateEnum.P2ComboNuke)
                     attacks.Remove((int)StateEnum.P2TornadoPush);
 

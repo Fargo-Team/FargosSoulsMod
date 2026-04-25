@@ -972,13 +972,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public static Point FindGround(Point p)
         {
-            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
-            {
-                Point result = LumUtils.FindGroundVertical(p);
-                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
-                    return result;
-            }
-            return p;
+            return FargoSoulsUtil.FindGround(p);
         }
         public static Vector2 UnevenGroundFix(Vector2 p, Player target)
         {

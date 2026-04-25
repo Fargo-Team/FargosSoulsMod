@@ -51,11 +51,36 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	// DisplayName: Guard Parry
+	// CombinedDisplayName: Guard-Counter Parry
 	/* Tooltip:
 		'''
 		Hold to guard, increasing defense by 20
 		Guard shortly before being hit to parry, nullifying damage taken
-		Parry cooldown is increased the more damage is negated
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	/* PumpkingCape:
+		'''
+		Hold to guard, increasing defense by 20 and massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	/* SilverDread:
+		'''
+		Hold to guard
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	// silver + pumpking is just pumpking
+	/* DreadPumpking:
+		'''
+		Hold to guard, massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }
@@ -64,8 +89,9 @@ DreadShellEffect: {
 	// DisplayName: Counter Parry
 	/* Tooltip:
 		'''
-		Hold to guard, defense and damage reduction are decreased while and shortly after guarding
-		Guard shortly before being hit to cause a massive counterattack, nullifying damage taken
+		Hold to prepare the shield, decreasing defense by 20
+		Prepare before being hit to cause a massive counterattack, nullifying damage taken
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }

@@ -1132,6 +1132,32 @@ namespace FargowiltasSouls //lets everything access it without using
             return a;
 
         }
+
+        public static Vector2 FindGround(Vector2 position) => FindGround(position.ToTileCoordinates()).ToWorldCoordinates();
+        public static Point FindGround(Point p)
+        {
+            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
+            {
+                Point result = p;
+                if (WorldGen.SolidTile(result))
+                {
+                    while (WorldGen.SolidTile(result.X, result.Y - 1) && result.Y >= 1)
+                    {
+                        result.Y--;
+                    }
+                }
+                else
+                {
+                    while (!WorldGen.SolidTile(result.X, result.Y + 1) && result.Y < Main.maxTilesY)
+                    {
+                        result.Y++;
+                    }
+                }
+                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
+                    return result;
+            }
+            return p;
+        }
         public static void SetVanillaNPCShootAngleFrame(NPC npc, float angle)
         {
             angle = MathHelper.ToDegrees(angle - npc.rotation);

@@ -56,7 +56,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
                 return;
             }
             if (Main.npc[npcIndex] is not NPC npc || !npc.TypeAlive([NPCID.Demon, NPCID.VoodooDemon]))
+            {
+                Projectile.Kill();
                 return;
+            }
             Projectile.Center = npc.Center;
 
             if (Timer < GrowTime)

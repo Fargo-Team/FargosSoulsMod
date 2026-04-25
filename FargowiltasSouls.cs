@@ -1109,14 +1109,14 @@ namespace FargowiltasSouls
                         }
                         break;
 
-                    /*case PacketID.RequestShadowChestRemoval:
+                    case PacketID.RequestShadowChestRemoval:
                         {
                             int i = reader.ReadInt32();
                             int j = reader.ReadInt32();
                             bool clearTile = reader.ReadBoolean();
-                            int shadowClient = reader.ReadByte();
                             if (Main.netMode == NetmodeID.Server)
                             {
+                                int shadowClient = reader.ReadByte();
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)PacketID.RequestShadowChestRemoval);
                                 packet.Write(i);
@@ -1133,12 +1133,9 @@ namespace FargowiltasSouls
                                     {
                                         for (int k = j; k <= j + 1; k++)
                                         {
-                                            Tile t = Main.tile[h, k];
-                                            if (t != null)
-                                            {
-                                                t.Clear(TileDataType.TilePaint);
-                                                t.Clear(TileDataType.Tile);
-                                            }
+                                            Tile t = Framing.GetTileSafely(h, k);
+                                            t.Clear(TileDataType.TilePaint);
+                                            t.Clear(TileDataType.Tile);
                                         }
                                     }
                                 }
@@ -1152,46 +1149,50 @@ namespace FargowiltasSouls
                                     {
                                         for (int k = j; k <= j + 1; k++)
                                         {
-                                            Tile t = Main.tile[h, k];
-                                            if (t != null)
-                                            {
-                                                t.Clear(TileDataType.TilePaint);
-                                                t.Clear(TileDataType.Tile);
-                                            }
+                                            Tile t = Framing.GetTileSafely(h, k);
+                                            t.Clear(TileDataType.TilePaint);
+                                            t.Clear(TileDataType.Tile);
                                         }
                                     }
                                 }
                             }
                         }
-                        break;*/
+                        break;
 
                     case PacketID.SpawnNPCFromClient:
                         {
-                            int spawnerClient = reader.ReadByte();
-                            Vector2 spawn = reader.ReadVector2();
-                            int type = reader.ReadInt32();
-                            int Start = reader.ReadByte();
-                            float ai0 = reader.ReadSingle();
-                            float ai1 = reader.ReadSingle();
-                            float ai2 = reader.ReadSingle();
-                            float ai3 = reader.ReadSingle();
-                            int Target = reader.ReadByte();
-                            string source = reader.ReadString();
-                            switch (source) // Have to handle source with arbitrary strings. CARE for packet size here
+                            if (Main.netMode == NetmodeID.Server)
                             {
-                                case "GetSource_TileInteraction":
-                                    {
-                                        int i = reader.ReadInt32();
-                                        int j = reader.ReadInt32();
-                                        string context = reader.ReadString();
-                                        NPC.NewNPC(Main.player[spawnerClient].GetSource_TileInteraction(i, j, context), (int)spawn.X, (int)spawn.Y, type, Start, ai0, ai1, ai2, ai3, Target);
-                                    }
-                                    break;
+                                int spawnerClient = reader.ReadByte();
+                                Vector2 spawn = reader.ReadVector2();
+                                int type = reader.ReadInt32(); // Make sure to cast int if you're sending an NPCID
+                                byte Start = reader.ReadByte();
+                                float ai0 = reader.ReadSingle();
+                                float ai1 = reader.ReadSingle();
+                                float ai2 = reader.ReadSingle();
+                                float ai3 = reader.ReadSingle();
+                                byte Target = reader.ReadByte();
+                                string source = reader.ReadString();
+                                switch (source) // Have to handle source with arbitrary strings. CARE for packet size here
+                                {
+                                    case "GetSource_TileInteraction":
+                                        {
+                                            int i = reader.ReadInt32();
+                                            int j = reader.ReadInt32();
+                                            string context = reader.ReadString();
+                                            int n = NPC.NewNPC(Main.player[spawnerClient].GetSource_TileInteraction(i, j, context), (int)spawn.X, (int)spawn.Y, type, Start, ai0, ai1, ai2, ai3, Target);
+                                        }
+                                        break;
+
+                                    default:
+                                        ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral($"Failed to spawn NPC from client, report to Habble if you're seeing this."), Color.Red);
+                                        break;
+                                }
                             }
                         }
                         break;
 
-                    /*case PacketID.SyncShadowChestsList:
+                    case PacketID.SyncShadowChestsList:
                         {
                             if (Main.netMode == NetmodeID.Server)
                             {
@@ -1217,7 +1218,7 @@ namespace FargowiltasSouls
                                 }
                             }
                         }
-                        break;*/
+                        break;
 
                     default:
                         break;

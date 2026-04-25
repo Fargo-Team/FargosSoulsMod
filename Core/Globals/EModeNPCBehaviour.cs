@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Core.Globals
             }
             if (!RunEmodeAI)
             {
-                return false;
+                return base.PreAI(npc);
             }
             return SafePreAI(npc);
         }
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByItem(npc, player, item, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
 
             SafeModifyHitByItem(npc, player, item, ref modifiers);
@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByProjectile(npc, projectile, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
 
             SafeModifyHitByProjectile(npc, projectile, ref modifiers);
@@ -109,7 +109,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByItem(npc, player, item, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
             OnHitByAnything(npc, player, hit, damageDone);
             SafeOnHitByItem(npc, player, item, hit, damageDone);
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByProjectile(npc, projectile, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
             OnHitByAnything(npc, Main.player[projectile.owner], hit, damageDone);
             SafeOnHitByProjectile(npc, projectile, hit, damageDone);

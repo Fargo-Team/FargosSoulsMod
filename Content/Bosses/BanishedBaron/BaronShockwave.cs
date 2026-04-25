@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.Center = npc.Center + npc.rotation.ToRotationVector2() * npc.width * 0.68f;
                 Projectile.rotation = npc.rotation;
                 Projectile.velocity = Projectile.rotation.ToRotationVector2() * Projectile.velocity.Length();
-                Projectile.Opacity += 0.05f;
+                Projectile.Opacity += 0.012f;
                 if (Projectile.Opacity > 1)
                     Projectile.Opacity = 1;
                 
@@ -161,6 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
 
             float radius = Radius;
+            radius *= Projectile.Opacity;
 
             Vector2 auraPos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * radius;
 
@@ -169,6 +170,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float fraction = visualWidth / circumference;
             float arcWidth = fraction * MathF.Tau * Projectile.scale;
             arcWidth *= 3f;
+            arcWidth *= Projectile.Opacity;
 
             Vector2 nearbyPosition = Projectile.velocity.SafeNormalize(Vector2.Zero);
             var blackTile = TextureAssets.MagicPixel;

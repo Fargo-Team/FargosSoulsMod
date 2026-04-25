@@ -1022,6 +1022,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
                 Vector2 target = player.Center + (NPC.Center.Y - player.Center.Y).NonZeroSign() * Vector2.UnitY * 400 + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 100;
+                target = FindSeafloor(target);
 
                 for (int i = 0; i < 400 / 16; i++)
                 {

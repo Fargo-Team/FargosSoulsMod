@@ -1862,7 +1862,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         Vector2 FindSeafloor(Vector2 target, float offsetUp = 0, bool forceToFloor = false)
         {
-            var pos = LumUtils.FindGroundVertical(target.ToTileCoordinates()).ToWorldCoordinates();
+            var pos = FargoSoulsUtil.FindGround(target);
             if (forceToFloor)
                 return new Vector2(pos.X, pos.Y - offsetUp);
             return new Vector2(pos.X, Math.Min(pos.Y - offsetUp, target.Y));

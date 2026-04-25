@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (!modPlayer.SoulofTheMaster)
             {
                 Vector2 pos = player.Center + Main.rand.NextVector2Circular(16 * 18, 16 * 18);
-                Point tilePos = LumUtils.FindGroundVertical(pos.ToTileCoordinates());
+                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
                 if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
                 {
                     pos = tilePos.ToWorldCoordinates();

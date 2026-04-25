@@ -1038,7 +1038,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            drawColor = Lighting.GetColor(LumUtils.FindGroundVertical(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
+            drawColor = Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
             
                 
             if (UpperArmRotations == null || LowerArmRotations == null)
@@ -1201,7 +1201,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         #endregion
 
         #region Help Methods
-        public static Vector2 FindGround(Vector2 pos) => new Vector2(pos.X, LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y);
+        public static Vector2 FindGround(Vector2 pos) => new(pos.X, FargoSoulsUtil.FindGround(pos).Y);
         void StateReset(bool randomizeState = true)
         {
             NPC.TargetClosest(false);

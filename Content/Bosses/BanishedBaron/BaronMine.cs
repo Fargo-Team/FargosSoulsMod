@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
-            Origin = LumUtils.FindGroundVertical(Origin.ToTileCoordinates()).ToWorldCoordinates();
+            Origin = FargoSoulsUtil.FindGround(Origin);
         }
         public override bool? CanDamage()
         {
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (Main.netMode != NetmodeID.Server)
                         {
                             Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                            pos.Y = Math.Min(pos.Y, LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y);
+                            pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
                             Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                             p.Spawn();

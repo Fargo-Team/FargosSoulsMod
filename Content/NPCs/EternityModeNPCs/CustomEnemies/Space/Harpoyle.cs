@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using Luminance.Common.Utilities;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -262,10 +263,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             NPC.GravityIgnoresSpace = true;
             int dir = target.Center.X > NPC.Center.X ? -1 : 1;
             Vector2 targetPos = target.Center + new Vector2(180 * dir, -20);
-            for (int i = 0; i < Main.maxNPCs; i++)
+            foreach (NPC w in Main.ActiveNPCs)
             {
-                NPC w = Main.npc[i];
-                if (w.type == NPCID.WyvernHead && w.Distance(NPC.Center) < 1000)
+                if (w.Alive() && w.type == NPCID.WyvernHead && w.Distance(NPC.Center) < 1000)
                 {
                     targetPos = target.Center + new Vector2(800 * dir, -140);
                     AttackTimer = -8;

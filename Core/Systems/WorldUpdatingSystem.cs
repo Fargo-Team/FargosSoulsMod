@@ -369,7 +369,7 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        if (!NPC.AnyNPCs(NPCID.IceGolem))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
                             SeenIceGolemMessage = true;
@@ -406,7 +406,7 @@ namespace FargowiltasSouls.Core.Systems
                     WyvernTimer++;
                     if (WyvernTimer == (baseCooldown * 5) - messageDelay && !SeenWyvernMessage)
                     {
-                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        if (!NPC.AnyNPCs(NPCID.WyvernHead))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
                             SeenWyvernMessage = true;

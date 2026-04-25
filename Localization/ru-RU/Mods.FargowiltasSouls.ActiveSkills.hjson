@@ -1,4 +1,4 @@
-﻿GrantsSkill: Даёт активное умение:
+GrantsSkill: Даёт активное умение:
 GrantsSkillsPlural: Даёт активные умения:
 KeybindMenu: Нажмите {0}, чтобы назначить умения
 Unequipped: Не экипировано! Нельзя использовать!
@@ -58,6 +58,29 @@ ParryEffect: {
 		Перезарядка парирования зависит от заблокированного урона
 		Если к слоту для умений не привязана клавиша, активацией по умолчанию будет правая кнопка мыши
 		'''
+	/* PumpkingCape:
+		'''
+		Hold to guard, increasing defense by 20 and massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken
+		Steals life based on the blocked damage
+		Parry cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	/* SilverDread:
+		'''
+		Hold to guard
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Parry cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	// silver + pumpking is just pumpking
+	/* DreadPumpking:
+		'''
+		Hold to guard, massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Parry cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
 }
 
 DreadShellEffect: {

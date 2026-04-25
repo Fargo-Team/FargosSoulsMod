@@ -298,8 +298,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (frameY == 0)
                             Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
                         else
-                        i++;
                             positions.Add(position);
+                        i++;
+                            
                     }
                 i = 0;
                 foreach (var pos in positions)

@@ -209,6 +209,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool PreDraw(int i, int j, int type, SpriteBatch spriteBatch)
         {
+            if (WorldUpdatingSystem.ShadowMimic == -1)
+                return base.PreDraw(i, j, type, spriteBatch);
+
             if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
@@ -219,6 +222,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override void MouseOver(int i, int j, int type)
         {
+            if (WorldUpdatingSystem.ShadowMimic == -1)
+                return;
+
             if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
@@ -235,6 +241,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool? IsTileDangerous(int i, int j, int type, Player player)
         {
+            if (WorldUpdatingSystem.ShadowMimic == -1)
+                return base.IsTileDangerous(i, j, type, player);
+
             if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
@@ -247,6 +256,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool CanKillTile(int i, int j, int type, ref bool blockDamaged)
         {
+            if (WorldUpdatingSystem.ShadowMimic == -1)
+                return base.CanKillTile(i, j, type, ref blockDamaged);
+
             if (type == TileID.Containers && Main.tile[i, j].TileFrameX / 36 == 4 && WorldSavingSystem.EternityMode)
             {
                 Point16 point = TileObjectData.TopLeft(i, j);
@@ -394,6 +406,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool SafePreAI(NPC npc)
         {
+            WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
             return true;
         }
         #region Aftermath

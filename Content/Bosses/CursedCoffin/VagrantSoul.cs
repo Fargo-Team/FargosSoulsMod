@@ -199,7 +199,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void AI()
         {
-            FargoSoulsGlobalNPC.vagrantSoul = NPC.whoAmI;
+            WorldUpdatingSystem.VagrantSoul = NPC.whoAmI;
 
             if (SpawnGrace > 0)
                 SpawnGrace--;

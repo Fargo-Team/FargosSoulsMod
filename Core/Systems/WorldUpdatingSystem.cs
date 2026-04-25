@@ -32,7 +32,15 @@ namespace FargowiltasSouls.Core.Systems
         public static int CrimsonWaterTimer;
         public static int TavernkeepPortalTimer;
 
-        public override void PreUpdateNPCs() => SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
+        public static int ShadowMimic;
+        public static int VagrantSoul;
+
+        public override void PreUpdateNPCs()
+        {
+            SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
+            ShadowMimic = -1;
+            VagrantSoul = -1;
+        }
 
         public override void PostUpdateWorld()
         {

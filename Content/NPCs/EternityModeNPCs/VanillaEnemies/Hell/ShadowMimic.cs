@@ -270,12 +270,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             return base.CanKillTile(i, j, type, ref blockDamaged);
         }
     }
-    /*public class ShadowMimicDropCondition : IItemDropRuleCondition
-    {
-        public bool CanDrop(DropAttemptInfo info) => !info.IsInSimulation && ((info.npc.type == NPCID.Mimic && info.npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(info.npc) && mimic.LootChest == -1) || Main.hardMode);
-        public bool CanShowItemDropInUI() => true;
-        public string GetConditionDescription() => Language.GetTextValue("Mods.FargowiltasSouls.Conditions.ShadowMimic");
-    }*/
     public class ShadowMimic : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Mimic);
@@ -406,7 +400,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         }
         public override bool SafePreAI(NPC npc)
         {
-            WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
+            if (LootChest != -1)
+            {
+                WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
+            }
             return true;
         }
         #region Aftermath

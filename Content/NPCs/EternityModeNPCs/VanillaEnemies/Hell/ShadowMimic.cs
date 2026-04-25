@@ -340,6 +340,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             if (WorldSavingSystem.EternityMode && (AppliesToEntity(npc) || npc.position.Y / 16f > Main.UnderworldLayer))
             {
                 RunEmodeAI = true;
+                npc.ai[3] = 3f;
                 if (AppliesToEntity(npc) && source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
                     Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);

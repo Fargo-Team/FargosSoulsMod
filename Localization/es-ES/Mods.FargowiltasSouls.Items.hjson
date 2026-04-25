@@ -4253,3 +4253,22 @@ PlanksPanel: {
 	// DisplayName: Planks Panel
 	// Tooltip: ""
 }
+
+AdeptGlasses: {
+	// DisplayName: Adept Glasses
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptLeggings: {
+	// DisplayName: Adept Leggings
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptRobe: {
+	// DisplayName: Adept Robe
+	/* Tooltip:
+		'''
+		Increases your max number of sentries by 1
+		5% increased summon damage
+		''' */
+}

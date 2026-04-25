@@ -76,7 +76,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float WingTimeModifier = 1f;
 
         public bool FreeEaterSummon = true;
-
         public int MushroomBounceCD;
 
         public bool RustRifleReloading = false;
@@ -93,6 +92,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int EternalFrameCounter;
         public int EternalFrame;
+
+        public bool AdeptArmor;
 
         public int LeashHit;
 
@@ -157,6 +158,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Vector2 LocalMousePosition;
         public int MouseSyncTimer;
+
+        public bool SummonCrits;
 
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
@@ -322,6 +325,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             QueenStingerItem = null;
             EridanusSet = false;
             BrambleArmor = false;
+            AdeptArmor = false;
             GaiaSet = false;
             StyxSet = false;
             StyxCharge = false;
@@ -391,6 +395,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
+            SummonCrits = false;
 
 
             //            #endregion

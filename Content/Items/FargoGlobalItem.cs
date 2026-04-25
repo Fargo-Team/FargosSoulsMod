@@ -570,7 +570,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            if (Main.LocalPlayer.HasEffectEnchant<SpiderEffect>() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            if (Main.LocalPlayer.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
             {
                 //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
                 //probably not the best way to do this but it works
@@ -578,7 +578,7 @@ namespace FargowiltasSouls.Content.Items
                 {
                     int crit = Main.LocalPlayer.GetWeaponCrit(item);
                     if (crit > 0)
-                        tooltip.Text = "[i:FargowiltasSouls/SpiderEnchant] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
+                        tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }
             }
 

@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (proj.hostile)
                 return;
 
-            if (Player.HasEffectEnchant<SpiderEffect>() && proj.DamageType.CountsAsClass(DamageClass.Summon))
+            if (Player.CanSummonsCrit() && proj.DamageType.CountsAsClass(DamageClass.Summon))
             {
                 if (Main.rand.Next(100) < Player.ActualClassCrit(DamageClass.Summon))
                     modifiers.SetCrit();

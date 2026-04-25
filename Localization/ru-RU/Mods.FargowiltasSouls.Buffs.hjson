@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -791,4 +791,9 @@ DeerSinewBuff: {
 		Вы наносите в 0,9 раза меньше урона
 		Перечисленные эффекты аннулируются, если предмёт отключён или используется другой рывок
 		'''
+}
+
+AdeptBuff: {
+	// DisplayName: Adept Buff
+	// Description: Increased defense and critical chance
 }

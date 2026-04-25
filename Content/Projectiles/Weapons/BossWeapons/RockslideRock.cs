@@ -1,11 +1,11 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -69,8 +69,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             HitPauseTimer = reader.ReadInt32();
             HitPauseTarget = reader.ReadInt32();
             PostHitTimer = reader.ReadInt32();
-            KillTimer = reader.ReadInt32(); 
-            StoredDamageBuff = reader.ReadInt32();  
+            KillTimer = reader.ReadInt32();
+            StoredDamageBuff = reader.ReadInt32();
             ScaleLerpTimer = reader.ReadInt32();
             GlowTimer = reader.ReadInt32();
         }
@@ -119,10 +119,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         if (Strength == 4)
                         {
-                            SoundEngine.PlaySound(SoundID.Item89 with { Pitch = -0.5f}, owner.Center);
+                            SoundEngine.PlaySound(SoundID.Item89 with { Pitch = -0.5f }, owner.Center);
                             SoundEngine.PlaySound(SoundID.Item151 with { Pitch = 0.5f }, owner.Center);
                         }
-                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength}, Projectile.Center);
+                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength }, Projectile.Center);
                     }
 
                     Timer = 0;
@@ -314,7 +314,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 int type = Main.rand.NextBool(3) ? DustID.GoldFlame : DustID.Lihzahrd;
                 Dust d = Dust.NewDustPerfect(pos, type, Alpha: Main.rand.Next(0, 100), Scale: 1f + (0.2f * Strength));
                 d.noGravity = true;
-                d.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver4) / (2f + (6f - Strength)/3);
+                d.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver4) / (2f + (6f - Strength) / 3);
                 d.velocity *= Main.rand.NextFloat(0.5f, 1.5f);
                 if (Main.rand.NextBool(3))
                 {

@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public override void UpdateEquip(Player player)
         {
-            
+
         }
 
         public override void AddRecipes()

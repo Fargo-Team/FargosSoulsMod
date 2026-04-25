@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
 
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 6));            
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 6));
         }
 
         public override void SetDefaults()

@@ -1,5 +1,7 @@
-using Fargowiltas.Common.Configs;
+using Fargowiltas.Content.Projectiles;
+using Fargowiltas.Content.Projectiles.Explosives;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
@@ -7,7 +9,6 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -554,7 +555,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player)
                 || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
@@ -1237,7 +1238,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
         {
-            if (ModContent.TryFind("Fargowiltas", "SpawnProj", out ModProjectile spawnProj) && projectile.type == spawnProj.Type)
+            if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
                 return null;
             }
@@ -1411,7 +1412,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
 
-            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
                 && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && !projectile.minion && !projectile.sentry
                 && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false)
             {
@@ -1480,6 +1481,11 @@ namespace FargowiltasSouls.Content.Projectiles
                     Dust expr_1CCF_cp_0 = Main.dust[dust];
                     expr_1CCF_cp_0.velocity.Y -= 0.5f;
                 }
+            }
+
+            if (MushroomBounceCD > 0)
+            {
+                MushroomBounceCD--;
             }
 
             if (projectile.friendly && projectile.aiStyle == ProjAIStyleID.Yoyo && player.HasEffect<NinjaEffect>() && NinjaEffect.PlayerCanHaveBuff(player))
@@ -1670,7 +1676,7 @@ namespace FargowiltasSouls.Content.Projectiles
             ProjectileID.StickyDynamite,
             ProjectileID.WetBomb,
             ProjectileID.Explosives,
-            ModContent.Find<ModProjectile>("Fargowiltas", "ShurikenProj").Type
+            ModContent.ProjectileType<ShurikenProj>()
         ];
 
         public override bool CanHitPlayer(Projectile projectile, Player target)
@@ -1690,7 +1696,7 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-                //modifiers.SourceDamage *= 0.75f;
+            //modifiers.SourceDamage *= 0.75f;
 
             if (TikiTagged != 0)
             {
@@ -1928,7 +1934,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
                 return base.OnTileCollide(projectile, oldVelocity);
 
-            if (MushroomBounceCD > 0)
+            if (MushroomBounceCD > 0 || SoulsProjectileSets.FallingTileProjectile[projectile.type])
                 return base.OnTileCollide(projectile, oldVelocity);
 
             Rectangle futureHitbox = projectile.Hitbox;
@@ -1962,12 +1968,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             projectile.velocity.X = -oldVelocity.X;
                         }
-                           
+
                         if (projectile.velocity.Y != oldVelocity.Y)
                         {
                             projectile.velocity.Y = -oldVelocity.Y;
                         }
-                        MushroomBounceCD = 20;
+                        MushroomBounceCD = 10;
                         return false;
                     }
                 }

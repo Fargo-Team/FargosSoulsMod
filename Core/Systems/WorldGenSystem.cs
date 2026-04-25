@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (successes >= urnAmount)
                     return true;
                 int i = WorldGen.genRand.Next(GenVars.UndergroundDesertLocation.Left, GenVars.UndergroundDesertLocation.Right);
-                
+
                 int j = WorldGen.genRand.Next((int)(Main.worldSurface), (int)(GenVars.UndergroundDesertLocation.Bottom));
                 Point point = new(i, j);
 
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Core.Systems
                         Tile tileToUnslope = Main.tile[point.X + xOffset, point.Y];
                         tileToUnslope.Slope = 0;
                     }
-                        
+
                     for (int yOffset = 1; yOffset <= 3; yOffset++)
                     {
                         good &= CheckAirTile(point.X + xOffset, point.Y - yOffset);
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (checkTile.TileType == ModContent.TileType<CursedUrnTile>()) // succeeded!
                         successes++;
                 }
-                
+
 
 
             } while (tries <= 20000);
@@ -257,15 +257,15 @@ namespace FargowiltasSouls.Core.Systems
 
                         createMarioMushroom(x, y, height, width);
                     }
-                        
+
                 }
 
-                
 
-                
+
+
             }
 
-            
+
         }
 
         private void createMarioMushroom(int x, int y, int height, int width)

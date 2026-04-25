@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         }
 
         public override bool WingUpdate(Player player, bool inUse)
-        {   
+        {
             if (inUse)
             {
                 int frameCount = 8;
@@ -95,9 +95,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                     {
                         player.wingFrame = 0;
                     }
-                    
+
                 }
-                
+
             }
             else
             {
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override Header ToggleHeader => Header.GetHeader<FlightMasteryHeader>();
         public override int ToggleItemType => ItemID.EmpressFlightBooster;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.empressBrooch = true;
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override Header ToggleHeader => Header.GetHeader<FlightMasteryHeader>();
         public override int ToggleItemType => ModContent.ItemType<FlightMasterySoul>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.gravity = Player.defaultGravity * 1.5f;

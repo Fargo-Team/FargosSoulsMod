@@ -114,7 +114,7 @@ namespace FargowiltasSouls
         {
             if (npc == null || (npc.aiStyle != NPCAIStyleID.Worm && npc.aiStyle != NPCAIStyleID.TheDestroyer) || npc.realLife == -1)
                 return npc;
-            
+
             var globalProj = projectile.Eternity();
             int SourceItemType = projectile.type switch
             {
@@ -532,7 +532,7 @@ namespace FargowiltasSouls
 
                         if (regenDelayDeduction != 0 && player.manaRegenDelay - regenDelayDeduction > 0)
                             player.manaRegenDelay -= regenDelayDeduction;
-                        
+
                         if (player.manaRegenDelay <= 0f)
                         {
                             if (!manaRegenCondition)
@@ -551,7 +551,7 @@ namespace FargowiltasSouls
                     if (regenMultiplier != 1)
                     {
                         // - 1 because vanilla already did a += regen
-                        player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1)); 
+                        player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1));
                     }
                 });
             }

@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public const string WeaponsPath = SoundsPath + "Weapons/";
         public const string AccessoriesPath = SoundsPath + "Accessories/";
 
+        public static readonly SoundStyle Victory = new(SoundsPath + "Victory");
         public static readonly SoundStyle ThrowShort = new(SoundsPath + "ThrowShort");
         public static readonly SoundStyle ReticleBeep = new(SoundsPath + "ReticleBeep");
         public static readonly SoundStyle ReticleLockOn = new(SoundsPath + "ReticleLockOn");
@@ -19,7 +20,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle StyxCharge = new(SoundsPath + "StyxCharge");
 
         public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
-        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2};
+        public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
 
         // revives
         public static readonly SoundStyle FossilRevive = new(AccessoriesPath + "FossilRevive");
@@ -42,12 +43,12 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle LeashBreak = new(WeaponsPath + "LeashBreak");
 
         // Trojan
-        public static readonly SoundStyle TrojanHeadDeath = new (SoundsPath + "Challengers/Trojan/TrojanHeadDeath");
-        public static readonly SoundStyle TrojanCannonDeath = new (SoundsPath + "Challengers/Trojan/TrojanCannonDeath");
+        public static readonly SoundStyle TrojanHeadDeath = new(SoundsPath + "Challengers/Trojan/TrojanHeadDeath");
+        public static readonly SoundStyle TrojanCannonDeath = new(SoundsPath + "Challengers/Trojan/TrojanCannonDeath");
         public static readonly SoundStyle TrojanLegsDeath = new(SoundsPath + "Challengers/Trojan/TrojanLegsDeath");
-        public static readonly SoundStyle TrojanDeath = new (SoundsPath + "Challengers/Trojan/TrojanDeath");
-        public static readonly SoundStyle TrojanGunStartup = new (SoundsPath + "Challengers/Trojan/TrojanGunStartup");
-        public static readonly SoundStyle TrojanSnowball = new (SoundsPath + "Challengers/Trojan/TrojanSnowball");
+        public static readonly SoundStyle TrojanDeath = new(SoundsPath + "Challengers/Trojan/TrojanDeath");
+        public static readonly SoundStyle TrojanGunStartup = new(SoundsPath + "Challengers/Trojan/TrojanGunStartup");
+        public static readonly SoundStyle TrojanSnowball = new(SoundsPath + "Challengers/Trojan/TrojanSnowball");
         public static readonly SoundStyle TrojanSnowballSplat = new SoundStyle(SoundsPath + "Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] };
         public static readonly SoundStyle TrojanCannon = new(SoundsPath + "Challengers/Trojan/TrojanCannon");
         public static readonly SoundStyle Minigun = new(SoundsPath + "Challengers/Trojan/Minigun");
@@ -71,10 +72,11 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle BaronNukeExplosion = new(SoundsPath + "Challengers/Baron/NukeExplosion");
         public static readonly SoundStyle BaronDashP1 = new(SoundsPath + "Challengers/Baron/BaronP1Dash");
         public static readonly SoundStyle BaronDashP2 = new(SoundsPath + "Challengers/Baron/BaronP2Dash");
+        public static readonly SoundStyle plink = new(SoundsPath + "Challengers/Baron/plink");
 
         // Lifelight
         public static readonly SoundStyle LifelightDash = new(SoundsPath + "Challengers/Lifelight/LifelightDash");
-        public static readonly SoundStyle LifelightDeathray = new(SoundsPath + "Challengers/Lifelight/LifelightDeathray") ;
+        public static readonly SoundStyle LifelightDeathray = new(SoundsPath + "Challengers/Lifelight/LifelightDeathray");
         public static readonly SoundStyle LifelightDeathrayShort = new(SoundsPath + "Challengers/Lifelight/LifelightDeathrayShort");
         public static readonly SoundStyle LifelightPixieDash = new(SoundsPath + "Challengers/Lifelight/LifelightPixieDash");
         public static readonly SoundStyle LifelightRuneSound = new(SoundsPath + "Challengers/Lifelight/LifelightRuneSound");
@@ -84,7 +86,7 @@ namespace FargowiltasSouls.Assets.Sounds
         // Coffin
         public static readonly SoundStyle CoffinBigShot = new(SoundsPath + "Challengers/Coffin/CoffinBigShot");
         public static readonly SoundStyle CoffinHandCharge = new(SoundsPath + "Challengers/Coffin/CoffinHandCharge");
-        public static readonly SoundStyle CoffinPhaseTransition = new (SoundsPath + "Challengers/Coffin/CoffinPhaseTransition");
+        public static readonly SoundStyle CoffinPhaseTransition = new(SoundsPath + "Challengers/Coffin/CoffinPhaseTransition");
         public static readonly SoundStyle CoffinShot = new(SoundsPath + "Challengers/Coffin/CoffinShot");
         public static readonly SoundStyle CoffinSlam = new(SoundsPath + "Challengers/Coffin/CoffinSlam");
         public static readonly SoundStyle CoffinSoulShot = new(SoundsPath + "Challengers/Coffin/CoffinSoulShot");

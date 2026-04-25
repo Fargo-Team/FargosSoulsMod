@@ -25,10 +25,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         }
 
         public override void AI()
-        {   
+        {
             if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft)
                 Projectile.frame = Main.rand.Next(2);
-            
+
             Projectile.velocity.Y += Projectile.ai[0];
             Projectile.rotation += 0.22f;
         }
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft)
                 Projectile.frame = Main.rand.Next(2);
-            
+
             if (!Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
             {
                 Projectile.velocity.Y += 0.32f;

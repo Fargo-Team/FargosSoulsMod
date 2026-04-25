@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
             if (npc.life <= 0)
-            SoundEngine.PlaySound(SoundID.NPCDeath1);
+                SoundEngine.PlaySound(SoundID.NPCDeath1);
             base.HitEffect(npc, hit);
         }
 
@@ -72,21 +72,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             }
             return base.SafePreAI(npc);
         }
-       
+
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+
         }
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
 
-            
+
             //if (NPC.downedGoblins && !WorldSavingSystem.HaveForcedAbomFromGoblins)
             //{
             //    WorldSavingSystem.HaveForcedAbomFromGoblins = true;

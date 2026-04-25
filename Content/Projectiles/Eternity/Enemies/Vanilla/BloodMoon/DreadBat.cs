@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
         public override void OnKill(int timeLeft)
         {
             if (!Main.dedServ)
-                SoundEngine.PlaySound(SoundID.NPCDeath6 with { Volume = 0.8f, Pitch = 0.5f}, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath6 with { Volume = 0.8f, Pitch = 0.5f }, Projectile.Center);
             FargoSoulsUtil.DustRing(Projectile.Center, 5, DustID.Firework_Red, 4);
         }
 
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
             for (int i = 0; i < 4; i++)
             {
                 Vector2 spinningpoint14 = Projectile.rotation.ToRotationVector2();
-                Main.EntitySpriteDraw(texture2, drawpos + spinningpoint14.RotatedBy(MathHelper.PiOver2 * i) * 2f, rectangle, Color.Crimson with {A = 120}, Projectile.rotation, texture2.Size() / 2, Projectile.scale, dir);
+                Main.EntitySpriteDraw(texture2, drawpos + spinningpoint14.RotatedBy(MathHelper.PiOver2 * i) * 2f, rectangle, Color.Crimson with { A = 120 }, Projectile.rotation, texture2.Size() / 2, Projectile.scale, dir);
             }
 
             //red trail

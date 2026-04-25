@@ -3,13 +3,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -66,11 +64,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool Flying => Projectile.ai[0] == 2;
         public bool Underwater => Projectile.ai[0] == 3;
         public int EndTime => Floating ? 160 : 120;
-        Vector2 Origin =  Vector2.Zero;
+        Vector2 Origin = Vector2.Zero;
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
-            Origin = LumUtils.FindGroundVertical(Origin.ToTileCoordinates()).ToWorldCoordinates();
+            Origin = FargoSoulsUtil.FindGround(Origin);
         }
         public override bool? CanDamage()
         {
@@ -117,7 +115,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (Main.netMode != NetmodeID.Server)
                         {
                             Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                            pos.Y = Math.Min(pos.Y, LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y);
+                            pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
                             Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                             p.Spawn();
@@ -176,7 +174,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         Projectile.velocity.Y += 0.3f;
                     }
                 }
-                
+
                 Projectile.velocity.X *= 0.97f;
             }
             if (Flying || Underwater) //slowing down
@@ -198,8 +196,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
                 }
+                for (int i = 1; i <= 3; i++)
+                {
+                    Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width / 2), Main.rand.NextFloat(Projectile.height / 2));
+                    Vector2 velocity = (Vector2.UnitX * 8).RotatedByRandom(MathHelper.TwoPi);
+                    Gore.NewGore(Projectile.GetSource_FromThis(), pos, velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronMineGore{i}").Type, Projectile.scale);
+                }
             }
-            
+
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)
@@ -238,7 +242,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         Gore.NewGore(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BaronChainGore{j}").Type, Projectile.scale);
                 }
             }
-            
+
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -296,6 +300,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         else
                             positions.Add(position);
                         i++;
+                            
                     }
                 i = 0;
                 foreach (var pos in positions)
@@ -319,7 +324,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
 
-                Color sColor = Color.Red * 0.75f;
+                Color sColor = Color.DeepPink * 0.75f;
                 sColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
                 Main.EntitySpriteDraw(spikesGlow, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), sColor, num165, origin2, Projectile.scale, effects, 0);
@@ -329,7 +334,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
             float ratio = Projectile.localAI[0] / EndTime;
-            Color spikesColor = Color.Lerp(Color.White, Color.Red, ratio);
+            Color spikesColor = Color.Lerp(Color.White, Color.DeepPink, ratio);
             Main.EntitySpriteDraw(glow, minePosition, new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             Main.EntitySpriteDraw(spikesGlow, minePosition, new Rectangle?(rectangle), spikesColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);

@@ -14,7 +14,6 @@ using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Capture;
@@ -626,7 +625,7 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static float ProjectileRotateTowards(Projectile projectile, Vector2 target, float speed, float rotation = default)
         {
-            float rot = rotation != default ? rotation : projectile.rotation; 
+            float rot = rotation != default ? rotation : projectile.rotation;
             Vector2 LV = rot.ToRotationVector2();
             Vector2 PV = projectile.SafeDirectionTo(target);
             float anglediff = RotationDifference(LV, PV);
@@ -1132,6 +1131,32 @@ namespace FargowiltasSouls //lets everything access it without using
                 return accelFraction * a;
             return a;
 
+        }
+
+        public static Vector2 FindGround(Vector2 position) => FindGround(position.ToTileCoordinates()).ToWorldCoordinates();
+        public static Point FindGround(Point p)
+        {
+            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
+            {
+                Point result = p;
+                if (WorldGen.SolidTile(result))
+                {
+                    while (WorldGen.SolidTile(result.X, result.Y - 1) && result.Y >= 1)
+                    {
+                        result.Y--;
+                    }
+                }
+                else
+                {
+                    while (!WorldGen.SolidTile(result.X, result.Y + 1) && result.Y < Main.maxTilesY)
+                    {
+                        result.Y++;
+                    }
+                }
+                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
+                    return result;
+            }
+            return p;
         }
         public static void SetVanillaNPCShootAngleFrame(NPC npc, float angle)
         {

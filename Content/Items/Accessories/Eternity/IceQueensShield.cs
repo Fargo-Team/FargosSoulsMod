@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override void ActiveSkillHeld(Player player, bool stunned)
         {
-           
+
         }
         public override void ActiveSkillJustReleased(Player player, bool stunned)
         {

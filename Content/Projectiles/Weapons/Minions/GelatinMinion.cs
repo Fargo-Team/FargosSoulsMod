@@ -237,7 +237,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             float lerpVal = 0.5f + 0.4f * MathF.Sin(MathHelper.TwoPi * (Projectile.ai[1] / 240f));
-            Color color = Color.Lerp(Color.Purple, new(255,0,125,255), lerpVal).MultiplyRGB(lightColor * 2f);
+            Color color = Color.Lerp(Color.Purple, new(255, 0, 125, 255), lerpVal).MultiplyRGB(lightColor * 2f);
             Vector2 wingOffset = new Vector2(10 * Projectile.spriteDirection, -6).RotatedBy(Projectile.rotation);
 
             if (State == (int)States.Dashing)

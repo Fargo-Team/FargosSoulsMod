@@ -1,3 +1,4 @@
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
@@ -129,17 +130,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (NPC.ai[0] == 0 || NPC.ai[0] == 5 || NPC.ai[0] == 10 || NPC.ai[0] == 18)
                 return false;
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                return base.CanHitPlayer(target, ref CooldownSlot);
-
             return NPC.Distance(FargoSoulsUtil.ClosestPointInHitbox(target, NPC.Center)) < Player.defaultHeight;
         }
 
         public override bool CanHitNPC(NPC target)
         {
-            if (target.type == ModContent.Find<ModNPC>("Fargowiltas", "Deviantt").Type
-                || target.type == ModContent.Find<ModNPC>("Fargowiltas", "Abominationn").Type
-                || target.type == ModContent.Find<ModNPC>("Fargowiltas", "Mutant").Type)
+            if (target.type == ModContent.NPCType<Deviantt>()
+                || target.type == ModContent.NPCType<Abominationn>()
+                || target.type == ModContent.NPCType<Mutant>())
                 return false;
 
             return base.CanHitNPC(target);
@@ -164,26 +162,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void OnSpawn(IEntitySource source)
         {
             int[] rituals = [ModContent.ProjectileType<AbomRitual>(), ModContent.ProjectileType<AbomRitualMaso>(), ModContent.ProjectileType<AbomRitualFTW>(), ModContent.ProjectileType<AbomRitual2>()];
-            for (int i = 0; i <  Main.projectile.Length; i++)
+            for (int i = 0; i < Main.projectile.Length; i++)
             {
                 if (Main.projectile[i] != null && Main.projectile[i].active && rituals.Contains(Main.projectile[i].type))
                 {
                     Main.projectile[i].Kill();
                 }
             }
-            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC))
+            int n = NPC.FindFirstNPC(ModContent.NPCType<Abominationn>());
+            if (n != -1 && n != Main.maxNPCs)
             {
-                int n = NPC.FindFirstNPC(modNPC.Type);
-                if (n != -1 && n != Main.maxNPCs)
-                {
-                    NPC.Bottom = Main.npc[n].Bottom;
-                    TownNPCName = Main.npc[n].GivenName;
+                NPC.Bottom = Main.npc[n].Bottom;
+                TownNPCName = Main.npc[n].GivenName;
 
-                    Main.npc[n].life = 0;
-                    Main.npc[n].active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                }
+                Main.npc[n].life = 0;
+                Main.npc[n].active = false;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
             }
         }
 
@@ -316,7 +311,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
             Vector2 targetPos;
             float speedModifier;
-           
+
 
             switch ((int)NPC.ai[0])
             {
@@ -344,9 +339,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                     0f, Main.myPlayer);
                             }
 
-                            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                            if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                             {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Abominationn>());
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;
@@ -1333,9 +1328,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         const int max = 4;
                         for (int i = 0; i < max; i++)
                         {
-                                int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.PurpleCrystalShard, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
-                                Main.dust[d].noGravity = true;
-                                Main.dust[d].scale = 6f - 4f * modifier;
+                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.PurpleCrystalShard, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
+                            Main.dust[d].noGravity = true;
+                            Main.dust[d].scale = 6f - 4f * modifier;
                         }
                     }
 
@@ -1582,9 +1577,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             FargoSoulsUtil.ClearHostileProjectiles(2, NPC.whoAmI);
 
-                            if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
+                            if (!NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                             {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, modNPC.Type);
+                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Abominationn>());
                                 if (n != Main.maxNPCs)
                                 {
                                     Main.npc[n].homeless = true;
@@ -1808,7 +1803,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
                 return false;
             }
-                
+
             /*Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;

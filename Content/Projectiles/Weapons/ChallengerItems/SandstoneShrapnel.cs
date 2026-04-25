@@ -1,18 +1,18 @@
-﻿using Terraria;
-using Terraria.ID;
-using Terraria.Audio;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework.Graphics;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
-using FargowiltasSouls.Assets.Textures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
     public class SandstoneShrapnel : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", "SandstoneShrapnel1");
-        public override void SetDefaults() 
+        public override void SetDefaults()
         {
             Projectile.width = 22;
             Projectile.height = 24;

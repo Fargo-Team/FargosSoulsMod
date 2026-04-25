@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         speed = 16f;
                         inertia = 2f;
                     }
-                        
+
                 }
                 else
                 {
@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     chosenDirection = true;
                     SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact, Projectile.Center);
                 }
-                    
+
             }
             if (Projectile.ai[0] > 600f)
             {
@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 float num165 = Projectile.oldRot[i];
                 Utilities.Draw(Main.spriteBatch, texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, new Vector2(Projectile.scale), effects);
             }
-            
+
             Utilities.Draw(Main.spriteBatch, texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, new Vector2(Projectile.scale), effects);
             return false;
         }

@@ -8,12 +8,12 @@
 
 	ItemDisabledTooltip: {
 		Label: Описание о выключенном эффекте
-		Tooltip: Если включена, у предметов с любыми выключенными эффектами в описании будет строчка об этом.
+		Tooltip: У предметов с любыми эффектами, выключенными в переключателе, в описании будет строчка об этом.
 	}
 
 	ItemBalanceTooltip: {
 		Label: Изменения хар-тик в описаниях предметов
-		Tooltip: Определяет, какие строки об изменениях оставить в описаниях предметов.
+		Tooltip: У предметов с изменениями от режима Вечность в описании будет строчка, описывающая их.
 	}
 
 	RainbowHealThreshold: {
@@ -68,12 +68,7 @@
 
 	WikiNotification: {
 		Label: Сообщение о вики
-		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о вики
-	}
-
-	MusicModNotification: {
-		Label: Сообщение о музыкальном моде
-		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о модификации с музыкой для Fargo's Souls
+		Tooltip: При заходе в мир в чате будет появляться сообщение о вики
 	}
 
 	CooldownBarInformationStyle: {
@@ -230,7 +225,7 @@ RespawnPreventionSetting: {
 	}
 
 	Disabled: {
-		Label: выключено
+		Label: выкл.
 		// Tooltip: ""
 	}
 }
@@ -249,7 +244,7 @@ BalanceTooltipSetting: {
 	}
 
 	None: {
-		Label: ничего
+		Label: выкл.
 		// Tooltip: ""
 	}
 }
@@ -258,22 +253,22 @@ CooldownInformationStyle: {
 	// Tooltip: ""
 
 	Percentage: {
-		// Label: Percentage
+		Label: проценты
 		// Tooltip: ""
 	}
 
 	Ticks: {
-		// Label: Ticks
+		Label: отметки
 		// Tooltip: ""
 	}
 
 	Both: {
-		// Label: Both
+		Label: оба
 		// Tooltip: ""
 	}
 
 	None: {
-		// Label: None
+		Label: выкл.
 		// Tooltip: ""
 	}
 }

@@ -13,9 +13,9 @@ namespace FargowiltasSouls.Common
     public class EModeAccessorySlot : ModAccessorySlot
     {
 
-        public override bool HasEquipmentLoadoutSupport => true;      
+        public override bool HasEquipmentLoadoutSupport => true;
 
-        
+
 
         public override bool CanAcceptItem(Item checkItem, AccessorySlotType context)
         {
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Common
             }
             return base.CanAcceptItem(checkItem, context);
         }
-        
+
         public override bool IsVisibleWhenNotEnabled() => false;
         public override bool IsEnabled()
         {

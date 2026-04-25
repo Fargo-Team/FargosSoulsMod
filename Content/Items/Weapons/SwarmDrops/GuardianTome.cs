@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
 using FargowiltasSouls.Content.Rarities;
@@ -46,9 +48,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerDG"))
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<EnergizerDG>()
+            .AddIngredient<EternalEnergy>(15)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

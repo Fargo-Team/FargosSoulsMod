@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
     public class Vulture : EModeNPCBehaviour
     {
-        
+
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Vulture);
         public int SwoopTimer;
         readonly int swoopStart = 60 * 4;

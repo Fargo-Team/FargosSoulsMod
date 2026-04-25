@@ -2,7 +2,6 @@
 global using FargowiltasSouls.Core.Toggler;
 global using Luminance.Common.Utilities;
 global using LumUtils = Luminance.Common.Utilities.Utilities;
-global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;
@@ -21,10 +20,12 @@ using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -39,6 +40,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Chat;
@@ -53,11 +55,18 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 
-
+[assembly: InternalsVisibleTo("Fargowiltas")]
+[assembly: InternalsVisibleTo("FargowiltasMusic")]
+[assembly: InternalsVisibleTo("FargoSeeds")]
+[assembly: InternalsVisibleTo("FargowiltasCrossmod")]
+[assembly: InternalsVisibleTo("FargowiltasSoulsDLC")]
+[assembly: InternalsVisibleTo("Satanist")]
 namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : Mod
     {
+        internal static DeviQuestTracker questTracker;
+
         public static Mod MutantMod;
         public static Mod BOBW;
         public static Mod CalamityMod;
@@ -189,6 +198,8 @@ namespace FargowiltasSouls
             FargoUIManager.LoadUI();
             AdvisorCategoryManager.SetupCategories();
 
+            questTracker = new DeviQuestTracker();
+
             if (Main.netMode != NetmodeID.Server)
             {
                 #region shaders
@@ -221,7 +232,7 @@ namespace FargowiltasSouls
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"] = new MiscShaderData(Main.PixelShaderRef, "QueenSlime");
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityQueenSlime"));
                 GameShaders.Misc["FargowiltasSouls:QueenSlime"].UseImage2("Images/Extra_" + 179);
-                
+
                 GameShaders.Misc["FargowiltasSouls:KingSlime"] = new MiscShaderData(Main.PixelShaderRef, "QueenSlime");
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage1(Assets.Request<Texture2D>("Assets/Textures/EModeResprites/QueenSlimePalettes/EternityKingSlime"));
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].UseImage2("Images/Extra_" + 179);
@@ -611,8 +622,8 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW.Call("AddWorldGenToggle", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
-                BOBW.Call("SetCategoryPriority", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", -9999f);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
+                BOBW?.Call("SetCategoryPriority", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", -9999f);
 
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
@@ -699,8 +710,12 @@ namespace FargowiltasSouls
             WakeUpMutant,
             SyncSoulVortexHit,
             ClearNPCBuffFromClient,
+            RequestDeviQuestReward,
             GoblinDodgeRoll,
-            SyncLocalMousePosition
+            SyncLocalMousePosition,
+            RequestShadowChestRemoval,
+            SpawnNPCFromClient,
+            SyncShadowChestsList
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1063,8 +1078,145 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
+                            int mouser = reader.ReadByte();
+                            Vector2 mousePos = reader.ReadVector2();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                Player player = Main.player[mouser];
+                                player.FargoSouls().LocalMousePosition = mousePos;
+                                ModPacket packet = Instance.GetPacket();
+                                packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
+                                packet.Write((byte)mouser);
+                                packet.WriteVector2(player.FargoSouls().LocalMousePosition);
+                                packet.Send(-1, mouser);
+                            }
+                            else
+                            {
+                                Player player = Main.player[mouser];
+                                player.FargoSouls().LocalMousePosition = mousePos;
+                            }
+                        }
+                        break;
+                    case PacketID.RequestDeviQuestReward:
+                        if (Main.netMode == NetmodeID.Server)
+                        {
                             Player player = Main.player[reader.ReadByte()];
-                            player.FargoSouls().LocalMousePosition = reader.ReadVector2();
+                            string key = reader.ReadString();
+                            DeviQuest? quest = DeviQuestRegistry.GetQuest(key);
+                            if (quest == null)
+                                break;
+                            quest.GiveQuestRewards(player);
+                        }
+                        break;
+
+                    case PacketID.RequestShadowChestRemoval:
+                        {
+                            int i = reader.ReadInt32();
+                            int j = reader.ReadInt32();
+                            bool clearTile = reader.ReadBoolean();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int shadowClient = reader.ReadByte();
+                                ModPacket packet = Instance.GetPacket();
+                                packet.Write((byte)PacketID.RequestShadowChestRemoval);
+                                packet.Write(i);
+                                packet.Write(j);
+                                packet.Write(clearTile);
+                                packet.Send(-1, shadowClient);
+                                if (shadowClient != Main.myPlayer)
+                                {
+                                    LockedShadowChestTile.RemoveChest(i, j);
+                                }
+                                if (clearTile)
+                                {
+                                    for (int h = i; h <= i + 1; h++)
+                                    {
+                                        for (int k = j; k <= j + 1; k++)
+                                        {
+                                            Tile t = Framing.GetTileSafely(h, k);
+                                            t.Clear(TileDataType.TilePaint);
+                                            t.Clear(TileDataType.Tile);
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                LockedShadowChestTile.RemoveChest(i, j);
+                                if (clearTile)
+                                {
+                                    for (int h = i; h <= i + 1; h++)
+                                    {
+                                        for (int k = j; k <= j + 1; k++)
+                                        {
+                                            Tile t = Framing.GetTileSafely(h, k);
+                                            t.Clear(TileDataType.TilePaint);
+                                            t.Clear(TileDataType.Tile);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        break;
+
+                    case PacketID.SpawnNPCFromClient:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                int spawnerClient = reader.ReadByte();
+                                Vector2 spawn = reader.ReadVector2();
+                                int type = reader.ReadInt32(); // Make sure to cast int if you're sending an NPCID
+                                byte Start = reader.ReadByte();
+                                float ai0 = reader.ReadSingle();
+                                float ai1 = reader.ReadSingle();
+                                float ai2 = reader.ReadSingle();
+                                float ai3 = reader.ReadSingle();
+                                byte Target = reader.ReadByte();
+                                string source = reader.ReadString();
+                                switch (source) // Have to handle source with arbitrary strings. CARE for packet size here
+                                {
+                                    case "GetSource_TileInteraction":
+                                        {
+                                            int i = reader.ReadInt32();
+                                            int j = reader.ReadInt32();
+                                            string context = reader.ReadString();
+                                            int n = NPC.NewNPC(Main.player[spawnerClient].GetSource_TileInteraction(i, j, context), (int)spawn.X, (int)spawn.Y, type, Start, ai0, ai1, ai2, ai3, Target);
+                                        }
+                                        break;
+
+                                    default:
+                                        ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral($"Failed to spawn NPC from client, report to Habble if you're seeing this."), Color.Red);
+                                        break;
+                                }
+                            }
+                        }
+                        break;
+
+                    case PacketID.SyncShadowChestsList:
+                        {
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                byte whoAreThey = reader.ReadByte();
+                                ModPacket sendBack = Instance.GetPacket();
+                                sendBack.Write((byte)PacketID.SyncShadowChestsList);
+                                sendBack.Write((byte)LockedShadowChestSystem.ShadowChests.Count);
+                                foreach (KeyValuePair<Point16, bool> pair in LockedShadowChestSystem.ShadowChests)
+                                {
+                                    sendBack.Write(pair.Key.X);
+                                    sendBack.Write(pair.Key.Y);
+                                    sendBack.Write(pair.Value);
+                                }
+                                sendBack.Send(whoAreThey);
+                            }
+                            else
+                            {
+                                byte chestCount = reader.ReadByte();
+                                LockedShadowChestSystem.ShadowChests = new(0);
+                                for (int i = 0; i < chestCount; i++)
+                                {
+                                    LockedShadowChestSystem.ShadowChests.Add(new(reader.ReadInt16(), reader.ReadInt16()), reader.ReadBoolean());
+                                }
+                            }
                         }
                         break;
 
@@ -1102,7 +1254,7 @@ namespace FargowiltasSouls
         public static bool NoBiomeNormalSpawn(NPCSpawnInfo spawnInfo) => NormalSpawn(spawnInfo) && NoBiome(spawnInfo) && NoZone(spawnInfo);
 
         public static TitleLinkButton MakeSimpleButton(string textKey, string linkUrl, int horizontalFrameIndex)
-        {   
+        {
             //yummy vanilla code 
             Asset<Texture2D> val = FargoAssets.UI.MainMenu.TitleLinkButtons;
             Rectangle value = val.Frame(4, 2, horizontalFrameIndex);
@@ -1125,7 +1277,7 @@ namespace FargowiltasSouls
             List<TitleLinkButton> titleLinks = fargoTitleLinks;
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 85 - 22) - upBump);
             for (int i = 0; i < titleLinks.Count; i++)
-            {          
+            {
                 titleLinks[i].Draw(Main.spriteBatch, anchorPosition);
                 anchorPosition.X += 30f;
             }

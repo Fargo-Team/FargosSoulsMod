@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             for (int i = 0; i < 2 * mult; i++)
             {
-                Particle bigspark = new BigSparkle(Projectile.Center, Main.rand.NextVector2Circular(2, 2) * (mult*2), Color.LightSkyBlue, Main.rand.NextFloat(0.6f, 1f), Main.rand.Next(40, 80));
+                Particle bigspark = new BigSparkle(Projectile.Center, Main.rand.NextVector2Circular(2, 2) * (mult * 2), Color.LightSkyBlue, Main.rand.NextFloat(0.6f, 1f), Main.rand.Next(40, 80));
                 Particle smallspark = new SmallSparkle(Projectile.Center, Main.rand.NextVector2Circular(1, 1) * (mult * 2), Color.LightSkyBlue, Main.rand.NextFloat(0.6f, 1.4f) * 1.5f, Main.rand.Next(40, 80), MathHelper.PiOver4);
                 if (i % 2 == 0)
                     bigspark.Spawn();
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius+1), targetHitbox);
+            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 1.5f * (Radius + 1), targetHitbox);
         }
 
         public override bool PreDraw(ref Color lightColor)

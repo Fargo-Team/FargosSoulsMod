@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void PostUpdateInvasions()
         {
-            
+
             base.PostUpdateInvasions();
         }
     }

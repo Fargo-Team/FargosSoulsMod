@@ -1,4 +1,4 @@
-AbomDeathScythe.DisplayName: Коса Отвратта
+﻿AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -84,11 +84,11 @@ PhantasmalEyeHoming.DisplayName: Фантазматический глаз
 PhantasmalEyeLeashProj.DisplayName: Фантазматический глаз
 PhantasmalFlail.DisplayName: Фантазматическая булава
 PhantasmalSphere2.DisplayName: Фантазматическая сфера
-PrimeDeathray.DisplayName: Блестящий луч смерти
+PrimeDeathray.DisplayName: Пламенный луч смерти
 PrimeLaser.DisplayName: Прайм лазер
 RazorbladeTyphoonFriendly.DisplayName: Бритвенный тайфун
 DiffractorBlasterHeld.DisplayName: Преломляющий бластер
-RetiDeathray.DisplayName: Блестящий луч смерти
+RetiDeathray.DisplayName: Пламенный луч смерти
 Retiglaive.DisplayName: Ретиглефа
 Retirang.DisplayName: Ретиранг
 SlimeBall.DisplayName: Шар слизи
@@ -210,7 +210,7 @@ DeviBigDeathray.DisplayName: Луч любви
 DeviDeathray.DisplayName: Луч любви
 DeviDeathraySmall.DisplayName: Луч любви
 DeviLightBeam.DisplayName: Луч света
-GolemBeam.DisplayName: Блестящий луч смерти
+GolemBeam.DisplayName: Металлический крушитель
 PhantasmalDeathrayML.DisplayName: Призрачный луч смерти II
 PhantasmalDeathrayMLSmall.DisplayName: Призрачный луч смерти II
 PhantasmalDeathrayWOF.DisplayName: Святой луч смерти
@@ -307,7 +307,7 @@ GoblinSpikyBall.DisplayName: Колючий шар
 GoldenShowerHoming.DisplayName: Золотой дождь
 GoldenShowerWOF.DisplayName: Золотой дождь
 GolemBoulder.DisplayName: Валун
-GolemDeathraySmall.DisplayName: Блестящий луч смерти
+GolemDeathraySmall.DisplayName: Металлический крушитель
 GolemFireball.DisplayName: Огненный шар
 GolemGeyser.DisplayName: Гейзер
 GolemGeyser2.DisplayName: Гейзер
@@ -434,7 +434,7 @@ MutantBombSmall.DisplayName: Призрачный взрыв
 MutantCrystalLeaf.DisplayName: Кристальный лист
 MutantDeathray1.DisplayName: Призрачный луч смерти
 MutantDeathray2.DisplayName: Призрачный луч смерти
-MutantDeathray3.DisplayName: Блестящий луч смерти
+MutantDeathray3.DisplayName: Пламенный луч смерти
 MutantDeathrayAim.DisplayName: Призрачный луч смерти
 MutantDeathraySmall.DisplayName: Призрачный луч смерти
 MutantDestroyerBody.DisplayName: Уничтожитель
@@ -957,26 +957,35 @@ TentaclePortal.DisplayName: Теневой портал
 BorealSnowball.DisplayName: Снежок
 SquirrelScratch.DisplayName: Белка с динамитом
 DynamiteSquirrel.DisplayName: Белка с динамитом
-// QueenSlimeFlash.DisplayName: Queen Slime Flash
-// CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+QueenSlimeFlash.DisplayName: Вспышка
+CrystallineCongregationHeld.DisplayName: Кристаллическое скопление
 BloodyGore.DisplayName: Кровавые останки
 SwordHitbox.DisplayName: Меч
-// HazardCircle.DisplayName: Hazard Circle
+HazardCircle.DisplayName: Круг опасности
 SlimeBloodsplosion.DisplayName: Слизневзрыв
-// ShadowflameSlash.DisplayName: Shadowflame Slash
-// ShadowflameStab.DisplayName: Shadowflame Stab
-// BrambleLeaf.DisplayName: Bramble Leaf
-// GolemDeathrayBig.DisplayName: Golem Deathray Big
-// BloodyTeeth.DisplayName: Bloody Teeth
-// RuneWizardStaffHeld.DisplayName: Rune Wizard Staff Held
-// RuneWizardAura.DisplayName: Rune Wizard Aura
-// RuneWizardStaffHostile.DisplayName: Rune Wizard Staff Hostile
-// RuneWizardStaffShot.DisplayName: Rune Wizard Staff Shot
-// RuneWizardStaffHostileShot.DisplayName: Rune Wizard Staff Hostile Shot
-// DemonFireballDash.DisplayName: Demon Fireball Dash
-// DeviMedusaTelegraph.DisplayName: Devi Medusa Telegraph
-// SilverSkewerProj.DisplayName: Silver Skewer Proj
-// TungstenSkewerProj.DisplayName: Tungsten Skewer Proj
-// BaronShockwave.DisplayName: Baron Shockwave
-// UndeadMinerBomb.DisplayName: Undead Miner Bomb
-// SoulpiercerProj.DisplayName: Soulpiercer Proj
+ShadowflameSlash.DisplayName: Разрез теневого пламени
+ShadowflameStab.DisplayName: Тычка теневого пламени
+BrambleLeaf.DisplayName: Волшебный лист
+GolemDeathrayBig.DisplayName: Металлический крушитель
+BloodyTeeth.DisplayName: Кровавый зуб
+RuneWizardStaffHeld.DisplayName: Посох рунического пламени
+RuneWizardAura.DisplayName: Рунический ритуал
+RuneWizardStaffHostile.DisplayName: Посох рунического пламени
+RuneWizardStaffShot.DisplayName: Руна
+RuneWizardStaffHostileShot.DisplayName: Руна
+DemonFireballDash.DisplayName: Рывок демона
+DeviMedusaTelegraph.DisplayName: Телеграф Медузы
+SilverSkewerProj.DisplayName: Серебряный гарпун
+TungstenSkewerProj.DisplayName: Вольфрамовый гарпун
+BaronShockwave.DisplayName: Водная шоковая волна
+UndeadMinerBomb.DisplayName: Бомба скелета-шахтёра
+SoulpiercerProj.DisplayName: Пронзатель душ
+TerrorclawProj.DisplayName: Страхоклешня
+WiffleBatProj.DisplayName: Игрушечная бита
+WiffleBall.DisplayName: Игрушечный мяч
+TyrantlionSpike.DisplayName: Шип тирана
+TyrantlionSpikeDiagonal.DisplayName: Шип тирана
+TyrantlionAntlion.DisplayName: Муравьиный лев
+DesertEagleHoldout.DisplayName: Пустынный орёл
+SandstoneRocks.DisplayName: Камни из песчаника
+// RefractorBlasterHoldout.DisplayName: Refractor Blaster Holdout

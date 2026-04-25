@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                             if (n.life > n.lifeMax)
                                 n.life = n.lifeMax;
                             if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.DD2_DarkMageHealImpact with {MaxInstances = 5}, Projectile.Center);
+                                SoundEngine.PlaySound(SoundID.DD2_DarkMageHealImpact with { MaxInstances = 5 }, Projectile.Center);
 
                             for (int i = 0; i < 3; i++)
                             {

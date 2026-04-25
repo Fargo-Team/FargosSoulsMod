@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Patreon.Potato;
 using Terraria;
 using Terraria.ID;
@@ -11,7 +10,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
     {
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override int NPCType => NPCID.KingSlime;

@@ -1,11 +1,11 @@
-using System;
-using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             Vector2 target = TargetX * Vector2.UnitX + TargetY * Vector2.UnitY;
             Projectile.rotation = (-Projectile.SafeDirectionTo(target)).ToRotation();
-            
+
             if (Projectile.timeLeft <= 3)
             {
                 Projectile.width = ExplosionDiameter;

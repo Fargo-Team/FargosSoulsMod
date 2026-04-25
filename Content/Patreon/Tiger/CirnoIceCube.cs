@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         public override bool PreDraw(ref Color lightColor)
         {
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally; 
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Texture2D t = TextureAssets.Projectile[Type].Value;
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)

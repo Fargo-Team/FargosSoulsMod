@@ -35,12 +35,12 @@ namespace FargowiltasSouls.Content.Achievements
 
             if (!WorldSavingSystem.MasochistModeReal)
                 return;
-            
+
 
             if (npcId == ModContent.NPCType<MutantBoss>())
             {
                 Condition.Complete();
-            }            
+            }
         }
     }
 }

@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                     float halfOffset = (int)Timer / timeInterval % (attacksToDo * 2) >= attacksToDo ? spacing / 2 : 0;
                                     for (int j = -1; j <= 1; j += 2)
                                     {
-                                        if (j == -1 && !WorldSavingSystem.MasochistModeReal) 
+                                        if (j == -1 && !WorldSavingSystem.MasochistModeReal)
                                             continue;
                                         Vector2 spawnPos = Projectile.Center;
                                         spawnPos.X += Projectile.direction * (spacing * step - halfOffset);

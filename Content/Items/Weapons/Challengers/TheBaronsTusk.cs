@@ -53,10 +53,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, type, damage / 3, knockback, player.whoAmI);
             }
             return false;
-        } 
+        }
         public override void HoldItem(Player player) //fancy momentum swing, this should be generalized and applied to other swords imo
         {
-            
+
             //if (Timer > 2 * player.itemAnimationMax / 3)
             //{
             //    player.itemAnimation = player.itemAnimationMax;

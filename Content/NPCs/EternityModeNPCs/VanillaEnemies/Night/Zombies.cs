@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -80,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (RegularZombies.Contains(npc.type) && Main.raining && Main.LocalPlayer.ZoneOverworldHeight)
                 npc.Transform(NPCID.ZombieRaincoat);
             //if (npc.type != NPCID.ZombieEskimo && Main.LocalPlayer.ZoneSnow && Main.rand.NextBool())
-                //npc.Transform(NPCID.ZombieEskimo);
+            //npc.Transform(NPCID.ZombieEskimo);
         }
 
         public override void AI(NPC npc)
@@ -114,6 +116,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                         NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, tileX, tileY, npc.direction);
                 }
             }
+
+            if (Death)
+            {
+                npc.velocity *= 0.96f;
+
+                if (DeathTimer % 7 == 0)
+                {
+                    Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * Main.rand.Next(1, 4) * (Main.rand.NextBool() ? 1 : -1) + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, 0, 0, -1);
+                    if (p != null)
+                    {
+                        p.hostile = true;
+                        p.friendly = false;
+                        p.DamageType = DamageClass.Default;
+                        p.extraUpdates = 0;
+                        p.Opacity *= 0.4f;
+                    }
+                }
+                if (++DeathTimer >= 90)
+                {
+                    npc.dontTakeDamage = false;
+                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                    npc.StrikeInstantKill();
+                }
+                return;
+            }
         }
 
 
@@ -131,7 +158,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         {
             base.OnHitNPC(npc, target, hit);
         }
+        public bool Death;
+        public int DeathTimer;
+        public override bool CheckDead(NPC npc)
+        {
+            if (npc.type != NPCID.ZombieMushroom && npc.type != NPCID.ZombieMushroomHat)
+                return base.CheckDead(npc);
 
+            if (Death && DeathTimer >= 90)
+                return true;
+            npc.life = 1;
+            npc.active = true;
+            Death = true;
+            npc.dontTakeDamage = true;
+            npc.netUpdate = true;
+            return false;
+        }
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
@@ -145,7 +187,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     if (Main.rand.NextBool() && FargoSoulsUtil.HostCheck)
                         FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.BlueSlime);
                     break;
-
+                case NPCID.ZombieMushroom:
+                case NPCID.ZombieMushroomHat:
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = -3; i < 3; i++)
+                        {
+                            Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * i + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1);
+                            if (p != null)
+                            {
+                                p.hostile = true;
+                                p.friendly = false;
+                                p.DamageType = DamageClass.Default;
+                                p.extraUpdates = 0;
+                            }
+                        }
+                    }
+                    break;
                 default:
                     break;
             }

@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// The entry will also be unlocked whenever this is true.
         /// </summary>
         public abstract bool IsDowned();
-        
+
         /// <summary>
         /// Indicates when this entry should normally unlock.
         /// </summary>
@@ -183,5 +183,5 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         #endregion
     }
 
-    
+
 }

@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-          //target.immune[Projectile.owner] = 6;
+            //target.immune[Projectile.owner] = 6;
             target.AddBuff(ModContent.BuffType<LightningRodBuff>(), Main.rand.Next(300, 1200));
         }
 
@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 int g = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 2, ModContent.Find<ModGore>("FargowiltasSouls/DestroyerGunEXBodyGore").Type, Projectile.scale);
                 Main.gore[g].timeLeft = 20;
             }
-                
+
         }
     }
 }

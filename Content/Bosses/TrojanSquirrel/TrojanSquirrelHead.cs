@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (Main.expertMode)
                                 NPC.ai[2] = NPC.ai[2] == 0 ? 1 : 0;
                             NPC.netUpdate = true;
-                            
+
                         }
                     }
                     break;
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         //telegraph
                         SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup, NPC.Center);
                         HeadAnimationType = 2;
-                        
+
 
                         Vector2 pos = NPC.Center;
                         pos.X += 22 * NPC.direction; //FUCKING LAUGH
@@ -206,7 +206,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             //Main.NewText("Y Frame:" + NPC.frame.Y);
             //Main.NewText("AnimationType:" + HeadAnimationType);
             switch (HeadAnimationType)
-            {   
+            {
                 //Walking.
                 case 1:
                     {
@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         }
                     }
                     break;
-                
+
                 //Acorns
                 case 2:
                     {
@@ -254,7 +254,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         {
                             if (++NPC.frameCounter >= 12)
                             {
-                               
+
                                 NPC.frameCounter = 0;
                                 NPC.frame.Y += frameHeight;
 
@@ -280,7 +280,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         if (NPC.ai[0] != 1)
                             HeadAnimationType = 3;
-                        
+
                     }
                     break;
 
@@ -329,7 +329,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                     NPC.frame.Y = frameHeight * 4;
                                     NPC.frame.X -= 138;
                                 }
-                                    
+
                                 NPC.frameCounter = 0;
                                 NPC.frame.Y -= frameHeight;
 
@@ -338,7 +338,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                     }
                     break;
-                
+
                 //Squirrel Rain
                 case 4:
                     {
@@ -393,7 +393,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 default:
                     goto case 1;
             }
-           
+
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -456,7 +456,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 {
                     Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"TrojanSquirrelGore1").Type, NPC.scale);
                     Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>("Fargowiltas", $"TophatSquirrelGore").Type, NPC.scale);
-                }               
+                }
             }
         }
     }

@@ -77,12 +77,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .Register();
         }
     }
-    
+
     public class ShimmerImmunityEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<ColossusHeader>();
         public override int ToggleItemType => ItemID.ShimmerCloak;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.buffImmune[BuffID.Shimmer] = true;

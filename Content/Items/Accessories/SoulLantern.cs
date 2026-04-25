@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories
     public class SoulLantern : SoulsItem
     {
         public override bool IsLoadingEnabled(Mod mod) => false;
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SoulLanternEffect>()];
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories", Name);
 

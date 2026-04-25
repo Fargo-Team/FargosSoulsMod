@@ -1,17 +1,17 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.Graphics;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent;
-using Terraria.DataStructures;
-using ReLogic.Content;
-using Terraria.Graphics.Shaders;
-using Terraria.Graphics;
-using System;
-using Terraria.Audio;
-using System.IO;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion
 {
@@ -36,11 +36,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.hostile = true;
             ProjectileID.Sets.TrailCacheLength[Type] = 25;
             base.SetDefaults();
-            
+
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 5*60);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 5 * 60);
         }
         public override bool CanHitPlayer(Player target)
         {
@@ -56,14 +56,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            Projectile.localAI[0] =  reader.ReadSingle();
+            Projectile.localAI[0] = reader.ReadSingle();
         }
         public override void AI()
         {
             Projectile.damage = 1;
             if (Projectile.ai[0] == 0)
             {
-                SoundEngine.PlaySound(SoundID.Item103 with { MaxInstances = 3}, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item103 with { MaxInstances = 3 }, Projectile.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.ai[0] = Projectile.velocity.ToRotation() + MathHelper.ToRadians(Main.rand.NextFloat(-60, 60));
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.rotation = Projectile.velocity.ToRotation();
             if (Projectile.timeLeft > 30)
             {
-                for (int i = Projectile.oldPos.Length-1; i > 0; i--)
+                for (int i = Projectile.oldPos.Length - 1; i > 0; i--)
                 {
                     Projectile.oldPos[i] = Projectile.oldPos[i - 1];
                     Projectile.oldRot[i] = Projectile.oldRot[i - 1];
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             }
             else
             {
-                for (int i = 0; i <  Projectile.oldPos.Length; i++)
+                for (int i = 0; i < Projectile.oldPos.Length; i++)
                 {
                     if (Projectile.oldPos[i] != null && Projectile.oldPos[i] != Vector2.Zero)
                     {
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                         if (i > 0)
                             Projectile.oldRot[i] = Projectile.oldPos[i].AngleFrom(Projectile.oldPos[i - 1]);
                     }
-                    
+
                 }
             }
         }
@@ -112,14 +112,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
 
             //forgot this was set to lightdisc when i couldnt figure it out but it looks fine so im not touching it
             //primtrail
-            
+
             MiscShaderData shader = GameShaders.Misc["LightDisc"];
             shader.UseSaturation(-2.8f);
             shader.UseOpacity(5f);
             shader.Apply(null);
             shader.SetShaderTexture(TextureAssets.Extra[ExtrasID.FlameLashTrailShape]);
             shader.SetShaderTexture2(TextureAssets.Extra[ExtrasID.FlameLashTrailErosion]);
-            _strip.PrepareStrip(Projectile.oldPos, Projectile.oldRot, ColorFunction, WidthFunction, -Main.screenPosition + Projectile.Size/2, null, true);
+            _strip.PrepareStrip(Projectile.oldPos, Projectile.oldRot, ColorFunction, WidthFunction, -Main.screenPosition + Projectile.Size / 2, null, true);
             _strip.DrawTrail();
             Main.pixelShader.CurrentTechnique.Passes[0].Apply();
 
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             //Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             return false;
         }
-        
+
         public VertexStrip _strip = new VertexStrip();
         public float WidthFunction(float completionRatio)
         {
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             float x = 1;
             if (currIndex >= lastIndex - 5)
             {
-                x = 1 - (currIndex - (lastIndex-5)) / 4f;
+                x = 1 - (currIndex - (lastIndex - 5)) / 4f;
             }
             float realPercent = (completionRatio * Projectile.oldPos.Length) / lastIndex;
             realPercent = Math.Clamp(realPercent, 0, 1);

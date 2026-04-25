@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<HiveStaff>();
         }
 

@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, 5));
-            ItemID.Sets.AnimatesAsSoul[Type] = true;            
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
 
         public override void SetDefaults()

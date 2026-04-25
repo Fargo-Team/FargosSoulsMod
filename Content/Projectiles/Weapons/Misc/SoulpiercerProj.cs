@@ -1,10 +1,10 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.ignoreWater = true;
             Projectile.hide = true;
             Projectile.DamageType = DamageClass.Ranged;
-            Projectile.timeLeft = 45;
+            Projectile.timeLeft = 1200;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
@@ -46,14 +46,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ThrowState => ref Projectile.ai[2]; // 0 : holding, 1 : flying, 2 : impaled
         public override void SendExtraAI(BinaryWriter writer)
         {
-            
+
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            
+
         }
-        public float ChargeLevel => Charge / ChargeTime;
         public static int ExplosionDelay => 30;
         public override bool PreAI()
         {
@@ -72,6 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             Projectile.Animate(3);
+            Lighting.AddLight(Projectile.oldPosition, TorchID.Purple);
+            int chargeLevel = (int)(Charge / ChargeTime);
 
             if (ThrowState == 0) //while held
             {
@@ -80,22 +81,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 player.heldProj = Projectile.whoAmI;
                 player.itemTime = player.itemAnimation = 2;
 
-                Projectile.timeLeft = 180;
+                Projectile.timeLeft = 1200;
 
-                if (Projectile.owner == Main.myPlayer)
-                {
-                    Vector2 mouse = Main.MouseWorld;
-                    if (Projectile.Distance(mouse) < 200)
-                        mouse = player.Center + new Vector2(200, 0).RotatedBy(player.SafeDirectionTo(mouse).ToRotation());
-                    Projectile.rotation = Projectile.SafeDirectionTo(mouse).ToRotation();
-                }
+                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(200));
+                Projectile.rotation = Projectile.velocity.ToRotation();
                 Projectile.velocity = Projectile.rotation.ToRotationVector2();
                 Projectile.position -= Projectile.velocity;
                 player.itemRotation = MathHelper.WrapAngle(Projectile.rotation);
 
                 Projectile.Center = ownerMountedCenter;
 
-                player.ChangeDir(player.DirectionTo(Main.MouseWorld).X.NonZeroSign());
+                player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(200)).X.NonZeroSign());
                 int dir = player.direction;
                 float rot = Projectile.rotation;
                 if (dir > 0)
@@ -103,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     rot += MathHelper.Pi;
                 }
 
-                Vector2 offset = new(dir * ((2 * ChargeLevel - 3.5f) * 12), 16);
+                Vector2 offset = new(dir * ((2 * chargeLevel - 3.5f) * 12), 16);
                 offset *= Projectile.scale;
                 Projectile.Center += offset.RotatedBy(rot);
 
@@ -116,18 +112,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     Charge++;
                 }
 
-                if (Projectile.owner == Main.myPlayer)
+                if (chargeLevel >= 1)
                 {
-                    if (ChargeLevel >= 1)
-                    {
-                        Projectile.velocity = Projectile.rotation.ToRotationVector2() * 22f;
-                        ThrowState = 1;
-                        Projectile.tileCollide = true;
-                        Projectile.netUpdate = true;
-                        Projectile.hide = false;
+                    player.FargoSouls().SyncLocalMousePosition();
+                    Projectile.velocity = Projectile.rotation.ToRotationVector2() * 22f;
+                    ThrowState = 1;
+                    Projectile.tileCollide = true;
+                    Projectile.aiStyle = -1;
+                    player.heldProj = 0;
+                    Projectile.ignoreWater = false;
+                    Projectile.FargoSouls().DeletionImmuneRank = 0;
+                    Projectile.hide = false;
+                    Projectile.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                    }
+                    SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
                 }
             }
             else if (ThrowState == 1) // mid air
@@ -138,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             else // hit tile
             {
                 ThrowState++;
-                
+
                 if (ThrowState < ExplosionDelay)
                 {
                     var metaball = ModContent.GetInstance<CoffinMetaball>();
@@ -151,11 +149,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     int radius = 180;
                     Projectile.Opacity = 0;
-                    Projectile.damage = (int)(Projectile.damage * 1.25f);
                     Projectile.Resize(160, 160);
                     Projectile.penetrate = -1;
                     Projectile.Damage();
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinShot with { Volume = 0.4f }, Projectile.Center);
 
                     for (int i = 0; i < 30; i++)
                     {
@@ -180,6 +177,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             Projectile.position += oldVelocity;
             Projectile.velocity *= 0;
             ThrowState = 3;
+            Projectile.netUpdate = true;
             return false;
         }
 
@@ -195,6 +193,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             return ThrowState == 1 || ThrowState >= ExplosionDelay ? base.CanDamage() : false;
         }
 
+        public override bool? CanHitNPC(NPC target)
+        {
+
+            return base.CanHitNPC(target);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
             var texture = Projectile.GetTexture();
@@ -202,7 +206,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             center -= 36f * Projectile.scale * Projectile.rotation.ToRotationVector2();
             if (ThrowState == 0)
             {
-                center += Main.rand.NextVector2Circular(1f, 1f) * MathF.Pow(ChargeLevel, 2);
+                center += Main.rand.NextVector2Circular(1f, 1f) * MathF.Pow(Charge / ChargeTime, 2);
             }
             float rotation = Projectile.rotation;
             rotation += MathHelper.PiOver4;
@@ -229,7 +233,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 }
                 Main.spriteBatch.ResetToDefault();
             }
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture, drawPos: center, rotation: rotation);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Lighting.GetColor((int)Projectile.oldPosition.X / 16, (int)Projectile.oldPosition.Y / 16), texture, drawPos: center, rotation: rotation);
             return false;
         }
     }

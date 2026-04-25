@@ -6,6 +6,6 @@ buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, .git\*, lib\refs\*
 languageVersion = 6
 hideCode = false
 hideResources = false
-modReferences = Fargowiltas@3.3.6, Luminance@1.0.3, FargoSeeds@1.0, Daybreak
+modReferences = Fargowiltas@3.3.6, Luminance@1.0.3, FargoSeeds@1.0, FargowiltasMusic, Daybreak
 dllReferences = StructureHelper
 sortAfter = SOTS

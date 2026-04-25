@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
         public ref float ItemTime => ref Projectile.ai[0];
         public ref float SwingRotation => ref Projectile.ai[2];
         public ref float ProjectileCheck => ref Projectile.localAI[0];
-        public override bool? CanDamage() =>  false;
+        public override bool? CanDamage() => false;
         public override bool? CanHitNPC(NPC target)
         {
             return false;
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             void Projs(Player player)
             {
                 SoundEngine.PlaySound(SoundID.Item28, Projectile.Center);
-                if (Main.myPlayer == Projectile.owner && Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem.mana, true, false))
+                if (Main.myPlayer == Projectile.owner && Main.LocalPlayer.CheckMana(Main.LocalPlayer.HeldItem, -1, true, false))
                 {
                     float spread = MathHelper.Lerp(0.15f, 0.035f, (float)Main.LocalPlayer.statMana / Main.LocalPlayer.statManaMax2);
                     for (int i = -2; i < 2; i++)
@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         Swinging = true;
                         Projectile.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                        
+
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             bool manualStop = progress > firstSwingEnd && progress < pauseEnd || progress < prepEnd && !FirstSwing;
             if (player.channel)
                 manualStop = false;
-            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem.mana, false);
+            bool cancel = player.HeldItem == null || player.CannotUseItems() || Swinging == false && !player.CheckMana(player.HeldItem, -1, false);
             if (cancel || manualStop)
             {
                 Projectile.Kill();

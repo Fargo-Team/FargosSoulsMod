@@ -1,5 +1,4 @@
-﻿using Fargowiltas;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -118,7 +117,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
             Player player = drawInfo.drawPlayer;
-            Vector2 shoulderPosition = new Vector2(player.direction == 1? -6 : 8, player.gravDir == -1? 22 : 6) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
+            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -6 : 8, player.gravDir == -1 ? 22 : 6) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Eridanus", "EridanusBattleplateShouldersBack").Value;
             DrawData shoulderitem = new DrawData(texture, new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition, null, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.bodyRotation, drawInfo.bodyVect, 1f, drawInfo.playerEffect);
             shoulderitem.shader = drawInfo.cBody;
@@ -297,7 +296,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
                 drawInfo.drawPlayer.legPosition +
                 drawInfo.legVect +
-                new Vector2(player.direction == -1 ? 2 : -2, player.gravDir == 1 ? 2 : 10);
+                new Vector2(player.direction == -1 ? 0 : 0, player.gravDir == 1 ? -12 : -16)
+                + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height] * player.gravDir;
 
             if (!player.isDisplayDollOrInanimate)
             {
@@ -373,9 +373,9 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition,
                 new Rectangle?(rect),
                 drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorBody, drawInfo.shadow),
-                drawInfo.drawPlayer.bodyRotation, 
-                (rect.Size() / 2), 
-                1f, 
+                drawInfo.drawPlayer.bodyRotation,
+                (rect.Size() / 2),
+                1f,
                 drawInfo.playerEffect);
             shoulderitem.shader = drawInfo.cBody;
             drawInfo.DrawDataCache.Add(shoulderitem);

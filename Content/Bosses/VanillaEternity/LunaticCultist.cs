@@ -345,7 +345,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.velocity *= 0.9f;
                         if (timer < positionTime)
                         {
-                            
+
                         }
                         else if (timer == positionTime)
                         {
@@ -391,7 +391,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                             }
                         }
-                        
+
                         int duration = AttackDuration;
                         if (alone)
                             duration = 60;
@@ -417,7 +417,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Vector2 desiredPos = player.Center + dir * 400;
                             Movement(npc, desiredPos, 1.6f, 1.6f);
                         }
-                            
+
                         void Circle()
                         {
                             if (FargoSoulsUtil.HostCheck)
@@ -441,7 +441,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         if (timer == 10)
                         {
-                            SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2}, npc.Center);
+                            SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2 }, npc.Center);
                             Circle();
                         }
                         if (WorldSavingSystem.MasochistModeReal && timer == 130)
@@ -490,7 +490,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * 450;
                         if (timer < windup)
                         {
-                            
+
                             Movement(npc, desiredPos, 1.2f, 1.2f);
 
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();

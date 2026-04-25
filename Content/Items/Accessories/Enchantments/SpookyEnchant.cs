@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             base.SetStaticDefaults();
         }
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SpookyEffect>()];
         public override Color nameColor => new(100, 78, 116);
 

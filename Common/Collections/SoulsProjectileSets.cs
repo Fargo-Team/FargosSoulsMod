@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Collections
 {
-    [ReinitializeDuringResizeArrays]     
+    [ReinitializeDuringResizeArrays]
     public static class SoulsProjectileSets
     {
         public static SetFactory ProjectileFactory = new SetFactory(ProjectileLoader.ProjectileCount, "FargowiltasSouls/ProjectileID", Search);
@@ -14,5 +14,20 @@ namespace FargowiltasSouls.Common.Collections
                 ProjectileID.CoolWhipProj,
                 ProjectileID.WeatherPainShot
                 );
+        public static bool[] FallingTileProjectile = ProjectileFactory.CreateBoolSet(false);
+    }
+
+    public class SoulsProjectileSystem : ModSystem
+    {
+        public override void PostSetupContent()
+        {
+            foreach (var TileInfo in TileID.Sets.FallingBlockProjectile)
+            {
+                if (TileInfo != null)
+                {
+                    SoulsProjectileSets.FallingTileProjectile[TileInfo.FallingProjectileType] = true;
+                }
+            }
+        }
     }
 }

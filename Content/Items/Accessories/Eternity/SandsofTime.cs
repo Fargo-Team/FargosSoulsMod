@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
-        {           
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             float scaleIfSelected = 1.15f;
 
             var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTimeMapIcon").Value;
-            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger()? Color.Gray : Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
+            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger() ? Color.Gray : Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
             {
                 if (!MouseOver)
                 {

@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
             target.AddBuff(BuffID.BrokenArmor, 600);
             //if (OutsideDungeon)
-                //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
+            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
         }
     }
 }

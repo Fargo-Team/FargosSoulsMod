@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (Main.getGoodWorld)
             {
-                if (!IsItemValid(npc, player, item)) 
+                if (!IsItemValid(npc, player, item))
                     return false;
             }
             return base.CanBeHitByItem(npc, player, item);
@@ -199,7 +199,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 CombatText.NewText(player.Hitbox, color, text: Language.GetTextValue(path + "CombatText", classText), dramatic: true);
             }
-    }
+        }
         public override bool SafePreAI(NPC npc)
         {
             bool result = base.SafePreAI(npc);
@@ -221,8 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<PoweroftheCosmosBuff>(), 2);
 
-            if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-                npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
+            npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
 
             if (npc.dontTakeDamage)
             {
@@ -526,7 +525,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (increment > 2)
                         increment = 2;
                 }
-                    
+
                 VulnerabilityTimer += increment;
                 AttackTimer += increment;
 
@@ -769,21 +768,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NetSync(npc);
             }
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && LastState != npc.ai[0])
-            {
-                LastState = npc.ai[0];
-
-                for (int i = 0; i < Main.maxNPCs; i++) //gradually desync from each other
-                {
-                    if (Main.npc[i].active && Main.npc[i].type == NPCID.MoonLordFreeEye && Main.npc[i].ai[3] == npc.ai[3])
-                    {
-                        if (i == npc.whoAmI)
-                            break;
-
-                        npc.ai[1] += 1;
-                    }
-                }
-            }
             bool slow = false;
             if (core.dontTakeDamage) //behave slower until p2 proper
             {
@@ -1247,7 +1231,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             deathrayDir = eye.ai[2].NonZeroSign();
                         }
-                            
+
 
                         spinningpoint11 = spinningpoint11.RotatedBy((0f - deathrayDir) * ((float)Math.PI * 2f) / 6f);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, spinningpoint11.X, spinningpoint11.Y, ProjectileID.PhantasmalDeathray, 50, 0f, Main.myPlayer, deathrayDir * ((float)Math.PI * 2f) / 540f, npc.whoAmI);
@@ -1328,7 +1312,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             solarOpacity = 0;
 
                         if (solarOpacity >= 1)
-                        vortexOpacity = nebulaOpacity = stardustOpacity = 1;
+                            vortexOpacity = nebulaOpacity = stardustOpacity = 1;
                     }
                     break;
                 case ClassState.Ranged:

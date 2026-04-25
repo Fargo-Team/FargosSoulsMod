@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-          //target.immune[Projectile.owner] = 6;
+            //target.immune[Projectile.owner] = 6;
             target.AddBuff(BuffID.OnFire, 600);
         }
 

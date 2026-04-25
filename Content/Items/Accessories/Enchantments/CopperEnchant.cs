@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Ranged;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
             return CopperEffect.BaseDamage(Main.LocalPlayer);
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.IncrementCooldownTowards<CopperEffect>(-2, 0);
             }
         }
-        public static int BaseDamage(Player player) => (int)((player.ForceEffect<CopperEffect>() ? 150 : 40) * player.ActualClassDamage(DamageClass.Ranged));
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<CopperEffect>() ? 150 : 40);
         public static void CopperProc(Player player, NPC target)
         {
             if (!player.HasEffectEnchant<CopperEffect>())
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 int damage = BaseDamage(player);
 
-                Projectile.NewProjectile(player.GetSource_EffectItem<CopperEffect>(), target.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<CopperLightning>(), 
+                Projectile.NewProjectile(player.GetSource_EffectItem<CopperEffect>(), target.Center, player.DirectionTo(target.Center) * 20, ModContent.ProjectileType<CopperLightning>(),
                     damage, 0f, modPlayer.Player.whoAmI, player.DirectionTo(target.Center).ToRotation(), damage, ai2: arcs);
 
                 player.SetCooldown<CopperEffect>(cdLength);

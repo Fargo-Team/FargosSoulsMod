@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     // particles!!
                     if (Main.rand.NextBool(4))
                     {
-                        Vector2 tailPos = npc.Bottom + new Vector2(npc.direction * -20,0);
+                        Vector2 tailPos = npc.Bottom + new Vector2(npc.direction * -20, 0);
                         float rot = Main.rand.NextFloat((sentry.TopLeft - tailPos).ToRotation(), (sentry.BottomRight - tailPos).ToRotation());
                         new ElectricSpark(tailPos, 3 * Vector2.UnitX.RotatedBy(rot), Color.Pink, 0.5f, 25).Spawn();
                     }

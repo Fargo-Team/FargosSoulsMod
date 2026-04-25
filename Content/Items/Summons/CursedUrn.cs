@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             CreateRecipe()
             .AddIngredient(ItemID.ClayBlock, 100)
-            .AddIngredient(ItemID.DesertFossil, 80)
+            .AddIngredient(ItemID.FossilOre, 25)
             .AddIngredient(ItemID.Topaz, 10)
             .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 10)
             .AddTile(TileID.DemonAltar)

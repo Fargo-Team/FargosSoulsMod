@@ -129,7 +129,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 {
                     accs.Cooldowns[index] += value;
                     return true;
-                } 
+                }
                 else
                     accs.Cooldowns[index] = goalValue;
             }

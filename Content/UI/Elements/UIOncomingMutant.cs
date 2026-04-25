@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public string mode;
 
-        public UIOncomingMutant(Texture2D eternityTexture, Texture2D eternityHoverTexture, Texture2D masochistTexture, Texture2D masochistHoverTexture, Texture2D inactiveTexture, Texture2D inactiveHoverTexture, string textEMode, string textMaso, string textDisabled, string textRightClick, 
+        public UIOncomingMutant(Texture2D eternityTexture, Texture2D eternityHoverTexture, Texture2D masochistTexture, Texture2D masochistHoverTexture, Texture2D inactiveTexture, Texture2D inactiveHoverTexture, string textEMode, string textMaso, string textDisabled, string textRightClick,
             string textHoldShift, string textExpandedEternity, string textExpandedMaso, string textExpandedFeatures, string textMasoMultiplayer)
         {
             EternityModeIcon = eternityTexture;
@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             {
                 if (!Hovering)
                     if (!dragging)
-                    SoundEngine.PlaySound(SoundID.MenuTick);
+                        SoundEngine.PlaySound(SoundID.MenuTick);
                 Hovering = true;
                 Main.LocalPlayer.mouseInterface = true;
             }
@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Content.UI.Elements
 
                 if (Masochist.CanToggleEternity())
                     text += $"\n[c/787878:{TextRightClick}]";
-                
+
 
                 if (Main.keyState.IsKeyDown(Keys.LeftShift))
                 {
@@ -205,7 +205,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else if (WorldSavingSystem.EternityMode)
             {
-                spriteBatch.Draw(EternityModeIcon, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);  
+                spriteBatch.Draw(EternityModeIcon, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
                 if (IsMouseHovering)
                     spriteBatch.Draw(EternityModeIcon_Hover, position, null, Color.White, 0f, EternityModeIcon.Size() / 2, 1f, SpriteEffects.None, 0);
             }

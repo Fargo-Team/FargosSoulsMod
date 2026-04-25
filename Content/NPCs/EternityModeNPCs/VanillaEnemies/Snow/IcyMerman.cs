@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
         {
             // Immune to water physics
             npc.waterMovementSpeed = 1f;
- 
+
             if (!npc.wet)
             {
                 State = 3;
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
             // Iterate to the right
             float xPos = npc.Top.X - (npc.Top.X % 16) - 16;
             float y = npc.Top.Y - (npc.Top.Y % 16) - 16;
-            int yPosition = (int) (y / 16f);
+            int yPosition = (int)(y / 16f);
             int range = 2;
             for (int x = -range; x <= range; x++)
             {
@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             // reduced opacity when hiding
-            if (State == 0)
+            if (State == 0 && !npc.IsABestiaryIconDummy)
             {
                 Texture2D texture = TextureAssets.Npc[npc.type].Value;
                 Rectangle frame = npc.frame;

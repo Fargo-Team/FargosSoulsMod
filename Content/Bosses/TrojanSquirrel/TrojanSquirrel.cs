@@ -1,3 +1,5 @@
+using Fargowiltas.Content.Items.Weapons;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Utilities;
@@ -33,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public abstract class TrojanSquirrelPart : ModNPC
     {
-        
+
         protected int baseWidth;
         protected int baseHeight;
         public override void SetStaticDefaults()
@@ -57,16 +59,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             NPC.damage = 24;
             NPC.defense = 2;
-            NPC.HitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4] , Volume = 0.2f};
+            NPC.HitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHit") with { Variants = [1, 2, 3, 4], Volume = 0.2f };
             NPC.DeathSound = FargosSoundRegistry.TrojanDeath;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
             NPC.knockBackResist = 0f;
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
-
-            if (Main.getGoodWorld)
-                NPC.scale += 1;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -195,7 +194,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             return true;
-            
+
             if (body == null)
                 return base.PreDraw(spriteBatch, screenPos, drawColor);
 
@@ -232,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
     [AutoloadBossHead]
     public class TrojanSquirrel : TrojanSquirrelPart
-    {   
+    {
         public Vector2 bodyOffset { get; private set; }
         public static float BaseWalkSpeed => 4f;
         string TownNPCName;
@@ -293,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public int lifeMaxArms;
 
         //Used to create a convincing "stepping" animation.
-        public static Asset<Texture2D> ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", AssetRequestMode.ImmediateLoad);    
+        public static Asset<Texture2D> ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", AssetRequestMode.ImmediateLoad);
         public Rectangle LegFrameAlt = new Rectangle(0, 0, LegTexture.Width() / 5, LegTexture.Height() / LegFrameMax);
         public int LegAltFramecounter;
 
@@ -333,19 +332,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void OnSpawn(IEntitySource source)
         {
-            if (ModContent.TryFind("Fargowiltas", "Squirrel", out ModNPC modNPC))
+            int n = NPC.FindFirstNPC(ModContent.NPCType<Squirrel>());
+            if (n != -1 && n != Main.maxNPCs)
             {
-                int n = NPC.FindFirstNPC(modNPC.Type);
-                if (n != -1 && n != Main.maxNPCs)
-                {
-                    NPC.Bottom = Main.npc[n].Bottom;
-                    TownNPCName = Main.npc[n].GivenName;
+                NPC.Bottom = Main.npc[n].Bottom;
+                TownNPCName = Main.npc[n].GivenName;
 
-                    Main.npc[n].life = 0;
-                    Main.npc[n].active = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                }
+                Main.npc[n].life = 0;
+                Main.npc[n].active = false;
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
             }
 
             //spawnfrag fix
@@ -397,7 +393,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (Jumping) //landing effects
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2]}, NPC.Bottom);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanJump") with { Variants = [1, 2] }, NPC.Bottom);
                     for (int i = 0; i < 16; i++)
                     {
                         int side = i % 2 == 0 ? 1 : -1;
@@ -485,7 +481,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         #region AI
         public override void AI()
         {
-            
+
             if (!spawned)
             {
                 spawned = true;
@@ -520,7 +516,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 //SoundEngine.PlaySound(SoundID.Roar, Main.player[NPC.target].Center);
             }
 
-            
+
 
             //NPC.ai[0] = -1;
 
@@ -533,7 +529,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             {
                 case 0: //mourning wood movement
                     {
-                        
+
                         Vector2 target = player.Bottom - Vector2.UnitY;
                         if (NPC.localAI[0] > 0) //doing running attack
                         {
@@ -543,7 +539,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                             if (NPC.localAI[0] % 10 == 0) //hermes boot clouds
                             {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanFootstep") with {Variants = [1, 2, 3], Volume = 0.5f}, NPC.Bottom);
+                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanFootstep") with { Variants = [1, 2, 3], Volume = 0.5f }, NPC.Bottom);
                             }
                             if (NPC.localAI[0] % 5 == 0)
                             {
@@ -681,7 +677,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             LegFrameType = 2;
                             LegFrame.Y = 0;
                         }
-                            
+
 
                         TileCollision(player.Bottom.Y - 1 > NPC.Bottom.Y, Math.Abs(player.Center.X - NPC.Center.X) < NPC.width / 2 && NPC.Bottom.Y < player.Bottom.Y - 1);
 
@@ -747,7 +743,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 case 2: //jump
                     {
-                        
+
                         const float gravity = 0.4f;
                         float time = WorldSavingSystem.EternityMode && arms == null ? 60f : 90f;
 
@@ -762,7 +758,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 distance.X /= 2;
                                 introJump = false;
                             }
-                                
+
 
                             if (WorldSavingSystem.EternityMode && arms == null)
                             {
@@ -921,7 +917,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (WorldSavingSystem.EternityMode)
             {
-                
+
                 bool wasImmune = NPC.dontTakeDamage;
                 NPC.dontTakeDamage = NPC.life < NPC.lifeMax / 2 && (head != null || arms != null);
 
@@ -934,59 +930,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             else
             {
                 NPC.dontTakeDamage = false;
-            }
-
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoSoulsUtil.HostCheck)
-            {
-                int[] edibleTiles =
-                [
-                    TileID.WoodBlock,
-                    TileID.AshWood,
-                    TileID.BorealWood,
-                    TileID.DynastyWood,
-                    TileID.LivingWood,
-                    TileID.PalmWood,
-                    TileID.SpookyWood,
-                    TileID.Ebonwood,
-                    TileID.Pearlwood,
-                    TileID.Shadewood,
-                    TileID.Trees,
-                    TileID.TreeAsh,
-                    TileID.ChristmasTree,
-                    TileID.PalmTree,
-                    TileID.PineTree,
-                    TileID.VanityTreeSakura,
-                    TileID.VanityTreeYellowWillow,
-                    TileID.LivingMahoganyLeaves
-                ];
-                for (float x = NPC.position.X; x < NPC.BottomRight.X; x += 16)
-                {
-                    for (float y = NPC.position.Y; y < NPC.BottomRight.Y; y += 16)
-                    {
-                        Tile tile = Framing.GetTileSafely(new Vector2(x, y));
-                        if (tile != null && edibleTiles.Contains(tile.TileType))
-                        {
-                            int xCoord = (int)x / 16;
-                            int yCoord = (int)y / 16;
-                            WorldGen.KillTile(xCoord, yCoord, noItem: true);
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendTileSquare(-1, xCoord, yCoord, 1);
-
-                            NPC.scale += 0.01f;
-                            NPC.netUpdate = true;
-                            if (head is NPC)
-                            {
-                                head.scale += 0.01f;
-                                head.netUpdate = true;
-                            }
-                            if (arms is NPC)
-                            {
-                                arms.scale += 0.01f;
-                                arms.netUpdate = true;
-                            }
-                        }
-                    }
-                }
             }
 
             // to prevent a bug where he played the sound again.
@@ -1063,7 +1006,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         private void ExplodeDust(Vector2 center)
         {
-            
+
 
             const int width = 32;
             const int height = 32;
@@ -1112,13 +1055,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 NPC.frameCounter = 0;
                 NPC.frame.Y = 0;
             }
-                
+
             if (NPC.frame.Y >= frameHeight * 5)
-                NPC.frame.Y = 0;                
+                NPC.frame.Y = 0;
 
             switch (LegFrameType)
-            {   
-                
+            {
+
                 //Walk Animation
                 case 1:
                     {
@@ -1132,7 +1075,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         LegFramecounter += increment;
                         if ((LegFrameAlt.Y == LegFrame.Height * (LegFrameMax - 1) || LegFrame.Y == LegFrame.Height * (LegFrameMax - 1)) && (LegFramecounter >= 2.5f || LegFramecounter <= 0f))
                         {
-                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1}, NPC.Bottom);
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanStep with { Volume = 0.6f, Pitch = 0, PitchVariance = 1 }, NPC.Bottom);
                         }
                         if (LegFramecounter >= 2.5f)
                         {
@@ -1171,7 +1114,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                     }
                     break;
-                
+
                 //Preparing to either jump, or run.
                 case 2:
                     {
@@ -1188,7 +1131,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         {
                             LegFramecounter = 0;
 
-                            
+
                             LegFrame.Y += LegFrame.Height;
                             if (LegFrame.Y >= LegFrame.Height * 5)
                             {
@@ -1211,16 +1154,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                     LegFrameType = 3;
                                 }
                             }
-                                
+
                         }
                     }
                     break;
-                
+
                 //Running
                 case 3:
                     {
                         ++LegFramecounter;
-                        
+
                         //Reverse running to move to next stage
                         if (NPC.ai[0] == 0 && NPC.localAI[0] <= 0)
                         {
@@ -1233,9 +1176,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 {
                                     //LegFrame.X -= 96;
                                     LegFrame.Y = 0;
-                                    LegFrameType = 1;                             
+                                    LegFrameType = 1;
                                 }
-                            } 
+                            }
                         }
                         else if (LegFrame.X == 96) //Running
                         {
@@ -1266,10 +1209,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
 
 
-                    } 
+                    }
                     break;
 
-                
+
                 //Jumping
                 case 4:
                     {
@@ -1279,7 +1222,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             LegFrame.Y += LegFrame.Height;
                             if (LegFrame.Y >= LegFrame.Height * 2)
                             {
-                                LegFrame.Y = LegFrame.Height * 2;                              
+                                LegFrame.Y = LegFrame.Height * 2;
                             }
 
                             if (!Jumping)
@@ -1287,7 +1230,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 LegFrame.Y = 0;
                                 LegFrameType = 1;
                             }
-                                
+
                         }
                     }
                     break;
@@ -1307,8 +1250,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 return true;
             }
 
-            
-                
+
+
             Texture2D ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Texture2D LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Texture2D BodyTexture = TextureAssets.Npc[NPC.type].Value;
@@ -1358,7 +1301,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Main.EntitySpriteDraw(ArmTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(ArmRectangle), color26, NPC.rotation, origin2, NPC.scale * 0.9f, effects, 0);
             }
 
-            
+
 
             Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
@@ -1391,9 +1334,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel], -1);
 
-            if (ModContent.TryFind("Fargowiltas", "Squirrel", out ModNPC squrrl) && !NPC.AnyNPCs(squrrl.Type))
+            if (!NPC.AnyNPCs(ModContent.NPCType<Squirrel>()))
             {
-                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, squrrl.Type);
+                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Squirrel>());
                 if (n != Main.maxNPCs)
                 {
                     Main.npc[n].homeless = true;
@@ -1435,7 +1378,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             rule.OnSuccess(ItemDropRule.Common(ItemID.SquirrelHook, 3));
             rule.OnSuccess(ItemDropRule.Common(ItemID.Acorn, 1, 15, 25));
             rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SquirrelCharm>()));
-            rule.OnSuccess(ItemDropRule.Common(ModContent.Find<ModItem>("Fargowiltas", "LumberJaxe").Type, 10));
+            rule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<LumberJaxe>(), 10));
 
             npcLoot.Add(rule);
 

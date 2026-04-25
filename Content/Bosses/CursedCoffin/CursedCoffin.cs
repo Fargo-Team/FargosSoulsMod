@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.BossBags;
@@ -14,6 +11,9 @@ using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
@@ -37,23 +37,23 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         float DrawcodeOpacity = 0f;
 
         private int Phase = 0;
-		private bool Attacking = true;
-		private bool ExtraTrail = false;
+        private bool Attacking = true;
+        private bool ExtraTrail = false;
 
-		public int MashTimer = 15;
+        public int MashTimer = 15;
 
-		public int Frame = 0;
+        public int Frame = 0;
         public bool Closing = false;
 
-		public Vector2 LockVector1 = Vector2.Zero;
+        public Vector2 LockVector1 = Vector2.Zero;
 
-		private int LastAttackChoice { get; set; }
+        private int LastAttackChoice { get; set; }
 
         //NPC.ai[] overrides
         public float Timer
         {
             get => StateMachine.StateStack.Count != 0 ? StateMachine.CurrentState.Time : 0;
-            set 
+            set
             {
                 if (StateMachine.StateStack.Count != 0)
                     StateMachine.CurrentState.Time = (int)value;
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         /// </summary>
         public ref float ForceGrabPunish => ref NPC.ai[1];
         public ref float AI2 => ref NPC.ai[2];
-		public ref float AI3 => ref NPC.ai[3];
+        public ref float AI3 => ref NPC.ai[3];
         /// <summary>
         /// Increments every time an attack sequence ends.
         /// Attacks 0-2 ghostless.
@@ -77,40 +77,40 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         public bool Enraged => false; // NPC.GetLifePercent() <= 0.2f && WorldSavingSystem.EternityMode; // disabled because it occasionally threw stack overflow errors. fix that if readding this
 
-		public Vector2 MaskCenter() => NPC.Center - Vector2.UnitY * NPC.height * NPC.scale / 4;
+        public Vector2 MaskCenter() => NPC.Center - Vector2.UnitY * NPC.height * NPC.scale / 4;
 
-		private static readonly Color glowColor = Color.Purple with { A = 0 };//new(224, 196, 252, 0);
+        private static readonly Color glowColor = Color.Purple with { A = 0 };//new(224, 196, 252, 0);
         public static Color GlowColor => Main.npc.Any(n => n.TypeAlive<CursedCoffin>() && n.As<CursedCoffin>().Enraged) ? Color.Lerp(Color.Red, glowColor, 0.75f) : glowColor;
 
         #endregion
         #region Standard
         public override void SetStaticDefaults()
-		{
-			Main.npcFrameCount[NPC.type] = 5;
-			NPCID.Sets.TrailCacheLength[NPC.type] = 18; //decrease later if not needed
-			NPCID.Sets.TrailingMode[NPC.type] = 1;
-			NPCID.Sets.MPAllowedEnemies[Type] = true;
+        {
+            Main.npcFrameCount[NPC.type] = 5;
+            NPCID.Sets.TrailCacheLength[NPC.type] = 18; //decrease later if not needed
+            NPCID.Sets.TrailingMode[NPC.type] = 1;
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
 
-			NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
-			NPC.AddDebuffImmunities(
+            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-				ModContent.BuffType<TimeFrozenBuff>()
-			]);
+                ModContent.BuffType<TimeFrozenBuff>()
+            ]);
 
             if (!Main.dedServ)
                 BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back").Asset;
-		}
-		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-		{
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
+        }
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
                 //BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.any,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
-			});
+            });
 
         }
-		public static int BaseHP => 2500;
+        public static int BaseHP => 2500;
         public override void SetDefaults()
         {
             NPC.aiStyle = -1;
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.lavaImmune = true;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
-            NPC.HitSound = SoundID.NPCHit54; 
+            NPC.HitSound = SoundID.NPCHit54;
             NPC.DeathSound = SoundID.NPCDeath6;
 
             /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod _)
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             NPC.BossBar = ModContent.GetInstance<CursedCoffinBossBar>();
 
-			NPC.value = Item.buyPrice(0, 2);
+            NPC.value = Item.buyPrice(0, 2);
 
             if (!NPC.IsABestiaryIconDummy)
                 NPC.Opacity = 0f;
@@ -143,32 +143,32 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
             if (NPC.rotation != 0)
             {
-				int centerX = npcHitbox.X + (npcHitbox.Width / 2);
+                int centerX = npcHitbox.X + (npcHitbox.Width / 2);
                 int centerY = npcHitbox.Y + (npcHitbox.Height / 2);
 
-				float angle = NPC.rotation % MathF.Tau;
-				float incline = MathF.Abs(MathF.Sin(angle));
-				npcHitbox.Height = (int)(MathHelper.Lerp(NPC.height, NPC.width, incline) * NPC.scale);
+                float angle = NPC.rotation % MathF.Tau;
+                float incline = MathF.Abs(MathF.Sin(angle));
+                npcHitbox.Height = (int)(MathHelper.Lerp(NPC.height, NPC.width, incline) * NPC.scale);
                 npcHitbox.Width = (int)(MathHelper.Lerp(NPC.width, NPC.height, incline) * NPC.scale);
 
-				npcHitbox.X = (int)(centerX - (npcHitbox.Width / 2));
+                npcHitbox.X = (int)(centerX - (npcHitbox.Width / 2));
                 npcHitbox.Y = (int)(centerY - (npcHitbox.Height / 2));
             }
             return base.ModifyCollisionData(victimHitbox, ref immunityCooldownSlot, ref damageMultiplier, ref npcHitbox);
         }
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-			if (StateMachine.StateStack.Count != 0 && StateMachine.CurrentState.Identifier == BehaviorStates.YouCantEscape)
-				modifiers.Null();
+            if (StateMachine.StateStack.Count != 0 && StateMachine.CurrentState.Identifier == BehaviorStates.YouCantEscape)
+                modifiers.Null();
             if (StateMachine.StateStack.Count != 0 && StateMachine.CurrentState.Identifier == BehaviorStates.PhaseTransition)
                 modifiers.FinalDamage *= 0.25f;
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
-			if (StateMachine.StateStack.Count == 0 || (StateMachine.CurrentState.Identifier != BehaviorStates.SlamWShockwave && StateMachine.CurrentState.Identifier != BehaviorStates.WavyShotSlam))
-				return false;
-			if (StateMachine.CurrentState.Identifier == BehaviorStates.SlamWShockwave && NPC.velocity.Y <= 0)
-				return false;
+            if (StateMachine.StateStack.Count == 0 || (StateMachine.CurrentState.Identifier != BehaviorStates.SlamWShockwave && StateMachine.CurrentState.Identifier != BehaviorStates.WavyShotSlam))
+                return false;
+            if (StateMachine.CurrentState.Identifier == BehaviorStates.SlamWShockwave && NPC.velocity.Y <= 0)
+                return false;
             return base.CanHitPlayer(target, ref cooldownSlot);
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
@@ -210,44 +210,44 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             writer.Write(stateStack.Count);
             for (int i = stateStack.Count - 1; i >= 0; i--)
                 writer.Write((byte)stateStack[i].Identifier);
-		}
+        }
 
-		public override void ReceiveExtraAI(BinaryReader reader)
-		{
-			NPC.localAI[0] = reader.ReadSingle();
-			NPC.localAI[1] = reader.ReadSingle();
-			NPC.localAI[2] = reader.ReadSingle();
-			NPC.localAI[3] = reader.ReadSingle();
-			LastAttackChoice = reader.ReadInt32();
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            NPC.localAI[0] = reader.ReadSingle();
+            NPC.localAI[1] = reader.ReadSingle();
+            NPC.localAI[2] = reader.ReadSingle();
+            NPC.localAI[3] = reader.ReadSingle();
+            LastAttackChoice = reader.ReadInt32();
             Phase = reader.ReadInt32();
-			Timer = reader.ReadSingle();
+            Timer = reader.ReadSingle();
             LockVector1 = reader.ReadVector2();
 
-			StateMachine.StateStack.Clear();
+            StateMachine.StateStack.Clear();
 
             int stateStackCount = reader.ReadInt32();
             for (int i = 0; i < stateStackCount; i++)
                 StateMachine.StateStack.Push(StateMachine.StateRegistry[(BehaviorStates)reader.ReadByte()]);
-		}
-		#endregion
+        }
+        #endregion
 
-		#region Overrides
-		public override void HitEffect(NPC.HitInfo hit)
-		{		
+        #region Overrides
+        public override void HitEffect(NPC.HitInfo hit)
+        {
             if (NPC.life <= 0)
             {
-                
+
                 for (int i = 1; i <= 4; i++)
                 {
                     Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
                     if (!Main.dedServ)
                         Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CoffinGore{i}").Type, NPC.scale);
                 }
-                
+
                 for (int i = 0; i < 100; i++)
                 {
                     Vector2 inVel = Main.rand.NextVector2Circular(0.65f, 1f);
-                    int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + inVel * 40, inVel * 10f, ModContent.ProjectileType<CoffinDarkSouls>(), 0, 0, Main.myPlayer, NPC.whoAmI , -0.135f);
+                    int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + inVel * 40, inVel * 10f, ModContent.ProjectileType<CoffinDarkSouls>(), 0, 0, Main.myPlayer, NPC.whoAmI, -0.135f);
                     if (p.IsWithinBounds(Main.maxProjectiles))
                     {
                         Main.projectile[p].Opacity = 0.4f;
@@ -255,11 +255,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                 }
             }
-            
-		}
 
-		public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-		{
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
             if (NPC.Opacity == 0)
                 return false;
 
@@ -283,7 +283,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                 return false;
             }
-				
+
             if (DrawcodeOpacity < 1f)
                 DrawcodeOpacity += 0.025f;
 
@@ -315,29 +315,29 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
 
             return false;
-		}
-		public override void FindFrame(int frameHeight)
-		{
-			NPC.spriteDirection = NPC.direction;
+        }
+        public override void FindFrame(int frameHeight)
+        {
+            NPC.spriteDirection = NPC.direction;
             int width = 228;
             NPC.frame.Width = width / 2;
             NPC.frame.X = Closing ? width / 2 : 0;
             int frame = Closing ? 4 - Frame : Frame;
-			NPC.frame.Y = frameHeight * frame;
-		}
+            NPC.frame.Y = frameHeight * frame;
+        }
 
-		public override void OnKill()
-		{
-			NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], -1);
-		}
+        public override void OnKill()
+        {
+            NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin], -1);
+        }
 
-		public override void BossLoot(ref int potionType)
-		{
-			potionType = ItemID.HealingPotion;
-		}
+        public override void BossLoot(ref int potionType)
+        {
+            potionType = ItemID.HealingPotion;
+        }
 
-		public override void ModifyNPCLoot(NPCLoot npcLoot)
-		{
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
             // I have setup the loot placement in this way because 
             // when registering loot for an npc, the bestiary checks for the order of loot registered.
             // For parity with vanilla, the order is as follows: Trophy, Classic Loot, Expert Loot, Master loot.
@@ -369,6 +369,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<CursedCoffinRelic>()));
             npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<ToyScepter>(), 4));
         }
-		#endregion
-	}
+        #endregion
+    }
 }

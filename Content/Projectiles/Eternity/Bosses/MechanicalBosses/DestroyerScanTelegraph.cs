@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
                     if (parent.dontTakeDamage)
                         Projectile.Kill();
                 }
-                    
+
             }
             Timer++;
         }

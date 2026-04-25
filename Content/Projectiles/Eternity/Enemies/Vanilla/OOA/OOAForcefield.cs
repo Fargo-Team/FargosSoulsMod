@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             }
             Timer++;
         }
-        
+
         public override bool PreDraw(ref Color lightColor)
         {
             Color color = Color.Purple;

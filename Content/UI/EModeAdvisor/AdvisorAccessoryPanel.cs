@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.UI.Elements;
+﻿using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -80,7 +79,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     {
                         if (c.damageClass != maxClass)
                             continue;
-                        
+
                         damagePanel = new AdvisorCategoryPanel(c, cat.Value, Swap);
                         damagePanel.Height.Set(75f, 0f);
                         damagePanel.Width.Set(0f, 1f);
@@ -124,7 +123,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         {
             base.OnInitialize();
 
-            
+
         }
     }
 
@@ -146,7 +145,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
 
             if (!ModContent.RequestIfExists<Texture2D>(category.categoryIconPath, out icon, AssetRequestMode.ImmediateLoad))
                 icon = null;
-            
+
             if (accessories.Count > 0)
             {
                 var accList = new AccessoryList(accessories)
@@ -338,9 +337,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                         continue;
 
                     Item item = new Item(accs[drawIndex]);
-                    float iLerp = MathHelper.Lerp(i, i+1, moveProgress / 15f);
+                    float iLerp = MathHelper.Lerp(i, i + 1, moveProgress / 15f);
                     float itemDist = GetOuterDimensions().Width * 0.2f * MathF.Sqrt((6.5f - (iLerp * iLerp)) / 5);
-                    Vector2 pos = GetOuterDimensions().Center() + new Vector2(itemDist * i, 0f) + new Vector2(MathHelper.Lerp(0, itemDist, moveProgress/15f), 0);
+                    Vector2 pos = GetOuterDimensions().Center() + new Vector2(itemDist * i, 0f) + new Vector2(MathHelper.Lerp(0, itemDist, moveProgress / 15f), 0);
                     float scale = 1 - 0.2f * Math.Abs(iLerp);
 
                     if (i == 0 && moveProgress == 0)
@@ -349,14 +348,14 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     }
 
                     ItemSlot.DrawItemIcon(item, ItemSlot.Context.InventoryItem, spriteBatch, pos, 1.5f * scale, GetOuterDimensions().Height * 0.5f, Color.White * (1f - 0.12f * (iLerp * iLerp)) * scale);
-                    
-                    
+
+
                 }
 
                 if (hover == HoverSide.Center && moveProgress == 0)
                 {
                     Item item = new Item(accs[index]);
-                    Main.HoverItem = item.Clone();  
+                    Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
                 }
             }

@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corrupti
             {
                 //Main.NewText("hi - on kill");
                 //FargoSoulsUtil.DustRing(Projectile.Center, 2, DustID.CorruptTorch, 1f);
-               // WorldUpdatingSystem.CorruptWaterTimer = 900;
+                // WorldUpdatingSystem.CorruptWaterTimer = 900;
             }
 
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);

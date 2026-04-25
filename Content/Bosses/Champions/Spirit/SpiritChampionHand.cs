@@ -334,7 +334,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             if (Math.Abs(NPC.velocity.Y) > cap)
                 NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
         }
-        
+
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             if (WorldSavingSystem.EternityMode)

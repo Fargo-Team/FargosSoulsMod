@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.UI
                 config.ActiveSkillMenuY = baseOffset.Y - 72;
                 config.OnChanged();
             }
-                
+
             Vector2 offset = new(config.ActiveSkillMenuX, config.ActiveSkillMenuY);
 
             BackPanel = new UIPanel();

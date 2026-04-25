@@ -328,7 +328,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             const float radius = 600;
             if (Main.player[npc.target].Distance(targetPos) > radius)
                 targetPos = Main.player[npc.target].Center + Main.player[npc.target].SafeDirectionTo(targetPos) * radius;
-            
+
             /*
             if (AttackTimer < startDelay + 30)
             {

@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (npc != null && (npc.ai[0] == 36 || npc.ai[0] == 12))
             {
                 Projectile.timeLeft = 2;
-                Projectile.Center = npc.Center; 
+                Projectile.Center = npc.Center;
                 Projectile.position.X += 1.2f * Projectile.width / 2 * npc.spriteDirection;
                 Projectile.position.Y -= Projectile.height / 10;
                 Projectile.spriteDirection = npc.spriteDirection;

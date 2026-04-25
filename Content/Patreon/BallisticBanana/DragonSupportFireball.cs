@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     if (PassedMinions.Count > 3)
                         Projectile.Kill();
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(SoundID.Item42 with {PitchVariance = 0.5f, MaxInstances = 5}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item42 with { PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
                     Projectile.scale -= 0.1f;
                     FargoSoulsUtil.DustRing(Projectile.Center + ((p.Center - Projectile.Center) / 2), 8, DustID.Torch, 4, scale: 2.5f);
                     p.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;

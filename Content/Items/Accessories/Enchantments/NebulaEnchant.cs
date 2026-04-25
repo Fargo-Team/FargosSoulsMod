@@ -73,10 +73,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             player.IncrementCooldownTowards<NebulaEffect>(-1, 0);
-            
+
             int max = 3 * 60;
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("NebulaEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NebulaEnchant").Value, NebulaEnchant.NameColor, 
+                CooldownBarManager.Activate("NebulaEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "NebulaEnchant").Value, NebulaEnchant.NameColor,
                     () => (float)(max - Main.LocalPlayer.GetCooldown<NebulaEffect>()) / max, activeFunction: () => player.HasEffect<NebulaEffect>());
 
             if (player.setNebula)

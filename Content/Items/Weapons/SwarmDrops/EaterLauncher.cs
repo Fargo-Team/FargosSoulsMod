@@ -76,8 +76,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<Blastbiter>())
-            .AddIngredient(ModContent.ItemType<EnergizerWorm>())
+            .AddIngredient<Blastbiter>()
+            .AddIngredient<EnergizerWorm>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

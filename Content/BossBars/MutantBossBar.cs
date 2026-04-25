@@ -12,15 +12,15 @@ namespace FargowiltasSouls.Content.BossBars
     {
         private int bossHeadIndex = -1;
         public override Asset<Texture2D> GetIconTexture(ref Microsoft.Xna.Framework.Rectangle? iconFrame)
-        {   
-           if (bossHeadIndex != -1)
-           {
-              return TextureAssets.NpcHeadBoss[bossHeadIndex];
-           }
-           return null;
-        } 
+        {
+            if (bossHeadIndex != -1)
+            {
+                return TextureAssets.NpcHeadBoss[bossHeadIndex];
+            }
+            return null;
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
-        {   
+        {
             //get rid of the text during desp, also make the bar shake slightly
             if (npc.ai[0] <= -1 && npc.ai[0] >= -7)
             {
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.BossBars
 
             life = npc.life;
             lifeMax = npc.lifeMax;
-                    
+
 
             bossHeadIndex = npc.GetBossHeadTextureIndex();
             return true;

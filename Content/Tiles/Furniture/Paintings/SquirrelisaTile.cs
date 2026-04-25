@@ -1,10 +1,5 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -15,7 +10,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture.Paintings
 {
     public class SquirrelisaTile : ModTile
     {
-        public override string Texture => FargoTexture.Content.Tiles.Furniture.Paintings.SquirrelisaTile.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture/Paintings", Name);
 
         public override void SetStaticDefaults()
         {

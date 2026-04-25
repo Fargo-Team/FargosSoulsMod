@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         }
         public override void Update(Player player, ref int buffIndex)
         {
-            
+
         }
     }
 }

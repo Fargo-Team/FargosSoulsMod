@@ -27,7 +27,11 @@ namespace FargowiltasSouls.Content.Items.Materials
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<LivingWoodPlanksPlatform>(2)
+                .AddIngredient<PlanksPlatform>(2)
+                .Register();
+
+            CreateRecipe()
+                .AddIngredient<PlanksPanel>(4)
                 .Register();
         }
     }

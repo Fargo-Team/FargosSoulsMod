@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (WorldGen.SolidTile(Main.tile[npc.Top.ToTileCoordinates() - new Point(0, i)]))
                 {
                     if (jumpTimer < 120)
-                    jumpTimer = 120;
+                        jumpTimer = 120;
                     break;
                 }
             }
@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 npc.velocity = npc.DirectionFrom(Main.player[npc.target].Center) * 3;
                 npc.knockBackResist = ContentSamples.NpcsByNetId[npc.type].knockBackResist;
             }
-            
+
             realOldvelY = npc.velocity.Y;
         }
     }

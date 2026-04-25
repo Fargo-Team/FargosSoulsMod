@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Misc;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using System.Collections.Generic;
 using Terraria;
@@ -14,9 +15,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Expert", Name);
 
 
-        private bool IsWhiteListed(int type) => type == ModContent.Find<ModItem>("Fargowiltas", "AutoSummoner").Type;
+        private bool IsWhiteListed(int type) => type == ModContent.ItemType<AutoSummoner>();
 
-        public bool IsItemGizmoStorable(Item item) {
+        public bool IsItemGizmoStorable(Item item)
+        {
             if (item.favorited || (!SoulsItemSets.HasPassiveInventoryEffects[item.type] && !IsWhiteListed(item.type)))
                 return false;
 
@@ -56,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
             Item.expert = true;
         }
-        
+
 
         public override bool AltFunctionUse(Player player) => true;
 
@@ -81,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 storedItems.Clear();
             }
         }
-        
+
         public override bool? UseItem(Player player)
         {
             if (player.altFunctionUse == 2)

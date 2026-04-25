@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             if (State == 0)
             {
                 Rotation += 0.1f;
-                Projectile.Center = npc.Center -  45 * Vector2.UnitY.RotatedBy(Rotation);
+                Projectile.Center = npc.Center - 45 * Vector2.UnitY.RotatedBy(Rotation);
                 Projectile.rotation += 0.1f;
 
                 Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.BlueTorch, Projectile.velocity * 0.3f, Scale: 0.75f * Projectile.scale);

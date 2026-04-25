@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
-                
+
 
 
             //stuck in enemy

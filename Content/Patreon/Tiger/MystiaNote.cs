@@ -1,12 +1,12 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
-    public  class MystiaNote : ModProjectile
+    public class MystiaNote : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.QuarterNote;
         public override void SetStaticDefaults()

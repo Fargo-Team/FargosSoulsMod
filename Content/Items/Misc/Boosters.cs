@@ -1,6 +1,6 @@
-﻿using System.Reflection;
-using FargowiltasSouls.Content.Buffs.Souls;
+﻿using FargowiltasSouls.Content.Buffs.Souls;
 using Microsoft.Xna.Framework;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             for (int i = 0; i < 6; i++)
             {
                 int d = Dust.NewDust(Item.Center, 0, 0, DustID.Enchanted_Pink, Scale: 2f);
-                Main.dust[d].noGravity = true; 
+                Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = 5 * Vector2.UnitY.RotatedBy((MathHelper.TwoPi / 6 * i) + MathHelper.Pi / 6);
             }
             boosterPlayer.NebulaTimer = LunarDuration;

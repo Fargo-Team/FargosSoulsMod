@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -6,6 +5,7 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             fargoPlayer.QueenStingerItem = Item;
             player.AddEffect<SupremeDashEffect>(Item);
             //if (player.honey)
-                //player.GetArmorPenetration(DamageClass.Generic) += 5;
+            //player.GetArmorPenetration(DamageClass.Generic) += 5;
 
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
@@ -89,13 +89,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SlimyShield>())
-            .AddIngredient(ModContent.ItemType<AgitatingLens>())
-            .AddIngredient(ModContent.ItemType<QueenStinger>())
-            .AddIngredient(ModContent.ItemType<Deerclawps>())
-            .AddIngredient(ModContent.ItemType<NecromanticBrew>())
+            .AddIngredient<SlimyShield>()
+            .AddIngredient<AgitatingLens>()
+            .AddIngredient<QueenStinger>()
+            .AddIngredient<Deerclawps>()
+            .AddIngredient<NecromanticBrew>()
             .AddIngredient(ItemID.HellstoneBar, 10)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
 
             .AddTile(TileID.DemonAltar)
 

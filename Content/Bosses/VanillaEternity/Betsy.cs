@@ -353,7 +353,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             else if (SubState % 4 == 2) // dash
             {
                 npc.velocity = npc.direction * 25 * Vector2.UnitX;
-                if (Timer == 1) {
+                if (Timer == 1)
+                {
                     Projectile.NewProjectile(npc.GetSource_FromThis(), breathPos(npc), npc.direction * npc.velocity / 2, ProjectileID.DD2BetsyFlameBreath, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 1f, ai1: npc.whoAmI);
                 }
 
@@ -530,7 +531,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float rot = npc.direction * MathHelper.TwoPi * Timer / 120f;
                     npc.Center = Main.projectile[heldProj].Center + radius * Vector2.UnitX.RotatedBy(rot);
                     float rotLerp = LumUtils.Saturate(0.03f + 0.95f * Timer / 90f);
-                    
+
                     npc.rotation = MathHelper.Lerp(npc.rotation, rot + MathHelper.PiOver2, rotLerp);
 
                     int frequency = 25;
@@ -545,9 +546,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation()), ModContent.ProjectileType<FlyingDragonHostile>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f);
                             else
                             {
-                                for (int i = -1; i < 2; i+=2)
+                                for (int i = -1; i < 2; i += 2)
                                 {
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation() + MathHelper.Pi * i / 8.5f), 
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 4 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation() + MathHelper.Pi * i / 8.5f),
                                         ModContent.ProjectileType<FlyingDragonHostile>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f);
                                 }
                             }
@@ -750,7 +751,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         for (int i = 0; i < count; i++)
                         {
                             float portalRot = MathHelper.TwoPi * i / count;
-                            SpawnPortal(npc, NPCID.DD2LightningBugT3, heldProj, initRot + MathHelper.TwoPi * (i / count), 
+                            SpawnPortal(npc, NPCID.DD2LightningBugT3, heldProj, initRot + MathHelper.TwoPi * (i / count),
                                 pos: npc.Center + 800 * Vector2.UnitX.RotatedBy(portalRot));
                         }
                     }
@@ -1314,14 +1315,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (FargoSoulsUtil.HostCheck)
             {
-                
+
                 //Main.NewText("DEBUG");
                 //State = (int)States.FusedSigils;
-               
+
                 State = (int)Main.rand.NextFromCollection(AvailableStates);
                 AvailableStates.Remove((States)State);
-                
-                
+
+
             }
             NetSync(npc);
         }
@@ -1357,7 +1358,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             pos ??= npc.Center;
 
-            return Projectile.NewProjectile(npc.GetSource_FromThis(), pos.Value, Vector2.Zero, ModContent.ProjectileType<BetsySpawnPortal>(), 
+            return Projectile.NewProjectile(npc.GetSource_FromThis(), pos.Value, Vector2.Zero, ModContent.ProjectileType<BetsySpawnPortal>(),
                 FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, damageMult), 1f, ai0: spawnType, ai1: ai0, ai2: ai1);
         }
 

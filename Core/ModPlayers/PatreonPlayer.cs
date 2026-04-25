@@ -371,7 +371,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             Lumina_ResetPotionStacks(Player);
         }
-        
+
         public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
         {
             if (SoulConfig.Instance.PatreonDragon && attempt.inLava && attempt.CanFishInLava
@@ -389,7 +389,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (CompOrb && CompOrbDrainCooldown <= 0 && item.DamageType != DamageClass.Magic && item.DamageType != DamageClass.Summon)
             {
                 CompOrbDrainCooldown = 15;
-                if (Player.CheckMana(10, true, false))
+                float reduce = 1f;
+                float mult = 1f;
+                CombinedHooks.ModifyManaCost(Player, item, ref reduce, ref mult);
+                int cost = (int)(10 * reduce * mult);
+                if (Player.CheckMana(item, cost, true, false))
                     Player.manaRegenDelay = Player.maxRegenDelay;
             }
             if (Eight3One && Main.rand.NextBool(20))
@@ -404,7 +408,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (CompOrb && CompOrbDrainCooldown <= 0 && proj.DamageType != DamageClass.Magic && proj.DamageType != DamageClass.Summon)
             {
                 CompOrbDrainCooldown = 15;
-                if (Player.CheckMana(10, true, false))
+                float reduce = 1f;
+                float mult = 1f;
+                CombinedHooks.ModifyManaCost(Player, Player.HeldItem, ref reduce, ref mult);
+                int cost = (int)(10 * reduce * mult);
+                if (Player.CheckMana(Player.HeldItem, cost, true, false))
                     Player.manaRegenDelay = Player.maxRegenDelay;
             }
             if (Eight3One && Main.rand.NextBool(20))

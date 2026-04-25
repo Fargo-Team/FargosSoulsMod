@@ -175,7 +175,7 @@ CrimsonEnchant: {
 }
 
 CrystalAssassinEnchant: {
-	DisplayName: Зачарование хрустального убийцы
+	DisplayName: Зачарование кристального убийцы
 	Tooltip:
 		'''
 		Позволяет делать рывок
@@ -291,13 +291,12 @@ IronEnchant: {
 	DisplayName: Зачарование железа
 	Tooltip:
 		'''
-		Эффекты в инвентаре и слотах для украшений:
-		Перековки всегда дают наилучший префикс, но стоят на 50% дороже
-		Увеличивает дальность подбора предметов
-		Эффекты в слотах для аксессуаров:
 		Дальность подбора предметов влияет и на подбираемые предметы
 		К подбираемым предметам относятся лечащие сердца, звёзды маны и усилители туманности
 		Подбор любого предмета увеличивает ваше сопротивление урону на 14% на 5 секунд
+		Следующие эффекты также работают в инвентаре и слотах для украшений:
+		    Перековки всегда дают наилучший префикс, но стоят на 50% дороже
+		    Увеличивает дальность подбора предметов
 		«Куй железо, пока горячо»
 		'''
 	VanityTooltip:
@@ -814,15 +813,16 @@ SquirrelCharm: {
 	DisplayName: Беличий тотем
 	Tooltip:
 		'''
-		Работает в инвентаре и слотах для украшений
-		Стойте неподвижно, чтобы подсветить ближайшие сокровища и врагов
-		Враги испускают свет ночью
-		Даёт авто-атаку предметам, не являющимся оружием
+		Увеличивает максимальный запас здоровья на 40, но не превышает 400
+		Следующие эффекты также работают в инвентаре и слотах для украшений:
+		    Стойте неподвижно, чтобы подсветить ближайшие сокровища и врагов
+		    Враги излучают свет ночью
+		    Даёт авто-атаку предметам, не являющимся оружием
 		'''
 	VanityTooltip:
 		'''
 		Стойте неподвижно, чтобы подсветить ближайшие сокровища и врагов
-		Враги испускают свет ночью
+		Враги излучают свет ночью
 		Даёт авто-атаку предметам, не являющимся оружием
 		'''
 }
@@ -1566,11 +1566,11 @@ SandsofTime: {
 	Tooltip:
 		'''
 		Увеличивает урон на 4%, пока экипирован
-		Работает в инвентаре и слотах для украшений
-		Даёт иммунитет к «Сильному ветру»
-		Вы возрождаетесь в два раза быстрее, если в мире нет боссов
-		Используйте и удерживайте 5 секунд, чтобы сохранить вашу позицию
-		Вы можете позже туда телепортироваться, нажав на иконку на карте
+		Следующие эффекты также работают в инвентаре и слотах для украшений:
+		    Даёт иммунитет к «Сильному ветру»
+		    Вы возрождаетесь в два раза быстрее, если в мире нет боссов
+		    Используйте и удерживайте 5 секунд, чтобы сохранить вашу позицию
+		    Вы можете позже туда телепортироваться, нажав на иконку на карте
 		«Что бы вы не делали, не уроните их»
 		'''
 	VanityTooltip:
@@ -1630,7 +1630,7 @@ CrystalSkull: {
 	Tooltip:
 		'''
 		Даёт иммунитет к «Ошеломлению» и «Паутине»
-		Увеличивает наносимый урон на 15% и получаемый урон на 20%
+		Увеличивает наносимый урон на 15% и получаемый урон на 15%
 		Враги с меньшей вероятностью нацеливаются на вас
 		Призывает хрустальный череп, который заряжется энергией, пока вы атакуете, и выпускает её при полном заряде
 		«Часть коллективного сознания»
@@ -3284,31 +3284,6 @@ LifeRevitalizer: {
 		'''
 }
 
-ChampionMusicBox: {
-	DisplayName: Музыкальная шкатулка (Чемпионы)
-	Tooltip: Проигрывает «Ordeal» от Sakuzyo
-}
-
-DeviMusicBox: {
-	DisplayName: Музыкальная шкатулка (Девиантт)
-	Tooltip: Проигрывает «Sparkly Strawberry Sunrise» от Yuri O
-}
-
-MutantMusicBox: {
-	DisplayName: Музыкальная шкатулка (Мутант)
-	Tooltip: Проигрывает «Steel Red» от Sakuzyo
-}
-
-RePrologueMusicBox: {
-	DisplayName: Музыкальная шкатулка (???)
-	Tooltip: Проигрывает «rePrologue» от Sakuzyo
-}
-
-StoriaMusicBox: {
-	DisplayName: Музыкальная шкатулка (???)
-	Tooltip: Проигрывает «Storia» от Xi vs Sakuzyo
-}
-
 LifelightRelic: {
 	DisplayName: Реликвия Жизнесвета
 	Tooltip: ""
@@ -3718,51 +3693,6 @@ TouhouStaff: {
 	Tooltip: Призывает до пяти ёкаев и фей, сражающихся за вас
 }
 
-BaronP1MusicBox: {
-	DisplayName: Музыкальная шкатулка (Бранный Барон — 1-я фаза)
-	Tooltip: Проигрывает «Will of the Waves» от zentaque & Azathoth
-}
-
-BaronP2MusicBox: {
-	DisplayName: Музыкальная шкатулка (Бранный Барон — 2-я фаза)
-	Tooltip: Проигрывает «Will of the Waves» от zentaque & Azathoth
-}
-
-TrojanMusicBox: {
-	DisplayName: Музыкальная шкатулка (Троянская белка)
-	Tooltip: Проигрывает «Nuts And Bolts» от ProduceVGM
-}
-
-AbominationnP1MusicBox: {
-	DisplayName: Музыкальная шкатулка (Отвратт — 1-я фаза)
-	Tooltip: Проигрывает «Laevateinn» от Yuri O
-}
-
-AbominationnP2MusicBox: {
-	DisplayName: Музыкальная шкатулка (Отвратт — 2-я фаза)
-	Tooltip: Проигрывает «Laevateinn» от Yuri O
-}
-
-CoffinMusicBox: {
-	DisplayName: Музыкальная шкатулка (Скверный Саркофаг)
-	Tooltip: Проигрывает «Shifting Sands» от zentaque & Azathoth
-}
-
-EridanusMusicBox: {
-	DisplayName: Музыкальная шкатулка (Эридан)
-	Tooltip: Проигрывает «Platinum Star» от Yuri O
-}
-
-LifelightMusicBox: {
-	DisplayName: Музыкальная шкатулка (Жизнесвет)
-	Tooltip: Проигрывает «Illustrious Illuminescence» от ProduceVGM
-}
-
-MainMenuMusicBox: {
-	DisplayName: Музыкальная шкатулка (Главное меню)
-	Tooltip: Проигрывает «Nein» от Sakuzyo
-}
-
 BaronMask: {
 	DisplayName: Маска Бранного Барона
 	Tooltip: ""
@@ -3954,7 +3884,7 @@ TigerFood: {
 }
 
 TreeChainsaw: {
-	DisplayName: Деревянная бензопила
+	DisplayName: Занозная бензопила
 	Tooltip: Прицепляется к поражённому врагу и выпускает занозы
 }
 
@@ -4001,7 +3931,7 @@ TrojanPet: {
 	Tooltip:
 		'''
 		Призывает миниатюрную Троянскую белку
-		«В неё вмещается больше белок, чем кажется»
+		«В неё всё ещё каким-то образом вмещается больше белок, чем кажется»
 		'''
 }
 
@@ -4029,7 +3959,7 @@ BiteSizeBait: {
 	Tooltip:
 		'''
 		Призывает Баронета Бранного
-		«Великий воин великого рода Вольбуров!»
+		«Великий воин, отрок рода Вольбуров!»
 		'''
 }
 
@@ -4130,6 +4060,7 @@ SilverSkewer: {
 		Гарпун цепляется за врагов и блоки
 		Нажмите ЛКМ снова, чтобы притянуть себя
 		Нажмите ПКМ, чтобы отменить
+		«Вот теперь не убежишь»
 		'''
 }
 
@@ -4141,22 +4072,192 @@ TungstenSkewer: {
 		Гарпун цепляется за врагов и блоки
 		Нажмите ЛКМ снова, чтобы притянуть себя
 		Нажмите ПКМ, чтобы отменить
+		«Вот теперь не убежишь»
 		'''
 }
 
-LivingWoodPlanksPlatform: {
-	// DisplayName: Living Wood Planks Platform
-	// Tooltip: ""
+PlanksPlatform: {
+	DisplayName: Платформа из досок из живой древесины
+	Tooltip: ""
 }
 
 Soulpiercer: {
-	// DisplayName: Soulpiercer
-	// Tooltip: Explodes after hitting tiles
+	DisplayName: Пронзатель душ
+	Tooltip: Взрывается при попадании в блоки
 }
 
 Squirrelisa: {
-	// DisplayName: Furalisa
-	// Tooltip: "'Chara Z. Dra'"
+	DisplayName: Мохна-Лиза
+	Tooltip: «Chara Z. Dra»
+}
+
+Terrorclaw: {
+	DisplayName: Страхоклешня
+	Tooltip:
+		'''
+		Режет врагов на средней дистанции
+		«Жуткая конечность побеждённого врага...»
+		'''
+}
+
+WiffleBat: {
+	DisplayName: Игрушечная бита
+	Tooltip:
+		'''
+		Бита с тяжёлым отбрасыванием, которое можно перенести на других врагов
+		Запускайте врагов друг в друга, чтобы нанести больше урона
+		Нажмите <right>, чтобы кинуть в воздух мяч, который можно ударить битой
+		«Хлещет алой лентой кровь»
+		'''
+}
+
+DesertEagle: {
+	DisplayName: Пустынный орёл
+	Tooltip:
+		'''
+		Превращает мушкетные пули в специальные выстрелы, наносящие больше урона при попадании в центр
+		Перезаряжается каждые 8 выстрелов
+		Нажмите <right>, чтобы перезарядить вручную
+		'''
+}
+
+CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стилей размещения
+
+PlanksTable: {
+	DisplayName: Стол из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	DisplayName: Книжный шкаф из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	DisplayName: Стул из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksDresser: {
+	DisplayName: Комод из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	DisplayName: Пианино из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	DisplayName: Раковина из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	DisplayName: Диван из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	DisplayName: Верстак из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksLamp: {
+	DisplayName: Лампа из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksLantern: {
+	DisplayName: Светильник из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksBathtub: {
+	DisplayName: Ванна из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksCandelabra: {
+	DisplayName: Канделябр из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksCandle: {
+	DisplayName: Свеча из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksChest: {
+	DisplayName: Сундук из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksClock: {
+	DisplayName: Напольные часы из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksDoor: {
+	DisplayName: Дверь из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksToilet: {
+	DisplayName: Унитаз из досок из живой древесины
+	// Tooltip: ""
+}
+
+PlanksBed: {
+	DisplayName: Кровать из досок из живой древесины
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChandelier: {
+	DisplayName: Потолочный вентилятор из досок из живой древесины
+	// Tooltip: ""
+}
+
+InteractReset: {
+	// DisplayName: Interact Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all quest interations
+		''' */
+}
+
+SubmitReset: {
+	// DisplayName: Submit Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all claimed quests
+		''' */
+}
+
+BlockWorldSave: {
+	// DisplayName: Block World Save
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggle quests ability to save
+		Set to false and then rebuild to reset all quest progress
+		''' */
+}
+
+DeviQuestToggle: {
+	// DisplayName: Devi Quest Toggle
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggles the Deviantt Quest Board UI
+		''' */
+}
+
+PlanksPanel: {
+	// DisplayName: Planks Panel
+	// Tooltip: ""
 }
 
 AdeptGlasses: {

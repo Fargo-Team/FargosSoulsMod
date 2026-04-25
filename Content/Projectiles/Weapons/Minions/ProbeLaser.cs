@@ -1,9 +1,9 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             if (Projectile.ai[1] == 0)
             {
-                SoundEngine.PlaySound(SoundID.Item12 with {Volume = 0.5f}, Projectile.position);
+                SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, Projectile.position);
                 Projectile.ai[1] = 1;
             }
             return base.PreAI();

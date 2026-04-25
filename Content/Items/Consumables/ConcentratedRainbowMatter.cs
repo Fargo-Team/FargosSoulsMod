@@ -48,6 +48,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<ConcentratedRainbowMatter>();
-        
+
     }
 }

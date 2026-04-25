@@ -1,11 +1,12 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Summons.Mutant;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using ReLogic.Content;
-using Terraria.GameContent;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 {
@@ -29,7 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 
         public ref float state => ref Projectile.ai[1];
 
-        public enum States {
+        public enum States
+        {
             Rose = 0,
             Stomach,
             GrowingFruit,
@@ -61,7 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 case States.Fruit:
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int i = Item.NewItem(Projectile.InheritSource(Projectile), Projectile.Center, ModContent.Find<ModItem>("Fargowiltas", "PlanterasFruit").Type);
+                        int i = Item.NewItem(Projectile.InheritSource(Projectile), Projectile.Center, ModContent.ItemType<PlanterasFruit>());
                         Main.item[i].velocity = 10 * Vector2.UnitX.RotatedBy(npc.rotation);
                     }
                     Projectile.Kill();
@@ -76,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
         {
             Texture2D texture;
 
-            if (state == (int) States.Rose) // rose
+            if (state == (int)States.Rose) // rose
                 texture = TextureAssets.Item[ItemID.JungleRose].Value;
             else // fruit
                 texture = ModContent.Request<Texture2D>("Fargowiltas/Content/Items/Summons/Mutant/PlanterasFruit", AssetRequestMode.ImmediateLoad).Value;

@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
         public override void SetStaticDefaults()
-        {           
+        {
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 

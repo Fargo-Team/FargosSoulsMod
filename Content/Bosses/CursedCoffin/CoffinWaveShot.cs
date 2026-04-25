@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.frame = 1;
         }
         public override void AI()
-        {   
+        {
             if (Projectile.localAI[0] < 12)
             {
                 Projectile.localAI[0]++;

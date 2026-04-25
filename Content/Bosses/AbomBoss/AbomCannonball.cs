@@ -106,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.FargoSouls().GrazeCD = 0;
 
                 Projectile.timeLeft = 0;
-                
+
                 const int ExplosionDiameter = 400;
 
                 Projectile.scale = 1f;

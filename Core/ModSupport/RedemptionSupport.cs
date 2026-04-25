@@ -168,7 +168,7 @@ namespace FargowiltasSouls.Core.ModSupport
         //// ------------------------------------------------------------------------------------------------------
         //// These are dynamic, so they can go in SetDefaults or wherever you want to update them
         //// Keep in mind they don't get reset, so not required to put in an Update method that happens every frame
-        
+
 
         //public static bool Decapitation(NPC target, ref int damageDone, ref bool crit, int chance = 200)
         //{
@@ -221,8 +221,8 @@ namespace FargowiltasSouls.Core.ModSupport
         //}
 
         //// ------------------------------------------------------------------------------------------------------
-       
-        
+
+
 
     }
 }

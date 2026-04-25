@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -18,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Type] = true;            
+            ItemID.Sets.IsRangedSpecialistWeapon[Type] = true;
         }
 
         public override void SetDefaults()
@@ -31,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 6f;
-            Item.UseSound = SoundID.Item99 with { Pitch = -0.5f, Volume = 0.75f};
+            Item.UseSound = SoundID.Item99 with { Pitch = -0.5f, Volume = 0.75f };
             Item.value = Item.sellPrice(0, 2);
             Item.rare = ItemRarityID.Blue;
             Item.autoReuse = true;

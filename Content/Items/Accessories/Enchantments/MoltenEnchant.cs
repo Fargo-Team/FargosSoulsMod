@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.FargoSouls().ForceEffect<MoltenEnchant>())
                 return 200 * 1.2f;
             return 200;
-             
+
         }
         public static int BaseDamage(Player player)
         {

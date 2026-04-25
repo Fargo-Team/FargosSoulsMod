@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             TimeStart = binaryReader.ReadInt32();
         }
 
-        const int range = 300; 
+        const int range = 300;
 
         public override bool SafePreAI(NPC npc)
         {
@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     npc.velocity.X *= 0.9f;
                 else
                     npc.velocity.X *= 0f;
-                
+
                 if (timeElapsed > 120)
                 {
                     TimeStart = -1;
@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         if (n.velocity.Length() == 0)
                             continue;
                         if (timeElapsed % 2 == 0)
-                           new SparkParticle(n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY, Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation), Color.Purple, 0.5f, 14).Spawn();
+                            new SparkParticle(n.Top - (n.width * n.spriteDirection) * Vector2.UnitX + Main.rand.Next(0, n.height) * Vector2.UnitY, Main.rand.NextFloat(1, 3) * Vector2.UnitX.RotatedBy(n.rotation), Color.Purple, 0.5f, 14).Spawn();
                         n.position.X += (speedMult - 1) * n.velocity.X;
                         if (n.noGravity)
                             n.position.Y += (speedMult - 1) * n.velocity.Y;
@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 float opacity = 1 - (scale / 2.5f);
                 Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, drawColor * opacity, npc.rotation, frame.Size() / 2, npc.scale * scale, flip);
             }
-            Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size/2, frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, flip);
+            Main.EntitySpriteDraw(texture, npc.position - screenPos + npc.Size / 2, frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, flip);
             return false;
         }
     }

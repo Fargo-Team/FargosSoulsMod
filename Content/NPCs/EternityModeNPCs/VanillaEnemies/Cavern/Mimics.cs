@@ -6,13 +6,14 @@ using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
-    public class Mimics : EModeNPCBehaviour
+    public class Mimics : EModeNPCBehaviour // Exclude Shadow Mimic
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
             NPCID.Mimic,
@@ -54,24 +55,39 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             LockVector.Y = binaryReader.ReadSingle();
         }
 
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            if (npc.type == NPCID.Mimic && npc.position.Y / 16f > Main.UnderworldLayer)
+            {
+                RunEmodeAI = false;
+            }
+        }
+
         public override void FindFrame(NPC npc, int frameHeight)
         {
             //pretending to be chest
-            if (npc.ai[0] == 0)
+            if ((npc.type != NPCID.Mimic || npc.ai[3] != 3f) && npc.ai[0] == 0 && !npc.IsABestiaryIconDummy)
             {
                 npc.frame.Y = 0;
                 npc.frameCounter = 0;
+                if (npc.ai[3] == 2f)
+                {
+                    npc.frame.Y += frameHeight * 6;
+                }
             }
         }
 
         public override bool SafePreAI(NPC npc)
         {
-            Player player = Main.player[npc.target];
-
-            if (!(npc.type == NPCID.Mimic || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic))
+            if (((npc.type != NPCID.Mimic || npc.ai[3] == 3f) && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic))
             {
                 return true;
             }
+            if (!npc.HasValidTarget)
+            {
+                npc.TargetClosest(true);
+            }
+            Player player = Main.player[npc.target];
 
             if (player.active && player.Center.Distance(npc.Center) > 600)
             {
@@ -191,7 +207,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 {
 
                     //if (Math.Abs(npc.velocity.ToRotation() - npc.SafeDirectionTo(player.Center).ToRotation()) > Math.PI) //if velociting in the wrong direction, change direction toward player
-                        //npc.velocity = npc.SafeDirectionTo(player.Center);
+                    //npc.velocity = npc.SafeDirectionTo(player.Center);
 
                     //npc.velocity += npc.SafeDirectionTo(player.Center) * 0.5f;
                     FlyToward(player.Center);
@@ -300,7 +316,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.AI(npc);
 
-            if (npc.type == NPCID.Mimic || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic)
+            if ((npc.type == NPCID.Mimic && npc.ai[3] != 3f) || npc.type == NPCID.PresentMimic || npc.type == NPCID.IceMimic)
             {
                 npc.dontTakeDamage = false;
                 /*if (npc.justHit && Main.hardMode)
@@ -317,14 +333,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
+            if (npc.type != NPCID.Mimic || npc.ai[3] != 3f)
+                target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
         }
 
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
 
-            if (FargoSoulsUtil.HostCheck)
+            if ((npc.type != NPCID.Mimic || npc.ai[3] != 3f) && FargoSoulsUtil.HostCheck)
             {
                 int max = 5;
                 for (int i = 0; i < max; i++)

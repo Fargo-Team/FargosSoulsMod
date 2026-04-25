@@ -611,7 +611,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         npc.velocity = toPlayer * 3;
                     }
-                        
+
                     if (headEmode.AttackTimer == 75)
                         SoundEngine.PlaySound(SoundID.Item18 with { Volume = 1.25f }, npc.Center);
                     if (headEmode.AttackTimer < 90)
@@ -801,9 +801,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (IsSwipeLimb) //swipe AI
                 {
-                    if (Main.getGoodWorld)
-                        useNormalAi = true;
-                    else if (!SwipeLimbAI())
+                    if (!SwipeLimbAI())
                         return false;
                 }
                 else if (head.ai[1] == 1 || head.ai[1] == 2) //other limbs while prime spinning

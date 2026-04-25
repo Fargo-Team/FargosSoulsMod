@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -36,6 +33,9 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -146,9 +146,16 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BossAliveLastFrame = false;
 
         /// <summary>
-        /// **Does not currently work** <br></br>
-        /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example.
+        /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example. <br/>
+        /// Set <paramref name="minDistance"/> is the minimum distance away from the player center the position must be. You'll want to set this for holdouts if they constantly rotate when the mouse is near the player.
         /// </summary>
+        public Vector2 GetLocalMousePosition(int minDistance = 0)
+        {
+            if (LocalMousePosition.Distance(Player.Center) < minDistance)
+                return Player.Center + new Vector2(minDistance, 0).RotatedBy(Player.SafeDirectionTo(LocalMousePosition).ToRotation());
+            return LocalMousePosition;
+        }
+
         public Vector2 LocalMousePosition;
         public int MouseSyncTimer;
 
@@ -241,11 +248,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     EternityDifficultyOption.EnableEternity();
             }
 
-            if (ClientConfig.Instance.MusicModNotification && !ModLoader.TryGetMod("FargowiltasMusic", out Mod _))
-            {
-                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoMusic1"), Color.LimeGreen);
-                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoMusic2"), Color.LimeGreen);
-            }
             if (!ModLoader.TryGetMod("FargowiltasCrossmod", out Mod soulsDLC))
             {
                 List<string> supportedMods = [];
@@ -475,6 +477,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             AbomMinion = false;
             PhantasmalRing = false;
             OmniscienceMinion = false;
+            JungleKeyMinion = false;
             TimsConcoction = false;
             DeviGraze = false;
             Graze = false;
@@ -733,7 +736,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
                     {
                         //if (MutantFang) //update faster
-                            //LifeReductionUpdateTimer = threshold - 10;
+                        //LifeReductionUpdateTimer = threshold - 10;
 
                         int newLifeReduction = CurrentLifeReduction + 5;
                         if (newLifeReduction > MaxLifeReduction)
@@ -747,7 +750,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                             CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
 
                             if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f}, Player.Center);
+                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f }, Player.Center);
                             for (int i = 0; i < 12; i++)
                             {
                                 int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
@@ -1135,7 +1138,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     drawInfo.DustCache.Add(d.dustIndex);
                 }
 
-                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY*2), DustID.Vortex, Scale: 0.7f);
+                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY * 2), DustID.Vortex, Scale: 0.7f);
                 e.rotation = -MathHelper.PiOver4;
                 e.noGravity = true;
                 e.velocity *= 0;
@@ -1641,7 +1644,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         layer.Hide();
                 }
             }
-                
+
 
             /*if (drawInfo.drawPlayer.wings == EquipLoader.GetEquipSlot(Mod, "FlightMasterySoul", EquipType.Wings))
             {
@@ -1755,7 +1758,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         /// <summary>
-        /// **Does not currently work** <br></br>
         /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
         /// </summary>
         public void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
@@ -1844,7 +1846,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void TryAdditionalAttacks(int damage, DamageClass damageType)
         {
-            
+
         }
 
         public Rectangle GetPrecisionHurtbox()

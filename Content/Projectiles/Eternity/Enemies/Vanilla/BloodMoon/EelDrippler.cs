@@ -1,10 +1,10 @@
-﻿using System;
-using FargowiltasSouls.Assets.Particles;
+﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.NPCHit9 with {Pitch = 0.8f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCHit9 with { Pitch = 0.8f }, Projectile.Center);
             for (int j = 0; j < 4; j++)
             {
                 Color color = Color.Lerp(Color.Yellow, Color.DarkRed, 0.9f);

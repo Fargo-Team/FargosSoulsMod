@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         private int delay = 0;
         private bool lastLMouse = false;
         public override void SetStaticDefaults()
-        {           
+        {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 

@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -34,9 +34,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             base.SetDefaults(npc);
             npc.defense = npc.defDefense = 5; // originally 10
             npc.knockBackResist = npc.FargoSouls().defKnockBackResist = 0.5f; // originally 0?
-            npc.height = 32;
-            npc.noGravity = true;
+
+            if (!npc.IsABestiaryIconDummy)
+            {
+                npc.noGravity = true;
+                npc.height = 32;
+            }
         }
+
         public override bool SafePreAI(NPC npc)
         {
             if (FrameCounter++ % 3 == 0)

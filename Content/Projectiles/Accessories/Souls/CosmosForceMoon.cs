@@ -1,12 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Items.Misc;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -118,8 +118,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Projectile.netUpdate = true;
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                     }
-                        
-                    
+
+
                 }
             }
             else
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.velocity *= 1.06f;
                 Projectile.velocity = Projectile.velocity.ClampLength(0, 20f);
             }
-            
+
 
             Projectile.rotation += 0.04f;
         }
@@ -185,7 +185,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
-            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[(int)FragmentType] with {A = 50}, scale: 3f);
+            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[(int)FragmentType] with { A = 50 }, scale: 3f);
             for (int i = 0; i < 30; i++)
             {
                 int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);

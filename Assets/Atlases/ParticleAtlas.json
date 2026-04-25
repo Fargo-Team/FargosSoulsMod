@@ -312,10 +312,34 @@
         "y": 0.5
       }
     },
-    "Bubble": {
+    "FeatherParticle": {
       "frame": {
         "x": 307,
         "y": 362,
+        "w": 10,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 20
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "Bubble": {
+      "frame": {
+        "x": 385,
+        "y": 218,
         "w": 10,
         "h": 19
       },
@@ -412,7 +436,7 @@
   "meta": {
     "app": "http://free-tex-packer.com",
     "version": "0.6.7",
-    "image": "ParticleAtlas.png",
+    "image": "texture",
     "format": "RGBA8888",
     "size": {
       "w": 397,

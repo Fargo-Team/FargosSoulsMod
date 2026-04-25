@@ -1,7 +1,6 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron;
@@ -71,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.damage *= 3;// 1.5);
                 npc.defense *= 30;
             }
-            if (EModeGlobalNPC.spawnFishronEX || Main.getGoodWorld)
+            if (EModeGlobalNPC.spawnFishronEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
 
@@ -101,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             }
 
-            if (IsEX || Main.getGoodWorld)
+            if (IsEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
 
@@ -156,7 +155,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             #region duke ex ai
 
-            if (IsEX || Main.getGoodWorld) //fishron EX
+            if (IsEX) //fishron EX
             {
                 npc.FargoSouls().LifePrevious = int.MaxValue; //cant stop the healing
                 while (npc.buffType[0] != 0)

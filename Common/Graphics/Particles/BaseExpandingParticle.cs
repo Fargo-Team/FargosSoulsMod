@@ -43,12 +43,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Scale = Vector2.Lerp(StartScale, EndScale, FargoSoulsUtil.SineInOut(LifetimeRatio));
         }
 
-		public sealed override void Draw(SpriteBatch spriteBatch)
-		{
+        public sealed override void Draw(SpriteBatch spriteBatch)
+        {
             spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, DrawColor with { A = 0 } * Opacity, Rotation, null, DrawScale, Direction.ToSpriteDirection());
 
-			if (UseBloom)
-				spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor with { A = 0 } * 0.4f * Opacity, Rotation, null, DrawScale * 0.66f, Direction.ToSpriteDirection());
-		}
-	}
+            if (UseBloom)
+                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor with { A = 0 } * 0.4f * Opacity, Rotation, null, DrawScale * 0.66f, Direction.ToSpriteDirection());
+        }
+    }
 }

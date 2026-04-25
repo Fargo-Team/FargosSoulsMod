@@ -79,10 +79,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
             else
             {
-                
+
                 if (Timer == windup) // first frame of spin
                 {
-                    
+
                 }
                 if (Timer == windup + (int)(spin / 3)) // spin picking up speed
                 {

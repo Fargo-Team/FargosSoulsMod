@@ -41,15 +41,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             //suck in nearby players
             foreach (Player p in Main.player.Where(x => x.active && !x.dead))
             {
-                if (BittenPlayer == -1 && BiteTimer >= 0 && p.velocity.Y == 0 && npc.Distance(p.Center) < 120 && npc.Center.Y >= p.Center.Y-32 && !p.immune)
+                if (BittenPlayer == -1 && BiteTimer >= 0 && p.velocity.Y == 0 && npc.Distance(p.Center) < 120 && npc.Center.Y >= p.Center.Y - 32 && !p.immune)
                 {
                     VacuumTimer++;
                     if (VacuumTimer > 120)
                         VacuumTimer = 120;
-                    float dragSpeed = MathHelper.Lerp(0.35f, 0.75f, VacuumTimer/120);
+                    float dragSpeed = MathHelper.Lerp(0.35f, 0.75f, VacuumTimer / 120);
                     p.velocity.X += dragSpeed * -npc.direction;
 
-                    int dust = Dust.NewDust(p.position, p.width, p.height, DustID.Sand, 15f*-npc.direction, 1, 0, default, 1);
+                    int dust = Dust.NewDust(p.position, p.width, p.height, DustID.Sand, 15f * -npc.direction, 1, 0, default, 1);
                     Main.dust[dust].noGravity = true;
                 }
                 else VacuumTimer = 0;

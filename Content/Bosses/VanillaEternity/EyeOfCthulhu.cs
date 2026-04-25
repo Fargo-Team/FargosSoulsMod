@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             FinalPhaseAttackCounter = binaryReader.ReadInt32();
             targetCenter = binaryReader.ReadVector2();
-    }
+        }
         public enum States
         {
             EyeShots,
@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         AttackState = (int)States.ZigZag;
                 }
             }
-                
+
             Timer = 0;
             AI3 = 0;
             NPC.TargetClosest(false);
@@ -308,7 +308,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NPC.netUpdate = true;
                 NetSync(NPC);
             }
-                
+
 
             float distance = 380;
 
@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     speed = 0.28f;
                     maxSpeed = 28;
                 }
-                    
+
 
                 Movement(pos, maxSpeed: maxSpeed, speedMultiplier: speed);
 
@@ -398,7 +398,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 vel = (Forward * 3).RotatedByRandom(MathHelper.PiOver2 * 0.19f);
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + vel.SafeNormalize(Vector2.UnitX) * NPC.width / 1.6f, vel, ModContent.ProjectileType<BloodyTeeth>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0);
                     }
-                        
+
                 }
                 NPC.rotation += rotationSpeed;
             }

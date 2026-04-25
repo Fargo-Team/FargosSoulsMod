@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         }
 
         private float Charge = 1;
-        
+
         public override void HoldItem(Player player)
         {
             if (lastLMouse && !Main.mouseLeft && CanUseItem(player) && FargoSoulsUtil.ActuallyClickingInGameplay(player))
@@ -62,7 +62,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             }
             if (player.channel)
             {
-                if (Charge < 4) {
+                if (Charge < 4)
+                {
                     Charge += 1 / 30f;
                 }
             }
@@ -88,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             return delay <= 0 && base.CanUseItem(player);
 
         }
-       
+
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<CursedCoffinBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();

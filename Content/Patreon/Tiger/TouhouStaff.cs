@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             {
                 CreateRecipe()
                 .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+                .AddIngredient<DeviatingEnergy>(10)
                 .AddIngredient(ItemID.Leather, 3)
                 .AddRecipeGroup("FargowiltasSouls:AnyFairy", 5)
                 /*.AddIngredient(ItemID.FlinxFur, 10)

@@ -58,12 +58,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             // movement
             int deadzone = 500;
             float distance = Projectile.Distance(player.Center);
-            if (distance > deadzone-100)
+            if (distance > deadzone - 100)
             {
                 float distanceFactor = distance - deadzone;
                 distanceFactor /= 6000;
                 //if (distanceFactor > 1)
-                    //distanceFactor = 1;
+                //distanceFactor = 1;
                 float speed = 60 * distanceFactor;
                 if (speed < 7)
                     speed = 7;

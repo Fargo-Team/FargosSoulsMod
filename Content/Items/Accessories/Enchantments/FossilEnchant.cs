@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 if (damageCopy < 40)
                     break;
-                damageCopy -= 40 + (10*i);
+                damageCopy -= 40 + (10 * i);
                 float velX = Main.rand.Next(-5, 6) * 3f;
                 float velY = Main.rand.Next(-5, 6) * 3f;
                 Projectile.NewProjectile(GetSource_EffectItem(player), player.position.X + velX, player.position.Y + velY, velX, velY, ModContent.ProjectileType<FossilBone>(), 0, 0f, player.whoAmI);

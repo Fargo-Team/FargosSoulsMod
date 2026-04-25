@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -51,10 +52,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<LeashofCthulhu>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<LeashofCthulhu>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<PureHeartHeader>();
         public override int ToggleItemType => ModContent.ItemType<RottingHeart>();
         public override bool ExtraAttackEffect => true;
-        public static int BaseDamage (Player player) => (int)((player.FargoSouls().PureHeart? 35 : 13) * player.ActualClassDamage(DamageClass.Generic));
+        public static int BaseDamage(Player player) => (int)((player.FargoSouls().PureHeart ? 35 : 13) * player.ActualClassDamage(DamageClass.Generic));
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 for (int i = 0; i < 300; i++) // 300 attempts
                 {
                     Vector2 pos = player.Center + Main.rand.NextVector2Circular(16 * 18, 16 * 18);
-                    Point tilePos = LumUtils.FindGroundVertical(pos.ToTileCoordinates());
+                    Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
                     if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
                     {
                         pos = tilePos.ToWorldCoordinates();
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                                 yDif = player.Center.Y - pos.Y;
                             }
                             pos.Y += 16;
-                                
+
                             EaterAttack(pos + pos.DirectionTo(player.Center) * 20, player);
                             break;
                         }

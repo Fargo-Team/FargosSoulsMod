@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
         protected override bool IsPreHMBag => true; //so it doesn't drop dev sets
         public override void ModifyItemLoot(ItemLoot itemLoot)
         {
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<RustedOxygenTank>()));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<RustedOxygenTankInactive>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<BanishedBaron>()));
 
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<BaronMask>(), 7));

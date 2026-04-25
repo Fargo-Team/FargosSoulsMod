@@ -8,7 +8,7 @@ namespace FargowiltasSouls.Content.Patreon
     {
         public override bool PreAI(Projectile projectile)
         {
-            
+
 
             return base.PreAI(projectile);
         }
@@ -18,11 +18,11 @@ namespace FargowiltasSouls.Content.Patreon
             if (projectile.type == ProjectileID.FinalFractal)
             {
                 Player player = Main.player[projectile.owner];
-                    if (player.active && player.name.ToLower() == "runkeymonkeyy")
-                    {
+                if (player.active && player.name.ToLower() == "runkeymonkeyy")
+                {
                     projectile.ai[1] = ItemID.BladeofGrass;
                 }
-                
+
             }
 
         }
@@ -33,6 +33,6 @@ namespace FargowiltasSouls.Content.Patreon
         }
 
 
-        
+
     }
 }

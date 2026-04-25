@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.tileBoost = -1; //all chainsaws/drills have a range down
             Item.axe = 14; //70%
             Item.useTime = 8; //usetime affects tool speed, useanim affects holdout swing time
-            Item.useAnimation = 27; 
+            Item.useAnimation = 27;
         }
         public override void AddRecipes()
         {

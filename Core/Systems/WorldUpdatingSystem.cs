@@ -1,11 +1,13 @@
-﻿using System;
-using System.Linq;
+﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -30,7 +32,15 @@ namespace FargowiltasSouls.Core.Systems
         public static int CrimsonWaterTimer;
         public static int TavernkeepPortalTimer;
 
-        public override void PreUpdateNPCs() => SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
+        public static int ShadowMimic;
+        public static int VagrantSoul;
+
+        public override void PreUpdateNPCs()
+        {
+            SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
+            ShadowMimic = -1;
+            VagrantSoul = -1;
+        }
 
         public override void PostUpdateWorld()
         {
@@ -57,7 +67,7 @@ namespace FargowiltasSouls.Core.Systems
                                 if (Main.netMode == NetmodeID.Server)
                                     NetMessage.SendData(MessageID.WorldData);
                                 ScreenShakeSystem.StartShake(5f, shakeStrengthDissipationIncrement: 5f / 200);
-                                
+
                                 for (int x = -10; x < 10; x++)
                                 {
                                     for (int y = 0; y < 50; y++)
@@ -73,9 +83,9 @@ namespace FargowiltasSouls.Core.Systems
                                         }
                                     }
                                 }
-                                
+
                             }
-                    }
+                        }
                     }
                 }
             }
@@ -143,7 +153,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (Main.bloodMoon)
                 {
                     if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || Main.LocalPlayer.statLifeMax < 200) //pre boss, disable some events
-                        && ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC abom) && !NPC.AnyNPCs(abom.Type))
+                        && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                     {
                         FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));
                         Main.bloodMoon = false;
@@ -298,7 +308,7 @@ namespace FargowiltasSouls.Core.Systems
         public void PostUpdateWorld_Eternity()
         {
             // ice golem, sand elemental and wyvern early spawn
-            if (!Main.hardMode &&  !LumUtils.AnyBosses())
+            if (!Main.hardMode && !LumUtils.AnyBosses())
             {
                 int baseCooldown = LumUtils.SecondsToFrames(40);
                 int postSpawnCooldown = LumUtils.MinutesToFrames(5);
@@ -322,14 +332,20 @@ namespace FargowiltasSouls.Core.Systems
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
-                        SeenSandElementalMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
+                            SeenSandElementalMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown;
+
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, NPCID.SandElemental);
+                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, ModContent.NPCType<Tyrantlion>());
                         SandElementalTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
@@ -353,10 +369,16 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
-                        SeenIceGolemMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(NPCID.IceGolem))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
+                            SeenIceGolemMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown;
+                        
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {
@@ -384,10 +406,15 @@ namespace FargowiltasSouls.Core.Systems
                     WyvernTimer++;
                     if (WyvernTimer == (baseCooldown * 5) - messageDelay && !SeenWyvernMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
-                        SeenWyvernMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(NPCID.WyvernHead))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
+                            SeenWyvernMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown * 2;
                     }
                     if (WyvernTimer >= baseCooldown * 5)
                     {
@@ -416,10 +443,15 @@ namespace FargowiltasSouls.Core.Systems
                     RedDevilTimer++;
                     if (RedDevilTimer == hellBaseCooldown - messageDelay && !SeenRedDevilMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkRed);
-                        SeenRedDevilMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(NPCID.RedDevil))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkRed);
+                            SeenRedDevilMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -hellPostSpawnCooldown;
                     }
                     if (RedDevilTimer >= hellBaseCooldown)
                     {

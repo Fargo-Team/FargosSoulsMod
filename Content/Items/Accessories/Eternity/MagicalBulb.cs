@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             //if (!player.HasBuff<SouloftheMasochistBuff>())
-                //player.AddBuff(ModContent.BuffType<PlanterasChildBuff>(), 2);
+            //player.AddBuff(ModContent.BuffType<PlanterasChildBuff>(), 2);
         }
     }
     public class BulbRegenEffect : AccessoryEffect

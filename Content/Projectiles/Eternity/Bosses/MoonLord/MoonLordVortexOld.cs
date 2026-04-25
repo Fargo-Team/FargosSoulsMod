@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                 }
             };
 
-            if (suck > 0) 
+            if (suck > 0)
                 suck--;
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.MoonLordCore);

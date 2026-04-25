@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 {

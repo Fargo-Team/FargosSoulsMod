@@ -1,5 +1,5 @@
-using System;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                     if (p.IsWithinBounds(Main.maxProjectiles))
                     {
                         //fix incorrect rotation on first frame of spawn
-                        Main.projectile[p].rotation = velocity.ToRotation() + MathHelper.PiOver2; 
+                        Main.projectile[p].rotation = velocity.ToRotation() + MathHelper.PiOver2;
                     }
                 }
             }

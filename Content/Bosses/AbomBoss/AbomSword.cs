@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
-        public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255)); 
+        public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
         public static readonly Color darkColor = FromDecimal(0.75, 0.36, 0.08, 1);
         public static readonly Color midColor = FromDecimal(0.96, 0.60, 0.09, 1);
         public static readonly Color lightColor = FromDecimal(0.98, 0.95, 0.79, 1);

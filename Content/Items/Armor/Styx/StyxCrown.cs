@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Achievements;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
@@ -16,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
         public override void SetStaticDefaults()
-        {           
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
         }
 
@@ -127,8 +128,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             CreateRecipe()
             .AddIngredient(ItemID.SoulofSight, 15)
             .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
@@ -14,12 +15,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     [AutoloadEquip(EquipType.Shield)]
     public class SilverEnchant : BaseEnchant
     {
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<ParryEffect>()];
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            
+
         }
 
         public override Color nameColor => new(180, 180, 204);
@@ -63,7 +64,60 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     public class ParryEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        public override int ToggleItemType => ModContent.ItemType<SilverEnchant>();
+        public override int ToggleItemType
+        {
+            get
+            {
+                if (!Main.LocalPlayer.HasEffect<SilverEffect>())
+                {
+                    if (Main.LocalPlayer.HasEffect<PumpkingsCapeEffect>())
+                        return ModContent.ItemType<PumpkingsCape>();
+                    if (Main.LocalPlayer.HasEffect<DreadShellEffect>())
+                        return ModContent.ItemType<DreadShell>();
+                }
+                return ModContent.ItemType<SilverEnchant>();
+            }
+        }
+        public override string ActiveSkillDisplayName
+        {
+            get
+            {
+                bool silver = Main.LocalPlayer.HasEffect<SilverEffect>();
+                bool dread = Main.LocalPlayer.HasEffect<DreadShellEffect>();
+                bool pumpking = Main.LocalPlayer.HasEffect<PumpkingsCapeEffect>();
+                if (dread)
+                {
+                    if (!silver && !pumpking)
+                        return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.DreadShellEffect.DisplayName");
+                    else
+                        return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.CombinedDisplayName");
+                }
+                return base.ActiveSkillDisplayName;
+            }
+        }
+        public override string ActiveSkillTooltip
+        {
+            get
+            {
+                bool silver = Main.LocalPlayer.HasEffect<SilverEffect>();
+                bool dread = Main.LocalPlayer.HasEffect<DreadShellEffect>();
+                bool pumpking = Main.LocalPlayer.HasEffect<PumpkingsCapeEffect>();
+                if (dread)
+                {
+                    if (pumpking)
+                        return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.DreadPumpking");
+                    if (silver)
+                        return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.SilverDread");
+                    return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.DreadShellEffect.Tooltip");
+                }
+                else
+                {
+                    if (pumpking)
+                        return Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.PumpkingCape");
+                }
+                return base.ActiveSkillTooltip; // silver
+            }
+        }
         public override bool ActiveSkill => true;
 
         public override void PostUpdateEquips(Player player)

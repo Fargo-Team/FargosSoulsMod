@@ -5,9 +5,9 @@ using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -63,13 +63,13 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override bool RightClick(int i, int j)
         {
-            
+
             return SpawnSoul(i, j);
         }
         public bool SpawnSoul(int i, int j)
         {
             Player player = Main.LocalPlayer;
-            if (FargoSoulsGlobalNPC.vagrantSoul > -1)
+            if (WorldUpdatingSystem.VagrantSoul > -1)
                 return false;
 
             Tile tile = Framing.GetTileSafely(i, j);
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Tiles
         public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)
         {
             bool animate = true;
-            if (FargoSoulsGlobalNPC.vagrantSoul > 0 && Main.npc[FargoSoulsGlobalNPC.vagrantSoul].ModNPC is VagrantSoul soul)
+            if (WorldUpdatingSystem.VagrantSoul > 0 && Main.npc[WorldUpdatingSystem.VagrantSoul].ModNPC is VagrantSoul soul)
             {
                 Point soulPos = soul.UrnCenter.ToTileCoordinates();
                 if ((soulPos.X == i || soulPos.X == i - 1) && (soulPos.Y == j || soulPos.Y == j + 1 || soulPos.Y == j - 1))
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Tiles
                 animationTimer++;
                 animationTimer %= (frames * frameSpeed);
                 int frame = 1 + (int)((float)animationTimer / frameSpeed);
-                
+
                 frameYOffset += frame * AnimationFrameHeight;
             }
             else
@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Tiles
         }
         public override void AnimateTile(ref int frame, ref int frameCounter)
         {
-            
+
         }
         public override bool IsTileSpelunkable(int i, int j) => true;
         public override bool CanExplode(int i, int j) => false;
@@ -124,13 +124,13 @@ namespace FargowiltasSouls.Content.Tiles
         }
 
         public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
-        public static List<int> Items => [.. CoolItems, ItemID.OasisCrate, ModContent.ItemType<ForbiddenScarab>()];
+        public static List<int> Items => [.. CoolItems, ModContent.ItemType<ForbiddenScarab>()];
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
             int coolItem = Main.rand.NextFromCollection(CoolItems);
 
-            List<Item> items = [new Item(coolItem), new Item(ItemID.OasisCrate)];
+            List<Item> items = [new Item(coolItem)];
             if (Main.rand.NextBool())
                 items.Add(new Item(ModContent.ItemType<ForbiddenScarab>(), 1));
             return items;

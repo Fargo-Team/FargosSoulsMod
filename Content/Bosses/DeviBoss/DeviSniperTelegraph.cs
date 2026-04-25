@@ -8,12 +8,12 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
-	public class DeviSniperTelegraph : ModProjectile
+    public class DeviSniperTelegraph : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureItem(ItemID.SniperRifle);
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override void SetDefaults()

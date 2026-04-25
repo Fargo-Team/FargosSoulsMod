@@ -14,12 +14,12 @@ namespace FargowiltasSouls.Content.BossBars
     {
         private int bossHeadIndex = -1;
         public override Asset<Texture2D> GetIconTexture(ref Microsoft.Xna.Framework.Rectangle? iconFrame)
-        {   
-           if (bossHeadIndex != -1)
-           {
-              return TextureAssets.NpcHeadBoss[bossHeadIndex];
-           }
-           return null;
+        {
+            if (bossHeadIndex != -1)
+            {
+                return TextureAssets.NpcHeadBoss[bossHeadIndex];
+            }
+            return null;
         }
 
         public Asset<Texture2D> Frame;
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.BossBars
 
             life = npc.life;
             lifeMax = npc.lifeMax;
-                    
+
 
             bossHeadIndex = npc.GetBossHeadTextureIndex();
             return true;

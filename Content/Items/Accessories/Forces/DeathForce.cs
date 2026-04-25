@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 for (int i = 0; i < 10; i++)
                 {
                     Vector2 pos = player.Center + new Vector2(0, Main.rand.NextFloat(20, 100)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle boom2 = new AlphaBloomParticle(pos, (player.Center - pos).SafeNormalize(Vector2.Zero)*2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
+                    Particle boom2 = new AlphaBloomParticle(pos, (player.Center - pos).SafeNormalize(Vector2.Zero) * 2, Color.Black, Vector2.One * 1, Vector2.One * 0.1f, 50, false);
                     boom2.Spawn();
                 }
             }
@@ -211,8 +211,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     player.Yoraiz0rEye();
                 }
                 player.IncrementCooldownTowards<ShadowForceDashEffect>(-1, 0);
-                
-                Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f) , color, 0.5f, 10, false);
+
+                Particle bub = new AlphaSparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), color, 0.5f, 10, false);
                 bub.Spawn();
             }
         }
@@ -237,7 +237,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public static void ShadowDash(Player player, int dir)
         {
             player.SetCooldown<ShadowForceDashEffect>(30);
-            
+
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             float dashSpeed = 25f;

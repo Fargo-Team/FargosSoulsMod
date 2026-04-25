@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Tiles
                 b = 0.784f * 0.75f + pulse;
             }
         }
-      
+
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
 
@@ -106,14 +106,14 @@ namespace FargowiltasSouls.Content.Tiles
             int Item = ModContent.ItemType<Bounshroom>();
             int ItemStack = 1;
 
-             if (nearestPlayer.active)
+            if (nearestPlayer.active)
             {
                 ItemStack = 1;
             }
 
             if (Item > 0 && ItemStack > 0)
             {
-                yield return new Item(Item, Main.rand.Next(0,2));
+                yield return new Item(Item, Main.rand.Next(0, 2));
             }
         }
 

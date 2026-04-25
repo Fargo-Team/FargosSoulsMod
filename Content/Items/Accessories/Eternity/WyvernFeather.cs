@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
-        {            
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<WyvernFeather>();
         public override void PostUpdateEquips(Player player)
         {
-            if (player.velocity.Y != 0 && player.IncrementCooldownTowards<WyvernBalls>(1, 180) && EffectItem(player).type == ModContent.ItemType<WyvernFeather>())
+            if (player.velocity.Y != 0 && !player.IncrementCooldownTowards<WyvernBalls>(1, 180) && EffectItem(player).type == ModContent.ItemType<WyvernFeather>())
             {
                 player.SetCooldown<WyvernBalls>(0);
                 if (player.whoAmI == Main.myPlayer)

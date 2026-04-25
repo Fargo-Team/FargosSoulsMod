@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.SquireAltHead)
             .AddIngredient(ItemID.SquireAltShirt)
             .AddIngredient(ItemID.SquireAltPants)
-            .AddIngredient(null, "SquireEnchant")
+            .AddIngredient<SquireEnchant>()
             .AddIngredient(ItemID.DD2BallistraTowerT3Popper)
             //.AddIngredient(ItemID.VikingHelmet)
             .AddIngredient(ItemID.ShadowJoustingLance)

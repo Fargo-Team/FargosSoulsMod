@@ -141,14 +141,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             else
                 WaterwallDistance = (int)MaxDistance;
-                //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
+            //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
 
-                WaterWalls(Projectile.Center, WaterwallDistance);
+            WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
 
             if (WaterwallDistance == (int)MaxDistance)
                 SparkParticles(Projectile.Center, WaterwallDistance);
-        }   
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             if (Projectile.hide)
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Vector2 pos = Projectile.Center.X * Vector2.UnitX + Main.LocalPlayer.Center.Y * Vector2.UnitY; //draw locally so you always see the wall on your screen
                 Vector2 center = pos + Vector2.UnitX * Side * (WaterwallDistance + 100);
-                center = LumUtils.FindGroundVertical(center.ToTileCoordinates()).ToWorldCoordinates();
+                center = FargoSoulsUtil.FindGround(center);
 
                 var pixel = TextureAssets.MagicPixel.Value;
                 Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
@@ -249,10 +249,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (ValidProjs.Contains(p.type))
+                if (ValidProjs.AsReadOnly().Contains(p.type))
                 {
                     int dir = p.velocity.X.NonZeroSign();
-                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X < location.X - threshold))
+                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X > location.X + threshold))
                     {
                         p.localAI[2] = 1;
                     }

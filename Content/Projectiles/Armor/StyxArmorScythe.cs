@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
                     Main.dust[d].noGravity = true;
                 }
             }
-            
+
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

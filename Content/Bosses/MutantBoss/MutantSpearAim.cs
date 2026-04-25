@@ -190,7 +190,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             }
 
-            
+
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {

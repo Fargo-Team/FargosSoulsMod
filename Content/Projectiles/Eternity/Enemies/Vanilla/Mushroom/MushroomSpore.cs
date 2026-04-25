@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Mushroom
         {
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, Color.Blue, additiveTrail: true);
             FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.Blue, 2);
-            
+
             return false;
         }
     }

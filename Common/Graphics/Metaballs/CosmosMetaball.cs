@@ -1,7 +1,7 @@
-﻿using System;
-using Luminance.Core.Graphics;
+﻿using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override bool LayerIsFixedToScreen(int layerIndex) => false;
 
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 7f && particle.ExtraInfo[0] == 0; 
+        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 7f && particle.ExtraInfo[0] == 0;
         public override bool DrawnManually => true;
         public override void Load()
         {

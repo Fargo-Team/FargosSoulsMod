@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
     public class KingSlimeBallFriendly : KingSlimeBall
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/KingSlime", "KingSlimeBall");
-        public int BounceCount = 0; 
+        public int BounceCount = 0;
 
         public override void SetDefaults()
         {
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                     Projectile.velocity.X = -oldVelocity.X / 2;
                 if (Projectile.velocity.Y != oldVelocity.Y)
                     Projectile.velocity.Y = -oldVelocity.Y / 2;
-                SoundEngine.PlaySound(SoundID.Item154 with {Volume = 0.5f}, Projectile.position);
+                SoundEngine.PlaySound(SoundID.Item154 with { Volume = 0.5f }, Projectile.position);
                 return false;
             }
             else return true;

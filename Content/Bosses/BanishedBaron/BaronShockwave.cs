@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
@@ -44,17 +36,55 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public ref float Telegraph => ref Projectile.ai[0];
         public ref float Timer => ref Projectile.ai[1];
+        public ref float NPCID => ref Projectile.ai[2];
         public override void AI()
         {
-
+            if (Telegraph < 0)
+            {
+                int npcid = (int)NPCID;
+                if (!npcid.IsWithinBounds(Main.maxNPCs))
+                {
+                    Telegraph = 0;
+                    return;
+                }
+                var npc = Main.npc[npcid];
+                if (!npc.TypeAlive<BanishedBaron>())
+                {
+                    Telegraph = 0;
+                    return;
+                }
+                Projectile.Center = npc.Center + npc.rotation.ToRotationVector2() * npc.width * 0.68f;
+                Projectile.rotation = npc.rotation;
+                Projectile.velocity = Projectile.rotation.ToRotationVector2() * Projectile.velocity.Length();
+                Projectile.Opacity += 0.012f;
+                if (Projectile.Opacity > 1)
+                    Projectile.Opacity = 1;
+                
+                Telegraph++;
+                return;
+            }
             int maxspd = 20;
             float scaler = 0.033f;
-            float accel = 1.04f;
+            float accel = 1.034f;
+            if (Telegraph > 0)
+                accel = 0.96f;
+
+            int teleDur = 50;
+            if (Telegraph > 0 && Projectile.timeLeft > teleDur)
+                Projectile.timeLeft = teleDur;
+
+            
 
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 0.1f;
             else
+            {
                 Projectile.Opacity = 1f;
+                if (Projectile.timeLeft <= 30)
+                {
+                    Projectile.Opacity = MathHelper.Lerp(0f, 1f, Projectile.timeLeft / 30f);
+                }
+            }
 
             if (Projectile.scale < 8)
                 Projectile.scale += scaler;
@@ -72,6 +102,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override bool CanHitPlayer(Player target)
         {
+            if (Telegraph > 0)
+                return false;
+
             Vector2 basePos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * Radius;
 
             float radius = Radius;
@@ -93,6 +126,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override bool? CanDamage()
         {
+            if (Telegraph > 0)
+                return false;
             return base.CanDamage();
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -115,17 +150,27 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (player.whoAmI != Main.myPlayer)
                 return false;
 
-            Vector2 auraPos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * Radius;
 
             Color darkColor = Color.Blue;
             Color mediumColor = Color.LightBlue;
 
+            if (Projectile.ai[2] == 1)
+            {
+                darkColor = Color.Gray;
+                mediumColor = Color.White;
+            }
+
             float radius = Radius;
+            radius *= Projectile.Opacity;
+
+            Vector2 auraPos = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.Zero) * radius;
+
             float visualWidth = MathF.Sqrt(2 * 50 * 50);
             float circumference = radius * MathF.Tau;
             float fraction = visualWidth / circumference;
             float arcWidth = fraction * MathF.Tau * Projectile.scale;
             arcWidth *= 3f;
+            arcWidth *= Projectile.Opacity;
 
             Vector2 nearbyPosition = Projectile.velocity.SafeNormalize(Vector2.Zero);
             var blackTile = TextureAssets.MagicPixel;

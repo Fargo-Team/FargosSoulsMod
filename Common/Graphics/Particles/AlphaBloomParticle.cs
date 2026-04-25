@@ -6,7 +6,7 @@ using Terraria;
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
     public class AlphaBloomParticle : Particle
-	{
+    {
         public override string AtlasTextureName => "FargowiltasSouls.AlphaBloom";
 
         public readonly Vector2 StartScale;

@@ -61,14 +61,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<ZephyrBoots>())
+                .AddIngredient<ZephyrBoots>()
                 .AddIngredient(ItemID.AmphibianBoots)
                 .AddIngredient(ItemID.FairyBoots)
                 .AddIngredient(ItemID.SandBoots)
                 .AddIngredient(ItemID.SoulofFright, 5)
                 .AddIngredient(ItemID.SoulofMight, 5)
                 .AddIngredient(ItemID.SoulofSight, 5)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+                .AddIngredient<DeviatingEnergy>(10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<AeolusBoots>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             if (!player.flowerBoots)

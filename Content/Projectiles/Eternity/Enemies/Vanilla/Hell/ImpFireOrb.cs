@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
                         Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(player.Center).ToRotation(), 0.01f);
                     }
                 }
-                
+
             }
             for (int i = 0; i < 4; i++)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);

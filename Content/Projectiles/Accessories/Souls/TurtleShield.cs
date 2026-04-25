@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 

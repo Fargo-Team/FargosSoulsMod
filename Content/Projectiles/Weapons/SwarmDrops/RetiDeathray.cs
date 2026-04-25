@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float modifier = 1.8f;
             if (x > 0.95f)
                 modifier = MathHelper.Lerp(modifier, 0f, (x - 0.95f) / 0.05f);
-            return Projectile.width* Projectile.scale * modifier;
+            return Projectile.width * Projectile.scale * modifier;
         }
 
         public static Color ColorFunction(float _)

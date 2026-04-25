@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class DestroyerBodyWhip : ModProjectile
-    {   
+    {
         public override string Texture => "Terraria/Images/NPC_135";
 
         public int attackTimer;
@@ -192,7 +192,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 int g = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 2, ModContent.Find<ModGore>("FargowiltasSouls/DestroyerGunEXBodyGore").Type, Projectile.scale);
                 Main.gore[g].timeLeft = 20;
             }
-                
+
         }
     }
 }

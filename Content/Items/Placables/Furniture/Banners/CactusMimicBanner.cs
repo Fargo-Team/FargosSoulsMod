@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ModLoader;
@@ -8,7 +7,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 {
     public class CactusMimicBanner : SoulsItem
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Banners.CactusMimicBanner.KEY;
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
 
         public override void SetDefaults()
         {

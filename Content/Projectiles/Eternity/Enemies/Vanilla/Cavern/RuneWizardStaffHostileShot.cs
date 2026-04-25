@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 if (oldPos[i] != Vector2.Zero)
                     oldPos[i] += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
             }
-                
+
             PrimitiveRenderer.RenderTrail(oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }

@@ -290,16 +290,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SinisterIcon>())
-            .AddIngredient(ModContent.ItemType<SupremeDeathbringerFairy>())
-            .AddIngredient(ModContent.ItemType<BionomicCluster>())
-            .AddIngredient(ModContent.ItemType<DubiousCircuitry>())
-            .AddIngredient(ModContent.ItemType<PureHeart>())
+            .AddIngredient<SinisterIcon>()
+            .AddIngredient<SupremeDeathbringerFairy>()
+            .AddIngredient<BionomicCluster>()
+            .AddIngredient<DubiousCircuitry>()
+            .AddIngredient<PureHeart>()
             .AddRecipeGroup("FargowiltasSouls:AnyLithosphericLantern")
-            .AddIngredient(ModContent.ItemType<VerdantDoomsayerMask>())
-            .AddIngredient(ModContent.ItemType<MarkoftheMaster>())
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 15)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 15)
+            .AddIngredient<VerdantDoomsayerMask>()
+            .AddIngredient<MarkoftheMaster>()
+            .AddIngredient<DeviatingEnergy>(15)
+            .AddIngredient<AbomEnergy>(15)
 
             .AddTile<CrucibleCosmosSheet>()
 

@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             ref float timer = ref Projectile.ai[1];
             timer++;
-            
+
             if (!Main.projectile.Any(x => x.Alive() && x.type == ModContent.ProjectileType<BetsyLightningAura>()))
             {
                 Projectile.Kill();
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     float r = Main.rand.NextFloat(0f, MathHelper.TwoPi);
                     new ElectricSpark(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10).Spawn();
                 }
-                
+
             }
         }
 

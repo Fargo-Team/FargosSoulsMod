@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeleft)
         {
-            SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 2f}, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 2f }, Projectile.Center);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 208;
             Projectile.Center = Projectile.position;

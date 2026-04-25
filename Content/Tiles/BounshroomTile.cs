@@ -24,13 +24,13 @@ namespace FargowiltasSouls.Content.Tiles
             TileID.Sets.NegatesFallDamage[Type] = true;
             TileID.Sets.GemsparkFramingTypes[Type] = Type;
             TileID.Sets.MushroomBiome[Type] = 1;
-            
+
             DustType = ModContent.DustType<BounshroomDust>();
             VanillaFallbackOnModDeletion = TileID.MushroomBlock;
 
             AddMapEntry(Color.MediumPurple);
         }
-        
+
         public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
         {
             Framing.SelfFrame8Way(i, j, Main.tile[i, j], resetFrame);
@@ -54,16 +54,16 @@ namespace FargowiltasSouls.Content.Tiles
                 b = 0f;
 
             }
-             else
+            else
             {
                 r = 0.467f * 0.75f;
                 g = 0.255f * 0.75f;
                 b = 0.784f * 0.75f;
-              
+
             }
         }
 
-        // thank you random ass person on tmod discord
+        // adapted from https://hst.sh/egaqereboy.cs by putan
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
             Tile tile = Main.tile[i, j];
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Tiles
             float drawX = i * 16 - (int)Main.screenPosition.X - (tileWidth - 16f) / 2f;
             int drawY = j * 16 - (int)Main.screenPosition.Y;
             Vector2 drawPos = new Vector2(drawX, drawY + tileTop + halfBrickHeight) + zero;
-            
+
             if (!TileDrawing.IsVisible(tile))
             {
                 return;
@@ -91,8 +91,8 @@ namespace FargowiltasSouls.Content.Tiles
             else if (tile.IsHalfBlock)
             {
                 spriteBatch.Draw(
-                    texture2D, new Vector2(drawX, drawY + 10) + zero, 
-                    new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6), 
+                    texture2D, new Vector2(drawX, drawY + 10) + zero,
+                    new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6),
                     Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
             }
             else
@@ -120,13 +120,13 @@ namespace FargowiltasSouls.Content.Tiles
                     }
 
                     spriteBatch.Draw(
-                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame, 
+                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame,
                         Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
                 }
             }
         }
 
-        //wow thanks calamity mod (i dont know how to code)
+        // referenced AstralGrass from Calamity here
         public override void RandomUpdate(int i, int j)
         {
             Tile tile = Framing.GetTileSafely(i, j);
@@ -153,13 +153,17 @@ namespace FargowiltasSouls.Content.Tiles
             if (BigBounshroomTile.GetCD(entity) > 0)
                 return false;
             Tile tile = Main.tile[i, j];
+            if (tile.IsActuated)
+            {
+                return false;
+            }
             var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                
+
                 bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
                 bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
                 float mult = 0.8f;
@@ -194,15 +198,18 @@ namespace FargowiltasSouls.Content.Tiles
                 {
                     if (entity is Player player)
                     {
-                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above and jumping
-                            mult = 1.2f;
-
+                        if (oldPlayerHitbox.Bottom < tileCoordinates.Top && player.controlJump) // above 
+                        {
+                            if (player.controlJump)
+                                mult = 1.2f;
+                            player.RefreshExtraJumps();
+                        }
                     }
                     entity.velocity.Y *= -mult;
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
-                    BigBounshroomTile.SetCD(entity, 20);
+                    BigBounshroomTile.SetCD(entity, 10);
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {
                         for (int t = 0; t < 4; t++)

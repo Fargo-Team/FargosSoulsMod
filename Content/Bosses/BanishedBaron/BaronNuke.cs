@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > Duration)
             {
                 Projectile.Kill();
-                
+
             }
             if (Timer < Duration)
             {
@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), scaleFactor9);
             }
             */
-            
+
 
             if (WorldSavingSystem.MasochistModeReal)
             {
@@ -280,10 +280,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 return false;
             }
-            
+
             //draw glow ring
             float modifier = (float)RingFlash / RingFlashDuration;
-            Color RingColor = Color.Lerp(Color.Orange, Color.Red, modifier);
+            Color RingColor = Color.DeepPink;
             Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
             float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Height;
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);

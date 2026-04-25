@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color value3 = Color.White;
             if (Projectile.frameCounter++ >= 1)
             {
-                Projectile.frameCounter = 0; 
+                Projectile.frameCounter = 0;
                 ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
                 {
                     PositionInWorld = Projectile.Center,

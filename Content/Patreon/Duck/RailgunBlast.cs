@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-          //target.immune[Projectile.owner] = 12;
+            //target.immune[Projectile.owner] = 12;
             target.AddBuff(BuffID.Electrified, 600);
 
             if (Projectile.owner == Main.myPlayer && Main.player[Projectile.owner].ownedProjectileCounts[ModContent.ProjectileType<Content.Projectiles.LightningArc>()] < 60)

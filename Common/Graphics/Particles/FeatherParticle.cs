@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 			UseBloom = useBloom;
 			bloomColor ??= Color.White;
 			BloomColor = bloomColor.Value;
-            Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
+            Rotation = Velocity.ToRotation() + MathHelper.PiOver2 + Main.rand.NextFloat(0,3.14f);
         }
         static int StartShrinkTime = 20;
         static int StartSlowTime = 30;

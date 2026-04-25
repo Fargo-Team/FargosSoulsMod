@@ -1957,7 +1957,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 State = attacks[index];
                 availablestates.Remove((int)State);
             }
-            State = (int)StateEnum.P1Shockwave;
             LastState = (int)State;
             NPC.netUpdate = true;
         }

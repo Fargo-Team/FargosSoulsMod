@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
 using FargowiltasSouls.Assets.Textures;

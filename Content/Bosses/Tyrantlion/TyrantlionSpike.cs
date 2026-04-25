@@ -19,10 +19,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Type] = 2;
         }
-        public static int BaseWidth => 50;
-        public static int BaseHeight => 150;
+        public static int BaseWidth => 100;
+        public static int BaseHeight => 330;
         public override void SetDefaults()
         {
             Projectile.width = BaseWidth;
@@ -32,7 +32,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.scale = 2f;
             Projectile.timeLeft = 60 * 60 * 60;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
 
@@ -62,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (Timer <= spawnTime)
             {
                 float progress = Timer / spawnTime;
-                Projectile.scale = progress * 2;
+                Projectile.scale = progress;
                 Projectile.position = Projectile.Center;
                 Projectile.width = (int)(BaseWidth * Projectile.scale);
                 Projectile.height = (int)(BaseHeight * Projectile.scale);
@@ -150,9 +149,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (SpriteVariant == 0)
             {
                 SpriteVariant = 1;
-                Projectile.frame = Main.rand.Next(3);
-                if (Main.rand.NextBool(500))
-                    Projectile.frame = 3;
+                Projectile.frame = Main.rand.Next(2);
+                //if (Main.rand.NextBool(500))
+                //    Projectile.frame = 3;
             }
             Vector2 drawCenter = Projectile.Center;
             if (ShatterTimer > 0)

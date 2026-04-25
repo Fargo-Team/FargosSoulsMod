@@ -1226,6 +1226,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             ref float shockwaveTimer = ref AI3;
 
+            if (Timer == 1)
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + NPC.rotation.ToRotationVector2() * NPC.width * 0.5f, NPC.rotation.ToRotationVector2() * 2, ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, -(windupTime - 1), ai2: NPC.whoAmI);
+                }
+            }
+
             if (Timer < windupTime)
             {
                 HeadFrameType = (int)HeadAnimationID.LaserPrep;
@@ -1241,11 +1249,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (++shockwaveTimer > freq)
                 {
                     SoundEngine.PlaySound(SoundID.Item15 with { Pitch = -0.25f + 1f * lerper, MaxInstances = 0 }, NPC.Center);
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -24);
-                    }
                     shockwaveTimer = 0;
                 }
             }
@@ -1253,10 +1256,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 HeadFrameType = (int)HeadAnimationID.Still;
                 SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2() * 2, ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                }
                 NPC.velocity -= NPC.rotation.ToRotationVector2() * 40;
             }
             else
@@ -1958,6 +1957,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 State = attacks[index];
                 availablestates.Remove((int)State);
             }
+            State = (int)StateEnum.P1Shockwave;
             LastState = (int)State;
             NPC.netUpdate = true;
         }

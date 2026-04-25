@@ -443,10 +443,15 @@ namespace FargowiltasSouls.Core.Systems
                     RedDevilTimer++;
                     if (RedDevilTimer == hellBaseCooldown - messageDelay && !SeenRedDevilMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkRed);
-                        SeenRedDevilMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(NPCID.RedDevil))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkRed);
+                            SeenRedDevilMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -hellPostSpawnCooldown;
                     }
                     if (RedDevilTimer >= hellBaseCooldown)
                     {

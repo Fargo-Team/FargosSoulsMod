@@ -1925,6 +1925,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 attacks.Remove(LastState); // just to make sure
                 // remove bad combos
+                if (LastState == (int)StateEnum.P1BigNuke)
+                    attacks.Remove((int)StateEnum.P1Shockwave);
+                if (LastState == (int)StateEnum.P1Shockwave)
+                    attacks.Remove((int)StateEnum.P1BigNuke);
+
                 if (LastState == (int)StateEnum.P2ComboNuke)
                     attacks.Remove((int)StateEnum.P2TornadoPush);
 

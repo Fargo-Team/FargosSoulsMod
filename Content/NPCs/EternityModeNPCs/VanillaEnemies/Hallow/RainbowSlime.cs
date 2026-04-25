@@ -153,9 +153,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 {
                     npc.TargetClosest();
                     npc.noTileCollide = true;
-                    npc.velocity.Y = -18;
+                    npc.velocity.Y = SpawnedByOtherSlime ? -14 : -18;
                     int direction = Math.Sign(target.Center.X - npc.Center.X);
-                    int pastPlayer = 2000;
+                    int pastPlayer = SpawnedByOtherSlime ? 1000 : 2000;
                     Vector2 desiredDestination = target.Center + (Vector2.UnitX * pastPlayer * direction);
 
                     //jump arc stolen from old ks

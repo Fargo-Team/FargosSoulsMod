@@ -60,7 +60,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
             if (JawRot <= 0)
                 JawRot = 0;
 
-            if (npc.HasPlayerTarget && Collision.CanHit(npc, Main.player[npc.target]))
+            if (npc.HasPlayerTarget && (Collision.CanHit(npc, Main.player[npc.target]) || AttackTimer >= 360))
                 ++AttackTimer;
 
             if (AttackTimer >= 360)
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
                 Vector2 dir = (npc.rotation + MathHelper.PiOver2).ToRotationVector2();
 
                 if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget)
-                    Projectile.NewProjectile(Entity.GetSource_None(), npc.Center, dir * 8, ModContent.ProjectileType<CursedFlameHostile2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0, Main.myPlayer);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, dir * 8, ModContent.ProjectileType<CursedFlameHostile2>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0, Main.myPlayer);
                 AttackTimer = 0;
                 JawLerp = 0;
                 JawClose = 0;

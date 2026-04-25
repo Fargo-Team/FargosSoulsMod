@@ -209,7 +209,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         #region AI
         public override void AI()
         {
-            FargoUIManager.Open<DeviQuestBoard>();
             if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 2500f)
             {
                 NPC.TargetClosest();
@@ -1182,7 +1181,15 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void HitEffect(NPC.HitInfo hit)
         {
-
+            if (NPC.life <= 0)
+            {
+                for (int i = 1; i <= 5; i++)
+                {
+                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height / 2));
+                    if (!Main.dedServ)
+                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"TyrantlionGore{i}").Type, NPC.scale);
+                }
+            }
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {

@@ -10,6 +10,7 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Armor.Adept;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Summons;
@@ -1084,7 +1085,19 @@ namespace FargowiltasSouls.Core.Globals
                     break;
 
                 case NPCID.DD2DarkMageT1:
+                    npcLoot.Add(ItemDropRule.FewFromOptionsNotScalingWithLuck(2, 1, [
+                        ModContent.ItemType<AdeptGlasses>(),
+                        ModContent.ItemType<AdeptRobe>(),
+                        ModContent.ItemType<AdeptLeggings>()
+                    ]));
+                    npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>()));
+                    break;
                 case NPCID.DD2DarkMageT3:
+                    npcLoot.Add(ItemDropRule.FewFromOptionsNotScalingWithLuck(2, 2, [
+                        ModContent.ItemType<AdeptGlasses>(),
+                        ModContent.ItemType<AdeptRobe>(),
+                        ModContent.ItemType<AdeptLeggings>()
+                    ]));
                     npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>()));
                     break;
 

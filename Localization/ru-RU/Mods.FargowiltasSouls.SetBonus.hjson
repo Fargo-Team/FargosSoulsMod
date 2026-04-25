@@ -66,5 +66,6 @@ Mutant:
 /* Adept:
 	'''
 	10% increased summon damage
-	Your sentries grant increased stats to nearby allies
+	Being close to your sentries allows your summon weapons to critically strike
+	Your sentries grant increased defense and critical strike chance to nearby allies
 	''' */

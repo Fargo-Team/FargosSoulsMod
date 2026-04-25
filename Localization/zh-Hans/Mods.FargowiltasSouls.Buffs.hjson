@@ -791,5 +791,5 @@ DeerSinewBuff: {
 
 AdeptBuff: {
 	// DisplayName: Adept Buff
-	// Description: Mods.FargowiltasSouls.Buffs.AdeptBuff.Description
+	// Description: Increased defense and critical chance
 }

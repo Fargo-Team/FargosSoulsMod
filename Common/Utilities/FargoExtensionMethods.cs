@@ -297,7 +297,7 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="damageClass"></param>
         /// <returns></returns>
         public static float ActualClassCrit(this Player player, DamageClass damageClass)
-            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.HasEffectEnchant<SpiderEffect>())
+            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.CanSummonsCrit())
             ? 0
             : player.GetTotalCritChance(damageClass);
 
@@ -315,6 +315,14 @@ namespace FargowiltasSouls //lets everything access it without using
             _critOverrideField?.SetValue(unboxedModifiers, _critOverride);
             modifiers = (NPC.HitModifiers)unboxedModifiers;
         }
+
+        /// <summary>
+        /// Returns whether summmons are capable of critical hits.
+        /// </summary>
+        /// <param name="player"></param>
+        /// <returns></returns>
+        public static bool CanSummonsCrit(this Player player)
+            => player.FargoSouls().SummonCrits;
 
         public static bool FeralGloveReuse(this Player player, Item item)
             => player.autoReuseGlove && (item.CountsAsClass(DamageClass.Melee) || item.CountsAsClass(DamageClass.SummonMeleeSpeed));

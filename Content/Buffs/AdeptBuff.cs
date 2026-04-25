@@ -21,6 +21,8 @@ namespace FargowiltasSouls.Content.Buffs
 
         public override void Update(Player player, ref int buffIndex)
         {
+            player.FargoSouls().SummonCrits = true;
+            player.GetCritChance(DamageClass.Generic) += 10;
             player.statDefense += 5;
         }
     }

@@ -4171,25 +4171,6 @@ BigBounshroom: {
 	// Tooltip: "'Bouncy Bouncy!'"
 }
 
-AdeptGlasses: {
-	// DisplayName: Adept Glasses
-	// Tooltip: 7% increased summon damage
-}
-
-AdeptLeggings: {
-	// DisplayName: Adept Leggings
-	// Tooltip: 7% increased summon damage
-}
-
-AdeptRobe: {
-	// DisplayName: Adept Robe
-	/* Tooltip:
-		'''
-		Increases your max number of sentries by 1
-		5% increased summon damage
-		''' */
-}
-
 VagrantCurse: {
 	// DisplayName: Vagrant Curse
 	/* Tooltip:
@@ -4236,4 +4217,23 @@ Soulpiercer: {
 Squirrelisa: {
 	// DisplayName: Furalisa
 	// Tooltip: "'Chara Z. Dra'"
+}
+
+AdeptGlasses: {
+	// DisplayName: Adept Glasses
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptLeggings: {
+	// DisplayName: Adept Leggings
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptRobe: {
+	// DisplayName: Adept Robe
+	/* Tooltip:
+		'''
+		Increases your max number of sentries by 1
+		5% increased summon damage
+		''' */
 }

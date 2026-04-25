@@ -76,7 +76,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public float WingTimeModifier = 1f;
 
         public bool FreeEaterSummon = true;
-
         public int MushroomBounceCD;
 
         public bool RustRifleReloading = false;
@@ -152,6 +151,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         /// </summary>
         public Vector2 LocalMousePosition;
         public int MouseSyncTimer;
+
+        public bool SummonCrits;
 
         public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
         public override void SaveData(TagCompound tag)
@@ -392,6 +393,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
+            SummonCrits = false;
 
 
             //            #endregion

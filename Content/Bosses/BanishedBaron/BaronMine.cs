@@ -196,6 +196,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
                 }
+                for (int i = 1; i <= 3; i++)
+                {
+                    Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width / 2), Main.rand.NextFloat(Projectile.height / 2));
+                    Vector2 velocity = (Vector2.UnitX * 8).RotatedByRandom(MathHelper.TwoPi);
+                    Gore.NewGore(Projectile.GetSource_FromThis(), pos, velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronMineGore{i}").Type, Projectile.scale);
+                }
             }
 
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;

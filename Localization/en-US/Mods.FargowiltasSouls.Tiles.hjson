@@ -14,3 +14,5 @@ PlanksChestTile: {
 	MapEntry0: Living Wood Planks Chest
 	MapEntry1: Living Wood Planks Chest
 }
+
+MysteriousMonolithTile.MapEntry: Mysterious Monolith

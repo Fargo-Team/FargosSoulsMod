@@ -4256,6 +4256,11 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	// DisplayName: Planks Panel
+	// DisplayName: Living Wood Planks Panel
+	// Tooltip: ""
+}
+
+MysteriousMonolith: {
+	// DisplayName: Mysterious Monolith
 	// Tooltip: ""
 }

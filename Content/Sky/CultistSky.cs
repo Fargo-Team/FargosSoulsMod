@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -18,7 +19,9 @@ namespace FargowiltasSouls.Content.Sky
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+            MysteriousMonolithPlayer p = Main.LocalPlayer.GetModPlayer<MysteriousMonolithPlayer>();
+            bool enable = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss) || p.mysteriousMonolith > 0;
+            if (enable)
             {
                 intensity += increment;
                 if (intensity > 1f)
@@ -27,7 +30,7 @@ namespace FargowiltasSouls.Content.Sky
                 }
             }
             else
-            {
+            {   
                 intensity -= increment;
                 if (intensity < 0f)
                 {

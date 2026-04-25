@@ -275,7 +275,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             npc.spriteDirection = 1;
             return false;
         }
-        #region attacking Methods
+        #region Attacking Methods
         private void Shrooming(NPC npc)
         {
             AttackTimer++;

@@ -332,10 +332,16 @@ namespace FargowiltasSouls.Core.Systems
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
-                        SeenSandElementalMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
+                            SeenSandElementalMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown;
+
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
@@ -363,10 +369,16 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
-                        SeenIceGolemMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
+                            SeenIceGolemMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown;
+                        
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {
@@ -394,10 +406,15 @@ namespace FargowiltasSouls.Core.Systems
                     WyvernTimer++;
                     if (WyvernTimer == (baseCooldown * 5) - messageDelay && !SeenWyvernMessage)
                     {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
-                        SeenWyvernMessage = true;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
+                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        {
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
+                            SeenWyvernMessage = true;
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                        }
+                        else
+                            SandElementalTimer = -postSpawnCooldown * 2;
                     }
                     if (WyvernTimer >= baseCooldown * 5)
                     {

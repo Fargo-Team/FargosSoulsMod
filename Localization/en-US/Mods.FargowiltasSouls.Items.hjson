@@ -1536,8 +1536,8 @@ ReinforcedPlating: {
 	Tooltip:
 		'''
 		Grants immunity to knockback and Defenseless
-		Reduces damage taken by 4%
-		Further increases defense and damage reduction while afflicted with a debuff
+		Reduces damage taken by 4%, increased to 8% while afflicted with a debuff
+		Increases defense by 8 while afflicted with a debuff
 		'Not as heavy as you'd think'
 		'''
 }

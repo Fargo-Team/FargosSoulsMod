@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             
             int maxspd = 20;
             float scaler = 0.033f;
-            float accel = 1.04f;
+            float accel = 1.036f;
 
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 0.1f;

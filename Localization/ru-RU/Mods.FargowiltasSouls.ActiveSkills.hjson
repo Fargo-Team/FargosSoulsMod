@@ -51,6 +51,7 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: Защитное парирование
+	// CombinedDisplayName: Guard-Counter Parry
 	Tooltip:
 		'''
 		Удерживайте, чтобы защититься и увеличить свою защиту на 20
@@ -63,14 +64,14 @@ ParryEffect: {
 		Hold to guard, increasing defense by 20 and massively increasing life generation
 		Guard shortly before being hit to parry, nullifying damage taken
 		Steals life based on the blocked damage
-		Parry cooldown is increased the more damage is negated
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 	/* SilverDread:
 		'''
 		Hold to guard
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
-		Parry cooldown is increased the more damage is negated
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 	// silver + pumpking is just pumpking
@@ -78,7 +79,8 @@ ParryEffect: {
 		'''
 		Hold to guard, massively increasing life generation
 		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
-		Parry cooldown is increased the more damage is negated
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }

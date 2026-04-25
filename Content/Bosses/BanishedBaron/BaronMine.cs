@@ -298,8 +298,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (frameY == 0)
                             Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
                         else
-                            positions.Add(position);
                         i++;
+                            positions.Add(position);
                     }
                 i = 0;
                 foreach (var pos in positions)
@@ -323,7 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
 
-                Color sColor = Color.Red * 0.75f;
+                Color sColor = Color.DeepPink * 0.75f;
                 sColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
                 Main.EntitySpriteDraw(spikesGlow, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), sColor, num165, origin2, Projectile.scale, effects, 0);
@@ -333,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
             float ratio = Projectile.localAI[0] / EndTime;
-            Color spikesColor = Color.Lerp(Color.White, Color.Red, ratio);
+            Color spikesColor = Color.Lerp(Color.White, Color.DeepPink, ratio);
             Main.EntitySpriteDraw(glow, minePosition, new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             Main.EntitySpriteDraw(spikesGlow, minePosition, new Rectangle?(rectangle), spikesColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);

@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public ref float Timer => ref Projectile.ai[1];
         public override void AI()
         {
-
+            
             int maxspd = 20;
             float scaler = 0.033f;
             float accel = 1.04f;
@@ -111,6 +111,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Color darkColor = Color.Blue;
             Color mediumColor = Color.LightBlue;
+
+            if (Projectile.ai[2] ==1)
+            {
+                darkColor = Color.Gray;
+                mediumColor = Color.White;
+            }
 
             float radius = Radius;
             float visualWidth = MathF.Sqrt(2 * 50 * 50);

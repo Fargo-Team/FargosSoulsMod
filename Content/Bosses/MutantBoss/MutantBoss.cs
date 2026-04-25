@@ -191,12 +191,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (AttackChoice <= -1)
                 return false;
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                return base.CanHitPlayer(target, ref CooldownSlot);
-
-            if (WorldSavingSystem.MasochistModeReal)
-                return NPC.Distance(FargoSoulsUtil.ClosestPointInHitbox(target, NPC.Center)) < Player.defaultHeight;
-
             return false;
         }
 
@@ -3315,50 +3309,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             const int startupDelay = 60;
-            if (WorldSavingSystem.MasochistModeReal) //helix
+            if (++NPC.ai[1] > 9 && NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
             {
-                int maxTime = WorldSavingSystem.MasochistModeReal ? 6 : 10;
-                if (++NPC.ai[1] > maxTime)
-                {
-                    NPC.ai[1] = 0;
-                    const int max = 12;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 7f : 5f;
-
-                    for (int j = -1; j <= 1; j += 2)
-                    {
-                        for (int i = 0; i < max; i++)
-                        {
-                            float totalDegreesToRotate = WorldSavingSystem.MasochistModeReal ? 120 : 90;
-                            float rotation = MathHelper.ToRadians(totalDegreesToRotate) / 300 * NPC.ai[2];
-                            float spawnRotation = rotation * NPC.ai[3];
-                            Vector2 vel = speed * spawnRotation.ToRotationVector2().RotatedBy(MathHelper.TwoPi / max * i);
-                            if (NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item84, NPC.Center);
-                                if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantSphereHelix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, j, rotation);
-                            }
-                            if (NPC.ai[3] < startupDelay * 2 && !Main.getGoodWorld)
-                            {
-                                if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantFancyMovementTell>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, rotation, NPC.whoAmI, j);
-                            }
-                        }
-                    }
-                }
-            }
-            else //okuu
-            {
-                if (++NPC.ai[1] > 9 && NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
-                {
-                    NPC.ai[1] = 0;
-                    float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
-                    float rotation = rotationPerTick * (NPC.ai[3] - 45);
-                    int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
-                    SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
-                    SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
-                }
+                NPC.ai[1] = 0;
+                float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
+                float rotation = rotationPerTick * (NPC.ai[3] - 45);
+                int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
+                float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
+                SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
+                SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
             }
 
             //Main.NewText(Main.projectile.Count(p => p.active));
@@ -4003,50 +3962,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             const int startupDelay = 60;
-            if (WorldSavingSystem.MasochistModeReal) //helix
+            if (++NPC.ai[1] > 9 && NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
             {
-                int maxTime = WorldSavingSystem.MasochistModeReal ? 6 : 10;
-                if (++NPC.ai[1] > maxTime)
-                {
-                    NPC.ai[1] = 0;
-                    const int max = 12;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 7f : 5f;
-
-                    for (int j = -1; j <= 1; j += 2)
-                    {
-                        for (int i = 0; i < max; i++)
-                        {
-                            float totalDegreesToRotate = WorldSavingSystem.MasochistModeReal ? 120 : 90;
-                            float rotation = MathHelper.ToRadians(totalDegreesToRotate) / 300 * NPC.ai[2];
-                            float spawnRotation = rotation * NPC.ai[3];
-                            Vector2 vel = speed * spawnRotation.ToRotationVector2().RotatedBy(MathHelper.TwoPi / max * i);
-                            if (NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
-                            {
-                                SoundEngine.PlaySound(SoundID.Item84, NPC.Center);
-                                if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantSphereHelix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, j, rotation);
-                            }
-                            if (NPC.ai[3] < startupDelay * 2 && !Main.getGoodWorld)
-                            {
-                                if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<MutantFancyMovementTell>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, rotation, NPC.whoAmI, j);
-                            }
-                        }
-                    }
-                }
-            }
-            else //okuu
-            {
-                if (++NPC.ai[1] > 9 && NPC.ai[3] > startupDelay && NPC.ai[3] < attackEndTime)
-                {
-                    NPC.ai[1] = 0;
-                    float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
-                    float rotation = rotationPerTick * (NPC.ai[3] - 45);
-                    int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
-                    float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
-                    SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
-                    SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
-                }
+                NPC.ai[1] = 0;
+                float rotationPerTick = MathHelper.ToRadians(90) / 240 * NPC.ai[2];
+                float rotation = rotationPerTick * (NPC.ai[3] - 45);
+                int max = WorldSavingSystem.MasochistModeReal ? 11 : 10;
+                float speed = WorldSavingSystem.MasochistModeReal ? 11f : 10f;
+                SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), -1f, rotation, alt: rotationPerTick);
+                SpawnSphereRing(max, speed, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, rotation, alt: rotationPerTick);
             }
 
             if (NPC.ai[3] < 30)

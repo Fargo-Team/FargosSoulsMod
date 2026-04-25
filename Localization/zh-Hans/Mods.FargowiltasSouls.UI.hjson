@@ -1,5 +1,17 @@
 // SoulToggler: "[s:FargowiltasSouls/EffectToggler] Effect Toggles"
 // ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Active Skills"
+
+DeviQuestBoard: {
+	// Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
+	// Title: Quest Board
+	// InfoBlank: Select a Quest!
+	// TaskButton: Tasks
+	// RewardButton: Rewards
+	// SubmitButton: Submit
+	// TasksHeader: Current Tasks
+	// RewardsHeader: Completion Rewards
+}
+
 Standard: 标准模式
 Eternity: 永恒模式
 Masochist: 受虐模式

@@ -1088,9 +1088,9 @@ namespace FargowiltasSouls.Core.Globals
 
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-            static IItemDropRule BossDrop(int item)
+            static IItemDropRule BossDrop(int item, bool guaranteeInEmode = false)
             {
-                return new DropBasedOnEMode(ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
+                return new DropBasedOnEMode(ItemDropRule.Common(item, guaranteeInEmode ? 1 : 2), ItemDropRule.Common(item, 2), ItemDropRule.Common(item, 1));
             }
 
             switch (npc.type)
@@ -1119,7 +1119,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.DD2DarkMageT1:
                 case NPCID.DD2DarkMageT3:
-                    npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>()));
+                    npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>(), true));
                     break;
 
                 case NPCID.QueenBee:

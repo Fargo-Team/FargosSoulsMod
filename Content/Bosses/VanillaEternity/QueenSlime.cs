@@ -717,8 +717,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int smashDamage = WorldSavingSystem.MasochistModeReal && Main.getGoodWorld
-                                ? FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage) : 0;
+                            int smashDamage = 0;
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.QueenSlimeSmash, smashDamage, 0f, Main.myPlayer);
 
                             for (int j = -1; j <= 1; j += 2) //spray spikes

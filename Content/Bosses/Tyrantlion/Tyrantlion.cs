@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
+using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -207,6 +209,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         #region AI
         public override void AI()
         {
+            FargoUIManager.Open<DeviQuestBoard>();
             if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 2500f)
             {
                 NPC.TargetClosest();
@@ -1184,7 +1187,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
-            npcLoot.Add(ItemDropRule.Common(ItemID.OasisCrate, 1));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
         }

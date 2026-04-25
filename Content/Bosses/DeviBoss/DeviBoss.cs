@@ -119,11 +119,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            if (Main.getGoodWorld)
-            {
-                NPC.width = Player.defaultWidth;
-                NPC.height = Player.defaultHeight;
-            }
             NPC.damage = 64;
             NPC.defense = 10;
             NPC.lifeMax = 5500;
@@ -1650,9 +1645,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Main.dust[d].velocity *= 3f;
                     }
 
-                    Main.LocalPlayer.AddBuff(BuffID.Stoned, 300);
+                    Main.LocalPlayer.AddBuff(BuffID.Stoned, 150);
                     if (Main.LocalPlayer.HasBuff(BuffID.Stoned))
-                        Main.LocalPlayer.AddBuff(BuffID.Featherfall, 300);
+                        Main.LocalPlayer.AddBuff(BuffID.Featherfall, 150);
 
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), Main.LocalPlayer.Center, new Vector2(0, -1), ModContent.ProjectileType<DeviMedusa>(), 0, 0, Main.myPlayer);
                 }
@@ -1885,23 +1880,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             {
                                 SpawnAxeHitbox(NPC.Center + offset * 5 + offset.RotatedBy(-angle * 2) * i);
                                 SpawnAxeHitbox(NPC.Center + offset * 6 + offset.RotatedBy(-angle * 2) * i);
-                            }
-                        }
-
-
-                        if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck && Main.getGoodWorld)
-                        {
-                            for (int i = 0; i < 4; i++)
-                            {
-                                Vector2 target = new Vector2(80f, 80f).RotatedBy(MathHelper.Pi / 2 * i);
-
-                                Vector2 speed = 2 * target / 90;
-                                float acceleration = -speed.Length() / 90;
-
-                                int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
-
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<DeviEnergyHeart>(),
-                                    damage, 0f, Main.myPlayer, 0, acceleration);
                             }
                         }
 
@@ -2189,9 +2167,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 return false;
 
             CooldownSlot = ImmunityCooldownID.Bosses;
-
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                return base.CanHitPlayer(target, ref CooldownSlot);
 
             return NPC.Distance(FargoSoulsUtil.ClosestPointInHitbox(target, NPC.Center)) < Player.defaultHeight;
         }

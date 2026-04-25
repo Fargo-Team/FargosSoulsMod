@@ -387,7 +387,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                                     if (head.localAI[2] == 1 && WorldSavingSystem.EternityMode)
                                     {
-                                        geysers = Main.getGoodWorld ? geysers / 2 : -1;
+                                        geysers = -1;
 
                                         int max = WorldSavingSystem.MasochistModeReal ? 6 : 4;
                                         for (int i = 0; i < max; i++)

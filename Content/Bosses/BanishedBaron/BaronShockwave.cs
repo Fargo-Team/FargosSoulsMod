@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Telegraph = 0;
                     return;
                 }
-                Projectile.Center = npc.Center + npc.rotation.ToRotationVector2() * npc.width * 0.5f;
+                Projectile.Center = npc.Center + npc.rotation.ToRotationVector2() * npc.width * 0.68f;
                 Projectile.rotation = npc.rotation;
                 Projectile.velocity = Projectile.rotation.ToRotationVector2() * Projectile.velocity.Length();
                 Projectile.Opacity += 0.05f;

@@ -36,6 +36,10 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
                 .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>())
                 .AddTile(TileID.Sawmill)
                 .Register();
+
+            CreateRecipe()
+                .AddIngredient<PlanksPanelWallItem>(4)
+                .Register();
         }
     }
 

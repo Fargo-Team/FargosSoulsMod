@@ -4302,3 +4302,8 @@ EternalMonolith: {
 	// DisplayName: Eternal Monolith
 	// Tooltip: "'Sustain the power of Eternity'"
 }
+
+PlanksPanelWallItem: {
+	// DisplayName: Planks Panel Wall Item
+	// Tooltip: ""
+}

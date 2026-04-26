@@ -103,6 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (IsEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
+        bool Phase2 = false;
 
         public override bool SafePreAI(NPC npc)
         {
@@ -388,6 +389,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.position += npc.velocity * 0.25f; //fishron regular
                 const int spectralFishronDelay = 3;
+                if (npc.ai[0] >= 5)
+                    Phase2 = true;
+                if (Phase2)
+                {
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive(ProjectileID.Sharknado) || p.TypeAlive(ProjectileID.SharknadoBolt) || p.TypeAlive(ProjectileID.Cthulunado))
+                        {
+                            p.Kill();
+                        }
+                    }
+                }
                 switch ((int)npc.ai[0])
                 {
                     case -1: //just spawned

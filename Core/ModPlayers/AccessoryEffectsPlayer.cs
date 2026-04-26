@@ -476,6 +476,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                             if (!Main.dedServ)
                                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
+                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 90 : 60);
+
                             if (Player.whoAmI == Main.myPlayer)
                             {
                                 //explosion

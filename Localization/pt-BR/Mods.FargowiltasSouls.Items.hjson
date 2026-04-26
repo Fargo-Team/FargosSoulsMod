@@ -4318,11 +4318,6 @@ PlanksPanel: {
 	// Tooltip: ""
 }
 
-MysteriousMonolith: {
-	// DisplayName: Mysterious Monolith
-	// Tooltip: ""
-}
-
 AdeptGlasses: {
 	// DisplayName: Adept Glasses
 	// Tooltip: 7% increased summon damage
@@ -4340,4 +4335,9 @@ AdeptRobe: {
 		Increases your max number of sentries by 1
 		5% increased summon damage
 		''' */
+}
+
+MysteriousMonolith: {
+	// DisplayName: Mysterious Monolith
+	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
 }

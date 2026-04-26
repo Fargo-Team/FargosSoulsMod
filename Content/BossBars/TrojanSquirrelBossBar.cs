@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.BossBars
             lifeScale -= lifeScale % 2;
 
             // Background.
-            spriteBatch.Draw(Bars.Value, barTopLeft + new Vector2(6, 0), bgFrame, Color.White * 0.6f, 0f, Vector2.Zero, 1f, 0, 0f);
+            spriteBatch.Draw(Bars.Value, barTopLeft + new Vector2(6, 0), bgFrame, Color.White * 0.3f, 0f, Vector2.Zero, 1f, 0, 0f);
 
             //Vector2 stretchScale = new(scale / barFrame.Width, 1f);          
             Main.spriteBatch.Draw(Bars.Value, barTopLeft + new Vector2(6, 0), tipShieldFrame, Color.White, 0f, Vector2.Zero, 1, 0, 0f);

@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
     public class PlanksPanel : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", "LivingWoodPlanks");
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 50;

@@ -56,6 +56,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle TrojanHookTelegraph = new(SoundsPath + "Challengers/Trojan/TrojanHookTelegraph");
         public static readonly SoundStyle TrojanSummon = new(SoundsPath + "Challengers/Trojan/TrojanSummon");
         public static readonly SoundStyle TrojanStep = new(SoundsPath + "Challengers/Trojan/TrojanStep");
+        public static readonly SoundStyle TrojanTreads = new(SoundsPath + "Challengers/Trojan/TrojanTreads");
 
 
         // Baron

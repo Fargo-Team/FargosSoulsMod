@@ -477,6 +477,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             TileCollision(target.Y > NPC.Bottom.Y, Math.Abs(target.X - NPC.Center.X) < NPC.width / 2 && NPC.Bottom.Y < target.Y);
         }
         public bool Jumping = false;
+        public bool playedLoop = false;
 
         #region AI
         public override void AI()
@@ -537,10 +538,23 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 LegFrameType = 2;
                             NPC.localAI[0] -= 1f;
 
-                            if (NPC.localAI[0] % 10 == 0) //hermes boot clouds
+                            if (!playedLoop)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanFootstep") with { Variants = [1, 2, 3], Volume = 0.5f }, NPC.Bottom);
+                                playedLoop = true;
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                                {
+                                    s.Position = NPC.Center;
+                                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                                    if (Main.gameMenu || !NPC.active || NPC.ai[0] != 0 || NPC.localAI[0] <= 0)
+                                    {
+                                        playedLoop = false;
+                                        return false;
+                                    }
+
+                                    return true;
+                                });
                             }
+
                             if (NPC.localAI[0] % 5 == 0)
                             {
                                 Vector2 vel = (-NPC.velocity).RotatedByRandom(MathHelper.Pi / 11f);

@@ -13,6 +13,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Adept;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -1388,6 +1389,9 @@ namespace FargowiltasSouls.Core.Globals
             {
                 shop.Add(new Item(ModContent.ItemType<TerrysChocolateOrange>()) { shopCustomPrice = Item.buyPrice(platinum: 1) });
             }
+
+            if (shop.NpcType == ModContent.NPCType<LumberJack>())
+                shop.Add(new Item(ModContent.ItemType<HandsomeLumberJack>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
         }
         public override void ModifyActiveShop(NPC npc, string shopName, Item[] items)
         {

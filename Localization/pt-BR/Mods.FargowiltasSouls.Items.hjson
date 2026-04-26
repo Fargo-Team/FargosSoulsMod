@@ -4341,3 +4341,18 @@ MysteriousMonolith: {
 	// DisplayName: Mysterious Monolith
 	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
 }
+
+HandsomeLumberJack: {
+	// DisplayName: Handsome Lumber Jack
+	// Tooltip: ""
+}
+
+SquirrelBlueprint: {
+	// DisplayName: Squirrel Blueprint
+	// Tooltip: ""
+}
+
+TapedAcorn: {
+	// DisplayName: Taped Acorn
+	// Tooltip: ""
+}

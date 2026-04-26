@@ -4255,3 +4255,18 @@ MysteriousMonolith: {
 	DisplayName: Mysterious Monolith
 	Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
 }
+
+HandsomeLumberJack: {
+	DisplayName: Handsome LumberJack
+	Tooltip: "'Joe O. V.'"
+}
+
+SquirrelBlueprint: {
+	DisplayName: Squirrel Blueprint
+	Tooltip: "'Donald Mor.'"
+}
+
+TapedAcorn: {
+	DisplayName: Taped Acorn
+	Tooltip: "'Perry E.'"
+}

@@ -343,10 +343,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             npc.GravityIgnoresSpace = true;
             int dir = target.Center.X > npc.Center.X ? -1 : 1;
             Vector2 targetPos = target.Center + new Vector2(280 * dir, -100);
-            for (int i = 0; i < Main.maxNPCs; i++)
+            foreach (NPC w in Main.ActiveNPCs)
             {
-                NPC w = Main.npc[i];
-                if (w.type == NPCID.WyvernHead && w.Distance(npc.Center) < 1000)
+                if (w.Alive() && w.type == NPCID.WyvernHead && w.Distance(npc.Center) < 1000)
                 {
                     targetPos = target.Center + new Vector2(800 * dir, -200);
                     shootTimer = 200;
@@ -385,7 +384,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 FlapTimer = TimeToNextFlap;
 
                 SoundEngine.PlaySound(SoundID.Item32, npc.Center);
-                if (shootTimer == 0)
+                if (shootTimer == 0 && npc.Distance(target.Center) < 600) 
                 {
                     npc.netUpdate = true;
                     shootTimer = shootCooldown + 3;

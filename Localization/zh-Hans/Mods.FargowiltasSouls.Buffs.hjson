@@ -788,3 +788,8 @@ DeerSinewBuff: {
 		All effects negated if toggled off or another dash is already in use
 		''' */
 }
+
+AdeptBuff: {
+	// DisplayName: Adept Buff
+	// Description: Increased defense and critical chance
+}

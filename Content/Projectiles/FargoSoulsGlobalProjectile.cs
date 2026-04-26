@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.Projectiles;
 using Fargowiltas.Content.Projectiles.Explosives;
 using FargowiltasSouls.Assets.Textures;
@@ -7,6 +8,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
@@ -37,6 +39,8 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -67,6 +71,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public Vector2 BounceVelocityMult;
         public int spookyCD;
+        public bool FrostFreeze;
+
+        public float AdeptTimer = 0;
+        public float AdeptRadius = -1;
+
         //        public bool SuperBee;
         public bool ChilledProj;
         public int ChilledTimer;
@@ -655,6 +664,8 @@ namespace FargowiltasSouls.Content.Projectiles
                 HeldProjMemorizedCrit = weaponCrit;
             }
 
+            AdeptEffect(projectile);
+
             if (spookyCD > 0)
             {
                 spookyCD--;
@@ -986,6 +997,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
+            AdeptDraw(projectile, ref lightColor);
             switch (projectile.type)
             {
                 case ProjectileID.RedCounterweight:
@@ -1134,6 +1146,95 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
             return base.PreDraw(projectile, ref lightColor);
+        }
+
+        public static void AdeptDraw(Projectile projectile, ref Color lightColor)
+        {
+            if (!projectile.Alive() || !projectile.sentry)
+                return;
+
+            float timer = projectile.FargoSouls().AdeptTimer;
+            float radius = projectile.FargoSouls().AdeptRadius;
+            if (radius <= 0 || timer == 0)
+                return;
+
+            Color darkColor = Color.DarkViolet;
+            Color mediumColor = Color.Purple;
+            Color lightColor2 = Color.Magenta;
+
+            Vector2 auraPos = projectile.Center;
+            var target = Main.LocalPlayer;
+            var blackTile = TextureAssets.MagicPixel;
+            var diagonalNoise = FargoAssets.WavyNoise;
+
+            float dist = target.Distance(auraPos);
+            float progress = 1f;
+            if (dist >= radius)
+            {
+                progress -= (dist - radius) / 400f;
+            }
+            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                return;
+            var maxOpacity = 0.6f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+
+            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
+            borderShader.TrySetParameter("colorMult", 7.35f);
+            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+            borderShader.TrySetParameter("radius", radius);
+            borderShader.TrySetParameter("anchorPoint", auraPos);
+            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
+            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            borderShader.TrySetParameter("playerPosition", target.Center);
+            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
+            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
+            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+            borderShader.TrySetParameter("opacityAmp", 3f);
+
+            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+        
+        }
+
+        public static void AdeptEffect(Projectile projectile)
+        {
+            FargoSoulsGlobalProjectile globalProj = projectile.FargoSouls();
+            if (!projectile.Alive() || !projectile.sentry)
+                return;
+
+            // radius logic
+            Player owner = Main.player[projectile.owner];
+            if (!owner.active || !owner.FargoSouls().AdeptArmor)
+                globalProj.AdeptTimer--;
+            else
+                globalProj.AdeptTimer++;
+            globalProj.AdeptTimer = MathHelper.Clamp(globalProj.AdeptTimer, 0, 60);
+
+
+            if (globalProj.AdeptTimer < 0)
+                return;
+
+            float maxScale = 8;
+            globalProj.AdeptRadius = 45 * (maxScale - (float)Math.Pow(((globalProj.AdeptTimer - 60) / 21.4f), 2));
+
+            if (globalProj.AdeptTimer < 60)
+                return;
+
+            // add buff
+            foreach (var p in Main.ActivePlayers)
+            {
+                if (p.Distance(projectile.Center) <= globalProj.AdeptRadius)
+                {
+                    p.AddBuff(ModContent.BuffType<AdeptBuff>(), 2);
+                }
+            }
         }
 
         public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)

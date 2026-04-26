@@ -4250,3 +4250,9 @@ AdeptRobe: {
 		5% increased summon damage
 		'''
 }
+
+MysteriousMonolith: {
+	DisplayName: Mysterious Monolith
+	Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
+
+}

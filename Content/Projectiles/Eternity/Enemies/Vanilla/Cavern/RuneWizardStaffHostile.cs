@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.width = 63;
             Projectile.height = 63;
-            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
+            //Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             //Projectile.light = 2f;
@@ -117,6 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         float spread = MathHelper.Lerp(0.02f, 0.65f, LumUtils.Saturate(swang / 6));
                         for (int i = -2; i < 2; i++)
                         {
+                            
                             int j = i * Projectile.direction;
                             Vector2 vel = npc.DirectionTo(targetPos).RotatedBy(MathHelper.PiOver4 * spread * (i + Main.rand.NextFloat(-0.5f, 0.5f))) * (12f - Math.Abs(i) * 2f * Main.rand.NextFloat(0.6f, 1.4f));
                             int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), npc.Center + Vector2.Normalize(vel) * Projectile.height * 0.3f, vel, ModContent.ProjectileType<RuneWizardStaffHostileShot>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);

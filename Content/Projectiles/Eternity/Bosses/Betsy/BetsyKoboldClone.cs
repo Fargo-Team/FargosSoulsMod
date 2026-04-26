@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             }
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.White, 2);
             return false;
         }
 

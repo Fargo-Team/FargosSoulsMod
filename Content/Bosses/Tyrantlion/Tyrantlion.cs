@@ -1,6 +1,8 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
@@ -30,6 +32,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
         public const bool LoadThis = true;
         public override bool IsLoadingEnabled(Mod mod) => LoadThis;
+
         #region Variables
         public enum States
         {
@@ -512,6 +515,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 ArmAnimationTimeOverride = windup + endlag;
                 StartArmAnimation(ArmAnimationID.Scream);
+
+                // i hope it adjustable enough.
+                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
+                //p.Spawn();
             }
 
             if (Timer == windup)

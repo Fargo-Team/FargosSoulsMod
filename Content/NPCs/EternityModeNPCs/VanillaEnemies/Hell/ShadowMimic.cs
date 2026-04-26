@@ -1,5 +1,4 @@
-﻿using Daybreak.Common.Features.NPCs;
-using FargowiltasSouls.Content.Items;
+﻿using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -11,16 +10,19 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
+using Color = Microsoft.Xna.Framework.Color;
 using OpCodes = Mono.Cecil.Cil.OpCodes;
 using Point = Microsoft.Xna.Framework.Point;
 using Point16 = Terraria.DataStructures.Point16;
+using Rectangle = Microsoft.Xna.Framework.Rectangle;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
     {
@@ -171,7 +173,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                                 spawnNPC.WriteVector2(spawn);
                                 spawnNPC.Write((int)NPCID.Mimic);
                                 spawnNPC.Write((byte)0);
-                                spawnNPC.Write(0f);
+                                spawnNPC.Write(-1f);
                                 spawnNPC.Write(0f);
                                 spawnNPC.Write(0f);
                                 spawnNPC.Write(3f);
@@ -184,7 +186,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                             }
                             else
                             {
-                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai3: 3f);
+                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai0: -1f, ai3: 3f);
                             }
                             value = false;
                         }
@@ -286,6 +288,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         public Dictionary<int, int> LootPool = [];
         public int AttackType = -1;
         public int LootChest = -1;
+        public static int DefaultFrameY => TextureAssets.Npc[NPCID.Mimic].Height() / Main.npcFrameCount[NPCID.Mimic];
         #region Loading
         public override void Load()
         {
@@ -305,7 +308,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                 return;
             }
             cursor.Emit(OpCodes.Ldloc_2); // NPC
-            cursor.EmitDelegate((NPC npc) => !(npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(npc) && mimic.LootChest != -1));
+            cursor.EmitDelegate((NPC npc) => !(WorldUpdatingSystem.ShadowMimic != -1 && npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(npc) && mimic.LootChest != -1));
             cursor.Emit(OpCodes.And);
         }
         private void GetShimmered(On_NPC.orig_GetShimmered orig, NPC self)
@@ -314,7 +317,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             if (self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(self) && mimic.RunEmodeAI && mimic.LootChest == -1)
             {
                 item = NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic];
-                NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic] = ItemID.HellCake;
+                NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic] = ItemID.OrnateShadowKey;
             }
             orig(self);
             if (item != -2)
@@ -347,7 +350,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             {
                 RunEmodeAI = true;
                 npc.ai[3] = 3f;
-                if (AppliesToEntity(npc) && source is EntitySource_TileInteraction e && e.TileCoords is Point point)
+                if (source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
                     Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);
                     LootChest = Chest.FindChest(point16.X, point16.Y);
@@ -393,10 +396,46 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         #endregion Spawn
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (RunEmodeAI && AppliesToEntity(npc))
+            if (RunEmodeAI)
             {
-
+                if (npc.ai[0] <= 0f) // opening frame should be decrementing ai0 in negatives until it's set back to 0 when hiding or above 0 when it starts attacking
+                {
+                    npc.frame.Y = frameHeight * 12;
+                    npc.frameCounter = 0;
+                }
             }
+        }
+        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
+        {// Why is hovering checking for any part of the cursor intersecting instead of the tip grr
+            if (RunEmodeAI)
+            {
+                boundingBox.Y += 20;
+                boundingBox.Height -= 16;
+            }
+        }
+        public override bool PreHoverInteract(NPC npc, bool mouseIntersects)
+        {
+            if (!RunEmodeAI || !mouseIntersects || Main.gameInactive || Main.gameMenu || npc.ai[0] > 0f)
+            {
+                return base.PreHoverInteract(npc, mouseIntersects);
+            }
+            if (AppliesToEntity(npc) && npc.frameCounter == 0 && npc.frame.Y == DefaultFrameY * 12)
+            {
+                Point16 point = npc.Center.ToTileCoordinates16();
+                Player player = Main.LocalPlayer;
+                if (player.InInteractionRange((int)point.X, (int)point.Y, TileReachCheckSettings.Simple with { TileRangeMultiplier = 2 }))
+                {
+                    player.cursorItemIconID = ItemID.ShadowKey;
+                    player.cursorItemIconEnabled = true;
+                    if (Main.mouseRight)
+                    {
+                        npc.ai[0] = 1f;
+                        CombatText.NewText(npc.Hitbox, Color.Aqua, "got you");
+                        npc.netUpdate = true;
+                    }
+                }
+            }
+            return base.PreHoverInteract(npc, mouseIntersects);
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -404,7 +443,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
             {
                 WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
             }
-            return true;
+            npc.TargetClosest(false);
+            if (npc.ai[0] == 0f || (npc.HasPlayerTarget && Main.player[npc.target].DistanceSQ(npc.Center) > 800 * 800))
+            {
+                npc.ai[0] = 0f;
+                npc.velocity = new Vector2(0, 10);
+                npc.position.X = (int)(npc.position.X / 16) * 16;
+                npc.dontTakeDamage = true;
+                return false;
+            }
+            return base.SafePreAI(npc);
         }
         #region Aftermath
         public override void OnKill(NPC npc)
@@ -451,7 +499,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
                         }
                     }
                 }
-                else
+                else if (Main.hardMode)
                 {
                     Item.NewItem(npc.GetSource_Death(EModeGlobalItem.FavorablePrefixContext), npc.position, new Vector2(npc.width, npc.height), AttackType);
                 }
@@ -465,6 +513,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             AttackType = binaryReader.ReadInt32();
+        }
+        public override void ResetEffects(NPC npc)
+        {
+            if (RunEmodeAI)
+            {
+                npc.dontTakeDamage = false;
+            }
         }
     }
 }

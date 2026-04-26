@@ -20,7 +20,7 @@ using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Hell;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Patreon.Volknet;

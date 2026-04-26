@@ -4270,3 +4270,8 @@ TapedAcorn: {
 	DisplayName: Taped Acorn
 	Tooltip: "'Perry E.'"
 }
+
+MonolithofTheCosmos: {
+	DisplayName: Monolith of The Cosmos
+	Tooltip: "'Harness the power of the cosmos'"
+}

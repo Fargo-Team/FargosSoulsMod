@@ -4392,16 +4392,21 @@ MysteriousMonolith: {
 }
 
 HandsomeLumberJack: {
-	// DisplayName: Handsome Lumber Jack
-	// Tooltip: ""
+	// DisplayName: Handsome LumberJack
+	// Tooltip: "'Joe O. V.'"
 }
 
 SquirrelBlueprint: {
 	// DisplayName: Squirrel Blueprint
-	// Tooltip: ""
+	// Tooltip: "'Donald Mor.'"
 }
 
 TapedAcorn: {
 	// DisplayName: Taped Acorn
-	// Tooltip: ""
+	// Tooltip: "'Perry E.'"
+}
+
+MonolithofTheCosmos: {
+	// DisplayName: Monolith of The Cosmos
+	// Tooltip: "'Harness the power of the cosmos'"
 }

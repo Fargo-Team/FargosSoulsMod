@@ -16,4 +16,5 @@ PlanksChestTile: {
 }
 
 MysteriousMonolithTile.MapEntry: Mysterious Monolith
-MonolithofTheCosmosTile.MapEntry: Monolithof The Cosmos
+MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
+EternalMonolithTile.MapEntry: Eternal Monolith

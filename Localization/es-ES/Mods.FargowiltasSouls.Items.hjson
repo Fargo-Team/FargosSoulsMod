@@ -4284,7 +4284,7 @@ HandsomeLumberJack: {
 }
 
 SquirrelBlueprint: {
-	// DisplayName: Squirrel Blueprint
+	// DisplayName: Trojan Squirrel Blueprint
 	// Tooltip: "'Donald Mor.'"
 }
 
@@ -4296,4 +4296,9 @@ TapedAcorn: {
 MonolithofTheCosmos: {
 	// DisplayName: Monolith of The Cosmos
 	// Tooltip: "'Harness the power of the cosmos'"
+}
+
+EternalMonolith: {
+	// DisplayName: Eternal Monolith
+	// Tooltip: ""
 }

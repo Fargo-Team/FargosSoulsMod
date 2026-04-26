@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -34,10 +35,29 @@ namespace FargowiltasSouls.Content.Sky
 
             bool useSpecialColor = false;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
-                && (Main.npc[EModeGlobalNPC.mutantBoss].ai[0] < 0 || Main.npc[EModeGlobalNPC.mutantBoss].ai[0] >= 10))
+            EternalMonolithPlayer p = Main.LocalPlayer.GetModPlayer<EternalMonolithPlayer>();
+            bool enable = (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+                && (Main.npc[EModeGlobalNPC.mutantBoss].ai[0] < 0
+                || Main.npc[EModeGlobalNPC.mutantBoss].ai[0] >= 10))
+                || p.eternalMonolith > 0;
+            if (enable)
             {
                 intensity += increment;
+                if (p.eternalMonolith > 0)
+                {
+                    lifeIntensity = 1f;
+                    extraElementsIntensity += increment;
+                    if (extraElementsIntensity > 1)
+                        extraElementsIntensity = 1;
+
+                    if (intensity > 1f)
+                        intensity = 1f;
+
+                    shaderIntensity += increment;
+                    if (shaderIntensity > 1f)
+                        shaderIntensity = 1f;
+                    return;
+                }
                 lifeIntensity = Main.npc[EModeGlobalNPC.mutantBoss].ai[0] < 0 ? 1f : 1f - (float)Main.npc[EModeGlobalNPC.mutantBoss].life / Main.npc[EModeGlobalNPC.mutantBoss].lifeMax;
 
                 void ChangeColorIfDefault(Color color) //waits for bg to return to default first

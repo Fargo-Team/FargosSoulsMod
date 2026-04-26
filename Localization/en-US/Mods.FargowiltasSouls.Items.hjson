@@ -4275,3 +4275,8 @@ MonolithofTheCosmos: {
 	DisplayName: Monolith of The Cosmos
 	Tooltip: "'Harness the power of the cosmos'"
 }
+
+EternalMonolith: {
+	DisplayName: Eternal Monolith
+	Tooltip: "'Sustain the power of Eternity'"
+}

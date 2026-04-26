@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
         {
             Tile tile = Main.tile[i, j];
             MysteriousMonolithPlayer p = Main.LocalPlayer.GetModPlayer<MysteriousMonolithPlayer>();
-            if (tile.TileFrameY >= 72)
+            if (tile.TileFrameY >= AnimationFrameHeight)
             {
                 if (closer)
                 {
@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             int topX = i - ((tile.TileFrameX % 36) / 18);
             int topY = j - ((tile.TileFrameY % AnimationFrameHeight) / 18);
 
-            short frameAdjustment = (short)(tile.TileFrameY >= AnimationFrameHeight ? -72 : 72);
+            short frameAdjustment = (short)(tile.TileFrameY >= AnimationFrameHeight ? -AnimationFrameHeight : AnimationFrameHeight);
 
             for (int x = topX; x < topX + 2; x++)
             {
@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
         public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)
         {
             Tile tile = Main.tile[i, j];
-            if (tile.TileFrameY < 72)
+            if (tile.TileFrameY < AnimationFrameHeight)
                 frameYOffset = 0;
             else
                 frameYOffset = Main.tileFrame[type] * AnimationFrameHeight;
@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             int topX = i - ((tile.TileFrameX % 36) / 18);
             int topY = j - ((tile.TileFrameY % AnimationFrameHeight) / 18);
 
-            short frameAdjustment = (short)(tile.TileFrameY >= AnimationFrameHeight ? -72 : 72);
+            short frameAdjustment = (short)(tile.TileFrameY >= AnimationFrameHeight ? -AnimationFrameHeight : AnimationFrameHeight);
 
             for (int x = topX; x < topX + 2; x++)
             {

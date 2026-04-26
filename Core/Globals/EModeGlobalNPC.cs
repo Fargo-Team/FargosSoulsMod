@@ -278,9 +278,9 @@ namespace FargowiltasSouls.Core.Globals
             //layers
             int x = spawnInfo.SpawnTileX;
             int y = spawnInfo.SpawnTileY;
-            bool cavern = y >= Main.maxTilesY * 0.4f && y <= Main.maxTilesY * 0.8f;
-            bool underground = y > Main.worldSurface && y <= Main.maxTilesY * 0.4f;
-            bool surface = y < Main.worldSurface && !spawnInfo.Sky;
+            bool cavern = spawnInfo.Player.ZoneRockLayerHeight;
+            bool underground = spawnInfo.Player.ZoneDirtLayerHeight;
+            bool surface =  !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
             bool wideUnderground = cavern || underground;
             bool underworld = spawnInfo.Player.ZoneUnderworldHeight;
             bool sky = spawnInfo.Sky;

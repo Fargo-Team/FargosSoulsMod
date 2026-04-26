@@ -657,6 +657,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 DD2Event.CheckProgress(npc.type);
             }
 
+            for (int i = 0; i < 8; i++)
+            {
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, new Item(ItemID.Heart));
+            }
+
             base.OnKill(npc);
         }
     }

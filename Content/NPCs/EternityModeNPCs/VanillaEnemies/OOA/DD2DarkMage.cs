@@ -25,14 +25,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             NPCID.DD2DarkMageT3
         );
 
-        public override void SetDefaults(NPC entity)
+        public override void SetDefaults(NPC npc)
         {
-            base.SetDefaults(entity);
-            int tier = entity.type == NPCID.DD2DarkMageT1 ? 1 : 3;
+            base.SetDefaults(npc);
+            int tier = npc.type == NPCID.DD2DarkMageT1 ? 1 : 3;
             float mult = tier == 1 ? 1.8f : 1f;
-            entity.lifeMax = (int)(entity.lifeMax * mult);
+            npc.lifeMax = (int)(npc.lifeMax * mult);
             if (tier == 3)
-                entity.damage = (int)(entity.damage * 0.7f);
+                npc.damage = (int)(npc.damage * 0.7f);
         }
 
         public int AnimState = -1;
@@ -371,6 +371,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 DD2Event.CheckProgress(npc.type);
             }
 
+            for (int i = 0; i < 8; i++)
+            {
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, new Item(ItemID.Heart));
+            }
             base.OnKill(npc);
         }
     }

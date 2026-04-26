@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.SetDefaults(entity);
             int tier = entity.type == NPCID.DD2DarkMageT1 ? 1 : 3;
-            float mult = tier == 1 ? 2 : 1.2f;
+            float mult = tier == 1 ? 1.8f : 1f;
             entity.lifeMax = (int)(entity.lifeMax * mult);
             if (tier == 3)
                 entity.damage = (int)(entity.damage * 0.7f);

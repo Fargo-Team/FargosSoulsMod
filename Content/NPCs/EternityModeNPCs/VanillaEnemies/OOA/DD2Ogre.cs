@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.SetDefaults(entity);
             int tier = entity.type == NPCID.DD2OgreT2 ? 2 : 3;
-            float mult = tier == 2 ? 2 : 1.2f;
+            float mult = tier == 2 ? 1.5f : 1f;
             entity.lifeMax = (int)(entity.lifeMax * mult);
             entity.damage = (int)(entity.damage * 0.7f);
             //entity.scale *= 2;

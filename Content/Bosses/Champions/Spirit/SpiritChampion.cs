@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPC.height = 150;
             NPC.damage = 125;
             NPC.defense = 40;
-            NPC.lifeMax = 600000;
+            NPC.lifeMax = 300000;
             NPC.HitSound = SoundID.NPCHit54;
             NPC.DeathSound = SoundID.NPCDeath52;
             NPC.noGravity = true;
@@ -522,64 +522,22 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                     break;
 
                 case 1: //cross bone/sandnado
-                    if (NPC.localAI[2] == 0)
-                        NPC.localAI[2] = 1;
-
-                    targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                    if (NPC.Distance(targetPos) > 25)
-                        Movement(targetPos, 0.8f, 24f);
-
-                    if (++NPC.ai[2] > 45)
-                    {
-                        NPC.ai[2] = 0;
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            if (NPC.ai[1] < 180) //cross bones
-                            {
-                                SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
-                                int crosses = WorldSavingSystem.MasochistModeReal ? 12 : 3;
-                                for (int i = 0; i < crosses; i++)
-                                {
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
-                                        Main.rand.NextFloat(-8f, 8f), Main.rand.NextFloat(-8f, 8f), ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                                }
-                            }
-                            else //sandnado
-                            {
-                                doPredictiveSandnado = !doPredictiveSandnado;
-
-                                Vector2 target = player.Center;
-                                if (doPredictiveSandnado && NPC.life < NPC.lifeMax * 0.66)
-                                    target += player.velocity * 30f; //alternate between predictive and direct aim
-                                target.Y -= 100;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), target, Vector2.Zero, ProjectileID.SandnadoHostileMark, 0, 0f, Main.myPlayer);
-
-                                int length = (int)NPC.Distance(target) / 10;
-                                Vector2 offset = NPC.SafeDirectionTo(target) * 10f;
-                                for (int i = 0; i < length; i++) //dust warning line for sandnado
-                                {
-                                    int d = Dust.NewDust(NPC.Center + offset * i, 0, 0, DustID.Sandnado, 0f, 0f, 0, new Color());
-                                    Main.dust[d].noLight = true;
-                                    Main.dust[d].scale = 1.25f;
-                                }
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 400)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
+                    NPC.TargetClosest();
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
                     break;
 
                 case 2:
-                    goto case 0;
+                    NPC.TargetClosest();
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
+                    goto case 3;
 
                 case 3: //grab
                     targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
@@ -598,21 +556,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                         }
                     }
 
-                    if (NPC.life < NPC.lifeMax * 0.66)
+                    if (++NPC.ai[3] > 55) //homing spectre bolts
                     {
-                        if (++NPC.ai[3] > 55) //homing spectre bolts
+                        NPC.ai[3] = 0;
+                        if (FargoSoulsUtil.HostCheck)
                         {
-                            NPC.ai[3] = 0;
-                            if (FargoSoulsUtil.HostCheck)
+                            const int max = 5;
+                            for (int i = 0; i < max; i++)
                             {
-                                const int max = 5;
-                                for (int i = 0; i < max; i++)
-                                {
-                                    Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
-                                    float ai1 = 60 + Main.rand.Next(30);
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<SpiritSpirit>(),
-                                        FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1);
-                                }
+                                Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
+                                float ai1 = 60 + Main.rand.Next(30);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<SpiritSpirit>(),
+                                    FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1);
                             }
                         }
                     }
@@ -652,15 +607,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, velocity, ModContent.ProjectileType<SpiritSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, ai1);
                             }
 
-                            if (NPC.life < NPC.lifeMax * 0.66)
+                            const int max = 12; //hand ring
+                            for (int i = 0; i < max; i++)
                             {
-                                const int max = 12; //hand ring
-                                for (int i = 0; i < max; i++)
-                                {
-                                    Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI * 2 / max * i);
-                                    float ai0 = 1.04f;
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
-                                }
+                                Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI * 2 / max * i);
+                                float ai0 = 1.04f;
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
                             }
                         }
                     }
@@ -815,7 +767,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
                             }
                         }
 
-                        if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck && NPC.life < NPC.lifeMax * 0.66)
+                        if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck)
                         {
                             SoundEngine.PlaySound(SoundID.Item2, NPC.Center);
                             int crossbones = WorldSavingSystem.MasochistModeReal ? 3 : 2;

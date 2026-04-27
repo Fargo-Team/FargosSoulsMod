@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             NPC.height = 100;
             NPC.damage = 120;
             NPC.defense = 80;
-            NPC.lifeMax = 420000;
+            NPC.lifeMax = 210000;
             NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath14;
             NPC.noGravity = true;
@@ -183,7 +183,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                                 if (FargoSoulsUtil.HostCheck)
                                 {
-                                    int max = NPC.life < NPC.lifeMax / 2 && WorldSavingSystem.EternityMode ? 10 : 8;
+                                    int max = WorldSavingSystem.EternityMode ? 10 : 8;
                                     float offset = NPC.localAI[0] > 0 && player.velocity != Vector2.Zero //aim to intercept
                                         ? Main.rand.NextFloat((float)Math.PI * 2) : player.velocity.ToRotation();
 
@@ -372,7 +372,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                                     if (FargoSoulsUtil.HostCheck)
                                     {
                                         int max = 3;
-                                        float offset = NPC.localAI[0] > 0 && player.velocity != Vector2.Zero //aim to intercept
+                                        float offset = player.velocity == Vector2.Zero //aim to intercept
                                             ? Main.rand.NextFloat((float)Math.PI * 2) : player.velocity.ToRotation();
 
                                         for (int i = 0; i < max; i++)
@@ -454,7 +454,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                     if (--NPC.localAI[0] < 0)
                     {
                         NPC.localAI[0] = 2;
-                        if (FargoSoulsUtil.HostCheck && NPC.localAI[3] == 1)
+                        if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, 1.5f * Vector2.Normalize(NPC.velocity).RotatedBy(Math.PI / 2),
                                 ModContent.ProjectileType<WillFireball2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
@@ -544,9 +544,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                         if (--NPC.localAI[0] < 0)
                         {
-                            NPC.localAI[0] = NPC.localAI[2] == 1 ? 30 : 40;
+                            NPC.localAI[0] = 40;
 
-                            if (NPC.ai[1] < 110 || NPC.localAI[3] == 1)
+                            if (NPC.ai[1] < 110)
                             {
                                 SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
 
@@ -671,9 +671,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                         if (--NPC.localAI[1] < 0)
                         {
-                            NPC.localAI[1] = NPC.localAI[3] == 1 ? 35 : 180;
+                            NPC.localAI[1] = 35;
 
-                            if (NPC.localAI[2] == 1 && FargoSoulsUtil.HostCheck)
+                            if (FargoSoulsUtil.HostCheck)
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(player.Center.X, Math.Max(600f, player.Center.Y - 2000f)), Vector2.UnitY, ModContent.ProjectileType<WillDeathraySmall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3), 0f, Main.myPlayer, player.Center.X, NPC.whoAmI);
                             }

@@ -27,6 +27,7 @@ using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
+    [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
@@ -1051,6 +1052,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
                 armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
             }
+        }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            if (ArmAnimation == (int)ArmAnimationID.Burrow)
+                index = -1;
+            base.BossHeadSlot(ref index);
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

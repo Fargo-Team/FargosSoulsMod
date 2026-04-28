@@ -5,6 +5,7 @@ using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
@@ -1207,10 +1208,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
-        {
+        {   
+
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
         }
 
         #endregion

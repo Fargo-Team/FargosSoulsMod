@@ -1,4 +1,4 @@
-﻿NoUpgrade: No upgrade
+NoUpgrade: No upgrade
 Active: Active
 Inactive: Inactive
 
@@ -4278,5 +4278,10 @@ EternalMonolith: {
 
 PlanksPanelWallItem: {
 	DisplayName: Living Wood Planks Panel Wall
+	Tooltip: ""
+}
+
+TyrantlionRelic: {
+	DisplayName: Tyrantlion Relic
 	Tooltip: ""
 }

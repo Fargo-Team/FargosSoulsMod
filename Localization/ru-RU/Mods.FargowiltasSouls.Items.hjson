@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4307,4 +4307,9 @@ EternalMonolith: {
 PlanksPanelWallItem: {
 	DisplayName: Стены из панели из досок из живой древесины
 	Tooltip: ""
+}
+
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
 }

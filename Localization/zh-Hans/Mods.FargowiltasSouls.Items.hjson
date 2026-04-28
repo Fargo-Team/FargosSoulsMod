@@ -4415,3 +4415,8 @@ PlanksPanelWallItem: {
 	// DisplayName: Living Wood Planks Panel Wall
 	// Tooltip: ""
 }
+
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
+}

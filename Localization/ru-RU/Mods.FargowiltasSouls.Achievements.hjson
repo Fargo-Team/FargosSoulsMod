@@ -1,4 +1,4 @@
-﻿AeolusBootsAchievement: {
+AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
 	Description: Заполучите ботинки Эола — апогей всей обуви.
 }
@@ -91,4 +91,9 @@ EternityCompletionAchievement: {
 TrojanSquirrelAchievement: {
 	FriendlyName: Умнее, чем кажется
 	Description: Победите Троянскую белку — внушительную конструкцию, сделанную из дерева, собранного со всего света.
+}
+
+ReviveAchievement: {
+	// FriendlyName: Down But Not Out
+	// Description: Win a boss fight after having your life saved by a revive.
 }

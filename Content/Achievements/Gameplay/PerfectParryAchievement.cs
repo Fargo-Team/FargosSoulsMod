@@ -1,4 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Achievements.Obtainment;
+using System.Collections.Generic;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
@@ -20,5 +22,9 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
         }
 
         public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");
+        public override IEnumerable<Position> GetModdedConstraints()
+        {
+            yield return new After(ModContent.GetInstance<EnchantmentAchievement>());
+        }
     }
 }

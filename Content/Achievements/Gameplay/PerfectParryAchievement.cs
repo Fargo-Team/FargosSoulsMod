@@ -2,13 +2,13 @@
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Gameplay
 {
     public class PerfectParryAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "GameplayAchievements");
 
-        public override int Index => 17;
+        public override int Index => 1;
 
         public CustomFlagCondition Condition { get; private set; }
 

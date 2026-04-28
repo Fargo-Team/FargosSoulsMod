@@ -2,13 +2,13 @@
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class SparklingLoveAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
 
-        public override int Index => 12;
+        public override int Index => 5;
 
         public override void SetStaticDefaults()
         {

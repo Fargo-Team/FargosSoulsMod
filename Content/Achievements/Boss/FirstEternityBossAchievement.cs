@@ -2,11 +2,11 @@
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class FirstEternityBossAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
         public override int Index => 1;
 

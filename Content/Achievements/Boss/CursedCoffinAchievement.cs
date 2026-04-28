@@ -2,11 +2,11 @@
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class CursedCoffinAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
         public override int Index => 4;
 

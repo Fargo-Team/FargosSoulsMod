@@ -5,20 +5,20 @@ using Terraria;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Boss
 {
-    public class EternityCompletionAchievement : ModAchievement
+    public class MasochistCompletionAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
-        public override int Index => 7;
+        public override int Index => 12;
 
         public CustomFlagCondition Condition { get; private set; }
 
         public override void SetStaticDefaults()
         {
             Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
-            Condition = AddCondition("EternityCompletionCondition");
+            Condition = AddCondition("MasochistCompletionCondition");
 
             AchievementsHelper.OnNPCKilled += NPCKilledListener;
         }
@@ -33,8 +33,9 @@ namespace FargowiltasSouls.Content.Achievements
             if (player.whoAmI != Main.myPlayer)
                 return;
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!WorldSavingSystem.MasochistModeReal)
                 return;
+
 
             if (npcId == ModContent.NPCType<MutantBoss>())
             {

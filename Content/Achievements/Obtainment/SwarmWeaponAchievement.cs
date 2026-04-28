@@ -1,15 +1,16 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class SwarmWeaponAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
 
-        public override int Index => 15;
+        public override int Index => 4;
 
         public override void SetStaticDefaults()
         {

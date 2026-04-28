@@ -2,13 +2,13 @@
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class LifelightAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
-        public override int Index => 5;
+        public override int Index => 7;
 
         public override void SetStaticDefaults()
         {

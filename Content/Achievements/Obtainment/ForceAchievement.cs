@@ -2,13 +2,13 @@
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class ForceAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
 
-        public override int Index => 10;
+        public override int Index => 1;
 
         public override void SetStaticDefaults()
         {

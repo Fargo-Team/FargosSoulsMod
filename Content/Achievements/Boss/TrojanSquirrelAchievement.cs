@@ -3,12 +3,12 @@ using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Terraria.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Boss
 {
     public class TrojanSquirrelAchievement : ModAchievement
     {
 
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "BossAchievements");
 
         public override int Index => 2;
 

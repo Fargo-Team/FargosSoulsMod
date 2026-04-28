@@ -2,13 +2,13 @@
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Obtainment
 {
     public class StyxGazerAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "ObtainmentAchievements");
 
-        public override int Index => 14;
+        public override int Index => 7;
 
         public override void SetStaticDefaults()
         {

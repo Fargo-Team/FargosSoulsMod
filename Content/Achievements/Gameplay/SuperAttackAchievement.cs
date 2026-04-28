@@ -3,13 +3,13 @@ using Terraria.Achievements;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements.Gameplay
 {
     public class SuperAttackAchievement : ModAchievement
     {
-        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "SoulsAchievements");
+        public override string TextureName => FargoAssets.GetAssetString("Content/Achievements", "GameplayAchievements");
 
-        public override int Index => 18;
+        public override int Index => 2;
 
         public CustomFlagCondition Condition { get; private set; }
 

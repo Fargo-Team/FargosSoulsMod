@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 2;
+            Main.projFrames[Type] = 3;
         }
         public static int BaseWidth => 100;
         public static int BaseHeight => 330;
@@ -135,8 +135,27 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             if (!Main.dedServ)
             {
-                for (int i = 0; i < 12; i++)
-                    Gore.NewGore(Projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BrickGore{Main.rand.Next(5, 7)}").Type, 1f);
+                void Spawn(string name)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, name).Type, 1f);
+                }
+
+                int midSize = 3;
+                int smallSize = 7;
+                string midSizeName = "SandstoneMidSized";
+                string smallSizename = "Sandstone";
+
+                int amount = 6;
+                for (int i = 0; i < amount; i++)
+                {
+                    Spawn(smallSizename + "Gore" + Main.rand.Next(smallSize));
+                }
+
+                amount = 3;
+                for (int i = 0; i < amount; i++)
+                {
+                    Spawn(midSizeName + "Gore" + Main.rand.Next(midSize));
+                }
             }
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -149,7 +168,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (SpriteVariant == 0)
             {
                 SpriteVariant = 1;
-                Projectile.frame = Main.rand.Next(2);
+                Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
                 //if (Main.rand.NextBool(500))
                 //    Projectile.frame = 3;
             }

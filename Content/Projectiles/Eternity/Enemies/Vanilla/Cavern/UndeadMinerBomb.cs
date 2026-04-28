@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BombSkeletronPrime);
         public static int ExplosionRadius => 120;
-        public static int ExplosionTime = 150;
+        public static int ExplosionTime = 120;
         public bool Exploding => Timer >= ExplosionTime;
         public override void SetStaticDefaults()
         {
@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Vector2 ringorigin = ringrect.Size() / 2f;
             RingColor *= modifier;
             if (!Main.gamePaused)
-                ringScale += 0.04f;
+                ringScale += 0.02f;
             if (ringScale >= 1)
                 ringScale = 1;
 

@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             NPC.height = 180;
             NPC.damage = 130;
             NPC.defense = 80;
-            NPC.lifeMax = 380000;
+            NPC.lifeMax = 320000;
             NPC.HitSound = SoundID.NPCHit41;
             NPC.DeathSound = SoundID.NPCDeath44;
             NPC.noGravity = true;
@@ -159,73 +159,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             switch ((int)NPC.ai[0])
             {
-                case -1:
-                    NPC.localAI[2] = 1;
-
-                    //NPC.dontTakeDamage = true;
-                    NPC.ai[1]++;
-
-                    NPC.velocity *= 0.95f;
-
-                    /*if (NPC.ai[1] < 120)
-                    {
-                        targetPos = player.Center;
-                        targetPos.Y -= 375;
-                        if (NPC.Distance(targetPos) > 50)
-                            Movement(targetPos, 0.6f, 24f, true);
-                    }
-                    else*/
-                    if (NPC.ai[1] == 120) //begin healing
-                    {
-                        SoundEngine.PlaySound(SoundID.NPCDeath10, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            //Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -3);
-
-                            if (!Main.dedServ && Main.LocalPlayer.active)
-                                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                const int max = 8;
-                                float baseRotation = MathHelper.TwoPi / max * Main.rand.NextFloat();
-                                for (int i = 0; i < max; i++)
-                                {
-                                    float rotation = baseRotation + MathHelper.TwoPi / max * (i + Main.rand.NextFloat(-0.5f, 0.5f));
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<EarthChainBlast2>(), 0, 0f, Main.myPlayer, rotation, 3);
-                                }
-                            }
-                        }
-                    }
-                    else if (NPC.ai[1] > 120) //healing
-                    {
-                        NPC.velocity *= 0.9f;
-
-                        int heal = (int)(NPC.lifeMax / 3 / 120 * Main.rand.NextFloat(1f, 1.5f));
-                        NPC.life += heal;
-                        int maxLife = NPC.lifeMax / (WorldSavingSystem.MasochistModeReal ? 1 : 2);
-                        if (NPC.life > maxLife)
-                            NPC.life = maxLife;
-                        CombatText.NewText(NPC.Hitbox, CombatText.HealLife, heal);
-
-                        for (int i = 0; i < 5; i++)
-                        {
-                            int d = Dust.NewDust(NPC.Center, 0, 0, DustID.InfernoFork, 0f, 0f, 0, default, 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 8f;
-                        }
-
-                        if (NPC.ai[1] > 240)
-                        {
-                            NPC.ai[0]++;
-                            NPC.ai[1] = 0;
-                            NPC.ai[2] = 0;
-                            NPC.netUpdate = true;
-                        }
-                    }
-                    break;
-
                 case 0: //float over player
                     if (!player.active || player.dead || Vector2.Distance(NPC.Center, player.Center) > 2500f
                         || !player.ZoneUnderworldHeight) //despawn code
@@ -248,25 +181,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                             Movement(targetPos, 0.4f, 16f, true);
                     }
 
-                    if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax / 3)
-                    {
-                        NPC.ai[0] = -1;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-
-                        for (int i = 0; i < Main.maxNPCs; i++) //find hands, update
-                        {
-                            if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<EarthChampionHand>() && Main.npc[i].ai[2] == NPC.whoAmI)
-                            {
-                                Main.npc[i].ai[0] = -1;
-                                Main.npc[i].ai[1] = 0;
-                                Main.npc[i].localAI[0] = 0;
-                                Main.npc[i].localAI[1] = 0;
-                                Main.npc[i].netUpdate = true;
-                            }
-                        }
-                    }
                     break;
 
                 case 1: //fireballs
@@ -329,25 +243,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         }
                     }
 
-                    if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax / 3)
-                    {
-                        NPC.ai[0] = -1;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-
-                        for (int i = 0; i < Main.maxNPCs; i++) //find hands, update
-                        {
-                            if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<EarthChampionHand>() && Main.npc[i].ai[2] == NPC.whoAmI)
-                            {
-                                Main.npc[i].ai[0] = -1;
-                                Main.npc[i].ai[1] = 0;
-                                Main.npc[i].localAI[0] = 0;
-                                Main.npc[i].localAI[1] = 0;
-                                Main.npc[i].netUpdate = true;
-                            }
-                        }
-                    }
                     break;
 
                 default:

@@ -100,56 +100,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
             switch ((int)NPC.ai[0])
             {
-                case -1: //healing
-                    targetPos = head.Center;
-                    targetPos.Y += head.height;
-                    targetPos.X += head.width * NPC.ai[3] / 2;
-
-                    NPC.localAI[2] = 0;
-
-                    if (NPC.ai[3] > 0)
-                        NPC.rotation = (float)Math.PI / 4 - (float)Math.PI / 2;
-                    else
-                        NPC.rotation = (float)Math.PI / 4;
-
-                    if (NPC.ai[1] == 120)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            const int max = 8;
-                            float baseRotation = MathHelper.TwoPi / max * Main.rand.NextFloat();
-                            for (int i = 0; i < max; i++)
-                            {
-                                float rotation = baseRotation + MathHelper.TwoPi / max * (i + Main.rand.NextFloat(-0.5f, 0.5f));
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<EarthChainBlast2>(), 0, 0f, Main.myPlayer, rotation, 3);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 120) //clench fist as boss heals
-                    {
-                        Movement(targetPos, 0.6f, 32f);
-
-                        NPC.localAI[3] = 1;
-
-                        if (NPC.ai[3] > 0)
-                            NPC.rotation = -(float)Math.PI / 4 - (float)Math.PI / 2;
-                        else
-                            NPC.rotation = -(float)Math.PI / 4 + (float)Math.PI;
-
-                        if (NPC.ai[1] > 240)
-                        {
-                            NPC.ai[0]++;
-                            NPC.ai[1] = 0;
-                            NPC.netUpdate = true;
-                        }
-                    }
-                    else
-                    {
-                        Movement(targetPos, 1.2f, 32f);
-                    }
-                    break;
-
                 case 0: //float near head
                     NPC.noTileCollide = true;
 
@@ -198,16 +148,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         if (NPC.Distance(targetPos) > 25)
                             Movement(targetPos, 2.9f, 32f);
 
-                        if (head.localAI[2] == 1)
-                            NPC.position += player.velocity / 3f;
+                        NPC.position += player.velocity / 3f;
                     }
                     else if (NPC.ai[1] < 120) //prepare to dash, enable hitbox
                     {
                         if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] < 90)
                             NPC.ai[1] = 90;
 
-                        if (head.localAI[2] == 1)
-                            NPC.position += player.velocity / 10f;
+                        NPC.position += player.velocity / 10f;
 
                         NPC.localAI[3] = 1;
                         NPC.velocity *= 0.8f;
@@ -216,7 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     else if (NPC.ai[1] == 120) //dash
                     {
                         NPC.localAI[3] = 1;
-                        NPC.velocity = NPC.SafeDirectionTo(player.Center) * (head.localAI[2] == 1 ? 20 : 16);
+                        NPC.velocity = NPC.SafeDirectionTo(player.Center) * 20;
                     }
                     else //while dashing
                     {
@@ -224,6 +172,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                         NPC.localAI[3] = 1;
                         NPC.rotation = NPC.velocity.ToRotation() - (float)Math.PI / 2;
+                        if (WorldSavingSystem.EternityMode)
+                            NPC.velocity = NPC.velocity.RotateTowards(NPC.SafeDirectionTo(player.Center).ToRotation(), 0.015f);
 
                         for (int i = 0; i < 5; i++) //flame jet behind self
                         {
@@ -233,8 +183,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                             Main.dust[d].velocity *= 4f;
                         }
 
-                        // in emode p2, explosion trail
-                        if (head.localAI[2] == 1 && WorldSavingSystem.EternityMode && NPC.localAI[1] % 5 == 0 && FargoSoulsUtil.HostCheck)
+                        // in emode, explosion trail
+                        if (WorldSavingSystem.EternityMode && NPC.localAI[1] % 5 == 0 && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<EarthChainBlast2>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0, 0);
                         }
@@ -248,6 +198,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                             NPC.localAI[1] = 0;
                             NPC.netUpdate = true;
 
+                            /*
                             if (head.localAI[2] == 1 && WorldSavingSystem.EternityMode) //explosion chain
                             {
                                 //NPC.ai[1] -= 30;
@@ -264,6 +215,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                                     }
                                 }
                             }
+                            */
 
                             NPC.velocity = Vector2.Normalize(NPC.velocity) * 0.1f;
                         }
@@ -299,7 +251,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
 
                         Movement(targetPos, 0.8f, 32f);
                     }
-                    float freq = head.localAI[2] == 1 ? 18 : 24;
+                    float freq = 18;
                     if (WorldSavingSystem.MasochistModeReal)
                         freq -= 5;
                     if (++NPC.localAI[0] > freq)
@@ -308,7 +260,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitX * NPC.ai[3], ModContent.ProjectileType<FlowerPetal>(),
-                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, head.localAI[2] == 1 && WorldSavingSystem.EternityMode ? 0 : 1);
+                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, WorldSavingSystem.EternityMode ? 0 : 1);
                         }
                     }
 
@@ -336,7 +288,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         targetPos = head.Center;
                         targetPos.Y -= head.height;
                         targetPos.X += 50 * -NPC.ai[3];
-                        Movement(targetPos, 2.0f, 32f);
+                        targetPos.X += player.velocity.X * 42;
+                        Movement(targetPos, 2.8f, 32f);
 
                         NPC.rotation = 0;
                     }
@@ -378,17 +331,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                                 if (!Main.dedServ && Main.LocalPlayer.active)
                                     ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
-                                if (FargoSoulsUtil.HostCheck) //spawn geysers and bombs
+                                if (FargoSoulsUtil.HostCheck) // fireballs
                                 {
                                     Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, 0, 0f, Main.myPlayer);
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<FuseBomb>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                                    int geysers = WorldSavingSystem.MasochistModeReal ? 7 : 4;
-
-                                    if (head.localAI[2] == 1 && WorldSavingSystem.EternityMode)
+                                    if (WorldSavingSystem.EternityMode)
                                     {
-                                        geysers = -1;
-
                                         int max = WorldSavingSystem.MasochistModeReal ? 6 : 4;
                                         for (int i = 0; i < max; i++)
                                         {
@@ -405,14 +354,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                                         }
                                     }
 
-                                    Vector2 spawnPos = NPC.Center;
-                                    for (int i = 0; i <= geysers; i++)
-                                    {
-                                        int tilePosX = (int)spawnPos.X / 16 + 420 * i / 16 * (int)-NPC.ai[3];
-                                        int tilePosY = (int)spawnPos.Y / 16;// + 1;
-
-                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), tilePosX * 16 + 8, tilePosY * 16 + 8, 0f, 0f, ModContent.ProjectileType<EarthGeyser>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
-                                    }
                                 }
                             }
 
@@ -504,8 +445,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     goto case 0;
 
                 case 10: //crystal bomb drop
-                    if (head.localAI[2] == 1)
-                        NPC.position += player.velocity / 2;
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.localAI[0] = 0;
+                    NPC.netUpdate = true;
+                    break;
+                    /*
+                    NPC.position += player.velocity / 2;
 
                     if (NPC.ai[3] > 0)
                     {
@@ -552,6 +498,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                         NPC.localAI[0] = 0;
                         NPC.netUpdate = true;
                     }
+                    */
                     break;
 
                 default:

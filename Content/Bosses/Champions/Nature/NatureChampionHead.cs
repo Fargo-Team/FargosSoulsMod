@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.height = 80;
             NPC.damage = 110;
             NPC.defense = 100;
-            NPC.lifeMax = 440000;
+            NPC.lifeMax = 200000;
             NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
@@ -69,17 +69,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            if (NPC.ai[0] == 0) //no contact damage when idle
-                return false;
-
-            if (NPC.ai[0] == -3) //crimson head does no contact damage
-                return false;
-
-            if (NPC.ai[0] == 4 && NPC.ai[2] < 90) // no contact while winding up deathrays
-                return false;
-
-            CooldownSlot = ImmunityCooldownID.Bosses;
-            return true;
+            return false; 
         }
 
         public override void AI()
@@ -417,7 +407,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            modifiers.FinalDamage /= 3;
+            modifiers.FinalDamage /= 5;
         }
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)

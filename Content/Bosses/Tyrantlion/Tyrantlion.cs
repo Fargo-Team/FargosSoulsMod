@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
         public static int PillarCooldownMax => 3;
-        public static Color DustColor => Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f);
+        public static Color DustColor => Color.Lerp(Color.Gold, Color.IndianRed, 0f);
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -377,8 +377,16 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
                         vel *= Main.rand.NextFloat(2f, 6f) * NPC.scale;
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                        Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                        p.Spawn();
+
+                        //Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                        //p.Spawn();
+
+                        new SandParticle(pos, vel, DustColor, 30, 1f, 1f).Spawn();
+                        
+                        if (Main.rand.NextBool())
+                        {
+                            new CloudParticle(pos, vel * 1.25f, DustColor, 30, Vector2.One, 0.85f).Spawn();
+                        }
                     }
                 }
 
@@ -517,8 +525,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 StartArmAnimation(ArmAnimationID.Scream);
 
                 // i hope it adjustable enough.
-                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
-                //p.Spawn();
+                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
+                p.Spawn();
             }
 
             if (Timer == windup)

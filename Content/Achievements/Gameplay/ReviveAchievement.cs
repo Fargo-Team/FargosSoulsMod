@@ -40,7 +40,6 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
 
         public override void PostUpdateMiscEffects()
         {
-            Main.NewText(hasRevived);
             if (!Main.CurrentFrameFlags.AnyActiveBossNPC)
                 hasRevived = false;
         }

@@ -1,4 +1,4 @@
-NoUpgrade: No upgrade
+﻿NoUpgrade: No upgrade
 Active: Active
 Inactive: Inactive
 
@@ -3298,11 +3298,6 @@ Lightslinger: {
 		After hitting 40 shots, press <right> to fire a lightbomb
 		25% chance to not consume ammo
 		'''
-}
-
-WiresPainting: {
-	DisplayName: Wires Painting
-	Tooltip: Look inside
 }
 
 PrismaRegalia: {

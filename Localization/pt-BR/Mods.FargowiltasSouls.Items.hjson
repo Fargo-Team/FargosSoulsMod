@@ -3386,11 +3386,6 @@ Lightslinger: {
 		''' */
 }
 
-WiresPainting: {
-	// DisplayName: Wires Painting
-	// Tooltip: Look inside
-}
-
 PrismaRegalia: {
 	// DisplayName: Prisma Regalia
 	/* Tooltip:

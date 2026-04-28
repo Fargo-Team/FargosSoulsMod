@@ -1,4 +1,4 @@
-FMMBanner.MapEntry: Знамя
+﻿FMMBanner.MapEntry: Знамя
 MutantStatue.MapEntry: Статуя Мутанта
 MutantStatueGift.MapEntry: Статуя Мутанта
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
@@ -8,13 +8,13 @@ CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирп�
 CursedUrn.MapEntry: Скверная урна
 CursedUrnTile.MapEntry: Скверная урна
 BigBounshroomTile.MapEntry: Большой прыгогриб
-// PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+PlanksDresserTile.MapEntry: Комод из досок из живой древесины
 
 PlanksChestTile: {
-	// MapEntry0: Living Wood Planks Chest
-	// MapEntry1: Living Wood Planks Chest
+	MapEntry0: Сундук из досок из живой древесины
+	MapEntry1: Сундук из досок из живой древесины
 }
 
-// MysteriousMonolithTile.MapEntry: Mysterious Monolith
-// MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
-// EternalMonolithTile.MapEntry: Eternal Monolith
+MysteriousMonolithTile.MapEntry: Загадочный монолит
+MonolithofTheCosmosTile.MapEntry: Монолит Космоса
+EternalMonolithTile.MapEntry: Вечный монолит

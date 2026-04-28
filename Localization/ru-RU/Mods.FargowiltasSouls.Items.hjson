@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -143,7 +143,7 @@ CobaltEnchant: {
 	Tooltip:
 		'''
 		Даёт взрывной прыжок со значительно увеличенной высотой и скоростью прыжка
-		Взрыв накладывает на врагов «В масле»
+		Взрыв накладывает на врагов «Масло»
 		Усиливает ваши другие прыжки и даёт им взрыв
 		Удерживайте ВНИЗ, чтобы падать быстрее
 		«Не могу поверить, что это не палладий!»
@@ -1555,8 +1555,8 @@ ReinforcedPlating: {
 	Tooltip:
 		'''
 		Даёт иммунитет к «Пробитию» и невосприимчивость к отбрасыванию
-		Снижает получаемый урон на 4%
-		Дополнительно увеличивает защиту и сопротивление урону, пока вы под действием ослабления
+		Снижает получаемый урон на 4%, увеличивается до 8%, пока вы под действием ослабления
+		Увеличивает защиту на 8 единиц, пока вы под действием ослабления
 		«Не такая тяжёлая, как кажется»
 		'''
 }
@@ -2583,8 +2583,8 @@ MutantStatueGift: {
 }
 
 ScremPainting: {
-	DisplayName: Картина «Крек»
-	Tooltip: Авт. Merry N. Tuse
+	DisplayName: «Крек»
+	Tooltip: «Merry N. Tuse»
 }
 
 TophatSquirrelBanner: {
@@ -2593,8 +2593,8 @@ TophatSquirrelBanner: {
 }
 
 TwentyTwoPainting: {
-	DisplayName: Картина "22"
-	Tooltip: Авт. Ком Е. Дия
+	DisplayName: «22»
+	Tooltip: «Ком Е. Дия»
 }
 
 AbominationnVoodooDoll: {
@@ -3328,11 +3328,6 @@ Lightslinger: {
 		'''
 }
 
-WiresPainting: {
-	DisplayName: Картина «Wires»
-	Tooltip: Посмотрел внутрь
-}
-
 PrismaRegalia: {
 	DisplayName: Призма Регалия
 	Tooltip:
@@ -3650,7 +3645,7 @@ UmbraRegalia: {
 }
 
 CoffinPainting: {
-	DisplayName: Картина саркофага
+	DisplayName: Табличка с саркофагом
 	Tooltip: ""
 }
 
@@ -3780,7 +3775,7 @@ Devilstone: {
 }
 
 MainframePainting: {
-	DisplayName: Мэйнфрейм
+	DisplayName: «Мэйнфрейм»
 	Tooltip: «Gonk»
 }
 
@@ -4087,7 +4082,7 @@ Soulpiercer: {
 }
 
 Squirrelisa: {
-	DisplayName: Мохна-Лиза
+	DisplayName: «Мохна-Лиза»
 	Tooltip: «Chara Z. Dra»
 }
 
@@ -4256,60 +4251,60 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	// DisplayName: Living Wood Planks Panel
-	// Tooltip: ""
+	DisplayName: Панель из досок из живой древесины
+	Tooltip: ""
 }
 
 AdeptGlasses: {
-	// DisplayName: Adept Glasses
-	// Tooltip: 7% increased summon damage
+	DisplayName: Очки знатока
+	Tooltip: Увеличивают призывательный урон на 7%
 }
 
 AdeptLeggings: {
-	// DisplayName: Adept Leggings
-	// Tooltip: 7% increased summon damage
+	DisplayName: Поножи знатока
+	Tooltip: Увеличивают призывательный урон на 7%
 }
 
 AdeptRobe: {
-	// DisplayName: Adept Robe
-	/* Tooltip:
+	DisplayName: Мантия знатока
+	Tooltip:
 		'''
-		Increases your max number of sentries by 1
-		5% increased summon damage
-		''' */
+		Увеличивает максимальное количество стражников на 1
+		Увеличивает призывательный урон на 5%
+		'''
 }
 
 MysteriousMonolith: {
-	// DisplayName: Mysterious Monolith
-	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
+	DisplayName: Загадочный монолит
+	Tooltip: «Содержит небольшое количество силы фанатичного культиста»
 }
 
 HandsomeLumberJack: {
-	// DisplayName: Handsome LumberJack
-	// Tooltip: "'Joe O. V.'"
+	DisplayName: «Красавчик ДревоБилл»
+	Tooltip: «Joe O. V.»
 }
 
 SquirrelBlueprint: {
-	// DisplayName: Trojan Squirrel Blueprint
-	// Tooltip: "'Donald Mor.'"
+	DisplayName: Чертёж Троянской белки
+	Tooltip: «Donald Mor.»
 }
 
 TapedAcorn: {
-	// DisplayName: Taped Acorn
-	// Tooltip: "'Perry E.'"
+	DisplayName: «Приклеенный на скотч жёлудь»
+	Tooltip: «Perry E.»
 }
 
 MonolithofTheCosmos: {
-	// DisplayName: Monolith of The Cosmos
-	// Tooltip: "'Harness the power of the cosmos'"
+	DisplayName: Монолит Космоса
+	Tooltip: «Использует силу космоса»
 }
 
 EternalMonolith: {
-	// DisplayName: Eternal Monolith
-	// Tooltip: "'Sustain the power of Eternity'"
+	DisplayName: Вечный монолит
+	Tooltip: «Поддерживает силы вечности»
 }
 
 PlanksPanelWallItem: {
-	// DisplayName: Living Wood Planks Panel Wall
-	// Tooltip: ""
+	DisplayName: Стены из панели из досок из живой древесины
+	Tooltip: ""
 }

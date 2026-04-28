@@ -3436,11 +3436,6 @@ Lightslinger: {
 		'''
 }
 
-WiresPainting: {
-	DisplayName: Wires猫绘画
-	Tooltip: “向内看……”
-}
-
 PrismaRegalia: {
 	DisplayName: 晶霞华枪
 	Tooltip:

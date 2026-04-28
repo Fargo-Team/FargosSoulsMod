@@ -1,4 +1,4 @@
-AeolusBootsAchievement: {
+﻿AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
 	Description: Заполучите ботинки Эола — апогей всей обуви.
 }
@@ -94,6 +94,6 @@ TrojanSquirrelAchievement: {
 }
 
 ReviveAchievement: {
-	// FriendlyName: Down But Not Out
-	// Description: Win a boss fight after having your life saved by a revive.
+	FriendlyName: Неважно, сколько раз вы падали
+	Description: Одолейте босса после воскрешения от зачарования ископаемого или похожего аксессуара.
 }

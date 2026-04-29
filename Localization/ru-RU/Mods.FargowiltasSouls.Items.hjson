@@ -4313,3 +4313,8 @@ TyrantlionRelic: {
 	// DisplayName: Tyrantlion Relic
 	// Tooltip: ""
 }
+
+TyrantlionMask: {
+	// DisplayName: Tyrantlion Mask
+	// Tooltip: ""
+}

@@ -6,6 +6,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
@@ -15,6 +16,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -1216,7 +1218,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             }
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
-        {   
+        {
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));

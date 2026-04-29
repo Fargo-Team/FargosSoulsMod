@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
     public class TimberMask : ModItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Vanity/Masks", Name);
-        public override void SetStaticDefaults()
-        {
-            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.width = 18;

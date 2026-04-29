@@ -43,7 +43,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     ShadowChests.Add(new Point16(chest.x, chest.y), false);
                 }
             }
-            ShadowChests.TrimExcess();
             PostShadowMasterWorld = true;
         }
         public override void PostWorldLoad()
@@ -63,7 +62,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         ShadowChests.Add(new Point16(chest.x, chest.y), false);
                     }
                 }
-                ShadowChests.TrimExcess();
                 PreShadowMasterWorld = false;
             }*/
         }
@@ -275,20 +273,26 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     public class ShadowMimic : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Mimic);
-        public bool AppliesToEntity(NPC npc) => npc.ai[3] == 3f;
         public enum LootType
-        {
-            Sunfury = ItemID.Sunfury,
+        {// Ordered by ID
             FlowerofFire = ItemID.FlowerofFire,
-            UnholyTrident = ItemID.UnholyTrident, // Remix/Zenith seeds, prob just ignore
             Flamelash = ItemID.Flamelash,
+            Sunfury = ItemID.Sunfury,
             DarkLance = ItemID.DarkLance,
+            UnholyTrident = ItemID.UnholyTrident, // Remix/Zenith seeds, just ignore
             HellwingBow = ItemID.HellwingBow
         }
         public Dictionary<int, int> LootPool = [];
         public int AttackType = -1;
         public int LootChest = -1;
-        public static int DefaultFrameY => TextureAssets.Npc[NPCID.Mimic].Height() / Main.npcFrameCount[NPCID.Mimic];
+        public const int AttackCooldown = 60 * 5;
+        public int DefaultFrameY => TextureAssets.Npc[NPCID.Mimic].Height() / Main.npcFrameCount[NPCID.Mimic];
+        public Player? Target(NPC npc)
+        {
+            if (npc.target == -1)
+                return null;
+            return Main.player[npc.target];
+        }
         #region Loading
         public override void Load()
         {
@@ -308,13 +312,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 return;
             }
             cursor.Emit(OpCodes.Ldloc_2); // NPC
-            cursor.EmitDelegate((NPC npc) => !(WorldUpdatingSystem.ShadowMimic != -1 && npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(npc) && mimic.LootChest != -1));
+            cursor.EmitDelegate((NPC npc) => !(WorldUpdatingSystem.ShadowMimic != -1 && npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.LootChest != -1));
             cursor.Emit(OpCodes.And);
         }
         private void GetShimmered(On_NPC.orig_GetShimmered orig, NPC self)
         {
             int item = -2;
-            if (self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(self) && mimic.RunEmodeAI && mimic.LootChest == -1)
+            if (self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.RunEmodeAI && mimic.LootChest == -1)
             {
                 item = NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic];
                 NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic] = ItemID.OrnateShadowKey;
@@ -327,7 +331,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public void UpdateNPC(On_NPC.orig_UpdateNPC orig, NPC self, int whoAmI)
         {
-            if (!self.active && self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(self) && mimic.LootChest != -1)
+            if (!self.active && self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.LootChest != -1)
             {
                 Chest chest = Main.chest[(int)mimic.LootChest];
                 if (chest != null)
@@ -346,10 +350,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (WorldSavingSystem.EternityMode && (AppliesToEntity(npc) || npc.position.Y / 16f > Main.UnderworldLayer))
+            // Mimics normally set ai[3] in AI, which is what determines whether it's a surface/underground-cavern/underworld mimic
+            // So underworld position check is necessary as SetDefaults and OnSpawn run before AI
+            if (WorldSavingSystem.EternityMode && (npc.ai[3] == 3f || npc.position.Y / 16f > Main.UnderworldLayer))
             {
                 RunEmodeAI = true;
                 npc.ai[3] = 3f;
+                npc.knockBackResist = 0f;
+                npc.canDisplayBuffs = false;
                 if (source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
                     Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);
@@ -405,21 +413,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
             }
         }
+        #region Hovering Over
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {// Why is hovering checking for any part of the cursor intersecting instead of the tip grr
             if (RunEmodeAI)
             {
-                boundingBox.Y += 20;
-                boundingBox.Height -= 16;
+                boundingBox.Y += (int)((double)npc.height * 5 / 6);
+                boundingBox.Height -= (int)((double)npc.height * 2 / 3);
             }
         }
         public override bool PreHoverInteract(NPC npc, bool mouseIntersects)
         {
-            if (!RunEmodeAI || !mouseIntersects || Main.gameInactive || Main.gameMenu || npc.ai[0] > 0f)
+            if (!RunEmodeAI || !mouseIntersects || Main.gameInactive || Main.gameMenu)
             {
                 return base.PreHoverInteract(npc, mouseIntersects);
             }
-            if (AppliesToEntity(npc) && npc.frameCounter == 0 && npc.frame.Y == DefaultFrameY * 12)
+            if (npc.ai[0] == 0f && npc.frameCounter == 0 && npc.frame.Y == DefaultFrameY * 12)
             {
                 Point16 point = npc.Center.ToTileCoordinates16();
                 Player player = Main.LocalPlayer;
@@ -429,7 +438,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     player.cursorItemIconEnabled = true;
                     if (Main.mouseRight)
                     {
-                        npc.ai[0] = 1f;
+                        npc.ai[0] = 1f; // -1f
+                        // Just in case
+                        if (npc.life > npc.lifeMax)
+                        {
+                            npc.life = npc.lifeMax;
+                        }
+                        // Slightly regen health as punishment if closed mid-fight
+                        npc.life = (int)Math.Clamp((float)npc.life * 1.5f, npc.life, npc.lifeMax);
                         CombatText.NewText(npc.Hitbox, Color.Aqua, "got you");
                         npc.netUpdate = true;
                     }
@@ -437,6 +453,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             }
             return base.PreHoverInteract(npc, mouseIntersects);
         }
+        #endregion Hovering Over
         public override bool SafePreAI(NPC npc)
         {
             if (LootChest != -1)
@@ -444,15 +461,67 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
             }
             npc.TargetClosest(false);
-            if (npc.ai[0] == 0f || (npc.HasPlayerTarget && Main.player[npc.target].DistanceSQ(npc.Center) > 800 * 800))
+            ref float AttackTimer = ref npc.ai[0];
+            if (AttackTimer == 0f || (Target(npc) != null && Target(npc)?.DistanceSQ(npc.Center) > 800 * 800) || Target(npc) == null)
             {
-                npc.ai[0] = 0f;
-                npc.velocity = new Vector2(0, 10);
+                AttackTimer = 0f;
+                npc.velocity = new(0, 10);
                 npc.position.X = (int)(npc.position.X / 16) * 16;
                 npc.dontTakeDamage = true;
                 return false;
             }
+            if (AttackTimer < 0)
+            {
+                return false;
+            }
+            if (Math.Clamp(++AttackTimer, 1, AttackCooldown) >= AttackCooldown)
+            {
+                switch (AttackType)
+                {
+                    case ItemID.FlowerofFire:
+                        {
+
+                        }
+                        break;
+                    case ItemID.Flamelash:
+                        {
+
+                        }
+                        break;
+                    case ItemID.Sunfury:
+                        {
+
+                        }
+                        break;
+                    case ItemID.DarkLance:
+                        {
+
+                        }
+                        break;
+                    case ItemID.UnholyTrident: // Remix/Zenith seeds, just ignore
+                        {
+
+                        }
+                        break;
+                    case ItemID.HellwingBow:
+                        {
+
+                        }
+                        break;
+                    default:
+                        npc.active = false;
+                        return false;
+                }
+            }
             return base.SafePreAI(npc);
+        }
+        public override bool? CanFallThroughPlatforms(NPC npc)
+        {
+            if (RunEmodeAI && npc.ai[0] > 0f && npc.ai[0] < AttackCooldown && Target(npc) != null && npc.Bottom.Y < Target(npc)?.Top.Y)
+            {
+                return true;
+            }
+            return base.CanFallThroughPlatforms(npc);
         }
         #region Aftermath
         public override void OnKill(NPC npc)
@@ -505,11 +574,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #endregion Aftermath
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
-            binaryWriter.Write(AttackType);
+            if (RunEmodeAI)
+            {
+                binaryWriter.Write(AttackType);
+            }
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
-            AttackType = binaryReader.ReadInt32();
+            if (RunEmodeAI)
+            {
+                AttackType = binaryReader.ReadInt32();
+            }
         }
         public override void ResetEffects(NPC npc)
         {

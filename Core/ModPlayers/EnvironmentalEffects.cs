@@ -191,7 +191,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             int maxIcicles = 25;
             int spawningRange = 60;
             int airNeeded = 5;
-            int icicleDamage = 20;
+            int icicleDamage = 12;
 
             //icicle spawning 
             if (Main.rand.NextBool(30) && LumUtils.CountProjectiles([ModContent.ProjectileType<FallingIcicle>()]) < maxIcicles)

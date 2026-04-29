@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -43,6 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public ref float Owner => ref Projectile.ai[2];
 
         public ref float SpriteVariant => ref Projectile.localAI[2];
+        public static Color DustColor => Color.Lerp(Color.Lerp(Color.OrangeRed, Color.Goldenrod, 0.4f), Color.DarkGray, 0.4f);
         public override void AI()
         {
             int ownerid = (int)Owner;
@@ -85,8 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
                     vel *= Main.rand.NextFloat(2f, 6f) * Projectile.scale;
                     vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                    p.Spawn();
+                    Tyrantlion.SmokeParticle(dustPos, vel, DustColor, 30, 1f, 1f);
                 }
             }
 
@@ -99,13 +100,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 Vector2 vel = -Direction * Vector2.UnitX;
                 vel *= Main.rand.NextFloat(1f, 14f);
                 vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
-                Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                p.Spawn();
+                Tyrantlion.SmokeParticle(dustPos, vel, DustColor, 30, 1f, 1f);
 
                 if (Math.Abs(ShatterTimer) >= telegraphTime)
                 {
                     Projectile.netUpdate = true;
-                    SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
+                    
 
                     for (int i = 0; i < 16; i++)
                     {
@@ -123,6 +123,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Projectile.Kill();
                         return;
                     }
+                    else
+                    {
+                        SoundEngine.PlaySound(FargosSoundRegistry.TyrantPillarCrunch, Projectile.Center);
+                    }
 
                     ShatterTimer = 0;
                 }
@@ -131,7 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath43, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.TyrantPillarCrunch, Projectile.Center);
 
             if (!Main.dedServ)
             {
@@ -145,7 +149,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 string midSizeName = "SandstoneMidSized";
                 string smallSizename = "Sandstone";
 
-                int amount = 6;
+                int amount = 16;
                 for (int i = 0; i < amount; i++)
                 {
                     Spawn(smallSizename + "Gore" + Main.rand.Next(smallSize));

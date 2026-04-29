@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public float BurstMul;
         public float BurstMaxScale;
 
-        public BossRoarParticle(Vector2 position, int lifetime, float intensity, Vector2 scroll, float burstMul, float burstMaxScale)
+        public BossRoarParticle(Vector2 position, int lifetime, float opacity, float intensity, Vector2 scroll, float burstMul, float burstMaxScale)
         {
             Position = position;
             Lifetime = lifetime;
@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Scroll = scroll;
             BurstMul = burstMul;
             BurstMaxScale = burstMaxScale;
+            Opacity = opacity;
         }
 
         public override void Update()
@@ -69,7 +70,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         {
             var burst = MiscTexturesRegistry.ChromaticBurst.Value;
             Vector2 origin = burst.Size() / 2;
-            float opacity = MathF.Sin(BurstScale * MathHelper.Pi / BurstMaxScale);
+            float opacity = Opacity * MathF.Sin(BurstScale * MathHelper.Pi / BurstMaxScale);
 
             spriteBatch.Draw(burst, Position - Main.screenPosition, null, Color.White with { A = 0 } * opacity, 0, origin, BurstScale, SpriteEffects.None, 0);
         }

@@ -36,6 +36,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         {
             Velocity *= 0.965f;
             Opacity = 1 - LifetimeRatio;
+            Opacity *= 0.4f;
             Scale *= 1.025f * ScaleGrowRate;
         }
 

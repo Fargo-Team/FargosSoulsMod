@@ -4,6 +4,12 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 {
     public class AbomRelic : BaseRelic
     {
-        protected override int TileType => ModContent.TileType<Tiles.Furniture.Relics.AbomRelic>();
+        protected override int TileType => ModContent.TileType<AbomRelicTile>();
+    }
+
+    [LegacyName("AbomRelic")]
+    public class AbomRelicTile : BaseRelicTile
+    {
+        protected override int ItemType => ModContent.ItemType<AbomRelic>();
     }
 }

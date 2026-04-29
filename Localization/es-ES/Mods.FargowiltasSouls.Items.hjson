@@ -3322,11 +3322,6 @@ Lightslinger: {
 		''' */
 }
 
-WiresPainting: {
-	// DisplayName: Wires Painting
-	// Tooltip: Look inside
-}
-
 PrismaRegalia: {
 	// DisplayName: Prisma Regalia
 	/* Tooltip:
@@ -4305,5 +4300,15 @@ EternalMonolith: {
 
 PlanksPanelWallItem: {
 	// DisplayName: Living Wood Planks Panel Wall
+	// Tooltip: ""
+}
+
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
+}
+
+TyrantlionMask: {
+	// DisplayName: Tyrantlion Mask
 	// Tooltip: ""
 }

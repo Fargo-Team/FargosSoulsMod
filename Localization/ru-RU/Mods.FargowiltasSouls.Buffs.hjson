@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -794,6 +794,6 @@ DeerSinewBuff: {
 }
 
 AdeptBuff: {
-	// DisplayName: Adept Buff
-	// Description: Increased defense and critical chance
+	DisplayName: Усиление знатока
+	Description: Ваши защита и шанс критического удара увеличены
 }

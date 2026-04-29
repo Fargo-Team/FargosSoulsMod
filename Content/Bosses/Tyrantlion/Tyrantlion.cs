@@ -5,6 +5,8 @@ using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
@@ -14,6 +16,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -26,6 +29,7 @@ using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
+    [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
@@ -114,7 +118,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
         public static int PillarCooldownMax => 3;
-        public static Color DustColor => Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f);
+        public static Color DustColor => Color.Lerp(Color.Gold, Color.IndianRed, 0f);
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -377,8 +381,16 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
                         vel *= Main.rand.NextFloat(2f, 6f) * NPC.scale;
                         vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                        Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                        p.Spawn();
+
+                        //Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                        //p.Spawn();
+
+                        new SandParticle(pos, vel, DustColor, 30, 1f, 1f).Spawn();
+                        
+                        if (Main.rand.NextBool())
+                        {
+                            new CloudParticle(pos, vel * 1.25f, DustColor, 30, Vector2.One, 0.85f).Spawn();
+                        }
                     }
                 }
 
@@ -517,8 +529,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 StartArmAnimation(ArmAnimationID.Scream);
 
                 // i hope it adjustable enough.
-                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
-                //p.Spawn();
+                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
+                p.Spawn();
             }
 
             if (Timer == windup)
@@ -1043,6 +1055,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
             }
         }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            if (ArmAnimation == (int)ArmAnimationID.Burrow)
+                index = -1;
+            base.BossHeadSlot(ref index);
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             drawColor = Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
@@ -1200,9 +1219,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
         }
 
         #endregion

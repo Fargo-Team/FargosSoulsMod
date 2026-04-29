@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Achievements;
+using FargowiltasSouls.Content.Achievements.Boss;
+using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
@@ -597,7 +598,22 @@ namespace FargowiltasSouls.Core.Globals
                     for (int i = 0; i < Main.maxPlayers; i++)
                     {
                         if (Main.myPlayer == Main.player[i].whoAmI)
+                        {
                             ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();
+                        }
+                    }
+                }
+            }
+
+            if (npc.boss && npc.life <= 0)
+            {
+                for (int i = 0; i < Main.maxPlayers; i++)
+                {
+                    if (Main.myPlayer == Main.player[i].whoAmI)
+                    {
+                        Main.player[i].TryGetModPlayer<ReviveAchievementPlayer>(out ReviveAchievementPlayer result);
+                        if (result != null && result.hasRevived)
+                            ModContent.GetInstance<ReviveAchievement>().Condition.Complete();
                     }
                 }
             }

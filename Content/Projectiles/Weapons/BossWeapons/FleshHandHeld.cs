@@ -132,9 +132,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                                 for (int i = 0; i < 25; i++)
                                 {
                                     Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Scale: 2);
-                                    d.velocity *= 0;
-                                    d.velocity = vel.RotatedByRandom(MathHelper.Pi / 8) * Main.rand.NextFloat(0.2f, 0.8f);
-                                    d.velocity += player.velocity;
+                                    d.velocity = vel.RotatedByRandom(MathHelper.Pi / 8) * Main.rand.NextFloat(0.2f, 0.8f) + player.velocity;
                                     if (!Main.rand.NextBool(3))
                                     {
                                         d.noGravity = true;

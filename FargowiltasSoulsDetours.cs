@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Common.Collections;
+﻿using System;
+using System.Linq;
+using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -14,16 +17,15 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using ReLogic.Graphics;
-using System;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Drawing;
+using Terraria.GameContent.Events;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -86,6 +88,9 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
 
+            On_ScreenObstruction.Update += BloodthirstyUpdate;
+            On_ScreenObstruction.Draw += BloodthirstyDraw;
+
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage += PhantasmArrowRainFix;
@@ -137,6 +142,9 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles -= HermesBootVisuals;
             On_Player.RocketBootVisuals -= RocketBootVisuals;
+
+            On_ScreenObstruction.Update -= BloodthirstyUpdate;
+            On_ScreenObstruction.Draw -= BloodthirstyDraw;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
@@ -790,6 +798,48 @@ namespace FargowiltasSouls
                     d.velocity *= 0.1f;
                 }
                 else if (i == 0) orig(self);
+            }
+        }
+
+        public static void BloodthirstyUpdate(On_ScreenObstruction.orig_Update orig)
+        {
+            orig();
+
+            if (!Main.gameMenu)
+            {
+                float targetvalue = 0f;
+                float amount = 0.1f;
+                if (Main.LocalPlayer.FargoSouls().Bloodthirsty)
+                {
+                    targetvalue = 0.5f;
+                    amount = 0.2f;
+                }
+                Main.LocalPlayer.FargoSouls().BloodthirstyObstruction = MathHelper.Lerp(Main.LocalPlayer.FargoSouls().BloodthirstyObstruction, targetvalue, amount);
+            }
+        }
+
+        public static void BloodthirstyDraw(On_ScreenObstruction.orig_Draw orig, SpriteBatch spriteBatch)
+        {
+            orig(spriteBatch);
+
+            if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
+            {
+                Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                int num = orb.Width;
+                int num2 = 10;
+                Rectangle rect = Main.LocalPlayer.getRect();
+                rect.Inflate((num - rect.Width) / 2, (num - rect.Height) / 2 + num2 / 2);
+                rect.Offset(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y + (int)Main.LocalPlayer.gfxOffY - num2);
+                Rectangle destinationRectangle = Rectangle.Union(new Rectangle(0, 0, 1, 1), new Rectangle(rect.Right - 1, rect.Top - 1, 1, 1));
+                Rectangle destinationRectangle2 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, 0, 1, 1), new Rectangle(rect.Right, rect.Bottom - 1, 1, 1));
+                Rectangle destinationRectangle3 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left, rect.Bottom, 1, 1));
+                Rectangle destinationRectangle4 = Rectangle.Union(new Rectangle(0, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left - 1, rect.Top, 1, 1));
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle2, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle3, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle4, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(orb, rect, color);
             }
         }
 

@@ -4415,3 +4415,8 @@ PlanksPanelWallItem: {
 	// DisplayName: Living Wood Planks Panel Wall
 	// Tooltip: ""
 }
+
+AcornPile: {
+	// DisplayName: Acorn Pile
+	// Tooltip: ""
+}

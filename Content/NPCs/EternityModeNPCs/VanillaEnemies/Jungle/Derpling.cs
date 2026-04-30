@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public int Counter;
         public int FrameCounter;
         public bool Fluttering;
+        public bool Sticking;
         public override void AI(NPC npc)
         {
             Player target = Main.player[npc.target];
@@ -27,74 +28,118 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             {
                 if (npc.type == NPCID.Derpling)
                     Fluttering = true;
+                if (npc.type == NPCID.Herpling)
+                    Sticking = true;
             }
             else if (npc.velocity.Y == 0)
                 Fluttering = false;
 
-            if (Fluttering)
+            if (npc.type == NPCID.Derpling)
             {
-                FrameCounter++;
-                npc.GravityMultiplier *= 0.6f;
-                if (npc.velocity.Y > 2.5f)
-                    npc.velocity.Y = 2.5f;
+                if (Fluttering)
+                {
+                    FrameCounter++;
+                    npc.GravityMultiplier *= 0.6f;
+                    if (npc.velocity.Y > 2.5f)
+                        npc.velocity.Y = 2.5f;
 
-                if (npc.velocity.Y < 0)
-                    npc.knockBackResist = 0;
+                    if (npc.velocity.Y < 0)
+                        npc.knockBackResist = 0;
+                    else
+                    {
+                        npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 2;
+                        if (target != null && target.Alive() && npc.Distance(target.Center) < 600)
+                        {
+                            if (Counter++ >= 30)
+                                FireTongue();
+                        }
+                    }
+
+                    npc.TargetClosest();
+                    npc.spriteDirection = npc.direction;
+                }
                 else
                 {
-                    npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 2;
-                    if (target != null && target.Alive() && npc.Distance(target.Center) < 600)
+                    npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
+                    Counter = FrameCounter = 0;
+
+                    //stay still if the tongue is still out after landing
+                    foreach (Projectile p in Main.ActiveProjectiles)
                     {
-                        if (Counter++ >= 30)
+                        if (p.type == ModContent.ProjectileType<DerplingTongue>() && p.ai[0] == npc.whoAmI)
                         {
-                            Vector2 mouthPos = npc.Center + new Vector2(npc.width / 3 * npc.direction, -npc.width / 2);
-                            Vector2 dir = mouthPos.SafeDirectionTo(target.Center + npc.velocity);
-
-                            if (FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(npc.GetSource_FromAI(), mouthPos, dir * 16, ModContent.ProjectileType<DerplingTongue>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.6f), 3, ai0: npc.whoAmI, ai2: target.whoAmI);
-                            
-                            SoundEngine.PlaySound(SoundID.Item153, mouthPos);
-                            SoundEngine.PlaySound(SoundID.NPCDeath25, mouthPos);
-
-                            for (int i = 0; i < 25; i++)
-                            {
-                                Dust d = Dust.NewDustPerfect(mouthPos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Scale: 2);
-                                d.velocity = dir.RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(4f, 8f) + npc.velocity;
-                                if (!Main.rand.NextBool(3))
-                                {
-                                    d.noGravity = true;
-                                    d.velocity *= 2f;
-                                }
-                                else
-                                {
-                                    d.fadeIn = 2;
-                                    d.velocity /= 2;
-                                }
-                            }
-
-                            Counter = -100000; //dont fire another proj until reset
+                            if (npc.ai[0] > -120) npc.ai[0] = -120;
+                            if (p.ai[1] == 2) p.extraUpdates = 1;
                         }
                     }
                 }
-
-                npc.TargetClosest();
-                npc.spriteDirection = npc.direction;
             }
-            else
-            {
-                npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
-                Counter = FrameCounter = 0;
-                npc.rotation = 0;
 
-                //stay still if the tongue is still out after landing
-                foreach (Projectile p in Main.ActiveProjectiles)
+            if (npc.type == NPCID.Herpling && Sticking)
+            {
+                if (Counter >= 0) 
                 {
-                    if (p.type == ModContent.ProjectileType<DerplingTongue>() && p.ai[0] == npc.whoAmI)
+                    npc.TargetClosest();
+                    npc.spriteDirection = npc.direction;
+                }
+
+                if (npc.velocity.Y == 0)
+                {
+                    npc.velocity = Vector2.Zero;
+                    if (Counter >= 0 && target != null && target.Alive() && npc.Distance(target.Center) < 600)
                     {
-                        if (npc.ai[0] > -120) npc.ai[0] = -120;
-                        if (p.ai[1] == 2) p.extraUpdates = 1;
+                        FireTongue();
+                    }
+
+
+                    bool tongueout = false;
+                    foreach (Projectile p in Main.ActiveProjectiles)
+                    {
+                        if (p.type == ModContent.ProjectileType<DerplingTongue>() && p.ai[0] == npc.whoAmI)
+                            tongueout = true;
+                    }
+
+                    if (!tongueout)
+                    {
+                        Sticking = false;
+                        Counter = 0;
+                    }
+                    else
+                    {
+                        npc.ai[0] = -120;
                     }
                 }
+            }
+
+            void FireTongue()
+            {
+                Vector2 offset = npc.type == NPCID.Derpling ? new(npc.width / 3 * npc.direction, -npc.height / 2) : new(npc.width / 4 * npc.direction, npc.height / 3);
+                Vector2 mouthPos = npc.Center + offset;
+                Vector2 dir = mouthPos.SafeDirectionTo(target.Center + npc.velocity);
+
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(npc.GetSource_FromAI(), mouthPos, dir * 16, ModContent.ProjectileType<DerplingTongue>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.6f), 3, ai0: npc.whoAmI, ai2: target.whoAmI);
+
+                SoundEngine.PlaySound(SoundID.Item153, mouthPos);
+                SoundEngine.PlaySound(SoundID.NPCDeath25, mouthPos);
+
+                for (int i = 0; i < 25; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(mouthPos + Main.rand.NextVector2Circular(5, 5), DustID.Blood, Scale: 2);
+                    d.velocity = dir.RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(4f, 8f) + npc.velocity;
+                    if (!Main.rand.NextBool(3))
+                    {
+                        d.noGravity = true;
+                        d.velocity *= 2f;
+                    }
+                    else
+                    {
+                        d.fadeIn = 2;
+                        d.velocity /= 2;
+                    }
+                }
+
+                Counter = -100000; //dont fire another proj until reset
             }
         }
 

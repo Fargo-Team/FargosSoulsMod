@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             Projectile.width = 12;
             Projectile.height = 12;
             Projectile.hostile = true;
-            Projectile.tileCollide = false;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 600;
             Projectile.hide = true;
@@ -55,7 +54,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 VerletChain[VerletChain.Count - 1].Locked = true;
             }
 
-            Vector2 mouthPos = owner.Center + new Vector2(owner.width / 3 * owner.direction, -owner.width / 2);
+            Vector2 offset = owner.type == NPCID.Derpling ? new(owner.width / 3 * owner.direction, -owner.height / 2) : new(owner.width / 4 * owner.direction, owner.height / 3);
+            Vector2 mouthPos = owner.Center + offset;
             VerletChain[0].oldPosition = VerletChain[0].Position;
             VerletChain[0].Position = mouthPos;
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 Projectile.rotation = rotangle + (Projectile.ai[1] == 2 ? MathHelper.PiOver2 : -MathHelper.PiOver2);
             }
 
-            if (Projectile.Distance(mouthPos) >= 400 && Projectile.ai[1] != 2)
+            if (Projectile.Distance(mouthPos) >= 360 && Projectile.ai[1] != 2)
             {
                 Projectile.ai[1] = 2;
                 Projectile.velocity *= -0.1f;
@@ -77,8 +77,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 
             if (Projectile.ai[1] == 2) //retracting
             {
-                Projectile.velocity = Projectile.velocity.MoveTowards(Projectile.DirectionTo(mouthPos) * 8, 4f);
-
+                Projectile.velocity = Projectile.velocity.MoveTowards(Projectile.DirectionTo(mouthPos) * (owner.type == NPCID.Herpling ? 16 : 8), 4f);
+                Projectile.damage = 0;
                 if (Projectile.Distance(mouthPos) < 8)
                     Projectile.Kill();
             }
@@ -109,7 +109,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             }
             else if (Projectile.ai[1] == 0) //going outwards 
             {
-                if (target != null && target.Alive() && Projectile.Distance(target.Center) < 16*10 && Counter < 10)
+                //limited homing
+                if (Projectile.timeLeft <= 590 && target != null && target.Alive() && Projectile.Distance(target.Center) < 16*10 && Counter < 10)
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * 16;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / 8);
@@ -120,7 +121,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<BloodthirstyBuff>(), 360);
+            target.AddBuff(ModContent.BuffType<BloodthirstyBuff>(), 240);
             target.AddBuff(ModContent.BuffType<BleedingOutBuff>(), 60);
 
             if (Main.npc[(int)Projectile.ai[0]].Alive())
@@ -132,6 +133,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 Counter = 0;
                 Projectile.netUpdate = true;
             }
+        }
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            Projectile.ai[1] = 2;
+            Projectile.velocity = Projectile.oldVelocity * -0.1f;
+            Projectile.tileCollide = false;
+            Projectile.netUpdate = true;
+            return base.OnTileCollide(oldVelocity);
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

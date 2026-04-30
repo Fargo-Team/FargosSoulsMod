@@ -726,6 +726,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (SubState < 2)
                 npc.direction = (int)npc.HorizontalDirectionTo(player.Center);
 
+            if (Main.LocalPlayer.Alive())
+                Main.LocalPlayer.wingTime++; // inf flight
+
             if (SubState == 0)
             {
                 Movement(npc, targetPos);

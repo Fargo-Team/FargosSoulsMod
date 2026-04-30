@@ -218,7 +218,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     NPC.ai[2] = 2;
                     for (int i = (int)NPC.Bottom.X - 230; i < NPC.Bottom.X + 230; i += 16)
                     {
-                        int y = LumUtils.FindGroundVertical(new Vector2(i, NPC.Bottom.Y).ToTileCoordinates()).Y;
+                        int y = FargoSoulsUtil.FindGround(new Vector2(i, NPC.Bottom.Y).ToTileCoordinates()).Y;
                         if (y > NPC.localAI[1] / 16)
                         {
 

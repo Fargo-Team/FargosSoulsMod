@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -68,7 +69,7 @@ namespace FargowiltasSouls.Content.Tiles
         public bool SpawnSoul(int i, int j)
         {
             Player player = Main.LocalPlayer;
-            if (FargoSoulsGlobalNPC.vagrantSoul > -1)
+            if (WorldUpdatingSystem.VagrantSoul > -1)
                 return false;
 
             Tile tile = Framing.GetTileSafely(i, j);
@@ -87,7 +88,7 @@ namespace FargowiltasSouls.Content.Tiles
         public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)
         {
             bool animate = true;
-            if (FargoSoulsGlobalNPC.vagrantSoul > 0 && Main.npc[FargoSoulsGlobalNPC.vagrantSoul].ModNPC is VagrantSoul soul)
+            if (WorldUpdatingSystem.VagrantSoul > 0 && Main.npc[WorldUpdatingSystem.VagrantSoul].ModNPC is VagrantSoul soul)
             {
                 Point soulPos = soul.UrnCenter.ToTileCoordinates();
                 if ((soulPos.X == i || soulPos.X == i - 1) && (soulPos.Y == j || soulPos.Y == j + 1 || soulPos.Y == j - 1))

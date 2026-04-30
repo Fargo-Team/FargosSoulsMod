@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Achievements;
+using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -475,6 +475,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                         {
                             if (!Main.dedServ)
                                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+
+                            Player.SetImmuneTimeForAllTypes(Player.longInvince ? 90 : 60);
 
                             if (Player.whoAmI == Main.myPlayer)
                             {

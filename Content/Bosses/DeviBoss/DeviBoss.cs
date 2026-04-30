@@ -119,11 +119,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            if (Main.getGoodWorld)
-            {
-                NPC.width = Player.defaultWidth;
-                NPC.height = Player.defaultHeight;
-            }
             NPC.damage = 64;
             NPC.defense = 10;
             NPC.lifeMax = 5500;
@@ -1888,23 +1883,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             }
                         }
 
-
-                        if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck && Main.getGoodWorld)
-                        {
-                            for (int i = 0; i < 4; i++)
-                            {
-                                Vector2 target = new Vector2(80f, 80f).RotatedBy(MathHelper.Pi / 2 * i);
-
-                                Vector2 speed = 2 * target / 90;
-                                float acceleration = -speed.Length() / 90;
-
-                                int damage = Phase > 1 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3) : FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage);
-
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<DeviEnergyHeart>(),
-                                    damage, 0f, Main.myPlayer, 0, acceleration);
-                            }
-                        }
-
                         if (WorldSavingSystem.MasochistModeReal)
                             Timer += 60;
                     }
@@ -2189,9 +2167,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 return false;
 
             CooldownSlot = ImmunityCooldownID.Bosses;
-
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
-                return base.CanHitPlayer(target, ref CooldownSlot);
 
             return NPC.Distance(FargoSoulsUtil.ClosestPointInHitbox(target, NPC.Center)) < Player.defaultHeight;
         }

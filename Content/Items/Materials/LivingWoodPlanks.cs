@@ -29,6 +29,10 @@ namespace FargowiltasSouls.Content.Items.Materials
             CreateRecipe()
                 .AddIngredient<PlanksPlatform>(2)
                 .Register();
+
+            CreateRecipe()
+                .AddIngredient<PlanksPanel>(4)
+                .Register();
         }
     }
 }

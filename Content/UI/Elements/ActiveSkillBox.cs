@@ -90,8 +90,8 @@ namespace FargowiltasSouls.Content.UI.Elements
                 else if (ActiveSkillMenu.MouseHeldElement == null && effect != null)
                 {
                     string locPath = $"Mods.{effect.Mod.Name}.ActiveSkills";
-                    string name = Language.GetTextValue($"{locPath}.{effect.Name}.DisplayName");
-                    string tooltip = Language.GetTextValue($"{locPath}.{effect.Name}.Tooltip");
+                    string name = effect.ActiveSkillDisplayName;
+                    string tooltip = effect.ActiveSkillTooltip;
                     string unequipped = Language.GetTextValue($"{locPath}.Unequipped");
                     ModifyTooltip(ref tooltip);
 

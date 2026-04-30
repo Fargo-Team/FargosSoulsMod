@@ -66,6 +66,7 @@ namespace FargowiltasSouls
 
             On_NPC.AI_123_Deerclops += AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
 
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
@@ -606,6 +607,13 @@ namespace FargowiltasSouls
                 num++;
             }
             return num;
+        }
+
+        private static void SpawnPassiveShadowHands(On_NPC.orig_SpawnPassiveShadowHands orig, NPC self, float lifePercent, int shadowHandDamage)
+        {
+            if (self.TryGetGlobalNPC(out Deerclops clops) && clops.RunEmodeAI)
+                return;
+            orig(self, lifePercent, shadowHandDamage);
         }
 
         private static void PreventGillsDrowning(On_Player.orig_CheckDrowning orig, Player player)

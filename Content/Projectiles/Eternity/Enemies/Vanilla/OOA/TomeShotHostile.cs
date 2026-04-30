@@ -28,7 +28,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public override void AI()
         {
-            Projectile.velocity *= 1.015f;
+            if (Projectile.velocity.Length() < 20)
+                Projectile.velocity *= 1.015f;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.Animate(5);
         }

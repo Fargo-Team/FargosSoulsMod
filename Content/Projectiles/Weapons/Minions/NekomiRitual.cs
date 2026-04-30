@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 return;
             }
 
-            Projectile.Center = player.Center;
+            Projectile.Center = player.Center + new Vector2(0, player.gfxOffY);
 
             Projectile.timeLeft = 2;
             Projectile.scale = (1f - Projectile.alpha / 255f) * 1.5f + (Main.mouseTextColor / 200f - 0.35f) * 0.5f; //throbbing

@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Quests.UI
             OpenTime = 0;
             displayText = DeviQuestPopupSystem.GetTextFromState();
 
-            SoundEngine.PlaySound(FargosSoundRegistry.Victory with { Pitch = 0f, Volume = 3f });
+            SoundEngine.PlaySound(FargosSoundRegistry.QuestComplete with { Pitch = 0f, Volume = 2f });
         }
 
         public override void OnClose()

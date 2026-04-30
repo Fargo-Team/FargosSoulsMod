@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
                 if (npc.HasPlayerTarget && npc.Distance(Main.player[npc.target].Center) < Distance
                     && (!NeedLineOfSight || NeedLineOfSight && Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
-                    && FargoSoulsUtil.HostCheck)
+                    && FargoSoulsUtil.HostCheck && ProjectileType > 0)
                 {
                     int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Speed * npc.SafeDirectionTo(Main.player[npc.target].Center), ProjectileType, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, DamageMultiplier), 0, Main.myPlayer);
                     if (p.IsWithinBounds(Main.maxProjectiles))

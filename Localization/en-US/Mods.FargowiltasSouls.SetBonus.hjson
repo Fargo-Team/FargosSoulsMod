@@ -62,3 +62,9 @@ Mutant:
 	You erupt into a massive deathray whenever revived
 	20% increased weapon use speed
 	'''
+Adept:
+	'''
+	10% increased summon damage
+	Being close to your sentries allows your summon weapons to critically strike
+	Your sentries grant increased defense and critical strike chance to nearby allies
+	'''

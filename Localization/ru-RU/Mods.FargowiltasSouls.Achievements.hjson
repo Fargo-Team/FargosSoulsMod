@@ -1,31 +1,31 @@
 ﻿AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
-	Description: Заполучите ботинки Эола, апогей всей обуви.
+	Description: Заполучите ботинки Эола — апогей всей обуви.
 }
 
 LifelightAchievement: {
 	FriendlyName: Пронзатель небес
-	Description: Победите Жизнесвет, ярчайший скопидом освящения.
+	Description: Победите Жизнесвет — ярчайший скопидом освящения.
 }
 
 CursedCoffinAchievement: {
 	FriendlyName: Расхититель гробниц
-	Description: Победите Скверный Саркофаг, скопление бесчисленного множества неупокоенных душ.
+	Description: Победите Скверный Саркофаг — скопление бесчисленного множества неупокоенных душ.
 }
 
 EnchantmentAchievement: {
 	FriendlyName: Чародей
-	Description: Заполучите любое зачарование, могущественное воплощение потенциала брони.
+	Description: Заполучите любое зачарование — могущественное воплощение потенциала брони.
 }
 
 ForceAchievement: {
 	FriendlyName: Артефактор
-	Description: Заполучите любой артефакт, усовершествованное сборище зачарований.
+	Description: Заполучите любой артефакт — усовершествованное сборище зачарований.
 }
 
 SoulAchievement: {
 	FriendlyName: Духовидец
-	Description: Заполучите любую душу, кульминацию мастерства самых искушённых.
+	Description: Заполучите любую душу — кульминацию мастерства самых искушённых.
 }
 
 ChampionsAchievement: {
@@ -40,17 +40,17 @@ FirstEternityBossAchievement: {
 
 PenetratorAchievement: {
 	FriendlyName: Босс в здании
-	Description: Заполучите Проникатель, орудие, выкованное из разрушения и сотворения.
+	Description: Заполучите Проникатель — орудие, выкованное из разрушения и сотворения.
 }
 
 SparklingLoveAchievement: {
 	FriendlyName: Со всей любовью
-	Description: Заполучите Сверкающую любовь, орудие, выкованное из обожания и разочарования.
+	Description: Заполучите Сверкающую любовь — орудие, выкованное из обожания и разочарования.
 }
 
 StyxGazerAchievement: {
 	FriendlyName: Лэватейнн
-	Description: Заполучите Созерцатель Стикс, орудие, выкованное из страха и обмана.
+	Description: Заполучите Созерцатель Стикс — орудие, выкованное из страха и обмана.
 }
 
 SwarmWeaponAchievement: {
@@ -70,12 +70,12 @@ SuperAttackAchievement: {
 
 FiftyDeathToEternityBossAchievement: {
 	FriendlyName: Конфликт компетентности
-	Description: Умрите 50 раз, сражаясь с боссами режима Вечность.
+	Description: Умрите 50 раз, сражаясь с боссами в режиме Вечность.
 }
 
 BanishedBaronAchievement: {
 	FriendlyName: Он пришёл мстить
-	Description: Победите Бранного Барона, неидеальную пародию на акулу.
+	Description: Победите Бранного Барона — неидеальную пародию на акулу.
 }
 
 MasochistCompletionAchievement: {
@@ -90,5 +90,10 @@ EternityCompletionAchievement: {
 
 TrojanSquirrelAchievement: {
 	FriendlyName: Умнее, чем кажется
-	Description: Победите Троянскую белку, внушительную конструкцию, сделанную из дерева, собранного со всего света.
+	Description: Победите Троянскую белку — внушительную конструкцию, сделанную из дерева, собранного со всего света.
+}
+
+ReviveAchievement: {
+	FriendlyName: Неважно, сколько раз вы падали
+	Description: Одолейте босса после воскрешения от зачарования ископаемого или похожего аксессуара.
 }

@@ -66,9 +66,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.knockBackResist = 0f;
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
-
-            if (Main.getGoodWorld)
-                NPC.scale += 1;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -480,6 +477,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             TileCollision(target.Y > NPC.Bottom.Y, Math.Abs(target.X - NPC.Center.X) < NPC.width / 2 && NPC.Bottom.Y < target.Y);
         }
         public bool Jumping = false;
+        public bool playedLoop = false;
 
         #region AI
         public override void AI()
@@ -540,10 +538,23 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 LegFrameType = 2;
                             NPC.localAI[0] -= 1f;
 
-                            if (NPC.localAI[0] % 10 == 0) //hermes boot clouds
+                            if (!playedLoop)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanFootstep") with { Variants = [1, 2, 3], Volume = 0.5f }, NPC.Bottom);
+                                playedLoop = true;
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                                {
+                                    s.Position = NPC.Center;
+                                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                                    if (Main.gameMenu || !NPC.active || NPC.ai[0] != 0 || NPC.localAI[0] <= 0)
+                                    {
+                                        playedLoop = false;
+                                        return false;
+                                    }
+
+                                    return true;
+                                });
                             }
+
                             if (NPC.localAI[0] % 5 == 0)
                             {
                                 Vector2 vel = (-NPC.velocity).RotatedByRandom(MathHelper.Pi / 11f);
@@ -933,59 +944,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             else
             {
                 NPC.dontTakeDamage = false;
-            }
-
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoSoulsUtil.HostCheck)
-            {
-                int[] edibleTiles =
-                [
-                    TileID.WoodBlock,
-                    TileID.AshWood,
-                    TileID.BorealWood,
-                    TileID.DynastyWood,
-                    TileID.LivingWood,
-                    TileID.PalmWood,
-                    TileID.SpookyWood,
-                    TileID.Ebonwood,
-                    TileID.Pearlwood,
-                    TileID.Shadewood,
-                    TileID.Trees,
-                    TileID.TreeAsh,
-                    TileID.ChristmasTree,
-                    TileID.PalmTree,
-                    TileID.PineTree,
-                    TileID.VanityTreeSakura,
-                    TileID.VanityTreeYellowWillow,
-                    TileID.LivingMahoganyLeaves
-                ];
-                for (float x = NPC.position.X; x < NPC.BottomRight.X; x += 16)
-                {
-                    for (float y = NPC.position.Y; y < NPC.BottomRight.Y; y += 16)
-                    {
-                        Tile tile = Framing.GetTileSafely(new Vector2(x, y));
-                        if (tile != null && edibleTiles.Contains(tile.TileType))
-                        {
-                            int xCoord = (int)x / 16;
-                            int yCoord = (int)y / 16;
-                            WorldGen.KillTile(xCoord, yCoord, noItem: true);
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendTileSquare(-1, xCoord, yCoord, 1);
-
-                            NPC.scale += 0.01f;
-                            NPC.netUpdate = true;
-                            if (head is NPC)
-                            {
-                                head.scale += 0.01f;
-                                head.netUpdate = true;
-                            }
-                            if (arms is NPC)
-                            {
-                                arms.scale += 0.01f;
-                                arms.netUpdate = true;
-                            }
-                        }
-                    }
-                }
             }
 
             // to prevent a bug where he played the sound again.

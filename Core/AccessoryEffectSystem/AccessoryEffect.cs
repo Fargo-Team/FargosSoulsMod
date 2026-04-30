@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Localization;
@@ -28,6 +29,9 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 return $"{itemIcon} {desc}";
             }
         }
+
+        public virtual string ActiveSkillDisplayName => Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.DisplayName");
+        public virtual string ActiveSkillTooltip => Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.Tooltip");
         /// <summary>
         /// The toggle's header in the display. <br/>
         /// If the effect shouldn't have a toggle, set this to null.

@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -123,11 +124,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                                 pos = pos.ToTileCoordinates().ToWorldCoordinates();
                                 pos.Y -= 10;
                                 //pos.X += 8;
-                                NPC h = NPC.NewNPCDirect(NPC.GetSource_NaturalSpawn(), pos, NPCID.Harpy);
-                                Harpy harpy = h.GetGlobalNPC<Harpy>();
-                                harpy.perched = true;
-                                harpy.protectedChest = chest;
-                                harpy.treePerch = tree;
+                                if (Main.rand.NextBool())
+                                {
+                                    NPC h = NPC.NewNPCDirect(NPC.GetSource_NaturalSpawn(), pos, NPCID.Harpy);
+                                    Harpy harpy = h.GetGlobalNPC<Harpy>();
+                                    harpy.perched = true;
+                                    harpy.protectedChest = chest;
+                                    harpy.treePerch = tree;
+                                }
+                                else
+                                {
+                                    NPC h = NPC.NewNPCDirect(NPC.GetSource_NaturalSpawn(), pos, ModContent.NPCType<Harpoyle>());
+                                    Harpoyle goyle = (Harpoyle)h.ModNPC;
+                                    h.ai[3] = tree ? 2 : 1;
+                                    goyle.protectedChest = chest;
+                                }
                             }
                         }
                     }
@@ -141,7 +152,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Harpy);
 
         public int FlapTimer;
-        int TimeToNextFlap = 60;
+        public int TimeToNextFlap = 60;
         public int shootTimer;
         public bool perched = false;
         public bool treePerch = false;
@@ -174,14 +185,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             //stop protecting this chest if youve killed all but one harpies protecting it
             if (protectedChest != Vector2.Zero)
             {
-
+                int[] types = [NPCID.Harpy, ModContent.NPCType<Harpoyle>()];
                 int numharps = 0;
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
                     NPC n = Main.npc[i];
-                    if (n.Alive() && n.type == npc.type && n.TryGetGlobalNPC(out Harpy harpy))
+                    if (n.Alive())
                     {
-                        if (harpy.protectedChest == protectedChest)
+                        if (n.TryGetGlobalNPC(out Harpy harpy) && harpy.protectedChest == protectedChest)
+                        {
+                            numharps++;
+                            if (numharps > 1)
+                                break;
+                        }else if (n.type == ModContent.NPCType<Harpoyle>() && ((Harpoyle)n.ModNPC).protectedChest == protectedChest)
                         {
                             numharps++;
                             if (numharps > 1)
@@ -211,7 +227,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
-
+            
             if (perched)
             {
                 t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched").Asset;
@@ -220,6 +236,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             }
             else
             {
+                if (!npc.HasValidTarget)
+                {
+                    return true;
+                }
                 bool shooting = shootTimer > 240 && shootTimer != 283;
                 int timeLingerOnDown = shooting ? 15 : 0;
                 if (FlapTimer > TimeToNextFlap - 10)
@@ -285,6 +305,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             npc.TargetClosest();
             if (!npc.HasValidTarget)
             {
+                if (!perched)
+                {
+                    npc.GravityMultiplier *= 0;
+                    npc.velocity.Y -= 0.2f;
+                    npc.EncourageDespawn(30);
+                }
                 return false;
             }
             npc.hide = treePerch && perched;
@@ -316,7 +342,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             npc.GravityMultiplier *= 0.5f;
             npc.GravityIgnoresSpace = true;
             int dir = target.Center.X > npc.Center.X ? -1 : 1;
-            Vector2 targetPos = target.Center + new Vector2(400 * dir, -160);
+            Vector2 targetPos = target.Center + new Vector2(280 * dir, -100);
+            foreach (NPC w in Main.ActiveNPCs)
+            {
+                if (w.Alive() && w.type == NPCID.WyvernHead && w.Distance(npc.Center) < 1000)
+                {
+                    targetPos = target.Center + new Vector2(800 * dir, -200);
+                    shootTimer = 200;
+                    break;
+                }
+            }
             float ydist = MathF.Abs((npc.Center.Y - targetPos.Y));
             if (FlapTimer == 0)
             {
@@ -324,7 +359,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 {
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, npc.DirectionTo(target.Center) * 6, ProjectileID.HarpyFeather, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1);
-                    npc.velocity.X += dir * 2;
+                    npc.velocity.X += dir * 1;
                     shootTimer -= 1;
                 }
                 else
@@ -336,7 +371,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
 
                 npc.velocity.Y = -2.4f;
                 TimeToNextFlap = 30;
-                if (npc.Center.Y > targetPos.Y && ydist > 100)
+                if (npc.Center.Y > targetPos.Y && ydist > 60)
                 {
                     TimeToNextFlap = 15;
                     if (ydist > 250) npc.velocity.Y -= 1;
@@ -349,7 +384,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 FlapTimer = TimeToNextFlap;
 
                 SoundEngine.PlaySound(SoundID.Item32, npc.Center);
-                if (shootTimer == 0)
+                if (shootTimer == 0 && npc.Distance(target.Center) < 600) 
                 {
                     npc.netUpdate = true;
                     shootTimer = shootCooldown + 3;
@@ -359,10 +394,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             if (shootTimer > shootCooldown - 25)
             {
                 targetRot = MathHelper.ToRadians(dir == 1 ? 180 - 45 : 45) - MathHelper.PiOver2;
-            }
-            else if (shootTimer < shootCooldown)
-            {
-
             }
 
             float rotChange = rotation.ToRotationVector2().AngleBetween(targetRot.ToRotationVector2()) / 10;
@@ -378,13 +409,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
         {
             return !perched;
             return base.CanFallThroughPlatforms(npc);
-        }
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 300);
         }
     }
 }

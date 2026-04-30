@@ -225,7 +225,7 @@ RespawnPreventionSetting: {
 	}
 
 	Disabled: {
-		Label: выключено
+		Label: выкл.
 		// Tooltip: ""
 	}
 }
@@ -244,7 +244,7 @@ BalanceTooltipSetting: {
 	}
 
 	None: {
-		Label: ничего
+		Label: выкл.
 		// Tooltip: ""
 	}
 }
@@ -253,22 +253,22 @@ CooldownInformationStyle: {
 	// Tooltip: ""
 
 	Percentage: {
-		// Label: Percentage
+		Label: проценты
 		// Tooltip: ""
 	}
 
 	Ticks: {
-		// Label: Ticks
+		Label: отметки
 		// Tooltip: ""
 	}
 
 	Both: {
-		// Label: Both
+		Label: оба
 		// Tooltip: ""
 	}
 
 	None: {
-		// Label: None
+		Label: выкл.
 		// Tooltip: ""
 	}
 }

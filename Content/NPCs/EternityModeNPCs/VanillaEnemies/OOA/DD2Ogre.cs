@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.SetDefaults(entity);
             int tier = entity.type == NPCID.DD2OgreT2 ? 2 : 3;
-            float mult = tier == 2 ? 2 : 1.2f;
+            float mult = tier == 2 ? 1.5f : 1f;
             entity.lifeMax = (int)(entity.lifeMax * mult);
             entity.damage = (int)(entity.damage * 0.7f);
             //entity.scale *= 2;
@@ -310,9 +310,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     if (FargoSoulsUtil.HostCheck)
                     {
                         float speed = 9f;
-                        for (int i = 0; i < 12; i++)
+                        for (int i = 0; i < 6; i++)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, speed * Vector2.UnitX.RotatedBy(3 * MathHelper.PiOver2 + Main.rand.NextFloat(MathHelper.PiOver4 / 2, 1.5f * MathHelper.PiOver4)), ModContent.ProjectileType<SnotBaseballSplit>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.85f), 2f);
-                        for (int i = 0; i < 12; i++)
+                        for (int i = 0; i < 6; i++)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, speed * Vector2.UnitX.RotatedBy(3 * MathHelper.PiOver2 - Main.rand.NextFloat(MathHelper.PiOver4 / 2, 1.5f * MathHelper.PiOver4)), ModContent.ProjectileType<SnotBaseballSplit>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.85f), 2f);
                     }
                     if (!Main.dedServ)
@@ -340,6 +340,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             Player p = Main.player[npc.target];
             if (State == (int)AttackStates.JumpSlash)
             {
+                
                 npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
                 if (Timer < 10)
                     npc.velocity *= 0.8f;
@@ -365,7 +366,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         AnimState = (int)AnimationStates.Hold;
                         AnimStartTime = 13;
                         State = (int)AttackStates.JumpSlash2;
-                        Timer = 0;
+                        Timer = -30;
                         npc.velocity.Y = 0.001f;
                         npc.noGravity = true;
                         BeginAnimation(npc, (int)AnimationStates.Swing);
@@ -395,12 +396,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             }
             else
             {
+                if (Timer < 0)
+                {
+                    BeginAnimation(npc, (int)AnimationStates.Swing);
+                    npc.velocity *= 0;
+                    npc.noGravity = true;
+                }
                 if (Timer == 1)
                 {
                     npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
                     SoundEngine.PlaySound(SoundID.Item69, npc.Center);
                 }
-                if (Timer < 15)
+                if (Timer >= 0 && Timer < 15)
                 {
                     npc.velocity.X = 20 * npc.direction;
                     for (int i = 0; i < 2; i++)
@@ -636,7 +643,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+            //target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             //target.AddBuff(BuffID.BrokenArmor, 300);
         }
@@ -648,6 +655,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             {
                 NPC.waveKills = 220;
                 DD2Event.CheckProgress(npc.type);
+            }
+
+            for (int i = 0; i < 8; i++)
+            {
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, new Item(ItemID.Heart));
             }
 
             base.OnKill(npc);

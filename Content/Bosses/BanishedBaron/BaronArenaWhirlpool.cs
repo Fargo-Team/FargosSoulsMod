@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 Vector2 pos = Projectile.Center.X * Vector2.UnitX + Main.LocalPlayer.Center.Y * Vector2.UnitY; //draw locally so you always see the wall on your screen
                 Vector2 center = pos + Vector2.UnitX * Side * (WaterwallDistance + 100);
-                center = LumUtils.FindGroundVertical(center.ToTileCoordinates()).ToWorldCoordinates();
+                center = FargoSoulsUtil.FindGround(center);
 
                 var pixel = TextureAssets.MagicPixel.Value;
                 Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
@@ -252,7 +252,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (ValidProjs.AsReadOnly().Contains(p.type))
                 {
                     int dir = p.velocity.X.NonZeroSign();
-                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X < location.X - threshold))
+                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X > location.X + threshold))
                     {
                         p.localAI[2] = 1;
                     }

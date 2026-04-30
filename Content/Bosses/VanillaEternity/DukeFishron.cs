@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.damage *= 3;// 1.5);
                 npc.defense *= 30;
             }
-            if (EModeGlobalNPC.spawnFishronEX || Main.getGoodWorld)
+            if (EModeGlobalNPC.spawnFishronEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
 
@@ -100,9 +100,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             }
 
-            if (IsEX || Main.getGoodWorld)
+            if (IsEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
+        bool Phase2 = false;
 
         public override bool SafePreAI(NPC npc)
         {
@@ -155,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             #region duke ex ai
 
-            if (IsEX || Main.getGoodWorld) //fishron EX
+            if (IsEX) //fishron EX
             {
                 npc.FargoSouls().LifePrevious = int.MaxValue; //cant stop the healing
                 while (npc.buffType[0] != 0)
@@ -388,6 +389,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.position += npc.velocity * 0.25f; //fishron regular
                 const int spectralFishronDelay = 3;
+                if (npc.ai[0] >= 5)
+                    Phase2 = true;
+                if (Phase2)
+                {
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive(ProjectileID.Sharknado) || p.TypeAlive(ProjectileID.SharknadoBolt) || p.TypeAlive(ProjectileID.Cthulunado))
+                        {
+                            p.Kill();
+                        }
+                    }
+                }
                 switch ((int)npc.ai[0])
                 {
                     case -1: //just spawned

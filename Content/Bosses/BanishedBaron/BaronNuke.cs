@@ -283,7 +283,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             //draw glow ring
             float modifier = (float)RingFlash / RingFlashDuration;
-            Color RingColor = Color.Lerp(Color.Orange, Color.Red, modifier);
+            Color RingColor = Color.DeepPink;
             Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
             float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Height;
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);

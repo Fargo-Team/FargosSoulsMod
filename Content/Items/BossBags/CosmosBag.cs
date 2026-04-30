@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<UniverseCore>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<CosmosChampion>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Eridanium>(), 1, 10, 10));
-            itemLoot.Add(ItemDropRule.Common(ModContent.TileType<CrucibleCosmosSheet>()));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<CrucibleCosmos>()));
         }
     }
 }

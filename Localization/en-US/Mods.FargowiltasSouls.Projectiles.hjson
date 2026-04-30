@@ -699,11 +699,11 @@ FishStickWhirlpool.DisplayName: Fish Stick Whirlpool
 BetsyHomingFireball.DisplayName: Betsy Homing Fireball
 HellGuardian.DisplayName: Hell Guardian
 RazorBlade.DisplayName: Razor Blade
-MutantShadowHand.DisplayName: Mutant Shadow Hand
+MutantShadowHand.DisplayName: Shadow Hand
 TwentyTwo.DisplayName: Twenty Two
-MutantSlimeSpike.DisplayName: Mutant Slime Spike
-MutantSansBeam.DisplayName: Mutant Sans Beam
-MutantSansHead.DisplayName: Mutant Sans Head
+MutantSlimeSpike.DisplayName: Slime Spike
+MutantSansBeam.DisplayName: Golem Crusher
+MutantSansHead.DisplayName: Golem Head
 MoonBowHeld.DisplayName: Moon Bow Held
 MoonBowPortal.DisplayName: Moon Bow Portal
 FlightBall.DisplayName: Flight Feather
@@ -989,3 +989,4 @@ TyrantlionAntlion.DisplayName: Antlion
 DesertEagleHoldout.DisplayName: Desert Eagle
 SandstoneRocks.DisplayName: Sandstone Rocks
 DerplingTongue.DisplayName: Bloodsucking Tongue
+RefractorBlasterHoldout.DisplayName: Refractor Blaster Holdout

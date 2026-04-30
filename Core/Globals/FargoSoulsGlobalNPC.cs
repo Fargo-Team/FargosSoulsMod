@@ -10,8 +10,10 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Armor.Adept;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -50,7 +52,6 @@ namespace FargowiltasSouls.Core.Globals
 #pragma warning disable CA2211
 
         public static int boss = -1;
-        public static int vagrantSoul = -1;
 #pragma warning restore CA2211
 
         public bool BrokenArmor;
@@ -216,8 +217,6 @@ namespace FargowiltasSouls.Core.Globals
                 boss = npc.whoAmI;
             if (!LumUtils.AnyBosses())
                 boss = -1;
-            if (!NPC.AnyNPCs(ModContent.NPCType<VagrantSoul>()))
-                vagrantSoul = -1;
 
             bool retval = base.PreAI(npc);
             if (TimeFrozen)
@@ -1119,6 +1118,12 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.DD2DarkMageT1:
                 case NPCID.DD2DarkMageT3:
+                    int armorChance = npc.type == NPCID.DD2DarkMageT1 ? 1 : 2;
+                    npcLoot.Add(ItemDropRule.FewFromOptionsNotScalingWithLuck(2, armorChance, [
+                        ModContent.ItemType<AdeptGlasses>(),
+                        ModContent.ItemType<AdeptRobe>(),
+                        ModContent.ItemType<AdeptLeggings>()
+                    ]));
                     npcLoot.Add(BossDrop(ModContent.ItemType<DarkTome>(), true));
                     break;
 
@@ -1384,6 +1389,9 @@ namespace FargowiltasSouls.Core.Globals
             {
                 shop.Add(new Item(ModContent.ItemType<TerrysChocolateOrange>()) { shopCustomPrice = Item.buyPrice(platinum: 1) });
             }
+
+            if (shop.NpcType == ModContent.NPCType<LumberJack>())
+                shop.Add(new Item(ModContent.ItemType<HandsomeLumberJack>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
         }
         public override void ModifyActiveShop(NPC npc, string shopName, Item[] items)
         {

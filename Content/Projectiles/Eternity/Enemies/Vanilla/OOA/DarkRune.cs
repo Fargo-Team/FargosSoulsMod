@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             {
                 Projectile.ai[1]++;
                 float speed = (Projectile.ai[1] * Projectile.ai[1]) / 120 - 4f;
+                speed = MathHelper.Clamp(speed, 0, 24);
                 Projectile.velocity = speed * Vector2.UnitX.RotatedBy(target);
             }
         }

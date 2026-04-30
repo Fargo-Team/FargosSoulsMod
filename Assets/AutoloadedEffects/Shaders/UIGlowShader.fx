@@ -11,7 +11,7 @@ float gapWidth;
 float2 anchorPoint;
 float2 screenSize;
 
-const float TWO_PI = 6.283185f;
+static const float TWO_PI = 6.283185f;
 
 float InverseLerp(float a, float b, float t)
 {
@@ -22,11 +22,11 @@ float4 ShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLO
 {
     float2 worldUV = screenSize * uv;
 
-    float distance = distance(worldUV, anchorPoint);
+    float Distance = distance(worldUV, anchorPoint);
     float angle = atan2(worldUV.y - anchorPoint.y, worldUV.x - anchorPoint.x);
     float4 adjustedTime = 0.6f * timer;
     
-    float colorMult = InverseLerp(radius, radius * 0.1f, distance);
+    float colorMult = InverseLerp(radius, radius * 0.1f, Distance);
     angle += TWO_PI + (0.02f * spinSpeed * adjustedTime);
     
     if (angle % (TWO_PI / gapCount) < gapWidth)

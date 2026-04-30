@@ -3386,11 +3386,6 @@ Lightslinger: {
 		''' */
 }
 
-WiresPainting: {
-	// DisplayName: Wires Painting
-	// Tooltip: Look inside
-}
-
 PrismaRegalia: {
 	// DisplayName: Prisma Regalia
 	/* Tooltip:
@@ -4311,4 +4306,73 @@ DeviQuestToggle: {
 		[c/ff0000:Debug item]
 		Toggles the Deviantt Quest Board UI
 		''' */
+}
+
+PlanksPanel: {
+	// DisplayName: Living Wood Planks Panel
+	// Tooltip: ""
+}
+
+AdeptGlasses: {
+	// DisplayName: Adept Glasses
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptLeggings: {
+	// DisplayName: Adept Leggings
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptRobe: {
+	// DisplayName: Adept Robe
+	/* Tooltip:
+		'''
+		Increases your max number of sentries by 1
+		5% increased summon damage
+		''' */
+}
+
+MysteriousMonolith: {
+	// DisplayName: Mysterious Monolith
+	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
+}
+
+HandsomeLumberJack: {
+	// DisplayName: Handsome LumberJack
+	// Tooltip: "'Joe O. V.'"
+}
+
+SquirrelBlueprint: {
+	// DisplayName: Trojan Squirrel Blueprint
+	// Tooltip: "'Donald Mor.'"
+}
+
+TapedAcorn: {
+	// DisplayName: Taped Acorn
+	// Tooltip: "'Perry E.'"
+}
+
+MonolithofTheCosmos: {
+	// DisplayName: Monolith of The Cosmos
+	// Tooltip: "'Harness the power of the cosmos'"
+}
+
+EternalMonolith: {
+	// DisplayName: Eternal Monolith
+	// Tooltip: "'Sustain the power of Eternity'"
+}
+
+PlanksPanelWallItem: {
+	// DisplayName: Living Wood Planks Panel Wall
+	// Tooltip: ""
+}
+
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
+}
+
+TyrantlionMask: {
+	// DisplayName: Tyrantlion Mask
+	// Tooltip: ""
 }

@@ -3,6 +3,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Projectile.height = 42;
             Projectile.hostile = false;
             Projectile.friendly = false;
-            Projectile.tileCollide = false;
+            Projectile.tileCollide = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60 * 8;
             Projectile.light = 1;
@@ -39,6 +40,18 @@ namespace FargowiltasSouls.Content.Items.Summons
             base.OnSpawn(source);
         }
         private float panInterpolant;
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.velocity.X != oldVelocity.X && Math.Abs(oldVelocity.X) > 1f)
+            {
+                Projectile.velocity.X = oldVelocity.X * -0.9f;
+            }
+            if (Projectile.velocity.Y != oldVelocity.Y && Math.Abs(oldVelocity.Y) > 1f)
+            {
+                Projectile.velocity.Y = oldVelocity.Y * -0.9f;
+            }
+            return false;
+        }
         public override void AI()
         {
             int baronType = ModContent.NPCType<BanishedBaron>();
@@ -64,6 +77,11 @@ namespace FargowiltasSouls.Content.Items.Summons
                 }
             }
             Projectile.velocity *= 0.978f;
+
+            if (!Collision.WetCollision(Projectile.position, Projectile.width, Projectile.height))
+            {
+                Projectile.velocity.Y += 0.4f;
+            }
 
             if (Projectile.velocity.ToRotation() > MathHelper.Pi)
             {

@@ -84,6 +84,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Vector2 origin2 = frame.Size() / 2;
             SpriteEffects flip = Projectile.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * Projectile.scale;
+                Color glowColor = Color.White;
+
+                Main.EntitySpriteDraw(text, Projectile.Center + afterimageOffset - Main.screenPosition, frame, lightColor * Projectile.Opacity, Projectile.rotation, origin2, Projectile.scale, flip, 0);
+            }
+            Main.spriteBatch.ResetToDefault();
+
             Main.EntitySpriteDraw(text, Projectile.Center - Main.screenPosition, frame, lightColor * Projectile.Opacity, Projectile.rotation, origin2, Projectile.scale, flip, 0);
 
             return false;

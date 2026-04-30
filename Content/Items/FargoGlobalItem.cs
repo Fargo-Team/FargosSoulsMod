@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Armor.Squirrel;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -40,6 +41,16 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.type == ItemID.RottenChunk)
                 item.ammo = ItemID.RottenChunk;
+        }
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if ((item.type == ItemID.Feather || item.type == ItemID.GiantHarpyFeather) && source is EntitySource_Loot loot && loot.Entity is NPC npc && npc.type == ModContent.NPCType<Harpoyle>())
+            {
+                item.color = Color.Lime;
+                if (Main.netMode != NetmodeID.SinglePlayer)
+                    NetMessage.SendData(MessageID.ItemTweaker, number: item.whoAmI);
+            }
+            base.OnSpawn(item, source);
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
@@ -559,7 +570,7 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            if (Main.LocalPlayer.HasEffectEnchant<SpiderEffect>() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            if (Main.LocalPlayer.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
             {
                 //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
                 //probably not the best way to do this but it works
@@ -567,7 +578,7 @@ namespace FargowiltasSouls.Content.Items
                 {
                     int crit = Main.LocalPlayer.GetWeaponCrit(item);
                     if (crit > 0)
-                        tooltip.Text = "[i:FargowiltasSouls/SpiderEnchant] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
+                        tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }
             }
 

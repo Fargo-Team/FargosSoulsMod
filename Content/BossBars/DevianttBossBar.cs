@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.BossBars
             return null;
         }
 
+        /*
         public Asset<Texture2D> Frame;
 
         public Asset<Texture2D> Bars;
@@ -113,7 +114,7 @@ namespace FargowiltasSouls.Content.BossBars
                     BigProgressBarHelper.DrawHealthText(spriteBatch, barPosition, textOffset, life, lifeMax);
             }
             return false;
-        }
+        }*/
 
         public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
         {

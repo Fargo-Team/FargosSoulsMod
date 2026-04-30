@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
-            Origin = LumUtils.FindGroundVertical(Origin.ToTileCoordinates()).ToWorldCoordinates();
+            Origin = FargoSoulsUtil.FindGround(Origin);
         }
         public override bool? CanDamage()
         {
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         if (Main.netMode != NetmodeID.Server)
                         {
                             Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                            pos.Y = Math.Min(pos.Y, LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y);
+                            pos.Y = Math.Min(pos.Y, FargoSoulsUtil.FindGround(pos).Y);
                             pos.Y += Main.rand.Next(-6, 6);
                             Particle p = new Bubble(pos, -Vector2.UnitY * 16, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                             p.Spawn();
@@ -195,6 +195,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 for (int j = 0; j < 4; j++)
                 {
                     Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                }
+                for (int i = 1; i <= 3; i++)
+                {
+                    Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width / 2), Main.rand.NextFloat(Projectile.height / 2));
+                    Vector2 velocity = (Vector2.UnitX * 8).RotatedByRandom(MathHelper.TwoPi);
+                    Gore.NewGore(Projectile.GetSource_FromThis(), pos, velocity, ModContent.Find<ModGore>(Mod.Name, $"BaronMineGore{i}").Type, Projectile.scale);
                 }
             }
 
@@ -294,6 +300,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         else
                             positions.Add(position);
                         i++;
+                            
                     }
                 i = 0;
                 foreach (var pos in positions)
@@ -317,7 +324,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
 
-                Color sColor = Color.Red * 0.75f;
+                Color sColor = Color.DeepPink * 0.75f;
                 sColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
                 Main.EntitySpriteDraw(spikesGlow, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), sColor, num165, origin2, Projectile.scale, effects, 0);
@@ -327,7 +334,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
             float ratio = Projectile.localAI[0] / EndTime;
-            Color spikesColor = Color.Lerp(Color.White, Color.Red, ratio);
+            Color spikesColor = Color.Lerp(Color.White, Color.DeepPink, ratio);
             Main.EntitySpriteDraw(glow, minePosition, new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
 
             Main.EntitySpriteDraw(spikesGlow, minePosition, new Rectangle?(rectangle), spikesColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);

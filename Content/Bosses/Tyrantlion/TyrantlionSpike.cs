@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -19,10 +20,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
+            Main.projFrames[Type] = 3;
         }
-        public static int BaseWidth => 50;
-        public static int BaseHeight => 150;
+        public static int BaseWidth => 100;
+        public static int BaseHeight => 330;
         public override void SetDefaults()
         {
             Projectile.width = BaseWidth;
@@ -32,7 +33,6 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.scale = 2f;
             Projectile.timeLeft = 60 * 60 * 60;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
 
@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public ref float Owner => ref Projectile.ai[2];
 
         public ref float SpriteVariant => ref Projectile.localAI[2];
+        public static Color DustColor => Color.Lerp(Color.Lerp(Color.OrangeRed, Color.Goldenrod, 0.4f), Color.DarkGray, 0.4f);
         public override void AI()
         {
             int ownerid = (int)Owner;
@@ -62,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (Timer <= spawnTime)
             {
                 float progress = Timer / spawnTime;
-                Projectile.scale = progress * 2;
+                Projectile.scale = progress;
                 Projectile.position = Projectile.Center;
                 Projectile.width = (int)(BaseWidth * Projectile.scale);
                 Projectile.height = (int)(BaseHeight * Projectile.scale);
@@ -86,8 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
                     vel *= Main.rand.NextFloat(2f, 6f) * Projectile.scale;
                     vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                    p.Spawn();
+                    Tyrantlion.SmokeParticle(dustPos, vel, DustColor, 30, 1f, 1f);
                 }
             }
 
@@ -100,13 +100,12 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 Vector2 vel = -Direction * Vector2.UnitX;
                 vel *= Main.rand.NextFloat(1f, 14f);
                 vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
-                Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                p.Spawn();
+                Tyrantlion.SmokeParticle(dustPos, vel, DustColor, 30, 1f, 1f);
 
                 if (Math.Abs(ShatterTimer) >= telegraphTime)
                 {
                     Projectile.netUpdate = true;
-                    SoundEngine.PlaySound(SoundID.Item70, Projectile.Center);
+                    
 
                     for (int i = 0; i < 16; i++)
                     {
@@ -124,6 +123,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Projectile.Kill();
                         return;
                     }
+                    else
+                    {
+                        SoundEngine.PlaySound(FargosSoundRegistry.TyrantPillarCrunch, Projectile.Center);
+                    }
 
                     ShatterTimer = 0;
                 }
@@ -132,12 +135,31 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath43, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.TyrantPillarCrunch, Projectile.Center);
 
             if (!Main.dedServ)
             {
-                for (int i = 0; i < 12; i++)
-                    Gore.NewGore(Projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, $"BrickGore{Main.rand.Next(5, 7)}").Type, 1f);
+                void Spawn(string name)
+                {
+                    Gore.NewGore(Projectile.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Zero, ModContent.Find<ModGore>(Mod.Name, name).Type, 1f);
+                }
+
+                int midSize = 3;
+                int smallSize = 7;
+                string midSizeName = "SandstoneMidSized";
+                string smallSizename = "Sandstone";
+
+                int amount = 16;
+                for (int i = 0; i < amount; i++)
+                {
+                    Spawn(smallSizename + "Gore" + Main.rand.Next(smallSize));
+                }
+
+                amount = 3;
+                for (int i = 0; i < amount; i++)
+                {
+                    Spawn(midSizeName + "Gore" + Main.rand.Next(midSize));
+                }
             }
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -150,9 +172,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (SpriteVariant == 0)
             {
                 SpriteVariant = 1;
-                Projectile.frame = Main.rand.Next(3);
-                if (Main.rand.NextBool(500))
-                    Projectile.frame = 3;
+                Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
+                //if (Main.rand.NextBool(500))
+                //    Projectile.frame = 3;
             }
             Vector2 drawCenter = Projectile.Center;
             if (ShatterTimer > 0)

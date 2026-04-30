@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Achievements;
+using FargowiltasSouls.Content.Achievements.Boss;
+using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
@@ -278,9 +279,9 @@ namespace FargowiltasSouls.Core.Globals
             //layers
             int x = spawnInfo.SpawnTileX;
             int y = spawnInfo.SpawnTileY;
-            bool cavern = y >= Main.maxTilesY * 0.4f && y <= Main.maxTilesY * 0.8f;
-            bool underground = y > Main.worldSurface && y <= Main.maxTilesY * 0.4f;
-            bool surface = y < Main.worldSurface && !spawnInfo.Sky;
+            bool cavern = spawnInfo.Player.ZoneRockLayerHeight;
+            bool underground = spawnInfo.Player.ZoneDirtLayerHeight;
+            bool surface =  !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
             bool wideUnderground = cavern || underground;
             bool underworld = spawnInfo.Player.ZoneUnderworldHeight;
             bool sky = spawnInfo.Sky;
@@ -404,11 +405,6 @@ namespace FargowiltasSouls.Core.Globals
                     }
 
                     //height-independent biomes
-                    if (jungle)
-                    {
-                        if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && normalSpawn)
-                            pool[NPCID.Parrot] = .01f;
-                    }
 
                     if (mushroom && normalSpawn)
                     {
@@ -602,7 +598,22 @@ namespace FargowiltasSouls.Core.Globals
                     for (int i = 0; i < Main.maxPlayers; i++)
                     {
                         if (Main.myPlayer == Main.player[i].whoAmI)
+                        {
                             ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();
+                        }
+                    }
+                }
+            }
+
+            if (npc.boss && npc.life <= 0)
+            {
+                for (int i = 0; i < Main.maxPlayers; i++)
+                {
+                    if (Main.myPlayer == Main.player[i].whoAmI)
+                    {
+                        Main.player[i].TryGetModPlayer<ReviveAchievementPlayer>(out ReviveAchievementPlayer result);
+                        if (result != null && result.hasRevived)
+                            ModContent.GetInstance<ReviveAchievement>().Condition.Complete();
                     }
                 }
             }
@@ -664,13 +675,13 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Demon:
                 case NPCID.VoodooDemon:
-                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 1, 2));
+                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 2, 3));
                     break;
 
                 case NPCID.Hellbat:
                 case NPCID.Lavabat:
                 case NPCID.LavaSlime:
-                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 2));
+                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 4));
                     break;
 
                 case NPCID.SnowFlinx:

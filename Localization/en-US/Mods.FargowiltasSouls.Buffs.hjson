@@ -195,7 +195,7 @@ BloodDrinkerBuff: {
 
 BloodthirstyBuff: {
 	DisplayName: Bloodthirsty
-	Description: Hugely increased enemy spawn rate
+	Description: Increased enemy spawn rate
 }
 
 ClippedWingsBuff: {

@@ -360,7 +360,7 @@
         "y": 0.5
       }
     },
-    "SmallFeatherParticle": {
+    "FeatherParticle": {
       "frame": {
         "x": 307,
         "y": 362,

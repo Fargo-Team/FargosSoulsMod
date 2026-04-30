@@ -27,7 +27,7 @@ float4 ShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) : COLO
     float4 adjustedTime = 0.6f * timer;
     
     float colorMult = InverseLerp(radius, radius * 0.1f, Distance);
-    angle += TWO_PI + (0.03f * spinSpeed * adjustedTime);
+    angle += TWO_PI + (0.02f * spinSpeed * adjustedTime);
     
     if (angle % (TWO_PI / gapCount) < gapWidth)
     {

@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (player.Distance(Projectile.Center) > 2500)
                 Projectile.Center = player.Center;
 
-            Vector2 cursorPos = Main.MouseWorld;
+            Vector2 cursorPos = player.FargoSouls().GetLocalMousePosition();
             float rotToCursor = Projectile.Center.AngleTo(cursorPos);
             float cursorDist = Projectile.Distance(cursorPos);
 

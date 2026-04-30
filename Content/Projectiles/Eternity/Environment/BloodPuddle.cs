@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 target.AddBuff(ModContent.BuffType<BleedingOutBuff>(), 2);
 
                 if (NPC.ai[1] % 50 == 0)
-                    SoundEngine.PlaySound(SoundID.Item3 with { Volume = 0.75f, Pitch = 1.5f }, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Item3 with { Volume = 0.75f, Pitch = 1.5f }, target.Center);
 
                 if (NPC.ai[1] >= 160)
                 {

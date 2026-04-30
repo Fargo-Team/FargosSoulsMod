@@ -333,6 +333,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool noDodge;
         public bool NoMomentum;
         public bool Bloodthirsty;
+        public float BloodthirstyObstruction;
         public bool Unlucky;
         public bool DisruptedFocus;
         public bool BaronsBurden;

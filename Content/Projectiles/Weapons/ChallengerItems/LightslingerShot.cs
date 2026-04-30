@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Projectile.usesIDStaticNPCImmunity = true;
                 Projectile.idStaticNPCHitCooldown = 3;
                 Projectile.timeLeft = (int)Math.Round(MathHelper.TwoPi / RotationSpeed);
-
+                Projectile.netUpdate = true;
                 for (int i = 0; i < 3; i++)
                 {
                     Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.PinkTorch);

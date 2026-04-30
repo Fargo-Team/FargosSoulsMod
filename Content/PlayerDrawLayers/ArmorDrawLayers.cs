@@ -350,9 +350,12 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
-            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -12 : 12, player.gravDir == -1 ? 0 : -4) + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
+            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -10 : 14, player.gravDir == -1 ? 0 : 8) 
+                + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiTail").Value;
             Rectangle rect = new((texture.Width / 4) * fargoplayer.ArmorTailFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);
+
+            float rotation = player.velocity.Y / 30f * player.direction;
 
             if (!player.isDisplayDollOrInanimate)
             {
@@ -373,8 +376,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition,
                 new Rectangle?(rect),
                 drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorBody, drawInfo.shadow),
-                drawInfo.drawPlayer.bodyRotation,
-                (rect.Size() / 2),
+                drawInfo.drawPlayer.bodyRotation + rotation,
+                new Vector2(21, 41),
                 1f,
                 drawInfo.playerEffect);
             shoulderitem.shader = drawInfo.cBody;

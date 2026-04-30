@@ -119,10 +119,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
         public static int PillarCooldownMax => 3;
-        public static Color DustColor => Color.Lerp(Color.Gold, Color.DarkGray, 0.5f);
+        public static Color DustColor => new(218f / 255, 206f / 255, 110f / 255);
         public static void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
         {
-            new SandParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+            new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
 
             if (Main.rand.NextBool(4))
                 new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
@@ -505,7 +505,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Vector2 vel = -Vector2.UnitY + Vector2.UnitX * direction;
                     vel *= Main.rand.NextFloat(1f, 10);
                     vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SandParticle(pos, vel, DustColor, 30, 0.7f, 1f);
+                    Particle p = new SmokeCloudParticle(pos, vel, DustColor, 30, 0.7f, 1f);
                     p.Spawn();
                 }
 

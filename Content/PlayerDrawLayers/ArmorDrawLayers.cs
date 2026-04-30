@@ -347,15 +347,15 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
             Player player = drawInfo.drawPlayer;
-
+            player.AddBuff(Terraria.ID.BuffID.Gravitation, 1000);
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
-            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -10 : 14, player.gravDir == -1 ? 0 : 8) 
+            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -8 : 12, player.gravDir == -1 ? 16 : 8) 
                 + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiTail").Value;
             Rectangle rect = new((texture.Width / 4) * fargoplayer.ArmorTailFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);
 
-            float rotation = player.velocity.Y / 30f * player.direction;
+            float rotation = player.velocity.Y / 26f * player.direction;
 
             if (!player.isDisplayDollOrInanimate)
             {

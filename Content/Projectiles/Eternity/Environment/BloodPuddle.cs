@@ -1,9 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -33,10 +33,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
             NPC.lifeMax = Main.hardMode ? 150 : 20;
             NPC.damage = 0;
 
-            NPC.width = 20;
-            NPC.height = 20;
-            NPC.noTileCollide = true;
-            NPC.noGravity = true;
+            NPC.width = 24;
+            NPC.height = 16;
             NPC.knockBackResist = 0f;
             NPC.aiStyle = -1;
             NPC.timeLeft = 900;
@@ -88,10 +86,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 }
             }
 
-            if (!Collision.SolidCollision(NPC.Bottom - Vector2.UnitY * 10, 1, 1))
-            {
-                NPC.position.Y += 1;
-            }
             Player target = null;
             if (NPC.ai[0] == 0)
             {
@@ -126,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 target.AddBuff(ModContent.BuffType<BleedingOutBuff>(), 2);
 
                 if (NPC.ai[1] % 50 == 0)
-                    SoundEngine.PlaySound(SoundID.Item3 with { Volume = 0.75f, Pitch = 1.5f }, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Item3 with { Volume = 0.75f, Pitch = 1.5f }, target.Center);
 
                 if (NPC.ai[1] >= 160)
                 {
@@ -137,12 +131,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                     NPC.StrikeInstantKill();
                 }
             }
+
+            if (Main.rand.NextBool(5) && NPC.velocity.Y == 0)
+            {
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.VampireHeal, Scale: 1.5f);
+                Main.dust[d].noGravity = true;
+                Main.dust[d].velocity = Vector2.Zero;
+                Main.dust[d].velocity.Y -= 3;
+            }
         }
         public override void OnKill()
         {
             for (int i = 0; i < 27; i++)
             {
-                Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Blood, Main.rand.NextFloat(0, 7), Main.rand.NextFloat(0, 7));
+                Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Blood, Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-3, 3));
             }
             if (NPC.ai[0] == 1 && ((int)NPC.ai[2]).IsWithinBounds(Main.maxPlayers))
             {
@@ -186,26 +188,19 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                         int frame = (int)pos.Distance(target.Center) / (int)(veinFrameHeight * NPC.scale * 0.5f) % 5;
                         frame += (int)NPC.localAI[2];
                         if (frame > 4) frame -= 5;
-                        frame = (int)NPC.localAI[2];
-                        //Main.NewText(frame);
                         spriteBatch.Draw(vein.Value, pos - Main.screenPosition + shakeOffset, new Rectangle(0, veinFrameHeight * frame, vein.Width(), veinFrameHeight), drawColor, NPC.AngleTo(target.Center) + MathHelper.PiOver2, new Vector2(vein.Width(), veinFrameHeight) / 2, NPC.scale * 0.5f, SpriteEffects.None, 0);
                     }
-
                 }
             }
-            else
-            {
 
-            }
-
-            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition - new Vector2(0, 5), new Rectangle(0, frameHeight * Frame, t.Width(), frameHeight), drawColor, NPC.rotation, new Vector2(t.Width(), frameHeight) / 2, NPC.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, 2), new Rectangle(0, frameHeight * Frame, t.Width(), frameHeight), drawColor, NPC.rotation, new Vector2(t.Width(), frameHeight) / 2, NPC.scale, SpriteEffects.None, 0);
 
             // the famous "please pay attention to me" glow
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             float lerp = MathF.Pow(MathF.Sin(NPC.ai[1] * MathF.Tau / 55), 2f);
             Color glowColor = Color.White;
             float glowOpacity = lerp * 0.75f;
-            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition - new Vector2(0, 5), new Rectangle(0, frameHeight * Frame, t.Width(), frameHeight), glowColor * glowOpacity, NPC.rotation, new Vector2(t.Width(), frameHeight) / 2, NPC.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, 2), new Rectangle(0, frameHeight * Frame, t.Width(), frameHeight), glowColor * glowOpacity, NPC.rotation, new Vector2(t.Width(), frameHeight) / 2, NPC.scale, SpriteEffects.None, 0);
             Main.spriteBatch.ResetToDefault();
             return false;
         }

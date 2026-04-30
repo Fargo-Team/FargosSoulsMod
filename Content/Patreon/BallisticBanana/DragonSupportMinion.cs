@@ -98,8 +98,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     ShotTimer = ShotCooldown(Projectile);
                     Vector2 dir = mouth.SafeDirectionTo(closestMinion.Center);
                     Projectile.velocity -= dir * 3;
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), mouth, dir * 15, ModContent.ProjectileType<DragonSupportFireball>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), mouth, dir * 15, ModContent.ProjectileType<DragonSupportFireball>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     if (!Main.dedServ)
                         SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, Projectile.Center);
                 }

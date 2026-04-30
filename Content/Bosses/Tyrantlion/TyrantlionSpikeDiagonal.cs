@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -65,16 +66,22 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 }
                 Projectile.Bottom = pos;
 
-                for (int i = -1; i <= 1; i += 2)
+                for (int j = 0; j < 2; j++)
                 {
-                    Vector2 dustPos = Projectile.Bottom + i * Vector2.UnitX * Projectile.width / 2;
-                    dustPos = Tyrantlion.FindGround(dustPos);
-                    Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
-                    vel *= Main.rand.NextFloat(2f, 6f) * Projectile.scale;
-                    vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SmokeParticle(dustPos, vel, Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f), 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                    p.Spawn();
+                    for (int i = -1; i <= 1; i += 2)
+                    {
+                        Vector2 dustPos = Projectile.Bottom + i * Vector2.UnitX * Projectile.width / 2;
+                        dustPos = Tyrantlion.FindGround(dustPos);
+                        Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
+                        vel *= Main.rand.NextFloat(2f, 6f) * Projectile.scale;
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
+
+                        Dust.NewDust(dustPos - Vector2.UnitX * 4, 8, 2, DustID.Sand, 0, -1);
+
+                        Tyrantlion.SmokeParticle(dustPos, vel, Tyrantlion.DustColor, 30, 0.7f, 0.7f);
+                    }
                 }
+                
             }
             if (Projectile.timeLeft < 10)
             {

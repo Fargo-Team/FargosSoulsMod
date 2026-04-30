@@ -4302,7 +4302,15 @@ PlanksPanelWallItem: {
 	// DisplayName: Living Wood Planks Panel Wall
 	// Tooltip: ""
 }
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
+}
 
+TyrantlionMask: {
+	// DisplayName: Tyrantlion Mask
+	// Tooltip: ""
+}
 AcornPile: {
 	// DisplayName: Acorn Pile
 	// Tooltip: ""

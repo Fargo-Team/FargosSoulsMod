@@ -1,0 +1,38 @@
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Projectiles;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Tiles
+{
+    public class AcornPileTile : ModTile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override void SetStaticDefaults()
+        {
+            MineResist = 0.5f;
+            Main.tileSolid[Type] = false;
+            Main.tileBlockLight[Type] = false;
+            Main.tileNoAttach[Type] = true;
+            Main.tileLavaDeath[Type] = true;
+            Main.tileWaterDeath[Type] = true;
+
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.Falling[Type] = true;
+            TileID.Sets.FallingBlockProjectile[Type] = new TileID.Sets.FallingBlockProjectileInfo(ModContent.ProjectileType<AcornPileProjectile>(), 0);
+            TileID.Sets.CanPlaceNextToNonSolidTile[Type] = true;
+
+            DustType = DustID.WoodFurniture;
+
+            AddMapEntry(new Color(77, 58, 44));
+        }
+
+        public override void NumDust(int i, int j, bool fail, ref int num)
+        {
+            num = fail ? 1 : 4;
+        }
+
+    }
+}

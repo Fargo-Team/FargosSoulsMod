@@ -1,5 +1,4 @@
-﻿using System.IO;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;

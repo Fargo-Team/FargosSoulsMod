@@ -3,52 +3,82 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
+using Terraria.Audio;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 {
     public class GiantTortoise : EModeNPCBehaviour
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.GiantTortoise);
-
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, Main.rand.Next(2, 6));
-        }
-
+        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.GiantTortoise, NPCID.IceTortoise);
         public override void AI(NPC npc)
         {
-            base.AI(npc);
+            ref float bounceCount = ref npc.localAI[0];
+            if (npc.ai[0] == 3 && bounceCount < 10)
+                npc.knockBackResist = 0.8f;
+            else if (npc.knockBackResist == 0.8f)
+                npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
 
-            npc.reflectsProjectiles =
-                npc.ai[0] == 3f //spinning
-                && npc.HasValidTarget //while near player or line of sight
-                && (npc.Distance(Main.player[npc.target].Center) < 10 * 16 || Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0));
+            if (npc.ai[0] == 3)
+            {
+                npc.rotation += npc.ai[2] / 2 * npc.direction; //spin faster
+
+                if (npc.velocity.Y > -0.5f) //gravity up
+                    npc.GravityMultiplier *= 2;
+
+                if (npc.ai[1] >= 89 && bounceCount < 2) //extend spin if it hasnt bounced twice
+                {
+                    npc.ai[1] = 30;
+                    bounceCount++;
+                }
+            }
+            if (npc.ai[0] == 4)
+                bounceCount = 0;
         }
 
-        public override void SafeOnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
+        public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)
         {
-            base.SafeOnHitByItem(npc, player, item, hit, damageDone);
+            npc.justHit = false; //dont interrupt spin timer
+            if (npc.ai[0] == 3)
+            {
+                npc.GetTileCollisionParameters(out var cPosition, out var cWidth, out var cHeight);
+                ApplyTileCollisionDetour(npc, false, cPosition, cWidth, cHeight);
+                npc.localAI[0]++;
+            }
+        }
 
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.GiantTortoise");
-            if (npc.type == NPCID.GiantTortoise)
-                player.Hurt(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(player.name)), hit.Damage / 2, 0);
+        public static bool ApplyTileCollisionDetour(NPC npc, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+        {
+            if (npc.ai[0] == 3 && npc.ai[1] >= 4 && npc.localAI[0] < 10)
+            {
+                npc.velocity = Collision.TileCollision(cPosition, npc.velocity, cWidth, cHeight, fall, fall);
+                if (npc.velocity != npc.oldVelocity)
+                {
+                    if (npc.velocity.X != 0f && npc.velocity.X != npc.oldVelocity.X)
+                        npc.velocity.X = -npc.oldVelocity.X * 0.8f;
+
+                    if (npc.velocity.Y != 0f && npc.velocity.Y != npc.oldVelocity.Y)
+                        npc.velocity.Y = -npc.oldVelocity.Y * 0.8f;
+
+                    npc.ai[3] = npc.velocity.X;
+                    npc.localAI[0]++;
+
+                    if (npc.soundDelay == 0)
+                    {
+                        SoundEngine.PlaySound(SoundID.NPCHit42 with { MaxInstances = 1, Pitch = 0.5f }, npc.Center);
+                        npc.soundDelay = 10;
+                    }
+                }
+                return false;
+            }
+
+            return true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-
-            target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-            target.velocity = Vector2.Normalize(target.Center - npc.Center) * 30;
         }
     }
 }

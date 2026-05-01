@@ -9,6 +9,8 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
@@ -68,6 +70,7 @@ namespace FargowiltasSouls
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
+            On_NPC.ApplyTileCollision += TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
 
@@ -123,6 +126,7 @@ namespace FargowiltasSouls
             On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
+            On_NPC.ApplyTileCollision -= TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
 
@@ -211,6 +215,28 @@ namespace FargowiltasSouls
         {
             orig(plr, Type);
 
+        }
+
+        private void TileCollisionNPC(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+        {
+            bool disableVanillaCollision = false;
+            if (WorldSavingSystem.EternityMode)
+            {
+                switch (self.type)
+                {
+                    case NPCID.GiantTortoise:
+                    case NPCID.IceTortoise:
+                        disableVanillaCollision = !GiantTortoise.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+
+                    case NPCID.GiantShelly:
+                    case NPCID.GiantShelly2:
+                        disableVanillaCollision = !GiantShelly.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+                }
+            }
+            if (!disableVanillaCollision)
+                orig(self, fall, cPosition, cWidth, cHeight);
         }
 
         private int AllowSouls(On_ItemSlot.orig_PickItemMovementAction orig, Item[] inv, int context, int slot, Item checkItem)

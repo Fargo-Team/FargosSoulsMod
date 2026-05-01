@@ -1,7 +1,12 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using System.IO;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 {
@@ -9,58 +14,51 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SpikeBall);
 
-        public int Counter;
-        public bool OutsideDungeon;
-
-        public override void OnFirstTick(NPC npc)
+        public bool SpawnedByDungeonSlime;
+        public NPC DungeonSlime;
+        public override bool SafePreAI(NPC npc)
         {
-            base.OnFirstTick(npc);
-
-            /*if (Framing.GetTileSafely(npc.Center).WallType == WallID.LihzahrdBrickUnsafe)
-            {
-                npc.damage *= 3;
-                npc.defDamage *= 3;
-            }
-
-            int p = npc.FindClosestPlayer();
-            if (p != -1 && !Main.player[p].ZoneDungeon)
-                OutsideDungeon = true;*/
+            return base.SafePreAI(npc);
         }
 
         public override void AI(NPC npc)
         {
-            base.AI(npc);
-
-            /*if (OutsideDungeon)
+            if (npc.ai[3] != 1) npc.ai[3] = 1;
+            if (DungeonSlime != null && DungeonSlime.Alive())
             {
-                if (++Counter > 1800)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), npc.damage, 0f, Main.myPlayer);
-                    npc.life = 0;
-                    npc.HitEffect();
-                    npc.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
-                }
-                else if (Counter > 1800 - 300)
-                {
-                    int dust = Dust.NewDust(npc.Center, 0, 0, DustID.Torch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, default, 2f);
-                    Main.dust[dust].velocity *= 2f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        Main.dust[dust].scale += 0.5f;
-                        Main.dust[dust].noGravity = true;
-                    }
-                }
-            }*/
+                npc.ai[1] = DungeonSlime.Center.X;
+                npc.ai[2] = DungeonSlime.Center.Y;
+                npc.position += DungeonSlime.velocity;
+
+                if (DungeonSlime.type != NPCID.DungeonSlime)
+                    Kill(npc);
+            }
+            else Kill(npc);
+        }
+
+        public void Kill(NPC npc)
+        {
+            npc.active = false;
+            SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak, npc.Center);
+            if (SpawnedByDungeonSlime)
+                Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, npc.velocity, ModContent.ProjectileType<LooseSpikeBall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
+        }
+
+        public override bool CheckDead(NPC npc)
+        {
+            if (DungeonSlime == null || !DungeonSlime.Alive())
+            {
+                npc.life = 0;
+                npc.dontTakeDamage = false;
+                npc.HitEffect();
+                return true;
+            }
+            return base.CheckDead(npc);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
             target.AddBuff(BuffID.BrokenArmor, 600);
-            //if (OutsideDungeon)
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
         }
     }
 }

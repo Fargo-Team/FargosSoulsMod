@@ -39,15 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Timer++;
             int startupTime = 40;
 
-            if (Projectile.frameCounter > 5)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame >= Main.projFrames[Type])
-                {
-                    Projectile.frame = 0;
-                }
-            }
+            Projectile.Animate(5);
 
             if (Timer == ExplosionTime - 5 || Timer == ExplosionTime - 10)
             {
@@ -147,7 +139,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
 
             lightColor = Color.White;
-            return base.PreDraw(ref lightColor);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+
+            return false;
         }
     }
 }

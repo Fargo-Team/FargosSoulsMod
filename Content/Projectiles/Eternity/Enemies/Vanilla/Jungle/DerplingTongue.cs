@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             Projectile.height = 12;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 600;
+            Projectile.timeLeft = 180;
             Projectile.hide = true;
         }
         public List<VerletSegment> VerletChain;
@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             else if (Projectile.ai[1] == 0) //going outwards 
             {
                 //limited homing
-                if (Projectile.timeLeft <= 590 && target != null && target.Alive() && Projectile.Distance(target.Center) < 16*10 && Counter < 10)
+                if (Projectile.timeLeft <= 170 && target != null && target.Alive() && Projectile.Distance(target.Center) < 16*10 && Counter < 10)
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * 16;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / 8);
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             Projectile.velocity = Projectile.oldVelocity * -0.1f;
             Projectile.tileCollide = false;
             Projectile.netUpdate = true;
-            return base.OnTileCollide(oldVelocity);
+            return false;
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

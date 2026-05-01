@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                     else
                     {
                         npc.knockBackResist = npc.FargoSouls().defKnockBackResist / 2;
-                        if (target != null && target.Alive() && npc.Distance(target.Center) < 600)
+                        if (target != null && target.Alive() && npc.Distance(target.Center) < 600 && Collision.CanHitLine(npc.Top + npc.velocity, 0, 0, target.Center, 0, 0))
                         {
                             if (Counter++ >= 30)
                                 FireTongue();
@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 if (npc.velocity.Y == 0)
                 {
                     npc.velocity = Vector2.Zero;
-                    if (Counter >= 0 && target != null && target.Alive() && npc.Distance(target.Center) < 600)
+                    if (Counter >= 0 && target != null && target.Alive() && npc.Distance(target.Center) < 600 && Collision.CanHitLine(npc.Top + npc.velocity, 0, 0, target.Center, 0, 0))
                     {
                         FireTongue();
                     }

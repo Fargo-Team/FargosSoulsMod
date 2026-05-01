@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             npc.direction = npc.spriteDirection = Math.Sign(npc.velocity.X);
 
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.type != npc.type))
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.type != npc.type && n.realLife == -1))
             {
                 if (n.Distance(npc.Center) < AuraSize)
                 {

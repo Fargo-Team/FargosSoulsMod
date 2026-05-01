@@ -56,7 +56,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override ModItem Clone(Item newEntity)
         {
             ModItem clone = base.Clone(newEntity);
-            (clone as BoxofGizmos)?.storedItems = storedItems;
+            if ((clone as BoxofGizmos) != null)
+            {
+                (clone as BoxofGizmos)!.storedItems = storedItems;
+            }
             return clone;
         }
 

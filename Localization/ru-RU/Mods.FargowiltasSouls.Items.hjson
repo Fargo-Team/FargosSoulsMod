@@ -4308,6 +4308,7 @@ PlanksPanelWallItem: {
 	DisplayName: Стены из панели из досок из живой древесины
 	Tooltip: ""
 }
+
 TyrantlionRelic: {
 	// DisplayName: Tyrantlion Relic
 	// Tooltip: ""
@@ -4317,6 +4318,7 @@ TyrantlionMask: {
 	// DisplayName: Tyrantlion Mask
 	// Tooltip: ""
 }
+
 AcornPile: {
 	// DisplayName: Acorn Pile
 	// Tooltip: ""

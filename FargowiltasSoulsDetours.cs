@@ -23,6 +23,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
+using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Drawing;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
@@ -87,6 +88,8 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
 
+            On_UnlockableNPCEntryIcon.Update += CheckPortrait;
+
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage += PhantasmArrowRainFix;
@@ -138,6 +141,8 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles -= HermesBootVisuals;
             On_Player.RocketBootVisuals -= RocketBootVisuals;
+
+            On_UnlockableNPCEntryIcon.Update -= CheckPortrait;
 
             On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
@@ -926,6 +931,18 @@ namespace FargowiltasSouls
                 Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
+
+        public void CheckPortrait(On_UnlockableNPCEntryIcon.orig_Update orig, UnlockableNPCEntryIcon self, BestiaryUICollectionInfo providedInfo, Rectangle hitbox, EntryIconDrawSettings settings)
+        {
+            // Red PLEASE make any of your variables public for the love of all that is good in the world
+            NPC? npc = (NPC?)typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(self);
+            if (npc != null)
+            {
+                npc.FargoSouls().IsABestiaryPreview = !settings.IsPortrait;
+            }
+            orig(self, providedInfo, hitbox, settings);
+        }
+
         private int AI_130_FlameBurstTower_FindTarget(On_Projectile.orig_AI_130_FlameBurstTower_FindTarget orig, Projectile self, float sentryRadius, float angleRatioMax, Vector2 sentryPosition, bool canChangeDirection)
         {
             int value = orig(self, sentryRadius, angleRatioMax, sentryPosition, canChangeDirection);

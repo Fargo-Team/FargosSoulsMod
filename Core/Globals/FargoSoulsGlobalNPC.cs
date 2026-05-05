@@ -125,6 +125,13 @@ namespace FargowiltasSouls.Core.Globals
 
         static HashSet<int> RareNPCs = [];
 
+        /// <summary>
+        /// If true, this NPC corresponds to the miniature portrait displayed in the bestiary. <para/>
+        /// If false, this NPC corresponds to the full portrait displayed in the bestiary. <para/>
+        /// If null, this NPC does not correspond to any bestiary dummy.
+        /// </summary>
+        public bool? IsABestiaryPreview = null;
+
         #endregion
         public override void Load()
         {

@@ -1,4 +1,4 @@
-﻿AbomBoss_April.DisplayName: Босс Джавиз
+AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -424,3 +424,6 @@ AbomCage.DisplayName: Отвратт в клетке
 VagrantSoul.DisplayName: Странствующая душа
 // ShadowMaster.DisplayName: Shadow Master
 // Harpoyle.DisplayName: Harpoyle
+// Flonx.DisplayName: Flonx
+// Flonxling.DisplayName: Flonxling
+// Flunx.DisplayName: Flunx

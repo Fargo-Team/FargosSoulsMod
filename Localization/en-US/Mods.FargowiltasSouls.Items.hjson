@@ -4295,3 +4295,8 @@ AcornPile: {
 	DisplayName: Acorn Pile
 	Tooltip: ""
 }
+
+LivingWoodPlankWallItem: {
+	DisplayName: Living Wood Plank Wall
+	Tooltip: ""
+}

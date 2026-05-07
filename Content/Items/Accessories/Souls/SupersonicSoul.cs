@@ -32,9 +32,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            AddEffects(player, Item, hideVisual);
+            AddEffects(player, Item, hideVisual, 0.5f);
         }
-        public static void AddEffects(Player player, Item item, bool hideVisual)
+        public static void AddEffects(Player player, Item item, bool hideVisual, float moveSpeed = 0.125f)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             if (player.AddEffect<NoMomentum>(item))
                 modPlayer.NoMomentum = true;
 
-            player.moveSpeed += 0.5f;
+            player.moveSpeed += moveSpeed;
 
             if (player.AddEffect<SupersonicRocketBoots>(item))
             {

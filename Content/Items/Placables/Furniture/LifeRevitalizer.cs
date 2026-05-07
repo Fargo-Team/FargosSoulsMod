@@ -36,6 +36,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             Item.expert = true;
         }
     }
+    [LegacyName("LifeRevitalizerPlaced")]
 
     public class LifeRevitalizerTile : ModTile
     {

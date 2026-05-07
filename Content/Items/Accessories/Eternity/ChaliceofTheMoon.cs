@@ -130,8 +130,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Dictionary<int, PotionToggle> toggles = player.TryGetModPlayer(out FargoPlayer fPlayer) ? fPlayer.PotionToggler.Toggles : null!;
             foreach (int buff in ChaliceBuffs)
             {
-                if (toggles != null && toggles.Values.FirstOrDefault(v => v.BuffID == buff) is PotionToggle toggle && !toggle.ToggleBool)
-                    continue;
+                if (toggles != null && toggles.Values.FirstOrDefault(v => v.BuffID == buff) is PotionToggle toggle)
+                {
+                    fPlayer.ActivePotions.Add(buff);
+                    if (!toggle.ToggleBool)
+                        continue;
+                }
                 int duration = buff == BuffID.Lucky ? 60 * 60 * 15 : 2;
                 player.AddBuff(buff, duration);
             }

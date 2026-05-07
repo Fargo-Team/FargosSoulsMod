@@ -2544,31 +2544,6 @@ WillChampionRelic: {
 	// Tooltip: ""
 }
 
-AbomTrophy: {
-	// DisplayName: Abominationn Trophy
-	// Tooltip: ""
-}
-
-DeviTrophy: {
-	// DisplayName: Deviantt Trophy
-	// Tooltip: ""
-}
-
-EridanusTrophy: {
-	// DisplayName: Eridanus Trophy
-	// Tooltip: ""
-}
-
-MutantTrophy: {
-	// DisplayName: Mutant Trophy
-	// Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	// DisplayName: Trojan Squirrel Trophy
-	// Tooltip: ""
-}
-
 MutantStatue: {
 	// DisplayName: Mutant Statue
 	// Tooltip: ""
@@ -3283,11 +3258,6 @@ LifelightRelic: {
 	// Tooltip: ""
 }
 
-LifelightTrophy: {
-	// DisplayName: Lifelight Trophy
-	// Tooltip: ""
-}
-
 CrystallineEffigy: {
 	// DisplayName: Crystalline Effigy
 	// Tooltip: While in the Hallow during day, hold out to break, angering the pixies' master
@@ -3398,11 +3368,6 @@ RoseTintedVisor: {
 		Has critical strike chance depending on lasers charged, up to 100%
 		Cannot crit normally, but special crit damage scales with your crit chance
 		''' */
-}
-
-BaronTrophy: {
-	// DisplayName: Banished Baron Trophy
-	// Tooltip: ""
 }
 
 BaronRelic: {
@@ -3619,11 +3584,6 @@ CursedCoffinBag: {
 
 CursedCoffinRelic: {
 	// DisplayName: Cursed Coffin Relic
-	// Tooltip: ""
-}
-
-CursedCoffinTrophy: {
-	// DisplayName: Cursed Coffin Trophy
 	// Tooltip: ""
 }
 
@@ -3989,11 +3949,6 @@ SquirrelHelmet: {
 	// Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	// DisplayName: Living Wood Planks
-	// Tooltip: "'Mass-produced for machine use'"
-}
-
 BrambleBattlemageHat: {
 	// DisplayName: Bramble Battlemage Hat
 	/* Tooltip:
@@ -4304,8 +4259,8 @@ PlanksPanelWallItem: {
 }
 
 Planks: {
-	// DisplayName: Planks
-	// Tooltip: ""
+	// DisplayName: Living Wood Planks
+	// Tooltip: "'Mass-produced for machine use'"
 }
 
 TyrantlionRelic: {
@@ -4323,52 +4278,47 @@ AcornPile: {
 	// Tooltip: ""
 }
 
-LivingWoodPlankWallItem: {
-	// DisplayName: Living Wood Plank Wall
-	// Tooltip: ""
-}
-
 PlanksWall: {
-	// DisplayName: Planks Wall
+	// DisplayName: Living Wood Planks Wall
 	// Tooltip: ""
 }
 
-AbomTrophyTile: {
-	// DisplayName: Abom Trophy Tile
+AbomTrophy: {
+	// DisplayName: Abominationn Trophy
 	// Tooltip: ""
 }
 
-BaronTrophyTile: {
-	// DisplayName: Baron Trophy Tile
+BaronTrophy: {
+	// DisplayName: Banished Baron Trophy
 	// Tooltip: ""
 }
 
-CursedCoffinTrophyTile: {
-	// DisplayName: Cursed Coffin Trophy Tile
+CursedCoffinTrophy: {
+	// DisplayName: Cursed Coffin Trophy
 	// Tooltip: ""
 }
 
-DeviTrophyTile: {
-	// DisplayName: Devi Trophy Tile
+DeviTrophy: {
+	// DisplayName: Deviantt Trophy
 	// Tooltip: ""
 }
 
-EridanusTrophyTile: {
-	// DisplayName: Eridanus Trophy Tile
+EridanusTrophy: {
+	// DisplayName: Eridanus Trophy
 	// Tooltip: ""
 }
 
-LifelightTrophyTile: {
-	// DisplayName: Lifelight Trophy Tile
+LifelightTrophy: {
+	// DisplayName: Lifelight Trophy
 	// Tooltip: ""
 }
 
-MutantTrophyTile: {
-	// DisplayName: Mutant Trophy Tile
+MutantTrophy: {
+	// DisplayName: Mutant Trophy
 	// Tooltip: ""
 }
 
-TrojanSquirrelTrophyTile: {
-	// DisplayName: Trojan Squirrel Trophy Tile
+TrojanSquirrelTrophy: {
+	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
 }

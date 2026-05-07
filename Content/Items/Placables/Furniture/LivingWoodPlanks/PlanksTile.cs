@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
+    [LegacyName("LivingWoodPlanksTile")]
     public class PlanksTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);

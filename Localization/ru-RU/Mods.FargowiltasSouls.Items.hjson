@@ -2547,31 +2547,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: Трофей Отвратта
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: Трофей Девиантт
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: Трофей Эридана
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: Трофей Мутанта
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: Трофей Троянской белки
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: Статуя Мутанта
 	Tooltip: ""
@@ -3289,11 +3264,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: Трофей Жизнесвета
-	Tooltip: ""
-}
-
 CrystallineEffigy: {
 	DisplayName: Кристаллическое чучело
 	Tooltip: Находясь в освящении днём, держите его, чтобы разбить его и разгневать повелителя фей
@@ -3404,11 +3374,6 @@ RoseTintedVisor: {
 		Получает шанс критического удара, зависящий от количества заряженных лазеров, вплоть до 100%
 		Не наносит обычные крит. удары, но специальные крит. атаки усиливаются с шансом крит. удара
 		'''
-}
-
-BaronTrophy: {
-	DisplayName: Трофей Бранного Барона
-	Tooltip: ""
 }
 
 BaronRelic: {
@@ -3625,11 +3590,6 @@ CursedCoffinBag: {
 
 CursedCoffinRelic: {
 	DisplayName: Реликвия Скверного Саркофага
-	Tooltip: ""
-}
-
-CursedCoffinTrophy: {
-	DisplayName: Трофей Скверного Саркофага
 	Tooltip: ""
 }
 
@@ -3995,11 +3955,6 @@ SquirrelHelmet: {
 	// Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	DisplayName: Доски из живой древесины
-	Tooltip: «Массово изготавливаются для машинного производства»
-}
-
 BrambleBattlemageHat: {
 	DisplayName: Шляпа веточного воина-волшебника
 	Tooltip:
@@ -4310,8 +4265,8 @@ PlanksPanelWallItem: {
 }
 
 Planks: {
-	// DisplayName: Planks
-	// Tooltip: ""
+	// DisplayName: Living Wood Planks
+	// Tooltip: "'Mass-produced for machine use'"
 }
 
 TyrantlionRelic: {
@@ -4329,52 +4284,47 @@ AcornPile: {
 	// Tooltip: ""
 }
 
-LivingWoodPlankWallItem: {
-	// DisplayName: Living Wood Plank Wall
-	// Tooltip: ""
-}
-
 PlanksWall: {
-	// DisplayName: Planks Wall
+	// DisplayName: Living Wood Planks Wall
 	// Tooltip: ""
 }
 
-AbomTrophyTile: {
-	// DisplayName: Abom Trophy Tile
-	// Tooltip: ""
+AbomTrophy: {
+	DisplayName: Трофей Отвратта
+	Tooltip: ""
 }
 
-BaronTrophyTile: {
-	// DisplayName: Baron Trophy Tile
-	// Tooltip: ""
+BaronTrophy: {
+	DisplayName: Трофей Бранного Барона
+	Tooltip: ""
 }
 
-CursedCoffinTrophyTile: {
-	// DisplayName: Cursed Coffin Trophy Tile
-	// Tooltip: ""
+CursedCoffinTrophy: {
+	DisplayName: Трофей Скверного Саркофага
+	Tooltip: ""
 }
 
-DeviTrophyTile: {
-	// DisplayName: Devi Trophy Tile
-	// Tooltip: ""
+DeviTrophy: {
+	DisplayName: Трофей Девиантт
+	Tooltip: ""
 }
 
-EridanusTrophyTile: {
-	// DisplayName: Eridanus Trophy Tile
-	// Tooltip: ""
+EridanusTrophy: {
+	DisplayName: Трофей Эридана
+	Tooltip: ""
 }
 
-LifelightTrophyTile: {
-	// DisplayName: Lifelight Trophy Tile
-	// Tooltip: ""
+LifelightTrophy: {
+	DisplayName: Трофей Жизнесвета
+	Tooltip: ""
 }
 
-MutantTrophyTile: {
-	// DisplayName: Mutant Trophy Tile
-	// Tooltip: ""
+MutantTrophy: {
+	DisplayName: Трофей Мутанта
+	Tooltip: ""
 }
 
-TrojanSquirrelTrophyTile: {
-	// DisplayName: Trojan Squirrel Trophy Tile
-	// Tooltip: ""
+TrojanSquirrelTrophy: {
+	DisplayName: Трофей Троянской белки
+	Tooltip: ""
 }

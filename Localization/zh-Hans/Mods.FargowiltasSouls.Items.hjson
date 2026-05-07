@@ -2660,31 +2660,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: 憎恶纪念章
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: 戴薇安纪念章
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: 宇宙英灵纪念章
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: 突变体纪念章
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: 特洛伊松鼠纪念章
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: 突变体雕像
 	Tooltip: ""
@@ -3397,11 +3372,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: 飘渺游光纪念章
-	Tooltip: ""
-}
-
 CrystallineEffigy: {
 	// DisplayName: Crystalline Effigy
 	// Tooltip: While in the Hallow during day, hold out to break, angering the pixies' master
@@ -3510,11 +3480,6 @@ RoseTintedVisor: {
 		根据蓄力时间释放出激光，最多释放出六道激光
 		根据蓄力时间获得额外的暴击率，最高可达100%
 		'''
-}
-
-BaronTrophy: {
-	DisplayName: 放逐遗爵纪念章
-	Tooltip: ""
 }
 
 BaronRelic: {
@@ -3731,11 +3696,6 @@ CursedCoffinBag: {
 
 CursedCoffinRelic: {
 	DisplayName: 咒缚灵棺圣物
-	Tooltip: ""
-}
-
-CursedCoffinTrophy: {
-	DisplayName: 咒缚灵棺纪念章
 	Tooltip: ""
 }
 
@@ -4102,11 +4062,6 @@ SquirrelHelmet: {
 	// Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	// DisplayName: Living Wood Planks
-	// Tooltip: "'Mass-produced for machine use'"
-}
-
 BrambleBattlemageHat: {
 	// DisplayName: Bramble Battlemage Hat
 	/* Tooltip:
@@ -4417,8 +4372,8 @@ PlanksPanelWallItem: {
 }
 
 Planks: {
-	// DisplayName: Planks
-	// Tooltip: ""
+	// DisplayName: Living Wood Planks
+	// Tooltip: "'Mass-produced for machine use'"
 }
 
 TyrantlionRelic: {
@@ -4436,52 +4391,87 @@ AcornPile: {
 	// Tooltip: ""
 }
 
-LivingWoodPlankWallItem: {
-	// DisplayName: Living Wood Plank Wall
-	// Tooltip: ""
-}
-
 PlanksWall: {
-	// DisplayName: Planks Wall
+	// DisplayName: Living Wood Planks Wall
 	// Tooltip: ""
 }
 
 AbomTrophyTile: {
-	// DisplayName: Abom Trophy Tile
+	// DisplayName: Abominationn Trophy
 	// Tooltip: ""
+}
+
+AbomTrophy: {
+	DisplayName: 憎恶纪念章
+	Tooltip: ""
 }
 
 BaronTrophyTile: {
-	// DisplayName: Baron Trophy Tile
+	// DisplayName: Banished Baron Trophy
 	// Tooltip: ""
+}
+
+BaronTrophy: {
+	DisplayName: 放逐遗爵纪念章
+	Tooltip: ""
 }
 
 CursedCoffinTrophyTile: {
-	// DisplayName: Cursed Coffin Trophy Tile
+	// DisplayName: Cursed Coffin Trophy
 	// Tooltip: ""
+}
+
+CursedCoffinTrophy: {
+	DisplayName: 咒缚灵棺纪念章
+	Tooltip: ""
 }
 
 DeviTrophyTile: {
-	// DisplayName: Devi Trophy Tile
+	// DisplayName: Deviantt Trophy
 	// Tooltip: ""
+}
+
+DeviTrophy: {
+	DisplayName: 戴薇安纪念章
+	Tooltip: ""
 }
 
 EridanusTrophyTile: {
-	// DisplayName: Eridanus Trophy Tile
+	// DisplayName: Eridanus Trophy
 	// Tooltip: ""
+}
+
+EridanusTrophy: {
+	DisplayName: 宇宙英灵纪念章
+	Tooltip: ""
 }
 
 LifelightTrophyTile: {
-	// DisplayName: Lifelight Trophy Tile
+	// DisplayName: Lifelight Trophy
 	// Tooltip: ""
+}
+
+LifelightTrophy: {
+	DisplayName: 飘渺游光纪念章
+	Tooltip: ""
 }
 
 MutantTrophyTile: {
-	// DisplayName: Mutant Trophy Tile
+	// DisplayName: Mutant Trophy
 	// Tooltip: ""
 }
 
+MutantTrophy: {
+	DisplayName: 突变体纪念章
+	Tooltip: ""
+}
+
 TrojanSquirrelTrophyTile: {
-	// DisplayName: Trojan Squirrel Trophy Tile
+	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
+	DisplayName: 特洛伊松鼠纪念章
+	Tooltip: ""
 }

@@ -3236,7 +3236,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-
 CrystallineEffigy: {
 	DisplayName: Crystalline Effigy
 	Tooltip: While in the Hallow during day, hold out to break, angering the pixies' master
@@ -3348,7 +3347,6 @@ RoseTintedVisor: {
 		Cannot crit normally, but special crit damage scales with your crit chance
 		'''
 }
-
 
 BaronRelic: {
 	Tooltip: ""
@@ -3566,7 +3564,6 @@ CursedCoffinRelic: {
 	DisplayName: Cursed Coffin Relic
 	Tooltip: ""
 }
-
 
 UmbraRegalia: {
 	DisplayName: Umbra Regalia
@@ -4260,7 +4257,7 @@ AcornPile: {
 }
 
 PlanksWall: {
-	DisplayName:"Living Wood Planks Wall"
+	DisplayName: Living Wood Planks Wall
 	Tooltip: ""
 }
 
@@ -4269,12 +4266,27 @@ AbomTrophyTile: {
 	Tooltip: ""
 }
 
+AbomTrophy: {
+	DisplayName: Abom Trophy
+	Tooltip: ""
+}
+
 BaronTrophyTile: {
 	DisplayName: Banished Baron Trophy
 	Tooltip: ""
 }
 
+BaronTrophy: {
+	DisplayName: Baron Trophy
+	Tooltip: ""
+}
+
 CursedCoffinTrophyTile: {
+	DisplayName: Cursed Coffin Trophy
+	Tooltip: ""
+}
+
+CursedCoffinTrophy: {
 	DisplayName: Cursed Coffin Trophy
 	Tooltip: ""
 }
@@ -4284,7 +4296,17 @@ DeviTrophyTile: {
 	Tooltip: ""
 }
 
+DeviTrophy: {
+	DisplayName: Devi Trophy
+	Tooltip: ""
+}
+
 EridanusTrophyTile: {
+	DisplayName: Eridanus Trophy
+	Tooltip: ""
+}
+
+EridanusTrophy: {
 	DisplayName: Eridanus Trophy
 	Tooltip: ""
 }
@@ -4294,12 +4316,27 @@ LifelightTrophyTile: {
 	Tooltip: ""
 }
 
+LifelightTrophy: {
+	DisplayName: Lifelight Trophy
+	Tooltip: ""
+}
+
 MutantTrophyTile: {
 	DisplayName: Mutant Trophy
 	Tooltip: ""
 }
 
+MutantTrophy: {
+	DisplayName: Mutant Trophy
+	Tooltip: ""
+}
+
 TrojanSquirrelTrophyTile: {
+	DisplayName: Trojan Squirrel Trophy
+	Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
 	DisplayName: Trojan Squirrel Trophy
 	Tooltip: ""
 }

@@ -4262,11 +4262,6 @@ PlanksWall: {
 }
 
 AbomTrophy: {
-	DisplayName: Abominationn Trophy
-	Tooltip: ""
-}
-
-AbomTrophy: {
 	DisplayName: Abom Trophy
 	Tooltip: ""
 }

@@ -1195,7 +1195,6 @@ namespace FargowiltasSouls
                         {
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                byte whoAreThey = reader.ReadByte();
                                 ModPacket sendBack = Instance.GetPacket();
                                 sendBack.Write((byte)PacketID.SyncShadowChestsList);
                                 sendBack.Write((byte)LockedShadowChestSystem.ShadowChests.Count);
@@ -1205,7 +1204,7 @@ namespace FargowiltasSouls
                                     sendBack.Write(pair.Key.Y);
                                     sendBack.Write(pair.Value);
                                 }
-                                sendBack.Send(whoAreThey);
+                                sendBack.Send(whoAmI);
                             }
                             else
                             {

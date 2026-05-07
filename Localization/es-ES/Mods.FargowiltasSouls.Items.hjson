@@ -4284,12 +4284,22 @@ PlanksWall: {
 }
 
 AbomTrophy: {
-	// DisplayName: Abominationn Trophy
+	// DisplayName: Abom Trophy
+	// Tooltip: ""
+}
+
+BaronTrophyTile: {
+	// DisplayName: Banished Baron Trophy
 	// Tooltip: ""
 }
 
 BaronTrophy: {
-	// DisplayName: Banished Baron Trophy
+	// DisplayName: Baron Trophy
+	// Tooltip: ""
+}
+
+CursedCoffinTrophyTile: {
+	// DisplayName: Cursed Coffin Trophy
 	// Tooltip: ""
 }
 
@@ -4298,8 +4308,18 @@ CursedCoffinTrophy: {
 	// Tooltip: ""
 }
 
-DeviTrophy: {
+DeviTrophyTile: {
 	// DisplayName: Deviantt Trophy
+	// Tooltip: ""
+}
+
+DeviTrophy: {
+	// DisplayName: Devi Trophy
+	// Tooltip: ""
+}
+
+EridanusTrophyTile: {
+	// DisplayName: Eridanus Trophy
 	// Tooltip: ""
 }
 
@@ -4308,13 +4328,28 @@ EridanusTrophy: {
 	// Tooltip: ""
 }
 
+LifelightTrophyTile: {
+	// DisplayName: Lifelight Trophy
+	// Tooltip: ""
+}
+
 LifelightTrophy: {
 	// DisplayName: Lifelight Trophy
 	// Tooltip: ""
 }
 
+MutantTrophyTile: {
+	// DisplayName: Mutant Trophy
+	// Tooltip: ""
+}
+
 MutantTrophy: {
 	// DisplayName: Mutant Trophy
+	// Tooltip: ""
+}
+
+TrojanSquirrelTrophyTile: {
+	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
 }
 

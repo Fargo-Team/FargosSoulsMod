@@ -4401,9 +4401,19 @@ AbomTrophy: {
 	Tooltip: ""
 }
 
+BaronTrophyTile: {
+	// DisplayName: Banished Baron Trophy
+	// Tooltip: ""
+}
+
 BaronTrophy: {
 	DisplayName: 放逐遗爵纪念章
 	Tooltip: ""
+}
+
+CursedCoffinTrophyTile: {
+	// DisplayName: Cursed Coffin Trophy
+	// Tooltip: ""
 }
 
 CursedCoffinTrophy: {
@@ -4411,9 +4421,19 @@ CursedCoffinTrophy: {
 	Tooltip: ""
 }
 
+DeviTrophyTile: {
+	// DisplayName: Deviantt Trophy
+	// Tooltip: ""
+}
+
 DeviTrophy: {
 	DisplayName: 戴薇安纪念章
 	Tooltip: ""
+}
+
+EridanusTrophyTile: {
+	// DisplayName: Eridanus Trophy
+	// Tooltip: ""
 }
 
 EridanusTrophy: {
@@ -4421,9 +4441,19 @@ EridanusTrophy: {
 	Tooltip: ""
 }
 
+LifelightTrophyTile: {
+	// DisplayName: Lifelight Trophy
+	// Tooltip: ""
+}
+
 LifelightTrophy: {
 	DisplayName: 飘渺游光纪念章
 	Tooltip: ""
+}
+
+MutantTrophyTile: {
+	// DisplayName: Mutant Trophy
+	// Tooltip: ""
 }
 
 MutantTrophy: {
@@ -4431,9 +4461,9 @@ MutantTrophy: {
 	Tooltip: ""
 }
 
-TrojanSquirrelTrophy: {
-	DisplayName: 特洛伊松鼠纪念章
-	Tooltip: ""
+TrojanSquirrelTrophyTile: {
+	// DisplayName: Trojan Squirrel Trophy
+	// Tooltip: ""
 }
 
 TrojanSquirrelTrophy: {

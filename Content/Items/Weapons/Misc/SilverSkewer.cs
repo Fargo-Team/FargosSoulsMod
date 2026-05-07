@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             CreateRecipe()
             .AddIngredient(ItemID.TungstenBar, 10)
             .AddIngredient(ItemID.Sapphire, 1)
-            .AddIngredient<LivingWoodPlanks>(15)
+            .AddIngredient<Planks>(15)
             .AddIngredient(ItemID.Chain, 15)
             .AddTile(TileID.Anvils)
             .Register();
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             CreateRecipe()
             .AddIngredient(ItemID.SilverBar, 10)
             .AddIngredient(ItemID.Sapphire, 1)
-            .AddIngredient<LivingWoodPlanks>(15)
+            .AddIngredient<Planks>(15)
             .AddIngredient(ItemID.Chain, 15)
             .AddTile(TileID.Anvils)
             .Register();

@@ -4,6 +4,11 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
 {
     public class EridanusTrophy : BaseTrophy
     {
-        protected override int TileType => ModContent.TileType<Tiles.Furniture.Trophies.EridanusTrophy>();
+        protected override int TileType => ModContent.TileType<EridanusTrophyTile>();
+    }
+
+    public class EridanusTrophyTile : BaseTrophyTile
+    {
+        protected override int ItemType => ModContent.ItemType<EridanusTrophy>();
     }
 }

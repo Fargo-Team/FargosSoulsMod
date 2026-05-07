@@ -1,5 +1,4 @@
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles.Furniture.Banners;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ModLoader;
@@ -12,10 +11,14 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 
         public override void SetDefaults()
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<TophatSquirrelBannerSheet>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<TophatSquirrelBannerTile>());
             Item.width = 14;
             Item.height = 36;
             Item.SetShopValues(ItemRarityColor.Blue1, Item.buyPrice(silver: 10));
         }
+    }
+    public class TophatSquirrelBannerTile : ModBannerTile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
     }
 }

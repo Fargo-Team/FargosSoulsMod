@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         public override void AddRecipes()
         {
             CreateRecipe(4)
-                .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>())
+                .AddIngredient(ModContent.ItemType<Materials.Planks>())
                 .AddTile(TileID.Sawmill)
                 .Register();
 

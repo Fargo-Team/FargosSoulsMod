@@ -3,11 +3,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
 {
-    public class CrackedSandstoneBricks : ModTile
+    public class CrackedSandstoneBricksTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", "CrackedSandstoneBricks");
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
         public override void SetStaticDefaults()
         {
             MinPick = 0;

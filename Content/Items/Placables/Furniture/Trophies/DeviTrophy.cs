@@ -4,7 +4,11 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
 {
     public class DeviTrophy : BaseTrophy
     {
-        protected override int TileType => ModContent.TileType<Tiles.Furniture.Trophies.DeviTrophy>();
+        protected override int TileType => ModContent.TileType<DeviTrophyTile>();
+    }
+    public class DeviTrophyTile : BaseTrophyTile
+    {
+        protected override int ItemType => ModContent.ItemType<DeviTrophy>();
 
     }
 }

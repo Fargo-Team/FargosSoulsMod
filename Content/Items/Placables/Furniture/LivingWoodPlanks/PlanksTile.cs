@@ -4,11 +4,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
-    public class LivingWoodPlanksTile : ModTile
+    public class PlanksTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;

@@ -6,7 +6,12 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
 {
     public class MutantTrophy : BaseTrophy
     {
-        protected override int TileType => ModContent.TileType<Tiles.Furniture.Trophies.MutantTrophy>();
+        protected override int TileType => ModContent.TileType<MutantTrophyTile>();
+    }
+
+    public class MutantTrophyTile : BaseTrophyTile
+    {
+        protected override int ItemType => ModContent.ItemType<MutantTrophy>();
 
         public override void SetStaticDefaults()
         {

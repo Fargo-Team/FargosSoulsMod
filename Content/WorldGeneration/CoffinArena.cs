@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 }
             }
         }
-        public static int RandomSandstoneBrick() => (WorldGen.generatingWorld ? WorldGen.genRand.NextFloat() : Main.rand.NextFloat()) > 0.7f ? ModContent.TileType<CrackedSandstoneBricks>() : TileID.SandstoneBrick;
+        public static int RandomSandstoneBrick() => (WorldGen.generatingWorld ? WorldGen.genRand.NextFloat() : Main.rand.NextFloat()) > 0.7f ? ModContent.TileType<CrackedSandstoneBricksTile>() : TileID.SandstoneBrick;
         public static void Place(Point arenaTopCenter)
         {
             string arenaPath = "Content/WorldGeneration/CoffinArena";

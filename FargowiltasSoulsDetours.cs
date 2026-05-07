@@ -9,10 +9,11 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
@@ -310,7 +311,7 @@ namespace FargowiltasSouls
 
             //Main.NewText($"{x} {y}");
 
-            int revitalizerType = ModContent.TileType<LifeRevitalizerPlaced>();
+            int revitalizerType = ModContent.TileType<LifeRevitalizerTile>();
             for (int i = -1; i <= 1; i++)
             {
                 for (int j = -3; j <= -1; j++)

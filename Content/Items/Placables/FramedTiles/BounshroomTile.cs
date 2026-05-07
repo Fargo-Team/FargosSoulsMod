@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,12 +10,12 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
 {
     [LegacyName("BouncyMushroomTile")]
     public class BounshroomTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
         public override void SetStaticDefaults()
         {
             Main.tileSolid[Type] = true;

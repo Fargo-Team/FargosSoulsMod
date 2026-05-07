@@ -1,15 +1,35 @@
-﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles;
-using Microsoft.Xna.Framework;
 using Terraria;
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
 {
+    public class AcornPile : SoulsItem
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
+        public override void SetStaticDefaults()
+        {
+            Item.ResearchUnlockCount = 10;
+        }
+
+        public override void SetDefaults()
+        {
+            Item.width = 29;
+            Item.height = 29;
+            Item.maxStack = Item.CommonMaxStack;
+            Item.rare = ItemRarityID.White;
+            Item.useTurn = true;
+            Item.value = Item.sellPrice(0, 0, 0, 0);
+            Item.DefaultToPlaceableTile(ModContent.TileType<AcornPileTile>());
+        }
+    }
+
     public class AcornPileTile : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/FramedTiles", Name);
         public override void SetStaticDefaults()
         {
             MineResist = 0.5f;

@@ -2522,31 +2522,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: Abominationn Trophy
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: Deviantt Trophy
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: Eridanus Trophy
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: Mutant Trophy
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: Trojan Squirrel Trophy
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: Mutant Statue
 	Tooltip: ""
@@ -3261,10 +3236,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: Lifelight Trophy
-	Tooltip: ""
-}
 
 CrystallineEffigy: {
 	DisplayName: Crystalline Effigy
@@ -3378,10 +3349,6 @@ RoseTintedVisor: {
 		'''
 }
 
-BaronTrophy: {
-	DisplayName: Banished Baron Trophy
-	Tooltip: ""
-}
 
 BaronRelic: {
 	Tooltip: ""
@@ -3600,10 +3567,6 @@ CursedCoffinRelic: {
 	Tooltip: ""
 }
 
-CursedCoffinTrophy: {
-	DisplayName: Cursed Coffin Trophy
-	Tooltip: ""
-}
 
 UmbraRegalia: {
 	DisplayName: Umbra Regalia
@@ -3967,11 +3930,6 @@ SquirrelHelmet: {
 	Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	DisplayName: Living Wood Planks
-	Tooltip: "'Mass-produced for machine use'"
-}
-
 BrambleBattlemageHat: {
 	DisplayName: Bramble Battlemage Hat
 	Tooltip:
@@ -4281,6 +4239,11 @@ PlanksPanelWallItem: {
 	Tooltip: ""
 }
 
+Planks: {
+	DisplayName: Living Wood Planks
+	Tooltip: "'Mass-produced for machine use'"
+}
+
 TyrantlionRelic: {
 	DisplayName: Tyrantlion Relic
 	Tooltip: ""
@@ -4296,7 +4259,47 @@ AcornPile: {
 	Tooltip: ""
 }
 
-LivingWoodPlankWallItem: {
-	DisplayName: Living Wood Plank Wall
+PlanksWall: {
+	DisplayName:"Living Wood Planks Wall"
+	Tooltip: ""
+}
+
+AbomTrophyTile: {
+	DisplayName: Abominationn Trophy
+	Tooltip: ""
+}
+
+BaronTrophyTile: {
+	DisplayName: Banished Baron Trophy
+	Tooltip: ""
+}
+
+CursedCoffinTrophyTile: {
+	DisplayName: Cursed Coffin Trophy
+	Tooltip: ""
+}
+
+DeviTrophyTile: {
+	DisplayName: Deviantt Trophy
+	Tooltip: ""
+}
+
+EridanusTrophyTile: {
+	DisplayName: Eridanus Trophy
+	Tooltip: ""
+}
+
+LifelightTrophyTile: {
+	DisplayName: Lifelight Trophy
+	Tooltip: ""
+}
+
+MutantTrophyTile: {
+	DisplayName: Mutant Trophy
+	Tooltip: ""
+}
+
+TrojanSquirrelTrophyTile: {
+	DisplayName: Trojan Squirrel Trophy
 	Tooltip: ""
 }

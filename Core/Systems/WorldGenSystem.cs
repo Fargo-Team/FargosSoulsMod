@@ -1,5 +1,6 @@
-﻿using FargowiltasSouls.Content.Tiles;
-using FargowiltasSouls.Content.Tiles.Furniture;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Statues;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -63,7 +64,7 @@ namespace FargowiltasSouls.Core.Systems
                 Tile tile = Main.tile[baseCheckX, baseCheckY + 4]; tile.Slope = 0;
                 tile = Main.tile[baseCheckX + 1, baseCheckY + 4]; tile.Slope = 0;
                 tile = Main.tile[baseCheckX + 2, baseCheckY + 4]; tile.Slope = 0;
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGift>(), false, true);
+                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGiftTile>(), false, true);
 
                 return true;
             }

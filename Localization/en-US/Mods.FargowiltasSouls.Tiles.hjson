@@ -1,9 +1,6 @@
 FMMBanner.MapEntry: Banner
-MutantStatue.MapEntry: Mutant Statue
-MutantStatueGift.MapEntry: Mutant Statue
 SquidwardDoorClosed.MapEntry: Squidward Door
 SquidwardDoorOpen.MapEntry: Squidward Door
-LifeRevitalizerPlaced.MapEntry: Life Revitalizer
 CrackedSandstoneBricks.MapEntry: Cracked Sandstone Bricks
 CursedUrn.MapEntry: Cursed Urn
 CursedUrnTile.MapEntry: Cursed Urn
@@ -18,3 +15,6 @@ PlanksChestTile: {
 MysteriousMonolithTile.MapEntry: Mysterious Monolith
 MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
 EternalMonolithTile.MapEntry: Eternal Monolith
+LifeRevitalizerTile.MapEntry: Life Revitalizer
+MutantStatueGiftTile.MapEntry: Mutant Statue
+MutantStatueTile.MapEntry: Mutant Statue

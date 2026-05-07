@@ -4416,6 +4416,11 @@ PlanksPanelWallItem: {
 	// Tooltip: ""
 }
 
+Planks: {
+	// DisplayName: Planks
+	// Tooltip: ""
+}
+
 TyrantlionRelic: {
 	// DisplayName: Tyrantlion Relic
 	// Tooltip: ""
@@ -4433,5 +4438,50 @@ AcornPile: {
 
 LivingWoodPlankWallItem: {
 	// DisplayName: Living Wood Plank Wall
+	// Tooltip: ""
+}
+
+PlanksWall: {
+	// DisplayName: Planks Wall
+	// Tooltip: ""
+}
+
+AbomTrophyTile: {
+	// DisplayName: Abom Trophy Tile
+	// Tooltip: ""
+}
+
+BaronTrophyTile: {
+	// DisplayName: Baron Trophy Tile
+	// Tooltip: ""
+}
+
+CursedCoffinTrophyTile: {
+	// DisplayName: Cursed Coffin Trophy Tile
+	// Tooltip: ""
+}
+
+DeviTrophyTile: {
+	// DisplayName: Devi Trophy Tile
+	// Tooltip: ""
+}
+
+EridanusTrophyTile: {
+	// DisplayName: Eridanus Trophy Tile
+	// Tooltip: ""
+}
+
+LifelightTrophyTile: {
+	// DisplayName: Lifelight Trophy Tile
+	// Tooltip: ""
+}
+
+MutantTrophyTile: {
+	// DisplayName: Mutant Trophy Tile
+	// Tooltip: ""
+}
+
+TrojanSquirrelTrophyTile: {
+	// DisplayName: Trojan Squirrel Trophy Tile
 	// Tooltip: ""
 }

@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -21,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.rare = ItemRarityID.White;
             Item.useTurn = true;
             Item.value = Item.sellPrice(0, 0, 0, 0);
-            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BounshroomTile>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<BounshroomTile>());
         }
     }
 }

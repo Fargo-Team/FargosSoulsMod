@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Content.Tiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;

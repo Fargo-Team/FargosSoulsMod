@@ -1,19 +1,45 @@
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Placables;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Microsoft.Xna.Framework;
+using Terraria.GameContent.Creative;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
-    public class LifeRevitalizerPlaced : ModTile
+    public class LifeRevitalizer : SoulsItem
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", "LifeRevitalizerPlaced");
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
+        public override void SetStaticDefaults()
+        {
+            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        }
+
+        public override void SetDefaults()
+        {
+            Item.width = 34;
+            Item.height = 34;
+            Item.maxStack = Item.CommonMaxStack;
+            Item.useTurn = true;
+            Item.autoReuse = true;
+            Item.rare = ItemRarityID.Expert;
+            Item.useAnimation = 15;
+            Item.useTime = 15;
+            Item.useStyle = ItemUseStyleID.Swing;
+            Item.consumable = true;
+            Item.createTile = ModContent.TileType<LifeRevitalizerTile>();
+
+            Item.expert = true;
+        }
+    }
+
+    public class LifeRevitalizerTile : ModTile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;

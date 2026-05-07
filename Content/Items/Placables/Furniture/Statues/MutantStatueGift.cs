@@ -1,6 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
@@ -8,11 +8,32 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Tiles.Furniture
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 {
-    public class MutantStatueGift : ModTile
+    public class MutantStatueGift : MutantStatue
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles/Furniture", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Statues", Name);
+
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+
+            Item.createTile = ModContent.TileType<MutantStatueGiftTile>();
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<MutantStatue>()
+                .AddIngredient<Masochist>()
+                .Register();
+        }
+    }
+
+    [LegacyName("MutantStatueGift")]
+    public class MutantStatueGiftTile : ModTile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Statues", Name);
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
@@ -42,7 +63,7 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             Player player = Main.LocalPlayer;
             player.noThrow = 2;
             player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<Items.Masochist>();
+            player.cursorItemIconID = ModContent.ItemType<Masochist>();
         }
         public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
         {
@@ -84,11 +105,11 @@ namespace FargowiltasSouls.Content.Tiles.Furniture
             j += 2;
 
 
-            WorldGen.PlaceTile(i, j, ModContent.TileType<MutantStatue>(), false, false, -1, 0);
+            WorldGen.PlaceTile(i, j, ModContent.TileType<MutantStatueTile>(), false, false, -1, 0);
         }
         public override IEnumerable<Item> GetItemDrops(int i, int j)
         {
-            yield return new Item(ModContent.ItemType<Items.Masochist>());
+            yield return new Item(ModContent.ItemType<Masochist>());
         }
         public override void NumDust(int i, int j, bool fail, ref int num)
         {

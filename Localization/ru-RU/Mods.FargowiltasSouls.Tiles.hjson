@@ -1,4 +1,4 @@
-﻿FMMBanner.MapEntry: Знамя
+FMMBanner.MapEntry: Знамя
 MutantStatue.MapEntry: Статуя Мутанта
 MutantStatueGift.MapEntry: Статуя Мутанта
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
@@ -18,3 +18,6 @@ PlanksChestTile: {
 MysteriousMonolithTile.MapEntry: Загадочный монолит
 MonolithofTheCosmosTile.MapEntry: Монолит Космоса
 EternalMonolithTile.MapEntry: Вечный монолит
+// LifeRevitalizerTile.MapEntry: Life Revitalizer Tile
+// MutantStatueGiftTile.MapEntry: Mutant Statue Gift Tile
+// MutantStatueTile.MapEntry: Mutant Statue Tile

@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles.Furniture.Paintings;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -25,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.LivingWoodPlanks>(), 6)
+                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 6)
                 .AddIngredient(ItemID.Silk, 12)
                 .AddTile(TileID.Sawmill)
                 .Register();

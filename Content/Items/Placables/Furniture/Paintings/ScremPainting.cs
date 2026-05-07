@@ -1,10 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles.Furniture.Paintings;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
 {
@@ -35,7 +36,26 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
             Item.useStyle = ItemUseStyleID.Swing;
             Item.consumable = true;
             Item.rare = ItemRarityID.Purple;
-            Item.createTile = ModContent.TileType<ScremPaintingSheet>();
+            Item.createTile = ModContent.TileType<ScremPaintingTile>();
+        }
+    }
+    public class ScremPaintingTile : ModTile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            Main.tileFrameImportant[Type] = true;
+            Main.tileLavaDeath[Type] = true;
+            Main.tileSpelunker[Type] = true;
+            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
+            TileObjectData.newTile.StyleHorizontal = true;
+            TileObjectData.newTile.StyleWrapLimit = 36;
+            TileObjectData.addTile(Type);
+
+            DustType = DustID.WoodFurniture;
+            AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
         }
     }
 }

@@ -12,11 +12,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Tiles
+namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
     public class BounshroomGrass : ModTile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Tiles", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture", Name);
         public override void SetStaticDefaults()
         {
             Main.tileCut[Type] = true;

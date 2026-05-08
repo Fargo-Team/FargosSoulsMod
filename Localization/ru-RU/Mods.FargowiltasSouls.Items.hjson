@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -831,10 +831,9 @@ BoxofGizmos: {
 	DisplayName: Коробка для вещиц
 	Tooltip:
 		'''
-		Используйте, чтобы сложить аксессуары с пассивными эффектами из инвентаря
-		Не складывает предметы, помеченные как избранные
+		Может держать до 12 предметов с пассивными эффектами
 		Лежащие в коробке предметы продолжают давать свои бонусы
-		Чтобы извлечь предметы из коробки, нажмите ПКМ
+		Используйте или нажмите ПКМ, чтобы открыть
 		'''
 	Contains: "[c/00FFFF:Содержит:]"
 	Storable: "[c/AAAAAA:Можно сложить в коробку для вещиц]"
@@ -4027,7 +4026,7 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	DisplayName: Платформа из досок из живой древесины
+	DisplayName: Платформа из живых досок
 	Tooltip: ""
 }
 
@@ -4071,100 +4070,100 @@ DesertEagle: {
 		'''
 }
 
-CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стилей размещения
+CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стиль размещения
 
 PlanksTable: {
-	DisplayName: Стол из досок из живой древесины
+	DisplayName: Стол из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	DisplayName: Книжный шкаф из досок из живой древесины
+	DisplayName: Книжный шкаф из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	DisplayName: Стул из досок из живой древесины
+	DisplayName: Стул из живых досок
 	// Tooltip: ""
 }
 
 PlanksDresser: {
-	DisplayName: Комод из досок из живой древесины
+	DisplayName: Комод из живых досок
 	// Tooltip: ""
 }
 
 PlanksPiano: {
-	DisplayName: Пианино из досок из живой древесины
+	DisplayName: Пианино из живых досок
 	// Tooltip: ""
 }
 
 PlanksSink: {
-	DisplayName: Раковина из досок из живой древесины
+	DisplayName: Раковина из живых досок
 	// Tooltip: ""
 }
 
 PlanksSofa: {
-	DisplayName: Диван из досок из живой древесины
+	DisplayName: Диван из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	DisplayName: Верстак из досок из живой древесины
+	DisplayName: Верстак из живых досок
 	// Tooltip: ""
 }
 
 PlanksLamp: {
-	DisplayName: Лампа из досок из живой древесины
+	DisplayName: Лампа из живых досок
 	// Tooltip: ""
 }
 
 PlanksLantern: {
-	DisplayName: Светильник из досок из живой древесины
+	DisplayName: Светильник из живых досок
 	// Tooltip: ""
 }
 
 PlanksBathtub: {
-	DisplayName: Ванна из досок из живой древесины
+	DisplayName: Ванна из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: Канделябр из досок из живой древесины
+	DisplayName: Канделябр из живых досок
 	// Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: Свеча из досок из живой древесины
+	DisplayName: Свеча из живых досок
 	// Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: Сундук из досок из живой древесины
+	DisplayName: Сундук из живых досок
 	// Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: Напольные часы из досок из живой древесины
+	DisplayName: Напольные часы из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: Дверь из досок из живой древесины
+	DisplayName: Дверь из живых досок
 	// Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: Унитаз из досок из живой древесины
+	DisplayName: Унитаз из живых досок
 	// Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: Кровать из досок из живой древесины
+	DisplayName: Кровать из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: Потолочный вентилятор из досок из живой древесины
+	DisplayName: Потолочный вентилятор из живых досок
 	// Tooltip: ""
 }
 
@@ -4206,7 +4205,7 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	DisplayName: Панель из досок из живой древесины
+	DisplayName: Панель из живых досок
 	Tooltip: ""
 }
 
@@ -4260,106 +4259,71 @@ EternalMonolith: {
 }
 
 PlanksPanelWallItem: {
-	DisplayName: Стены из панели из досок из живой древесины
-	Tooltip: ""
+	DisplayName: Панельная стена из живых досок
+	// Tooltip: ""
 }
 
 Planks: {
-	// DisplayName: Living Wood Planks
-	// Tooltip: "'Mass-produced for machine use'"
+	DisplayName: Живые доски
+	Tooltip: «Массово изготавливаются для машинного производства»
 }
 
 TyrantlionRelic: {
-	// DisplayName: Tyrantlion Relic
+	DisplayName: Реликвия Муравьиного льва-тирана
 	// Tooltip: ""
 }
 
 TyrantlionMask: {
-	// DisplayName: Tyrantlion Mask
+	DisplayName: Маска Муравьиного льва-тирана
 	// Tooltip: ""
 }
 
 AcornPile: {
-	// DisplayName: Acorn Pile
+	DisplayName: Кучка желудей
 	// Tooltip: ""
 }
 
 PlanksWall: {
-	// DisplayName: Living Wood Planks Wall
+	DisplayName: Стена из живых досок
 	// Tooltip: ""
 }
 
 AbomTrophy: {
 	DisplayName: Трофей Отвратта
-	Tooltip: ""
-}
-
-BaronTrophyTile: {
-	// DisplayName: Banished Baron Trophy
 	// Tooltip: ""
 }
 
 BaronTrophy: {
 	DisplayName: Трофей Бранного Барона
-	Tooltip: ""
-}
-
-CursedCoffinTrophyTile: {
-	// DisplayName: Cursed Coffin Trophy
 	// Tooltip: ""
 }
 
 CursedCoffinTrophy: {
 	DisplayName: Трофей Скверного Саркофага
-	Tooltip: ""
-}
-
-DeviTrophyTile: {
-	// DisplayName: Deviantt Trophy
 	// Tooltip: ""
 }
 
 DeviTrophy: {
 	DisplayName: Трофей Девиантт
-	Tooltip: ""
-}
-
-EridanusTrophyTile: {
-	// DisplayName: Eridanus Trophy
 	// Tooltip: ""
 }
 
 EridanusTrophy: {
 	DisplayName: Трофей Эридана
-	Tooltip: ""
-}
-
-LifelightTrophyTile: {
-	// DisplayName: Lifelight Trophy
 	// Tooltip: ""
 }
 
 LifelightTrophy: {
 	DisplayName: Трофей Жизнесвета
-	Tooltip: ""
-}
-
-MutantTrophyTile: {
-	// DisplayName: Mutant Trophy
 	// Tooltip: ""
 }
 
 MutantTrophy: {
 	DisplayName: Трофей Мутанта
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophyTile: {
-	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
 }
 
 TrojanSquirrelTrophy: {
 	DisplayName: Трофей Троянской белки
-	Tooltip: ""
+	// Tooltip: ""
 }

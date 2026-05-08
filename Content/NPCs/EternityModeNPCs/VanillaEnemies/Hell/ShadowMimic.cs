@@ -435,7 +435,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 return base.PreHoverInteract(npc, mouseIntersects);
             }
-            if (npc.ai[0] == 0f && npc.frameCounter == 0 && npc.frame.Y == DefaultFrameY * 12)
+            if (AttackTimer == 0f && npc.frame.Y == DefaultFrameY * 12)
             {
                 Point16 point = npc.Center.ToTileCoordinates16();
                 Player player = Main.LocalPlayer;

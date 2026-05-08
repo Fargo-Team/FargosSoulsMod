@@ -1,4 +1,4 @@
-FMMBanner.MapEntry: Знамя
+﻿FMMBanner.MapEntry: Знамя
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
 SquidwardDoorOpen.MapEntry: Дверь-Сквидвард
 CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирпич
@@ -15,6 +15,6 @@ PlanksChestTile: {
 MysteriousMonolithTile.MapEntry: Загадочный монолит
 MonolithofTheCosmosTile.MapEntry: Монолит Космоса
 EternalMonolithTile.MapEntry: Вечный монолит
-// LifeRevitalizerTile.MapEntry: Life Revitalizer
-// MutantStatueGiftTile.MapEntry: Mutant Statue
-// MutantStatueTile.MapEntry: Mutant Statue
+LifeRevitalizerTile.MapEntry: Восстановитель жизни
+MutantStatueGiftTile.MapEntry: Статуя Мутанта
+MutantStatueTile.MapEntry: Статуя Мутанта

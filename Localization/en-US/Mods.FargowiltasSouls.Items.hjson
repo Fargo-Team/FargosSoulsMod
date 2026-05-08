@@ -1,4 +1,4 @@
-NoUpgrade: No upgrade
+﻿NoUpgrade: No upgrade
 Active: Active
 Inactive: Inactive
 
@@ -4262,22 +4262,12 @@ PlanksWall: {
 }
 
 AbomTrophy: {
-	DisplayName: Abom Trophy
-	Tooltip: ""
-}
-
-BaronTrophyTile: {
-	DisplayName: Banished Baron Trophy
+	DisplayName: Abominationn Trophy
 	Tooltip: ""
 }
 
 BaronTrophy: {
-	DisplayName: Baron Trophy
-	Tooltip: ""
-}
-
-CursedCoffinTrophyTile: {
-	DisplayName: Cursed Coffin Trophy
+	DisplayName: Banished Baron Trophy
 	Tooltip: ""
 }
 
@@ -4286,18 +4276,8 @@ CursedCoffinTrophy: {
 	Tooltip: ""
 }
 
-DeviTrophyTile: {
-	DisplayName: Deviantt Trophy
-	Tooltip: ""
-}
-
 DeviTrophy: {
-	DisplayName: Devi Trophy
-	Tooltip: ""
-}
-
-EridanusTrophyTile: {
-	DisplayName: Eridanus Trophy
+	DisplayName: Deviantt Trophy
 	Tooltip: ""
 }
 
@@ -4306,28 +4286,13 @@ EridanusTrophy: {
 	Tooltip: ""
 }
 
-LifelightTrophyTile: {
-	DisplayName: Lifelight Trophy
-	Tooltip: ""
-}
-
 LifelightTrophy: {
 	DisplayName: Lifelight Trophy
 	Tooltip: ""
 }
 
-MutantTrophyTile: {
-	DisplayName: Mutant Trophy
-	Tooltip: ""
-}
-
 MutantTrophy: {
 	DisplayName: Mutant Trophy
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophyTile: {
-	DisplayName: Trojan Squirrel Trophy
 	Tooltip: ""
 }
 

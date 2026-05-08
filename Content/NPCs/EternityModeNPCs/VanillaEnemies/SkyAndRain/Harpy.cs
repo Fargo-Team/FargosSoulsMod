@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                             for (int n = 0; n < Main.maxNPCs; n++)
                             {
                                 NPC npc = Main.npc[n];
-                                if (npc.Alive() && (npc.type == NPCID.Harpy || npc.type == ModContent.NPCType<Harpoyle>()) && npc.GetGlobalNPC<Harpy>().protectedChest == chest)
+                                if (npc.Alive() && ((npc.type == NPCID.Harpy && npc.GetGlobalNPC<Harpy>().protectedChest == chest) || (npc.type == ModContent.NPCType<Harpoyle>() && ((Harpoyle)npc.ModNPC).protectedChest == chest)))
                                 {
                                     shouldSpawn = false;
                                     break;

@@ -4352,18 +4352,8 @@ AbomTrophy: {
 	// Tooltip: ""
 }
 
-BaronTrophyTile: {
-	// DisplayName: Banished Baron Trophy
-	// Tooltip: ""
-}
-
 BaronTrophy: {
-	// DisplayName: Baron Trophy
-	// Tooltip: ""
-}
-
-CursedCoffinTrophyTile: {
-	// DisplayName: Cursed Coffin Trophy
+	// DisplayName: Banished Baron Trophy
 	// Tooltip: ""
 }
 
@@ -4372,18 +4362,8 @@ CursedCoffinTrophy: {
 	// Tooltip: ""
 }
 
-DeviTrophyTile: {
-	// DisplayName: Deviantt Trophy
-	// Tooltip: ""
-}
-
 DeviTrophy: {
 	DisplayName: Troféu da Deviantt
-	// Tooltip: ""
-}
-
-EridanusTrophyTile: {
-	// DisplayName: Eridanus Trophy
 	// Tooltip: ""
 }
 
@@ -4392,28 +4372,13 @@ EridanusTrophy: {
 	// Tooltip: ""
 }
 
-LifelightTrophyTile: {
-	// DisplayName: Lifelight Trophy
-	// Tooltip: ""
-}
-
 LifelightTrophy: {
 	// DisplayName: Lifelight Trophy
 	// Tooltip: ""
 }
 
-MutantTrophyTile: {
-	// DisplayName: Mutant Trophy
-	// Tooltip: ""
-}
-
 MutantTrophy: {
 	DisplayName: Troféu do Mutant
-	// Tooltip: ""
-}
-
-TrojanSquirrelTrophyTile: {
-	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
 }
 

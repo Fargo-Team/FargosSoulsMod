@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
         }
     }
 
+    [LegacyName("CoffinPaintingSheet")]
     public class CoffinPaintingTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Paintings", Name);

@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             }
         }
     }
+    [LegacyName("MutantStatue")]
     public class MutantStatueTile : ModTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Statues", Name);

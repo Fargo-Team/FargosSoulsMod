@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
             Item.SetShopValues(ItemRarityColor.Blue1, Terraria.Item.buyPrice(silver: 10));
         }
     }
-
+    [LegacyName("CactusMimicBannerSheet")]
     public class CactusMimicBannerTile : ModBannerTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);

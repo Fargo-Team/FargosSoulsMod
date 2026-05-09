@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
     {
         protected override int TileType => ModContent.TileType<BaronTrophyTile>();
     }
-
+    [LegacyName("BaronTrophy")]
     public class BaronTrophyTile : BaseTrophyTile
     {
         protected override int ItemType => ModContent.ItemType<BaronTrophy>();

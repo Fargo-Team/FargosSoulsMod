@@ -1,0 +1,659 @@
+﻿using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
+using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+using FargowiltasSouls.Content.Projectiles.JungleMimic;
+using FargowiltasSouls.Content.Quests.UI;
+using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Shaders;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Color = Microsoft.Xna.Framework.Color;
+
+namespace FargowiltasSouls.Content.Bosses.Tyrantlion
+{
+    //[AutoloadBossHead]
+    public class Escarghost : ModNPC
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Escarghost", Name);
+
+        public const bool LoadThis = true;
+        public override bool IsLoadingEnabled(Mod mod) => LoadThis;
+
+        #region Variables
+        public enum States
+        {
+            DashSlam,
+            ThreeSlams,
+            Control1,
+            Control2
+        }
+        public List<int> Attacks =>
+        [
+            (int)States.DashSlam,
+            (int)States.ThreeSlams
+        ];
+        // AI-related
+        /// <summary>
+        /// The player the boss is targeting
+        /// </summary>
+        Player player => Main.player[NPC.target];
+        public List<int> AvailableStates = [];
+        public ref float State => ref NPC.localAI[0];
+        public ref float Timer => ref NPC.ai[0];
+        public ref float AI1 => ref NPC.ai[1];
+        public ref float AI2 => ref NPC.ai[2];
+        public ref float AI3 => ref NPC.ai[3];
+
+        /// <summary>
+        /// Contact damage
+        /// </summary>
+        public bool HitPlayer = false;
+        public bool Spawned = false;
+
+        public Vector2 LockVector1 = Vector2.Zero; // arena center 
+        public float ShellInterpolate;
+
+        public static Asset<Texture2D> Body;
+        public static Asset<Texture2D> Organs1;
+        public static Asset<Texture2D> Organs2;
+        public static Asset<Texture2D> Shell;
+
+        #endregion
+        #region Standard
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[NPC.type] = 1;
+            NPCID.Sets.TrailingMode[Type] = 3;
+            NPCID.Sets.TrailCacheLength[Type] = 16;
+
+            NPCID.Sets.MPAllowedEnemies[Type] = true;
+
+            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+
+            NPC.AddDebuffImmunities(
+            [
+
+            ]);
+
+            if (!Main.dedServ)
+            {
+                Body = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "Escarghost").Asset;
+                Organs1 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans1").Asset;
+                Organs2 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans2").Asset;
+                Shell = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostShell").Asset;
+            }
+        }
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange([
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Sandstorm,
+                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
+            ]);
+        }
+        public static int BaseWidth => 90;
+        public static int BaseHeight => 90;
+        public override void SetDefaults()
+        {
+            NPCID.Sets.TrailingMode[Type] = 3;
+            NPC.aiStyle = -1;
+
+            NPC.lifeMax = 2000;
+            NPC.defense = 10;
+            NPC.damage = 26;
+
+            NPC.knockBackResist = 0f;
+
+            NPC.width = BaseWidth;
+            NPC.height = BaseHeight;
+
+            NPC.npcSlots = 3;
+
+            //NPC.boss = true;
+
+            NPC.lavaImmune = true;
+            NPC.noGravity = false;
+            NPC.noTileCollide = false;
+
+            NPC.HitSound = SoundID.NPCHit38;
+            NPC.DeathSound = SoundID.NPCDeath41;
+
+
+            /*Music = MusicID.Boss2; //ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Baron") : MusicID.Boss2;
+            SceneEffectPriority = SceneEffectPriority.BossLow;*/
+
+            NPC.value = Item.buyPrice(0, 2);
+        }
+        public override Color? GetAlpha(Color drawColor)
+        {
+            if (NPC.IsABestiaryIconDummy)
+            {
+                return NPC.GetBestiaryEntryColor();
+            }
+            return base.GetAlpha(drawColor);
+        }
+        public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
+        {
+            NPC.lifeMax = (int)(NPC.lifeMax * balance);
+        }
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(NPC.localAI[0]);
+            writer.Write(NPC.localAI[1]);
+            writer.Write(NPC.localAI[2]);
+            writer.Write(NPC.localAI[3]);
+
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            NPC.localAI[0] = reader.ReadSingle();
+            NPC.localAI[1] = reader.ReadSingle();
+            NPC.localAI[2] = reader.ReadSingle();
+            NPC.localAI[3] = reader.ReadSingle();
+        }
+        #endregion
+        #region AI
+        public override void AI()
+        {
+            if (!NPC.target.IsWithinBounds(Main.maxPlayers) || Main.player[NPC.target] is not Player p1 || !p1.active || p1.dead || Vector2.Distance(NPC.Center, p1.Center) > 2500f)
+            {
+                NPC.TargetClosest();
+                Player p = Main.player[NPC.target];
+                if (!p.active || p.dead || Vector2.Distance(NPC.Center, p.Center) > 2500f)
+                {
+                    NPC.active = false;
+                }
+            }
+            if (!Spawned)
+                Spawned = true;
+
+            Lighting.AddLight(NPC.Center, TorchID.Ice);
+
+            switch ((States)State)
+            {
+                case States.DashSlam:
+                    DashSlam();
+                    break;
+                case States.ThreeSlams:
+                    ThreeSlams();
+                    break;
+            }
+
+        }
+        public void DashSlam()
+        {
+            ref float substate = ref AI3;
+
+            float prepTime = 140;
+            float prep2Time = 70;
+            float endlag = 80;
+
+            HitPlayer = false;
+            if (substate != 0)
+                NPC.rotation += NPC.velocity.X / 75f;
+
+            if (substate == 0) // line up for dash
+            {
+                NPC.noTileCollide = true;
+                NPC.noGravity = true;
+
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+
+                Vector2 desiredPos = player.Center + Vector2.UnitX * player.HorizontalDirectionTo(NPC.Center) * 400;
+                Movement(desiredPos, 20f, 1f);
+
+                ShellInterpolate = (float)Timer * 2f / prepTime;
+                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+
+                Timer++;
+                if (Timer > prepTime)
+                {
+                    ShellInterpolate = 1;
+                    substate = 1;
+                    Timer = 0;
+                    return;
+                }
+            }
+            else if (substate == 1) // dash
+            {
+                HitPlayer = true;
+
+                NPC.velocity.Y *= 0.8f;
+                NPC.velocity.X += NPC.direction * 0.8f;
+                float speedMax = 20;
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -speedMax, speedMax);
+
+                float xDif = NPC.Center.X - player.Center.X;
+                if (xDif * NPC.direction > 0 && Math.Abs(xDif) > 100) // if we've gone 200 units past the player
+                {
+                    Timer = 0;
+                    substate = 2;
+                    return;
+                }
+            }
+            else if (substate == 2) // line up for slam
+            {
+                Vector2 desiredPos = player.Center - Vector2.UnitY * 400;
+                NPC.velocity = NPC.velocity.RotateTowards(NPC.DirectionTo(desiredPos).ToRotation(), 0.1f);
+                NPC.velocity = Vector2.Lerp(NPC.velocity, NPC.DirectionTo(desiredPos) * Math.Min(18f, NPC.Distance(desiredPos)), 0.1f);
+                //Movement(desiredPos, speedMultiplier: 2.4f);
+                if (NPC.Distance(player.Center) < 400)
+                    NPC.velocity += player.DirectionTo(NPC.Center) * 1f;
+
+                if (NPC.Distance(desiredPos) < 100)
+                {
+                    Timer = 0;
+                    substate = 3;
+                    return;
+                }
+
+            }
+            else if (substate == 3) // slam
+            {
+                HitPlayer = true;
+
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (0f).ToRotationVector2(), 0.15f).ToRotation();
+                NPC.velocity.X *= 0.9f;
+                
+
+
+                if (NPC.Bottom.Y >= player.Top.Y)
+                    NPC.noTileCollide = false;
+                else
+                    NPC.noTileCollide = true;
+
+                if (!NPC.noTileCollide && Grounded(NPC) && Timer > 4)
+                {
+                    SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
+
+                    substate = 4;
+                    Timer = 0;
+                    NPC.velocity.Y = -4f;
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 pos = NPC.Bottom;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+                    }
+                    return;
+                }
+                if (Timer < 22)
+                    NPC.velocity.Y *= 0.9f;
+                else
+                    NPC.velocity.Y += 1.6f;
+                NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -22, 22);
+            }
+            else // endlag
+            {
+                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (0f).ToRotationVector2(), 0.15f).ToRotation();
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                ShellInterpolate = MathHelper.Lerp(1, 0, Timer / endlag);
+
+                NPC.noTileCollide = false;
+                NPC.noGravity = false;
+
+                if (Timer > endlag)
+                {
+                    NPC.velocity *= 0;
+                    ShellInterpolate = 0;
+                    StateReset();
+                    return;
+                }
+            }
+            Timer++;
+        }
+
+        public void ThreeSlams()
+        {
+            // float up a bit -> slam straight down -> slam 3 times with x-acceleration towards player -> ascend a bit and telegraph final grand slam -> grand slam with slam proj
+
+            ref float substate = ref AI3;
+            float floatup = 40;
+            float endlag = 80;
+
+            float gravity = 0.45f;
+            float maxVelY = 22;
+            float xAcc = 0.36f;
+            float maxVelX = 10;
+
+            NPC.noGravity = true;
+
+            HitPlayer = false;
+            if (substate > 0)
+                HitPlayer = true;
+
+            bool SlamHandling()
+            {
+                ref float substate = ref AI3;
+                if (NPC.Bottom.Y >= player.Top.Y)
+                    NPC.noTileCollide = false;
+                else
+                    NPC.noTileCollide = true;
+
+                if (!NPC.noTileCollide && Grounded(NPC) && Timer > 4)
+                {
+                    substate++;
+                    Timer = 0;
+                    NPC.velocity.Y = -18f;
+                    SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
+
+                    if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 pos = NPC.Bottom;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+                    }
+                    return true;
+                }
+
+                NPC.velocity.Y += gravity;
+                NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -maxVelY, maxVelY);
+                return false;
+            }
+
+            if (substate == 0) // float up
+            {
+                float ac = MathHelper.Lerp(1f, 0f, Timer / floatup);
+                NPC.velocity.X *= 0.9f;
+                NPC.velocity.Y -= ac;
+                NPC.velocity.Y *= 0.9f;
+
+                ShellInterpolate = (float)Timer * 2f / floatup;
+                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+
+                if (Timer >= floatup)
+                {
+                    substate++;
+                    Timer = 0;
+                    return;
+                }
+            }
+            else if (substate == 1) // first slam
+            {
+                if (SlamHandling())
+                    return;
+            }
+            else if (substate == 2 || substate == 3) // slam 1 and slam 2
+            {
+                NPC.velocity.X += xAcc * NPC.HorizontalDirectionTo(player.Center);
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -maxVelX, maxVelX);
+                if (SlamHandling())
+                    return;
+            }
+            else if (substate == 4) // await final slam telegraph
+            {
+                NPC.velocity.X += xAcc * NPC.HorizontalDirectionTo(player.Center);
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -maxVelX, maxVelX);
+
+                NPC.velocity.Y += gravity;
+                NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -maxVelY, maxVelY);
+                if (NPC.velocity.Y >= -5 && (Math.Abs(NPC.Center.X - player.Center.X) < 70 || Timer > 45))
+                {
+                    NPC.velocity.Y /= 3;
+                    substate++;
+                    Timer = 0;
+                    return;
+                }
+            }
+            else if (substate == 5) // final slam telegraph
+            {
+                float ac = MathHelper.Lerp(0.24f, 0f, Timer / floatup);
+                NPC.velocity.X *= 0.9f;
+                NPC.velocity.Y -= ac;
+
+                if (Timer >= 25)
+                {
+                    substate++;
+                    Timer = 0;
+                    return;
+                }
+            }
+            else if (substate == 6) // final slam
+            {
+                NPC.velocity.X *= 0.9f;
+                if (NPC.Bottom.Y >= player.Top.Y)
+                    NPC.noTileCollide = false;
+                else
+                    NPC.noTileCollide = true;
+
+                if (!NPC.noTileCollide && Grounded(NPC) && Timer > 4)
+                {
+                    substate++;
+                    Timer = 0;
+                    NPC.velocity.Y = -4f;
+
+                    SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        Vector2 pos = NPC.Bottom;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+                    }
+                    return;
+                }
+
+                NPC.velocity.Y += gravity * 3f;
+                NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -maxVelY, maxVelY);
+            }
+            else // endlag
+            {
+                NPC.velocity.X *= 0.9f;
+                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (0f).ToRotationVector2(), 0.3f).ToRotation();
+                NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
+                ShellInterpolate = MathHelper.Lerp(1, 0, Timer / endlag);
+
+                NPC.noTileCollide = false;
+                NPC.noGravity = false;
+
+                if (Timer > endlag)
+                {
+                    NPC.velocity *= 0;
+                    ShellInterpolate = 0;
+                    StateReset();
+                    return;
+                }
+            }
+            NPC.rotation += NPC.velocity.X / 75f;
+            Timer++;
+        }
+        #endregion
+        #region Overrides
+        #region Hitbox
+        public override bool CanHitPlayer(Player target, ref int CooldownSlot)
+        {
+            if (HitPlayer)
+            {
+                return true;
+            }
+            return false;
+        }
+        public override bool CanHitNPC(NPC target)
+        {
+            if (HitPlayer)
+            {
+                return true;
+            }
+            return false;
+        }
+        #endregion
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Vector2 drawPos = NPC.Center - screenPos + Vector2.UnitY * NPC.gfxOffY;
+            Vector2 origin = NPC.frame.Size() / 2;
+            SpriteEffects flip = NPC.direction != -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+            float shellLerp = ShellInterpolate;
+            float shellUnlerp = 1f - ShellInterpolate;
+
+            float bodyOp = shellUnlerp;
+            float organ1Op = 0.4f * shellUnlerp;
+            float organ2Op = 1f * shellUnlerp;
+            float shellOp = 0.5f + 0.5f * shellLerp;
+
+            void DrawParts(Vector2 pos, Color clr, float rot)
+            {
+                spriteBatch.Draw(Body.Value, pos, NPC.frame, NPC.GetAlpha(clr) * bodyOp, rot, origin, NPC.scale, flip, 0f);
+
+                spriteBatch.Draw(Organs1.Value, pos, NPC.frame, NPC.GetAlpha(clr) * organ1Op, rot, origin, NPC.scale, flip, 0f);
+
+                spriteBatch.Draw(Organs2.Value, pos, NPC.frame, NPC.GetAlpha(clr) * organ2Op, rot, origin, NPC.scale, flip, 0f);
+
+                spriteBatch.Draw(Shell.Value, pos, NPC.frame, NPC.GetAlpha(clr) * shellOp, rot, origin, NPC.scale, flip, 0f);
+            }
+
+
+
+            if (!NPC.IsABestiaryIconDummy && Spawned)
+            {
+                for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
+                {
+                    Color color27 = drawColor * 0.4f;
+                    color27 *= (float)(NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                    Vector2 oldPos = NPC.oldPos[i];
+                    float oldRot = NPC.oldRot[i];
+                    Vector2 oldDrawPos = oldPos + NPC.Size / 2 - screenPos + Vector2.UnitY * NPC.gfxOffY;
+                    //GameShaders.Misc["LCWingShader"].UseColor(Color.LightBlue).UseSecondaryColor(Color.Black);
+                    // GameShaders.Misc["LCWingShader"].Apply(oldGlow);
+                    DrawParts(oldDrawPos, color27, oldRot);
+                }
+            }
+
+
+            DrawParts(drawPos, drawColor, NPC.rotation);
+            
+            return false;
+        }
+        public override void OnKill()
+        {
+            NPC.SetEventFlagCleared(ref WorldSavingSystem.downedTyrantlion, -1);
+        }
+        public override void BossLoot(ref int potionType)
+        {
+            potionType = ItemID.HealingPotion;
+        }
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            /* TODO: add gore
+            if (NPC.life <= 0)
+            {
+                for (int i = 1; i <= 5; i++)
+                {
+                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height / 2));
+                    if (!Main.dedServ)
+                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"TyrantlionGore{i}").Type, NPC.scale);
+                }
+            }
+            */
+        }
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            /* TODO: add loot
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+
+            npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
+            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
+            */
+        }
+
+        #endregion
+
+        #region Help Methods
+        void StateReset(bool randomizeState = true)
+        {
+            HitPlayer = false;
+            NPC.TargetClosest(false);
+
+            if (randomizeState)
+            {
+                RandomizeState();
+            }
+
+            Timer = 0;
+            AI2 = 0;
+            AI3 = 0;
+        }
+        void RandomizeState() // cycles between attacks in a random order: for increased variety
+        {
+            List<int> GetAttacks()
+            {
+                List<int> attacks = AvailableStates.ToArray().ToList(); // copy
+
+                attacks.Remove((int)State); // just to make sure
+
+                if (attacks.Count == 0)
+                {
+                    AvailableStates.Clear();
+                    AvailableStates.AddRange(Attacks);
+                    AvailableStates.Remove((int)State); //avoid possible repeat after refilling list
+                    attacks = GetAttacks();
+                }
+                return attacks;
+            }
+
+            int index;
+            var attacks = GetAttacks();
+            if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
+            {
+                index = Main.rand.Next(attacks.Count);
+                State = attacks[index];
+                AvailableStates.Remove((int)State);
+            }
+            NPC.netUpdate = true;
+        }
+        void Movement(Vector2 target, float maxSpeed = 35f, float speedMultiplier = 1f)
+        {
+            float accel = 0.4f * speedMultiplier;
+            float decel = 0.7f * speedMultiplier;
+            float resistance = NPC.velocity.Length() * accel / (maxSpeed * speedMultiplier);
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, target, NPC.velocity, accel - resistance, decel + resistance);
+        }
+        private static bool Grounded(NPC npc) => npc.velocity.Y == 0 || NPCInAnyTiles(npc);
+        private static bool NPCInAnyTiles(NPC npc)
+        {
+            //WHERE'S TJHE FKC IJNGI METHOD FOR HTIS? ITS NOT COLLISION.SOLKIDCOLLIOSOM ITS NOPT COLLISON.SOLDITILES I HATE 1.4 IHATE TMODLAOREI I HATE THIS FUSPTID FUCKIGN GNAME SOFU KIGN MCUCH FUCK FUCK FUCK
+            bool isInTilesIncludingPlatforms = false;
+            for (int x = 0; x < npc.width; x += 16)
+            {
+                for (float y = npc.height / 2; y < npc.height + 16; y += 16)
+                {
+                    Tile tile = Framing.GetTileSafely((int)(npc.position.X + x) / 16, (int)(npc.position.Y + y) / 16);
+                    if (tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]))
+                    {
+                        isInTilesIncludingPlatforms = true;
+                        break;
+                    }
+                }
+            }
+
+            return isInTilesIncludingPlatforms;
+        }
+        #endregion
+    }
+}

@@ -862,7 +862,7 @@ LifeForce: {
 		[i:FargowiltasSouls/PumpkinEnchant] Цветы при прикосновении лечат вас, выпускают рой пчёл, дают бафф «Амброзия» и восстанавливают время полёта
 		[i:FargowiltasSouls/BeetleEnchant] «Амброзия» увеличивает общий урон и скорость ближнего боя на 30%, сопротивление к урону на 20% и регенерацию здоровья на 2,5 единиц в секунду
 		[i:FargowiltasSouls/BeetleEnchant] «Амброзия» также даёт призываемым существам возможность наносить критический урон
-		[i:FargowiltasSouls/SpiderEnchant] Увеличивает шанс критического удара на 15%
+		[i:FargowiltasSouls/SpiderEnchant] Увеличивает шанс критического удара на 25%
 		[i:FargowiltasSouls/TurtleEnchant] Отражает 500% контактного урона
 		[i:FargowiltasSouls/BeeEnchant] Эффекты рюкзака-улья
 		«Живое существо, неподвластное вашей воле — это редкость»

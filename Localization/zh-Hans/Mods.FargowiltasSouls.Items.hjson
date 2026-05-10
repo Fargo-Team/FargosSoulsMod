@@ -856,7 +856,7 @@ LifeForce: {
 		[i:FargowiltasSouls/BeetleEnchant] 仙馔密酒增益增加30%伤害和近战速度，增加20%伤害减免和5生命恢复
 		[i:FargowiltasSouls/BeetleEnchant] 仙馔密酒增益会使仆从和哨兵能够暴击
 		[i:FargowiltasSouls/TurtleEnchant] 反弹500%的接触伤害
-		[i:FargowiltasSouls/SpiderEnchant] 增加15%暴击率
+		[i:FargowiltasSouls/SpiderEnchant] 增加25%暴击率
 		[i:FargowiltasSouls/BeeEnchant] 获得蜜蜂背包效果
 		“罕有生灵敢违背你的意愿”
 		'''

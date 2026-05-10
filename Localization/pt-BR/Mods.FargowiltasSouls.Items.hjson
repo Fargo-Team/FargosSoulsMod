@@ -860,7 +860,7 @@ LifeForce: {
 		[i:FargowiltasSouls/PumpkinEnchant] As flores te curam, criam abelhas, te dão o buff de Ambrosia, e recuperam seu tempo de voo quando tocadas
 		[i:FargowiltasSouls/BeetleEnchant] O buff de Ambrosia oferece +30% de dano, velocidade de ataque físico, +20% redução de dano, e 5 regeneração de vida
 		[i:FargowiltasSouls/BeetleEnchant] O buff também deixa seus lacaios acertarem criticamente
-		[i:FargowiltasSouls/SpiderEnchant] +15% chance de acerto crítico
+		[i:FargowiltasSouls/SpiderEnchant] +25% chance de acerto crítico
 		[i:FargowiltasSouls/TurtleEnchant] 500% do dano de contato é refletido
 		[i:FargowiltasSouls/BeeEnchant] Efeitos do Pacote de Colmeias
 		'Rara é a criatura viva que ousa te desobedecer'

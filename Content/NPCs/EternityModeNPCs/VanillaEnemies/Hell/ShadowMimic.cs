@@ -187,7 +187,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                             }
                             else
                             {
-                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai0: -1f, ai3: 3f);
+                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai3: 3f);
                             }
                             value = false;
                         }
@@ -294,7 +294,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             UnholyTrident = 60 * 4,
             HellwingBow = 60 * 5
         }
-        public const int AttackCooldown = 60 * 5;
+        public int AttackCooldown => 60 * 3 + 30;
         public Dictionary<int, int> LootPool = []; // <Type, Stack>
         public int AttackType = -1;
         public int LootChest = -1;
@@ -373,6 +373,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 npc.TargetClosest(false);
                 if (source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
+                    AttackTimer = -1;
                     Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);
                     LootChest = Chest.FindChest(point16.X, point16.Y);
                     if (LootChest != -1 && Main.chest[LootChest] is Chest chest)
@@ -423,7 +424,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #region Hovering Over
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {// Why is hovering checking for any part of the cursor intersecting instead of the tip grr
-            if (RunEmodeAI && npc.ai[0] == 0f)
+            if (RunEmodeAI && AttackTimer == 0f)
             {
                 boundingBox.Y += (int)((double)npc.height * 5 / 6);
                 boundingBox.Height -= (int)((double)npc.height * 2 / 3);
@@ -510,7 +511,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
-                if (CurrentAttack == -2)
+                /*if (CurrentAttack == -2)
                 {
                     npc.frameCounter = 0;
                     if (CurrentAttackDuration > 0)
@@ -521,7 +522,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     {
                         npc.frame.Y = frameHeight * 12;
                     }
-                }
+                }*/
                 if (CurrentAttack == ItemID.FlowerofFire)
                 {
                     npc.frameCounter = 0;
@@ -697,17 +698,57 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 return;
             }
-            if (CurrentAttackDuration % 15 == 14)
+            if (CurrentAttackDuration % 16 == 15)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    Vector2 directionTo = npc.Center.SafeDirectionTo(target.Center);
-                    // Aim slightly higher, then slightly randomize trajectory
-                    Vector2 velocity = Vector2.Normalize((directionTo.RotatedBy(-1.3 * npc.direction).RotatedBy(0.05 * (Main.rand.Next(11) - 5)))) * 10f;
-                    Vector2 offset = new(4f * npc.direction, -4f + npc.gfxOffY);
+                    #region Mortar Tech
+                    Vector2 startPos = new(npc.Center.X + 4f * npc.direction, npc.Center.Y + -4f + npc.gfxOffY);
+                    /*double yVelocity = ShadowMimicBallofFire.TerminalVelocity;
+                    double gravity = ShadowMimicBallofFire.Gravity;
+                    double xDiff = target.Center.X - startPos.X;
+                    // Lower height
+                    double yDiff = startPos.Y - target.Center.Y;
+                    // How long it should take for the projectile to reach target
+                    const double time = 90f;
+                    // Projectile velocity, Y is tweaked by the end.
+                    double fullHeight;
+                    double upperHeight;
+                    if (startPos.Y > target.Center.Y)
+                    {
+                        fullHeight = yVelocity * yVelocity / gravity;
+                        upperHeight = fullHeight - yDiff;
+                    }
+                    else
+                    {
+                        fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
+                        upperHeight = yVelocity * yVelocity / gravity;
+                    }
+                    do
+                    {
+                        yVelocity--;
+                        if (startPos.Y > target.Center.Y)
+                        {
+                            fullHeight = yVelocity * yVelocity / gravity;
+                            upperHeight = fullHeight - yDiff;
+                        }
+                        else
+                        {
+                            fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
+                            upperHeight = yVelocity * yVelocity / gravity;
+                        }
+                    }
+                    while ((yVelocity / gravity) + (fullHeight / (yVelocity + (time - (yVelocity) * gravity))) is > time - 1f or < time + 1f && yVelocity > 0f);
+                    Vector2 speed = new((float)(xDiff / time) + Main.rand.NextFloat(1f) - 0.5f, (float)-yVelocity);*/
+                    #endregion Mortar Tech
+                    Vector2 directionTo = startPos.SafeDirectionTo(target.Center);
+                    float speed = 13f;
+                    int rand = 4;
+                    float factor = 0.04f;
+                    Vector2 velocity = (directionTo * speed).RotatedBy(-0.2 * npc.direction).RotatedBy(factor * (Main.rand.Next(rand * 2 + 1) - rand / 2));
                     int type = ModContent.ProjectileType<ShadowMimicBallofFire>();
                     int damage = FargoSoulsUtil.ScaledProjectileDamage(npc.damage);
-                    int p = Projectile.NewProjectile(npc.GetSource_FromAI(), new(npc.Center.X + offset.X, npc.Center.Y + offset.Y), velocity, type, damage, 0f);
+                    int p = Projectile.NewProjectile(npc.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
                     if (p.IsWithinBounds(Main.maxProjectiles))
                     {
                         SoundEngine.PlaySound(SoundID.Item20, npc.Center);
@@ -805,12 +846,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 npc.dontTakeDamage = false;
                 npc.damage = npc.defDamage;
-                npc.noTileCollide = false;
+                //npc.noTileCollide = false;
             }
         }
     }
     public class ShadowMimicBallofFire : ModProjectile
     {
+        public static float Gravity => 0.2f;
+        public static float TerminalVelocity => 32f;
+        public static float BaseTimeForTerminalVelocity => TerminalVelocity / Gravity;
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BallofFire);
         public override void SetStaticDefaults()
         {
@@ -826,8 +870,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             Projectile.alpha = 100;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60 * 6;
-            Projectile.aiStyle = ProjAIStyleID.Bounce;
-            AIType = ProjectileID.BallofFire;
+            //Projectile.aiStyle = ProjAIStyleID.Bounce;
+            //AIType = ProjectileID.BallofFire;
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -835,14 +879,29 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             //return false;
             return base.PreDraw(ref lightColor);
         }
+        public override void AI()
+        {
+            Projectile.velocity.Y += Gravity;
+            if (Projectile.velocity.Y > TerminalVelocity)
+            {
+                Projectile.velocity.Y = TerminalVelocity;
+            }
+        }
         public override Color? GetAlpha(Color lightColor)
         {
             return base.GetAlpha(lightColor);
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            return base.OnTileCollide(oldVelocity);
-            //return false;
+            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 1f)
+            {
+                Projectile.velocity.X = oldVelocity.X * -0.75f;
+            }
+            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 1f)
+            {
+                Projectile.velocity.Y = oldVelocity.Y * -0.75f;
+            }
+            return false;
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {

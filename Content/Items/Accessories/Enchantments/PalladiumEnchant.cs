@@ -1,5 +1,7 @@
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -85,6 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (increment > 0)
             {
                 player.IncrementCooldown<PalladiumEffect>(increment);
+
                 if (player.GetCooldown<PalladiumEffect>() >= 80)
                 {
                     player.IncrementCooldownTowards<PalladiumEffect>(-80, 0);
@@ -94,6 +97,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             BaseDamage(player), 10f, player.whoAmI, -1);
                     }
                 }
+
+                if (player.whoAmI == Main.myPlayer)
+                    CooldownBarManager.Activate("PalladiumEnchantHeal", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalladiumEnchant").Value, new(245, 172, 40),
+                        () => Main.LocalPlayer.GetCooldown<PalladiumEffect>() / 80f, true, activeFunction: player.HasEffect<PalladiumEffect>);
             }
 
         }

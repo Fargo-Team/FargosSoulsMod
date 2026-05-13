@@ -4322,3 +4322,8 @@ TrojanSquirrelTrophy: {
 	// DisplayName: Trojan Squirrel Trophy
 	// Tooltip: ""
 }
+
+PlanksFence: {
+	// DisplayName: Planks Fence
+	// Tooltip: ""
+}

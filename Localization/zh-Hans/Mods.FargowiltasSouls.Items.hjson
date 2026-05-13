@@ -4435,3 +4435,8 @@ TrojanSquirrelTrophy: {
 	DisplayName: 特洛伊松鼠纪念章
 	Tooltip: ""
 }
+
+PlanksFence: {
+	// DisplayName: Planks Fence
+	// Tooltip: ""
+}

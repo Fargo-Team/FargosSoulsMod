@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4325,5 +4325,10 @@ MutantTrophy: {
 
 TrojanSquirrelTrophy: {
 	DisplayName: Трофей Троянской белки
+	// Tooltip: ""
+}
+
+PlanksFence: {
+	// DisplayName: Planks Fence
 	// Tooltip: ""
 }

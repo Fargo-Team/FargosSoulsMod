@@ -1,4 +1,4 @@
-﻿NoUpgrade: No upgrade
+NoUpgrade: No upgrade
 Active: Active
 Inactive: Inactive
 
@@ -4298,5 +4298,10 @@ MutantTrophy: {
 
 TrojanSquirrelTrophy: {
 	DisplayName: Trojan Squirrel Trophy
+	Tooltip: ""
+}
+
+PlanksFence: {
+	DisplayName: Planks Fence
 	Tooltip: ""
 }

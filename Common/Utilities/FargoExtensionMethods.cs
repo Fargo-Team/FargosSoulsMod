@@ -189,12 +189,14 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="npc"></param>
         /// <param name="preview"></param>
         /// <returns></returns>
-        public static bool IsBestiaryDummy(this NPC npc, bool preview)
+        public static bool IsBestiaryDummy(this NPC npc, bool preview, out bool hovered)
         {
             if (!npc.IsABestiaryIconDummy || npc.FargoSouls().IsABestiaryPreview == null)
             {
+                hovered = false;
                 return false;
             }
+            hovered = npc.FargoSouls().BestiaryHovered;
             bool value = npc.FargoSouls().IsABestiaryPreview.Value;
             return !value ^ preview;
         }

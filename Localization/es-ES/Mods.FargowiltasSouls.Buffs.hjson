@@ -797,3 +797,8 @@ AdeptBuff: {
 	// DisplayName: Adept Buff
 	// Description: Increased defense and critical chance
 }
+
+FlonxMountBuff: {
+	// DisplayName: Flonx Mount Buff
+	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}

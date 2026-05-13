@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Core.Globals
         /// If null, this NPC does not correspond to any bestiary dummy.
         /// </summary>
         public bool? IsABestiaryPreview = null;
-
+        public bool BestiaryHovered = false;
         #endregion
         public override void Load()
         {

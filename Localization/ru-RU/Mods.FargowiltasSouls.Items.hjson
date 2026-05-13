@@ -4313,3 +4313,8 @@ PlanksPanelWallItem: {
 	// DisplayName: Living Wood Planks Panel Wall
 	// Tooltip: ""
 }
+
+FlonxMountItem: {
+	// DisplayName: Flonx Mount Item
+	// Tooltip: ""
+}

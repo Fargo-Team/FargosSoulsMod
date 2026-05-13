@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.width = 20;
             NPC.height = 20;
             NPC.aiStyle = -1;
-            NPC.lifeMax = 14;
+            NPC.lifeMax = 24;
             NPC.defense = 2;
             NPC.damage = 20;
             NPC.knockBackResist = 0.3f;
@@ -130,7 +130,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             {
                 if (NPC.velocity.Y == 0)
                 {
-                    SoundEngine.PlaySound(SoundID.Item56 with { Volume = 0.2f }, NPC.Center);
+                    if (state == 2)
+                        SoundEngine.PlaySound(SoundID.Item56 with { Volume = 0.2f }, NPC.Center);
                     for (int i = 0; i < 2; i++)
                     {
                         Dust d = Dust.NewDustDirect(NPC.position + NPC.velocity, NPC.width, NPC.height, DustID.SnowBlock);

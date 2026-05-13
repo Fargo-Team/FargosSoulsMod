@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[Type] = 8;
+            Main.npcFrameCount[Type] = 17;
 
             NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override void SetDefaults()
         {
             NPC.damage = 25;
-            NPC.lifeMax = 1000;
+            NPC.lifeMax = 300;
             NPC.defense = 4;
             NPC.width = 80;
             NPC.height = 80;
@@ -62,37 +62,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             State = (int)States.SpawnChudlings;
             PrevState = -1;
-        }
 
-        public override void FindFrame(int frameHeight)
-        {
-            if (NPC.velocity.Y > 0 && (State != (int)States.Roll || NPC.ai[1] != 2))
-            {
-                NPC.frame.X = 2;
-                if (NPC.frameCounter++ > 4)
-                {
-                    NPC.frameCounter = 0;
-                    NPC.frame.Y++;
-                }
-                if (NPC.frame.Y >= 3)
-                    NPC.frame.Y = 0;
-            }
-            else if (NPC.velocity.X != 0 && State != (int)States.Roll)
-            {
-                NPC.frame.X = 1;
-                if (NPC.frameCounter++ > 4)
-                {
-                    NPC.frameCounter = 0;
-                    NPC.frame.Y++;
-                    if (NPC.frame.Y >= Main.npcFrameCount[Type])
-                        NPC.frame.Y = 0;
-                }
-            }
-            else
-            {
-                NPC.frame.X = 0;
-                NPC.frame.Y = 0;
-            }
+            if (NPC.IsABestiaryIconDummy)
+                State = (int)States.Walking;
         }
 
         public enum States
@@ -235,7 +207,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
         void Spitting()
         {
-            if (Timer == 1)
+            int delay = 4 * 15;
+            if (Timer < delay)
+            {
+                if (NPC.velocity.X != 0)
+                    NPC.velocity.X -= MathF.Sign(NPC.velocity.X) * 0.3f;
+            }
+            else if (Timer == delay)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.Sneeze with { Pitch = - 0.5f }, NPC.Center);
                 SoundEngine.PlaySound(SoundID.NPCDeath12 with { Volume = 0.5f }, NPC.Center);
@@ -250,12 +228,25 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     }
                 }
             }
-            else
+            else if (Timer > delay)
             {
                 NPC.velocity.X -= MathF.Sign(NPC.velocity.X) * 0.3f;
                 if (MathF.Abs(NPC.velocity.X) < 0.5f)
                     ResetToIdle();
             }
+        }
+
+        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        {
+            if (spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneRockLayerHeight)
+                return 0.01f;
+
+            return 0;
+        }
+
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height);
         }
 
         void Roll()
@@ -266,65 +257,67 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 return;
             }
 
+            int delay = (8 * 2) + 10;
             Player target = Main.player[NPC.target];
 
-            if (Timer == 1)
+            if (Timer < delay)
+            {
+                if (NPC.velocity.X != 0)
+                    NPC.velocity.X -= MathF.Sign(NPC.velocity.X) * 0.3f;
+            }
+            else if (Timer == delay)
             {
                 SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.5f }, NPC.Center);
                 NPC.direction = (int)NPC.HorizontalDirectionTo(target.Center);
-                NPC.velocity = new Vector2(10 * NPC.direction , -7);
+                NPC.velocity = new Vector2(10 * NPC.direction, -7);
             }
-            else if (NPC.ai[1] == 0)
+            else if (Timer > delay)
             {
-                NPC.ai[1] = 1;
-            }
+                if (NPC.ai[1] == 0)
+                    NPC.ai[1] = 1;
 
-            if (NPC.velocity.Y == 0 && NPC.ai[1] != 3)
-            {
-                NPC.ai[1] = 2;
-                Point bottomTile = NPC.Bottom.ToTileCoordinates();
-                if (Timer % 3 == 0)
+                if (NPC.velocity.Y == 0 && NPC.ai[1] != 3)
                 {
-                    for (int i = -2; i < 3; i++)
+                    NPC.ai[1] = 2;
+                    Point bottomTile = NPC.Bottom.ToTileCoordinates();
+                    if (Timer % 3 == 0)
                     {
-                        Point coords = new(bottomTile.X + i, bottomTile.Y);
-                        Tile t = Main.tile[coords.X, coords.Y];
-                        if (t.HasUnactuatedTile)
+                        for (int i = -2; i < 3; i++)
                         {
-                            WorldGen.KillTile(coords.X, coords.Y, true, true);
+                            Point coords = new(bottomTile.X + i, bottomTile.Y);
+                            Tile t = Main.tile[coords.X, coords.Y];
+                            if (t.HasUnactuatedTile)
+                            {
+                                WorldGen.KillTile(coords.X, coords.Y, true, true);
+                            }
                         }
                     }
+
+                    if (Timer % 6 == 0)
+                        SoundEngine.PlaySound(SoundID.Item34 with { Pitch = -0.7f, Volume = 0.2f }, NPC.Center);
                 }
 
-                if (Timer % 6 == 0)
-                    SoundEngine.PlaySound(SoundID.Item34 with { Pitch = -0.7f, Volume = 0.2f }, NPC.Center);
-
-                if (MathF.Abs((MathF.Abs(NPC.rotation) - MathHelper.PiOver2) % MathHelper.TwoPi) < 0.3f)
+                if (NPC.ai[1] == 2)
                 {
-                    NPC.velocity.Y -= 3f;
+                    NPC.rotation += NPC.direction * 0.15f;
+                    if (NPC.collideX || NPC.velocity.X == 0)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.5f }, NPC.Center);
+                        NPC.velocity.X = NPC.direction * -10f;
+                        NPC.velocity.Y = -5;
+                        NPC.rotation = 0;
+                        NPC.ai[1] = 3;
+                    }
+                    else
+                        Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
                 }
-            }
-
-            if (NPC.ai[1] == 2)
-            {
-                NPC.rotation += NPC.direction * 0.1f;
-                if (NPC.collideX || NPC.velocity.X == 0)
+                else if (NPC.ai[1] == 3)
                 {
-                    SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.5f }, NPC.Center);
-                    NPC.velocity.X = NPC.direction * -10f;
-                    NPC.velocity.Y = -5;
-                    NPC.rotation = 0;
-                    NPC.ai[1] = 3;
-                }
-                else
-                    Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
-            }
-            else if (NPC.ai[1] == 3)
-            {
-                NPC.velocity.X -= NPC.velocity.X.NonZeroSign() * 0.2f;
-                if (MathF.Abs(NPC.velocity.X) < 0.1f)
-                {
-                    ResetToIdle();
+                    NPC.velocity.X -= NPC.velocity.X.NonZeroSign() * 0.2f;
+                    if (MathF.Abs(NPC.velocity.X) < 0.1f)
+                    {
+                        ResetToIdle();
+                    }
                 }
             }
         }
@@ -332,7 +325,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         void SpawnChudlings()
         {
             int type = ModContent.NPCType<Flunx>();
-            int childCount = Main.npc.Where(n => n.Alive() && n.type == type && n.ai[0] == NPC.whoAmI).Count();
 
             if (MathF.Abs(NPC.velocity.X) > 1)
                 NPC.velocity.X *= 0.96f;
@@ -341,7 +333,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             if (NPC.velocity.X == 0 && NPC.velocity.Y == 0)
             {
-                if (Timer % 60 == 0)
+                if (Timer % 15 == 0)
                 {
                     SoundEngine.PlaySound(SoundID.NPCHit11 with { Pitch = -0.6f }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
@@ -356,7 +348,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                         }
                     }
                 }
-                if (Timer >= 230 || childCount == 3)
+                if (Timer > 45)
                 {
                     ResetPassive();
                 }
@@ -414,17 +406,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            bool bestiaryImage = NPC.IsBestiaryDummy(false);
+            bool bestiaryImage = NPC.IsBestiaryDummy(false, out _);
+            bool preview = NPC.IsBestiaryDummy(true, out bool hover);
             Vector2 offset = bestiaryImage ? new Vector2(-20, 0) : Vector2.Zero;
 
+            if (preview)
+            {
+                NPC.frame.Y = 0;
+                NPC.frame.X = hover ? 4 : 0;
+            }
+
             Asset<Texture2D> texture = ModContent.Request<Texture2D>(Texture, ReLogic.Content.AssetRequestMode.ImmediateLoad);
-            Rectangle frame = texture.Frame(3, Main.npcFrameCount[Type], NPC.frame.X, NPC.frame.Y);
+            Rectangle frame = texture.Frame(5, Main.npcFrameCount[Type], NPC.frame.X, NPC.frame.Y);
             SpriteEffects flip = NPC.direction != 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = frame.Size() / 2f;
 
-            if (State == (int)States.Roll && (NPC.ai[1] == 1 || NPC.ai[1] == 2))
+            if (State == (int)States.Roll && NPC.ai[1] == 2)
             {
-                offset.Y += 6f;
+                offset.Y += 4f;
             }
 
             Main.EntitySpriteDraw(texture.Value, NPC.Center + offset - screenPos, frame, drawColor, NPC.rotation, origin, NPC.scale, flip);
@@ -448,6 +447,132 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             }
 
             return false;
+        }
+
+        public override void FindFrame(int frameHeight)
+        {
+            switch ((States)State)
+            {
+                case States.Passive:
+                case States.Walking:
+                    if (NPC.velocity.X == 0)
+                    {
+                        NPC.frame.X = 0;
+                        NPC.frame.Y = 0;
+                    }
+                    else if (NPC.velocity.Y < 0)
+                    {
+                        NPC.frame.X = 2;
+                        NPC.frame.Y = NPC.velocity.Y < -3f ? 2 : 3;
+                    }
+                    else if (!Falling())
+                    {
+                        NPC.frame.X = 1;
+                        if (NPC.frameCounter++ > 4)
+                        {
+                            NPC.frameCounter = 0;
+                            NPC.frame.Y++;
+                        }
+                        if (NPC.frame.Y >= 8)
+                            NPC.frame.Y = 0;
+                    }
+                    break;
+                case States.Spitting:
+                    if (NPC.frame.X != 3)
+                    {
+                        NPC.frameCounter = -1;
+                        NPC.frame.X = 3;
+                        NPC.frame.Y = 0;
+                    }
+                    if (NPC.frameCounter++ > 3)
+                    {
+                        NPC.frameCounter = 0;
+                        NPC.frame.Y++;
+                        if (NPC.frame.Y >= Main.npcFrameCount[Type])
+                            NPC.frame.Y -= 1;
+                    }
+                    break;
+                case States.Roll:
+                    if (Timer < 10)
+                    {
+                        NPC.frameCounter = -1;
+                        NPC.frame.X = 0;
+                        NPC.frame.Y = 0;
+                    }
+                    else if (NPC.frame.X != 2)
+                    {
+                        NPC.frameCounter = -1;
+                        NPC.frame.X = 2;
+                        NPC.frame.Y = 0;
+                    }
+
+                    if (NPC.frame.Y < 2)
+                    {
+                        if (NPC.frameCounter++ > 8)
+                        {
+                            NPC.frameCounter = 0;
+                            NPC.frame.Y++;
+                        }
+                    }
+                    else if (NPC.frame.Y < 4)
+                    {
+                        NPC.frame.Y = NPC.velocity.Y < -3f ? 2 : 3;
+                        if (NPC.velocity.Y > 0)
+                        {
+                            NPC.frame.Y = 4;
+                        }
+                    }
+                    else if (NPC.frame.Y < 6)
+                    {
+                        Falling();
+                    }
+                    if (NPC.ai[1] == 2)
+                    {
+                        if (NPC.frame.Y < 7)
+                        {
+                            NPC.frame.Y = 7;
+                            NPC.frameCounter = -1;
+                        }
+                        if (NPC.frameCounter++ > 4)
+                        {
+                            NPC.frameCounter = 0;
+                            NPC.frame.Y++;
+                            if (NPC.frame.Y > 11)
+                                NPC.frame.Y--;
+                        }
+                    }
+                    else if (NPC.ai[1] == 3)
+                    {
+                        if (!Falling())
+                        {
+                            NPC.frame.X = 2;
+                            NPC.frame.Y = 3;
+                            if (NPC.velocity.Y == 0)
+                            {
+                                NPC.frame.X = 0;
+                                NPC.frame.Y = 0;
+                            }
+                        }
+                    }
+                    break;
+            }
+
+            bool Falling()
+            {
+                bool res = NPC.velocity.Y > 0;
+                if (res)
+                {
+                    NPC.frame.X = 2;
+                    if (NPC.frameCounter++ > 4)
+                    {
+                        NPC.frameCounter = 0;
+                        NPC.frame.Y++;
+                    }
+                    if (NPC.frame.Y >= 7)
+                        NPC.frame.Y = 4;
+                }
+                return res;
+            }
         }
     }
 }

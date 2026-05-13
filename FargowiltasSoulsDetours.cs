@@ -938,6 +938,7 @@ namespace FargowiltasSouls
             NPC? npc = (NPC?)typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(self);
             if (npc != null)
             {
+                npc.FargoSouls().BestiaryHovered = settings.IsHovered;
                 npc.FargoSouls().IsABestiaryPreview = !settings.IsPortrait;
             }
             orig(self, providedInfo, hitbox, settings);

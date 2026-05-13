@@ -622,8 +622,7 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
-                BOBW?.Call("SetCategoryPriority", Name, "Mods.FargowiltasSouls.UI.GameModeCategory", -9999f);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
 
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
@@ -1196,7 +1195,6 @@ namespace FargowiltasSouls
                         {
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                byte whoAreThey = reader.ReadByte();
                                 ModPacket sendBack = Instance.GetPacket();
                                 sendBack.Write((byte)PacketID.SyncShadowChestsList);
                                 sendBack.Write((byte)LockedShadowChestSystem.ShadowChests.Count);
@@ -1206,7 +1204,7 @@ namespace FargowiltasSouls
                                     sendBack.Write(pair.Key.Y);
                                     sendBack.Write(pair.Value);
                                 }
-                                sendBack.Send(whoAreThey);
+                                sendBack.Send(whoAmI);
                             }
                             else
                             {

@@ -157,14 +157,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.ResetLocalNPCHitImmunity();
                         Projectile.penetrate = (int)Strength * 3;
                         Projectile.timeLeft = 600;
-                        if (Main.myPlayer == Projectile.owner)
-                            mousePos = Main.MouseWorld;
 
+                        owner.FargoSouls().SyncLocalMousePosition();
                         StoredDamageBuff = (int)Strength * 10;
                         if (!Main.dedServ)
                             SoundEngine.PlaySound(SoundID.DD2_WyvernDiveDown with { Pitch = (-0.2f * Strength) + 0.2f }, Projectile.Center);
-                        Projectile.velocity = Projectile.Center.DirectionTo(mousePos) * owner.HeldItem.shootSpeed;
-
+                        Projectile.velocity = Projectile.Center.DirectionTo(owner.FargoSouls().GetLocalMousePosition()) * owner.HeldItem.shootSpeed;
                         if (book != null)
                             book.ai[0] = owner.itemAnimationMax + 1;
                         else owner.SetDummyItemTime(owner.itemAnimationMax);
@@ -300,6 +298,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         HitPauseTimer = Strength < 4 ? 3 : 4;
                         HitPauseTarget = target.whoAmI;
+                        Projectile.netUpdate = true;
                     }
                 }
                 else if (Projectile.velocity.Length() > 3)

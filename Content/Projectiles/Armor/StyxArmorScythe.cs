@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Armor
             Projectile.timeLeft = 240;
             Projectile.damage = (int)(baseDamage * player.GetDamage(DamageClass.Melee).Additive);
 
-            Projectile.Center = player.Center;
+            Projectile.Center = player.Center + new Vector2(0, player.gfxOffY);
 
             if (player.ownedProjectileCounts[Projectile.type] > 0)
             {

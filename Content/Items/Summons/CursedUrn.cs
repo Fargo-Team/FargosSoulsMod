@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

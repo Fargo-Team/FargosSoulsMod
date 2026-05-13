@@ -422,8 +422,8 @@ GoblinFlag.DisplayName: Флаг гоблинов
 GoblinBarrel.DisplayName: Бочка с гоблинами
 AbomCage.DisplayName: Отвратт в клетке
 VagrantSoul.DisplayName: Странствующая душа
-// ShadowMaster.DisplayName: Shadow Master
-// Harpoyle.DisplayName: Harpoyle
+ShadowMaster.DisplayName: Мастер теней
+Harpoyle.DisplayName: Гарпулья
+// Escarghost.DisplayName: Escarghost
 // Flonx.DisplayName: Flonx
-// Flonxling.DisplayName: Flonxling
 // Flunx.DisplayName: Flunx

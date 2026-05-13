@@ -1,10 +1,13 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
@@ -14,6 +17,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -26,6 +30,7 @@ using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {
+    [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
@@ -114,7 +119,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public static int PillarDistance => 580;
         public static int SummonCooldownMax => 5;
         public static int PillarCooldownMax => 3;
-        public static Color DustColor => Color.Lerp(Color.Goldenrod, Color.LightYellow, 0.3f);
+        public static Color DustColor => new(218f / 255, 206f / 255, 110f / 255);
+        public static void SmokeParticle(Vector2 pos, Vector2 vel, Color dustColor, int lifeTime, float scale, float growRate)
+        {
+            new SmokeCloudParticle(pos, vel, dustColor, lifeTime, 0.75f * scale, 1f * growRate).Spawn();
+
+            if (Main.rand.NextBool(4))
+                new CloudParticle(pos, vel * 1.25f, dustColor, lifeTime, scale * Vector2.One, 0.85f * growRate).Spawn();
+        }
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -159,8 +171,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             NPC.knockBackResist = 0f;
 
-            NPC.width = 88;
-            NPC.height = 128;
+            NPC.width = BaseWidth;
+            NPC.height = BaseHeight;
+
+            NPC.npcSlots = 3;
 
             //NPC.boss = true;
 
@@ -295,7 +309,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             int unburrowTime = Enraged ? 10 : 20;
             int telegraphTime = (Enraged ? 20 : FirstAppearance ? 150 : 40) + unburrowTime;
             int endlagTime = 8;
-
+            if (Timer < burrowTime + telegraphTime)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantRumble with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, NPC.Bottom);
+            }
 
             if (Timer < burrowTime) // burrow
             {
@@ -371,21 +388,28 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Ground = false;
                     NPC.position.Y -= NPC.height * 1.2f / unburrowTime;
 
-                    for (int i = -1; i <= 1; i += 2)
-                    {
-                        Vector2 pos = NPC.Bottom + i * Vector2.UnitX * NPC.width / 2;
-                        Vector2 vel = -Vector2.UnitY * 1.4f + Vector2.UnitX * i;
-                        vel *= Main.rand.NextFloat(2f, 6f) * NPC.scale;
-                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                        Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                        p.Spawn();
-                    }
+                    TelegraphDust(1, NPC.Bottom, BaseWidth);
                 }
 
             }
             else if (Timer == burrowTime + telegraphTime) // spike spawn, just erupted
             {
-                NPC.scale = 1;
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantUnburrow, NPC.Bottom);
+                int amt = 40;
+                Vector2 position = NPC.Bottom;
+                int width = BaseWidth;
+                for (int i = 0; i < amt; i++)
+                {
+                    Vector2 bottomleft = position - Vector2.UnitX * width / 2;
+                    Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
+                    pos = FindGround(pos) - Vector2.UnitY * 8;
+                    Vector2 vel = -Vector2.UnitY * Main.rand.NextFloat(10, 50);
+                    vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                    vel *= 0.6f;
+
+                    SmokeParticle(pos, vel, DustColor, 30, 1f, 1f);
+
+                }
             }
             else // endlag
             {
@@ -413,6 +437,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 ArmAnimationTimeOverride = windup - 15;
                 ArmAnimationTimeOverride2 = windup + antlions * antlionDelay;
                 SideView = true;
+
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoarSmall, NPC.Bottom);
             }
             if (Timer < windup)
             {
@@ -426,6 +452,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 int aTimer = (int)Timer - windup;
                 if (aTimer % antlionDelay == antlionDelay - 1)
                 {
+                    SoundEngine.PlaySound(FargosSoundRegistry.TyrantUnburrow with { Pitch = 0.2f }, NPC.Bottom);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 pos = new(AI2, player.Center.Y);
@@ -478,14 +505,14 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                     Vector2 vel = -Vector2.UnitY + Vector2.UnitX * direction;
                     vel *= Main.rand.NextFloat(1f, 10);
                     vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.5f);
-                    Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                    Particle p = new SmokeCloudParticle(pos, vel, DustColor, 30, 0.7f, 1f);
                     p.Spawn();
                 }
 
             }
             else if (Timer == telegraphTime)
             {
-                SoundEngine.PlaySound(SoundID.Item70, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantScoop, NPC.Bottom);
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Vector2 pos = startPos;
@@ -516,9 +543,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 ArmAnimationTimeOverride = windup + endlag;
                 StartArmAnimation(ArmAnimationID.Scream);
 
-                // i hope it adjustable enough.
-                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.0195f, new(0, 0.35f), 1, 2);
-                //p.Spawn();
+                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
+                p.Spawn();
+
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
             }
 
             if (Timer == windup)
@@ -555,6 +583,11 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             {
                 ArmAnimationTimeOverride = Duration;
                 StartArmAnimation(ArmAnimationID.Scream);
+
+                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
+                p.Spawn();
+
+                SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
 
                 int antlions = 2;
                 Vector2 GetPos(int i)
@@ -1043,6 +1076,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 armPos += armRot.ToRotationVector2() * armLengthsLower[j] * NPC.scale;
             }
         }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            if (ArmAnimation == (int)ArmAnimationID.Burrow)
+                index = -1;
+            base.BossHeadSlot(ref index);
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             drawColor = Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
@@ -1200,9 +1240,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
         }
 
         #endregion
@@ -1276,14 +1320,20 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         private static void TelegraphDust(int amt, Vector2 position, int width)
         {
+            width = (int)(width * 1.2f);
             for (int i = 0; i < amt; i++)
             {
+  
                 Vector2 bottomleft = position - Vector2.UnitX * width / 2;
                 Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
                 pos = FindGround(pos) - Vector2.UnitY * 8;
                 Vector2 vel = -Vector2.UnitY * Main.rand.NextFloat(1, 10);
-                Particle p = new SmokeParticle(pos, vel, DustColor, 30, 0.7f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
-                p.Spawn();
+                vel *= 0.6f;
+
+                Dust.NewDust(pos - Vector2.UnitX * 4, 8, 2, DustID.Sand, 0, -1);
+                if (Main.rand.NextBool())
+                    continue;
+                SmokeParticle(pos, vel, DustColor, 30, 1f, 1f);
             }
         }
         #endregion

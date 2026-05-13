@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
 using System;

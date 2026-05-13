@@ -158,9 +158,11 @@ namespace FargowiltasSouls.Core.Systems
             PlacedMutantStatue = false;
         }
 
-        public override void OnWorldLoad() => ResetFlags();
+        //public override void OnWorldLoad() => ResetFlags();
 
-        public override void OnWorldUnload() => ResetFlags();
+        //public override void OnWorldUnload() => ResetFlags();
+
+        public override void ClearWorld() => ResetFlags();
 
         public override void SaveWorldData(TagCompound tag)
         {

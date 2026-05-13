@@ -2,6 +2,7 @@
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.Cil;
 using System;
@@ -9,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -43,7 +45,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     ShadowChests.Add(new Point16(chest.x, chest.y), false);
                 }
             }
-            ShadowChests.TrimExcess();
             PostShadowMasterWorld = true;
         }
         public override void PostWorldLoad()
@@ -63,7 +64,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         ShadowChests.Add(new Point16(chest.x, chest.y), false);
                     }
                 }
-                ShadowChests.TrimExcess();
                 PreShadowMasterWorld = false;
             }*/
         }
@@ -111,7 +111,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 ModPacket syncList = Mod.GetPacket();
                 syncList.Write((byte)FargowiltasSouls.PacketID.SyncShadowChestsList);
-                syncList.Write((byte)Player.whoAmI);
                 syncList.Send();
             }
         }
@@ -134,8 +133,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public static void RemoveChest(int i, int j)
         {
-            LockedShadowChestSystem.ShadowChests.Remove(new(i, j));
-            LockedShadowChestSystem.ShadowChests.TrimExcess();
+            if (LockedShadowChestSystem.ShadowChests.Remove(new(i, j)))
+            {
+                LockedShadowChestSystem.ShadowChests.TrimExcess();
+            }
         }
         public override void Load()
         {
@@ -161,7 +162,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         float xOffset = 16f;
                         float yOffset = 32f;
                         Vector2 spawn = point.ToWorldCoordinates(xOffset, yOffset);
-                        ChestVisibility(point.X, point.Y, true);
+                        ChestVisibility(point.X, point.Y, hide: true);
                         if (!hide)
                         {
                             Chest.Lock(point.X, point.Y);
@@ -186,7 +187,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                             }
                             else
                             {
-                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai0: -1f, ai3: 3f);
+                                int n = NPC.NewNPC(Main.LocalPlayer.GetSource_TileInteraction(X, Y, "ShadowChestMimic"), (int)spawn.X, (int)spawn.Y, NPCID.Mimic, ai3: 3f);
                             }
                             value = false;
                         }
@@ -275,20 +276,34 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     public class ShadowMimic : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Mimic);
-        public bool AppliesToEntity(NPC npc) => npc.ai[3] == 3f;
-        public enum LootType
-        {
-            Sunfury = ItemID.Sunfury,
+        public enum LootType : short
+        {// Ordered by ID
             FlowerofFire = ItemID.FlowerofFire,
-            UnholyTrident = ItemID.UnholyTrident, // Remix/Zenith seeds, prob just ignore
             Flamelash = ItemID.Flamelash,
+            Sunfury = ItemID.Sunfury,
             DarkLance = ItemID.DarkLance,
+            UnholyTrident = ItemID.UnholyTrident, // Remix/Zenith seeds, or post mech
             HellwingBow = ItemID.HellwingBow
         }
-        public Dictionary<int, int> LootPool = [];
+        public enum AttackDuration : int
+        {// Mostly not configured at the moment
+            FlowerofFire = 60 * 3,
+            Flamelash = 60 * 6,
+            Sunfury = 60 * 2,
+            DarkLance = 60,
+            UnholyTrident = 60 * 4,
+            HellwingBow = 60 * 5
+        }
+        public int AttackCooldown => 60 * 3 + 30;
+        public Dictionary<int, int> LootPool = []; // <Type, Stack>
         public int AttackType = -1;
         public int LootChest = -1;
-        public static int DefaultFrameY => TextureAssets.Npc[NPCID.Mimic].Height() / Main.npcFrameCount[NPCID.Mimic];
+        public int AttackTimer;
+        public int CurrentAttack = -1;
+        public int CurrentAttackDuration;
+        public int DefaultFrameY => TextureAssets.Npc[NPCID.Mimic].Height() / Main.npcFrameCount[NPCID.Mimic];
+        public Player? Target(NPC npc) => npc.target == -1 ? null : Main.player[npc.target];
+        public int GetAttackDuration() => (int)Enum.Parse(typeof(AttackDuration), Enum.GetName(typeof(LootType), AttackType) ?? "FlowerofFire");
         #region Loading
         public override void Load()
         {
@@ -308,13 +323,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 return;
             }
             cursor.Emit(OpCodes.Ldloc_2); // NPC
-            cursor.EmitDelegate((NPC npc) => !(WorldUpdatingSystem.ShadowMimic != -1 && npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(npc) && mimic.LootChest != -1));
+            cursor.EmitDelegate((NPC npc) => !(WorldUpdatingSystem.ShadowMimic != -1 && npc.type == NPCID.Mimic && npc.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.LootChest != -1));
             cursor.Emit(OpCodes.And);
         }
         private void GetShimmered(On_NPC.orig_GetShimmered orig, NPC self)
         {
             int item = -2;
-            if (self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(self) && mimic.RunEmodeAI && mimic.LootChest == -1)
+            if (self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.RunEmodeAI && mimic.LootChest == -1)
             {
                 item = NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic];
                 NPCID.Sets.ShimmerTransformToItem[NPCID.Mimic] = ItemID.OrnateShadowKey;
@@ -327,12 +342,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public void UpdateNPC(On_NPC.orig_UpdateNPC orig, NPC self, int whoAmI)
         {
-            if (!self.active && self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.AppliesToEntity(self) && mimic.LootChest != -1)
+            if (!self.active && self.type == NPCID.Mimic && self.TryGetGlobalNPC(out ShadowMimic mimic) && mimic.LootChest != -1)
             {
                 Chest chest = Main.chest[(int)mimic.LootChest];
                 if (chest != null)
                 {
-                    LockedShadowChestTile.ChestVisibility(chest.x, chest.y, false);
+                    LockedShadowChestTile.ChestVisibility(chest.x, chest.y, hide: false);
                     self.type = NPCID.None;
                 }
             }
@@ -346,12 +361,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            if (WorldSavingSystem.EternityMode && (AppliesToEntity(npc) || npc.position.Y / 16f > Main.UnderworldLayer))
+            // Mimics normally set ai[3] in AI, which is what determines whether it's a surface/underground-cavern/underworld mimic
+            // So underworld position check is necessary as SetDefaults and OnSpawn run before AI
+            if (WorldSavingSystem.EternityMode && (npc.ai[3] == 3f || npc.position.Y / 16f > Main.UnderworldLayer))
             {
                 RunEmodeAI = true;
                 npc.ai[3] = 3f;
+                npc.knockBackResist = 0f;
+                npc.canDisplayBuffs = false;
+                npc.lavaImmune = true;
+                npc.TargetClosest(false);
                 if (source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
+                    AttackTimer = -1;
                     Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);
                     LootChest = Chest.FindChest(point16.X, point16.Y);
                     if (LootChest != -1 && Main.chest[LootChest] is Chest chest)
@@ -377,49 +399,44 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         }
                     }
                 }
+                AttackType = ItemID.FlowerofFire;
                 if (AttackType == -1)
                 {
                     LootType[] list = Enum.GetValues<LootType>();
-                    if (!NPC.downedMechBossAny)
+                    if (!Main.hardMode || !NPC.downedMechBossAny)
                     {
                         LootType except = Main.remixWorld ? LootType.FlowerofFire : LootType.UnholyTrident;
                         AttackType = (int)Main.rand.Next(list.Except([except]).ToArray());
                     }
                     else
                     {
-                        AttackType = (int)Main.rand.Next(list);
+                        // Make counterpart weapon 50% chance to roll post mech
+                        List<LootType> list2 = [.. list];
+                        LootType counterpart = Main.remixWorld ? LootType.FlowerofFire : LootType.UnholyTrident;
+                        for (int i = 0; i < 4; i++) list2.Add(counterpart);
+                        AttackType = (int)Main.rand.Next(list2);
                     }
                 }
                 npc.netUpdate = true;
             }
         }
         #endregion Spawn
-        public override void FindFrame(NPC npc, int frameHeight)
-        {
-            if (RunEmodeAI)
-            {
-                if (npc.ai[0] <= 0f) // opening frame should be decrementing ai0 in negatives until it's set back to 0 when hiding or above 0 when it starts attacking
-                {
-                    npc.frame.Y = frameHeight * 12;
-                    npc.frameCounter = 0;
-                }
-            }
-        }
+        #region Hovering Over
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {// Why is hovering checking for any part of the cursor intersecting instead of the tip grr
-            if (RunEmodeAI)
+            if (RunEmodeAI && AttackTimer == 0f)
             {
-                boundingBox.Y += 20;
-                boundingBox.Height -= 16;
+                boundingBox.Y += (int)((double)npc.height * 5 / 6);
+                boundingBox.Height -= (int)((double)npc.height * 2 / 3);
             }
         }
         public override bool PreHoverInteract(NPC npc, bool mouseIntersects)
         {
-            if (!RunEmodeAI || !mouseIntersects || Main.gameInactive || Main.gameMenu || npc.ai[0] > 0f)
+            if (!RunEmodeAI || !mouseIntersects || Main.gameInactive || Main.gameMenu)
             {
                 return base.PreHoverInteract(npc, mouseIntersects);
             }
-            if (AppliesToEntity(npc) && npc.frameCounter == 0 && npc.frame.Y == DefaultFrameY * 12)
+            if (AttackTimer == 0f && npc.frame.Y == DefaultFrameY * 12)
             {
                 Point16 point = npc.Center.ToTileCoordinates16();
                 Player player = Main.LocalPlayer;
@@ -429,30 +446,330 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     player.cursorItemIconEnabled = true;
                     if (Main.mouseRight)
                     {
-                        npc.ai[0] = 1f;
-                        CombatText.NewText(npc.Hitbox, Color.Aqua, "got you");
+                        AttackTimer = -1;
+                        // Just in case
+                        if (npc.life >= npc.lifeMax)
+                        {
+                            npc.life = npc.lifeMax;
+                            CombatText.NewText(npc.Hitbox, Color.Red, "!");
+                        }
+                        else
+                        {
+                            // Regen health as punishment if closed mid-fight
+                            int finalLife = (int)Math.Clamp(npc.life + npc.lifeMax * 0.25f, npc.life, npc.lifeMax);
+                            float heal = finalLife - npc.life;
+                            npc.life = finalLife;
+                            CombatText.NewText(npc.Hitbox, CombatText.HealLife, $"+{(int)(heal * 100f / npc.lifeMax)}%");
+                        }
+                        SoundEngine.PlaySound(SoundID.Unlock, npc.Center);
                         npc.netUpdate = true;
                     }
                 }
             }
             return base.PreHoverInteract(npc, mouseIntersects);
         }
+        #endregion Hovering Over
+        #region Drawing
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (RunEmodeAI)
+            {
+                Texture2D texture = TextureAssets.Npc[npc.type].Value;
+                int framecount = Main.npcFrameCount[npc.type];
+                Vector2 origin = new(npc.frame.Width / 2, texture.Height / framecount / 2);
+                Vector2 drawPos = FargoSoulsUtil.GetDrawPosition(npc.position + new Vector2(0, npc.gfxOffY), origin, npc.width, npc.height, texture.Width, texture.Height, framecount, 1, npc.scale);
+                float rotation = npc.rotation;
+                if (CurrentAttack == ItemID.FlowerofFire || AttackTimer < 0)
+                {
+                    drawPos.Y += 3f; // Eliminate gap between it and the ground
+                    rotation = npc.direction * -0.7f; // Make it tilt
+                }
+                Color color = FargoSoulsUtil.GetNPCColor(npc, npc.Center, false);
+                SpriteEffects effects = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                spriteBatch.Draw(texture, drawPos, npc.frame, color, rotation, origin, npc.scale, effects, 0);
+                return false;
+            }
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+        }
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (RunEmodeAI)
+            {
+                if (AttackTimer <= 0)
+                {
+                    npc.frame.Y = frameHeight * 12;
+                    npc.frameCounter = 0;
+                    if (AttackTimer < 0)
+                    {
+                        if (AttackTimer > -60)
+                        {
+                            npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, -60, AttackTimer)));
+                        }
+                        else
+                        {
+                            npc.frame.Y = frameHeight * 17;
+                        }
+                    }
+                }
+                /*if (CurrentAttack == -2)
+                {
+                    npc.frameCounter = 0;
+                    if (CurrentAttackDuration > 0)
+                    {
+                        npc.frame.Y = frameHeight * 17;
+                    }
+                    else
+                    {
+                        npc.frame.Y = frameHeight * 12;
+                    }
+                }*/
+                if (CurrentAttack == ItemID.FlowerofFire)
+                {
+                    npc.frameCounter = 0;
+                    int duration = GetAttackDuration();
+                    if (CurrentAttackDuration >= duration - 30)
+                    {
+                        npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, 30, duration - CurrentAttackDuration)));
+                    }
+                    else
+                    {
+                        npc.frame.Y = frameHeight * 17;
+                    }
+                }
+            }
+        }
+        #endregion Drawing
+        #region AI
         public override bool SafePreAI(NPC npc)
         {
+            // Optimization for global tile
             if (LootChest != -1)
             {
                 WorldUpdatingSystem.ShadowMimic = npc.whoAmI;
             }
-            npc.TargetClosest(false);
-            if (npc.ai[0] == 0f || (npc.HasPlayerTarget && Main.player[npc.target].DistanceSQ(npc.Center) > 800 * 800))
+            // Find a target
+            Player target = Target(npc)!;
+            if (target == null)
+            {
+                npc.TargetClosest(false);
+                target = Target(npc)!;
+                if (target == null)
+                {
+                    npc.active = false;
+                    return false;
+                }
+            }
+            // Cache this so we don't repeat its usage
+            int attackDuration = GetAttackDuration();
+            // Hide back when necessary
+            if (AttackTimer == 0 || target.WithinRange(npc.Center, 800f) == false)
             {
                 npc.ai[0] = 0f;
-                npc.velocity = new Vector2(0, 10);
+                npc.ai[1] = 0f;
+                npc.ai[2] = 0f;
+                AttackTimer = 0;
+                CurrentAttackDuration = attackDuration;
+                CurrentAttack = -1;
+                npc.velocity = new(0, 10);
                 npc.position.X = (int)(npc.position.X / 16) * 16;
                 npc.dontTakeDamage = true;
+                npc.damage = 0;
                 return false;
             }
+            if (AttackTimer < 0)
+            {
+                // Face the direction the target was first at, during the animation
+                if (AttackTimer == -1)
+                {
+                    npc.targetRect = target.Hitbox;
+                    npc.FaceTarget();
+                }
+                AttackTimer--;
+                if (AttackTimer <= -60 * 2)
+                {
+                    npc.ai[0] = 1f;
+                    AttackTimer = 1;
+                }
+                npc.dontTakeDamage = true;
+                npc.damage = 0;
+                return false;
+            }
+            else
+            {
+                // Only face target when revealed to not break the illusion
+                npc.targetRect = target.Hitbox;
+                npc.FaceTarget();
+            }
+            // "Enrage" if player is too high and do stomp attack... or just jump higher.
+            if (npc.position.Y - target.position.Y > 350 && npc.velocity.Y == 0f && CurrentAttack == -1 && npc.frame.Y == DefaultFrameY * 13)
+            {
+                npc.ai[1] = 0f;
+                npc.ai[2] = 0f;
+                npc.velocity.X = npc.direction * 2.5f;
+                npc.velocity.Y = -16f;
+                //GroundPound(npc, target);
+            }
+            if (Math.Clamp(++AttackTimer, 1, AttackCooldown) >= AttackCooldown)
+            {
+                switch (AttackType)
+                {
+                    case ItemID.FlowerofFire:
+                        {
+                            if (npc.velocity.Y == 0f || CurrentAttack == ItemID.FlowerofFire)
+                            {
+                                FireballVomit(npc, target, attackDuration);
+                                return false;
+                            }
+                        }
+                        break;
+                    case ItemID.Flamelash:
+                        {
+
+                        }
+                        break;
+                    case ItemID.Sunfury:
+                        {
+
+                        }
+                        break;
+                    case ItemID.DarkLance:
+                        {
+
+                        }
+                        break;
+                    case ItemID.UnholyTrident: // Remix/Zenith seeds, or post mech
+                        {
+
+                        }
+                        break;
+                    case ItemID.HellwingBow:
+                        {
+
+                        }
+                        break;
+                    default:
+                        npc.active = false;
+                        break;
+                }
+            }
             return base.SafePreAI(npc);
+        }
+        /*public void GroundPound(NPC npc, Player target)
+        {
+            AttackTimer += (int)Math.Clamp(AttackTimer + AttackCooldown / 30, 1, AttackCooldown);
+            if (AttackTimer < AttackCooldown)
+                return;
+
+            npc.ai[0] = 0f;
+            npc.ai[1] = 0f;
+            npc.ai[2] = 0f;
+            if (CurrentAttack != -2)
+            {
+                CurrentAttack = -2;
+                CurrentAttackDuration = 60 * 3;
+            }
+            if (Math.Clamp(CurrentAttackDuration--, 0, 60 * 3) <= 0 || (target.position.X - npc.position.X < -40 * npc.direction && target.position.Y - npc.position.Y is > 150 and < 800))
+            {
+                CurrentAttackDuration = 0;
+                npc.velocity.X = 0f;
+                npc.velocity.Y = 16f;
+                if (npc.Bottom.Y >= target.Bottom.Y)
+                {
+                    npc.ai[0] = 1f;
+                    AttackTimer = 1;
+                    CurrentAttack = -3;
+                    SoundEngine.PlaySound(SoundID.DD2_GoblinBomb, npc.Bottom);
+                    Dust.NewDust(npc.Bottom, npc.width, npc.height, DustID.Smoke);
+                }
+            }
+            else
+            {
+                npc.damage = 0;
+                npc.noTileCollide = true;
+                npc.velocity = Vector2.Normalize(npc.Center.SafeDirectionTo(new(target.Center.X + 40f * npc.direction, target.Center.Y - 200f))) * 14f;
+            }
+        }*/
+        public void FireballVomit(NPC npc, Player target, int attackDuration)
+        {
+            Math.Clamp(--CurrentAttackDuration, 0, attackDuration);
+            CurrentAttack = AttackType;
+            npc.velocity.X = 0f;
+            if (CurrentAttackDuration >= attackDuration - 60)
+            {
+                return;
+            }
+            if (CurrentAttackDuration % 16 == 15)
+            {
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    #region Mortar Tech
+                    Vector2 startPos = new(npc.Center.X + 4f * npc.direction, npc.Center.Y + -4f + npc.gfxOffY);
+                    /*double yVelocity = ShadowMimicBallofFire.TerminalVelocity;
+                    double gravity = ShadowMimicBallofFire.Gravity;
+                    double xDiff = target.Center.X - startPos.X;
+                    // Lower height
+                    double yDiff = startPos.Y - target.Center.Y;
+                    // How long it should take for the projectile to reach target
+                    const double time = 90f;
+                    // Projectile velocity, Y is tweaked by the end.
+                    double fullHeight;
+                    double upperHeight;
+                    if (startPos.Y > target.Center.Y)
+                    {
+                        fullHeight = yVelocity * yVelocity / gravity;
+                        upperHeight = fullHeight - yDiff;
+                    }
+                    else
+                    {
+                        fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
+                        upperHeight = yVelocity * yVelocity / gravity;
+                    }
+                    do
+                    {
+                        yVelocity--;
+                        if (startPos.Y > target.Center.Y)
+                        {
+                            fullHeight = yVelocity * yVelocity / gravity;
+                            upperHeight = fullHeight - yDiff;
+                        }
+                        else
+                        {
+                            fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
+                            upperHeight = yVelocity * yVelocity / gravity;
+                        }
+                    }
+                    while ((yVelocity / gravity) + (fullHeight / (yVelocity + (time - (yVelocity) * gravity))) is > time - 1f or < time + 1f && yVelocity > 0f);
+                    Vector2 speed = new((float)(xDiff / time) + Main.rand.NextFloat(1f) - 0.5f, (float)-yVelocity);*/
+                    #endregion Mortar Tech
+                    Vector2 directionTo = startPos.SafeDirectionTo(target.Center);
+                    float speed = 13f;
+                    int rand = 4;
+                    float factor = 0.04f;
+                    Vector2 velocity = (directionTo * speed).RotatedBy(-0.2 * npc.direction).RotatedBy(factor * (Main.rand.Next(rand * 2 + 1) - rand / 2));
+                    int type = ModContent.ProjectileType<ShadowMimicBallofFire>();
+                    int damage = FargoSoulsUtil.ScaledProjectileDamage(npc.damage);
+                    int p = Projectile.NewProjectile(npc.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
+                    if (p.IsWithinBounds(Main.maxProjectiles))
+                    {
+                        SoundEngine.PlaySound(SoundID.Item20, npc.Center);
+                    }
+                }
+            }
+            if (CurrentAttackDuration == 0)
+            {
+                AttackTimer = 1;
+                CurrentAttack = -1;
+                CurrentAttackDuration = attackDuration;
+            }
+        }
+        #endregion AI
+        public override bool? CanFallThroughPlatforms(NPC npc)
+        {
+            if (RunEmodeAI && AttackTimer > 0f && AttackTimer < AttackCooldown && Target(npc) is Player p && npc.Bottom.Y < p.Top.Y)
+            {
+                return true;
+            }
+            return base.CanFallThroughPlatforms(npc);
         }
         #region Aftermath
         public override void OnKill(NPC npc)
@@ -505,18 +822,94 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #endregion Aftermath
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
-            binaryWriter.Write(AttackType);
+            if (RunEmodeAI)
+            {
+                binaryWriter.Write(AttackType);
+                binaryWriter.Write(AttackTimer);
+                binaryWriter.Write(CurrentAttack);
+                binaryWriter.Write(CurrentAttackDuration);
+            }
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
-            AttackType = binaryReader.ReadInt32();
+            if (RunEmodeAI)
+            {
+                AttackType = binaryReader.ReadInt32();
+                AttackTimer = binaryReader.ReadInt32();
+                CurrentAttack = binaryReader.ReadInt32();
+                CurrentAttackDuration = binaryReader.ReadInt32();
+            }
         }
         public override void ResetEffects(NPC npc)
         {
             if (RunEmodeAI)
             {
                 npc.dontTakeDamage = false;
+                npc.damage = npc.defDamage;
+                //npc.noTileCollide = false;
             }
+        }
+    }
+    public class ShadowMimicBallofFire : ModProjectile
+    {
+        public static float Gravity => 0.2f;
+        public static float TerminalVelocity => 32f;
+        public static float BaseTimeForTerminalVelocity => TerminalVelocity / Gravity;
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BallofFire);
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.BallofFire];
+            ProjectileID.Sets.CanDistortWater[Type] = true;
+            ProjectileID.Sets.PlayerHurtDamageIgnoresDifficultyScaling[Type] = true;
+        }
+        public override void SetDefaults()
+        {
+            Projectile.width = Projectile.height = 16;
+            Projectile.hostile = true;
+            Projectile.light = 0.8f;
+            Projectile.alpha = 100;
+            Projectile.penetrate = -1;
+            Projectile.timeLeft = 60 * 6;
+            //Projectile.aiStyle = ProjAIStyleID.Bounce;
+            //AIType = ProjectileID.BallofFire;
+        }
+        public override bool PreDraw(ref Color lightColor)
+        {
+            //FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.Pink);
+            //return false;
+            return base.PreDraw(ref lightColor);
+        }
+        public override void AI()
+        {
+            Projectile.velocity.Y += Gravity;
+            if (Projectile.velocity.Y > TerminalVelocity)
+            {
+                Projectile.velocity.Y = TerminalVelocity;
+            }
+        }
+        public override Color? GetAlpha(Color lightColor)
+        {
+            return base.GetAlpha(lightColor);
+        }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.velocity.X == 0f && Math.Abs(oldVelocity.X) > 1f)
+            {
+                Projectile.velocity.X = oldVelocity.X * -0.75f;
+            }
+            if (Projectile.velocity.Y == 0f && Math.Abs(oldVelocity.Y) > 1f)
+            {
+                Projectile.velocity.Y = oldVelocity.Y * -0.75f;
+            }
+            return false;
+        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            target.AddBuff(BuffID.OnFire, 60);
+        }
+        public override void OnKill(int timeLeft)
+        {
+
         }
     }
 }

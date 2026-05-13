@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<LivingWoodPlanks>(20)
+                .AddIngredient<Planks>(20)
                 .AddRecipeGroup(RecipeGroupID.IronBar, 10)
                 .AddTile(TileID.Anvils)
 

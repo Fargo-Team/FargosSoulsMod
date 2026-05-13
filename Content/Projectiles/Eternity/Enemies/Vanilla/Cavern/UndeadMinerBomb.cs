@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BombSkeletronPrime);
         public static int ExplosionRadius => 120;
-        public static int ExplosionTime = 150;
+        public static int ExplosionTime = 120;
         public bool Exploding => Timer >= ExplosionTime;
         public override void SetStaticDefaults()
         {
@@ -39,15 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Timer++;
             int startupTime = 40;
 
-            if (Projectile.frameCounter > 5)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame >= Main.projFrames[Type])
-                {
-                    Projectile.frame = 0;
-                }
-            }
+            Projectile.Animate(5);
 
             if (Timer == ExplosionTime - 5 || Timer == ExplosionTime - 10)
             {
@@ -134,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Vector2 ringorigin = ringrect.Size() / 2f;
             RingColor *= modifier;
             if (!Main.gamePaused)
-                ringScale += 0.04f;
+                ringScale += 0.02f;
             if (ringScale >= 1)
                 ringScale = 1;
 
@@ -147,7 +139,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
 
             lightColor = Color.White;
-            return base.PreDraw(ref lightColor);
+
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+
+            return false;
         }
     }
 }

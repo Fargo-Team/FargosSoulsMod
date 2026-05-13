@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
         {
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<TrojanMask>(), 7));
 
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<LivingWoodPlanks>(), 1, 50, 50));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Planks>(), 1, 50, 50));
 
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<BoxofGizmos>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<TrojanSquirrel>()));

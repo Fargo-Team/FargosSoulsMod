@@ -1,9 +1,6 @@
 FMMBanner.MapEntry: Bandeira
-MutantStatue.MapEntry: Estátua do Mutante
-MutantStatueGift.MapEntry: Estátua do Mutante
 SquidwardDoorClosed.MapEntry: Porta do Lula Molusco
 SquidwardDoorOpen.MapEntry: Porta do Lula Molusco
-// LifeRevitalizerPlaced.MapEntry: Life Revitalizer
 // CrackedSandstoneBricks.MapEntry: Cracked Sandstone Bricks
 // CursedUrn.MapEntry: Cursed Urn
 // CursedUrnTile.MapEntry: Cursed Urn
@@ -18,3 +15,6 @@ PlanksChestTile: {
 // MysteriousMonolithTile.MapEntry: Mysterious Monolith
 // MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
 // EternalMonolithTile.MapEntry: Eternal Monolith
+// LifeRevitalizerTile.MapEntry: Life Revitalizer
+// MutantStatueGiftTile.MapEntry: Mutant Statue
+// MutantStatueTile.MapEntry: Mutant Statue

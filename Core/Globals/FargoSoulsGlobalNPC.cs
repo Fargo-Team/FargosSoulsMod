@@ -935,10 +935,10 @@ namespace FargowiltasSouls.Core.Globals
 
             if (modPlayer.Bloodthirsty)
             {
-                //100x spawn rate
-                spawnRate = (int)(spawnRate * 0.01);
+                //3x spawn rate
+                spawnRate = (int)(spawnRate * 0.33f);
                 //2x max spawn
-                maxSpawns *= 3;
+                maxSpawns *= 2;
             }
 
             if (modPlayer.Illuminated)

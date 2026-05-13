@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 0, 0);
-            Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.BigBounshroomTile>());
+            Item.DefaultToPlaceableTile(ModContent.TileType<BigBounshroomTile>());
         }
         public override void UseStyle(Player player, Rectangle heldItemFrame)
         {
@@ -49,7 +50,6 @@ namespace FargowiltasSouls.Content.Items.Materials
             CreateRecipe()
                 .AddIngredient<Bounshroom>(25)
                 .AddTile(TileID.WorkBenches)
-                .AddCondition(Condition.InGraveyard)
                 .Register();
         }
     }

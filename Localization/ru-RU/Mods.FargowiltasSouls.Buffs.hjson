@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -195,7 +195,7 @@ BloodDrinkerBuff: {
 
 BloodthirstyBuff: {
 	DisplayName: Кровожадность
-	Description: Значительно увеличивает скорость появления врагов
+	Description: Скорость появления врагов увеличена
 }
 
 ClippedWingsBuff: {
@@ -794,8 +794,8 @@ DeerSinewBuff: {
 }
 
 AdeptBuff: {
-	// DisplayName: Adept Buff
-	// Description: Increased defense and critical chance
+	DisplayName: Усиление знатока
+	Description: Ваши защита и шанс критического удара увеличены
 }
 
 FlonxMountBuff: {

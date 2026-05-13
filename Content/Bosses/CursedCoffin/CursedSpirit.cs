@@ -221,7 +221,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC owner = FargoSoulsUtil.NPCExists(Owner, ModContent.NPCType<CursedCoffin>());
             if (!owner.TypeAlive<CursedCoffin>())
             {
-                if (FargoSoulsUtil.HostCheck)
+                NPC.realLife = -1;
+                if (FargoSoulsUtil.HostCheck) 
                     NPC.StrikeInstantKill();
                 return;
             }

@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<LivingWoodPlanks>(25)
+            .AddIngredient<Planks>(25)
             .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 12)
             .AddIngredient(ItemID.Silk, 12)
             .AddTile(TileID.Anvils)

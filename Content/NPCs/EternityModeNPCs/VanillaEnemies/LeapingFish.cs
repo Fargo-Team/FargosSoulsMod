@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.Piranha,
             NPCID.Shark,
             NPCID.Arapaima,
+            NPCID.BloodFeeder,
             NPCID.SandShark, //sand sharks dont really do anything unless theyre in water but may as well
             NPCID.SandsharkCorrupt,
             NPCID.SandsharkCrimson,
@@ -56,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
                     if (!target.wet) //swim veritcally to reach target
                     {
-                        float speciesmult = piranha ? 1f : npc.type == NPCID.Arapaima ? 2f : 1.5f;
+                        float speciesmult = piranha ? 1f : arapaima ? 2f : 1.5f;
                         npc.velocity.Y += npc.directionY * 0.1f * speciesmult;
                         if (npc.velocity.Y > 2f * speciesmult) npc.velocity.Y = 2f * speciesmult;
                         if (npc.velocity.Y < -2f * speciesmult) npc.velocity.Y = -2f * speciesmult;

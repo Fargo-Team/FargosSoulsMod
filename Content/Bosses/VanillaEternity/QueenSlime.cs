@@ -319,7 +319,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // go straight above player, then slam straight down 
             int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 10 : 20;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -357,7 +357,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int j = -1; j <= 1; j += 2)
                         {
-                            int start = WorldSavingSystem.MasochistModeReal ? -3 : -1;
+                            int start = WorldSavingSystem.MasochistModeReal ? -2 : -1;
                             for (int i = start; i < 5; i++)
                             {
                                 float angle = (i + 5) / 14f;
@@ -414,7 +414,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // go straight above player, then slam straight down 
             int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 10 : 20;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -990,7 +990,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredX = Target.Center.X;
             float desiredY = Target.Center.Y - 280 + 120 * MathF.Sin(Timer / (cycleTime * 0.3f));
-            float xAccel = 0.4f;
+            float xAccel = WorldSavingSystem.MasochistModeReal ? 0.58f : 0.4f;
             int xMax = 18;
             NPC.velocity.X += Math.Sign(desiredX - NPC.Center.X) * xAccel;
             NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -xMax, xMax);

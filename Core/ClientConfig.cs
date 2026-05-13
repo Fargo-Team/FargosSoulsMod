@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Core
         [DefaultValue(true)]
         public bool ItemDisabledTooltip;
 
+        [DefaultValue(true)]
         public bool ItemBalanceTooltip;
 
         private const float max4kX = 3840f;

@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public const string WeaponsPath = SoundsPath + "Weapons/";
         public const string AccessoriesPath = SoundsPath + "Accessories/";
 
-        public static readonly SoundStyle Victory = new(SoundsPath + "Victory");
+        public static readonly SoundStyle QuestComplete = new(SoundsPath + "QuestComplete");
         public static readonly SoundStyle ThrowShort = new(SoundsPath + "ThrowShort");
         public static readonly SoundStyle ReticleBeep = new(SoundsPath + "ReticleBeep");
         public static readonly SoundStyle ReticleLockOn = new(SoundsPath + "ReticleLockOn");
@@ -144,5 +144,13 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle WoFScreech = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFScreech");
         public static readonly SoundStyle WoFGrowl = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFGrowl");
         public static readonly SoundStyle WoFDeathrayTelegraph = new(SoundsPath + "VanillaEternity/WallofFlesh/WoFDeathrayTelegraph");
+
+        // Tyrantlion
+        public static readonly SoundStyle TyrantPillarCrunch = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantPillarCrunch");
+        public static readonly SoundStyle TyrantRoar = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRoar");
+        public static readonly SoundStyle TyrantRoarSmall = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRoarSmall");
+        public static readonly SoundStyle TyrantRumble = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRumble");
+        public static readonly SoundStyle TyrantScoop = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantScoop");
+        public static readonly SoundStyle TyrantUnburrow = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
     }
 }

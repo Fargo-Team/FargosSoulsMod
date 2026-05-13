@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Common.Collections;
+﻿using System;
+using System.Linq;
+using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -6,18 +9,19 @@ using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using ReLogic.Graphics;
-using System;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -25,6 +29,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Drawing;
+using Terraria.GameContent.Events;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -67,6 +72,7 @@ namespace FargowiltasSouls
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
+            On_NPC.ApplyTileCollision += TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
 
@@ -87,6 +93,9 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC += RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
+
+            On_ScreenObstruction.Update += BloodthirstyUpdate;
+            On_ScreenObstruction.Draw += BloodthirstyDraw;
 
             On_UnlockableNPCEntryIcon.Update += CheckPortrait;
 
@@ -121,6 +130,7 @@ namespace FargowiltasSouls
             On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
+            On_NPC.ApplyTileCollision -= TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
 
@@ -141,6 +151,9 @@ namespace FargowiltasSouls
             On_Player.StatusFromNPC -= RemoveAnnoyingNPCDebuffs;
             On_Player.SpawnFastRunParticles -= HermesBootVisuals;
             On_Player.RocketBootVisuals -= RocketBootVisuals;
+
+            On_ScreenObstruction.Update -= BloodthirstyUpdate;
+            On_ScreenObstruction.Draw -= BloodthirstyDraw;
 
             On_UnlockableNPCEntryIcon.Update -= CheckPortrait;
 
@@ -208,6 +221,28 @@ namespace FargowiltasSouls
         {
             orig(plr, Type);
 
+        }
+
+        private void TileCollisionNPC(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+        {
+            bool disableVanillaCollision = false;
+            if (WorldSavingSystem.EternityMode)
+            {
+                switch (self.type)
+                {
+                    case NPCID.GiantTortoise:
+                    case NPCID.IceTortoise:
+                        disableVanillaCollision = !GiantTortoise.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+
+                    case NPCID.GiantShelly:
+                    case NPCID.GiantShelly2:
+                        disableVanillaCollision = !GiantShelly.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+                }
+            }
+            if (!disableVanillaCollision)
+                orig(self, fall, cPosition, cWidth, cHeight);
         }
 
         private int AllowSouls(On_ItemSlot.orig_PickItemMovementAction orig, Item[] inv, int context, int slot, Item checkItem)
@@ -281,7 +316,7 @@ namespace FargowiltasSouls
 
             //Main.NewText($"{x} {y}");
 
-            int revitalizerType = ModContent.TileType<LifeRevitalizerPlaced>();
+            int revitalizerType = ModContent.TileType<LifeRevitalizerTile>();
             for (int i = -1; i <= 1; i++)
             {
                 for (int j = -3; j <= -1; j++)
@@ -803,6 +838,48 @@ namespace FargowiltasSouls
                     d.velocity *= 0.1f;
                 }
                 else if (i == 0) orig(self);
+            }
+        }
+
+        public static void BloodthirstyUpdate(On_ScreenObstruction.orig_Update orig)
+        {
+            orig();
+
+            if (!Main.gameMenu)
+            {
+                float targetvalue = 0f;
+                float amount = 0.1f;
+                if (Main.LocalPlayer.FargoSouls().Bloodthirsty)
+                {
+                    targetvalue = 0.5f;
+                    amount = 0.2f;
+                }
+                Main.LocalPlayer.FargoSouls().BloodthirstyObstruction = MathHelper.Lerp(Main.LocalPlayer.FargoSouls().BloodthirstyObstruction, targetvalue, amount);
+            }
+        }
+
+        public static void BloodthirstyDraw(On_ScreenObstruction.orig_Draw orig, SpriteBatch spriteBatch)
+        {
+            orig(spriteBatch);
+
+            if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
+            {
+                Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                int num = orb.Width;
+                int num2 = 10;
+                Rectangle rect = Main.LocalPlayer.getRect();
+                rect.Inflate((num - rect.Width) / 2, (num - rect.Height) / 2 + num2 / 2);
+                rect.Offset(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y + (int)Main.LocalPlayer.gfxOffY - num2);
+                Rectangle destinationRectangle = Rectangle.Union(new Rectangle(0, 0, 1, 1), new Rectangle(rect.Right - 1, rect.Top - 1, 1, 1));
+                Rectangle destinationRectangle2 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, 0, 1, 1), new Rectangle(rect.Right, rect.Bottom - 1, 1, 1));
+                Rectangle destinationRectangle3 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left, rect.Bottom, 1, 1));
+                Rectangle destinationRectangle4 = Rectangle.Union(new Rectangle(0, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left - 1, rect.Top, 1, 1));
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle2, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle3, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle4, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(orb, rect, color);
             }
         }
 

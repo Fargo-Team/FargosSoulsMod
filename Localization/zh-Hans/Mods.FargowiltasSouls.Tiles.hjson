@@ -1,9 +1,6 @@
 FMMBanner.MapEntry: 旗帜
-MutantStatue.MapEntry: 突变体雕像
-MutantStatueGift.MapEntry: 突变体雕像
 SquidwardDoorClosed.MapEntry: 章鱼哥的大门
 SquidwardDoorOpen.MapEntry: 章鱼哥的大门
-LifeRevitalizerPlaced.MapEntry: 生命复苏站
 CrackedSandstoneBricks.MapEntry: 裂纹砂岩砖
 // CursedUrn.MapEntry: Cursed Urn
 // CursedUrnTile.MapEntry: Cursed Urn
@@ -18,3 +15,6 @@ PlanksChestTile: {
 // MysteriousMonolithTile.MapEntry: Mysterious Monolith
 // MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
 // EternalMonolithTile.MapEntry: Eternal Monolith
+// LifeRevitalizerTile.MapEntry: Life Revitalizer
+// MutantStatueGiftTile.MapEntry: Mutant Statue
+// MutantStatueTile.MapEntry: Mutant Statue

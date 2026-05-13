@@ -143,7 +143,7 @@ CobaltEnchant: {
 	Tooltip:
 		'''
 		Даёт взрывной прыжок со значительно увеличенной высотой и скоростью прыжка
-		Взрыв накладывает на врагов «В масле»
+		Взрыв накладывает на врагов «Масло»
 		Усиливает ваши другие прыжки и даёт им взрыв
 		Удерживайте ВНИЗ, чтобы падать быстрее
 		«Не могу поверить, что это не палладий!»
@@ -831,10 +831,9 @@ BoxofGizmos: {
 	DisplayName: Коробка для вещиц
 	Tooltip:
 		'''
-		Используйте, чтобы сложить аксессуары с пассивными эффектами из инвентаря
-		Не складывает предметы, помеченные как избранные
+		Может держать до 12 предметов с пассивными эффектами
 		Лежащие в коробке предметы продолжают давать свои бонусы
-		Чтобы извлечь предметы из коробки, нажмите ПКМ
+		Используйте или нажмите ПКМ, чтобы открыть
 		'''
 	Contains: "[c/00FFFF:Содержит:]"
 	Storable: "[c/AAAAAA:Можно сложить в коробку для вещиц]"
@@ -1555,8 +1554,8 @@ ReinforcedPlating: {
 	Tooltip:
 		'''
 		Даёт иммунитет к «Пробитию» и невосприимчивость к отбрасыванию
-		Снижает получаемый урон на 4%
-		Дополнительно увеличивает защиту и сопротивление урону, пока вы под действием ослабления
+		Снижает получаемый урон на 4%, увеличивается до 8%, пока вы под действием ослабления
+		Увеличивает защиту на 8 единиц, пока вы под действием ослабления
 		«Не такая тяжёлая, как кажется»
 		'''
 }
@@ -2547,31 +2546,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: Трофей Отвратта
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: Трофей Девиантт
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: Трофей Эридана
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: Трофей Мутанта
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: Трофей Троянской белки
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: Статуя Мутанта
 	Tooltip: ""
@@ -2583,8 +2557,8 @@ MutantStatueGift: {
 }
 
 ScremPainting: {
-	DisplayName: Картина «Крек»
-	Tooltip: Авт. Merry N. Tuse
+	DisplayName: «Крек»
+	Tooltip: «Merry N. Tuse»
 }
 
 TophatSquirrelBanner: {
@@ -2593,8 +2567,8 @@ TophatSquirrelBanner: {
 }
 
 TwentyTwoPainting: {
-	DisplayName: Картина "22"
-	Tooltip: Авт. Ком Е. Дия
+	DisplayName: «22»
+	Tooltip: «Ком Е. Дия»
 }
 
 AbominationnVoodooDoll: {
@@ -3289,11 +3263,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: Трофей Жизнесвета
-	Tooltip: ""
-}
-
 CrystallineEffigy: {
 	DisplayName: Кристаллическое чучело
 	Tooltip: Находясь в освящении днём, держите его, чтобы разбить его и разгневать повелителя фей
@@ -3326,11 +3295,6 @@ Lightslinger: {
 		После 40 попаданий нажмите ПКМ, чтобы запустить световую бомбу
 		Шанс 25% не потратить боеприпасы
 		'''
-}
-
-WiresPainting: {
-	DisplayName: Картина «Wires»
-	Tooltip: Посмотрел внутрь
 }
 
 PrismaRegalia: {
@@ -3409,11 +3373,6 @@ RoseTintedVisor: {
 		Получает шанс критического удара, зависящий от количества заряженных лазеров, вплоть до 100%
 		Не наносит обычные крит. удары, но специальные крит. атаки усиливаются с шансом крит. удара
 		'''
-}
-
-BaronTrophy: {
-	DisplayName: Трофей Бранного Барона
-	Tooltip: ""
 }
 
 BaronRelic: {
@@ -3633,11 +3592,6 @@ CursedCoffinRelic: {
 	Tooltip: ""
 }
 
-CursedCoffinTrophy: {
-	DisplayName: Трофей Скверного Саркофага
-	Tooltip: ""
-}
-
 UmbraRegalia: {
 	DisplayName: Умбра Регалия
 	Tooltip:
@@ -3650,7 +3604,7 @@ UmbraRegalia: {
 }
 
 CoffinPainting: {
-	DisplayName: Картина саркофага
+	DisplayName: Табличка с саркофагом
 	Tooltip: ""
 }
 
@@ -3780,7 +3734,7 @@ Devilstone: {
 }
 
 MainframePainting: {
-	DisplayName: Мэйнфрейм
+	DisplayName: «Мэйнфрейм»
 	Tooltip: «Gonk»
 }
 
@@ -4000,11 +3954,6 @@ SquirrelHelmet: {
 	// Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	DisplayName: Доски из живой древесины
-	Tooltip: «Массово изготавливаются для машинного производства»
-}
-
 BrambleBattlemageHat: {
 	DisplayName: Шляпа веточного воина-волшебника
 	Tooltip:
@@ -4077,7 +4026,7 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	DisplayName: Платформа из досок из живой древесины
+	DisplayName: Платформа из живых досок
 	Tooltip: ""
 }
 
@@ -4087,7 +4036,7 @@ Soulpiercer: {
 }
 
 Squirrelisa: {
-	DisplayName: Мохна-Лиза
+	DisplayName: «Мохна-Лиза»
 	Tooltip: «Chara Z. Dra»
 }
 
@@ -4121,100 +4070,100 @@ DesertEagle: {
 		'''
 }
 
-CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стилей размещения
+CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключить стиль размещения
 
 PlanksTable: {
-	DisplayName: Стол из досок из живой древесины
+	DisplayName: Стол из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	DisplayName: Книжный шкаф из досок из живой древесины
+	DisplayName: Книжный шкаф из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	DisplayName: Стул из досок из живой древесины
+	DisplayName: Стул из живых досок
 	// Tooltip: ""
 }
 
 PlanksDresser: {
-	DisplayName: Комод из досок из живой древесины
+	DisplayName: Комод из живых досок
 	// Tooltip: ""
 }
 
 PlanksPiano: {
-	DisplayName: Пианино из досок из живой древесины
+	DisplayName: Пианино из живых досок
 	// Tooltip: ""
 }
 
 PlanksSink: {
-	DisplayName: Раковина из досок из живой древесины
+	DisplayName: Раковина из живых досок
 	// Tooltip: ""
 }
 
 PlanksSofa: {
-	DisplayName: Диван из досок из живой древесины
+	DisplayName: Диван из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	DisplayName: Верстак из досок из живой древесины
+	DisplayName: Верстак из живых досок
 	// Tooltip: ""
 }
 
 PlanksLamp: {
-	DisplayName: Лампа из досок из живой древесины
+	DisplayName: Лампа из живых досок
 	// Tooltip: ""
 }
 
 PlanksLantern: {
-	DisplayName: Светильник из досок из живой древесины
+	DisplayName: Светильник из живых досок
 	// Tooltip: ""
 }
 
 PlanksBathtub: {
-	DisplayName: Ванна из досок из живой древесины
+	DisplayName: Ванна из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: Канделябр из досок из живой древесины
+	DisplayName: Канделябр из живых досок
 	// Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: Свеча из досок из живой древесины
+	DisplayName: Свеча из живых досок
 	// Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: Сундук из досок из живой древесины
+	DisplayName: Сундук из живых досок
 	// Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: Напольные часы из досок из живой древесины
+	DisplayName: Напольные часы из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: Дверь из досок из живой древесины
+	DisplayName: Дверь из живых досок
 	// Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: Унитаз из досок из живой древесины
+	DisplayName: Унитаз из живых досок
 	// Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: Кровать из досок из живой древесины
+	DisplayName: Кровать из живых досок
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: Потолочный вентилятор из досок из живой древесины
+	DisplayName: Потолочный вентилятор из живых досок
 	// Tooltip: ""
 }
 
@@ -4256,61 +4205,131 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	// DisplayName: Living Wood Planks Panel
-	// Tooltip: ""
+	DisplayName: Панель из живых досок
+	Tooltip: ""
 }
 
 AdeptGlasses: {
-	// DisplayName: Adept Glasses
-	// Tooltip: 7% increased summon damage
+	DisplayName: Очки знатока
+	Tooltip: Увеличивают призывательный урон на 7%
 }
 
 AdeptLeggings: {
-	// DisplayName: Adept Leggings
-	// Tooltip: 7% increased summon damage
+	DisplayName: Поножи знатока
+	Tooltip: Увеличивают призывательный урон на 7%
 }
 
 AdeptRobe: {
-	// DisplayName: Adept Robe
-	/* Tooltip:
+	DisplayName: Мантия знатока
+	Tooltip:
 		'''
-		Increases your max number of sentries by 1
-		5% increased summon damage
-		''' */
+		Увеличивает максимальное количество стражников на 1
+		Увеличивает призывательный урон на 5%
+		'''
 }
 
 MysteriousMonolith: {
-	// DisplayName: Mysterious Monolith
-	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
+	DisplayName: Загадочный монолит
+	Tooltip: «Содержит небольшое количество силы фанатичного культиста»
 }
 
 HandsomeLumberJack: {
-	// DisplayName: Handsome LumberJack
-	// Tooltip: "'Joe O. V.'"
+	DisplayName: «Красавчик ДревоБилл»
+	Tooltip: «Joe O. V.»
 }
 
 SquirrelBlueprint: {
-	// DisplayName: Trojan Squirrel Blueprint
-	// Tooltip: "'Donald Mor.'"
+	DisplayName: Чертёж Троянской белки
+	Tooltip: «Donald Mor.»
 }
 
 TapedAcorn: {
-	// DisplayName: Taped Acorn
-	// Tooltip: "'Perry E.'"
+	DisplayName: «Приклеенный на скотч жёлудь»
+	Tooltip: «Perry E.»
 }
 
 MonolithofTheCosmos: {
-	// DisplayName: Monolith of The Cosmos
-	// Tooltip: "'Harness the power of the cosmos'"
+	DisplayName: Монолит Космоса
+	Tooltip: «Использует силу космоса»
 }
 
 EternalMonolith: {
-	// DisplayName: Eternal Monolith
-	// Tooltip: "'Sustain the power of Eternity'"
+	DisplayName: Вечный монолит
+	Tooltip: «Поддерживает силы вечности»
 }
 
 PlanksPanelWallItem: {
-	// DisplayName: Living Wood Planks Panel Wall
+	DisplayName: Панельная стена из живых досок
+	// Tooltip: ""
+}
+
+Planks: {
+	DisplayName: Живые доски
+	Tooltip: «Массово изготавливаются для машинного производства»
+}
+
+TyrantlionRelic: {
+	DisplayName: Реликвия Муравьиного льва-тирана
+	// Tooltip: ""
+}
+
+TyrantlionMask: {
+	DisplayName: Маска Муравьиного льва-тирана
+	// Tooltip: ""
+}
+
+AcornPile: {
+	DisplayName: Кучка желудей
+	// Tooltip: ""
+}
+
+PlanksWall: {
+	DisplayName: Стена из живых досок
+	// Tooltip: ""
+}
+
+AbomTrophy: {
+	DisplayName: Трофей Отвратта
+	// Tooltip: ""
+}
+
+BaronTrophy: {
+	DisplayName: Трофей Бранного Барона
+	// Tooltip: ""
+}
+
+CursedCoffinTrophy: {
+	DisplayName: Трофей Скверного Саркофага
+	// Tooltip: ""
+}
+
+DeviTrophy: {
+	DisplayName: Трофей Девиантт
+	// Tooltip: ""
+}
+
+EridanusTrophy: {
+	DisplayName: Трофей Эридана
+	// Tooltip: ""
+}
+
+LifelightTrophy: {
+	DisplayName: Трофей Жизнесвета
+	// Tooltip: ""
+}
+
+MutantTrophy: {
+	DisplayName: Трофей Мутанта
+	// Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
+	DisplayName: Трофей Троянской белки
+	// Tooltip: ""
+}
+
+PlanksFence: {
+	// DisplayName: Planks Fence
 	// Tooltip: ""
 }
 

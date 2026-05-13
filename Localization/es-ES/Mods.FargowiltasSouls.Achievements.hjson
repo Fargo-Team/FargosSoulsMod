@@ -92,3 +92,8 @@ TrojanSquirrelAchievement: {
 	// FriendlyName: Smarter Than They Look
 	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of timbers from all over the land.
 }
+
+ReviveAchievement: {
+	// FriendlyName: Down But Not Out
+	// Description: Win a boss fight after having your life saved by a revive.
+}

@@ -824,9 +824,9 @@ BoxofGizmos: {
 	DisplayName: Box of Gizmos
 	Tooltip:
 		'''
-		Use to box up accessories with passive effects in your inventory (won't box favorited items)
+		Can store up to 12 items with passive effects
 		Boxed accessories continue to grant their passive effects
-		<right> to unbox accessories
+		Use or <right> to open
 		'''
 	Contains: "[c/00FFFF:Contains:]"
 	Storable: "[c/AAAAAA:Can be stored in Box of Gizmos]"
@@ -2522,31 +2522,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: Abominationn Trophy
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: Deviantt Trophy
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: Eridanus Trophy
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: Mutant Trophy
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: Trojan Squirrel Trophy
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: Mutant Statue
 	Tooltip: ""
@@ -3261,11 +3236,6 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: Lifelight Trophy
-	Tooltip: ""
-}
-
 CrystallineEffigy: {
 	DisplayName: Crystalline Effigy
 	Tooltip: While in the Hallow during day, hold out to break, angering the pixies' master
@@ -3298,11 +3268,6 @@ Lightslinger: {
 		After hitting 40 shots, press <right> to fire a lightbomb
 		25% chance to not consume ammo
 		'''
-}
-
-WiresPainting: {
-	DisplayName: Wires Painting
-	Tooltip: Look inside
 }
 
 PrismaRegalia: {
@@ -3381,11 +3346,6 @@ RoseTintedVisor: {
 		Has critical strike chance depending on lasers charged, up to 100%
 		Cannot crit normally, but special crit damage scales with your crit chance
 		'''
-}
-
-BaronTrophy: {
-	DisplayName: Banished Baron Trophy
-	Tooltip: ""
 }
 
 BaronRelic: {
@@ -3602,11 +3562,6 @@ CursedCoffinBag: {
 
 CursedCoffinRelic: {
 	DisplayName: Cursed Coffin Relic
-	Tooltip: ""
-}
-
-CursedCoffinTrophy: {
-	DisplayName: Cursed Coffin Trophy
 	Tooltip: ""
 }
 
@@ -3972,11 +3927,6 @@ SquirrelHelmet: {
 	Tooltip: ""
 }
 
-LivingWoodPlanks: {
-	DisplayName: Living Wood Planks
-	Tooltip: "'Mass-produced for machine use'"
-}
-
 BrambleBattlemageHat: {
 	DisplayName: Bramble Battlemage Hat
 	Tooltip:
@@ -4283,6 +4233,76 @@ EternalMonolith: {
 
 PlanksPanelWallItem: {
 	DisplayName: Living Wood Planks Panel Wall
+	Tooltip: ""
+}
+
+Planks: {
+	DisplayName: Living Wood Planks
+	Tooltip: "'Mass-produced for machine use'"
+}
+
+TyrantlionRelic: {
+	DisplayName: Tyrantlion Relic
+	Tooltip: ""
+}
+
+TyrantlionMask: {
+	DisplayName: Tyrantlion Mask
+	Tooltip: ""
+}
+
+AcornPile: {
+	DisplayName: Acorn Pile
+	Tooltip: ""
+}
+
+PlanksWall: {
+	DisplayName: Living Wood Planks Wall
+	Tooltip: ""
+}
+
+AbomTrophy: {
+	DisplayName: Abominationn Trophy
+	Tooltip: ""
+}
+
+BaronTrophy: {
+	DisplayName: Banished Baron Trophy
+	Tooltip: ""
+}
+
+CursedCoffinTrophy: {
+	DisplayName: Cursed Coffin Trophy
+	Tooltip: ""
+}
+
+DeviTrophy: {
+	DisplayName: Deviantt Trophy
+	Tooltip: ""
+}
+
+EridanusTrophy: {
+	DisplayName: Eridanus Trophy
+	Tooltip: ""
+}
+
+LifelightTrophy: {
+	DisplayName: Lifelight Trophy
+	Tooltip: ""
+}
+
+MutantTrophy: {
+	DisplayName: Mutant Trophy
+	Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
+	DisplayName: Trojan Squirrel Trophy
+	Tooltip: ""
+}
+
+PlanksFence: {
+	DisplayName: Planks Fence
 	Tooltip: ""
 }
 

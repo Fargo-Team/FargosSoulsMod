@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (source.Context == FavorablePrefixContext)
+            if (source != null && source.Context == FavorablePrefixContext)
             {
                 List<int> positives = FargoGlobalItem.PositivePrefixes(item);
                 positives.RemoveAll(p => !item.Prefix(p));

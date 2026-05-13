@@ -63,6 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.velocity *= 0.6f;
             if (Projectile.timeLeft > 20)
                 Projectile.timeLeft = 20;
+            Projectile.netUpdate = true;
         }
 
         public override void OnKill(int timeLeft)

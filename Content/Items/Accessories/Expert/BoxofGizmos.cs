@@ -175,12 +175,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             player.GetModPlayer<GizmoPlayer>().BoxofGizmos = this;
             foreach (Item storedItem in storedItems)
             {
-                if (storedItem.ModItem != null)
-                    storedItem.ModItem.UpdateInventory(player);
-                else
+                if (!storedItem.IsAir)
                 {
-                    player.RefreshInfoAccsFromItemType(storedItem);
-                    player.RefreshMechanicalAccsFromItemType(storedItem.type);
+                    if (storedItem.ModItem != null)
+                        storedItem.ModItem.UpdateInventory(player);
+                    else
+                    {
+                        player.RefreshInfoAccsFromItemType(storedItem);
+                        player.RefreshMechanicalAccsFromItemType(storedItem.type);
+                    }
                 }
             }
         }

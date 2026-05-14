@@ -150,11 +150,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
             }
 
             Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Mushroom", "Spore_Skeleton_Armless").Asset;
-            Rectangle source = new(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
-            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, source.Height * npc.scale / 2 - 4), source, drawColor, npc.rotation, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
+            int frameNumber = npc.frame.Y / npc.frame.Height;
+            Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
 
             float x = ((AttackTimer - TelegraphTime) / (float)AttackTime) * 0.8f;
-            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, drawColor, Color.Blue * 0.5f);
+            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 10 && frameNumber <= 12)), swordColor: drawColor, telegraphColor: Color.Blue * 0.5f);
 
             return false;
         }

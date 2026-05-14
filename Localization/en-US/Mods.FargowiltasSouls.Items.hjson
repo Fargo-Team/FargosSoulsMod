@@ -4302,11 +4302,16 @@ TrojanSquirrelTrophy: {
 }
 
 PlanksFence: {
-	DisplayName: Planks Fence
+	DisplayName: Living Wood Planks Fence
 	Tooltip: ""
 }
 
 FlonxMountItem: {
 	DisplayName: Flonx Mount Item
+	Tooltip: ""
+}
+
+PlanksPanelFence: {
+	DisplayName: Living Wood Planks Panel Fence
 	Tooltip: ""
 }

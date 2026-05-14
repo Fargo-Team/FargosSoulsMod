@@ -40,6 +40,10 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             CreateRecipe()
                 .AddIngredient<PlanksPanelWallItem>(4)
                 .Register();
+
+            CreateRecipe()
+                .AddIngredient<PlanksPanelFence>(4)
+                .Register();
         }
     }
 

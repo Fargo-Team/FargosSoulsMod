@@ -4337,3 +4337,8 @@ FlonxMountItem: {
 	// DisplayName: Flonx Mount Item
 	// Tooltip: ""
 }
+
+PlanksPanelFence: {
+	// DisplayName: Planks Panel Fence
+	// Tooltip: ""
+}

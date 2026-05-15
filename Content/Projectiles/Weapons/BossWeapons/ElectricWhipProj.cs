@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -62,6 +64,61 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             SpriteEffects flip = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Texture2D texture = TextureAssets.Projectile[Type].Value;
+
+            Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
+            SpriteEffects spriteEffects = SpriteEffects.None;
+            if (Projectile.spriteDirection == 1)
+                spriteEffects ^= SpriteEffects.FlipHorizontally;
+
+            Rectangle rectangle = texture.Frame(1, 5);
+            int height = rectangle.Height;
+            rectangle.Height -= 2;
+            Vector2 vector = rectangle.Size() / 2f;
+            Vector2 vector2 = list[0];
+            for (int i = 0; i < list.Count - 1; i++)
+            {
+                bool flag = false;
+                Vector2 origin = vector;
+                float scale = 1f;
+                if (i == 0)
+                {
+                    origin.Y -= 4f;
+                    flag = true;
+                }
+                else
+                {
+                    flag = true;
+                    int num = 1;
+                    if (i > 10)
+                        num = 2;
+
+                    if (i > 20)
+                        num = 3;
+
+                    rectangle.Y = height * num;
+                }
+
+                if (i == list.Count - 2)
+                {
+                    flag = true;
+                    rectangle.Y = height * 4;
+                    scale = 1.3f;
+                    Projectile.GetWhipSettings(Projectile, out var timeToFlyOut, out var _, out var _);
+                    float t = Projectile.ai[0] / timeToFlyOut;
+                    float amount = Utils.GetLerpValue(0.1f, 0.7f, t, clamped: true) * Utils.GetLerpValue(0.9f, 0.7f, t, clamped: true);
+                    scale = MathHelper.Lerp(0.5f, 1.5f, amount);
+                }
+
+                Vector2 vector3 = list[i];
+                Vector2 vector4 = list[i + 1] - vector3;
+                if (flag)
+                {
+                    float rotation = vector4.ToRotation() - (float)Math.PI / 2f;
+                    Main.spriteBatch.Draw(glow, vector2 - Main.screenPosition, rectangle, Color.White, rotation, origin, scale, spriteEffects, 0f);
+                }
+
+                vector2 += vector4;
+            }
 
             return false;
         }

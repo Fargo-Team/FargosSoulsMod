@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Core.Systems
         {
             if (Main.dedServ)
                 return;
-
             List<int> type = [NPCID.EaterofWorldsHead, NPCID.WallofFlesh, NPCID.SkeletronPrime, NPCID.TheDestroyer, NPCID.Golem, NPCID.MoonLordCore];
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             for (int i = 0; i < type.Count; i++)

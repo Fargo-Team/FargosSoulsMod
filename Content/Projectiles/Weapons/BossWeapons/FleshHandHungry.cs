@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
-            Main.projFrames[Type] = 6;
+            Main.projFrames[Type] = 3;
         }
 
         public override void SetDefaults()

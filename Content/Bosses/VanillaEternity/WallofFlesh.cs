@@ -6,10 +6,12 @@ using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
+using Microsoft.Build.Tasks.Deployment.ManifestUtilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -17,6 +19,7 @@ using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
@@ -47,6 +50,48 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public Vector2 AuraCenter = Vector2.Zero;
 
         internal const float HealthMultiplier = 1.9f;
+        public int MouthAnimationType = 0;
+        public enum FrameType
+        {
+            StoneIdle = 0,
+            ToFlesh = 1,
+            ToStone = 2,
+            FleshIdle = 3,
+            IchorStartup = 4,
+            IchorIdle = 5
+        }
+        public int frameCounter;
+        public int frameY;
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
+                return;
+
+            if (++frameCounter >= 5)
+            {
+                frameCounter = 0;
+                
+                if (++frameY >= 4)
+                {
+                    if (MouthAnimationType == (int)FrameType.ToFlesh)
+                        SetAnimationFrame(npc, (int)FrameType.FleshIdle);
+                    else if (MouthAnimationType == (int)FrameType.ToStone)
+                        SetAnimationFrame(npc, (int)FrameType.StoneIdle);                  
+                    else if (MouthAnimationType == (int)FrameType.IchorStartup)
+                        SetAnimationFrame(npc, (int)FrameType.IchorIdle);
+                    else frameY = 0;
+
+                }
+            }
+        }
+        public void SetAnimationFrame(NPC npc, int x)
+        {
+            if (MouthAnimationType != x)
+            {
+                MouthAnimationType = x;
+                frameY = 0;
+            }
+        }
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -82,7 +127,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.masterMode) //master mode is already long enough
                 npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.9f);
             npc.defense = 0;
-            npc.HitSound = SoundID.NPCHit41;
 
             npc.dontTakeDamage = true;
         }
@@ -141,7 +185,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck,
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
+                            SetAnimationFrame(npc, (int)FrameType.ToFlesh);
                         }
+                        npc.dontTakeDamage = false;
                     }
 
                     for (int i = 0; i < 2; i++)
@@ -167,7 +213,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else if (WorldEvilAttackCycleTimer < 240) //special attacks
                 {
-                    npc.dontTakeDamage = false;
+
                     if (UseCorruptAttack) //cursed inferno attack
                     {
                         if (WorldEvilAttackCycleTimer == 10 && FargoSoulsUtil.HostCheck)
@@ -195,6 +241,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     else //ichor attack
                     {
+                        if (WorldEvilAttackCycleTimer == 10 && FargoSoulsUtil.HostCheck)
+                            SetAnimationFrame(npc, (int)FrameType.IchorStartup);
                         if (WorldEvilAttackCycleTimer % 8 == 0)
                         {
                             if (FargoSoulsUtil.HostCheck)
@@ -213,11 +261,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     const float gravity = 0.5f;
                                     float time = 60f;
                                     Vector2 distance = target - npc.Center;
-                                    distance.X /= time;
+                                    distance.X /= time / 0.95f;
                                     distance.Y = distance.Y / time - 0.5f * gravity * time;
                                     distance.Y *= flip;
 
-                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + Vector2.UnitX * Math.Sign(npc.velocity.X) * 32f, distance,
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + Vector2.UnitX * Math.Sign(npc.velocity.X) * 80f, distance,
                                         ModContent.ProjectileType<GoldenShowerWOF>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.75f), 0f, Main.myPlayer, time, 2f, flip);
                                 }
                             }
@@ -225,7 +273,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
                 else
-                    npc.dontTakeDamage = true;
+                {
+                    if (npc.dontTakeDamage == false)
+                    {
+                        npc.dontTakeDamage = true;
+                        SetAnimationFrame(npc, (int)FrameType.ToStone);
+                    }
+                }
             }
             else if (npc.life < npc.lifeMax * (WorldSavingSystem.MasochistModeReal ? 0.9 : .75)) //enter phase 2
             {
@@ -432,15 +486,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             Vector2 auraPosition = npc.Center;
             DrawAura(npc, spriteBatch, auraPosition);
-            if (npc.dontTakeDamage && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
 
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PhaseDye);
-                shader.Apply(npc, new Terraria.DataStructures.DrawData?());
-            }
-            return true;
+            Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
+            Rectangle rect = resprite? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
+            SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+            spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
+            return false;
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -496,7 +549,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public static bool? realImmune = null;
 
-
+        public int frameCounter;
+        public int frameY;
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
+                return;
+            //npc.frame = new Rectangle(0, npc.frame.Y, 130, 106);
+            if (++frameCounter >= 5)
+            {
+                frameCounter = 0;
+                if (++frameY >= 4)
+                    frameY = 0;
+            }
+        }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
@@ -763,17 +829,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            /*
-            if (npc.dontTakeDamage && !npc.IsABestiaryIconDummy)
-            {
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            Texture2D texture = TextureAssets.Npc[NPCID.WallofFleshEye].Value;
+            Rectangle rect = resprite? new Rectangle(0, 106 * frameY, 130, 106) : npc.frame;
+            SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PhaseDye);
-                shader.Apply(npc, new Terraria.DataStructures.DrawData?());
-            }    
-            */
-            return true;
+            spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
+            return false;
         }
 
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)

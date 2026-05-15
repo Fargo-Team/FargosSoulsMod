@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -801,4 +801,9 @@ AdeptBuff: {
 FlonxMountBuff: {
 	// DisplayName: Flonx Mount Buff
 	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	// DisplayName: Destroyer Whip Debuff
+	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }

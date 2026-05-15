@@ -1,4 +1,4 @@
-NoUpgrade: Нет улучшения
+﻿NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -3567,7 +3567,7 @@ EgyptianFlail: {
 	DisplayName: Нехаха
 	Tooltip:
 		'''
-		Ваши призываемые существа будут стараться атаковать поражённых врагов
+		{$CommonItemTooltip.Whips}
 		Иногда вызывает взрывы теневого пламени
 		'''
 }
@@ -3612,6 +3612,7 @@ ElectricWhip: {
 	DisplayName: Гальваническая цепь
 	Tooltip:
 		'''
+		{$CommonItemTooltip.Whips}
 		Удары по врагам выпускают из ближайших миньонов цепные молнии, макс. 4 раза за взмах
 		«Жизненная энергия побеждённого врага...»
 		'''
@@ -3621,8 +3622,10 @@ TheDestroyer: {
 	DisplayName: Уничтожитель
 	Tooltip:
 		'''
+		Накладывает метку, увеличивающую призывательный урон на 25 единиц
+		Метка также даёт шанс критического призывательного удара 10%
+		{$CommonItemTooltip.Whips}
 		Удары по врагам выпускают из ближайших миньонов лазеры, макс. 6 раз за взмах
-		Каждый 20-й взмах Уничтожитель срывается и преследует ваш курсор 5 секунд
 		«Награда за шикарный реванш...»
 		'''
 }
@@ -4329,7 +4332,7 @@ TrojanSquirrelTrophy: {
 }
 
 PlanksFence: {
-	// DisplayName: Living Wood Planks Fence
+	DisplayName: Забор из живых досок
 	// Tooltip: ""
 }
 
@@ -4339,6 +4342,6 @@ FlonxMountItem: {
 }
 
 PlanksPanelFence: {
-	// DisplayName: Living Wood Planks Panel Fence
+	DisplayName: Панельный забор из живых досок
 	// Tooltip: ""
 }

@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.localNPCHitCooldown = -1;
 
             Projectile.DamageType = DamageClass.SummonMeleeSpeed;
-            Projectile.WhipSettings.RangeMultiplier = 0.6f;
+            Projectile.WhipSettings.RangeMultiplier = 0.9f;
             Projectile.WhipSettings.Segments = 50;
             Projectile.rotation += Projectile.ai[0];
         }
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float retractCurveMult = 0.06f; //how much it can curve while retracting. originally 1f
 
             float num3 = 1f + centerPoint;
-            float curvedPoint = MathHelper.Pi * maxAngleMult * (1f - progress * num3) * (float)(-proj.spriteDirection) / (float)segments;
+            float curvedPoint = MathHelper.Pi * maxAngleMult * (1f - progress * num3) * (-proj.spriteDirection) / (float)segments;
             float extensionValue = progress * num3;
             float retractingValue = 0f;
             if (extensionValue > 1f)
@@ -120,20 +120,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 retractingValue = (extensionValue - 1f) / centerPoint;
                 extensionValue = MathHelper.Lerp(1f, 0f, retractingValue);
             }
-            float itemTime = (float)(ContentSamples.ItemsByType[Main.player[proj.owner].HeldItem.type].useAnimation * 2) * progress * Main.player[proj.owner].whipRangeMultiplier;
-            float dist = proj.velocity.Length() * itemTime * extensionValue * rangeMultiplier / (float)segments;
+            float itemTime = (ContentSamples.ItemsByType[Main.player[proj.owner].HeldItem.type].useAnimation * 2) * progress * Main.player[proj.owner].whipRangeMultiplier;
+            float dist = proj.velocity.Length() * itemTime * extensionValue * rangeMultiplier / segments;
             Vector2 playerArmPosition = Main.GetPlayerArmPosition(proj);
             Vector2 vector = playerArmPosition;
             Vector2 vector2 = vector;
             Vector2 vector3 = vector;
             float num10 = -MathHelper.PiOver2;
-            float num11 = MathHelper.PiOver2 + MathHelper.PiOver2 * (float)proj.spriteDirection;
+            float num11 = MathHelper.PiOver2 + (MathHelper.PiOver2 * proj.spriteDirection);
             float num12 = MathHelper.PiOver2;
             controlPoints.Add(playerArmPosition);
             for (int i = 0; i < segments; i++)
             {
-                float distmult = Math.Max(MathHelper.Lerp(12, 2, progress / 0.3f), 2); //originally 2f
-                float curveMult = -distmult / 12; //originally 1f
+                float windupmult = 12f / Main.player[proj.owner].whipRangeMultiplier; //made for this specific whip
+                float distmult = Math.Max(MathHelper.Lerp(windupmult, 0f, progress), 0f); //originally 2f
+                float curveMult = -distmult / windupmult; //originally 1f
 
                 float num13 = (float)i / (float)segments;
                 float num14 = curvedPoint * num13 * curveMult;
@@ -259,7 +260,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile p = Main.projectile[i];
                     if (p.Alive() && (p.minion || p.sentry) && p.owner == Projectile.owner && Cooldowns[p.whoAmI] <= 0 && p.Distance(target.Center) < 640)
                     {
-                        SoundEngine.PlaySound(SoundID.Item33 with { Volume = 0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item91 with {Pitch = -0.5f}, p.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Vector2 vel = target.Center - p.Center;

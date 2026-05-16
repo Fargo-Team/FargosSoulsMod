@@ -93,23 +93,19 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mutant");
-
-            Main.npcFrameCount[NPC.type] = 4;
-            NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
+            Main.npcFrameCount[Type] = 4;
+            NPCID.Sets.NoMultiplayerSmoothingByType[Type] = true;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
-            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPCID.Sets.BossBestiaryPriority.Add(Type);
             NPCID.Sets.MustAlwaysDraw[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                BuffID.OnFire,
-                ModContent.BuffType<OceanicMaulBuff>(),
-                ModContent.BuffType<LightningRodBuff>(),
-                ModContent.BuffType<SadismBuff>(),
-                ModContent.BuffType<GodEaterBuff>(),
-                ModContent.BuffType<LeadPoisonBuff>(),
+                BuffID.Poisoned, BuffID.OnFire, BuffID.Bleeding, BuffID.Confused, BuffID.CursedInferno, BuffID.Frostburn, BuffID.Ichor, BuffID.Venom, BuffID.Midas,
+                BuffID.Wet, BuffID.Slimed, BuffID.Electrified, BuffID.ShadowFlame, BuffID.BetsysCurse, BuffID.Oiled, BuffID.Daybreak, BuffID.OnFire3, BuffID.Frostburn2,
+                ModContent.BuffType<AnticoagulationBuff>(), ModContent.BuffType<CurseoftheMoonBuff>(), ModContent.BuffType<IvyVenomBuff>(), ModContent.BuffType<LeadPoisonBuff>(),
+                ModContent.BuffType<LeadPoisonSpreadBuff>(), ModContent.BuffType<LightningRodBuff>(), ModContent.BuffType<OceanicMaulBuff>(), ModContent.BuffType<OriPoisonBuff>(), 
+                ModContent.BuffType<RottingBuff>(), ModContent.BuffType<SmiteBuff>(), ModContent.BuffType<SadismBuff>(),
             ]);
         }
 
@@ -4467,7 +4463,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 NPC.frameCounter = 0;
                 NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= Main.npcFrameCount[NPC.type] * frameHeight)
+                if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight)
                     NPC.frame.Y = 0;
             }
         }
@@ -4479,7 +4475,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
+            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[Type].Value;
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
             Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;

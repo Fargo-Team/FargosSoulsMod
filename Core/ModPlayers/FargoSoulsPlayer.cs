@@ -1019,7 +1019,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.dust[d].fadeIn = 2f;
                     drawInfo.DustCache.Add(d);
                 }
-                Lighting.AddLight(Player.position, TorchID.Crimson);
+                Lighting.AddLight(Player.Center, TorchID.Crimson);
             }
 
             if (Hexed)

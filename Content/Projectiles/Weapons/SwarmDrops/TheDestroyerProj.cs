@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 vector5 = vector3 + num12.ToRotationVector2() * (dist * distmult);
                 Vector2 vector6 = vector2 + num11.ToRotationVector2() * (dist * distmult);
                 float num15 = 1f - extensionValue;
-                float num16 = 1f - (retractingValue != 0 ? 0 : num15 * num15);
+                float num16 = 1f - (retractingValue != 0 ? 0 : num15 * num15); //originally without retractingValue check
                 Vector2 value = Vector2.Lerp(vector5, vector4, num16 * 0.9f + 0.1f);
                 Vector2 vector7 = Vector2.Lerp(vector6, value, num16 * 0.7f + 0.3f);
                 Vector2 spinningpoint = playerArmPosition + (vector7 - playerArmPosition) * new Vector2(1f, num3);
@@ -263,15 +263,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         SoundEngine.PlaySound(SoundID.Item91 with {Pitch = -0.5f}, p.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Vector2 vel = target.Center - p.Center;
-                            vel = vel.RotateTowards(Projectile.SafeDirectionTo(target.Center).ToRotation(), 10);
+                            Vector2 pos = p.Center + (Vector2.UnitX * p.width * 1.5f).RotateTowards(p.Center.SafeDirectionTo(target.Center).ToRotation(), 10);
+                            Vector2 vel = (target.Center - pos).RotateTowards(pos.SafeDirectionTo(target.Center).ToRotation(), 10);
 
-                            int p2 = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), p.Center, vel, ModContent.ProjectileType<DestroyerWhipLaser>(), Projectile.originalDamage / 3, Projectile.knockBack, Projectile.owner, ai2: p.Distance(target.Center));
+                            int p2 = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), pos, vel, ModContent.ProjectileType<DestroyerWhipLaser>(), Projectile.originalDamage / 3, Projectile.knockBack, Projectile.owner, ai2: p.Distance(target.Center));
                             if (p2.IsWithinBounds(Main.maxProjectiles))
                             {
                                 Main.projectile[p2].Center = target.Center;
                                 Main.projectile[p2].Damage();
-                                Main.projectile[p2].Center = p.Center;
+                                Main.projectile[p2].Center = pos;
                                 Main.projectile[p2].ai[1] = p.whoAmI;
                                 Main.projectile[p2].ai[2] = target.whoAmI;
                                 Main.projectile[p2].netUpdate = true;

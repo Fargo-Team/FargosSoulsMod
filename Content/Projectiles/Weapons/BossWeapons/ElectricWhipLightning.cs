@@ -1,8 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -11,151 +11,133 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
-    public class ElectricWhipLightning : BaseDeathray
+    public class ElectricWhipLightning : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", Name);
-        public ref float Length => ref Projectile.ai[2];
-        public ElectricWhipLightning() : base(30, drawDistance: 3500) { }
-
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Love Ray");
+            ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.ThunderSpearShot];
         }
+
         public override void SetDefaults()
         {
-            base.SetDefaults();
-            CooldownSlot = ImmunityCooldownID.General;
-            Projectile.hostile = false;
+            Projectile.width = 20;
+            Projectile.height = 20;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.SummonMeleeSpeed;
-
-            Projectile.FargoSouls().CanSplit = false;
-            //Projectile.FargoSouls().TimeFreezeImmune = true;
+            Projectile.ignoreWater = true;
+            Projectile.tileCollide = false;
+            Projectile.extraUpdates = 2;
+            Projectile.timeLeft = 120 * Projectile.MaxUpdates;
+            Projectile.penetrate = -1;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
-
-            Projectile.hide = true;
         }
-
         public override void AI()
         {
-            Vector2? vector78 = null;
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
-            {
-                Projectile.velocity = -Vector2.UnitY;
-            }
 
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
+            if (Projectile.ai[1] != 2)
             {
-                Projectile.velocity = -Vector2.UnitY;
-            }
-            if (Projectile.localAI[0] == 0f)
-            {
-                SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
-                //SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-            }
-            float num801 = 0.5f;
-            Projectile.localAI[0] += 1f;
-            Projectile.Opacity = 1f;
-            float threshold = maxTime - 10;
-            if (Projectile.localAI[0] >= threshold)
-            {
-                Projectile.Opacity = (Projectile.localAI[0] - threshold) / (maxTime - threshold);
-            }
-            if (Projectile.localAI[0] >= maxTime)
-            {
-                Projectile.Kill();
-                return;
-            }
-            Projectile.scale = (float)Math.Sin(Projectile.localAI[0] * 3.14159274f / maxTime) * 3f * num801;
-            if (Projectile.scale > num801)
-                Projectile.scale = num801;
-            //if (Projectile.localAI[0] > maxTime / 2)
-            //Projectile.Opacity = MathHelper.Clamp(Projectile.scale, 0f, 1f);
+                Projectile.rotation = Projectile.velocity.ToRotation();
+                Lighting.AddLight(Projectile.Center, 0.8f, 0.125f, 0.125f);
+                if (Main.rand.NextBool(2))
+                {
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<ElectricWhipDust>());
+                    d.fadeIn = 1;
+                    d.noGravity = true;
+                    d.velocity *= 2;
+                    d.velocity -= Projectile.velocity / 5;
+                }
 
-            float num804 = Projectile.velocity.ToRotation();
-            num804 += Projectile.ai[0];
-            Projectile.rotation = num804 - 1.57079637f;
-            Projectile.velocity = num804.ToRotationVector2();
-            float num805 = 3f;
-            float num806 = Projectile.width;
-            Vector2 samplingPoint = Projectile.Center;
-            if (vector78.HasValue)
-            {
-                samplingPoint = vector78.Value;
-            }
-            float[] array3 = new float[(int)num805];
-            //Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 3000f, array3);
-            for (int i = 0; i < array3.Length; i++)
-                array3[i] = Length;
-            float num807 = 0f;
-            int num3;
-            for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
-            {
-                num807 += array3[num808];
-                num3 = num808;
-            }
-            num807 /= num805;
-            float amount = 0.5f;
-            Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
+                if (Projectile.IsFinalExtraUpdate())
+                {
+                    if (Projectile.frameCounter++ >= 3)
+                    {
+                        Projectile.frameCounter = 0;
+                        Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
+                    }
+                }
 
-            Projectile.position -= Projectile.velocity;
 
+                NPC target = Main.npc[(int)Projectile.ai[0]];
+                if (Projectile.ai[1] != 1 && target.Alive())
+                {
+                    Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 1f);
+                }
+            }
+            else Projectile.rotation = Projectile.oldRot[1];
+
+            if (Projectile.ai[1] == 1)
+            {
+                Projectile.ai[1] = 2;
+                Projectile.spriteDirection = -1; //direction doesnt influence drawing so we use it to keep track of when it shouldnt draw afterimages
+                Projectile.velocity = Vector2.Zero;
+                Projectile.timeLeft = 20;
+            }
         }
+
+        public override bool? CanDamage() => Projectile.ai[1] != 0 ? false : base.CanDamage();
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Electrified, 120);
-        }
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D lightningTexture = TextureAssets.Projectile[Type].Value;
-            int lightningFrames = 5;
-            Rectangle GetRandomLightningFrame()
-            {
-                int frameHeight = lightningTexture.Height / lightningFrames;
-                int frame = Main.rand.Next(lightningFrames);
-                return new(0, frameHeight * frame, lightningTexture.Width, frameHeight);
-            }
-            void DrawLightning(Vector2 position, Color color, float rotation)
-            {
-                Rectangle lightningRect = GetRandomLightningFrame();
-                Vector2 lightningOrigin = lightningRect.Size() / 2f;
-                Main.EntitySpriteDraw(lightningTexture, position - Main.screenPosition, lightningRect, color, rotation, lightningOrigin, 1f, SpriteEffects.None, 0);
-            }
+            Projectile.ai[1] = 1;
+            Projectile.damage = 0;
 
-            //Texture2D texture = TextureAssets.Chain.Value;
-            Vector2 position = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Length;
-            Vector2 mountedCenter = Projectile.Center;
+            //target.AddBuff(BuffID.Electrified, 120);
+            SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap with { MaxInstances = 4 }, Projectile.Center);
 
-            float texLength = lightningTexture.Height / lightningFrames;
-            Vector2 vector24 = mountedCenter - position;
-            float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
-            bool flag = true;
-            if (float.IsNaN(position.X) && float.IsNaN(position.Y))
-                flag = false;
-            if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
-                flag = false;
-            while (flag)
-                if (vector24.Length() < texLength + 1.0)
+            for (int i = 0; i < 3; i++)
+            {
+                bool grav = !Main.rand.NextBool(3);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, grav ? DustID.FireworksRGB : ModContent.DustType<ElectricWhipDust>(), Scale: 1.5f);
+                d.velocity *= 2;
+                if (grav)
                 {
-                    flag = false;
+                    d.scale *= 0.7f;
+                    d.color = Color.Lerp(Color.White, Color.Red, 0.5f);
                 }
                 else
                 {
-                    Vector2 vector21 = vector24;
-                    vector21.Normalize();
-                    position += vector21 * texLength;
-                    vector24 = mountedCenter - position;
-
-                    DrawLightning(position, Color.White * Projectile.Opacity, rotation);
-
+                    d.noGravity = true;
+                    d.velocity *= 1.5f;
                 }
+            }
+
+            Projectile.netUpdate = true;
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D texture = TextureAssets.Projectile[Type].Value;
+            int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+
+            int length = ProjectileID.Sets.TrailCacheLength[Type];
+            for (int i = 1; i < length; i++)
+            {
+                int oldFrameY = Math.Abs(Projectile.frame + (Projectile.frameCounter - i) % Main.projFrames[Type]) * sizeY;
+                Rectangle oldRect = new(0, oldFrameY, texture.Width, sizeY);
+
+                Color oldColor = Color.White * Projectile.Opacity;
+                oldColor *= ((float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type]) *2;
+                Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
+                float oldRot = Projectile.oldRot[i];
+
+                //using oldSpriteDirection as a tracker of when the trail has stopped and shouldnt draw
+                //to give the effect of the trail naturally fading rather than disappearing instantly on hit
+                if (Projectile.oldSpriteDirection[i] != -1)
+                    Main.spriteBatch.Draw(texture, oldPos - Main.screenPosition, oldRect, Projectile.GetAlpha(oldColor), oldRot, oldRect.Size() / 2, Projectile.scale, 0, 0);
+            }
+
+            if (Projectile.spriteDirection != -1)
+            {
+                int frameY = Projectile.frame * sizeY;
+                Rectangle rect = new(0, frameY, texture.Width, sizeY);
+                Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, rect, Projectile.GetAlpha(Color.White), Projectile.rotation, rect.Size() / 2, Projectile.scale, 0, 0);
+            }
+
             return false;
         }
     }

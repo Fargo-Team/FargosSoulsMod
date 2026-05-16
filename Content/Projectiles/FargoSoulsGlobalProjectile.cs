@@ -1443,7 +1443,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     && ((p.friendly && p.owner == player.whoAmI) || FargoSoulsUtil.IsSummonDamage(p, true, false))
                     && !p.hostile && !p.npcProj && !p.trap
                     && p.owner.IsWithinBounds(Main.maxPlayers)
-                    && p.damage > 0 && ProjectileLoader.CanDamage(p) != false
+                    && (p.damage > 0 || ProjectileLoader.CanDamage(p) != false)
                     && Main.player[p.owner] is Player player2
                     && player2.active && !player2.dead && !player2.ghost
                     && !ProjectileID.Sets.IsAWhip[p.type]

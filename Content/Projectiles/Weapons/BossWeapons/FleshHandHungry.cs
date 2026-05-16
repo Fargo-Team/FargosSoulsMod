@@ -185,7 +185,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Timer > 20) Timer = 20;
                 float desiredFlySpeedInPixelsPerFrame = 10 + Timer;
                 const float amountOfFramesToLerpBy = 25; // minimum of 1, please keep in full numbers even though it's a float!
-                if (target.Alive())
+                if (target.Alive() && target.CanBeChasedBy(Projectile))
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * desiredFlySpeedInPixelsPerFrame;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);

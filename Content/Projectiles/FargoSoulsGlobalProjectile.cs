@@ -1443,6 +1443,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     && ((p.friendly && p.owner == player.whoAmI) || FargoSoulsUtil.IsSummonDamage(p, true, false))
                     && !p.hostile && !p.npcProj && !p.trap
                     && p.owner.IsWithinBounds(Main.maxPlayers)
+                    && (p.damage > 0 || ProjectileLoader.CanDamage(p) != false)
                     && Main.player[p.owner] is Player player2
                     && player2.active && !player2.dead && !player2.ghost
                     && !ProjectileID.Sets.IsAWhip[p.type]
@@ -1450,10 +1451,10 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (p.FargoSouls().TikiTagged == 0 && projectile.owner == Main.myPlayer)
                     {
-                        SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
+                        /*SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
                         for (int i = 0; i < 8; i++)
                         {
-                            int dust = Dust.NewDust(new Vector2(projectile.position.X - 2f, projectile.position.Y - 2f), projectile.width + 4, projectile.height + 4, DustID.JungleSpore, projectile.velocity.X * 0.4f, projectile.velocity.Y * 0.4f, 100, Color.LimeGreen, .8f);
+                            int dust = Dust.NewDust(new Vector2(p.position.X - 2f, p.position.Y - 2f), p.width + 4, p.height + 4, DustID.JungleSpore, p.velocity.X * 0.4f, p.velocity.Y * 0.4f, 100, Color.LimeGreen, .8f);
                             Main.dust[dust].noGravity = true;
                             Main.dust[dust].velocity *= 1.8f;
                             Dust expr_1CCF_cp_0 = Main.dust[dust];
@@ -1463,7 +1464,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                 Main.dust[dust].noGravity = false;
                                 Main.dust[dust].scale *= 0.5f;
                             }
-                        }
+                        }*/
                     }
                     p.FargoSouls().TikiTagged = player.ForceEffect<TikiEffect>() ? 2 : 1;
                     p.FargoSouls().TikiTimer = 180;

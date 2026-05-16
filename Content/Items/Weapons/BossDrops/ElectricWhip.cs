@@ -20,9 +20,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.value = 100000;
         }
 
-        public override bool MeleePrefix()
-        {
-            return true;
-        }
+        public override bool MeleePrefix() => true;
     }
 }

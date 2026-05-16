@@ -42,7 +42,6 @@ namespace FargowiltasSouls.Content.Items
             {
                 List<int> positives = FargoGlobalItem.PositivePrefixes(item);
                 positives.RemoveAll(p => !item.Prefix(p));
-                positives.Sort();
                 if (positives.Count > 0)
                 {
                     if (positives.Count == 1)

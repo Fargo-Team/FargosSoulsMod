@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -23,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.knockBack = 6;
 
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ModContent.RarityType<CosmosRarity>();
+            Item.rare = ItemRarityID.Orange;
 
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;

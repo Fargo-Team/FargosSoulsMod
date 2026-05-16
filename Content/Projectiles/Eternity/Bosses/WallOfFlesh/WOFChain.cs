@@ -70,6 +70,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 }
             }
 
+            if (++Projectile.frameCounter > 24)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                    Projectile.frame = 0;
+            }
+
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
@@ -139,12 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 {
                     Projectile.rotation = Angle;
 
-                    if (++Projectile.frameCounter > 6 * (Projectile.extraUpdates + 1))
-                    {
-                        Projectile.frameCounter = 0;
-                        if (++Projectile.frame >= Main.projFrames[Projectile.type])
-                            Projectile.frame = 0;
-                    }
+                    Projectile.frame = 0;
                 }
             }
         }
@@ -258,7 +260,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                 Main.spriteBatch.UseBlendState(BlendState.Additive);
                 for (int j = 0; j < 12; j++)
                 {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 4f;
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;
                     Color glowColor = Color.Purple;
 
                     Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);

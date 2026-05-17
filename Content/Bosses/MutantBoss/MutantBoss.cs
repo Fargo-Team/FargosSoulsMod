@@ -2933,7 +2933,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 ChooseNextAttack(11, 13, 16, 19, 24, WorldSavingSystem.MasochistModeReal ? 26 : 29, 28, 35, 37, 39, 41, 42);
             }
 
-            if (NPC.ai[1] > 45)
+            /*if (NPC.ai[1] > 45)
             {
                 for (int i = 0; i < 20; i++)
                 {
@@ -2948,7 +2948,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                         dust.velocity += Vector2.Normalize(offset) * 5f;
                     dust.noGravity = true;
                 }
-            }
+            }*/
         }
 
         void PrepareSlimeRain()

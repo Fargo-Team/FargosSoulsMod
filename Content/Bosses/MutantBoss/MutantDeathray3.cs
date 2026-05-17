@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -59,7 +60,18 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[0] == 0f)
             {
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(SoundID.Zombie104 with { Volume = 0.5f }, Projectile.Center);
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.TwinsDeathray with { Pitch = -0.4f, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew}, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.DiffractorLoop with { Volume = 0.6f, IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
+                    {
+                        s.Volume = Main.gamePaused ? 0 : 0.6f;
+                        s.Position = Projectile.Center;
+                        if (Main.gameMenu || Projectile == null || !Projectile.Alive())
+                            return false;
+
+                        return true;
+                    });
+                }
 
                 displayMaxTime = Math.Min(maxTime, Projectile.timeLeft + 2);
             }

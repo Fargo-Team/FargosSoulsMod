@@ -362,6 +362,9 @@ namespace FargowiltasSouls.Content.Projectiles
                 return;
             }
 
+            //if (projectile.ModProjectile != null)
+                //Main.NewText(projectile.ModProjectile.Name);
+
             if (source is EntitySource_Parent parentReflected && parentReflected.Entity is Projectile parentReflectedProj && parentReflectedProj.FargoSouls().Reflected)
             {
                 projectile.hostile = false;

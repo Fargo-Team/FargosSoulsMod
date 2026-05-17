@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
                 SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                for (int i = 0; i < 2; i++)
+                /*for (int i = 0; i < 2; i++)
                 {
                     int dust = Dust.NewDust(Projectile.position, Projectile.width,
                         Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 Main.gore[gore].velocity *= scaleFactor9;
                 Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
+                Main.gore[gore].velocity.Y += 1f;*/
             }
 
             if (++Projectile.frameCounter >= 3)

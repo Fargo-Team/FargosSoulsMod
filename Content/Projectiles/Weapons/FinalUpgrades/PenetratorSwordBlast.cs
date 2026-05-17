@@ -1,10 +1,11 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
-    public class PenetratorSwordBlast : Eternity.MoonLordSunBlast
+    public class PenetratorSwordBlast : MoonLordSunBlast
     {
         public override string Texture => "Terraria/Images/Projectile_645";
 

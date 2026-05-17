@@ -675,7 +675,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 text += f.ToString() + " ";
             Main.NewText($"after: {text}");*/
 
-            //NPC.ai[2] = 28; // debug. set this to force an attack to repeat.
+            //NPC.ai[2] = 32; // debug. set this to force an attack to repeat.
         }
 
         void P1NextAttackOrMasoOptions(float sourceAI)

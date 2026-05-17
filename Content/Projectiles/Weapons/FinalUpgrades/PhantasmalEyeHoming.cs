@@ -1,4 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -11,14 +12,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalEyeHoming : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_452";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Eye");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            Main.projFrames[Type] = 5;
+            ProjectileID.Sets.TrailCacheLength[Type] = 4;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -28,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
-            Projectile.penetrate = 2;
+            Projectile.penetrate = 1;
             Projectile.timeLeft = 300;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
@@ -60,15 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
                     if (npc.active && npc.CanBeChasedBy()) //target is still valid
                     {
-                        Vector2 distance = npc.Center - Projectile.Center;
-                        double angle = distance.ToRotation() - Projectile.velocity.ToRotation();
-                        if (angle > Math.PI)
-                            angle -= 2.0 * Math.PI;
-                        if (angle < -Math.PI)
-                            angle += 2.0 * Math.PI;
-
-                        float modifier = Math.Min(Projectile.velocity.Length() / 100f, 1f);
-                        Projectile.velocity = Projectile.velocity.RotatedBy(angle * modifier);
+                        Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(npc.Center).ToRotation(), 0.3f);
                     }
                     else //target lost, reset
                     {
@@ -83,41 +76,31 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
 
-            if (Projectile.localAI[0] < ProjectileID.Sets.TrailCacheLength[Projectile.type])
+            if (Projectile.localAI[0] < ProjectileID.Sets.TrailCacheLength[Type])
                 Projectile.localAI[0] += 0.1f;
             else
-                Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Type];
 
             Projectile.localAI[1] += 0.25f;
+
+            Projectile.Animate(6);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
-            target.immune[Projectile.owner] = 1;
             Projectile.timeLeft = 0;
         }
 
         public override void OnKill(int timeleft)
         {
             SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
+
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 144;
             Projectile.position.X -= Projectile.width / 2;
             Projectile.position.Y -= Projectile.height / 2;
-            for (int index = 0; index < 2; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-            for (int index1 = 0; index1 < 20; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity *= 3f;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Dust dust2 = Main.dust[index3];
-                dust2.velocity *= 2f;
-                Main.dust[index3].noGravity = true;
-            }
 
             if (Projectile.penetrate >= 0)
             {
@@ -133,54 +116,28 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            int rect1 = glow.Height / Main.projFrames[Projectile.type];
-            int rect2 = rect1 * Projectile.frame;
-            Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);
-            Vector2 gloworigin2 = glowrectangle.Size() / 2f;
-            Color glowcolor = Color.Lerp(new Color(31, 187, 192, 0), Color.Transparent, 0.74f);
-            Vector2 drawCenter = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.UnitX) * 14;
+            Texture2D texture = Projectile.GetTexture();
+            Vector2 drawPos = Projectile.GetDrawPosition();
+            Rectangle frame = Projectile.GetDefaultFrame();
+            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (int i = 0; i < 3; i++) //create multiple transparent trail textures ahead of the Projectile
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
             {
-                Vector2 drawCenter2 = drawCenter + (Projectile.velocity.SafeNormalize(Vector2.UnitX) * 8).RotatedBy(MathHelper.Pi / 5 - i * MathHelper.Pi / 5); //use a normalized version of the Projectile's velocity to offset it at different angles
-                drawCenter2 -= Projectile.velocity.SafeNormalize(Vector2.UnitX) * 8; //then move it backwards
-                float scale = Projectile.scale;
-                scale += (float)Math.Sin(Projectile.localAI[1]) / 10;
-                Main.EntitySpriteDraw(glow, drawCenter2 - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle),
-                    glowcolor, Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale, SpriteEffects.None, 0);
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 6f * Projectile.scale;
+                Color glowColor = Color.LightSkyBlue;
+
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+
             }
 
-            for (float i = Projectile.localAI[0] - 1; i > 0; i -= Projectile.localAI[0] / 5) //trail grows in length as Projectile travels
-            {
-
-                float lerpamount = 0.2f;
-                if (i > 5 && i < 10)
-                    lerpamount = 0.4f;
-                if (i >= 10)
-                    lerpamount = 0.6f;
-
-                Color color27 = Color.Lerp(glowcolor, Color.Transparent, 0.1f + lerpamount);
-
-                color27 *= (int)((Projectile.localAI[0] - i) / Projectile.localAI[0]) ^ 2;
-                float scale = Projectile.scale * (float)(Projectile.localAI[0] - i) / Projectile.localAI[0];
-                scale += (float)Math.Sin(Projectile.localAI[1]) / 10;
-                Vector2 value4 = Projectile.oldPos[(int)i] - Projectile.velocity.SafeNormalize(Vector2.UnitX) * 14;
-                Main.EntitySpriteDraw(glow, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
-                    Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 0.8f, SpriteEffects.None, 0);
-            }
-
+            Main.spriteBatch.ResetToDefault();
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
 
         public override void PostDraw(Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
         }
     }

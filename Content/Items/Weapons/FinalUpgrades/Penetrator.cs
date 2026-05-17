@@ -120,6 +120,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 }
                 else if (player.controlDown && !player.controlUp)
                 {
+                    if (player.velocity.Y == 0)
+                        return false;
                     Item.shoot = ModContent.ProjectileType<PenetratorDive>();
                     Item.shootSpeed = 6f;
                 }

@@ -29,8 +29,6 @@ namespace FargowiltasSouls.Content.Dusts
             return base.MidUpdate(dust);
         }
 
-        //helper functions for spawning this dust rather than copy pasting the same code in 800 projectiles
-        //i hate you mutant
         public static void ExplosionDust(int loops, Vector2 position, int width, int height, float scale = 1f, float velocityMult = 10f, bool secondLoop = true)
         {
             for (int i = 0; i < loops; i++)
@@ -46,11 +44,6 @@ namespace FargowiltasSouls.Content.Dusts
                     small.customData = Main.rand.NextBool() ? 1f : -1f;
                 }
             }
-        }
-
-        public static void PassiveDust(int loops, Vector2 position, int width, int height, int scale = 1)
-        {
-
         }
 
         public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with {A = 25};

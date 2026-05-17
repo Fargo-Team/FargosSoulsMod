@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -4343,5 +4343,10 @@ FlonxMountItem: {
 
 PlanksPanelFence: {
 	DisplayName: Панельный забор из живых досок
+	// Tooltip: ""
+}
+
+PlanksBeam: {
+	// DisplayName: Living Wood Planks Beam
 	// Tooltip: ""
 }

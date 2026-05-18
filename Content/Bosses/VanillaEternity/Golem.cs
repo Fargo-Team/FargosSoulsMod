@@ -445,6 +445,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             for (int i = 1; i <= 3; i++)
                 LoadGolem(recolor, i);
+
+            for (int j = 360; j <= 370; j++)
+                LoadGolemSpriteBuffered(recolor, j, TextureAssets.Gore, FargowiltasSouls.TextureBuffer.Gore, "Gores/Gore_");
             LoadExtra(recolor, 107);
             LoadGolemSpriteBuffered(recolor, 5, TextureAssets.NpcHeadBoss, FargowiltasSouls.TextureBuffer.NPCHeadBoss, "NPC_Head_Boss_");
         }

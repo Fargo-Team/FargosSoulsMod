@@ -20,12 +20,12 @@ namespace FargowiltasSouls.Core.Systems
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             for (int i = 0; i < type.Count; i++)
             {
-
+                bool golem = type[i] == NPCID.Golem;
                 if (NPCID.Sets.NPCBestiaryDrawOffset[type[i]].CustomTexturePath == $"Terraria/Images/UI/Bestiary/NPCs/NPC_{type[i]}" && resprite)
                 {
                     NPCID.Sets.NPCBestiaryDrawOffset[type[i]] = NPCID.Sets.NPCBestiaryDrawOffset[type[i]] with
                     {
-                        CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}"
+                        CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}" + (golem? $"_{WorldSavingSystem.DungeonBrickType}" : "")
                     };
                 }
 

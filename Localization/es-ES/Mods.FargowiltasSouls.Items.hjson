@@ -4340,3 +4340,8 @@ PlanksPanelFence: {
 	// DisplayName: Living Wood Planks Panel Fence
 	// Tooltip: ""
 }
+
+PlanksBeam: {
+	// DisplayName: Living Wood Planks Beam
+	// Tooltip: ""
+}

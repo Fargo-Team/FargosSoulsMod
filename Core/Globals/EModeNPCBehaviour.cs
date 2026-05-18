@@ -129,14 +129,12 @@ namespace FargowiltasSouls.Core.Globals
         }
 
 
-        protected static void NetSync(NPC npc, bool onlySendFromServer = true)
+        protected static void NetSync(NPC npc, bool sendFromServer = true)
         {
-            if (onlySendFromServer && Main.netMode != NetmodeID.Server)
+            if (Main.netMode == NetmodeID.SinglePlayer || (sendFromServer == true && Main.netMode == NetmodeID.MultiplayerClient) || (sendFromServer == false && Main.netMode == NetmodeID.Server))
                 return;
 
-            //npc.GetGlobalNPC<NewEModeGlobalNPC>().NetSync(npc);
-            if (Main.netMode != NetmodeID.SinglePlayer)
-                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
+            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
         }
 
         /// <summary>

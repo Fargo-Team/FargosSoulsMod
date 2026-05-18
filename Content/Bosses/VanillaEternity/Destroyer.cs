@@ -1385,6 +1385,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+                return true;
+
             float opacity = 1;
             if (FallingState > 0)
                 opacity = MathHelper.Lerp(1, 0, ++GlowmaskFadeTimer * 0.04f);

@@ -43,6 +43,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 {
                     ShadowChests.Add(new Point16(chest.x, chest.y), false);
                 }
+                if (ShadowChests.Count >= byte.MaxValue)
+                {
+                    break;
+                }
             }
             PostShadowMasterWorld = true;
         }
@@ -476,7 +480,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #region Hovering Over
         public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {// Why is hovering checking for any part of the cursor intersecting instead of the tip grr
-            if (RunEmodeAI && AttackTimer == 0f)
+            if (RunEmodeAI && AttackTimer == 0)
             {
                 boundingBox.Y += (int)((double)npc.height * 5 / 6);
                 boundingBox.Height -= (int)((double)npc.height * 2 / 3);
@@ -488,7 +492,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 return base.PreHoverInteract(npc, mouseIntersects);
             }
-            if (AttackTimer == 0f && npc.frame.Y == (int)NPCFrame.Locked)
+            if (AttackTimer == 0 && npc.frame.Y == (int)NPCFrame.Locked)
             {
                 Point16 point = npc.Center.ToTileCoordinates16();
                 Player player = Main.LocalPlayer;
@@ -850,7 +854,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #endregion Attacks
         public override bool? CanFallThroughPlatforms(NPC npc)
         {
-            if (RunEmodeAI && AttackTimer > 0f && AttackTimer < AttackCooldown && Target(npc) is Player p && npc.Bottom.Y < p.Top.Y)
+            if (RunEmodeAI && AttackTimer > 0 && AttackTimer < AttackCooldown && Target(npc) is Player p && npc.Bottom.Y < p.Top.Y)
             {
                 return true;
             }
@@ -905,32 +909,32 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         #endregion Aftermath
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
-            binaryWriter.Write(RunEmodeAI);
+            bitWriter.WriteBit(RunEmodeAI);
             if (RunEmodeAI)
             {
-                binaryWriter.Write(LootChest);
+                binaryWriter.Write((short)LootChest);
                 binaryWriter.Write(AttackType);
-                binaryWriter.Write(AttackTimer);
+                binaryWriter.Write((short)AttackTimer);
                 binaryWriter.Write(CurrentAttack);
-                binaryWriter.Write(CurrentAttackDuration);
+                binaryWriter.Write((short)CurrentAttackDuration);
                 binaryWriter.Write(npc.knockBackResist);
-                binaryWriter.Write(npc.canDisplayBuffs);
-                binaryWriter.Write(npc.lavaImmune);
+                bitWriter.WriteBit(npc.canDisplayBuffs);
+                bitWriter.WriteBit(npc.lavaImmune);
             }
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
-            RunEmodeAI = binaryReader.ReadBoolean();
+            RunEmodeAI = bitReader.ReadBit();
             if (RunEmodeAI)
             {
-                LootChest = binaryReader.ReadInt32();
+                LootChest = binaryReader.ReadInt16();
                 AttackType = binaryReader.ReadInt32();
-                AttackTimer = binaryReader.ReadInt32();
+                AttackTimer = binaryReader.ReadInt16();
                 CurrentAttack = binaryReader.ReadInt32();
-                CurrentAttackDuration = binaryReader.ReadInt32();
+                CurrentAttackDuration = binaryReader.ReadInt16();
                 npc.knockBackResist = binaryReader.ReadSingle();
-                npc.canDisplayBuffs = binaryReader.ReadBoolean();
-                npc.lavaImmune = binaryReader.ReadBoolean();
+                npc.canDisplayBuffs = bitReader.ReadBit();
+                npc.lavaImmune = bitReader.ReadBit();
             }
         }
         public override void ResetEffects(NPC npc)

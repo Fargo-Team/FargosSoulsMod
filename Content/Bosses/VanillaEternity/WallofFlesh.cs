@@ -106,6 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bitWriter.WriteBit(InPhase3);
             bitWriter.WriteBit(InDesperationPhase);
             bitWriter.WriteBit(MadeEyeInvul);
+            bitWriter.WriteBit(ResistDamage);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -119,6 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             InPhase3 = bitReader.ReadBit();
             InDesperationPhase = bitReader.ReadBit();
             MadeEyeInvul = bitReader.ReadBit();
+            ResistDamage = bitReader.ReadBit();
         }
 
         public override void SetDefaults(NPC npc)

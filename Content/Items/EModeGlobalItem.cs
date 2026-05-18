@@ -194,7 +194,7 @@ namespace FargowiltasSouls.Content.Items
                 return;
             }
             EModePlayer ePlayer = player.Eternity();
-            if (item.type == ItemID.MythrilHalberd || item.type == ItemID.MythrilSword)
+            if ((item.type == ItemID.MythrilHalberd || item.type == ItemID.MythrilSword) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("MythrilHalberdRework"))
             {
                 if (!player.ItemAnimationActive)
                 {
@@ -341,7 +341,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
         {
-            if (player.Eternity().MythrilHalberdTimer >= 120 && (item.type == ItemID.MythrilSword))
+            if (player.Eternity().MythrilHalberdTimer >= 120 && item.type == ItemID.MythrilSword)
             {
                 float attackSpeedContrib = player.FargoSouls().AttackSpeed - 1;
                 attackSpeedContrib /= 3;
@@ -380,7 +380,8 @@ namespace FargowiltasSouls.Content.Items
             switch (item.type)
             {
                 case ItemID.OrichalcumSword:
-                    modifiers.SourceDamage *= SpearRework.OrichalcumDoTDamageModifier(target.lifeRegen);
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("OrichalcumHalberdRework"))
+                        modifiers.SourceDamage *= SpearRework.OrichalcumDoTDamageModifier(target.lifeRegen);
                     break;
                 default:
                     break;
@@ -394,7 +395,7 @@ namespace FargowiltasSouls.Content.Items
             switch (item.type)
             {
                 case ItemID.CobaltSword:
-                    if (ePlayer.WeaponHitCounter < 2) //only twice per swing
+                    if (ePlayer.WeaponHitCounter < 2 && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("CobaltNaginataRework")) //only twice per swing
                     {
                         Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_OnHit(target), target.position + Vector2.UnitX * Main.rand.Next(target.width) + Vector2.UnitY * Main.rand.Next(target.height), Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), (int)(hit.SourceDamage * 0.4f), 0f, Main.myPlayer);
                         if (p != null)
@@ -403,19 +404,18 @@ namespace FargowiltasSouls.Content.Items
                     }
                     break;
                 case ItemID.PalladiumSword:
+                    if (target.Hostile() && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("PalladiumPikeRework")) //may add more checks here idk
                     {
-                        if (target.Hostile()) //may add more checks here idk
+                        player.AddBuff(BuffID.RapidHealing, 60 * 5);
+                        if (player.Eternity().PalladiumHealTimer <= 0)
                         {
-                            player.AddBuff(BuffID.RapidHealing, 60 * 5);
-                            if (player.Eternity().PalladiumHealTimer <= 0)
-                            {
-                                player.FargoSouls().HealPlayer(1);
-                                player.Eternity().PalladiumHealTimer = 30;
-                            }
+                            player.FargoSouls().HealPlayer(1);
+                            player.Eternity().PalladiumHealTimer = 30;
                         }
                     }
                     break;
                 case ItemID.AdamantiteSword:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("AdamantiteMelee"))
                     {
                         if (ePlayer.WeaponHitCounter < 1)
                         {
@@ -434,23 +434,34 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!WorldSavingSystem.EternityMode)
                 return base.UseSpeedMultiplier(item, player);
-            if (item.type == ItemID.SapphireStaff && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("SapphireStaff"))
+            switch (item.type)
             {
-                return 1.5f;
-            }
-            if (item.type == ItemID.EmeraldStaff && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("EmeraldStaff"))
-            {
-                return 0.75f;
-            }
-            if ((item.type == ItemID.TitaniumSword || item.type == ItemID.TitaniumTrident) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("TitaniumWeapon"))
-            {
-                if (player.Eternity().TitaniumWeaponSpeed > 0)
-                    return 1.25f;
-            }
-            if ((item.type == ItemID.AdamantiteSword || item.type == ItemID.AdamantiteGlaive) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("AdamantiteWeapon"))
-            {
-                if (player.Eternity().AdamantiteWeaponSpeed > 0)
-                    return 1f + player.Eternity().AdamantiteWeaponSpeed * 0.25f / AdamantiteBuildupMax;
+                case ItemID.SapphireStaff:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("SapphireStaff"))
+                    {
+                        return 1.5f;
+                    }
+                    break;
+                case ItemID.EmeraldStaff:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("EmeraldStaff"))
+                    {
+                        return 0.75f;
+                    }
+                    break;
+                case ItemID.TitaniumSword:
+                case ItemID.TitaniumTrident:
+                    if (player.Eternity().TitaniumWeaponSpeed > 0)
+                    {
+                        return 1.25f;
+                    }
+                    break;
+                case ItemID.AdamantiteSword:
+                case ItemID.AdamantiteGlaive:
+                    if (player.Eternity().AdamantiteWeaponSpeed > 0)
+                    {
+                        return 1f + player.Eternity().AdamantiteWeaponSpeed * 0.25f / AdamantiteBuildupMax;
+                    }
+                    break;
             }
             return base.UseSpeedMultiplier(item, player);
         }

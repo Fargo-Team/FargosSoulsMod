@@ -534,10 +534,13 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["Scale"];
                     return EModeChange.Buff;
 
-                case ItemID.TitaniumSword:
                 case ItemID.AdamantiteSword:
                     balanceNumber = 1.20f;
-                    balanceTextKeys = ["Speed"];
+                    balanceTextKeys = ["Speed", "AdamantiteMelee"];
+                    return EModeChange.Buff;
+                case ItemID.TitaniumSword:
+                    balanceNumber = 1.20f;
+                    balanceTextKeys = ["Speed", "TitaniumMelee"];
                     return EModeChange.Buff;
 
                 case ItemID.Spear:
@@ -549,9 +552,12 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Buff;
 
                 case ItemID.AdamantiteGlaive:
+                    balanceNumber = 1f;
+                    balanceTextKeys = ["SpearRework", "AdamantiteMelee"];
+                    return EModeChange.Buff;
                 case ItemID.TitaniumTrident:
-                    balanceNumber = 1.25f;
-                    balanceTextKeys = ["SpearRework"];
+                    balanceNumber = 1f;
+                    balanceTextKeys = ["SpearRework", "TitaniumMelee"];
                     return EModeChange.Buff;
 
                 /*case ItemID.Excalibur:

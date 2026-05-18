@@ -17,7 +17,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
@@ -282,7 +281,7 @@ namespace FargowiltasSouls.Core.Globals
             int y = spawnInfo.SpawnTileY;
             bool cavern = spawnInfo.Player.ZoneRockLayerHeight;
             bool underground = spawnInfo.Player.ZoneDirtLayerHeight;
-            bool surface =  !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
+            bool surface = !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
             bool wideUnderground = cavern || underground;
             bool underworld = spawnInfo.Player.ZoneUnderworldHeight;
             bool sky = spawnInfo.Sky;
@@ -562,7 +561,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public static List<int> CrimsonEnemies =
         [
-            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime, 
+            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime,
             NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.FloatyGross
         ];
 

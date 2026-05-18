@@ -1363,7 +1363,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         if (!(sourceNPC is NPC && (sourceNPC.type == ModContent.NPCType<DeviBoss>() || sourceNPC.type == ModContent.NPCType<SpiritChampion>())))
                         {
-                            FargoSoulsUtil.NewNPCEasy(Entity.InheritSource(projectile), projectile.Center, NPCID.SandShark,
+                            FargoSoulsUtil.NewNPCEasy(Entity.InheritSource(projectile)!, projectile.Center, NPCID.SandShark,
                                 velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
                         }
                     }
@@ -1600,8 +1600,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.FlowerPow:
                     if (PerformSafetyChecks(projectile, ItemID.FlowerPow, out Player pl, "FlowerPow") && pl.whoAmI == Main.myPlayer && projectile.localAI[0] > 0f && projectile.localAI[0] < 20f)
                     {
-                        projectile.localAI[0] += 2f; // tripled petal firerate
-                        projectile.netUpdate = true;
+                        projectile.localAI[0] += 2f; // tripled petal firerate, pretty sure this is a little jank rn but oh well
                     }
                     break;
 
@@ -1696,7 +1695,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         if (!WorldUtils.Find(projectile.Center.ToTileCoordinates(), Searches.Chain(new Searches.Down(12), new Conditions.IsSolid()), out _)) //vanilla conditions for "airborne enemy"
                         {
-                            modifiers.FinalDamage *= 9.2f / 12f; //results in 1.15x after vanilla 1.5x
+                            modifiers.TargetDamageMultiplier *= 9.2f / 12f; //results in 1.15x after vanilla 1.5x
                         }
                     }
                     break;
@@ -1864,7 +1863,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
                 case ProjectileID.AdamantiteGlaive:
-                    if (PerformSafetyChecks(projectile, ItemID.AdamantiteGlaive, out Player pl3, "AdamantiteWeapons"))
+                    if (PerformSafetyChecks(projectile, ItemID.AdamantiteGlaive, out Player pl3, "AdamantiteMelee"))
                     {
                         var ePlayer = pl3.Eternity();
                         if (ePlayer.WeaponHitCounter < 1)

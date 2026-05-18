@@ -441,9 +441,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                         sendCombatText.Write(location.Y);
                         sendCombatText.Write(location.Width);
                         sendCombatText.Write(location.Height);
-                        sendCombatText.Write(color.R);
-                        sendCombatText.Write(color.G);
-                        sendCombatText.Write(color.B);
+                        sendCombatText.WriteRGB(color);
                         sendCombatText.Write(color.A);
                         sendCombatText.Write(str);
                         sendCombatText.Write(false);
@@ -519,9 +517,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 sendCombatText.Write(location.Y);
                                 sendCombatText.Write(location.Width);
                                 sendCombatText.Write(location.Height);
-                                sendCombatText.Write(color.R);
-                                sendCombatText.Write(color.G);
-                                sendCombatText.Write(color.B);
+                                sendCombatText.WriteRGB(color);
                                 sendCombatText.Write(color.A);
                                 sendCombatText.Write(str);
                                 sendCombatText.Write(false);
@@ -547,9 +543,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 sendCombatText.Write(location.Y);
                                 sendCombatText.Write(location.Width);
                                 sendCombatText.Write(location.Height);
-                                sendCombatText.Write(color.R);
-                                sendCombatText.Write(color.G);
-                                sendCombatText.Write(color.B);
+                                sendCombatText.WriteRGB(color);
                                 sendCombatText.Write(color.A);
                                 sendCombatText.Write(str);
                                 sendCombatText.Write(false);

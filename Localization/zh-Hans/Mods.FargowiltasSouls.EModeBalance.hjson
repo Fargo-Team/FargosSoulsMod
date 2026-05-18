@@ -73,7 +73,7 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
-// TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
-// AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
+// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
 // ImprovedGroundMinion: Improved minion targetting behaviour
 // ManaRegen: Part of effect is now granted by default

@@ -1219,7 +1219,8 @@ namespace FargowiltasSouls
                     case PacketID.SendCombatText:
                         {
                             Rectangle location = new(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
-                            Color color = new(reader.ReadByte(), reader.ReadByte(), reader.ReadByte(), reader.ReadByte());
+                            Color color = reader.ReadRGB();
+                            color.A = reader.ReadByte();
                             string str = reader.ReadString();
                             bool dramatic = reader.ReadBoolean();
                             bool dot = reader.ReadBoolean();

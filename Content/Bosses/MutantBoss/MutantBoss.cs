@@ -509,7 +509,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     if (WorldSavingSystem.EternityMode && AttackChoice < 0 && AttackChoice > -6)
                     {
-                        Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
+                        //Main.LocalPlayer.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 2);
+                        Main.LocalPlayer.FargoSouls().Graze = false;
                         if (WorldSavingSystem.MasochistModeReal)
                         {
                             Main.LocalPlayer.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 2);
@@ -2727,13 +2728,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                             Vector2 offset = angle.ToRotationVector2() * 550f;
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, projType, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, offset.X, offset.Y);
                         }
-                    }
-                    for (int i = 0; i < 30; i++)
-                    {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.IceTorch, 0f, 0f, 0, default, 3f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].velocity *= 12f;
                     }
                 }
 

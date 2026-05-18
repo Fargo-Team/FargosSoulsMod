@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         {
             Main.tileSolid[Type] = true;
             Main.tileMergeDirt[Type] = true;
+            Main.tileBlendAll[Type] = true;
             Main.tileBlockLight[Type] = true;
             DustType = DustID.WoodFurniture;
             VanillaFallbackOnModDeletion = TileID.LivingWood;

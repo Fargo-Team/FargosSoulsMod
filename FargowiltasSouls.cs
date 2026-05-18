@@ -1256,6 +1256,7 @@ namespace FargowiltasSouls
                             if (Main.netMode == NetmodeID.Server)
                             {
                                 ModPacket hideOthers = GetPacket();
+                                hideOthers.Write((byte)PacketID.SyncShadowChestSingle);
                                 hideOthers.Write(x);
                                 hideOthers.Write(y);
                                 hideOthers.Write(hide);

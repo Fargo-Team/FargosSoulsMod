@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             foreach (KeyValuePair<Point16, bool> pair in ShadowChests)
             {
                 keys.Add(pair.Key);
-                values.Add(pair.Value);
+                values.Add(false);
             }
             tag.Add(TagString + "_Keys", keys);
             tag.Add(TagString + "_Values", values);
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             tag.TryGet(TagString + "_Keys", out List<Point16> keys);
             tag.TryGet(TagString + "_Values", out List<bool> values);
-            tag.TryGet("PostShadowMasterWorld", out PostShadowMasterWorld);
+            PostShadowMasterWorld = tag.Get<bool>("PostShadowMasterWorld");
             ShadowChests = new(0);
             if (keys != null && values != null)
             {
@@ -92,14 +92,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 {
                     for (int i = 0; i < keys.Count; i++)
                     {
-                        ShadowChests.Add(keys[i], values[i]);
+                        ShadowChests.Add(keys[i], false);
                     }
                 }
                 else
                 {
-                    FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag"); // Get localization for this later
+                    FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag");
                 }
             }
+        }
+        public override void ClearWorld()
+        {
+            ShadowChests = new(0);
+            PostShadowMasterWorld = false;
         }
     }
     public class ShadowChestSyncPlayer : ModPlayer
@@ -146,6 +151,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             bool value;
             bool lockedShadowChest = false;
+            // Input parameters are already the top left of the chest tile so don't use TileObjectData.TopLeft()
             Tile t = Framing.GetTileSafely(X, Y);
             if (t.TileType == TileID.Containers && t.TileFrameX / 36 == 4)
             {
@@ -404,8 +410,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 if (source is EntitySource_TileInteraction e && e.TileCoords is Point point)
                 {
                     AttackTimer = -1;
-                    Point16 point16 = TileObjectData.TopLeft(point.X, point.Y);
-                    LootChest = Chest.FindChest(point16.X, point16.Y);
+                    LootChest = Chest.FindChest(point.X, point.Y);
                     if (LootChest != -1 && Main.chest[LootChest] is Chest chest)
                     {
                         Item[] items = chest.item;

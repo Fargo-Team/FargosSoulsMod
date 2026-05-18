@@ -65,7 +65,7 @@ namespace FargowiltasSouls
 
             On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
             On_Main.DrawMenu += DrawMenu;
-            On_Main.HoverOverNPCs += HoverOverNPCs;
+            //On_Main.HoverOverNPCs += HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
 
             On_NPC.AI_123_Deerclops += AI_123_Deerclops;
@@ -124,7 +124,7 @@ namespace FargowiltasSouls
 
             On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
             On_Main.DrawMenu -= DrawMenu;
-            On_Main.HoverOverNPCs -= HoverOverNPCs;
+            //On_Main.HoverOverNPCs -= HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
 
             On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
@@ -969,7 +969,7 @@ namespace FargowiltasSouls
             }
             orig(self, playerIndex);
         }
-        private void HoverOverNPCs(On_Main.orig_HoverOverNPCs orig, Main self, Rectangle mouseRectangle)
+        /*private void HoverOverNPCs(On_Main.orig_HoverOverNPCs orig, Main self, Rectangle mouseRectangle)
         {
             orig(self, mouseRectangle);
             if (WorldSavingSystem.EternityMode && WallofFleshEye.realLife > -1 && WallofFleshEye.realImmune != null)
@@ -978,7 +978,7 @@ namespace FargowiltasSouls
                 WallofFleshEye.realLife = -1;
                 WallofFleshEye.realImmune = null;
             }
-        }
+        }*/
         private static readonly FieldInfo? Mount_active_FieldInfo = typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags);
         public void DontDismountOnGrappleShoot(On_Player.orig_QuickGrapple orig, Player self)
         {

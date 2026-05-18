@@ -47,6 +47,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DidGrowl;
 
+        public bool ResistDamage;
+
         public Vector2 AuraCenter = Vector2.Zero;
 
         internal const float HealthMultiplier = 1.9f;
@@ -70,13 +72,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (++frameCounter >= 5)
             {
                 frameCounter = 0;
-                
+
                 if (++frameY >= 4)
                 {
                     if (MouthAnimationType == (int)FrameType.ToFlesh)
                         SetAnimationFrame(npc, (int)FrameType.FleshIdle);
                     else if (MouthAnimationType == (int)FrameType.ToStone)
-                        SetAnimationFrame(npc, (int)FrameType.StoneIdle);                  
+                        SetAnimationFrame(npc, (int)FrameType.StoneIdle);
                     else if (MouthAnimationType == (int)FrameType.IchorStartup)
                         SetAnimationFrame(npc, (int)FrameType.IchorIdle);
                     else frameY = 0;
@@ -128,7 +130,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.9f);
             npc.defense = 0;
 
-            npc.dontTakeDamage = true;
+            ResistDamage = true;
         }
 
         public override void OnFirstTick(NPC npc)
@@ -187,7 +189,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
                             SetAnimationFrame(npc, (int)FrameType.ToFlesh);
                         }
-                        npc.dontTakeDamage = false;
+                        ResistDamage = false;
                     }
 
                     for (int i = 0; i < 2; i++)
@@ -274,9 +276,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
-                    if (npc.dontTakeDamage == false)
+                    if (!ResistDamage)
                     {
-                        npc.dontTakeDamage = true;
+                        ResistDamage = true;
                         SetAnimationFrame(npc, (int)FrameType.ToStone);
                     }
                 }
@@ -467,7 +469,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
         {
-            modifiers.FinalDamage /= 3;
+            if (ResistDamage)
+            {
+                modifiers.FinalDamage /= 2;
+            }
             base.ModifyIncomingHit(npc, ref modifiers);
         }
 
@@ -489,7 +494,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
 
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFlesh].Value;
-            Rectangle rect = resprite? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
+            Rectangle rect = resprite ? new Rectangle(MouthAnimationType * 142, frameY * 106, 142, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
@@ -497,7 +502,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.dontTakeDamage && !npc.IsABestiaryIconDummy)
+            if (ResistDamage && !npc.IsABestiaryIconDummy)
             {
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
@@ -531,6 +536,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
         }
+
+        public override void UpdateLifeRegen(NPC npc, ref int damage)
+        {
+            if (ResistDamage && npc.lifeRegen < 0)
+            {
+                npc.lifeRegen = (int)(0.5f * npc.lifeRegen);
+                if (damage > Math.Abs(npc.lifeRegen) / 5f)
+                {
+                    damage = (int)(Math.Abs(npc.lifeRegen) / 5f);
+                }
+            }
+        }
     }
 
     public class WallofFleshEye : EModeNPCBehaviour
@@ -545,9 +562,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool TelegraphingLasers;
         public int TelegraphTimer;
 
-        public static int realLife = -1;
+        //public static int realLife = -1;
 
-        public static bool? realImmune = null;
+        //public static bool? realImmune = null;
 
         public int frameCounter;
         public int frameY;
@@ -831,14 +848,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFleshEye].Value;
-            Rectangle rect = resprite? new Rectangle(0, 106 * frameY, 130, 106) : npc.frame;
+            Rectangle rect = resprite ? new Rectangle(0, 106 * frameY, 130, 106) : npc.frame;
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);
             return false;
         }
 
-        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
+        /*public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {
             if (npc.realLife > -1 && realLife == -1 && realImmune == null)
             {
@@ -850,7 +867,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     realLife = npc.realLife;
                 }
             }
-        }
+        }*/
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

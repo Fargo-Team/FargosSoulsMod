@@ -794,10 +794,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }*/
         public void FireballVomit(NPC npc, Player target, int attackDuration)
         {
-            CurrentAttackDuration = Math.Clamp(CurrentAttackDuration, 0, attackDuration);
+            CurrentAttackDuration = Math.Clamp(--CurrentAttackDuration, 0, attackDuration);
             CurrentAttack = AttackType;
             npc.velocity.X = 0f;
-            if (CurrentAttackDuration-- >= attackDuration - 60)
+            if (CurrentAttackDuration >= attackDuration - 60)
             {
                 return;
             }
@@ -807,48 +807,32 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 {
                     #region Mortar Tech
                     Vector2 startPos = new(npc.Center.X + 4f * npc.direction, npc.Center.Y + -4f + npc.gfxOffY);
-                    /*double yVelocity = ShadowMimicBallofFire.TerminalVelocity;
-                    double gravity = ShadowMimicBallofFire.Gravity;
-                    double xDiff = target.Center.X - startPos.X;
-                    // Lower height
-                    double yDiff = startPos.Y - target.Center.Y;
-                    // How long it should take for the projectile to reach target
-                    const double time = 90f;
-                    // Projectile velocity, Y is tweaked by the end.
-                    double fullHeight;
-                    double upperHeight;
+                    float yVelocity;
                     if (startPos.Y > target.Center.Y)
                     {
-                        fullHeight = yVelocity * yVelocity / gravity;
-                        upperHeight = fullHeight - yDiff;
+                        float idealY = (target.Center.Y - startPos.Y) / 32;
+                        yVelocity = -Math.Clamp(Math.Abs(idealY), ShadowMimicBallofFire.TerminalVelocity / 2, ShadowMimicBallofFire.TerminalVelocity * 2 / 3);
                     }
                     else
                     {
-                        fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
-                        upperHeight = yVelocity * yVelocity / gravity;
+                        yVelocity = -ShadowMimicBallofFire.TerminalVelocity / 4;
                     }
-                    do
+                    float gravity = ShadowMimicBallofFire.Gravity;
+                    float xDiff = target.Center.X - startPos.X;
+                    float yDiff = target.Center.Y - startPos.Y;
+                    float sqrt = yVelocity * yVelocity + 2 * gravity * yDiff;
+                    if (sqrt < 0)
                     {
-                        yVelocity--;
-                        if (startPos.Y > target.Center.Y)
-                        {
-                            fullHeight = yVelocity * yVelocity / gravity;
-                            upperHeight = fullHeight - yDiff;
-                        }
-                        else
-                        {
-                            fullHeight = (yVelocity * yVelocity / gravity) + yDiff;
-                            upperHeight = yVelocity * yVelocity / gravity;
-                        }
+                        sqrt = 1;
                     }
-                    while ((yVelocity / gravity) + (fullHeight / (yVelocity + (time - (yVelocity) * gravity))) is > time - 1f or < time + 1f && yVelocity > 0f);
-                    Vector2 speed = new((float)(xDiff / time) + Main.rand.NextFloat(1f) - 0.5f, (float)-yVelocity);*/
-                    #endregion Mortar Tech
-                    Vector2 directionTo = startPos.SafeDirectionTo(target.Center);
-                    float speed = 13f;
+                    float time = (-yVelocity + MathF.Sqrt(sqrt)) / -gravity;
+                    float x = xDiff / time;
                     int rand = 4;
-                    float factor = 0.04f;
-                    Vector2 velocity = (directionTo * speed).RotatedBy(-0.2 * npc.direction).RotatedBy(factor * (Main.rand.Next(rand * 2 + 1) - rand / 2));
+                    float factor = 0.1f;
+                    float randX = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
+                    float randY = (factor * (Main.rand.Next(rand * 2 + 1) - rand));
+                    Vector2 velocity = new(-x + randX, yVelocity + randY);
+                    #endregion Mortar Tech
                     int type = ModContent.ProjectileType<ShadowMimicBallofFire>();
                     int damage = FargoSoulsUtil.ScaledProjectileDamage(npc.damage);
                     int p = Projectile.NewProjectile(npc.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
@@ -969,7 +953,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
     public class ShadowMimicBallofFire : ModProjectile
     {
         public static float Gravity => 0.2f;
-        public static float TerminalVelocity => 32f;
+        public static float TerminalVelocity => 24f;
         public static float BaseTimeForTerminalVelocity => TerminalVelocity / Gravity;
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BallofFire);
         public override void SetStaticDefaults()
@@ -991,7 +975,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            //FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.Pink);
+            //FargoSoulsUtil.GenericProjectileDraw(Projectile, Projectile.GetAlpha(lightColor));
             //return false;
             return base.PreDraw(ref lightColor);
         }
@@ -1002,7 +986,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             {
                 Projectile.velocity.Y = TerminalVelocity;
             }
-            Projectile.rotation += 0.3f * Projectile.velocity.LengthSquared();
+            Projectile.rotation += 0.3f * Projectile.velocity.LengthSquared() * Projectile.direction;
         }
         public override Color? GetAlpha(Color lightColor)
         {

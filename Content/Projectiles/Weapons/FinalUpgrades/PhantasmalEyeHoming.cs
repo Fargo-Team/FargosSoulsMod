@@ -1,8 +1,9 @@
+using System;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -84,6 +85,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.localAI[1] += 0.25f;
 
             Projectile.Animate(6);
+
+            var metaball = ModContent.GetInstance<MutantEyeMetaball>();
+            Vector2 pos = Projectile.Center;
+            pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
+            metaball.CreateParticle(pos, Projectile.velocity / 2, 2, Projectile.width);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

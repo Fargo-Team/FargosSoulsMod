@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 }
             }
             PostShadowMasterWorld = tag.Get<bool>("PostShadowMasterWorld");
-            // Clear beta worlds' save data regarding the unused Values, then remove this sometime later
+            // Clear beta worlds' unused save data regarding the Values, then remove this sometime later
             if (tag.ContainsKey(TagString + "_Values"))
             {
                 tag.Remove(TagString + "_Values");

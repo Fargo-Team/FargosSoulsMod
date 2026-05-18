@@ -70,35 +70,28 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         public override void SaveWorldData(TagCompound tag)
         {
             List<Point16> keys = new(0);
-            List<bool> values = new(0);
             foreach (KeyValuePair<Point16, bool> pair in ShadowChests)
             {
                 keys.Add(pair.Key);
-                values.Add(false);
             }
             tag.Add(TagString + "_Keys", keys);
-            tag.Add(TagString + "_Values", values);
             tag.Add("PostShadowMasterWorld", PostShadowMasterWorld);
         }
         public override void LoadWorldData(TagCompound tag)
         {
-            tag.TryGet(TagString + "_Keys", out List<Point16> keys);
-            tag.TryGet(TagString + "_Values", out List<bool> values);
-            PostShadowMasterWorld = tag.Get<bool>("PostShadowMasterWorld");
             ShadowChests = new(0);
-            if (keys != null && values != null)
+            if (tag.TryGet(TagString + "_Keys", out List<Point16> keys))
             {
-                if (keys.Count == values.Count)
+                for (int i = 0; i < keys.Count; i++)
                 {
-                    for (int i = 0; i < keys.Count; i++)
-                    {
-                        ShadowChests.Add(keys[i], false);
-                    }
+                    ShadowChests.Add(keys[i], false);
                 }
-                else
-                {
-                    FargowiltasSouls.Instance.Logger.Error("Shadow chest dict key and value counts don't match, failed to load shadow chest tag");
-                }
+            }
+            PostShadowMasterWorld = tag.Get<bool>("PostShadowMasterWorld");
+            // Clear beta worlds' save data regarding the unused Values, then remove this sometime later
+            if (tag.ContainsKey(TagString + "_Values"))
+            {
+                tag.Remove(TagString + "_Values");
             }
         }
         public override void ClearWorld()

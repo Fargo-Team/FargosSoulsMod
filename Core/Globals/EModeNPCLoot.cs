@@ -185,6 +185,10 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.DungeonGuardian:
                     {
                         emodeRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SinisterIcon>()));
+                        Condition downedSkele = Condition.DownedSkeletron;
+                        LeadingConditionRule dgRule = new(new SimpleItemDropRuleCondition(Language.GetText("Mods.FargowiltasSouls.Conditions.NotDownedSkeletron"), downedSkele.Predicate, ShowItemDropInUI.Always));
+                        emodeRule.OnSuccess(dgRule);
+                        dgRule.OnFailedConditions(ItemDropRule.Common(ModContent.ItemType<CultistSummon>()));
                     }
                     break;
                 case NPCID.EaterofWorldsBody or NPCID.EaterofWorldsHead or NPCID.EaterofWorldsTail: //just to be sure
@@ -371,9 +375,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.BrainScrambler:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.BrainScrambler, 100));
-                    break;
-                case NPCID.CultistArcherWhite:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<CultistSummon>(), 100));
                     break;
                 case var _ when MushroomEnemies.Contains(npc.type):
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));

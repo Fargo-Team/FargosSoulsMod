@@ -366,8 +366,6 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.AngryNimbus] = .1f;
                         }
 
-                        if (day && NPC.downedGolemBoss && (noBiome || dungeon) && normalSpawn)
-                            pool[NPCID.CultistArcherWhite] = .01f;
                         float scoutRate = 0.07f;
                         int xFromSpawn = Math.Abs(x - Main.spawnTileX);
                         bool goblinCondition = (xFromSpawn > Main.maxTilesX / 3 || Main.remixWorld) && noBiome && normalSpawn;

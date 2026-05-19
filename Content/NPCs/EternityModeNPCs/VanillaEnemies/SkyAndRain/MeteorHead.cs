@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader.IO;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain
 {
     public class MeteorHead : EModeNPCBehaviour
     {

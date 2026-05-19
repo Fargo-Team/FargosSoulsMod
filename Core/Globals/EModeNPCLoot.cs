@@ -308,6 +308,9 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.UndeadMiner:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(4, ItemID.MiningPants, ItemID.MiningShirt));
                     break;
+                case NPCID.MeteorHead:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Meteorite, 2, 1, 2));
+                    break;
                 case var _ when Mimics.Contains(npc.type):
                     switch (npc.type)
                     {

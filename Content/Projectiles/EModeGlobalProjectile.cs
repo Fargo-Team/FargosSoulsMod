@@ -2079,7 +2079,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.JavelinHostile:
-                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
                     target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 30);
                     break;
 
@@ -2089,13 +2088,6 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.HarpyFeather:
                     //target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 300);
-                    break;
-
-                case ProjectileID.SandBallFalling:
-                    if (projectile.velocity.X != 0) //so only antlion sand and not falling sand 
-                    {
-                        target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-                    }
                     break;
 
                 case ProjectileID.Skull:
@@ -2168,10 +2160,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 
-                case ProjectileID.PaladinsHammerHostile:
-                    target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-                    break;
-
                 case ProjectileID.PoisonSeedPlantera:
                     target.AddBuff(BuffID.Poisoned, 300);
                     goto case ProjectileID.SeedPlantera;
@@ -2230,16 +2218,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.AddBuff(BuffID.Electrified, 300);
                     break;
 
-                case ProjectileID.LostSoulHostile:
-                    target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
-                    target.FargoSouls().HexedInflictor = sourceNPC.whoAmI;
-                    break;
-
-                case ProjectileID.ShadowBeamHostile:
-                    target.AddBuff(ModContent.BuffType<RottingBuff>(), 1800);
-                    target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                    break;
-
                 case ProjectileID.PhantasmalDeathray:
                     target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
                     break;
@@ -2252,11 +2230,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
                     }
-                    break;
-
-                case ProjectileID.RocketSkeleton:
-                    target.AddBuff(BuffID.Dazed, 60);
-                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
                     break;
 
                 case ProjectileID.FlamesTrap:
@@ -2366,16 +2339,12 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
                     break;
 
-                case ProjectileID.MeteorShot:
-                    if (sourceNPC is NPC && sourceNPC.type == NPCID.TacticalSkeleton)
-                    {
-                        target.AddBuff(BuffID.OnFire, 360);
-                    }
-                    goto case ProjectileID.BulletDeadeye;
                 case ProjectileID.JestersArrow:
                     if (sourceNPC is NPC && sourceNPC.type == NPCID.BigMimicHallow)
                         target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
                     goto case ProjectileID.BulletDeadeye;
+
+                case ProjectileID.MeteorShot:
                 case ProjectileID.BulletDeadeye:
                     if (sourceNPC is NPC && (sourceNPC.type == NPCID.PirateShipCannon || sourceNPC.type == NPCID.PirateDeadeye || sourceNPC.type == NPCID.PirateCrossbower))
                         target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
@@ -2391,11 +2360,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
                     break;
 
-                case ProjectileID.SandnadoHostile:
-                    if (!target.HasBuff(BuffID.Dazed))
-                        target.AddBuff(BuffID.Dazed, 120);
-                    break;
-
                 case ProjectileID.DD2OgreSmash:
                     if (sourceNPC is NPC && (sourceNPC.type == NPCID.DD2OgreT2 || sourceNPC.type == NPCID.DD2OgreT3))
                         target.AddBuff(BuffID.BrokenArmor, 300);
@@ -2408,14 +2372,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.DD2DarkMageBolt:
                     target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
                     target.FargoSouls().HexedInflictor = sourceNPC.whoAmI;
-                    break;
-
-                case ProjectileID.IceSpike:
-                    //target.AddBuff(BuffID.Slimed, 120);
-                    break;
-
-                case ProjectileID.JungleSpike:
-                    //target.AddBuff(BuffID.Slimed, 120);
                     break;
 
                 default:

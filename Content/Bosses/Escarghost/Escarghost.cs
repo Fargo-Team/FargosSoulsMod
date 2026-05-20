@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Sandstorm,
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Blizzard,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
         }

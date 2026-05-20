@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             Item.useStyle = ItemUseStyleID.Swing;
             Item.consumable = true;
             Item.createTile = ModContent.TileType<LifeRevitalizerTile>();
-
+            
             Item.expert = true;
         }
     }
@@ -60,6 +60,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             // name.SetDefault("Life Revitalizer");
             AddMapEntry(Color.Pink, name);
 
+            DustType = DustID.Enchanted_Gold;
             AnimationFrameHeight = 54;
         }
 

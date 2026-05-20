@@ -22,8 +22,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            if (WorldSavingSystem.MasochistModeReal)
-                target.FargoSouls().AddBuffNoStack(BuffID.Stoned, 60);
+            //if (WorldSavingSystem.MasochistModeReal)
+                //target.FargoSouls().AddBuffNoStack(BuffID.Stoned, 60);
         }
 
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)

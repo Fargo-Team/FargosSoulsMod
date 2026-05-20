@@ -12,10 +12,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override void SetDefaults(NPC npc)
         {
             npc.lifeMax *= 3;
-            //npc.knockBackResist = 0f;
-
-            //if (!npc.IsABestiaryIconDummy)
-                //npc.scale *= 2;
         }
 
         public NPC SpikeBall;
@@ -36,28 +32,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, spikeBall);
                 }
             }
-        }
-
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            //target.AddBuff(BuffID.Blackout, 300);
-        }
-
-        public override void OnKill(NPC npc)
-        {
-            /*if (npc.HasValidTarget && Main.player[npc.target].ZoneDungeon && NPC.downedPlantBoss && FargoSoulsUtil.HostCheck)
-            {
-                int n = FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.Paladin, velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-10, 0)));
-                if (n != Main.maxNPCs)
-                {
-                    Main.npc[n].GetGlobalNPC<Paladin>().IsSmallPaladin = true;
-                }
-            }*/
         }
     }
 }

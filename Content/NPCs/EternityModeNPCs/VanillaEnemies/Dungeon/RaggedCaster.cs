@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Terraria;

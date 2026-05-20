@@ -40,7 +40,6 @@ namespace FargowiltasSouls.Core.Globals
         public int LacCloudTimer;
 
         public bool PaladinsShield;
-        public bool isWaterEnemy;
         public bool BeingSuckedByDread;
 
         //public List<int> auraDebuffs = new List<int>();

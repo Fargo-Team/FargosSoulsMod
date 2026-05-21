@@ -1,7 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -286,4 +288,3 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             }
         }
     }
-}

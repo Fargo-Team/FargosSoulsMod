@@ -157,15 +157,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 for (int i = 0; i < mult; i++)
                 {
                     int side = i % 2 == 1 ? 1 : -1;
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
-                        dir *= Main.rand.NextFloat(0.8f, 1.2f);
-                        Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
-                            damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
-
-                    }
+                    Vector2 dir = baseDir.RotatedBy(MathHelper.PiOver2 * 1.8f * side).RotatedByRandom(MathHelper.PiOver2 * 0.2f);
+                    dir *= Main.rand.NextFloat(0.8f, 1.2f);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<ShadowForceTendrilEffect>(), player.Center, dir * 48, ModContent.ProjectileType<ShadowTendril>(),
+                        damage, 0, player.whoAmI, ai0: target.whoAmI, ai1: side);
+                }
                 }
             }
         }

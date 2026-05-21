@@ -20,7 +20,6 @@
 // MiningHelmet: Increases Undead Miner spawn rates
 // MoonsDrops: Bosses and minibosses drop no items until wave {0}
 // MoonsWaves: Dying decreases wave progress
-//WhipSpeed: Does not benefit from melee speed bonuses
 // WhipStack: Tag damage has reduced effect when stacked
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 // DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -29,7 +28,6 @@
 // MinionStack: Damage of minions diminishes when summoning over 3 copies (effect caps at 12)
 // SummonMulticlass: Summon damage decreases when you attack using other classes (except in OOA)
 // ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
-// IceBarrier: Eternity Mode: 10% reduced damage
 // SwordRework: Reworked broadsword swing animation
 // SpearRework: Reworked spear swing animation
 // PalladiumPikeRework: Greatly increases life regeneration and heal 1 HP (1/2 second cooldown)

@@ -272,7 +272,7 @@ namespace FargowiltasSouls.Content.Items
                 { ItemID.SuspiciousLookingEye, () => NPC.downedBoss1 },
                 //{ ModContent.ItemType<CursedArtifact>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
                 { ItemID.WormFood, () => WorldSavingSystem.DownedEater },
-                { ItemID.BloodySpine, () =>WorldSavingSystem.DownedBrain },
+                { ItemID.BloodySpine, () => WorldSavingSystem.DownedBrain },
                 { ItemID.Abeemination, () => NPC.downedQueenBee },
                 { ItemID.DeerThing, () => NPC.downedDeerclops },
                 { ModContent.ItemType<SuspiciousSkull>(), () => NPC.downedBoss3 },

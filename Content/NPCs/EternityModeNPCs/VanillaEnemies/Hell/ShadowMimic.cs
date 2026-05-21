@@ -877,7 +877,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 for (int k = chest.y; k <= chest.y + 1; k++)
                                 {
                                     Tile t2 = Framing.GetTileSafely(h, k);
-                                    t2.ClearEverything();
+                                    t2.ClearTile();
                                 }
                             }
                             LockedShadowChestTile.RemoveChest(chest.x, chest.y);

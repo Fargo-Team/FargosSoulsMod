@@ -1132,7 +1132,7 @@ namespace FargowiltasSouls
                                         for (int k = j; k <= j + 1; k++)
                                         {
                                             Tile t = Framing.GetTileSafely(h, k);
-                                            t.ClearEverything();
+                                            t.ClearTile();
                                         }
                                     }
                                 }
@@ -1148,7 +1148,7 @@ namespace FargowiltasSouls
                                         for (int k = j; k <= j + 1; k++)
                                         {
                                             Tile t = Framing.GetTileSafely(h, k);
-                                            t.ClearEverything();
+                                            t.ClearTile();
                                         }
                                     }
                                 }

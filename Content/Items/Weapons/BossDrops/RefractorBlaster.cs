@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         {
             if (player.ownedProjectileCounts[Item.shoot] <= 0)
             {
-                if (FargoSoulsUtil.HostCheck)
+                if (player.whoAmI == Main.myPlayer)
                 {
                     Projectile.NewProjectile(Item.GetSource_FromThis(), player.Center, Vector2.Zero, Item.shoot, Item.damage, Item.knockBack, player.whoAmI);
                 }
@@ -125,25 +125,23 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
                 if (i == 0)
                     continue;
 
-                Vector2 velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * 13;
-                Vector2 newVelocity = velocity.RotatedBy(MathHelper.ToRadians((rotation + Main.rand.NextFloat(12f)) * i));
-                newVelocity *= 1f - Main.rand.NextFloat(0.3f);
-                if (FargoSoulsUtil.HostCheck)
+                if (Projectile.owner == Main.myPlayer)
                 {
                     if (player.channel && Projectile.ai[1] % 4 == 0)
                     {
                         if (!player.CheckMana(player.HeldItem, pay: true))
                             continue;
-                        player.FargoSouls().SyncLocalMousePosition();
+                        Vector2 velocity = Projectile.SafeDirectionTo(Main.MouseWorld) * 13;
+                        Vector2 newVelocity = velocity.RotatedBy(MathHelper.ToRadians((rotation + Main.rand.NextFloat(12f)) * i));
+                        newVelocity *= 1f - Main.rand.NextFloat(0.3f);
                         Vector2 position = Projectile.Center + Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 8;
                         Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), position, newVelocity, ModContent.ProjectileType<PrimeLaser>(), Projectile.damage, Projectile.knockBack, player.whoAmI, 0, 1);
                     }
-                    if (player.channel && Projectile.ai[1] % 6 == 0)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, Projectile.Center);
-                    }
                 }
-
+                if (player.channel && Projectile.ai[1] % 6 == 0)
+                {
+                    SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, Projectile.Center);
+                }
             }
             return false;
         }

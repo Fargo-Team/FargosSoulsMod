@@ -41,7 +41,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 timer++;
                 if (timer >= 30 && !player.channel && !player.CCed && !player.noItems)
                 {
-                    player.FargoSouls().SyncLocalMousePosition();
+                    if (Projectile.owner == Main.myPlayer)
+                    {
+                        FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                    }
                     float angle = Projectile.Center.AngleTo(player.FargoSouls().LocalMousePosition);
                     Projectile.velocity = new Vector2(22f, 0f).RotatedBy(angle);
                     Projectile.velocity += player.velocity / 1.25f;

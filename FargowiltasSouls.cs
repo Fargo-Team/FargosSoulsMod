@@ -1079,20 +1079,21 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
-                            int mouser = reader.ReadByte();
                             Vector2 mousePos = reader.ReadVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                Player player = Main.player[mouser];
+                                Player player = Main.player[whoAmI];
                                 player.FargoSouls().LocalMousePosition = mousePos;
+
                                 ModPacket packet = Instance.GetPacket();
-                                packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                                packet.Write((byte)mouser);
-                                packet.WriteVector2(player.FargoSouls().LocalMousePosition);
-                                packet.Send(-1, mouser);
+                                packet.Write((byte)PacketID.SyncLocalMousePosition);
+                                packet.WriteVector2(mousePos);
+                                packet.Write((byte)whoAmI);
+                                packet.Send(-1, whoAmI);
                             }
                             else
                             {
+                                int mouser = reader.ReadByte();
                                 Player player = Main.player[mouser];
                                 player.FargoSouls().LocalMousePosition = mousePos;
                             }

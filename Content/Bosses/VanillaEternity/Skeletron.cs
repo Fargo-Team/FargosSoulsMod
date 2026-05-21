@@ -630,13 +630,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture = TextureAssets.Npc[npc.type].Value;
-            if (!SoulConfig.Instance.BossRecolors)
-            {
+            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            if (!recolor) 
                 return true;
-            }
+
+            Texture2D texture = TextureAssets.Npc[npc.type].Value;
+            Texture2D glow = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/NPC_{NPCID.SkeletronHead}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int maxFrame = 7;
-            Rectangle rect = new(0, (texture.Height / maxFrame) * currentFrame, texture.Width, texture.Height / maxFrame);
+            Rectangle rect = new(0, 108 * currentFrame, 80, 108);
 
             if (frameCounter > 4)
             {
@@ -647,6 +648,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             spriteBatch.Draw(texture, npc.Center - screenPos, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, SpriteEffects.None, 1);
+            spriteBatch.Draw(glow, npc.Center - screenPos, new Rectangle?(rect), Color.White, npc.rotation, rect.Size() / 2f, npc.scale, SpriteEffects.None, 1);
             return false;
         }
 

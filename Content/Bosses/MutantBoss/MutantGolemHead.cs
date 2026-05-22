@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-    public class MutantSansHead : ModProjectile
+    public class MutantGolemHead : ModProjectile
     {
         public override string Texture => "FargowiltasSouls/Assets/Textures/EModeResprites/NPC_246B";
 
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
                         Vector2.UnitY * Projectile.ai[2],
-                        ModContent.ProjectileType<MutantSansBeam>(),
+                        ModContent.ProjectileType<MutantGolemBeam>(),
                         Projectile.damage, Projectile.knockBack, Projectile.owner,
                         0f, Projectile.identity);
                 }
@@ -109,8 +109,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / 6; //ypos of lower right corner of sprite to draw
+            Texture2D texture2D13 = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/NPC_246{WorldSavingSystem.DungeonBrickType}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            int num156 = texture2D13.Height / 6; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;

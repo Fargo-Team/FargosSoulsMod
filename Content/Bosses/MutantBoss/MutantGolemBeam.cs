@@ -15,10 +15,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-    public class MutantSansBeam : BaseDeathray
+    public class MutantGolemBeam : BaseDeathray
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "GolemBeam");
-        public MutantSansBeam() : base(420) { }
+        public MutantGolemBeam() : base(420) { }
 
         public override void SetStaticDefaults()
         {
@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            Projectile head = FargoSoulsUtil.ProjectileExists(FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, Projectile.ai[1]), ModContent.ProjectileType<MutantSansHead>());
+            Projectile head = FargoSoulsUtil.ProjectileExists(FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, Projectile.ai[1]), ModContent.ProjectileType<MutantGolemHead>());
             if (head != null)
             {
                 Projectile.Center = head.Center + Projectile.velocity * 16 * 3;

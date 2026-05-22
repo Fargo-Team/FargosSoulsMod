@@ -99,16 +99,16 @@ ReviveAchievement: {
 }
 
 AbominationnAchievement: {
-	// FriendlyName: Abominationn Achievement
-	// Description: Mods.FargowiltasSouls.Achievements.AbominationnAchievement.Description
+	// FriendlyName: Out Of Season
+	// Description: Defeat the Abominationn, the middle and scariest of the three siblings.
 }
 
 DevianttAchievement: {
-	// FriendlyName: Deviantt Achievement
-	// Description: Mods.FargowiltasSouls.Achievements.DevianttAchievement.Description
+	// FriendlyName: Punching Down
+	// Description: Defeat the Deviantt, the youngest and most energetic of the three siblings.
 }
 
 MutantAchievement: {
-	// FriendlyName: Mutant Achievement
-	// Description: Mods.FargowiltasSouls.Achievements.MutantAchievement.Description
+	// FriendlyName: Monstrocity
+	// Description: Defeat the Mutant, the eldest and strongest of the three siblings.
 }

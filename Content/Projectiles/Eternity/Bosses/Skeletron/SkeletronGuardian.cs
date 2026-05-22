@@ -60,6 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             {
                 Projectile.localAI[0] = 1;
                 Projectile.hide = false;
+                Projectile.ai[1] = Main.rand.Next(3);
             }
 
             if (Projectile.ai[0] == 0)
@@ -146,7 +147,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);

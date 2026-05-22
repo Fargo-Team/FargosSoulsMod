@@ -27,6 +27,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -1590,66 +1591,55 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 GameShaders.Misc["QueenSlime"].UseSecondaryColor(color);
                 GameShaders.Misc["QueenSlime"].Apply();
             }
+
+            Vector2 vector5 = new Vector2(rCurrentNPC.position.X + (float)rCurrentNPC.width * 0.5f - 5f * rCurrentNPC.ai[0], rCurrentNPC.position.Y + 20f);
+            for (int j = 0; j < 2; j++)
+            {
+                float num14 = Main.npc[(int)rCurrentNPC.ai[1]].position.X + (float)(Main.npc[(int)rCurrentNPC.ai[1]].width / 2) - vector5.X;
+                float num15 = Main.npc[(int)rCurrentNPC.ai[1]].position.Y + (float)(Main.npc[(int)rCurrentNPC.ai[1]].height / 2) - vector5.Y;
+                float num16;
+                if (j == 0)
+                {
+                    num14 -= 200f * rCurrentNPC.ai[0];
+                    num15 += 130f;
+                    num16 = (float)Math.Sqrt((double)(num14 * num14 + num15 * num15));
+                    num16 = 92f / num16;
+                    vector5.X += num14 * num16;
+                    vector5.Y += num15 * num16;
+                }
+                else
+                {
+                    num14 -= 50f * rCurrentNPC.ai[0];
+                    num15 += 80f;
+                    num16 = (float)Math.Sqrt((double)(num14 * num14 + num15 * num15));
+                    num16 = 60f / num16;
+                    vector5.X += num14 * num16;
+                    vector5.Y += num15 * num16;
+                }
+                float rotation5 = (float)Math.Atan2((double)num15, (double)num14) - 1.57f;
+                Color color5 = Lighting.GetColor((int)vector5.X / 16, (int)(vector5.Y / 16f));
+                Texture2D bonetexture = TextureAssets.BoneArm.Value;
+                if (j == 1 && resprite)
+                    bonetexture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/Arm_Bone_Humerus", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                mySpriteBatch.Draw(bonetexture, new Vector2(vector5.X - screenPos.X, vector5.Y - screenPos.Y), new Rectangle?(new Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height())), color5, rotation5, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
+                if (j == 0)
+                {
+                    vector5.X += num14 * num16 / 2f;
+                    vector5.Y += num15 * num16 / 2f;
+                }
+                else if (rCurrentNPC.active)
+                {
+                    vector5.X += num14 * num16 - 16f;
+                    vector5.Y += num15 * num16 - 6f;
+                    int num17 = Dust.NewDust(new Vector2(vector5.X, vector5.Y), 30, 10, DustID.Blood, num14 * 0.02f, num15 * 0.02f, 0, default(Color), 2f);
+                    Main.dust[num17].noGravity = true;
+                }
+            }
+
+            Texture2D texture = TextureAssets.Npc[npc.type].Value;
             if (resprite)
             {
-                Vector2 vector5 = new Vector2(rCurrentNPC.position.X + (float)rCurrentNPC.width * 0.5f - 5f * rCurrentNPC.ai[0], rCurrentNPC.position.Y + 20f);
-                for (int j = 0; j < 2; j++)
-                {
-                    float num14 = Main.npc[(int)rCurrentNPC.ai[1]].position.X + (float)(Main.npc[(int)rCurrentNPC.ai[1]].width / 2) - vector5.X;
-                    float num15 = Main.npc[(int)rCurrentNPC.ai[1]].position.Y + (float)(Main.npc[(int)rCurrentNPC.ai[1]].height / 2) - vector5.Y;
-                    float num16;
-                    if (j == 0)
-                    {
-                        num14 -= 200f * rCurrentNPC.ai[0];
-                        num15 += 130f;
-                        num16 = (float)Math.Sqrt((double)(num14 * num14 + num15 * num15));
-                        num16 = 92f / num16;
-                        vector5.X += num14 * num16;
-                        vector5.Y += num15 * num16;
-                    }
-                    else
-                    {
-                        num14 -= 50f * rCurrentNPC.ai[0];
-                        num15 += 80f;
-                        num16 = (float)Math.Sqrt((double)(num14 * num14 + num15 * num15));
-                        num16 = 60f / num16;
-                        vector5.X += num14 * num16;
-                        vector5.Y += num15 * num16;
-                    }
-                    float rotation5 = (float)Math.Atan2((double)num15, (double)num14) - 1.57f;
-                    Color color5 = Lighting.GetColor((int)vector5.X / 16, (int)(vector5.Y / 16f));
-                    Texture2D bonetexture = TextureAssets.BoneArm.Value;
-                    if (j == 1)
-                        bonetexture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/Arm_Bone_Humerus", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                    mySpriteBatch.Draw(bonetexture, new Vector2(vector5.X - screenPos.X, vector5.Y - screenPos.Y), new Rectangle?(new Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height())), color5, rotation5, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
-                    if (j == 0)
-                    {
-                        vector5.X += num14 * num16 / 2f;
-                        vector5.Y += num15 * num16 / 2f;
-                    }
-                    else if (rCurrentNPC.active)
-                    {
-                        vector5.X += num14 * num16 - 16f;
-                        vector5.Y += num15 * num16 - 6f;
-                        int num17 = Dust.NewDust(new Vector2(vector5.X, vector5.Y), 30, 10, DustID.Blood, num14 * 0.02f, num15 * 0.02f, 0, default(Color), 2f);
-                        Main.dust[num17].noGravity = true;
-                    }
-                }
-
-                if (npc.dontTakeDamage)
-                {
-                    Main.spriteBatch.End();
-                    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                    var color = resprite ? Color.Red : Color.LightBlue;
-                    GameShaders.Misc["QueenSlime"].UseColor(color);
-                    GameShaders.Misc["QueenSlime"].UseSecondaryColor(color);
-                    GameShaders.Misc["QueenSlime"].Apply();
-                }
-
-                bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
-
-                Texture2D texture = TextureAssets.Npc[npc.type].Value;
-                Texture2D punchTexture = recolor ? FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch_Recolor").Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch").Value;
+                Texture2D punchTexture = resprite ? FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch_Recolor").Value : FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/Skeletron", "SkeletronPunch").Value;
                 Color drawColor = Lighting.GetColor((int)npc.position.X / 16, (int)(npc.position.Y / 16f));
                 NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronHead);
                 if (head == null || !head.active)
@@ -1677,10 +1667,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 SpriteEffects effects = npc.rotation >= 2 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 if (npc.ai[0] == -1)
                     effects = npc.rotation >= 2 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-                Main.NewText(npc.rotation);
-                Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
 
+                Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
             }
+            else
+            {
+                Color drawColor = Lighting.GetColor((int)npc.position.X / 16, (int)(npc.position.Y / 16f));
+                Rectangle rect = npc.frame;
+                SpriteEffects effects = npc.ai[0] == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                Main.spriteBatch.Draw(texture, npc.Center - screenPos + Vector2.UnitY * npc.gfxOffY, new Rectangle?(rect), drawColor, npc.rotation, rect.Size() / 2f, npc.scale, effects, 1);
+            }
+
             if (shouldGhost)
             {
                 Main.spriteBatch.ResetToDefault();

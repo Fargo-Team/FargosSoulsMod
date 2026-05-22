@@ -109,6 +109,6 @@ DevianttAchievement: {
 }
 
 MutantAchievement: {
-	// FriendlyName: Monstrocity
+	// FriendlyName: Monstrosity
 	// Description: Defeat the Mutant, the eldest and strongest of the three siblings.
 }

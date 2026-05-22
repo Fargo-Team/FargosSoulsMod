@@ -39,7 +39,7 @@ FirstEternityBossAchievement: {
 }
 
 PenetratorAchievement: {
-	FriendlyName: New Boss In Town
+	FriendlyName: New Boss in Town
 	Description: Obtain the Penetrator, a weapon forged of creation and destruction.
 }
 
@@ -99,7 +99,7 @@ ReviveAchievement: {
 }
 
 AbominationnAchievement: {
-	FriendlyName: Out Of Season
+	FriendlyName: Out of Season
 	Description: Defeat the Abominationn, the middle and scariest of the three siblings.
 }
 

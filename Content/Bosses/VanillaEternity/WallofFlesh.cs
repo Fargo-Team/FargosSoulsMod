@@ -570,6 +570,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int frameCounter;
         public int frameY;
+        public int frameX;
         public override void FindFrame(NPC npc, int frameHeight)
         {
             if (!WorldSavingSystem.EternityMode && !SoulConfig.Instance.BossRecolors)
@@ -635,6 +636,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float maxTime = 540f;
 
+            frameX = 0;
+
             if (TelegraphingLasers) //Telegraph imminent lasers with converging sparks
             {
                 if (!(HasTelegraphedNormalLasers || Main.netMode == NetmodeID.MultiplayerClient))
@@ -699,6 +702,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (++ai_Timer >= maxTime)
             {
+                frameX = 1;
                 ai_Timer = 0f;
                 if (ai_State == 0f)
                     ai_State = 1f;
@@ -730,6 +734,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (ai_Timer <= 90) //still firing laser rn
                 {
+                    frameX = 1;
                     RepeatingAI = true;
                     npc.AI();
                     RepeatingAI = false;
@@ -742,6 +747,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else
                 {
+                    frameX = 0;
                     ai_State = 1;
                 }
             }
@@ -850,7 +856,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFleshEye].Value;
-            Rectangle rect = resprite ? new Rectangle(0, 106 * frameY, 130, 106) : npc.frame;
+            Rectangle rect = resprite ? new Rectangle(130 * frameX, 106 * frameY, 130, 106) : npc.frame;
+            Main.NewText(frameX);
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);

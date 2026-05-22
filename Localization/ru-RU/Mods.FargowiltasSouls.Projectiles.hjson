@@ -702,8 +702,8 @@ RazorBlade.DisplayName: Острое лезвие
 MutantShadowHand.DisplayName: Теневая рука
 TwentyTwo.DisplayName: Двадцать два
 MutantSlimeSpike.DisplayName: Слизневый шип
-MutantSansBeam.DisplayName: Крушитель Голема
-MutantSansHead.DisplayName: Голова Голема
+// MutantGolemBeam.DisplayName: Golem Crusher
+// MutantGolemHead.DisplayName: Golem Head
 MoonBowHeld.DisplayName: Лунный лук Держ
 MoonBowPortal.DisplayName: Лунный лук портал
 FlightBall.DisplayName: Перо полёта

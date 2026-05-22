@@ -97,3 +97,18 @@ ReviveAchievement: {
 	// FriendlyName: Down But Not Out
 	// Description: Win a boss fight after having your life saved by a revive.
 }
+
+AbominationnAchievement: {
+	// FriendlyName: Abominationn Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.AbominationnAchievement.Description
+}
+
+DevianttAchievement: {
+	// FriendlyName: Deviantt Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.DevianttAchievement.Description
+}
+
+MutantAchievement: {
+	// FriendlyName: Mutant Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.MutantAchievement.Description
+}

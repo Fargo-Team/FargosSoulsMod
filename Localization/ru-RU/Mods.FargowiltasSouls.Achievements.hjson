@@ -1,4 +1,4 @@
-﻿AeolusBootsAchievement: {
+AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
 	Description: Заполучите ботинки Эола — апогей всей обуви.
 }
@@ -96,4 +96,19 @@ TrojanSquirrelAchievement: {
 ReviveAchievement: {
 	FriendlyName: Неважно, сколько раз вы падали
 	Description: Одолейте босса после воскрешения от зачарования ископаемого или похожего аксессуара.
+}
+
+AbominationnAchievement: {
+	// FriendlyName: Abominationn Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.AbominationnAchievement.Description
+}
+
+DevianttAchievement: {
+	// FriendlyName: Deviantt Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.DevianttAchievement.Description
+}
+
+MutantAchievement: {
+	// FriendlyName: Mutant Achievement
+	// Description: Mods.FargowiltasSouls.Achievements.MutantAchievement.Description
 }

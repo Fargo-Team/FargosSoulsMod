@@ -97,3 +97,18 @@ ReviveAchievement: {
 	FriendlyName: Down But Not Out
 	Description: Win a boss fight after having your life saved by a revive.
 }
+
+AbominationnAchievement: {
+	FriendlyName: Out Of Season
+	Description: Defeat the Abominationn, the middle and scariest of the three siblings.
+}
+
+DevianttAchievement: {
+	FriendlyName: Punching Down
+	Description: Defeat the Deviantt, the youngest and most energetic of the three siblings.
+}
+
+MutantAchievement: {
+	FriendlyName: Monstrocity
+	Description: Defeat the Mutant, the eldest and strongest of the three siblings.
+}

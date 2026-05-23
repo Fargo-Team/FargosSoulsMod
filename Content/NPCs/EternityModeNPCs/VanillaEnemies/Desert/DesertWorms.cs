@@ -9,12 +9,15 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
-    public class DuneSplicer : EModeNPCBehaviour
+    public class DesertWorms : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
             NPCID.DuneSplicerBody,
             NPCID.DuneSplicerHead,
-            NPCID.DuneSplicerTail
+            NPCID.DuneSplicerTail,
+            NPCID.TombCrawlerHead,
+            NPCID.TombCrawlerBody,
+            NPCID.TombCrawlerTail
         );
 
         public override void AI(NPC npc)
@@ -23,18 +26,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             {
                 Vector2 pos = npc.Center + Vector2.UnitX * npc.width / 2;
                 pos += (Vector2.UnitY * npc.height / 4 * Main.rand.NextFloatDirection()).RotatedBy(npc.rotation - MathHelper.PiOver2);
-                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(1, 1), ModContent.DustType<DuneDiggerDust>(), Scale: 1.5f);
+                float scale = npc.type == NPCID.TombCrawlerHead ? 1f : 1.5f;
+                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(1, 1), ModContent.DustType<DuneDiggerDust>(), Scale: scale);
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;
-                d.velocity -= 3 * Vector2.UnitX.RotatedBy(npc.rotation - MathHelper.PiOver2) * npc.direction;
+                d.velocity -= 2 * scale * Vector2.UnitX.RotatedBy(npc.rotation - MathHelper.PiOver2) * npc.direction;
             }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-            if (npc.realLife == npc.whoAmI)
+            if (npc.realLife == npc.whoAmI) //is the head
             {
                 target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
                 target.longInvince = true;

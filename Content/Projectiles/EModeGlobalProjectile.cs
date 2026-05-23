@@ -1359,15 +1359,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.SandnadoHostile:
-                    if (Main.hardMode && projectile.timeLeft == 1199 && NPC.CountNPCS(NPCID.SandShark) < 10 && FargoSoulsUtil.HostCheck)
-                    {
-                        if (!(sourceNPC is NPC && (sourceNPC.type == ModContent.NPCType<DeviBoss>() || sourceNPC.type == ModContent.NPCType<SpiritChampion>())))
-                        {
-                            FargoSoulsUtil.NewNPCEasy(Entity.InheritSource(projectile)!, projectile.Center, NPCID.SandShark,
-                                velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
-                        }
-                    }
-
                     if (sourceNPC is NPC && sourceNPC.type == ModContent.NPCType<DeviBoss>() && sourceNPC.ai[0] != 5)
                         projectile.ai[0] += 2; //despawn faster
                     break;

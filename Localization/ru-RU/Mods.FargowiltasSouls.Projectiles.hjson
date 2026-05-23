@@ -1,4 +1,4 @@
-AbomDeathScythe.DisplayName: Коса Отвратта
+﻿AbomDeathScythe.DisplayName: Коса Отвратта
 AbomDeathray.DisplayName: Луч смерти Отвратта
 AbomDeathrayMark.DisplayName: Луч смерти
 AbomDeathraySmall.DisplayName: Луч смерти Отвратта
@@ -702,8 +702,8 @@ RazorBlade.DisplayName: Острое лезвие
 MutantShadowHand.DisplayName: Теневая рука
 TwentyTwo.DisplayName: Двадцать два
 MutantSlimeSpike.DisplayName: Слизневый шип
-// MutantGolemBeam.DisplayName: Golem Crusher
-// MutantGolemHead.DisplayName: Golem Head
+MutantGolemBeam.DisplayName: Крушитель Голема
+MutantGolemHead.DisplayName: Голова Голема
 MoonBowHeld.DisplayName: Лунный лук Держ
 MoonBowPortal.DisplayName: Лунный лук портал
 FlightBall.DisplayName: Перо полёта
@@ -995,3 +995,5 @@ LooseSpikeBall.DisplayName: Шипастый шар
 ShadowMimicBallofFire.DisplayName: Шар огня
 // EscarghostSlam.DisplayName: Escarghost Slam
 // DestroyerWhipLaser.DisplayName: Death Laser
+// SandWave.DisplayName: Sand Wave
+// BoneRain.DisplayName: Bone Rain

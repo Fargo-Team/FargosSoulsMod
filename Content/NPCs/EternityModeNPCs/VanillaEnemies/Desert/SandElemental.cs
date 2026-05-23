@@ -1,10 +1,14 @@
-using FargowiltasSouls.Content.Bosses.Champions.Spirit;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -15,22 +19,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SandElemental);
 
-        public int WormTimer;
-        public int AttackTimer;
-        public Vector2 AttackTarget;
-
+        public int CurrentAttack;
+        public int ReversingAnimation;
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write(AttackTimer);
+            binaryWriter.Write(CurrentAttack);
         }
-
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            AttackTimer = binaryReader.ReadInt32();
+            CurrentAttack = binaryReader.ReadInt32();
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
@@ -39,82 +40,152 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             return base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
 
-        public override void AI(NPC npc)
+        public override bool SafePreAI(NPC npc)
         {
-            base.AI(npc);
-
-            //if (++WormTimer % 60 == 0)
-            //{
-            //    if (NPC.AnyNPCs(NPCID.DuneSplicerHead)) //effectively, timer starts counting up when splicers are dead
-            //    {
-            //        WormTimer = 0;
-            //    }
-            //    else if (WormTimer >= 360 && FargoSoulsUtil.HostCheck)
-            //    {
-            //        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.DuneSplicerHead);
-            //    }
-            //}
-
-            if (++AttackTimer == 270)
+            Player target = Main.player[npc.target];
+            if (npc.ai[0] == 53f && npc.HasValidTarget) //when it would spawn tornados
             {
-                if (!npc.HasValidTarget)
+                List<Point> list = new();
+                Vector2 pos = target.Center + new Vector2(target.velocity.X * 30f, 0f);
+                if (npc.Distance(pos) < 2000f && FargoSoulsUtil.HostCheck)
                 {
-                    AttackTimer = 0;
-                }
-                else
-                {
-                    SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
-                    AttackTarget = Main.player[npc.target].Center;
-                    AttackTarget.Y -= 650;
-
-                    int length = (int)npc.Distance(AttackTarget) / 10;
-                    Vector2 offset = npc.SafeDirectionTo(AttackTarget) * 10f;
-                    for (int i = 0; i < length; i++) //dust warning line
+                    Point point = pos.ToTileCoordinates();
+                    for (int i = 0; i < 1000; i++)
                     {
-                        int d = Dust.NewDust(npc.Center + offset * i, 0, 0, DustID.Sandnado, 0f, 0f, 0, new Color());
-                        Main.dust[d].noLight = true;
-                        Main.dust[d].scale = 1.5f;
+                        if (list.Count >= 5)
+                            break;
+
+                        bool cancel = false;
+                        int xOffset = Main.rand.Next(point.X - 60, point.X + 61);
+                        foreach (Point p in list)
+                        {
+                            if (Math.Abs(p.X - xOffset) < 20)
+                            {
+                                cancel = true;
+                                break;
+                            }
+                        }
+
+                        if (!cancel)
+                        {
+                            int startY = point.Y - 20;
+                            Collision.ExpandVertically(xOffset, startY, out var _, out var bottomY, 1, 51);
+                            if (StrayMethods.CanSpawnSandstormHostile(new Vector2(xOffset, bottomY - 15) * 16f, 15, 15))
+                                list.Add(new Point(xOffset, bottomY - 15));
+                        }
+                    }
+
+                    foreach (Point p in list)
+                    {
+                        int mark = Projectile.NewProjectile(npc.GetSource_FromAI(), p.ToWorldCoordinates(), Vector2.Zero, ProjectileID.SandnadoHostileMark, 0, 0f, 0);
+                        if (mark.IsWithinBounds(Main.maxProjectiles))
+                        {
+                            //Main.projectile[mark].extraUpdates += 1; //evil
+                            Main.projectile[mark].ai[2] = CurrentAttack == 1 ? 2 : 1;
+                        }
                     }
                 }
 
+                npc.ai[0] = 55f; //just so i dont need to copy the rest of the code to make everything else function for one frame
+            }
+
+
+            if (ReversingAnimation > 1)
+            {
+                npc.ai[0]--;
+                ReversingAnimation--;
+            }
+
+            if (npc.ai[0] == 125f)
+            {
+                if (ReversingAnimation == 0)
+                    ReversingAnimation = 60;
+
+                if (CurrentAttack == 1) //spawning bones
+                {
+                    if (ReversingAnimation % 4 == 0)
+                    {
+                        npc.TargetClosest();
+                        Vector2 pos = target.Center + new Vector2(Main.rand.NextFloat(0, 1600) * -Math.Sign(Main.windSpeedCurrent), -Main.rand.NextFloat(600, 800));
+
+                        if (FargoSoulsUtil.HostCheck)
+                            Projectile.NewProjectile(npc.GetSource_FromAI(), pos, new(Main.rand.NextFloat(-4, 4), Main.rand.NextFloat(0, 4)), ModContent.ProjectileType<BoneRain>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                    }
+
+                    if (ReversingAnimation == 60) //bone rain indicator
+                    {
+                        for (int i = 0; i < 3; i++)
+                        {
+                            for (int j = -10; j < 10; j++)
+                            {
+                                Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -600);
+                                pos.Y -= i * 150;
+                                new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 10), new Color(218f / 255, 206f / 255, 110f / 255), Main.rand.Next(50, 70), 1f, 1f).Spawn();
+                            }
+                        }
+
+                        SoundEngine.PlaySound(SoundID.NPCHit54 with { Pitch = 0.5f }, npc.Top);
+                    }
+                }
+            }
+
+            if (npc.ai[0] == 1)
+            {
+                CurrentAttack = Main.rand.Next(0, 2);
+                ReversingAnimation = 0;
                 NetSync(npc);
             }
 
-            if (AttackTimer > 300 && AttackTimer % 3 == 0 && FargoSoulsUtil.HostCheck)
+            //FargoSoulsUtil.PrintAI(npc);
+            return base.SafePreAI(npc);
+        }
+    }
+
+    public class SandnadoGlobalProjectile : GlobalProjectile
+    {
+        public override void OnSpawn(Projectile projectile, IEntitySource source)
+        {
+            if (projectile.type == ProjectileID.SandnadoHostile)
             {
-                Projectile.NewProjectile(npc.GetSource_FromThis(),
-                    AttackTarget + Main.rand.NextVector2Circular(80, 80),
-                    new Vector2(Main.rand.NextFloat(-.5f, .5f), Main.rand.NextFloat(3f)),
-                    ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
+                FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
+                if (sourceProj != null && sourceProj.type == ProjectileID.SandnadoHostileMark)
+                {
+                    projectile.ai[2] = sourceProj.ai[2];
+                    if (sourceProj.ai[2] != 0)
+                        projectile.Center += new Vector2(0, projectile.height / 6);
+                }
             }
+        }
 
-            if (AttackTimer > 390)
+        public override void AI(Projectile projectile)
+        {
+            if (projectile.type == ProjectileID.SandnadoHostile && projectile.ai[2] != 0)
             {
-                AttackTimer = 0;
-                NetSync(npc);
+                projectile.Center += new Vector2(0, projectile.height / 6); //makes it shorter
+
+                if (projectile.ai[1] == 0 && projectile.ai[2] == 1)
+                {
+                    //spawn waves
+                    if (projectile.ai[0] >= 60 && projectile.ai[0] <= 90 && (Main.rand.NextBool(12) || projectile.ai[0] == 90))
+                    {
+                        projectile.ai[1] = 1;
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            Vector2 vel = Vector2.UnitX * 1f * i;
+                            Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Bottom + Vector2.UnitY * 48, vel, ModContent.ProjectileType<SandWave>(), projectile.damage, projectile.knockBack, projectile.owner);
+                        }
+                    }
+
+                    //dust indic
+                    for (int i = -1; i <= 1; i += 2)
+                    {
+                        Vector2 pos = FargoSoulsUtil.FindGround(projectile.Bottom) + Main.rand.NextVector2Circular(projectile.width, 8);
+                        Vector2 vel = new(Main.rand.NextFloat(6, 9) * i, -Main.rand.NextFloat(3, 6));
+                        Dust d = Dust.NewDustPerfect(pos, DustID.SandstormInABottle, vel, Scale: 1.3f);
+                        d.noGravity = true;
+                    }
+                }
             }
-
-            //if (++AttackTimer > 360)
-            //{
-            //    AttackTimer = 0;
-
-            //    if (npc.HasValidTarget && FargoSoulsUtil.HostCheck)
-            //    {
-            //        Vector2 target = Main.player[npc.target].Center;
-            //        target.Y -= 150;
-            //        Projectile.NewProjectile(target, Vector2.Zero, ProjectileID.SandnadoHostileMark, 0, 0f, Main.myPlayer);
-
-            //        int length = (int)npc.Distance(target) / 10;
-            //        Vector2 offset = npc.SafeDirectionTo(target) * 10f;
-            //        for (int i = 0; i < length; i++) //dust warning line for sandnado
-            //        {
-            //            int d = Dust.NewDust(npc.Center + offset * i, 0, 0, 269, 0f, 0f, 0, new Color());
-            //            Main.dust[d].noLight = true;
-            //            Main.dust[d].scale = 1.25f;
-            //        }
-            //    }
-            //}
         }
     }
 }

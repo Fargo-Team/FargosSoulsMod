@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = Projectile.height = 28;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
@@ -31,7 +30,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.timeLeft = 60 * 6;
-            Projectile.width = Projectile.height = 28;
         }
         public ref float ObjectType => ref Projectile.ai[0];
         public ref float StartHeight => ref Projectile.ai[1];

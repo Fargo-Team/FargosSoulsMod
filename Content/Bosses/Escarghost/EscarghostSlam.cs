@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.JungleMimic
+namespace FargowiltasSouls.Content.Bosses.Escarghost
 {
     public class EscarghostSlam : ModProjectile
     {

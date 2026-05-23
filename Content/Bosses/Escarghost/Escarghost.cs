@@ -10,7 +10,6 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using FargowiltasSouls.Content.Projectiles.JungleMimic;
 using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -31,9 +30,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 
-namespace FargowiltasSouls.Content.Bosses.Tyrantlion
+namespace FargowiltasSouls.Content.Bosses.Escarghost
 {
-    //[AutoloadBossHead]
+    [AutoloadBossHead]
     public class Escarghost : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Escarghost", Name);

@@ -1,4 +1,4 @@
-AeolusBootsAchievement: {
+﻿AeolusBootsAchievement: {
 	FriendlyName: Ботинки Террарии
 	Description: Заполучите ботинки Эола — апогей всей обуви.
 }
@@ -99,16 +99,16 @@ ReviveAchievement: {
 }
 
 AbominationnAchievement: {
-	// FriendlyName: Out of Season
-	// Description: Defeat the Abominationn, the middle and scariest of the three siblings.
+	FriendlyName: Нынче не сезон
+	Description: Одолейте Отвратта — среднего, самого страшного из трёх собратьев.
 }
 
 DevianttAchievement: {
-	// FriendlyName: Punching Down
-	// Description: Defeat the Deviantt, the youngest and most energetic of the three siblings.
+	FriendlyName: Почесать кулаки
+	Description: Одолейте Девиантт — младшую, самую энергичную из трёх собратьев.
 }
 
 MutantAchievement: {
-	// FriendlyName: Monstrosity
-	// Description: Defeat the Mutant, the eldest and strongest of the three siblings.
+	FriendlyName: Ужас
+	Description: Одолейте Мутанта — старшего, самого сильного из трёх собратьев.
 }

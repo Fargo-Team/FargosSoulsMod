@@ -18,7 +18,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-            target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+            if (npc.type == NPCID.DuneSplicerHead)
+            {
+                target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+                target.longInvince = true;
+            }
         }
     }
 }

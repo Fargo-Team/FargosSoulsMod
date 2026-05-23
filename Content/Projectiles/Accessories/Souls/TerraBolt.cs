@@ -163,14 +163,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);
             }
 
-            List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
+            /*List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
             FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[modPlayer.CosmosMoonCycle] with { A = 50 }, scale: 3f);
             for (int i = 0; i < 30; i++)
             {
                 int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = 25 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
-            }
+            }*/
 
             // terra
             target.AddBuff(BuffID.Electrified, 60 * 5);

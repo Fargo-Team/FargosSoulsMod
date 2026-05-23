@@ -443,8 +443,9 @@ namespace FargowiltasSouls.Content.Items
                 velocityMult += 0.5f;
             if (modPlayer.RangedSoul && item.CountsAsClass(DamageClass.Ranged))
                 velocityMult += 0.2f;
-            velocity *= velocityMult;
 
+            if (!ProjectileID.Sets.IsAWhip[item.shoot] && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[item.shoot])
+                velocity *= velocityMult;
         }
 
         public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)

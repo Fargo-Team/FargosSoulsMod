@@ -7,7 +7,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalEyeBoundary : PhantasmalEyeHoming
     {
-        public override string Texture => "Terraria/Images/Projectile_452";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye";
 
         public override void SetDefaults()
         {
@@ -15,6 +15,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 180;
             Projectile.extraUpdates = 2;
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = 1;
         }
 
         public override void AI()
@@ -30,6 +32,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
 
             Projectile.localAI[1] += 0.25f;
+
+            if (++Projectile.frameCounter >= 6)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+            }
         }
     }
 }

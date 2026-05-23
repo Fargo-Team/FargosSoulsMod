@@ -4435,3 +4435,23 @@ TrojanSquirrelTrophy: {
 	DisplayName: 特洛伊松鼠纪念章
 	Tooltip: ""
 }
+
+PlanksFence: {
+	// DisplayName: Living Wood Planks Fence
+	// Tooltip: ""
+}
+
+FlonxMountItem: {
+	// DisplayName: Flonx Mount Item
+	// Tooltip: ""
+}
+
+PlanksPanelFence: {
+	// DisplayName: Living Wood Planks Panel Fence
+	// Tooltip: ""
+}
+
+PlanksBeam: {
+	// DisplayName: Living Wood Planks Beam
+	// Tooltip: ""
+}

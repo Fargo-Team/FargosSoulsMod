@@ -1,4 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,13 +11,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PhantasmalSphere : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_454";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
 
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Phantasmal Sphere");
-            Main.projFrames[Projectile.type] = 2;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            Main.projFrames[Projectile.type] = 11;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -71,12 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     Projectile.alpha = 0;
             }
             Projectile.scale = (1f - Projectile.alpha / 255f) * .75f;
-            if (++Projectile.frameCounter >= 6)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 1)
-                    Projectile.frame = 0;
-            }
+
+            Projectile.Animate(6);
         }
 
         /*public override void ModifyHitNPC(NPC target, ref int damage, ref float knockback, ref bool crit, ref int hitDirection)
@@ -94,28 +90,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void OnKill(int timeleft)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
+            MutantDust.ExplosionDust(10, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
+            //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 208;
             Projectile.Center = Projectile.position;
-            for (int index1 = 0; index1 < 3; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Main.dust[index2].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-            }
-            for (int index1 = 0; index1 < 10; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                Main.dust[index2].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity *= 1f;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Main.dust[index3].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                Dust dust2 = Main.dust[index3];
-                dust2.velocity *= 1f;
-                Main.dust[index3].noGravity = true;
-            }
         }
 
         public override Color? GetAlpha(Color lightColor)

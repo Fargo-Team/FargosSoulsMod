@@ -177,8 +177,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 {
                     Vector2 spawnPos = npc.Center + npc.DirectionTo(player.Center) * 120;
                     spawnPos += Main.rand.NextVector2Circular(160, 160);
-
-                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1);
+                    float ai2 = player.FargoSouls().DimensionSoul ? 1 : 0;
+                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1, ai2: ai2);
                 }
             }
         }

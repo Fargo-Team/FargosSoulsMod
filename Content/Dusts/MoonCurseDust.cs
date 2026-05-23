@@ -24,7 +24,8 @@ namespace FargowiltasSouls.Content.Dusts
             if (dust.customData != null && dust.customData is Entity p)
             {
                 Vector2 headpos = p is Player ? p.Top + (Vector2.UnitY * 10) : p.Center;
-                Vector2 orbit = headpos + (60 * Vector2.UnitX.RotatedBy(dust.fadeIn));
+                float orbitDist = (dust.dustIndex % 3 + 1) * 20 + 20;
+                Vector2 orbit = headpos + (orbitDist * Vector2.UnitX.RotatedBy(dust.fadeIn));
                 if (dust.scale < 1f)
                 {
                     orbit = headpos;
@@ -38,8 +39,9 @@ namespace FargowiltasSouls.Content.Dusts
                 dust.alpha -= 5;
             dust.rotation += dust.velocity.ToRotation();
 
-            dust.fadeIn += MathHelper.Pi / (60 / Speed);
-            if (dust.fadeIn > MathHelper.TwoPi)
+            float direction = dust.dustIndex % 2 == 0 ? -1f : 1f;
+            dust.fadeIn += direction * MathHelper.Pi / (60f / Speed);
+            if (dust.fadeIn > MathHelper.TwoPi || dust.fadeIn < -MathHelper.TwoPi)
                 dust.fadeIn = 0;
 
             dust.scale -= 0.005f * Speed;

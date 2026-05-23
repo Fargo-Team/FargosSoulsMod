@@ -241,15 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 50; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 0, default, 2f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 5f;
-            }
-
-            Vector2 goreSpeed = Projectile.localAI[0] != 0 && Projectile.localAI[1] != 0 ?
-                dashSpeed / 4f * Projectile.SafeDirectionTo(new Vector2(Projectile.localAI[0], Projectile.localAI[1])).RotatedBy(MathHelper.ToRadians(degreesOffset)) : Vector2.Zero;
+            Vector2 goreSpeed = Projectile.oldVelocity / 10f;
             for (int i = 0; i < 2; i++)
             {
                 if (!Main.dedServ)

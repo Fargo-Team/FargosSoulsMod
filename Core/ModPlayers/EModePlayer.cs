@@ -1,5 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -10,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -242,11 +244,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 TitaniumWeaponSpeed--;
         }
 
-        public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)/* tModPorter If you don't need the Projectile, consider using ModifyHitNPC instead */
+        /*public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
         public override void PreUpdateMovement()
         {
             if (!WorldSavingSystem.EternityMode)
@@ -282,17 +284,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                 modifiers.FinalDamage *= 0.85f;
             }
         }
-        public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+        /*public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
 
-        public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
+        /*public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             ShorterDebuffsTimer = MaxShorterDebuffsTimer;
@@ -309,7 +311,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void OnHurt(Player.HurtInfo info)
         {
-            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumWeapon"))
+            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumMelee"))
             {
                 TitaniumWeaponSpeed = 60 * 4;
             }
@@ -418,10 +420,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyZoom(ref float zoom)
         {
-            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<Content.Items.Consumables.MasoCarrotEffect>())
+            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
                 return;
 
-            if (Terraria.GameInput.PlayerInput.UsingGamepad && (Terraria.GameInput.PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
+            if (PlayerInput.UsingGamepad && (PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
             {
                 if (zoom == -1f)
                     zoom = 1f;

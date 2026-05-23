@@ -605,7 +605,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (++MouseSyncTimer >= 20)
                 {
-                    SyncLocalMousePosition();
+                    SyncLocalMousePosition(-1, Main.myPlayer);
                 }
             }
         }
@@ -1019,7 +1019,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.dust[d].fadeIn = 2f;
                     drawInfo.DustCache.Add(d);
                 }
-                Lighting.AddLight(Player.position, TorchID.Crimson);
+                Lighting.AddLight(Player.Center, TorchID.Crimson);
             }
 
             if (Hexed)
@@ -1760,16 +1760,17 @@ namespace FargowiltasSouls.Core.ModPlayers
         /// <summary>
         /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
         /// </summary>
-        public void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
+        public static void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient && !Main.gameMenu)
+            if (Main.gameMenu)
+                return;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
             {
-                ModPacket packet = Mod.GetPacket();
+                ModPacket packet = FargowiltasSouls.Instance.GetPacket();
                 packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                packet.Write((byte)Player.whoAmI);
-                packet.WriteVector2(Player.FargoSouls().LocalMousePosition);
-                Player.FargoSouls().MouseSyncTimer = 0;
-                packet.Send(toWho, fromWho);
+                packet.WriteVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
+                Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
+                packet.Send();
             }
         }
 
@@ -1812,7 +1813,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             SkillsToSync.Clear();
 
-            SyncLocalMousePosition(toWho, fromWho);
+            if (newPlayer)
+            {
+                SyncLocalMousePosition(toWho, fromWho);
+            }
         }
         public override void SendClientChanges(ModPlayer clientPlayer)
         {

@@ -114,7 +114,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
                 if (chargeLevel >= 1)
                 {
-                    player.FargoSouls().SyncLocalMousePosition();
+                    if (Projectile.owner == Main.myPlayer)
+                    {
+                        FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                    }
                     Projectile.velocity = Projectile.rotation.ToRotationVector2() * 22f;
                     ThrowState = 1;
                     Projectile.tileCollide = true;

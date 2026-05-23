@@ -1,6 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -20,7 +21,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 2;
+            Main.projFrames[Type] = 4;
         }
 
         public override void SetDefaults()
@@ -190,10 +191,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            if (++Projectile.frameCounter > 8)
+            if (++Projectile.frameCounter > 5)
             {
                 Projectile.frameCounter = 0;
-                if (Projectile.frame >= Main.projFrames[Type])
+                if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
         }
@@ -240,9 +241,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 texture2D13 = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/NPC_" + NPCID.WallofFleshEye).Value;
             int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = new(0, y3, texture2D13.Width / (MyType == 1? 1 : 6), num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            SpriteEffects effects = SpriteEffects.None;
+            SpriteEffects effects = Projectile.spriteDirection == 1? SpriteEffects.FlipVertically : SpriteEffects.None;
             Color color = Projectile.GetAlpha(lightColor);
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, Projectile.rotation + MathHelper.Pi, origin2, Projectile.scale, effects, 0);
             return false;

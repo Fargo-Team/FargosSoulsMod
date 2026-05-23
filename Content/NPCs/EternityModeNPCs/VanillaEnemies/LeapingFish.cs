@@ -15,11 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.Piranha,
             NPCID.Shark,
             NPCID.Arapaima,
-            NPCID.BloodFeeder,
-            NPCID.SandShark, //sand sharks dont really do anything unless theyre in water but may as well
-            NPCID.SandsharkCorrupt,
-            NPCID.SandsharkCrimson,
-            NPCID.SandsharkHallow);
+            NPCID.BloodFeeder);
 
         public int JumpTimer;
         public Vector2 StoredDestination;

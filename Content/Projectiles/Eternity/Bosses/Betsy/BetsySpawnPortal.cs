@@ -10,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     public class BetsySpawnPortal : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs", "TavernkeepPortal");
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/OOA", "TavernkeepPortal");
 
         public override void SetStaticDefaults()
         {

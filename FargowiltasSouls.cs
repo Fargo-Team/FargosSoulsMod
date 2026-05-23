@@ -19,7 +19,7 @@ using FargowiltasSouls.Content.Items.Dyes;
 using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
@@ -714,7 +714,9 @@ namespace FargowiltasSouls
             SyncLocalMousePosition,
             RequestShadowChestRemoval,
             SpawnNPCFromClient,
-            SyncShadowChestsList
+            SyncShadowChestsList,
+            SendCombatText,
+            SyncShadowChestSingle
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1077,20 +1079,21 @@ namespace FargowiltasSouls
 
                     case PacketID.SyncLocalMousePosition:
                         {
-                            int mouser = reader.ReadByte();
                             Vector2 mousePos = reader.ReadVector2();
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                Player player = Main.player[mouser];
+                                Player player = Main.player[whoAmI];
                                 player.FargoSouls().LocalMousePosition = mousePos;
+
                                 ModPacket packet = Instance.GetPacket();
-                                packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                                packet.Write((byte)mouser);
-                                packet.WriteVector2(player.FargoSouls().LocalMousePosition);
-                                packet.Send(-1, mouser);
+                                packet.Write((byte)PacketID.SyncLocalMousePosition);
+                                packet.WriteVector2(mousePos);
+                                packet.Write((byte)whoAmI);
+                                packet.Send(-1, whoAmI);
                             }
                             else
                             {
+                                int mouser = reader.ReadByte();
                                 Player player = Main.player[mouser];
                                 player.FargoSouls().LocalMousePosition = mousePos;
                             }
@@ -1115,17 +1118,13 @@ namespace FargowiltasSouls
                             bool clearTile = reader.ReadBoolean();
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                int shadowClient = reader.ReadByte();
                                 ModPacket packet = Instance.GetPacket();
                                 packet.Write((byte)PacketID.RequestShadowChestRemoval);
                                 packet.Write(i);
                                 packet.Write(j);
                                 packet.Write(clearTile);
-                                packet.Send(-1, shadowClient);
-                                if (shadowClient != Main.myPlayer)
-                                {
-                                    LockedShadowChestTile.RemoveChest(i, j);
-                                }
+                                packet.Send(-1, whoAmI);
+                                LockedShadowChestTile.RemoveChest(i, j);
                                 if (clearTile)
                                 {
                                     for (int h = i; h <= i + 1; h++)
@@ -1133,11 +1132,11 @@ namespace FargowiltasSouls
                                         for (int k = j; k <= j + 1; k++)
                                         {
                                             Tile t = Framing.GetTileSafely(h, k);
-                                            t.Clear(TileDataType.TilePaint);
-                                            t.Clear(TileDataType.Tile);
+                                            t.ClearTile();
                                         }
                                     }
                                 }
+                                Main.chest[Chest.FindChest(i, j)] = null;
                             }
                             else
                             {
@@ -1149,11 +1148,11 @@ namespace FargowiltasSouls
                                         for (int k = j; k <= j + 1; k++)
                                         {
                                             Tile t = Framing.GetTileSafely(h, k);
-                                            t.Clear(TileDataType.TilePaint);
-                                            t.Clear(TileDataType.Tile);
+                                            t.ClearTile();
                                         }
                                     }
                                 }
+                                Main.chest[Chest.FindChest(i, j)] = null;
                             }
                         }
                         break;
@@ -1214,6 +1213,56 @@ namespace FargowiltasSouls
                                 {
                                     LockedShadowChestSystem.ShadowChests.Add(new(reader.ReadInt16(), reader.ReadInt16()), reader.ReadBoolean());
                                 }
+                            }
+                        }
+                        break;
+
+                    case PacketID.SendCombatText:
+                        {
+                            Rectangle location = new(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+                            Color color = reader.ReadRGB();
+                            color.A = reader.ReadByte();
+                            string str = reader.ReadString();
+                            bool dramatic = reader.ReadBoolean();
+                            bool dot = reader.ReadBoolean();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket combatTextToOthers = GetPacket();
+                                combatTextToOthers.Write((byte)FargowiltasSouls.PacketID.SendCombatText);
+                                combatTextToOthers.Write(location.X);
+                                combatTextToOthers.Write(location.Y);
+                                combatTextToOthers.Write(location.Width);
+                                combatTextToOthers.Write(location.Height);
+                                combatTextToOthers.Write(color.R);
+                                combatTextToOthers.Write(color.G);
+                                combatTextToOthers.Write(color.B);
+                                combatTextToOthers.Write(color.A);
+                                combatTextToOthers.Write(str);
+                                combatTextToOthers.Write(false);
+                                combatTextToOthers.Write(false);
+                                combatTextToOthers.Send(-1, whoAmI);
+                            }
+                            else
+                            {
+                                CombatText.NewText(location, color, str, dramatic, dot);
+                            }
+                        }
+                        break;
+
+                    case PacketID.SyncShadowChestSingle:
+                        {
+                            int x = reader.ReadInt32();
+                            int y = reader.ReadInt32();
+                            bool hide = reader.ReadBoolean();
+                            LockedShadowChestTile.ChestVisibility(x, y, hide);
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket hideOthers = GetPacket();
+                                hideOthers.Write((byte)PacketID.SyncShadowChestSingle);
+                                hideOthers.Write(x);
+                                hideOthers.Write(y);
+                                hideOthers.Write(hide);
+                                hideOthers.Send(-1, whoAmI);
                             }
                         }
                         break;

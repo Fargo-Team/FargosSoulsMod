@@ -143,7 +143,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
         {
             base.OnHitPlayer(target, info);
 
-            target.AddBuff(BuffID.OgreSpit, 180);
+            if (Projectile.ai[0] == 0)
+                target.AddBuff(BuffID.OgreSpit, 180);
+            else if (Projectile.ai[0] == 1)
+                target.AddBuff(BuffID.Stinky, 360);
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -153,6 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public override void OnKill(int timeLeft)
         {
+            SoundEngine.PlaySound(SoundID.NPCDeath9, Projectile.Center);
             for (int i = 0; i < 20; i++)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.JungleGrass);
             base.OnKill(timeLeft);

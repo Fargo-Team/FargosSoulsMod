@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 12;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -104,6 +105,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         {
 
         }
+        public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)
         {
             float rotation = Projectile.rotation;
@@ -122,16 +124,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Color oldColor = Color.White;
+                Color oldColor = Projectile.GetAlpha(lightColor);
                 oldColor *= 0.5f;
                 oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2 + offset;
                 float oldRot = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture, oldPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(oldColor),
+                Main.EntitySpriteDraw(texture, oldPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, oldColor,
                     oldRot, origin, scale, spriteEffects, 0);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(Color.White),
+            Main.EntitySpriteDraw(texture, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor),
                     rotation, origin, scale, spriteEffects, 0);
 
             return false;

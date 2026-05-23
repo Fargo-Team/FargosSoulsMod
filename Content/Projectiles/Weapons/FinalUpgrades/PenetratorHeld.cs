@@ -75,16 +75,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             if (++Projectile.localAI[0] > useTime / 2) //charging up dusts
             {
                 Projectile.localAI[0] = 0;
-                const int maxDust = 36;
-                for (int i = 0; i < maxDust; i++)
-                {
-                    Vector2 spawnPos = player.Center;
-                    spawnPos += 50f * Vector2.Normalize(Projectile.velocity).RotatedBy((i - (maxDust / 2 - 1)) * 6.28318548f / maxDust);
-                    Vector2 speed = player.Center - spawnPos;
-                    int num228 = Dust.NewDust(spawnPos, 0, 0, DustID.MagicMirror, 0f, 0f, 100, default, 2f);
-                    Main.dust[num228].noGravity = true;
-                    Main.dust[num228].velocity = speed * .1f;
-                }
             }
 
             //dust!

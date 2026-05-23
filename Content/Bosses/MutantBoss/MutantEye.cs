@@ -1,11 +1,12 @@
+using System;
+using System.Collections.Generic;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -99,14 +100,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             var metaball = ModContent.GetInstance<MutantEyeMetaball>();
             Vector2 pos = Projectile.Center;
             pos += Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.7f;
-            metaball.CreateParticle(pos, Projectile.velocity / 2, Projectile.width * 3.5f);
-
+            metaball.CreateParticle(pos, Projectile.velocity / 2, 2, Projectile.width);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (target.FargoSouls().BetsyDashing)
-                return;
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
@@ -116,16 +114,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnKill(int timeleft)
         {
             SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 144;
             Projectile.position.X -= Projectile.width / 2;
             Projectile.position.Y -= Projectile.height / 2;
-            for (int i = 0; i < 6; i++)
-            {
-                var metaball = ModContent.GetInstance<MutantEyeMetaball>();
-                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                metaball.CreateParticle(pos, Main.rand.NextVector2Circular(6, 6), Projectile.width * 1f);
-            }
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -185,7 +178,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-
         }
     }
 }

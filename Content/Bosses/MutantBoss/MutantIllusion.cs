@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -71,19 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.HitEffect();
                 NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
                 NPC.active = false;
-                for (int i = 0; i < 40; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2.5f;
-                    Main.dust[d].scale += 0.5f;
-                }
-                for (int i = 0; i < 20; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Vortex, 0f, 0f, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].noLight = true;
-                    Main.dust[d].velocity *= 9f;
-                }
+                MutantDust.ExplosionDust(10, NPC.position, NPC.width, NPC.height, velocityMult: 5);
                 return;
             }
 

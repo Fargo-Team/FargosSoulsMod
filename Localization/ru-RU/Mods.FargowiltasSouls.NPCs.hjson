@@ -1,4 +1,4 @@
-AbomBoss_April.DisplayName: Босс Джавиз
+﻿AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -425,3 +425,5 @@ VagrantSoul.DisplayName: Странствующая душа
 ShadowMaster.DisplayName: Мастер теней
 Harpoyle.DisplayName: Гарпулья
 // Escarghost.DisplayName: Escarghost
+Flonx.DisplayName: Флонкс
+Flunx.DisplayName: Фланкс

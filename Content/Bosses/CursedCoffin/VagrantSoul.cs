@@ -64,6 +64,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             [
                 BuffID.Confused
             ]);
+
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
+            {
+                Position = new Vector2(0, 30),
+            });
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -420,6 +425,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 drawOffset = NPC.rotation.ToRotationVector2() * (texture2D13.Width - NPC.width) / 2;
             SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            if (NPC.IsABestiaryIconDummy)
+            {
+                NPC.Opacity = 1;
+                return true;
+            }
 
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 

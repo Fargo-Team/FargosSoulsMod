@@ -702,8 +702,8 @@ RazorBlade.DisplayName: 利刃刀片
 MutantShadowHand.DisplayName: 暗影之手
 TwentyTwo.DisplayName: "22"
 MutantSlimeSpike.DisplayName: 史莱姆尖刺
-MutantSansBeam.DisplayName: Sans死亡射线
-MutantSansHead.DisplayName: Sans头
+// MutantGolemBeam.DisplayName: Golem Crusher
+// MutantGolemHead.DisplayName: Golem Head
 MoonBowHeld.DisplayName: Moon Bow Held
 MoonBowPortal.DisplayName: Moon Bow Portal
 FlightBall.DisplayName: 飞行光球
@@ -994,3 +994,6 @@ EmpressRitual.DisplayName: 女皇结界
 // LooseSpikeBall.DisplayName: Loose Spike Ball
 // ShadowMimicBallofFire.DisplayName: Ball of Fire
 // EscarghostSlam.DisplayName: Escarghost Slam
+// DestroyerWhipLaser.DisplayName: Death Laser
+// SandWave.DisplayName: Sand Wave
+// BoneRain.DisplayName: Bone Rain

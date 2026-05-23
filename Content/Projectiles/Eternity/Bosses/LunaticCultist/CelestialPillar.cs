@@ -57,30 +57,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
 
         public override void AI()
         {
-            if (Projectile.localAI[0] == 0f)
-            {
-                Projectile.localAI[0] = 1f;
-                var type = (int)Projectile.ai[0] switch
-                {
-                    0 => 242,
-                    1 => 127,
-                    2 => 229,
-                    _ => 135,
-                };
-                for (int index = 0; index < 50; ++index)
-                {
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    dust.velocity *= 10f;
-                    dust.fadeIn = 1f;
-                    dust.scale = 1 + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                    if (!Main.rand.NextBool(3))
-                    {
-                        dust.noGravity = true;
-                        dust.velocity *= 3f;
-                        dust.scale *= 2f;
-                    }
-                }
-            }
+            Projectile.scale = MathHelper.SmoothStep(1f, 0f, Projectile.alpha / 255f);
+
             if (Projectile.alpha > 0)
             {
                 Projectile.alpha -= 2;
@@ -170,7 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
             SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
             if (Main.LocalPlayer.active && !Main.dedServ)
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-            var type = (int)Projectile.ai[0] switch
+            /*var type = (int)Projectile.ai[0] switch
             {
                 0 => 242,
                 1 => 127,
@@ -189,7 +167,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist
                     dust.velocity *= 3f;
                     dust.scale *= 2f;
                 }
-            }
+            }*/
             if (FargoSoulsUtil.HostCheck)
             {
                 const int max = 22;

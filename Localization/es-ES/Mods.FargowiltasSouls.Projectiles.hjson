@@ -702,8 +702,8 @@
 // MutantShadowHand.DisplayName: Shadow Hand
 // TwentyTwo.DisplayName: Twenty Two
 // MutantSlimeSpike.DisplayName: Slime Spike
-// MutantSansBeam.DisplayName: Golem Crusher
-// MutantSansHead.DisplayName: Golem Head
+// MutantGolemBeam.DisplayName: Golem Crusher
+// MutantGolemHead.DisplayName: Golem Head
 // MoonBowHeld.DisplayName: Moon Bow Held
 // MoonBowPortal.DisplayName: Moon Bow Portal
 // FlightBall.DisplayName: Flight Feather
@@ -994,3 +994,6 @@
 // LooseSpikeBall.DisplayName: Loose Spike Ball
 // ShadowMimicBallofFire.DisplayName: Ball of Fire
 // EscarghostSlam.DisplayName: Escarghost Slam
+// DestroyerWhipLaser.DisplayName: Death Laser
+// SandWave.DisplayName: Sand Wave
+// BoneRain.DisplayName: Bone Rain

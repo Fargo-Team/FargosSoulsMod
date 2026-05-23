@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
                 if (Projectile.velocity.Y < 10)
                     Projectile.velocity.Y += 0.1f;
                 Projectile.ai[0] += Main.rand.NextFloat(0.5f, 1.5f);
-                float speedLerp = MathHelper.Lerp(14f, 4f, Math.Min(Projectile.ai[0], 90) / 90f);
+                float speedLerp = MathHelper.Lerp(20f, 3f, Math.Min(Projectile.ai[0], 90) / 90f);
                 Projectile.velocity.X = windDir * speedLerp;
                 Projectile.rotation += Projectile.velocity.Y / 30 * windDir;
             }

@@ -114,10 +114,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                     if (ReversingAnimation == 60) //bone rain indicator
                     {
-                        for (int j = -10; j < 10; j++)
+                        for (int i = 0; i < 3; i++)
                         {
-                            Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -600);
-                            new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 10), new Color(218f / 255, 206f / 255, 110f / 255), Main.rand.Next(50, 70), Main.rand.NextFloat(0.8f, 1.2f), 1f).Spawn();
+                            for (int j = -10; j < 10; j++)
+                            {
+                                Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -600);
+                                pos.Y -= i * 150;
+                                new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 10), new Color(218f / 255, 206f / 255, 110f / 255), Main.rand.Next(50, 70), 1f, 1f).Spawn();
+                            }
                         }
 
                         SoundEngine.PlaySound(SoundID.NPCHit54 with { Pitch = 0.5f }, npc.Top);
@@ -127,7 +131,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
             if (npc.ai[0] == 1)
             {
-                CurrentAttack = 1;//Main.rand.Next(0, 2);
+                CurrentAttack = Main.rand.Next(0, 2);
                 ReversingAnimation = 0;
                 NetSync(npc);
             }

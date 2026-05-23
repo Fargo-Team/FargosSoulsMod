@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
                 d.active = false;
 
             //launch grounded enemies upwards
-            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && n.realLife == -1 && n.type != NPCID.SandElemental))
+            foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && !n.boss && (n.realLife == -1 || n.realLife == n.whoAmI) && n.type != NPCID.SandElemental))
             {
                 if (Projectile.Hitbox.Intersects(n.Hitbox))
                 {

@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,10 +17,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             NPCID.DuneSplicerTail
         );
 
+        public override void AI(NPC npc)
+        {
+            if (npc.realLife == npc.whoAmI && npc.localAI[0] == 1)
+            {
+                Vector2 pos = npc.Center + Vector2.UnitX * npc.width / 2;
+                pos += (Vector2.UnitY * npc.height / 4 * Main.rand.NextFloatDirection()).RotatedBy(npc.rotation - MathHelper.PiOver2);
+                Dust d = Dust.NewDustPerfect(pos + Main.rand.NextVector2Circular(1, 1), ModContent.DustType<DuneDiggerDust>(), Scale: 1.5f);
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
+                d.velocity -= 3 * Vector2.UnitX.RotatedBy(npc.rotation - MathHelper.PiOver2) * npc.direction;
+            }
+        }
+
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
-            if (npc.type == NPCID.DuneSplicerHead)
+            if (npc.realLife == npc.whoAmI)
             {
                 target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
                 target.longInvince = true;

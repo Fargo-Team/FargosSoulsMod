@@ -1576,7 +1576,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (rCurrentNPC.type != NPCID.SkeletronHand)
             {
-                Main.spriteBatch.ResetToDefault();
                 orig(self, mySpriteBatch, rCurrentNPC, behindTiles, screenPos);
                 return;
             }

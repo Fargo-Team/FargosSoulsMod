@@ -207,7 +207,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (alone)
                             duration = WorldSavingSystem.MasochistModeReal ? 8 : 30;
                         animation = (int)Animation.Float;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 420;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
 
                         npc.velocity = (Vector2.Lerp(npc.Center, desiredPos, 0.3f * timer / (float)duration) - npc.Center) * 0.25f;
 
@@ -226,7 +226,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.SpawnClones:
                     {
                         animation = (int)Animation.Laugh;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 420;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
                         Movement(npc, desiredPos, 0.8f, 0.8f);
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
 
@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
                             if (npc.Distance(player.Center) < 420)
                             {
-                                npc.velocity -= npc.DirectionTo(player.Center) * 1.1f;
+                                npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.1f;
                             }
                             npc.velocity *= 0.93f;
                         }
@@ -320,7 +320,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (progress < speedupTime)
                                 accel = MathHelper.SmoothStep(0, accel, progress / speedupTime);
 
-                            npc.velocity += npc.DirectionTo(player.Center) * accel;
+                            npc.velocity += npc.SafeDirectionTo(player.Center) * accel;
                             npc.velocity = npc.velocity.ClampLength(0, alone ? 22 : 22);
                         }
 
@@ -339,7 +339,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         int shatterTime = alone ? 110 : 130;
                         if (WorldSavingSystem.MasochistModeReal)
                             shatterTime -= 15;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 400;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 400;
                         Movement(npc, desiredPos, 1.2f, 1.2f);
                         if (npc.Distance(player.Center) < 650)
                             npc.velocity *= 0.9f;
@@ -352,7 +352,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2 }, npc.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                Vector2 vel = npc.DirectionTo(player.Center) * 5;
+                                Vector2 vel = npc.SafeDirectionTo(player.Center) * 5;
                                 Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, vel, ModContent.ProjectileType<CultistIceBall>(), damage, 1f, ai0: vel.ToRotation(), ai1: shatterTime, ai2: npc.whoAmI);
                             }
                         }
@@ -374,7 +374,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         animation = (int)Animation.HoldUp;
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                        Vector2 dir = player.DirectionTo(npc.Center);
+                        Vector2 dir = player.SafeDirectionTo(npc.Center);
                         dir = dir.RotateTowards(player.velocity.ToRotation(), 0.1f);
                         Vector2 desiredPos = player.Center + dir * 400;
 
@@ -406,7 +406,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         animation = alone ? (int)Animation.HoldForward : (int)Animation.HoldUp;
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                        Vector2 dir = player.DirectionTo(npc.Center);
+                        Vector2 dir = player.SafeDirectionTo(npc.Center);
                         if (alone)
                         {
                             npc.velocity *= 0.92f;
@@ -496,7 +496,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
                             if (npc.Distance(player.Center) < 420)
                             {
-                                npc.velocity -= npc.DirectionTo(player.Center) * 1.8f;
+                                npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.8f;
                             }
                             npc.velocity *= 0.98f;
                         }
@@ -588,7 +588,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (others[i] == null) continue;
                 int minDistance = 500;
                 if (desiredPos.Distance(others[i].Center) < minDistance)
-                    desiredPos = others[i].Center + others[i].DirectionTo(desiredPos) * minDistance;
+                    desiredPos = others[i].Center + others[i].SafeDirectionTo(desiredPos) * minDistance;
             }
         }
         #endregion

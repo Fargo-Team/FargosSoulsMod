@@ -99,16 +99,16 @@ ReviveAchievement: {
 }
 
 AbominationnAchievement: {
-	FriendlyName: Нынче не сезон
-	Description: Одолейте Отвратта — среднего, самого страшного из трёх собратьев.
+	FriendlyName: Несезонный овощ
+	Description: Победите Отвратта — среднего, самого страшного из трёх собратьев.
 }
 
 DevianttAchievement: {
-	FriendlyName: Почесать кулаки
-	Description: Одолейте Девиантт — младшую, самую энергичную из трёх собратьев.
+	FriendlyName: Занавес опускается
+	Description: Победите Девиантт — младшую, самую энергичную из трёх собратьев.
 }
 
 MutantAchievement: {
 	FriendlyName: Ужас
-	Description: Одолейте Мутанта — старшего, самого сильного из трёх собратьев.
+	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
 }

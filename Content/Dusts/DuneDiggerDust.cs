@@ -16,6 +16,6 @@ namespace FargowiltasSouls.Content.Dusts
             dust.frame = new Rectangle(frameX, frameY, 8, 8);
             UpdateType = DustID.YellowStarfish;
         }
-        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.2f);
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.4f);
     }
 }

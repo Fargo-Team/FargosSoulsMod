@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                 if (CurrentAttack == 1) //spawning bones
                 {
-                    if (ReversingAnimation % 4 == 0)
+                    if (ReversingAnimation % 6 == 0)
                     {
                         npc.TargetClosest();
                         Vector2 pos = target.Center + new Vector2(Main.rand.NextFloat(0, 1600) * -Math.Sign(Main.windSpeedCurrent), -Main.rand.NextFloat(600, 800));
@@ -114,13 +114,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
                     if (ReversingAnimation == 60) //bone rain indicator
                     {
-                        for (int i = 0; i < 3; i++)
+                        for (int i = 0; i < 6; i++)
                         {
                             for (int j = -10; j < 10; j++)
                             {
-                                Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -600);
-                                pos.Y -= i * 150;
-                                new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 10), new Color(218f / 255, 206f / 255, 110f / 255), Main.rand.Next(50, 70), 1f, 1f).Spawn();
+                                Vector2 pos = target.Center + new Vector2(120 * j * -Math.Sign(Main.windSpeedCurrent), -500);
+                                pos.Y -= i * 30;
+                                new SmokeCloudParticle(pos + target.velocity, new(10 * Math.Sign(Main.windSpeedCurrent), 12), Color.SandyBrown, Main.rand.Next(50, 70), 1f, 1f).Spawn();
                             }
                         }
 
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
             if (npc.ai[0] == 1)
             {
-                CurrentAttack = Main.rand.Next(0, 2);
+                CurrentAttack = 1;//Main.rand.Next(0, 2);
                 ReversingAnimation = 0;
                 NetSync(npc);
             }

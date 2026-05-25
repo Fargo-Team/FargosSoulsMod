@@ -340,6 +340,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(5))
                 {
                     Color color = Main.rand.NextBool(4) ? Color.Red : Color.Green;
+                    color = Color.Lerp(color, Color.White, 0.5f);
                     Particle feather = new FeatherParticle(Main.rand.NextVector2FromRectangle(new((int)NPC.position.X, (int)NPC.position.Y, (int)NPC.width, (int)NPC.height)), NPC.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, color, 0.6f, 60);
                     feather.Spawn();
                 }

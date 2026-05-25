@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
 		public override BlendState BlendState => BlendState.AlphaBlend;
 
-        public FeatherParticle(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = true, Color? bloomColor = null)
+        public FeatherParticle(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = false, Color? bloomColor = null)
 		{
 			Position = worldPosition;
 			Velocity = velocity;
@@ -46,9 +46,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 
 		public override void Draw(SpriteBatch spriteBatch)
 		{
-			//Vector2 scale = new Vector2(0.5f, 1.6f) * Scale;
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, null, Scale, 0);
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor* Opacity, Rotation, null, Scale * new Vector2(0.45f, 1f), 0);
+            //Vector2 scale = new Vector2(0.5f, 1.6f) * Scale;
+            Color color = Lighting.GetColor(Position.ToTileCoordinates(), DrawColor * Opacity);
+			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color, Rotation, null, Scale, 0);
+			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, color, Rotation, null, Scale * new Vector2(0.45f, 1f), 0);
 
 			if (UseBloom)
 				spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f * Opacity, Rotation, null, Scale, 0);

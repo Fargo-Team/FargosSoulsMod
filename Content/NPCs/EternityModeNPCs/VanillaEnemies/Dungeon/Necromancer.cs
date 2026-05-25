@@ -1,8 +1,8 @@
+using System;
+using System.IO;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -174,7 +174,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             if (Owner >= 0)
             {
-                return immuneTimer == 0;
+                return immuneTimer == 0 ? base.CanBeHitByProjectile(npc, projectile) : false;
             }
             return base.CanBeHitByProjectile(npc, projectile);
         }
@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 return base.CanHitPlayer(npc, target, ref cooldownSlot);
             }
-            return AnimTimer < 60;
+            return AnimTimer < 60 && base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -193,7 +193,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 return base.SafePreAI(npc);
             }
             npc.DelBuff(0);
-            if (Main.rand.Next(2) == 0)
+            if (Main.rand.NextBool(2))
             {
                 int d = Dust.NewDust(new Vector2(npc.position.X, npc.position.Y + 2f), npc.width, npc.height, DustID.ShadowbeamStaff);
                 Dust dust = Main.dust[d];

@@ -857,7 +857,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
             Texture2D texture = TextureAssets.Npc[NPCID.WallofFleshEye].Value;
             Rectangle rect = resprite ? new Rectangle(130 * frameX, 106 * frameY, 130, 106) : npc.frame;
-            Main.NewText(frameX);
             SpriteEffects effect = npc.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(texture, npc.Center - screenPos, rect, drawColor, npc.rotation, rect.Size() / 2, npc.scale, effect, 0);

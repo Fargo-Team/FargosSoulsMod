@@ -5,6 +5,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -145,7 +146,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
     {
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
-            if (projectile.type == ProjectileID.SandnadoHostile)
+            if (projectile.type == ProjectileID.SandnadoHostile && WorldSavingSystem.EternityMode)
             {
                 FargoSoulsUtil.GetOrigin(projectile, source, out Projectile? sourceProj);
                 if (sourceProj != null && sourceProj.type == ProjectileID.SandnadoHostileMark)
@@ -159,7 +160,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
         public override void AI(Projectile projectile)
         {
-            if (projectile.type == ProjectileID.SandnadoHostile && projectile.ai[2] != 0)
+            if (projectile.type == ProjectileID.SandnadoHostile && projectile.ai[2] != 0 && WorldSavingSystem.EternityMode)
             {
                 projectile.Center += new Vector2(0, projectile.height / 6); //makes it shorter
 

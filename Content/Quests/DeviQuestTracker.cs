@@ -1,18 +1,11 @@
-﻿using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using FargowiltasSouls.Content.Items.Accessories;
-using FargowiltasSouls.Content.Quests.DeviQuestTasks;
-using FargowiltasSouls.Core.Systems;
-using Terraria.ID;
+﻿using System;
 using System.Collections.Generic;
-using Terraria;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Content.Quests.DeviQuestTasks;
+using Terraria.ID;
 using static FargowiltasSouls.Content.Quests.DeviQuestFactory;
 using static Terraria.ModLoader.ModContent;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
-using System;
-using Terraria.ModLoader;
-using FargowiltasSouls.Content.Items.Consumables;
 
 namespace FargowiltasSouls.Content.Quests
 {
@@ -64,10 +57,10 @@ namespace FargowiltasSouls.Content.Quests
                 //NewQuest("Escarghost", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
                 NewQuest("Wyvern", TaskSingle("Collect", ItemType<WyvernFeather>(), 1), RewardSingle(ItemID.FloatingIslandFishingCrate, 3)),
                 NewQuest("DoctorBones", TaskSingle("Collect", ItemType<CrystalSkull>(), 1), RewardSingle(ItemID.JungleFishingCrate, 3)),
-                NewQuest("RainbowSlime", TaskSingle("Collect", ItemType<ConcentratedRainbowMatter>(), 1), RewardSingle(ItemID.HallowedFishingCrate, 3)),
-                NewQuest("RuneWizard", TaskSingle("Collect", ItemType<RunicCandle>(), 1), RewardSingle(ItemID.HallowedFishingCrate, 3)),
+                NewQuest("RainbowSlime", TaskSingle("Collect", ItemType<ConcentratedRainbowMatter>(), 1), RewardSingle(ItemID.HallowedFishingCrateHard, 3)),
+                NewQuest("RuneWizard", TaskSingle("Collect", ItemType<RunicCandle>(), 1), RewardSingle(ItemID.HallowedFishingCrateHard, 3)),
                 NewQuest("DungeonGuardian", TaskSingle("Collect", ItemType<SinisterIcon>(), 1), RewardSingle(ItemID.DungeonFishingCrate, 5)),
-                NewQuest("Dreadnautilus", TaskSingle("Collect", ItemType<DreadShell>(), 1), RewardSingle(ItemID.OceanCrate, 5)),
+                NewQuest("Dreadnautilus", TaskSingle("Collect", ItemType<DreadShell>(), 1), RewardSingle(ItemID.OceanCrateHard, 5)),
                 /*
                 NewQuest("Tutorial1", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),
                 NewQuest("Tutorial2", TaskSingle("Hunt", NPCType<CursedCoffin>(), 1), RewardDouble(ItemType<SoulLantern>(), ItemID.SandBlock, 1, 30)),

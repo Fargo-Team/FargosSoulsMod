@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Core.Globals
         /// how far in the spot it tries to center on the hand is
         /// </summary>
         public int swordHandleIndent = 4;
-        public Vector2 swordPos(NPC npc)
+        public Vector2 swordPos(NPC npc, bool upShoulder = false)
         {
             //vanilla does frames by the actual y pos on the texture (this assumes vanilla frame finding)
             int frameNumber = (npc.frame.Y / npc.frame.Height);
@@ -52,13 +52,12 @@ namespace FargowiltasSouls.Core.Globals
             float armrot = armrotvec.ToRotation();
 
             //getting positions
-            bool upShoulder = (frameNumber >= 3 && frameNumber <= 5) || frameNumber == 11 || frameNumber == 12;
             Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
             return armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
         }
-        public void DrawSwordGlow(NPC npc, SpriteBatch spritebatch, Color glowColor)
+        public void DrawSwordGlow(NPC npc, SpriteBatch spritebatch, Color glowColor, bool upShoulder = false)
         {
-            Vector2 swordPos = this.swordPos(npc);
+            Vector2 swordPos = this.swordPos(npc, upShoulder);
             Vector2 armrotvec = armRotation.ToRotationVector2();
             armrotvec.Y *= npc.spriteDirection;
             float armrot = armrotvec.ToRotation();

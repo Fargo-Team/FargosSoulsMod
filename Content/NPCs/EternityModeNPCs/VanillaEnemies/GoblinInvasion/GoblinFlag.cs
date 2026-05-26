@@ -219,6 +219,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             NPC.hide = true;
             NPC.dontTakeDamage = true;
             NPC.lifeMax = 1;
+            NPC.ShowNameOnHover = false;
             base.SetDefaults();
         }
         public override void SetStaticDefaults()

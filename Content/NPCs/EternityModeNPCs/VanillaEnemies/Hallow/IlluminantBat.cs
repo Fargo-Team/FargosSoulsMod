@@ -35,16 +35,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
 
         public override bool SafePreAI(NPC npc)
         {
-            if (State == 1 || IsFakeBat)
+            if (IsFakeBat)
             {
                 Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
                 new SmallSparkle(randpos, Main.rand.NextVector2Circular(3, 3), Color.HotPink, Main.rand.NextFloat(0.6f, 1.2f), 10).Spawn();
             }
             if (State == 1)
             {
-                npc.velocity *= 0.9f;
+                if (Counter == 0)
+                {
+                    Player culprit = Main.player[npc.lastInteraction];
+                    if (culprit != null && culprit.Alive())
+                        npc.velocity = Vector2.UnitX.RotateTowards(npc.DirectionTo(culprit.Center).ToRotation(), 5).RotatedByRandom(MathHelper.PiOver2) * -12;
+                    else npc.velocity = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 8;
+                    for (int i = 0; i < 12; i++)
+                    {
+                        Vector2 randpos = npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height));
+                        new SmallSparkle(randpos, Main.rand.NextVector2Circular(9, 9), Color.HotPink with { A = 0 }, Main.rand.NextFloat(0.6f, 1.2f), 30).Spawn();
+                    }
+                }
                 npc.dontTakeDamage = true;
-                if (Counter++ >= 30)
+                if (Counter++ >= 10)
                 {
                     npc.active = false;
                     if (npc.DeathSound != null)
@@ -66,6 +77,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                                     Main.npc[bat].lavaImmune = true;
                                     Main.npc[bat].noTileCollide = true;
                                     Main.npc[bat].alpha = 255;
+                                    Main.npc[bat].scale *= 0.9f;
                                     Main.npc[bat].ShowNameOnHover = false;
                                     Main.npc[bat].GetGlobalNPC<IlluminantBat>().IsFakeBat = true;
                                 }
@@ -73,6 +85,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                                 {
                                     Main.npc[bat].FargoSouls().CanHordeSplit = false;
                                     Main.npc[bat].life = npc.life;
+                                    Main.npc[bat].velocity = npc.velocity;
                                 }
                             }
                         }

@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 DrawSwordGlow(npc, spriteBatch, Color.Lerp(new(0, 0, 0, 0), new Color(50, 0, 100), time / 60f));
             }
 
-            DrawSwordArm(npc, spriteBatch, drawColor);
+            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12)));
             return false;
         }
         public override bool SafePreAI(NPC npc)

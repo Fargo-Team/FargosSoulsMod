@@ -13,8 +13,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         {
             base.OnFirstTick(npc);
 
-            if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, Main.rand.Next(5));
+            //if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
+                //EModeGlobalNPC.Horde(npc, Main.rand.Next(5));
         }
     }
 }

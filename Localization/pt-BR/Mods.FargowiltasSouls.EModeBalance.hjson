@@ -20,7 +20,6 @@ OOASet: O bônus de conjunto aumenta o dano de invocação mínimo quando você 
 MiningHelmet: Aumenta a taxa de criação do Minerador Zumbi
 MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias
 MoonsWaves: Morrer diminui o progresso da onda
-//WhipSpeed: Does not benefit from melee speed bonuses
 WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 // DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -29,7 +28,6 @@ WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 MinionStack: O dano dos lacaios diminui ao invocar mais de 3 cópias (o limite do efeito é 12)
 SummonMulticlass: O dano por lacaios diminui quando você ataca usando outras classes (exceto no EdA)
 // ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
-IceBarrier: Modo Eternidade: 10% de redução nos danos
 // SwordRework: Reworked broadsword swing animation
 // SpearRework: Reworked spear swing animation
 // PalladiumPikeRework: Greatly increases life regeneration and heal 1 HP (1/2 second cooldown)
@@ -73,7 +71,7 @@ IceBarrier: Modo Eternidade: 10% de redução nos danos
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
-// TitaniumWeapon: +25% attack speed for 4 seconds after you take damage
-// AdamantiteWeapon: +5% attack speed on hit, up to 25%, decaying over time
+// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
+// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
 // ImprovedGroundMinion: Improved minion targetting behaviour
 // ManaRegen: Part of effect is now granted by default

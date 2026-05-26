@@ -158,7 +158,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.penetrate = (int)Strength * 3;
                         Projectile.timeLeft = 600;
 
-                        owner.FargoSouls().SyncLocalMousePosition();
+                        if (Projectile.owner == Main.myPlayer)
+                        {
+                            FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                        }
                         StoredDamageBuff = (int)Strength * 10;
                         if (!Main.dedServ)
                             SoundEngine.PlaySound(SoundID.DD2_WyvernDiveDown with { Pitch = (-0.2f * Strength) + 0.2f }, Projectile.Center);

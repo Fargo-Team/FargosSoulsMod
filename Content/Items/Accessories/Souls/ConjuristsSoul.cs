@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.ImpStaff)
             //hm weps
             .AddIngredient(ItemID.CoolWhip)
-            .AddIngredient(ItemID.OpticStaff)
+            .AddIngredient(ItemID.SanguineStaff)
             //.AddIngredient(ItemID.DeadlySphereStaff)
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
             //.AddIngredient(ItemID.MaceWhip) // Morningstar

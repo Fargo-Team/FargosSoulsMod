@@ -97,3 +97,18 @@ ReviveAchievement: {
 	FriendlyName: Неважно, сколько раз вы падали
 	Description: Одолейте босса после воскрешения от зачарования ископаемого или похожего аксессуара.
 }
+
+AbominationnAchievement: {
+	FriendlyName: Несезонный овощ
+	Description: Победите Отвратта — среднего, самого страшного из трёх собратьев.
+}
+
+DevianttAchievement: {
+	FriendlyName: Занавес опускается
+	Description: Победите Девиантт — младшую, самую энергичную из трёх собратьев.
+}
+
+MutantAchievement: {
+	FriendlyName: Ужас
+	Description: Победите Мутанта — старшего, самого сильного из трёх собратьев.
+}

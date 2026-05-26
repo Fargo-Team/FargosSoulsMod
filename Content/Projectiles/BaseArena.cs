@@ -1,6 +1,7 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Souls;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -114,11 +115,17 @@ namespace FargowiltasSouls.Content.Projectiles
                         movement *= difference < speed ? difference : speed;
                         player.position += movement;
 
-                        for (int i = 0; i < 20; i++)
+                        if (player.FargoSouls().GoldShell)
+                            player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
+
+                        if (dustType > 0)
                         {
-                            int d = Dust.NewDust(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 2.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 5f;
+                            for (int i = 0; i < 20; i++)
+                            {
+                                int d = Dust.NewDust(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 2.5f);
+                                Main.dust[d].noGravity = true;
+                                Main.dust[d].velocity *= 5f;
+                            }
                         }
                         if (speed <= 60f)
                         {

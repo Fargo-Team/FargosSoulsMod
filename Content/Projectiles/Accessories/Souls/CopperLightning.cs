@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             int length = ProjectileID.Sets.TrailCacheLength[Type];
-            for (int i = 0; i < length; i++)
+            for (int i = 1; i < length; i++)
             {
                 int oldFrameY = Math.Abs(Projectile.frame + (Projectile.frameCounter - i) % Main.projFrames[Type]) * sizeY;
                 Rectangle oldRect = new(0, oldFrameY, texture.Width, sizeY);

@@ -702,8 +702,8 @@ RazorBlade.DisplayName: Острое лезвие
 MutantShadowHand.DisplayName: Теневая рука
 TwentyTwo.DisplayName: Двадцать два
 MutantSlimeSpike.DisplayName: Слизневый шип
-MutantSansBeam.DisplayName: Крушитель Голема
-MutantSansHead.DisplayName: Голова Голема
+MutantGolemBeam.DisplayName: Крушитель Голема
+MutantGolemHead.DisplayName: Голова Голема
 MoonBowHeld.DisplayName: Лунный лук Держ
 MoonBowPortal.DisplayName: Лунный лук портал
 FlightBall.DisplayName: Перо полёта
@@ -993,4 +993,8 @@ RefractorBlasterHoldout.DisplayName: Преломляющий бластер
 AcornPileProjectile.DisplayName: Кучка желудей
 LooseSpikeBall.DisplayName: Шипастый шар
 ShadowMimicBallofFire.DisplayName: Шар огня
+// EscarghostSlam.DisplayName: Escarghost Slam
+// DestroyerWhipLaser.DisplayName: Death Laser
+// SandWave.DisplayName: Sand Wave
+// BoneRain.DisplayName: Bone Rain
 // GoblinFlagAura.DisplayName: Goblin Flag Aura

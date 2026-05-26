@@ -165,8 +165,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                             recoilTime = 4;
 
                             SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
-                            player.FargoSouls().SyncLocalMousePosition();
-                            FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI);
+                            if (Projectile.owner == Main.myPlayer)
+                            {
+                                FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(Main.MouseWorld) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI);
+                            }
                             int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
                             Main.gore[i].timeLeft = 5;
                             Projectile.ai[1] = 45;

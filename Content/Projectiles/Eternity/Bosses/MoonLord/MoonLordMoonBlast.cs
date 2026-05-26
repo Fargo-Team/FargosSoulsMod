@@ -1,11 +1,12 @@
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class MoonLordMoonBlast : MoonLordSunBlast
     {
@@ -24,6 +25,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
             {
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            //overrides EarthChainBlast OnKill
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, secondLoop: false);
         }
     }
 }

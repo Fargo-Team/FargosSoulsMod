@@ -1,4 +1,5 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -36,6 +37,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             Projectile.timeLeft = 0;
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
+        }
+
+        public override void OnKill(int timeleft)
+        {
+            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, velocityMult: 3);
+            Projectile.position = Projectile.Center;
+            Projectile.width = Projectile.height = 208;
+            Projectile.Center = Projectile.position;
         }
     }
 }

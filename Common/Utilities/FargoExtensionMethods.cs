@@ -181,6 +181,36 @@ namespace FargowiltasSouls //lets everything access it without using
             int frameY = projectile.frame * sizeY;
             return new(0, frameY, texture.Width, sizeY);
         }
+        
+        /// <summary>
+        /// Checks whether the NPC is a bestiary dummy. <para/>
+        /// Additionally checks if the NPC is the preview portrait or the full portrait.
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="preview"></param>
+        /// <returns></returns>
+        public static bool IsBestiaryDummy(this NPC npc, bool preview, out bool hovered)
+        {
+            if (!npc.IsABestiaryIconDummy || npc.FargoSouls().IsABestiaryPreview == null)
+            {
+                hovered = false;
+                return false;
+            }
+            hovered = npc.FargoSouls().BestiaryHovered;
+            bool value = npc.FargoSouls().IsABestiaryPreview.Value;
+            return !value ^ preview;
+        }
+
+        /// <summary>
+        /// Checks if the entity has line of sight to the given position
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="sightPosition"></param>
+        /// <returns></returns>
+        public static bool HasLineOfSight(this Entity entity, Vector2 sightPosition)
+        {
+            return Collision.CanHitLine(entity.Center, 1, 1, sightPosition, 1, 1);
+        }
 
         /// <summary>
         /// Spawns a projectie from this source NPC. <br></br>

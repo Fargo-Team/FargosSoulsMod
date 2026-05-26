@@ -58,15 +58,13 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
         public Vector2 LockVector1 = new(0, 0);
         public Vector2 LockVector2 = new(0, 0);
-        public Vector2 LockVector3 = new(0, 0);
-        public Vector2 AuraCenter = new(0, 0);
+
 
         private double rotspeed = 0;
         public double rot = 0;
 
         private bool useDR;
         private bool phaseProtectionDR;
-        private bool DoAura;
 
         public bool PhaseOne = true;
         private bool droppedSummon = false;
@@ -389,58 +387,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
 
             if (State != (int)States.Opening) //do not check during spawn anim
-            {
-                //Aura
-                if (DoAura)
-                {
-                    if (dustcounter > 5 && (DoAura && State == (int)States.RuneExpand)) //do dust instead of runes during rune expand attack
-                    {
-                        for (int l = 0; l < 180; l++)
-                        {
-                            double rad2 = 2.0 * l * (MathHelper.Pi / 180.0);
-                            double dustdist2 = 1200.0;
-                            int DustX2 = (int)AuraCenter.X - (int)(Math.Cos(rad2) * dustdist2);
-                            int DustY2 = (int)AuraCenter.Y - (int)(Math.Sin(rad2) * dustdist2);
-                            int DustType = Main.rand.NextFromList(DustID.YellowTorch, DustID.PinkTorch, DustID.UltraBrightTorch);
-                            int i = Dust.NewDust(new Vector2(DustX2, DustY2), 1, 1, DustType, Scale: 1.5f);
-                            Main.dust[i].noGravity = true;
-                        }
-                        dustcounter = 0;
-                    }
-                    dustcounter++;
-
-                    float distance = AuraCenter.Distance(Main.LocalPlayer.Center);
-                    float threshold = 1200f;
-                    Player player = Main.LocalPlayer;
-                    if (player.active && !player.dead && !player.ghost) //pull into arena
-                    {
-                        if (distance > threshold && distance < threshold * 4f)
-                        {
-                            if (distance > threshold * 2f)
-                            {
-                                player.Incapacitate();
-                                player.velocity.X = 0f;
-                                player.velocity.Y = -0.4f;
-                            }
-
-                            Vector2 movement = AuraCenter - player.Center;
-                            float difference = movement.Length() - threshold;
-                            movement.Normalize();
-                            movement *= difference < 17f ? difference : 17f;
-                            player.position += movement;
-
-                            for (int i = 0; i < 10; i++)
-                            {
-                                int DustType = Main.rand.NextFromList(DustID.YellowTorch, DustID.PinkTorch, DustID.UltraBrightTorch);
-                                int d = Dust.NewDust(player.position, player.width, player.height, DustType, 0f, 0f, 0, default, 1.25f);
-                                Main.dust[d].noGravity = true;
-                                Main.dust[d].velocity *= 5f;
-                            }
-                        }
-                    }
-                }
-                AuraCenter = NPC.Center;
-
+            {            
                 //Targeting
                 if (!Player.active || Player.dead || Player.ghost || NPC.Distance(Player.Center) > 2400)
                 {
@@ -456,7 +403,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 }
                 NPC.timeLeft = 60;
             }
-            DoAura = WorldSavingSystem.MasochistModeReal; //reset aura status
 
             switch ((States)State)
             {
@@ -606,7 +552,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Charging = false;
             Flying = false;
             useDR = true;
-            DoAura = true;
             NPC.velocity *= 0.95f;
 
             NPC.ai[3] = 0; //no periodic nuke
@@ -1502,7 +1447,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (AttackF1)
             {
-                LockVector3 = NPC.Center;
                 AttackF1 = false;
                 NPC.netUpdate = true;
                 SoundEngine.PlaySound(ScreechSound1, NPC.Center);
@@ -1519,7 +1463,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Flying = false;
 
             HitPlayer = true;
-            AuraCenter = LockVector3; //lock arena in place during charges
 
             float chargecount = PhaseOne ? 3f : 4f;
 
@@ -1688,12 +1631,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 RandomOffset = 0;
                 SoundEngine.PlaySound(ScreechSound1, NPC.Center);
                 NPC.rotation = NPC.DirectionTo(Player.Center).ToRotation() + MathHelper.PiOver2;
-                LockVector3 = NPC.Center;
 
                 RuneFormationTimer = 0;
                 RuneFormation = Formations.Shield;
             }
-            AuraCenter = LockVector3;
 
             Flying = false;
             Charging = false;
@@ -1835,7 +1776,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (AttackF1)
             {
-                LockVector3 = NPC.Center;
                 AttackF1 = false;
                 NPC.netUpdate = true;
                 Flying = false;
@@ -1845,7 +1785,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 RuneFormation = Formations.Shield;
                 RuneFormationTimer = 0;
             }
-            AuraCenter = LockVector3;
 
             Vector2 TpPos = new(Player.Center.X, Player.Center.Y - 400f);
 
@@ -2005,7 +1944,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
             if (AttackF1)
             {
-                LockVector3 = NPC.Center;
                 AttackF1 = false;
                 NPC.netUpdate = true;
                 Flying = true;
@@ -2018,7 +1956,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 GunRotation = NPC.DirectionTo(player.Center).ToRotation();
 
             }
-            AuraCenter = LockVector3;
 
             NPC.damage = 0; // (int)(NPC.defDamage * 0.75f);
 
@@ -2763,37 +2700,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     foreach (Rune rune in PredrawRunes)
                     {
                         DrawRune(rune, spriteBatch, drawColor);
-                    }
-                }
-
-                //draw arena runes
-                if (DoAura)
-                {
-                    const int AuraRuneCount = 48;
-                    for (int i = 0; i < AuraRuneCount; i++)
-                    {
-                        float rotation = (RuneFormation == Formations.Gun || OldRuneFormation == Formations.Gun) ? BodyRotation / MathHelper.Lerp(1, 3, FormationLerp) : BodyRotation;
-                        float drawRot = (float)(rotation + Math.PI * 2 / AuraRuneCount * i);
-                        AtlasTexture RuneTexture = GetTexture("FargowiltasSouls." + $"Rune{(i % RuneCount) + 1}");
-                        Vector2 drawPos = AuraCenter + drawRot.ToRotationVector2() * (1100 + RuneDistance) - screenPos;
-                        float RuneRotation = drawRot + MathHelper.PiOver2;
-
-                        //rune glow
-                        for (int j = 0; j < AuraRuneCount; j++)
-                        {
-                            Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 1f;
-                            Color glowColor;
-
-                            if (i % 3 == 0) //cyan
-                                glowColor = new Color(0f, 1f, 1f, 0f) * 0.7f;
-                            else if (i % 3 == 1) //yellow
-                                glowColor = new Color(1f, 1f, 0f, 0f) * 0.7f;
-                            else //pink
-                                glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
-
-                            Utilities.Draw(spriteBatch, RuneTexture, drawPos + afterimageOffset, null, glowColor, RuneRotation, RuneTexture.Size * 0.5f, new Vector2(NPC.scale), SpriteEffects.None);
-                        }
-                        Utilities.Draw(spriteBatch, RuneTexture, drawPos, null, Color.White, RuneRotation, new Vector2(RuneTexture.Width / 2, RuneTexture.Height / 2), new Vector2(NPC.scale), SpriteEffects.None);
                     }
                 }
 

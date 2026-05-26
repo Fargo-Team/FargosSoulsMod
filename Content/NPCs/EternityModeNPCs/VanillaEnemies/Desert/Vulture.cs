@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -114,6 +115,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                         {
                             Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.3f) * 5, ModContent.ProjectileType<VultureFeather>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1f);
                         }
+                    }
+
+                    if (Main.rand.NextBool(8))
+                    {
+                        new FeatherParticle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), npc.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, Color.Lerp(Color.Tan, Color.Black, 0.5f), 0.6f, 60).Spawn();
                     }
 
                     SwoopTimer++;

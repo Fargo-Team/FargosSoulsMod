@@ -158,9 +158,11 @@ namespace FargowiltasSouls.Core.Systems
             PlacedMutantStatue = false;
         }
 
-        public override void OnWorldLoad() => ResetFlags();
+        //public override void OnWorldLoad() => ResetFlags();
 
-        public override void OnWorldUnload() => ResetFlags();
+        //public override void OnWorldUnload() => ResetFlags();
+
+        public override void ClearWorld() => ResetFlags();
 
         public override void SaveWorldData(TagCompound tag)
         {
@@ -308,6 +310,8 @@ namespace FargowiltasSouls.Core.Systems
             SkipMutantP1 = reader.ReadInt32();
             VagrantSoulCount = reader.ReadInt32();
             DownedTyrantlion = reader.ReadBoolean();
+            DownedEater = reader.ReadBoolean();
+            DownedBrain = reader.ReadBoolean();
 
             BitsByte flags = reader.ReadByte();
             DownedBetsy = flags[0];
@@ -358,6 +362,8 @@ namespace FargowiltasSouls.Core.Systems
             writer.Write(SkipMutantP1);
             writer.Write(VagrantSoulCount);
             writer.Write(DownedTyrantlion);
+            writer.Write(DownedEater);
+            writer.Write(DownedBrain);
 
             writer.Write(new BitsByte
             {

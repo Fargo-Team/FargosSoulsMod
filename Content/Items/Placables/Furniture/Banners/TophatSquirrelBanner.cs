@@ -17,6 +17,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
             Item.SetShopValues(ItemRarityColor.Blue1, Item.buyPrice(silver: 10));
         }
     }
+    [LegacyName("TophatSquirrelBannerSheet")]
     public class TophatSquirrelBannerTile : ModBannerTile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);

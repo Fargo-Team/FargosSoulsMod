@@ -3626,7 +3626,7 @@ EgyptianFlail: {
 	// DisplayName: Nekhakha
 	/* Tooltip:
 		'''
-		Your summons will focus struck enemies
+		{$CommonItemTooltip.Whips}
 		Occasionally causes shadowflame explosions
 		''' */
 }
@@ -3671,7 +3671,8 @@ ElectricWhip: {
 	// DisplayName: Voltaic Chain
 	/* Tooltip:
 		'''
-		Whip enemies to fire chain lightning from nearby minions, up to 4 times per swing
+		{$CommonItemTooltip.Whips}
+		Strike enemies to fire jolts from nearby minions
 		'The lifeblood of a defeated foe...'
 		''' */
 }
@@ -3680,8 +3681,10 @@ TheDestroyer: {
 	// DisplayName: The Destroyer
 	/* Tooltip:
 		'''
-		Whip your minions to fire a laser at a nearby enemy, up to 6 times per swing
-		Every 20th swing, the destroyer breaks loose and tracks your mouse for 5 seconds
+		25 summon tag damage
+		10% summon tag critical strike chance
+		{$CommonItemTooltip.Whips}
+		Strike enemies to fire a laser from nearby minions
 		'The reward for a mighty rematch...'
 		''' */
 }
@@ -4384,5 +4387,25 @@ MutantTrophy: {
 
 TrojanSquirrelTrophy: {
 	DisplayName: Troféu do Esquilo de Tróia
+	// Tooltip: ""
+}
+
+PlanksFence: {
+	// DisplayName: Living Wood Planks Fence
+	// Tooltip: ""
+}
+
+FlonxMountItem: {
+	// DisplayName: Flonx Mount Item
+	// Tooltip: ""
+}
+
+PlanksPanelFence: {
+	// DisplayName: Living Wood Planks Panel Fence
+	// Tooltip: ""
+}
+
+PlanksBeam: {
+	// DisplayName: Living Wood Planks Beam
 	// Tooltip: ""
 }

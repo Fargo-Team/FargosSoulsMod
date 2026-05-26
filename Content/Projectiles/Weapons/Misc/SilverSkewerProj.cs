@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 {
                     if (!Main.mouseLeft && Charge > 25)
                     {
-                        player.FargoSouls().SyncLocalMousePosition();
+                        FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * (8f + 15f * ChargeLevel);
                         Projectile.damage = (int)(Projectile.damage * (1f + LumUtils.InverseLerp(25f / MaxCharge, 1f, ChargeLevel))); //modify this to change damage charge
                         ThrowState = 1;

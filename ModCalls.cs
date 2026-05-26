@@ -18,6 +18,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using static FargowiltasSouls.FargowiltasSouls;
+using FargowiltasSouls.Common.Collections;
 
 namespace FargowiltasSouls
 {
@@ -666,6 +667,35 @@ namespace FargowiltasSouls
             var stack = (int)argsWithoutCommand[1];
 
             return new DeviQuestReward(id, stack);
+        }
+    }
+
+    internal sealed class RegisterPassiveItemCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "AddPassiveItem";
+            yield return "RegisterPassiveItem";
+            yield return "AddPassiveInventoryItem";
+            yield return "RegisterPassiveInventoryItem";
+            yield return "AddInventoryItem";
+            yield return "RegisterInventoryItem";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            yield return typeof(int); // type
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            var id = (int)argsWithoutCommand[0];
+            if (id.IsWithinBounds(ContentSamples.ItemsByType.Count))
+            {
+                SoulsItemSets.HasPassiveInventoryEffects[id] = true;
+                return true;
+            }
+            return false;
         }
     }
 }

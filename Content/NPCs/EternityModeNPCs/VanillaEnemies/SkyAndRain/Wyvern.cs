@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                                 SoundEngine.PlaySound(SoundID.Item60, npc.Center);
                                 for (int i = 0; i < 10; i++)
                                 {
-                                    Color color = Main.rand.NextBool(3) ? Color.ForestGreen : Color.White;
+                                    Color color = Main.rand.NextBool(3) ? Color.Lerp(Color.ForestGreen, Color.White, 0.5f) : Color.White;
                                     FeatherParticle p = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 100, -npc.velocity.RotatedByRandom(MathHelper.ToRadians(80)) * Main.rand.NextFloat(0.2f, 0.8f), color, 1, 120);
                                     p.Spawn();
                                 }
@@ -268,7 +268,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     SoundEngine.PlaySound(SoundID.Item60, npc.Center);
                     for (int i = 0; i < 10; i++)
                     {
-                        Color color = Main.rand.NextBool(3) ? Color.ForestGreen : Color.White;
+                        Color color = Main.rand.NextBool(3) ? Color.Lerp(Color.ForestGreen, Color.White, 0.5f) : Color.White;
                         FeatherParticle p = new(npc.Center, (npc.rotation + MathHelper.PiOver2).ToRotationVector2().RotatedByRandom(MathHelper.ToRadians(130)) * Main.rand.NextFloat(1, 10), color, 1, 120);
                         p.Spawn();
                     }

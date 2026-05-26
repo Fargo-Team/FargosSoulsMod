@@ -185,6 +185,10 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.DungeonGuardian:
                     {
                         emodeRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SinisterIcon>()));
+                        Condition downedSkele = Condition.DownedSkeletron;
+                        LeadingConditionRule dgRule = new(new SimpleItemDropRuleCondition(Language.GetText("Mods.FargowiltasSouls.Conditions.NotDownedSkeletron"), downedSkele.Predicate, ShowItemDropInUI.Always));
+                        emodeRule.OnSuccess(dgRule);
+                        dgRule.OnFailedConditions(ItemDropRule.Common(ModContent.ItemType<CultistSummon>()));
                     }
                     break;
                 case NPCID.EaterofWorldsBody or NPCID.EaterofWorldsHead or NPCID.EaterofWorldsTail: //just to be sure
@@ -308,20 +312,12 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.UndeadMiner:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(4, ItemID.MiningPants, ItemID.MiningShirt));
                     break;
-                case var _ when Mimics.Contains(npc.type):
-                    switch (npc.type)
-                    {
-                        case NPCID.BigMimicCorruption:
-                            break;
-                        case NPCID.BigMimicCrimson:
-                            break;
-                        case NPCID.BigMimicHallow:
-                            break;
-                        case NPCID.BigMimicJungle:
-                            int[] items = [ItemID.AngelStatue, ItemID.FartinaJar, ItemID.StinkPotion, ItemID.Coal, ItemID.RedPotion, ItemID.GoldenShower, ItemID.MasterBait, ItemID.WaterGun, ItemID.PoopBlock, ItemID.GelBalloon];
-                            npcLoot.RemoveWhere(rule => rule is CommonDrop drop && items.Contains(drop.itemId) && FargoSoulsUtil.LockJungleMimicDrops(npcLoot, rule));
-                            break;
-                    }
+                case NPCID.MeteorHead:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Meteorite, 2, 1, 2));
+                    break;
+                case NPCID.BigMimicJungle:
+                    int[] items = [ItemID.AngelStatue, ItemID.FartinaJar, ItemID.StinkPotion, ItemID.Coal, ItemID.RedPotion, ItemID.GoldenShower, ItemID.MasterBait, ItemID.WaterGun, ItemID.PoopBlock, ItemID.GelBalloon];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && items.Contains(drop.itemId) && FargoSoulsUtil.LockJungleMimicDrops(npcLoot, rule));
                     break;
                 case NPCID.LostGirl or NPCID.Nymph:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<NymphsPerfume>(), 3));
@@ -332,9 +328,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.Tim:
                     npcLoot.Add(ItemDropRule.ByCondition(new EModeDropCondition(), ModContent.ItemType<TimsConcoction>(), 3));
-                    break;
-                case NPCID.WalkingAntlion:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new DownedEvilBossDropCondition(), ItemID.FastClock, 50));
                     break;
                 #endregion
                 case NPCID.Everscream:
@@ -349,9 +342,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.LavaSlime:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.LavaCharm, 100));
-                    break;
-                case NPCID.Derpling:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.TrifoldMap, 50));
                     break;
                 case NPCID.DoctorBones:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<CrystalSkull>(), 2));
@@ -368,9 +358,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.BrainScrambler:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.BrainScrambler, 100));
-                    break;
-                case NPCID.CultistArcherWhite:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<CultistSummon>(), 100));
                     break;
                 case var _ when MushroomEnemies.Contains(npc.type):
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));

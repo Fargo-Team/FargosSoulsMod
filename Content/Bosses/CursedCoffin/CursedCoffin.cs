@@ -33,6 +33,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         private static Asset<Texture2D> BackTexture;
 
+        private static Asset<Texture2D> GlowTexture;
+
+        private static Asset<Texture2D> MaskGlowTexture;
+
         #region Variables
         float DrawcodeOpacity = 0f;
 
@@ -99,7 +103,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             ]);
 
             if (!Main.dedServ)
+            {
                 BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back").Asset;
+                GlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Glow").Asset;
+                MaskGlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_MaskGlow").Asset;
+            }
+
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
@@ -265,6 +274,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Texture2D bodytexture = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Texture2D backTexture = BackTexture.Value;
+            Texture2D glowTexture = GlowTexture.Value;
+            Texture2D maskGlowTexture = MaskGlowTexture.Value;
+
             Vector2 drawPos = NPC.Center - screenPos;
             SpriteEffects spriteEffects = NPC.direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = NPC.frame.Size() / 2;
@@ -313,6 +325,20 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             spriteBatch.Draw(backTexture, drawPos, null, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(glowTexture, drawPos, NPC.frame, Color.White, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+
+            if (!spirit)
+            {
+                float shakeFactor = 1;
+                if (StateMachine.StateStack.Count != 0 && StateMachine.CurrentState.Identifier == BehaviorStates.PhaseTransition)
+                    shakeFactor = 3 + 5 * (Timer / 60);
+                Color glowColor = GlowColor;
+                int glowTimer = (int)(Main.GlobalTimeWrappedHourly * 60) % 60;
+                DrawData oldGlow = new(maskGlowTexture, drawPos + Main.rand.NextVector2Circular(shakeFactor, shakeFactor), NPC.frame, glowColor * DrawcodeOpacity * (0.75f + 0.25f * MathF.Sin(MathF.Tau * glowTimer / 60f)), NPC.rotation, new Vector2(bodytexture.Width / 4, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]), NPC.scale, spriteEffects, 0);
+                GameShaders.Misc["LCWingShader"].UseColor(Color.Purple).UseSecondaryColor(Color.Black);
+                GameShaders.Misc["LCWingShader"].Apply(oldGlow);
+                oldGlow.Draw(spriteBatch);
+            }
 
             return false;
         }

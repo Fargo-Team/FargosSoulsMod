@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
 {
     public class TavernkeepPortal : ModNPC
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/OOA", Name);
 
         public override void SetStaticDefaults()
         {

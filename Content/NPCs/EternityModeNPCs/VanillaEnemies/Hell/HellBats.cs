@@ -23,11 +23,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 npc.lifeMax = 300;
             }
         }
+
         public override bool SafePreAI(NPC npc)
         {
             if (Death)
             {
                 Timer++;
+                npc.frameCounter++;
                 if (!npc.HasPlayerTarget)
                 {
                     npc.TargetClosest();
@@ -36,31 +38,36 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 {
                     if (Timer < DeathChargeTime * 0.2f)
                     {
-                        float spd = 0.2f;
+                        float spd = 0.3f;
                         npc.velocity += npc.DirectionTo(Main.player[npc.target].Center) * spd;
                     }
                     else
                     {
-                        npc.velocity *= 0.94f;
+                        //npc.velocity *= 0.94f;
                     }
                 }
+
+                if (Timer >= DeathChargeTime)
+                {
+                    npc.life = 0;
+                    npc.velocity = Vector2.Zero;
+                    npc.dontTakeDamage = false;
+                    npc.checkDead();
+                }
+
                 int dAmount = (int)(6 * (float)Timer / DeathChargeTime);
                 for (int i = 0; i < dAmount; i++)
                 {
                     float vel = 12f * (float)Timer / DeathChargeTime;
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, Scale: 4f);
+                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Torch, Scale: 2f);
                     Main.dust[d].velocity = (Main.dust[d].position - npc.Center).SafeNormalize(Vector2.UnitX) * vel;
                     Main.dust[d].noGravity = true;
-                }
-                if (Timer >= DeathChargeTime)
-                {
-                    npc.life = 0;
-                    npc.dontTakeDamage = false;
-                    npc.checkDead();
+                    Main.dust[d].velocity += npc.velocity;
                 }
             }
             return base.SafePreAI(npc);
         }
+
         public override bool CheckDead(NPC npc)
         {
             if (Death && Timer >= DeathChargeTime)
@@ -70,10 +77,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             npc.life = 1;
             npc.active = true;
             Death = true;
-            npc.dontTakeDamage = true;
+            //npc.dontTakeDamage = true;
+            npc.knockBackResist = 0.01f;
             npc.netUpdate = true;
             return false;
         }
+
+        public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
+        {
+            if (Death)
+                modifiers.SetMaxDamage(1);
+        }
+
+        public override bool? DrawHealthBar(NPC npc, byte hbPosition, ref float scale, ref Vector2 position) => Death ? false : base.DrawHealthBar(npc, hbPosition, ref scale, ref position);
+
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (Death)

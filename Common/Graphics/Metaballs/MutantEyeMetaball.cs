@@ -13,16 +13,16 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override bool ShouldRender => ActiveParticleCount >= 1;
 
-        public override Color EdgeColor => Color.LightSkyBlue;
+        public override Color EdgeColor => Color.DodgerBlue;
 
         public override Func<Texture2D>[] LayerTextures =>
         [
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/MutantEyePixel").Value
+        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/CosmosMetaballLayer").Value
         ];
 
         public override bool LayerIsFixedToScreen(int layerIndex) => true;
 
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 7f;
+        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 7f && particle.ExtraInfo[0] == 0;
         public override bool DrawnManually => true;
         public override void Load()
         {
@@ -45,10 +45,18 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
         }
         public override void UpdateParticle(MetaballInstance particle)
         {
-            ref float timer = ref particle.ExtraInfo[0];
-            particle.Size *= 0.86f;
-            particle.Velocity *= 0.96f;
-            particle.Velocity += Main.rand.NextVector2Circular(0.3f, 0.3f);
+            ref float sizeToGrow = ref particle.ExtraInfo[0];
+            if (particle.Size < sizeToGrow)
+            {
+                particle.Size *= 1.5f;
+                particle.Velocity += Main.rand.NextVector2Circular(0.3f, 0.3f);
+            }
+            else
+            {
+                sizeToGrow = 0;
+                particle.Size *= 0.9f;
+                particle.Velocity *= 0.9f;
+            }
         }
     }
 }

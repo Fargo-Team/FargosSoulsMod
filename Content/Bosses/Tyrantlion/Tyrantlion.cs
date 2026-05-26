@@ -171,8 +171,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             NPC.knockBackResist = 0f;
 
-            NPC.width = 88;
-            NPC.height = 128;
+            NPC.width = BaseWidth;
+            NPC.height = BaseHeight;
 
             NPC.npcSlots = 3;
 

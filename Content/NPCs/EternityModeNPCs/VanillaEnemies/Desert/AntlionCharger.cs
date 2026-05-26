@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Bosses.Tyrantlion;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -61,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     npc.rotation = MathHelper.Lerp(npc.rotation, desiredRot, 1f);
 
                     Vector2 mouthpos = npc.Center + new Vector2(30 * npc.direction, npc.height / 10).RotatedBy(npc.rotation);
-                    Dust d = Dust.NewDustPerfect(mouthpos + Main.rand.NextVector2Circular(1, 1), DustID.YellowStarfish, Scale: 1.5f);
+                    Dust d = Dust.NewDustPerfect(mouthpos + Main.rand.NextVector2Circular(1, 1), ModContent.DustType<DuneDiggerDust>(), Scale: 1.5f);
                     if (!Main.rand.NextBool(3))
                         d.noGravity = true;
                     else d.scale *= 0.7f;

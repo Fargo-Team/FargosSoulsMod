@@ -27,11 +27,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             target.AddBuff(ModContent.BuffType<SqueakyToyBuff>(), 120);
             target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
 
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.Parrots");
+            /*LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.Parrots");
             if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && npc.type == NPCID.Parrot && !target.Male)
             {
                 target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
-            }
+            }*/
         }
 
         public override bool CheckDead(NPC npc)

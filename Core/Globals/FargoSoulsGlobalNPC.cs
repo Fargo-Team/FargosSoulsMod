@@ -125,6 +125,13 @@ namespace FargowiltasSouls.Core.Globals
 
         static HashSet<int> RareNPCs = [];
 
+        /// <summary>
+        /// If true, this NPC corresponds to the miniature portrait displayed in the bestiary. <para/>
+        /// If false, this NPC corresponds to the full portrait displayed in the bestiary. <para/>
+        /// If null, this NPC does not correspond to any bestiary dummy.
+        /// </summary>
+        public bool? IsABestiaryPreview = null;
+        public bool BestiaryHovered = false;
         #endregion
         public override void Load()
         {
@@ -577,10 +584,13 @@ namespace FargowiltasSouls.Core.Globals
             {
                 if (!Main.rand.NextBool(4))
                 {
-                    int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2f;
-                    Main.dust[d].scale += 1f;
+                    int d = Dust.NewDust(npc.position + npc.velocity, npc.width, npc.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
+                    Main.dust[d].noGravity = true;
+                    Main.dust[d].velocity *= 0.5f;
+                    Main.dust[d].velocity.Y -= 5;
+                    Main.dust[d].fadeIn = 2f;
                 }
+                Lighting.AddLight(npc.Center, TorchID.Crimson);
             }
 
             if (BloodDrinker && !Main.gamePaused)

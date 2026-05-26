@@ -1,5 +1,7 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -19,7 +21,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void SetStaticDefaults()
         {
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
-            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<GeminiGlaives>();
         }
 
         public override void SetDefaults()
@@ -56,18 +57,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return false;
         }
 
-        /*
+        
         public override void AddRecipes()
         {
             CreateRecipe()
             .AddIngredient(ItemID.OpticStaff)
-            .AddIngredient(null, "TwinRangs")
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerTwins"))
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-
+            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient(ItemID.LunarBar, 15)
+            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
-        */
+        
     }
 }

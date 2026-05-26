@@ -17,7 +17,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
@@ -41,7 +40,6 @@ namespace FargowiltasSouls.Core.Globals
         public int LacCloudTimer;
 
         public bool PaladinsShield;
-        public bool isWaterEnemy;
         public bool BeingSuckedByDread;
 
         //public List<int> auraDebuffs = new List<int>();
@@ -282,7 +280,7 @@ namespace FargowiltasSouls.Core.Globals
             int y = spawnInfo.SpawnTileY;
             bool cavern = spawnInfo.Player.ZoneRockLayerHeight;
             bool underground = spawnInfo.Player.ZoneDirtLayerHeight;
-            bool surface =  !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
+            bool surface = !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
             bool wideUnderground = cavern || underground;
             bool underworld = spawnInfo.Player.ZoneUnderworldHeight;
             bool sky = spawnInfo.Sky;
@@ -367,8 +365,6 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.AngryNimbus] = .1f;
                         }
 
-                        if (day && NPC.downedGolemBoss && (noBiome || dungeon) && normalSpawn)
-                            pool[NPCID.CultistArcherWhite] = .01f;
                         float scoutRate = 0.07f;
                         int xFromSpawn = Math.Abs(x - Main.spawnTileX);
                         bool goblinCondition = (xFromSpawn > Main.maxTilesX / 3 || Main.remixWorld) && noBiome && normalSpawn;
@@ -562,7 +558,7 @@ namespace FargowiltasSouls.Core.Globals
 
         public static List<int> CrimsonEnemies =
         [
-            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime, 
+            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime,
             NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.FloatyGross
         ];
 

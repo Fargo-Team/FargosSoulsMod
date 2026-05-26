@@ -346,6 +346,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                 vel.X += Main.rand.NextFloat(-1, 1) * 4f;
                                 vel.Y -= Main.rand.NextFloat(0, 1) * 6f;
                                 vel *= 2;
+                                vel += npc.velocity;
                                 int d = Dust.NewDust(npc.Center + vel, 10, 10, DustID.Torch, vel.X, vel.Y, Scale: 2f);
                                 Main.dust[d].noGravity = true;
                             }

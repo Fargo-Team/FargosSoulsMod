@@ -2,6 +2,7 @@
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -134,11 +135,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Main.npc[ai0].life += Projectile.damage;
-                            Main.npc[ai0].HealEffect(Projectile.damage);
-                            if (Main.npc[ai0].life > Main.npc[ai0].lifeMax || Main.npc[ai0].life < 0) //for overflow avoidance
-                                Main.npc[ai0].life = Main.npc[ai0].lifeMax;
-                            Main.npc[ai0].netUpdate = true;
+                            if (Projectile.damage > 0)
+                            {
+                                Main.npc[ai0].life += Projectile.damage;
+                                Main.npc[ai0].HealEffect(Projectile.damage);
+                                if (Main.npc[ai0].life > Main.npc[ai0].lifeMax || Main.npc[ai0].life < 0) //for overflow avoidance
+                                    Main.npc[ai0].life = Main.npc[ai0].lifeMax;
+                                Main.npc[ai0].netUpdate = true;
+                            }
                             Projectile.Kill();
                         }
                     }
@@ -170,11 +174,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 CombatText.NewText(Main.npc[ai0].Hitbox, CombatText.HealLife, Projectile.damage);
             }*/
 
-            for (int i = 0; i < 5; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-            }
+            MutantDust.ExplosionDust(3, Projectile.position, Projectile.width, Projectile.height, 1f, velocityMult: 3);
         }
 
         public override Color? GetAlpha(Color lightColor)

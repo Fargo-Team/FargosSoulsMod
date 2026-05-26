@@ -1,8 +1,10 @@
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using System;
 using System.IO;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.NPCMatching;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -108,6 +110,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     dir = dir.RotatedBy(angleDown - 2 * angleDown * progress);
                     dir *= 11f;
                     npc.velocity = Vector2.Lerp(npc.velocity, dir, 0.08f);
+
+                    if (Main.rand.NextBool(8))
+                    {
+                        new FeatherParticle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), npc.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, new(50, 0, 100), 0.6f, 60).Spawn();
+                    }
 
                     SwoopTimer++;
                 }

@@ -79,9 +79,10 @@ namespace FargowiltasSouls.Core.Globals
         /// <param name="spriteBatch"></param>
         /// <param name="drawColor"></param>
         /// <param name="whiteTelegraph"> 0-1 strength to overlay a color on the sword</param>
+        /// <param name="upShoulder"></param> whether this enemy is currently on a frame where it's arms are displaced 2 pixels higher
         /// <param name="swordColor"></param>
         /// <param name="telegraphColor"></param>
-        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, Color? swordColor = null, Color? telegraphColor = null)
+        public void DrawSwordArm(NPC npc, SpriteBatch spriteBatch, Color drawColor, float whiteTelegraph = 0, bool upShoulder = false, Color? swordColor = null, Color? telegraphColor = null)
         {
             swordColor ??= drawColor;
             telegraphColor ??= Color.White;
@@ -100,7 +101,6 @@ namespace FargowiltasSouls.Core.Globals
             float armrot = armrotvec.ToRotation();
 
             //getting positions
-            bool upShoulder = (frameNumber >= 3 && frameNumber <= 5) || frameNumber == 11 || frameNumber == 12; //based on goblin warrior sheet seeing where the shoulder is up 2 pixels
             Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
             Vector2 handPos = armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
 

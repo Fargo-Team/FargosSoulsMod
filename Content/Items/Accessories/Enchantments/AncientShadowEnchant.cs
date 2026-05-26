@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void PostUpdateEquips(Player player)
         {
-            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>())
+            if (!player.HasEffectEnchant<AncientShadowBolt>() || player.HasEffect<ShadowForceTendrilEffect>() || player.whoAmI != Main.myPlayer)
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (modPlayer.AncientShadowCounter < 0)
@@ -81,14 +81,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     int side = (int)(-modPlayer.AncientShadowCounter % 2);
                     if (side == 0)
                         side = -1;
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Vector2 aim = (modPlayer.AncientShadowTarget != null && modPlayer.AncientShadowTarget.Alive() && modPlayer.AncientShadowTarget.Hostile()) ? modPlayer.AncientShadowTarget.Center : Main.MouseWorld;
-                        Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * 20, ModContent.ProjectileType<ShadowBolt>(),
-                            damage, 0, player.whoAmI, ai1: side);
-
-                        SoundEngine.PlaySound(SoundID.Item103, player.Center);
-                    }
+                    SoundEngine.PlaySound(SoundID.Item103, player.Center);
+                    Vector2 aim = (modPlayer.AncientShadowTarget != null && modPlayer.AncientShadowTarget.Alive() && modPlayer.AncientShadowTarget.Hostile()) ? modPlayer.AncientShadowTarget.Center : Main.MouseWorld;
+                    Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * 20, ModContent.ProjectileType<ShadowBolt>(),
+                        damage, 0, player.whoAmI, ai1: side);
                 }
 
                 if (modPlayer.AncientShadowCounter >= 0)

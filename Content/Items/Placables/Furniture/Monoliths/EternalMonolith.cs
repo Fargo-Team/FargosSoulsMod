@@ -99,6 +99,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             AddMapEntry(new Microsoft.Xna.Framework.Color(34, 221, 151), name);
             RegisterItemDrop(ModContent.ItemType<EternalMonolith>());
 
+            DustType = DustID.Iron;
             AnimationFrameHeight = 72;
         }
 

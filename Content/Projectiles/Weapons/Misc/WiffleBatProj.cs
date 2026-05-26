@@ -171,10 +171,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                 return false;
             }
             Vector2 playerRotatedPoint = player.RotatedRelativePoint(player.MountedCenter, true);
-            if (Main.myPlayer == Projectile.owner)
-            {
-                Projectile.velocity = player.DirectionTo(Main.MouseWorld);
-            }
+            Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
 
             float velocityAngle = Projectile.velocity.ToRotation();
             Projectile.rotation = velocityAngle; // + (Projectile.direction == -1).ToInt() * MathHelper.Pi;
@@ -198,18 +195,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             player.itemTime = 2;
             player.itemAnimation = 2;
 
-            if (Swinging)
+            if (Swinging && Projectile.owner == Main.myPlayer)
             {
                 foreach (var p in Main.ActiveProjectiles)
                 {
                     if (p.type == ModContent.ProjectileType<WiffleBall>() && p.owner == Projectile.owner && Projectile.Colliding(Projectile.Hitbox, p.Hitbox))
                     {
-                        player.FargoSouls().SyncLocalMousePosition();
-                        p.velocity = p.DirectionTo(player.FargoSouls().GetLocalMousePosition()) * 30f;
+                        p.velocity = p.DirectionTo(Main.MouseWorld) * 30f;
                         p.ai[2] = 1;
                         SoundEngine.PlaySound(SoundID.Item126, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item45, Projectile.Center);
-                        p.netUpdate = true;
+                        NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, p.whoAmI);
                     }
                 }
             }

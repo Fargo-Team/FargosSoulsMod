@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Ocean
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.OgreSpit, 300);
+            //target.AddBuff(BuffID.OgreSpit, 300);
         }
     }
 }

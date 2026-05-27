@@ -3586,6 +3586,7 @@ ElectricWhip: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.Whips}
+		Flung directly outwards at a higher range
 		Strike enemies to fire jolts from nearby minions
 		'The lifeblood of a defeated foe...'
 		'''
@@ -3598,6 +3599,7 @@ TheDestroyer: {
 		25 summon tag damage
 		10% summon tag critical strike chance
 		{$CommonItemTooltip.Whips}
+		Flung directly outwards at a higher range
 		Strike enemies to fire a laser from nearby minions
 		'The reward for a mighty rematch...'
 		'''

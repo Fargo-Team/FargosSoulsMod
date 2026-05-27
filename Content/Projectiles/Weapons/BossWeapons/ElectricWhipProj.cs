@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         {
             Projectile.DefaultToWhip();
             Projectile.aiStyle = -1;
-            Projectile.WhipSettings.RangeMultiplier = 0.6f;
+            Projectile.WhipSettings.RangeMultiplier = 0.85f;
             Projectile.WhipSettings.Segments = 25;
             Projectile.rotation += Projectile.ai[0];
         }
@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             controlPoints.Add(playerArmPosition);
             for (int i = 0; i < segments; i++)
             {
-                float windupmult = 18f / Main.player[proj.owner].whipRangeMultiplier; //made for this specific whip
+                float windupmult = 12f / Main.player[proj.owner].whipRangeMultiplier; //made for this specific whip
                 float distmult = Math.Max(MathHelper.Lerp(windupmult, 2, progress / 0.6f), 2); //originally 2f
                 float curveMult = -distmult / windupmult; //originally 1f
 

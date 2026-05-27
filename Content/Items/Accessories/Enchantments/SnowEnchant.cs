@@ -55,14 +55,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return SnowEffect.DamageFormula(Main.LocalPlayer);
+
+            //tooltip gives the maxxed charge dmg always
+            int damage = SnowEffect.BaseDamage(Main.LocalPlayer);
+            damage += (int)(damage * SnowEffect.MULT_CAP(Main.LocalPlayer)) / 2;
+            return damage;
         }
     }
     public class SnowEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
         public override int ToggleItemType => ModContent.ItemType<SnowEnchant>();
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 41 : player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() ? 22 : 6);
+        public static int BaseDamage(Player player, bool readingFromFrost = false) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<FrostEffect>() ? 50 : (player.HasEffect<FrostEffect>() || player.ForceEffect<SnowEffect>() || readingFromFrost) ? 30 : 8);
         public static int DamageFormula(Player player)
         {
             int damage = BaseDamage(player);
@@ -126,6 +130,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         modPlayer.SnowDelay = 1; //tell it to start charging
                 }
 
+                Vector2 pos = target != null ? target.Center : player.Center;
                 if (modPlayer.SnowDelay != 0)
                 {
                     if (modPlayer.SnowDelay++ >= 20)
@@ -135,9 +140,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         float buildup = (float)modPlayer.SnowEnchantBuildup / SNOW_CAP(player);
                         int type = nature ? ModContent.ProjectileType<NatureSporeCloud>() : ModContent.ProjectileType<SnowEnchantMist>();
                         int dmg = nature ? NatureEffect.DamageFormula(player) : DamageFormula(player);
-                        Vector2 pos = player.Center;
-                        if (target != null)
-                            pos = Vector2.Lerp(player.Center, target.Center, 0.5f);
                         Projectile.NewProjectile(GetSource_EffectItem(player), pos, Vector2.Zero, type, DamageFormula(player), 2f, player.whoAmI, ai2: buildup);
 
                         modPlayer.SnowEnchantBuildup -= SNOW_CAP(player);

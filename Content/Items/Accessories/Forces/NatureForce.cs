@@ -77,6 +77,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
+
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+
+            //tooltip gives the maxxed charge dmg always
+            int damage = NatureEffect.BaseDamage(Main.LocalPlayer);
+            damage += (int)(damage * SnowEffect.MULT_CAP(Main.LocalPlayer));
+            return damage;
+        }
     }
     public class NatureEffect : AccessoryEffect
     {

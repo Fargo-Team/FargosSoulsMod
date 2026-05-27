@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Common.Configs;
+﻿using System;
+using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -7,7 +8,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -41,6 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public ref float Timer => ref Projectile.ai[0];
         public ref float Radius => ref Projectile.ai[1];
         public ref float BuildupMult => ref Projectile.ai[2]; // from 0 to 1
+        bool Frost;
         public override bool? CanDamage() => Projectile.Opacity > 0.2f ? null : false;
         public override bool? CanCutTiles() => false;
         public override bool? CanHitNPC(NPC target)
@@ -72,9 +73,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
             if (!Main.dedServ)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb with { Volume = 0.5f }, Projectile.Center);
-                if (BuildupMult > 0.3f) SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { Volume = 0.75f }, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);
+                if (BuildupMult > 0.3f) SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, Projectile.Center);
             }
+
+            if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner].HasEffect<FrostEffect>())
+                Frost = true;
         }
         public override void AI()
         {
@@ -96,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             int mult = (int)Radius + 1;
             if (Main.rand.NextBool(6))
             {
-                Dust dust = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width * mult, Projectile.height * mult), DustID.SnowSpray, Scale: 1.5f);
+                Dust dust = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width * mult, Projectile.height * mult), Frost ? DustID.Frost : DustID.SnowSpray, Scale: 1.5f);
                 dust.noGravity = true;
                 dust.velocity *= 0.3f;
             }
@@ -118,6 +122,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
 
+            Color darkColor = Frost ? new(40, 109, 217) : new(186, 240, 237);
+            Color midColor = Frost ? new(144, 231, 225) : new(219, 244, 255);
+            Color liteColor = Frost ? Color.LightSkyBlue : Color.White;
 
             ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.SnowMistShader");
             borderShader.TrySetParameter("colorMult", 7.35f);
@@ -128,6 +135,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
             borderShader.TrySetParameter("playerPosition", target.Center);
             borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
+            borderShader.TrySetParameter("midColor", midColor.ToVector4());
+            borderShader.TrySetParameter("lightColor", liteColor.ToVector4());
+
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
@@ -145,11 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (Projectile.numHits < 5)
                 Projectile.damage = (int)Math.Round(Projectile.damage * 0.8);
 
-            int id = BuffID.Frostburn;
-            if (Projectile.owner.IsWithinBounds(Main.maxPlayers) && Main.player[Projectile.owner].HasEffect<FrostEffect>())
-            {
-                id = BuffID.Frostburn2;
-            }
+            int id = Frost ? BuffID.Frostburn2 : BuffID.Frostburn;
             target.AddBuff(id, 120);
         }
     }

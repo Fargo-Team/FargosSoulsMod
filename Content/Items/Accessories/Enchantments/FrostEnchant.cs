@@ -54,7 +54,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return SnowEffect.DamageFormula(Main.LocalPlayer);
+
+            //tooltip gives the maxxed charge dmg always
+            int damage = SnowEffect.BaseDamage(Main.LocalPlayer, true);
+            damage += (int)(damage * SnowEffect.MULT_CAP(Main.LocalPlayer)) / 2;
+            return damage;
         }
     }
     public class FrostEffect : AccessoryEffect

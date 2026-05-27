@@ -39,24 +39,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation();
-            Player target = Main.player[(int)Projectile.ai[0]];
-            if (Projectile.velocity.Y < 0)
+
+            Projectile.velocity.Y += 0.2f;
+            if (Main.netMode != NetmodeID.Server && Projectile.ai[1] == 1 && Main.rand.NextBool(5))
             {
-                Projectile.velocity.Y += 0.2f;
-            }
-            Vector2 targetPos = Vector2.Zero;
-            if (target != null && target.active && !target.dead && !target.ghost && MathHelper.ToDegrees(Projectile.AngleTo(target.Center)) > 45 && MathHelper.ToDegrees(Projectile.AngleTo(target.Center)) < 135 &&
-                (Projectile.Center.X > target.Center.X ? -1 : 1) == (Projectile.velocity.X > 0 ? 1 : -1))
-            {
-                targetPos = target.Center;
-            }
-            else if (Projectile.velocity.Y < 10)
-            {
-                targetPos = Projectile.Center + new Vector2(0, 20);
-            }
-            if (Projectile.velocity.Y >= 0 && Projectile.velocity.Length() < 15 && targetPos != Vector2.Zero)
-            {
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(targetPos) * 20, 0.03f);
+                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.ShadowbeamStaff);
             }
             base.AI();
         }

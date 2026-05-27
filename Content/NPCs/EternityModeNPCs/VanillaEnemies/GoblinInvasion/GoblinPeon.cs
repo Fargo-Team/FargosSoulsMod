@@ -30,6 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
             flipSword = true;
             swordHandleIndent = 4;
+            entity.npcSlots = 0.3f;
             base.SetDefaults(entity);
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -70,7 +71,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
 
-            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12)));
+            bool upShoulder = ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12));
+            int time = npc.GetGlobalNPC<Goblins>().BuffedTime;
+            if (time > 0)
+            {
+                DrawSwordGlow(npc, spriteBatch, Color.Lerp(new(0, 0, 0, 0), new Color(50, 0, 100), time / 60f), upShoulder);
+            }
+
+            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder: upShoulder);
             return false;
         }
         public override bool SafePreAI(NPC npc)

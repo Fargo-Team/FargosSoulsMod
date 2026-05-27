@@ -1,11 +1,14 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
 using ReLogic.Content;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -36,6 +39,38 @@ namespace FargowiltasSouls.Core.Globals
         /// how far in the spot it tries to center on the hand is
         /// </summary>
         public int swordHandleIndent = 4;
+        public Vector2 swordPos(NPC npc, bool upShoulder = false)
+        {
+            //vanilla does frames by the actual y pos on the texture (this assumes vanilla frame finding)
+            int frameNumber = (npc.frame.Y / npc.frame.Height);
+            Asset<Texture2D> arm = ModContent.Request<Texture2D>(armTexture);
+            Rectangle source = new Rectangle(0, 0, arm.Width(), arm.Height());
+
+            //flip Y rotation if facing the other direction
+            Vector2 armrotvec = armRotation.ToRotationVector2();
+            armrotvec.Y *= npc.spriteDirection;
+            float armrot = armrotvec.ToRotation();
+
+            //getting positions
+            Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upShoulder ? 2 : 0));
+            return armPos + (armrot + (npc.spriteDirection == -1 ? MathHelper.Pi : 0)).ToRotationVector2() * source.Height * 0.8f * npc.scale;
+        }
+        public void DrawSwordGlow(NPC npc, SpriteBatch spritebatch, Color glowColor, bool upShoulder = false)
+        {
+            Vector2 swordPos = this.swordPos(npc, upShoulder);
+            Vector2 armrotvec = armRotation.ToRotationVector2();
+            armrotvec.Y *= npc.spriteDirection;
+            float armrot = armrotvec.ToRotation();
+            Asset<Texture2D> sword = ModContent.Request<Texture2D>(swordTexture);
+            Vector2 swordOrigin = new Vector2(swordOriginSide.X == -1 ? swordHandleIndent : sword.Size().X - swordHandleIndent, swordOriginSide.Y == -1 ? swordHandleIndent : sword.Size().Y - swordHandleIndent);
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            SpriteEffects swordEffects = effects;
+            if (flipSword && effects == SpriteEffects.None) swordEffects = SpriteEffects.FlipHorizontally;
+            else if (flipSword) swordEffects = SpriteEffects.None;
+            if (swordEffects == SpriteEffects.FlipHorizontally) swordOrigin.X = sword.Size().X - swordOrigin.X;
+
+            FargoSoulsUtil.DrawGlow(sword, swordPos, npc.rotation + armrot + swordRotation * npc.spriteDirection, 1, glowColor, 4, origin: swordOrigin, spriteDir: swordEffects == SpriteEffects.FlipHorizontally ? -1 : 1);
+        }
         /// <summary>
         /// draw the stuff
         /// </summary>

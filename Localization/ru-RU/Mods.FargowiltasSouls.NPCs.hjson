@@ -1,4 +1,4 @@
-﻿AbomBoss_April.DisplayName: Босс Джавиз
+AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
 	DisplayName: Отвратт
@@ -427,3 +427,4 @@ Harpoyle.DisplayName: Гарпулья
 // Escarghost.DisplayName: Escarghost
 Flonx.DisplayName: Флонкс
 Flunx.DisplayName: Фланкс
+// GoblinFlagAura.DisplayName: Goblin Flag Aura

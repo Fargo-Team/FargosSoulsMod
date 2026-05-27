@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -10,6 +11,7 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -45,10 +47,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
+            bool upShoulder = ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12));
+            int time = npc.GetGlobalNPC<Goblins>().BuffedTime;
+            if (time > 0)
+            {
+                DrawSwordGlow(npc, spriteBatch, Color.Lerp(new(0, 0, 0, 0), new Color(50, 0, 100), time / 60f), upShoulder: upShoulder);
+            }
+
 
             float x = (attackTimer + 40) / 40f * 0.6f;
 
-            DrawSwordArm(npc, spriteBatch, drawColor, (attackTimer > -windupTime && attackTimer < 0) ? x : 0, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12)));
+            DrawSwordArm(npc, spriteBatch, drawColor, (attackTimer > -windupTime && attackTimer < 0) ? x : 0, upShoulder: upShoulder);
             return false;
         }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

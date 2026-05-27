@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
     public class Goblins : EModeNPCBehaviour
     {
         public static float ArcherSpeed = 2;
-        public static int ArcherGroupAmount = 6;
+        public static int ArcherGroupAmount = 3;
         public static int ArcherArrowCD = 180;
         public static float PeonSpeed = 2;
         public static int MaxPeonsNearBarrel = 6;
@@ -64,11 +64,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (BuffedTime > 0)
             {
                 BuffedTime--;
-                if (Main.rand.NextBool(1))
-                {
-                    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.ShadowbeamStaff);
-                    d.velocity *= 0;
-                }
+                //if (Main.rand.NextBool(3))
+                //{
+                //    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.ShadowbeamStaff);
+                //    d.velocity *= 0;
+                //}
             }
             return base.SafePreAI(npc);
         }

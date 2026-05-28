@@ -1,4 +1,7 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using System;
+using System.IO;
+using System.Linq;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -13,9 +16,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -460,7 +460,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     float x = teleX - NPC.width / 2;
                     float y = teleY - NPC.height;
-                    int num250 = Dust.NewDust(new Vector2(x, y) + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, new Color(78, 136, 255, 80), 2f);
+                    int num250 = Dust.NewDust(new Vector2(x, y) + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
                     Main.dust[num250].noGravity = true;
                     Dust dust = Main.dust[num250];
                     dust.velocity *= 0.5f;
@@ -494,7 +494,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             // dust at npc position
             for (int num249 = 0; num249 < 10; num249++)
             {
-                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, new Color(78, 136, 255, 80), 2f);
+                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
                 Main.dust[num250].noGravity = true;
                 Dust dust = Main.dust[num250];
                 dust.velocity = (dust.position - NPC.Center).SafeNormalize(Main.rand.NextVector2CircularEdge(1, 1)) * Main.rand.NextFloat(4, 7);
@@ -907,8 +907,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 SoundEngine.PlaySound(npc.HitSound, npc.Center);
             }
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            Dust.NewDust(npc.TopLeft, npc.width, npc.height, DustID.t_Slime);
+
+            for (int num249 = 0; num249 < 10; num249++)
+            {
+                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
+                Main.dust[num250].noGravity = true;
+                Dust dust = Main.dust[num250];
+                dust.velocity = (dust.position - NPC.Center).SafeNormalize(Main.rand.NextVector2CircularEdge(1, 1)) * Main.rand.NextFloat(4, 7);
+            }
 
             if (DeathTimer == 100 || DeathTimer == 200 || DeathTimer == 250)
             {
@@ -959,6 +965,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
         }
 
+        public static Color GetRandomDustColor(byte alpha)
+        {
+            Color color = new(0, 80, 255, 100);
+            if (SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode)
+                color = Main.rand.NextFromList(Color.Blue, Color.LightGreen, Color.Magenta, Color.Pink, Color.LightGray, Color.Red);
+            color.A = alpha;
+            return color;
+        }
+
         public override void Load()
         {
             base.Load();
@@ -967,8 +982,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public static void KingSlime_VanillaHitEffect(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
         {
-            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && WorldSavingSystem.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI && ks.DeathTimer > 0)
-                return;
+            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && WorldSavingSystem.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI)
+            {
+                if (ks.DeathTimer >= 0)
+                    return;
+                else if (SoulConfig.Instance.BossRecolors)
+                {
+                    for (int i = 0; (double)i < dmg / (double)self.lifeMax * 300.0; i++)
+                    {
+                        Dust.NewDust(self.position, self.width, self.height, DustID.TintableDust, hitDirection, -1f, 175, GetRandomDustColor(100));
+                    }
+                    return;
+                }
+            }
             orig(self, hitDirection, dmg, instantKill);
         }
     }

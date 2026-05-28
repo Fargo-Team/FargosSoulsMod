@@ -1,4 +1,7 @@
 ﻿using System;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,25 +30,53 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPC.aiStyle = -1;
             NPC.knockBackResist = 0;
-            //NPC.timeLeft = NPC.activeTime * 30;
             NPC.timeLeft = 60 * 10;
             NPC.noTileCollide = false;
-
             NPC.noGravity = false;
-
-            //NPC.scale *= 1.5f;
             NPC.lifeMax /= 2;
             NPC.damage = 32;
             NPC.value = 0;
-
             NPC.GravityMultiplier *= 2;
-
             NPC.chaseable = false;
+
+
+            int copy = Main.rand.NextFromList(NPCID.BlueSlime, NPCID.GreenSlime, NPCID.YellowSlime, NPCID.PurpleSlime, NPCID.RedSlime, NPCID.BlackSlime);
+            if (Main.rand.NextBool(10))
+                copy = NPCID.Pinky;
+            switch (copy)
+            {
+                case NPCID.BlueSlime:
+                    NPC.color = new Color(0, 80, 255, 100);
+                    break;
+                case NPCID.GreenSlime:
+                    NPC.color = new Color(0, 220, 40, 100);
+                    NPC.scale *= 0.9f;
+                    break;
+                case NPCID.YellowSlime:
+                    NPC.color = new Color(255, 255, 0, 100);
+                    NPC.scale *= 1.2f;
+                    break;
+                case NPCID.PurpleSlime:
+                    NPC.color = new Color(200, 0, 255, 150);
+                    NPC.scale *= 1.2f;
+                    break;
+                case NPCID.RedSlime:
+                    NPC.color = new Color(255, 30, 0, 100);
+                    NPC.scale *= 1.025f;
+                    break;
+                case NPCID.BlackSlime:
+                    NPC.color = new Color(0, 0, 0, 50);
+                    NPC.scale *= 1.05f;
+                    break;
+                case NPCID.Pinky:
+                    NPC.color = new Color(250, 30, 90, 90);
+                    NPC.scale *= 0.6f;
+                    break;
+            }
+
+            if (!WorldSavingSystem.EternityMode || !SoulConfig.Instance.BossRecolors)
+                NPC.color = new Color(0, 80, 255, 100); //same blue color but kept scale diff since that technically affects gameplay
         }
-
-        //public override bool CanHitNPC(NPC target) => false;
-
-        //public override bool CanHitPlayer(Player target, ref int cooldownSlot) => false;
 
         public override void AI()
         {
@@ -73,26 +104,33 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             //NPC.damage = (timer > 60) ? NPC.defDamage : 0;
 
-            if (++timer > 60 * 15 || playerFar)
+            if (++timer > 60 * 5 || playerFar)
             {
-                NPC.alpha += 17;
-                if (NPC.alpha >= 250)
+                NPC.StrikeInstantKill();
+            }
+        }
+
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (NPC.life > 0)
+            {
+                for (int i = 0; i < 6; i++)
                 {
-                    NPC.active = false;
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, 4, hit.HitDirection, -1f, NPC.alpha, NPC.color);
                 }
             }
-
+            else
+            {
+                for (int i = 0; i < 50; i++)
+                {
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, 4, 2 * hit.HitDirection, -2f, NPC.alpha, NPC.color);
+                }
+            }
         }
 
-        public override bool CheckActive()
-        {
-            return false;
-        }
+        public override bool CheckActive() => false;
 
-        public override bool PreKill()
-        {
-            return false;
-        }
+        public override bool PreKill() => false;
 
         public override void FindFrame(int frameHeight)
         {

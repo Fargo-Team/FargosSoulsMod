@@ -48,8 +48,8 @@ namespace FargowiltasSouls.Content.NPCs
             NPC.lifeMax = 250;
             NPC.dontTakeDamageFromHostiles = true;
             NPC.noTileCollide = false;
-            NPC.height = 46;
-            NPC.width = 18;
+            NPC.width = 36;
+            NPC.height = 40;
         }
 
         public override bool CanChat() => true;

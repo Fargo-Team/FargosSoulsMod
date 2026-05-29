@@ -182,7 +182,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.3f, PitchVariance = 0.3f}, Projectile.Center);
                         player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
@@ -213,7 +213,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.3f, PitchVariance = 0.3f }, Projectile.Center);
                         player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }

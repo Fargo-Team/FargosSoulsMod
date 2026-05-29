@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
             if (Projectile.timeLeft % Projectile.MaxUpdates == 0) //only run once per tick
             {
-                Projectile.alpha -= 2;
+                Projectile.alpha -= 20;
                 if (Projectile.alpha < 0)
                     Projectile.alpha = 0;
 

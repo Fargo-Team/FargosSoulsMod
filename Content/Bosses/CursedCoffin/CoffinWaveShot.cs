@@ -31,7 +31,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = 60 * 3;
         }
         public override void OnSpawn(IEntitySource source)

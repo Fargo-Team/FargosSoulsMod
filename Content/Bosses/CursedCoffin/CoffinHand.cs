@@ -33,7 +33,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = 60 * 6;
 
             Projectile.Opacity = 0.2f;
@@ -277,6 +276,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
         }
         private static readonly Color GlowColor = Color.Purple with { A = 0 }; //new(224, 196, 252, 0);
+        public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)
         {
             //draw projectile

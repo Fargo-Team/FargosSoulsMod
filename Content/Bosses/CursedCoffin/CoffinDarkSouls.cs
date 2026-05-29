@@ -43,8 +43,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             Projectile.scale = 1f;
 
-            Projectile.light = 1;
-
             Projectile.timeLeft = 60 * 6;
         }
 

@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Buffs
 {
     internal class AdeptBuff : ModBuff
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", "buffTemplate");
+        public override string Texture => FargoAssets.GetAssetString("Content/Buffs", Name);
 
         public override void SetStaticDefaults()
         {

@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
 
             Projectile.timeLeft = 180;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
                 CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
                 float targetAngle = vel.ToRotation();
 
                 //if spaz alive and player isnt behind projectile
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.spazBoss, NPCID.Spazmatism)
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism)
                     && System.Math.Abs(MathHelper.WrapAngle(targetAngle - rotation)) < MathHelper.PiOver2)
                 {
                     const float deadZone = 600;

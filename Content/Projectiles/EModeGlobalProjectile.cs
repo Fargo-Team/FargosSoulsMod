@@ -446,7 +446,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.FallingStar:
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
                         projectile.active = false;
                     break;
 
@@ -489,7 +489,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (WorldSavingSystem.MasochistModeReal)
                         projectile.ai[0] -= 20;
 
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deerBoss, NPCID.Deerclops))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deerBoss, NPCID.Deerclops))
                     {
                         if (Main.npc[EModeGlobalNPC.deerBoss].ai[0] == 4) //double walls
                         {
@@ -501,7 +501,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                     }
 
-                    if (projectile.GetSourceNPC() != null && projectile.GetSourceNPC() is NPC npc && npc.type == NPCID.Deerclops && sourceProj is not Projectile)
+                    if (projectile.GetSourceNPC() is NPC npc && npc.type == NPCID.Deerclops && sourceProj is not Projectile)
                     {
                         //projectile.Bottom = LumUtils.FindGroundVertical(projectile.Bottom.ToTileCoordinates()).ToWorldCoordinates() + Vector2.UnitY * 10 * projectile.scale;
                         altBehaviour = true;
@@ -1141,7 +1141,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.Cthulunado:
                     EModeCanHurt = true;
                     projectile.hide = false;
-                    if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
+                    if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
                         projectile.timeLeft = Math.Min(120, projectile.timeLeft);
                     break;
 
@@ -1982,14 +1982,14 @@ namespace FargowiltasSouls.Content.Projectiles
 
             NPC sourceNPC = projectile.GetSourceNPC();
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore)
                 && sourceNPC is NPC
                 && sourceNPC.TryGetGlobalNPC(out MoonLordBodyPart _))
             {
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 180);
             }
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss)
                 && target.Distance(Main.npc[EModeGlobalNPC.cultBoss].Center) < 2400)
             {
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 180);
@@ -2277,7 +2277,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.Cthulunado:
                     target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 5);
                     target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                    target.FargoSouls().MaxLifeReduction += FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+                    target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
                     break;
 
                 case ProjectileID.FlamingScythe:
@@ -2302,9 +2302,9 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
 
                 case ProjectileID.DeathLaser:
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.retiBoss, NPCID.Retinazer))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.retiBoss, NPCID.Retinazer))
                         target.AddBuff(BuffID.Ichor, 600);
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                         target.AddBuff(BuffID.Electrified, 60);
                     break;
 
@@ -2444,7 +2444,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     return false;
 
                 case ProjectileID.QueenBeeStinger:
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
                     {
                         FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
                         return false;

@@ -457,7 +457,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int wallType = Framing.GetTileSafely(pos).WallType;
             if (wallType == WallID.LihzahrdBrickUnsafe)
                 return true;
-            if (ModLoader.TryGetMod("Remnants", out Mod remnants))
+            if (FargowiltasSouls.RemnantsMod is Mod remnants)
             {
                 if (remnants.TryFind("temple", out ModWall remnantsWall1) && wallType == remnantsWall1.Type)
                     return true;

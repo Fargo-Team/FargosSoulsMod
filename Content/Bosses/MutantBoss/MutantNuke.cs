@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
             }
 
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 || Main.npc[EModeGlobalNPC.mutantBoss].dontTakeDamage)
             {
                 Projectile.Kill();

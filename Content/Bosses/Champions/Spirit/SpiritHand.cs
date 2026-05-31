@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
 
             if (Projectile.localAI[0] > 60 && Projectile.localAI[0] < 180)
             {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<SpiritChampion>()))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<SpiritChampion>()))
                 {
                     float rotation = Projectile.velocity.ToRotation();
                     Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;

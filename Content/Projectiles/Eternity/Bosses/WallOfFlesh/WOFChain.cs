@@ -136,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh
                     }
                 }
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.wallBoss, NPCID.WallofFlesh)
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh)
                     && Math.Abs(Projectile.Center.X - Main.npc[EModeGlobalNPC.wallBoss].Center.X) < 50)
                 {
                     Projectile.localAI[2] = 1; //chain dies when wall moves over it

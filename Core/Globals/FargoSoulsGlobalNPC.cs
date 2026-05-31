@@ -1241,7 +1241,7 @@ namespace FargowiltasSouls.Core.Globals
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            //            /*if (npc.boss && FargoSoulsUtil.BossIsAlive(ref mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>()) && npc.type != ModContent.NPCType<MutantBoss.MutantBoss>())
+            //            /*if (npc.boss && Main.IsNPCActiveAndOneOfTypes(mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>()) && npc.type != ModContent.NPCType<MutantBoss.MutantBoss>())
             //            {
             //                npc.active = false;
             //                SoundEngine.PlaySound(npc.DeathSound, npc.Center);

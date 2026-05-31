@@ -211,7 +211,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>());
         }
     }
     internal sealed class MutantAliveCall : ModCall
@@ -223,7 +223,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>());
         }
     }
     internal sealed class DeviAliveCall : ModCall
@@ -238,7 +238,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
         }
     }
     internal sealed class MutantPactCall : ModCall

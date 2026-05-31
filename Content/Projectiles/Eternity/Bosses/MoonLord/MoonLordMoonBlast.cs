@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }

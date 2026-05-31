@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 }
             }
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
             {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             }

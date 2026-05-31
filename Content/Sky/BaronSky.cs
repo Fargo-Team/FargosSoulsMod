@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             const float increment = 0.01f;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
             {
                 if (++SkyBoltTimer > SkyBoltMaxTime)
                 {

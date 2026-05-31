@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 }
 
                 if (Timer > 60 && Timer < 150
-                    && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>())
+                    && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>())
                     && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
                 {
                     float rotation = Projectile.velocity.ToRotation();

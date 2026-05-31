@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void FindFrame(int frameHeight)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
             {
                 NPC.frame.Y = Main.npc[EModeGlobalNPC.brainBoss].frame.Y;
             }

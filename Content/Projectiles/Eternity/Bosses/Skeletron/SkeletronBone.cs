@@ -32,8 +32,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Projectile.scale = 1.5f;
             Projectile.timeLeft = 240;
             Projectile.tileCollide = false;
-            /*if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian)
-                || FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead) && Main.npc[EModeGlobalNPC.skeleBoss].ai[1] == 2f)
+            /*if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian)
+                || Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead) && Main.npc[EModeGlobalNPC.skeleBoss].ai[1] == 2f)
             {
                 CooldownSlot = ImmunityCooldownID.Bosses;
             }*/
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
             {
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
                 /*target.AddBuff(ModContent.BuffType<GodEater>(), 420);

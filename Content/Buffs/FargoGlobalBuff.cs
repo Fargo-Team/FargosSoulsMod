@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Buffs
                 && !Main.buffNoTimeDisplay[type]
                 && type != BuffID.Tipsy && (!BuffID.Sets.NurseCannotRemoveDebuff[type] || type == BuffID.ManaSickness || type == BuffID.PotionSickness)
                 && !DebuffsToLetDecreaseNormally.Contains(type)
-                && !(type == BuffID.Confused && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
+                && !(type == BuffID.Confused && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
             {
                 player.buffTime[buffIndex] -= 1;
                 if (modPlayer.UsingAnkh && player.itemTime % 2 == 1)

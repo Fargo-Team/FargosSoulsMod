@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             const float increment = 0.01f;
             MysteriousMonolithPlayer p = Main.LocalPlayer.GetModPlayer<MysteriousMonolithPlayer>();
-            bool enable = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss) || p.mysteriousMonolith > 0;
+            bool enable = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss) || p.mysteriousMonolith > 0;
             if (enable)
             {
                 intensity += increment;

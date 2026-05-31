@@ -596,7 +596,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.grapCount <= 0)
                 Grappled = false;
 
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 The22Incident = 0;
 
             if (Main.myPlayer == Player.whoAmI)
@@ -1212,7 +1212,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
                     float offset = windleft ? (-MathHelper.PiOver2 + Main.rand.NextFloatDirection() * 0.51f) : MathHelper.Pi * 2 + Main.rand.NextFloatDirection() * 0.51f;
                     Particle p = new SmokeParticle(spawnpos, Player.velocity * 0.7f + dir, color, 50, Main.rand.NextFloat(0.4f, 0.8f), 0.05f, offset, false);
-                    if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+                    if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
                         p.Velocity.X += Main.windSpeedCurrent * 5;
                     p.Spawn();
                 }

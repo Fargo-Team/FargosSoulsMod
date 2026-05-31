@@ -92,6 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
+            NPC.crimsonBoss = npc.whoAmI;
             EModeGlobalNPC.brainBoss = npc.whoAmI;
 
             if (Main.LocalPlayer.active && Main.LocalPlayer.Eternity().ShorterDebuffsTimer < 2)

@@ -700,7 +700,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return true;
 
             // Dont do the anim if mutant already exists
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
                 || NPC.AnyNPCs(ModContent.NPCType<Mutant>()) || !SoulConfig.Instance.BossRecolors)
             {
                 return true;
@@ -728,7 +728,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnKill(npc);
 
             if (FargoSoulsUtil.HostCheck
-                && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
+                && !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
                 && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
             {
 

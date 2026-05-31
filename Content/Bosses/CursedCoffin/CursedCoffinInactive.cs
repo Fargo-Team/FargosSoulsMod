@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -50,6 +51,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             //NPC.value = Item.buyPrice(0, 2);
 
         }
+        public override void OnSpawn(IEntitySource source)
+        {
+            WorldUpdatingSystem.InactiveCursedCoffin = NPC.whoAmI;
+        }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
             return false;
@@ -68,6 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void AI()
         {
+            WorldUpdatingSystem.InactiveCursedCoffin = NPC.whoAmI;
             if (WorldSavingSystem.VagrantSoulCount >= 2)
             {
                 NPC.dontTakeDamage = false;

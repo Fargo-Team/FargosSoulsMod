@@ -1177,13 +1177,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 npc.lifeMax = (int)(npc.lifeMax * 1.5);
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
         {
-            return !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer);
+            return !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer);
         }
 
         public override void OnFirstTick(NPC npc)
@@ -1213,7 +1213,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
 
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 {
                     List<NPC> segments = Main.npc.Where(n => n.type is NPCID.TheDestroyer or NPCID.TheDestroyerBody or NPCID.TheDestroyerTail).ToList();
                     segments = segments.OrderBy(n => n.DistanceSQ(npc.Center)).ToList();
@@ -1230,7 +1230,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return false;
             }
 
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 return result;
 
             //bool isCoiling = Main.npc[EModeGlobalNPC.destroyBoss].GetGlobalNPC<Destroyer>().IsCoiling;
@@ -1364,7 +1364,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.active = true;
                 return false;
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
             {
                 npc.active = false;
                 if (npc.DeathSound != null)

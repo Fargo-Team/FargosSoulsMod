@@ -69,10 +69,14 @@ namespace FargowiltasSouls
 
         public static Mod MutantMod;
         public static Mod BOBW;
-        public static Mod CalamityMod;
+        public static Mod MusicMod;
+        public static Mod SoulsDLC;
+        //public static Mod CalamityMod; // Replaced with Fargowiltas.Fargowiltas.CalamityMod
         public static Mod MusicDisplay;
         public static Mod RedemptionMod;
         public static Mod CalamityFables;
+        public static Mod MagicStorageExtra;
+        public static Mod RemnantsMod;
 
 
         //internal static ModKeybind FreezeKey;
@@ -144,10 +148,14 @@ namespace FargowiltasSouls
             Instance = this;
             ModLoader.TryGetMod("Fargowiltas", out MutantMod);
             ModLoader.TryGetMod("FargoSeeds", out BOBW);
-            ModLoader.TryGetMod("CalamityMod", out CalamityMod);
+            ModLoader.TryGetMod("FargowiltasMusic", out MusicMod);
+            ModLoader.TryGetMod("FargowiltasCrossmod", out SoulsDLC);
+            //ModLoader.TryGetMod("CalamityMod", out CalamityMod); replaced with Fargowiltas.Fargowiltas.CalamityMod
             ModLoader.TryGetMod("MusicDisplay", out MusicDisplay);
             ModLoader.TryGetMod("Redemption", out RedemptionMod);
             ModLoader.TryGetMod("CalamityFables", out CalamityFables);
+            ModLoader.TryGetMod("MagicStorageExtra", out MagicStorageExtra);
+            ModLoader.TryGetMod("Remnants", out RemnantsMod);
 
             TrojanSquirrel.LoadHeadIcon();
 
@@ -437,7 +445,7 @@ namespace FargowiltasSouls
                 //if (BossChecklistCompatibility != null)
                 //    BossChecklistCompatibility.Initialize();
 
-                if (ModLoader.TryGetMod("Wikithis", out Mod wikithis) && !Main.dedServ)
+                if (Fargowiltas.Fargowiltas.WikiThisMod is Mod wikithis && !Main.dedServ)
                 {
                     wikithis.Call("AddModURL", this, "https://fargosmods.wiki.gg/wiki/{}");
 

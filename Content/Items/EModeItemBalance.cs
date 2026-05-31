@@ -460,7 +460,7 @@ namespace FargowiltasSouls.Content.Items
 
 
                 case ItemID.Zenith:
-                    if (WorldSavingSystem.DownedMutant || FargowiltasSouls.CalamityMod != null)
+                    if (WorldSavingSystem.DownedMutant || Fargowiltas.Fargowiltas.CalamityMod != null)
                     {
                         balanceTextKeys = ["ZenithNone"];
                         return EModeChange.Neutral;

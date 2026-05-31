@@ -180,9 +180,9 @@ namespace FargowiltasSouls.Core.Globals
         public override void SetStaticDefaults()
         {
             //blightus deletus
-            if (FargowiltasSouls.CalamityMod != null)
+            if (Fargowiltas.Fargowiltas.CalamityMod is Mod calamity)
             {
-                if (FargowiltasSouls.CalamityMod.TryFind("MiracleBlight", out ModBuff miracleBlight))
+                if (calamity.TryFind("MiracleBlight", out ModBuff miracleBlight))
                 {
                     foreach (ModNPC npc in Mod.GetContent<ModNPC>())
                     {
@@ -696,9 +696,9 @@ namespace FargowiltasSouls.Core.Globals
                 int dot = npc.type == NPCID.EaterofWorldsBody ? 4 : 16;
 
                 //calamity worms mod compat
-                if (FargowiltasSouls.CalamityMod != null)
+                if (Fargowiltas.Fargowiltas.CalamityMod is Mod calamity)
                 {
-                    if (FargowiltasSouls.CalamityMod.TryFind("DesertScourgeBody", out ModNPC scourgeBody) && npc.type == scourgeBody.Type)
+                    if (calamity.TryFind("DesertScourgeBody", out ModNPC scourgeBody) && npc.type == scourgeBody.Type)
                     {
                         dot = 4;
                     }
@@ -815,7 +815,7 @@ namespace FargowiltasSouls.Core.Globals
 
             if (Slimed)
             {
-                if (FargowiltasSouls.CalamityMod == null)
+                if (Fargowiltas.Fargowiltas.CalamityMod == null)
                     if (npc.onFire || npc.onFire2 || npc.onFire3 || npc.onFrostBurn || npc.onFrostBurn2 || npc.shadowFlame)
                         npc.lifeRegen -= 20;
             }

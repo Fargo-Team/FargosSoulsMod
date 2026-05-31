@@ -440,7 +440,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (FargowiltasSouls.CalamityMod != null)
+                if (Fargowiltas.Fargowiltas.CalamityMod != null)
                 {
                     target.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
                 }

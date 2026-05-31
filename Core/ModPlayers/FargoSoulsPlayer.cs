@@ -248,16 +248,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                     EternityDifficultyOption.EnableEternity();
             }
 
-            if (!ModLoader.TryGetMod("FargowiltasCrossmod", out Mod soulsDLC))
+            if (FargowiltasSouls.SoulsDLC == null)
             {
                 List<string> supportedMods = [];
-                if (FargowiltasSouls.CalamityMod != null)
+                if (Fargowiltas.Fargowiltas.CalamityMod is Mod calamity)
                 {
-                    supportedMods.Add(FargowiltasSouls.CalamityMod.DisplayName);
+                    supportedMods.Add(calamity.DisplayName);
                 }
-                if (ModLoader.TryGetMod("NoxusBoss", out Mod WotG))
+                if (Fargowiltas.Fargowiltas.WoTG is Mod wotg)
                 {
-                    supportedMods.Add(WotG.DisplayName);
+                    supportedMods.Add(wotg.DisplayName);
                 }
                 if (supportedMods.Count > 0)
                 {

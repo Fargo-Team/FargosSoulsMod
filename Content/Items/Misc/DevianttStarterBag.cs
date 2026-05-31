@@ -43,9 +43,9 @@ namespace FargowiltasSouls.Content.Items.Misc
             Item.NewItem(null, player.Center, ModContent.ItemType<EternityAdvisor>());
             Item.NewItem(null, player.Center, ModContent.ItemType<EnchantedTree>());
 
-            void GiveItem(string modName, string itemName, int amount = 1)
+            void GiveItem(Mod mod, string itemName, int amount = 1)
             {
-                if (ModContent.TryFind(modName, itemName, out ModItem modItem))
+                if (mod.TryFind(itemName, out ModItem modItem))
                     Item.NewItem(null, player.Center, modItem.Type, amount);
             }
 
@@ -90,31 +90,29 @@ namespace FargowiltasSouls.Content.Items.Misc
             //only give once per world
             if (!WorldSavingSystem.ReceivedTerraStorage)
             {
-                if (ModLoader.TryGetMod("MagicStorage", out Mod _))
+                if (Fargowiltas.Fargowiltas.MagicStorageMod is Mod mStorage)
                 {
-                    GiveItem("MagicStorage", "StorageHeart");
+                    GiveItem(mStorage, "StorageHeart");
                     if (isTerry)
                     {
-                        GiveItem("MagicStorage", "CraftingAccess");
-                        GiveItem("MagicStorage", "StorageUnit", 16);
+                        GiveItem(mStorage, "CraftingAccess");
+                        GiveItem(mStorage, "StorageUnit", 16);
                     }
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
+                    NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
-                else if (ModLoader.TryGetMod("MagicStorageExtra", out Mod _))
+                else if (FargowiltasSouls.MagicStorageExtra is Mod mExtra)
                 {
-                    GiveItem("MagicStorageExtra", "StorageHeart");
+                    GiveItem(mExtra, "StorageHeart");
                     if (isTerry)
                     {
-                        GiveItem("MagicStorageExtra", "CraftingAccess");
-                        GiveItem("MagicStorageExtra", "StorageUnit", 16);
+                        GiveItem(mExtra, "CraftingAccess");
+                        GiveItem(mExtra, "StorageUnit", 16);
                     }
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
+                    NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
             }
         }

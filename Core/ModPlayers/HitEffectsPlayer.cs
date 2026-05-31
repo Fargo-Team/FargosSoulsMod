@@ -298,7 +298,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         private void ApplyDR(Player player, float dr, ref Player.HurtModifiers modifiers)
         {
             player.endurance += dr;
-            if (WorldSavingSystem.EternityMode && FargowiltasSouls.CalamityMod == null)
+            if (WorldSavingSystem.EternityMode && Fargowiltas.Fargowiltas.CalamityMod == null)
             {
                 //Formula that emulates multiplicative DR scaling
                 //This formula essentially assumes each DR source is 15 %, and scales your DR so each additional 15 % reduces your damage taken by 15 % compared to the previous value

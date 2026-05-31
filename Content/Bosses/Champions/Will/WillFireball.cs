@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            bool recolor = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool recolor = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && SoulConfig.Instance.BossRecolors;
             int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
 
             for (int i = 0; i < 30; i++)
@@ -87,14 +87,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
             {
                 if (WorldSavingSystem.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
             {
                 if (WorldSavingSystem.EternityMode)
                 {
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
             {
                 texture2D13 = TextureAssets.Projectile[ProjectileID.DD2BetsyFireball].Value;
             }

@@ -825,7 +825,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (ReallyAwfulDebuffCooldown > 0)
                 ReallyAwfulDebuffCooldown--;
 
-            if (OceanicMaul && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
+            if (OceanicMaul && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
             {
                 Player.statLifeMax2 /= 5;
                 if (Player.statLifeMax2 < 100)

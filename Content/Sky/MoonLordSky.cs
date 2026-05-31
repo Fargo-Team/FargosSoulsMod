@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Sky
             MoonLord.ClassState vulState = default;
             int vulTimer = 0;
             bool bossAlive = false;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
             {
                 vulState = Main.npc[EModeGlobalNPC.moonBoss].GetGlobalNPC<MoonLordCore>().VulnerabilityState;
                 vulTimer = (int)Main.npc[EModeGlobalNPC.moonBoss].GetGlobalNPC<MoonLordCore>().VulnerabilityTimer;

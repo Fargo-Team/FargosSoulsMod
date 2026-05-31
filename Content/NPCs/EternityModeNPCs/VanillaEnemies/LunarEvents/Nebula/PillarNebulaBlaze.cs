@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         {
             int pillar = (int)Projectile.ai[2];
             if (++Projectile.localAI[1] < 45 * 3
-                && FargoSoulsUtil.BossIsAlive(ref pillar, NPCID.LunarTowerNebula)
+                && Main.IsNPCActiveAndOneOfTypes(pillar, NPCID.LunarTowerNebula)
                 && Main.npc[pillar].HasValidTarget) //home
             {
                 float rotation = Projectile.velocity.ToRotation();

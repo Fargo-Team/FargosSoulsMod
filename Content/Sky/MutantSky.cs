@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Sky
             bool useSpecialColor = false;
 
             EternalMonolithPlayer p = Main.LocalPlayer.GetModPlayer<EternalMonolithPlayer>();
-            bool enable = (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            bool enable = (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 && (Main.npc[EModeGlobalNPC.mutantBoss].ai[0] < 0
                 || Main.npc[EModeGlobalNPC.mutantBoss].ai[0] >= 10))
                 || p.eternalMonolith > 0;

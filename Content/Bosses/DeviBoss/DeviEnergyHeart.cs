@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 //Particle heart = new HeartParticle(Projectile.Center, velocity, Color.HotPink, 60, 1f, 1f);
                 //ParticleManager.SpawnParticle(heart);
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
             {
                 if (FargoSoulsUtil.HostCheck)
                 {

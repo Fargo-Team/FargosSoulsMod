@@ -16,9 +16,7 @@ namespace FargowiltasSouls.Core.ModSupport
             if (FargowiltasSouls.MusicDisplay == null)
                 return;
 
-            bool foundMod = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod);
-
-            if (musicMod == null)
+            if (FargowiltasSouls.MusicMod is not Mod musicMod)
                 return;
 
             void AddMusic(string path, string name)

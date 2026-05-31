@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using Fargowiltas;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
@@ -119,7 +120,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             RunkeyMonkeyy = false;
             Lumina = false;
 
-            if (!FargoSoulsUtil.AnyBossAlive())
+            if (!FargoUtils.AnyBossAlive())
                 Lumina_ResetPotionStacks(Player);
         }
 
@@ -440,7 +441,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (FargowiltasSouls.CalamityMod != null)
+                if (Fargowiltas.Fargowiltas.CalamityMod != null)
                 {
                     target.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
                 }

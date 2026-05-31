@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 Projectile.FargoSouls().TimeFreezeImmune =
                     WorldSavingSystem.MasochistModeReal
-                    && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+                    && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                     && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5;
             }
         }
@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 return;
             if (Projectile.hostile && !Projectile.friendly
                 && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost
-                && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+                && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 //final spark spheres
 
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 if (WorldSavingSystem.EternityMode)
                     target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);

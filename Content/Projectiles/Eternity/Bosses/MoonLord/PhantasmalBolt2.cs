@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
                     }
 
                     if (Projectile.localAI[1] < 120
-                        && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore)
+                        && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore)
                         && Main.npc[EModeGlobalNPC.moonBoss].HasValidTarget) //home
                     {
                         float rotation = Projectile.velocity.ToRotation();

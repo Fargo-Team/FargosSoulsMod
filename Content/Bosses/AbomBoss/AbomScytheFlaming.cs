@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.localAI[1] = Projectile.ai[1] - Projectile.ai[0]; //store difference for animated spin startup
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
                 {
                     float speed = Projectile.velocity.Length();
                     StartPosition = Projectile.Center;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (!target.Alive())
                     return;
                 Projectile.velocity = Projectile.SafeDirectionTo(target.Center);
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
                 {
                     Projectile.velocity *= 7f;
                 }

@@ -165,7 +165,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (FargoSoulsUtil.HostCheck)
             {
                 int fragmentDuration = 240;
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                     && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == 19)
                 {
                     fragmentDuration = (int)Main.npc[EModeGlobalNPC.mutantBoss].localAI[0];

@@ -172,7 +172,7 @@ namespace FargowiltasSouls
                         }
                     );
                 }
-                bool calamity = FargowiltasSouls.CalamityMod != null;
+                bool calamity = Fargowiltas.Fargowiltas.CalamityMod != null;
                 Add("Boss",
                     "DeviBoss",
                     [ModContent.NPCType<DeviBoss>()],

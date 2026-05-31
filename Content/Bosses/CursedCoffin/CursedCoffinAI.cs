@@ -64,6 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         #region AI
         public override void OnSpawn(IEntitySource source)
         {
+            WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
             Targeting();
             Player player = Main.player[NPC.target];
             if (!player.Alive() || player.Distance(CoffinArena.FightCenter) > 1000)
@@ -85,6 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override bool? CanFallThroughPlatforms() => NPC.noTileCollide || (Player.Top.Y > NPC.Bottom.Y + 30) ? true : null;
         public override void AI()
         {
+            WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
             /*
             var stack = StateMachine.StateStack.ToArray();
             string states = "";
@@ -266,14 +268,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             }
                         }
 
-                        /*if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) && musicMod.Version >= Version.Parse("0.1.6"))
-                        {
-                            Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/ShiftingSands");
-                            if (Main.musicFade[Music] < 0.5f)
-                                Main.musicFade[Music] = 0.5f;
-                        }
-                        else
-                            Music = MusicID.OtherworldlyBoss1;*/
                     }
                 }
                 if (NPC.Center.Y >= LockVector1.Y + 800) //only go so far
@@ -297,12 +291,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.netUpdate = true;
             if (Phase < 2)
                 Phase = 2;
-            /*
-            if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) && musicMod.Version >= Version.Parse("0.1.6"))
-            {
-                Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/ShiftingSandsP2");
-            }
-            */
         }
 
         [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.StunPunish)]

@@ -69,10 +69,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         public override void AI()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            if (recolor)
-                Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
-            else
-                Lighting.AddLight(Projectile.Center, .4f, 1.2f, .4f);
+
+            Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
 
 
             if (Projectile.localAI[2] == 0) //random rotation direction
@@ -155,11 +153,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                         Projectile.frame = Main.projFrames[Type] - 1;
                 }
 
-                if (Projectile.localAI[0] < -30 && Projectile.localAI[0] > -120)
-                {
-                    //Projectile.rotation += 0.2f * Projectile.localAI[2] * (float)Math.Sin(Projectile.localAI[0] / 60 * MathHelper.Pi + Projectile.localAI[2]);
-                }
-                else if (Projectile.localAI[0] == -120)
+                if (Projectile.localAI[0] == -120)
                 {
                     for (int index1 = 0; index1 < 20; ++index1)
                     {
@@ -237,7 +231,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
         }
 
 
-
+        public float shakeTimer;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -272,8 +266,26 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     scale = 1;
 
             }
+            Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            if (Projectile.frame >= Main.projFrames[Type] - 1)
+            {
+                if (!Main.gamePaused && shakeTimer < 55)
+                    shakeTimer += 0.8f;
+                float lerp = shakeTimer / 55;
+                //Main.NewText(lerp);
+                float shakeIntensity = MathHelper.Lerp(0, 8, lerp);
+                if (!Main.gamePaused)
+                {
+                    position += Main.rand.NextVector2Circular(shakeIntensity, shakeIntensity);
+                }
+                //scale = MathHelper.Lerp(Projectile.scale, 1.05f, lerp * 0.6f);
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, spriteEffects, 0);
+            }
+            else
+                shakeTimer = 0;
+
+
+            Main.EntitySpriteDraw(texture2D13, position, new Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, spriteEffects, 0);
             return false;
         }
     }

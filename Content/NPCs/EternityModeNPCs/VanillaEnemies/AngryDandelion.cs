@@ -76,6 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
     public class DandelionGlobalProjectile : GlobalProjectile
     {
+        public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => lateInstantiation && entity.type == ProjectileID.DandelionSeed;
         public override void OnHitPlayer(Projectile projectile, Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)

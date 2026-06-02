@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             player.FargoSouls().noDodge = true;
             player.moonLeech = true;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
             {
                 player.buffTime[buffIndex] = 2;
                 if (player.whoAmI == Main.npc[EModeGlobalNPC.fishBoss].target

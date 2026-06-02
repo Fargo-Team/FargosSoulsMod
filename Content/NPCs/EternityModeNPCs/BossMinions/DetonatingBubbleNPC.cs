@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             target.AddBuff(BuffID.Wet, 420);
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
         }
 
         public override void FindFrame(int frameHeight)

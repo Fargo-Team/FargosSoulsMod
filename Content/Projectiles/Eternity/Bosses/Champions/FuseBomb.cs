@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
                     target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
             }
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
             {
                 target.AddBuff(BuffID.OnFire, 300);
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);

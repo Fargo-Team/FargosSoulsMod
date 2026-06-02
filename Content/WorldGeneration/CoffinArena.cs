@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         public static void Generate(Point pyramidTop)
         {
             string arenaPath = "Content/WorldGeneration/CoffinArena";
-            Mod mod = ModLoader.GetMod("FargowiltasSouls");
+            Mod mod = FargowiltasSouls.Instance;
             if (StructureSize == Point16.Zero)
                 StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
 
@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         public static void Place(Point arenaTopCenter)
         {
             string arenaPath = "Content/WorldGeneration/CoffinArena";
-            Mod mod = ModLoader.GetMod("FargowiltasSouls");
+            Mod mod = FargowiltasSouls.Instance;
             if (StructureSize == Point16.Zero)
                 StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
             Point16 arenaTopLeft = new(arenaTopCenter.X - (StructureSize.X / 2) + 1, arenaTopCenter.Y);

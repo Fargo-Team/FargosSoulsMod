@@ -395,7 +395,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             // Mimics normally set ai[3] in AI, which is what determines whether it's a surface/underground-cavern/underworld mimic
             // So underworld position check is necessary as SetDefaults and OnSpawn run before AI
-            if (WorldSavingSystem.EternityMode && (npc.ai[3] == 3f || npc.position.Y / 16f > Main.UnderworldLayer))
+            if (WorldSavingSystem.EternityMode && (npc.ai[3] == 3f || npc.position.ToTileCoordinates().Y > Main.UnderworldLayer))
             {
                 AttackType = ItemID.FlowerofFire; // Only finished attack rn
                 RunEmodeAI = true;

@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 }
             }
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>())
                 && Main.npc[EModeGlobalNPC.championBoss].localAI[3] > 1)
             {
                 Projectile.tileCollide = false;
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
             if (Projectile.localAI[0] > 60 && Projectile.localAI[0] < 180)
             {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>()))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>()))
                 {
                     float rotation = Projectile.velocity.ToRotation();
                     Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;

@@ -944,7 +944,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lavaImmune = true;
-            //MoonLordAlive = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore);
+            //MoonLordAlive = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore);
 
             npc.dontTakeDamage = true;
             npc.immortal = true;
@@ -966,7 +966,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.immortal = true;
             npc.chaseable = false;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
             {
                 if (npc.HasPlayerTarget)
                 {
@@ -1000,7 +1000,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.velocity.X = npc.ai[2];
                 npc.velocity.Y = npc.ai[3];
             }
-            else if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+            else if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
             {
                 if (++Timer < 40)
                 {
@@ -1064,7 +1064,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (npc.type == NPCID.CultistDragonHead)
             {
-                if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+                if (WorldSavingSystem.MasochistModeReal && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
                     npc.Center = Main.npc[EModeGlobalNPC.cultBoss].Center;
             }
         }

@@ -110,6 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool result = base.SafePreAI(npc);
 
+            NPC.deerclopsBoss = npc.whoAmI;
             EModeGlobalNPC.deerBoss = npc.whoAmI;
 
             const int MaxBerserkTime = 600;

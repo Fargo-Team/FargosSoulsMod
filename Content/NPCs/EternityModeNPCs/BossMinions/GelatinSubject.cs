@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public ref float Height => ref NPC.ai[3];
         public override void AI()
         {
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
                 && !NPC.AnyNPCs(NPCID.QueenSlimeBoss))
             {
                 NPC.active = false;

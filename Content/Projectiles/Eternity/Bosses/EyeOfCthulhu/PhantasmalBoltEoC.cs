@@ -68,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     }
 
                     if (Projectile.localAI[1] < 120
-                        && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu)
+                        && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu)
                         && Main.npc[EModeGlobalNPC.eyeBoss].HasValidTarget) //home
                     {
                         float rotation = Projectile.velocity.ToRotation();

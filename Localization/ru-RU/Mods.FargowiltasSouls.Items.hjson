@@ -1,4 +1,4 @@
-﻿NoUpgrade: Нет улучшения
+NoUpgrade: Нет улучшения
 Active: Активно
 Inactive: Не активно
 
@@ -1107,7 +1107,7 @@ LithosphericCluster: {
 }
 
 LithosphericClusterInactive: {
-	DisplayName: Литосферный фонарь (Неактивно)
+	DisplayName: Литосферный фонарь (Выкл.)
 	Tooltip:
 		'''
 		Даёт иммунитет к ослаблениям, затрудняющим передвижение или портящим здоровье (удерживайте [c/FF3399:{0}] для полного списка)
@@ -1431,7 +1431,7 @@ RunicCandle: {
 }
 
 RunicCandleInactive: {
-	DisplayName: Руническая свеча (Неактивен)
+	DisplayName: Руническая свеча (Выкл.)
 	Tooltip:
 		'''
 		Работает в инвентаре или слотах для украшений
@@ -2473,7 +2473,7 @@ SpawnSack: {
 }
 
 HokeyBall: {
-	DisplayName: Шмокеболл
+	DisplayName: Шмокебол
 	Tooltip:
 		'''
 		Призывает Ниббла
@@ -3400,7 +3400,7 @@ EulogistsDoomsdayScenario: {
 }
 
 RustedOxygenTankInactive: {
-	DisplayName: Ржавый кислородный баллон (Неактивен)
+	DisplayName: Ржавый кислородный баллон (Выкл.)
 	Tooltip:
 		'''
 		Работает из инвентаря

@@ -1667,7 +1667,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (WorldSavingSystem.MasochistModeReal)
             {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
                 {
                     Vector2 target = Main.player[Main.npc[EModeGlobalNPC.queenSlimeBoss].target].Top;
                     if (TimeToFly)

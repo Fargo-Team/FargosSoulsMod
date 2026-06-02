@@ -100,18 +100,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             NPC.timeLeft = NPC.activeTime * 30;
             NPC.BossBar = ModContent.GetInstance<AbominationnBossBar>();
 
-            /*Music = MusicID.OtherworldlyPlantera;
-            bool foundMod = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod);
-            if (foundMod)
-            {
-                if (FargoSoulsUtil.AprilFools && musicMod.Version >= Version.Parse("0.1.5.1"))
-                    Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/TomMorello");
-                else if (musicMod.Version >= Version.Parse("0.1.5"))
-                    Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Laevateinn_P1");
-                else
-                    Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Stigma");
-            }
-            SceneEffectPriority = SceneEffectPriority.BossMedium;*/
 
             if (FargoSoulsUtil.AprilFools)
                 NPC.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.AbomBoss_April.DisplayName");
@@ -282,18 +270,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             if (NPC.localAI[3] == 2) //in phase 2
             {
-                /*Music = MusicID.OtherworldlyPlantera;
-                bool foundMod = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod);
-                if (foundMod)
-                {
-                    if (FargoSoulsUtil.AprilFools && musicMod.Version >= Version.Parse("0.1.5.1"))
-                        Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Gigachad");
-                    else if (musicMod.Version >= Version.Parse("0.1.5"))
-                        Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Laevateinn_P2");
-                    else
-                        Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Stigma");
-                }*/
-
                 //because this breaks the background???
                 /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
                     CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);*/

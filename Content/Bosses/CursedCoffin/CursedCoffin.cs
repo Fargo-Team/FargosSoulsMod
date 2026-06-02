@@ -136,10 +136,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.HitSound = SoundID.NPCHit54;
             NPC.DeathSound = SoundID.NPCDeath6;
 
-            /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod _)
-                ? MusicLoader.GetMusicSlot(Mod, "Assets/Sounds/Silent") : MusicID.OtherworldlyBoss1;
-
-            SceneEffectPriority = SceneEffectPriority.BossLow;*/
 
             NPC.BossBar = ModContent.GetInstance<CursedCoffinBossBar>();
 

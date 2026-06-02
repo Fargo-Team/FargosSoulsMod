@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
         }
 

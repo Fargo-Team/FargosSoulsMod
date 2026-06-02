@@ -19,7 +19,7 @@ namespace FargowiltasSouls.Content.Sky
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
             {
                 intensity += increment;
                 if (intensity > 1f)

@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.velocity.X *= 0.95f;
             Projectile.position.Y += Projectile.velocity.Y / 2;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
             {
                 if (Projectile.position.Y > Main.npc[EModeGlobalNPC.abomBoss].Center.Y + (Main.npc[EModeGlobalNPC.abomBoss].localAI[3] == 1 ? 2000 : 1400))
                     Projectile.Kill();

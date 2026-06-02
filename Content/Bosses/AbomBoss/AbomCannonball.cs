@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override bool? CanDamage()
         {
             //basically, it cant hurt you when destroyed by abom's p2 transition or death anim
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
                 && Main.npc[EModeGlobalNPC.abomBoss].dontTakeDamage)
                 return false;
 

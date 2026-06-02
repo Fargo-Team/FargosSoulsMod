@@ -1,5 +1,11 @@
 ﻿using Fargowiltas.Content.NPCs;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.Lifelight;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -32,14 +38,118 @@ namespace FargowiltasSouls.Core.Systems
         public static int CrimsonWaterTimer;
         public static int TavernkeepPortalTimer;
 
-        public static int ShadowMimic;
         public static int VagrantSoul;
+        public static int InactiveCursedCoffin = -1;
+        public static int ActiveCursedCoffin = -1;
+        public static int ShadowMimic = -1;
 
         public override void PreUpdateNPCs()
         {
             SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
-            ShadowMimic = -1;
-            VagrantSoul = -1;
+            #region Pre Hardmode
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.slimeBoss, NPCID.KingSlime))
+            {
+               EModeGlobalNPC.slimeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu))
+            {
+                EModeGlobalNPC.eyeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()))
+            {
+                InactiveCursedCoffin = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
+            {
+                ActiveCursedCoffin = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eaterBoss, NPCID.EaterofWorldsHead))
+            {
+                EModeGlobalNPC.eaterBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
+            {
+                EModeGlobalNPC.brainBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee))
+            {
+                EModeGlobalNPC.beeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
+            {
+                EModeGlobalNPC.skeleBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(ShadowMimic, NPCID.Mimic))
+            {
+                ShadowMimic = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+            {
+                EModeGlobalNPC.deviBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
+            {
+                EModeGlobalNPC.wallBoss = -1;
+            }
+            #endregion Pre Hardmode
+            #region Hardmode
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
+            {
+                EModeGlobalNPC.queenSlimeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
+            {
+                EModeGlobalNPC.baronBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.retiBoss, NPCID.Retinazer))
+            {
+                EModeGlobalNPC.retiBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism))
+            {
+                EModeGlobalNPC.spazBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.primeBoss, NPCID.SkeletronPrime))
+            {
+                EModeGlobalNPC.primeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            {
+                EModeGlobalNPC.destroyBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.empressBoss, NPCID.HallowBoss))
+            {
+                EModeGlobalNPC.empressBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
+            {
+                EModeGlobalNPC.betsyBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
+            {
+                EModeGlobalNPC.fishBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+            {
+                EModeGlobalNPC.cultBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+            {
+                EModeGlobalNPC.moonBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+            {
+                EModeGlobalNPC.abomBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            {
+                EModeGlobalNPC.mutantBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            {
+                EModeGlobalNPC.guardBoss = -1;
+            }
+            #endregion Hardmode
         }
 
         public override void PostUpdateWorld()
@@ -47,7 +157,7 @@ namespace FargowiltasSouls.Core.Systems
             //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
             if (!DownedBoss[(int)Downed.CursedCoffin] && !Main.hardMode)
             {
-                bool noCoffin = !NPC.AnyNPCs(ModContent.NPCType<CursedCoffinInactive>()) && !NPC.AnyNPCs(ModContent.NPCType<CursedCoffin>());
+                bool noCoffin = InactiveCursedCoffin == -1 && ActiveCursedCoffin == -1;
 
                 if (noCoffin || !ShiftingSandEvent)
                 {

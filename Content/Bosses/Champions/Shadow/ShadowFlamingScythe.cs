@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             }
             else
             {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>())
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>())
                     && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
                 {
                     float rotation = Projectile.velocity.ToRotation();

@@ -434,7 +434,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                                         velocity: new Vector2(Main.rand.NextFloat(-5, 5) * 2, Main.rand.NextFloat(-5, 5) * 2));
                                 }
 
-                                if (WorldSavingSystem.MasochistModeReal && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
+                                if (WorldSavingSystem.MasochistModeReal && !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
                                 {
                                     NPC.SpawnWOF(Main.player[npc.target].Center);
                                 }

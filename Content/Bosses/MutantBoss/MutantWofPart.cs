@@ -241,7 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 texture2D13 = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/NPC_" + NPCID.WallofFleshEye).Value;
             int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width / (MyType == 1? 1 : 6), num156);
+            Rectangle rectangle = new((MyType == 1 ? texture2D13.Width / 2 : 0), y3, texture2D13.Width / (MyType == 1? 2 : 6), num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects effects = Projectile.spriteDirection == 1? SpriteEffects.FlipVertically : SpriteEffects.None;
             Color color = Projectile.GetAlpha(lightColor);

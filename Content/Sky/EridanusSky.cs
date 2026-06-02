@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Sky
         {
             const float increment = 0.01f;
             CosmosMonolithPlayer p = Main.LocalPlayer.GetModPlayer<CosmosMonolithPlayer>();
-            bool enable = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()) || p.cosmosMonolith > 0;
+            bool enable = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()) || p.cosmosMonolith > 0;
             if (enable)
             {
                 intensity += increment;

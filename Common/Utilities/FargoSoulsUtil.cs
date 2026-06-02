@@ -215,31 +215,6 @@ namespace FargowiltasSouls //lets everything access it without using
             return false;
         }
 
-        public static bool AnyBossAlive()
-        {
-            return Main.npc.Any(npc => npc.active && (npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.DD2Betsy));
-        }
-
-        public static bool BossIsAlive(ref int bossID, int bossType)
-        {
-            if (bossID != -1)
-            {
-                if (Main.npc[bossID].active && Main.npc[bossID].type == bossType)
-                {
-                    return true;
-                }
-                else
-                {
-                    bossID = -1;
-                    return false;
-                }
-            }
-            else
-            {
-                return false;
-            }
-        }
-
         public static void ClearFriendlyProjectiles(int deletionRank = 0, int bossNpc = -1, bool clearSummonProjs = false)
         {
             ClearProjectiles(false, true, deletionRank, bossNpc, clearSummonProjs);

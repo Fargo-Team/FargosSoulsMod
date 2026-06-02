@@ -283,7 +283,7 @@ MechElectricOrbSpaz.DisplayName: Электрическая сфера
 DeathSkull.DisplayName: Череп смерти
 DeerclopsHand.DisplayName: Теневая рука
 DestroyerLaser.DisplayName: Лазер смерти
-DicerPlantera.DisplayName: Измельчитель Плантеры
+DicerPlantera.DisplayName: Раффлезия
 DrakanianDaybreak.DisplayName: Заря
 ElfArcherArrow.DisplayName: Стрела ледяного ожога
 ElfCopterBullet.DisplayName: Разрывная пуля
@@ -740,7 +740,7 @@ EffectVisual.DisplayName: Визуал эффекта
 SpectreGhostProj.DisplayName: Спектральный призрак
 SpectreSpirit.DisplayName: Спектральный дух
 VortexLaser.DisplayName: Лазер вихря
-DicerPlanteraSeed.DisplayName: Семя бомбы измельчителя
+DicerPlanteraSeed.DisplayName: Спора раффлезии
 MoltenAuraProj.DisplayName: Литая аурa
 LifelightEnvironmentStar.DisplayName: Звезда света
 NebulaShot.DisplayName: Выстрел туманности
@@ -748,7 +748,7 @@ SolarEnchFlare.DisplayName: Солнечная вспышка
 DeerclopsDarknessHand.DisplayName: Теневая рука
 SlimeKingSlasherProj.DisplayName: Катана короля слизней
 AbomStyxGazerDash.DisplayName: Созидатель Стикс
-EbonwoodAuraProj.DisplayName: Аура чёрной древесины
+EbonwoodAuraProj.DisplayName: Аура эбонитовой древесины
 ShadewoodAuraProj.DisplayName: Аура мрачной древесины
 MeteorExplosion.DisplayName: Взрыв метеора
 SlimeSlingingSlasherProj.DisplayName: Сыплющая слизневая сабля

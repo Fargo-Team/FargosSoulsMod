@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Projectile.frame = 0;
             }*/
 
-            if (WorldSavingSystem.EternityMode && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
+            if (WorldSavingSystem.EternityMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
             {
                 float rotation = Projectile.velocity.ToRotation();
                 Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;

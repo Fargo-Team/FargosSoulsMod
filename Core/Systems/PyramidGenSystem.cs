@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class PyramidGenSystem : ModSystem
     {
-        public static bool ShouldGenerateArena => !ModLoader.HasMod("Remnants");
+        public static bool ShouldGenerateArena => FargowiltasSouls.RemnantsMod == null;
 
         public static List<string> PassesToWaitFor { get; } = ["SOTS: Pyramid"];
 

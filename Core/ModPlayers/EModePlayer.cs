@@ -91,14 +91,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (ModLoader.TryGetMod("AlchemistNPC", out Mod alchNPC) && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && LumUtils.AnyBosses())
             {
                 if (alchNPC.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {
                     MurderBuff(greaterDangersense.Type);
                 }
             }
-            if (ModLoader.TryGetMod("AlchemistNPCLite", out Mod alchNPCLite) && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && LumUtils.AnyBosses())
             {
                 if (alchNPCLite.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {

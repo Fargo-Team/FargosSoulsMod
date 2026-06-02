@@ -36,6 +36,10 @@ namespace FargowiltasSouls.Content.Items.Materials
                 .Register();
 
             CreateRecipe()
+                .AddIngredient<PlanksWall>(4)
+                .Register();
+
+            CreateRecipe()
                 .AddIngredient<PlanksFence>(4)
                 .Register();
         }

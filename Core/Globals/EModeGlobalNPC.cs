@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using Fargowiltas;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -50,27 +51,28 @@ namespace FargowiltasSouls.Core.Globals
         public static int brainBoss = -1;
         public static int mageBoss = -1;
         public static int beeBoss = -1;
-        public static int skeleBoss = -1;
         public static int deerBoss = -1;
+        public static int skeleBoss = -1;
+        public static int deviBoss = -1;
         public static int wallBoss = -1;
+        public static int queenSlimeBoss = -1;
         public static int baronBoss = -1;
         public static int retiBoss = -1;
         public static int spazBoss = -1;
         public static int destroyBoss = -1;
         public static int primeBoss = -1;
-        public static int queenSlimeBoss = -1;
         public static int empressBoss = -1;
         public static int betsyBoss = -1;
         public static int fishBoss = -1;
         public static int cultBoss = -1;
         public static int moonBoss = -1;
+        public static int championBoss = -1;
+        public static int abomBoss = -1;
+        public static int mutantBoss = -1;
+
         public static int guardBoss = -1;
         public static int fishBossEX = -1;
         public static bool spawnFishronEX;
-        public static int deviBoss = -1;
-        public static int abomBoss = -1;
-        public static int mutantBoss = -1;
-        public static int championBoss = -1;
 
         public static int eaterTimer;
         //public static int eaterResist;
@@ -251,6 +253,15 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (WorldSavingSystem.EternityMode)
             {
+                if ((player.ZoneTowerSolar && NPC.ShieldStrengthTowerSolar == 0)
+                    || (player.ZoneTowerVortex && NPC.ShieldStrengthTowerVortex == 0)
+                    || (player.ZoneTowerNebula && NPC.ShieldStrengthTowerNebula == 0)
+                    || (player.ZoneTowerStardust && NPC.ShieldStrengthTowerStardust == 0))
+                {
+                    maxSpawns = 0;
+                    return;
+                }
+
                 spawnRate = (int)(spawnRate * 0.9);
                 maxSpawns = (int)(maxSpawns * 1.2f);
 
@@ -261,14 +272,6 @@ namespace FargowiltasSouls.Core.Globals
                         spawnRate /= 2;
                         maxSpawns *= 2;
                     }
-                }
-
-                if ((player.ZoneTowerSolar && NPC.ShieldStrengthTowerSolar == 0)
-                    || (player.ZoneTowerVortex && NPC.ShieldStrengthTowerVortex == 0)
-                    || (player.ZoneTowerNebula && NPC.ShieldStrengthTowerNebula == 0)
-                    || (player.ZoneTowerStardust && NPC.ShieldStrengthTowerStardust == 0))
-                {
-                    maxSpawns = 0;
                 }
             }
         }
@@ -578,7 +581,7 @@ namespace FargowiltasSouls.Core.Globals
             }
 
             int closestP = Player.FindClosest(npc.Center, 1, 1);
-            if (CrimsonEnemies.Contains(npc.type) && !FargoSoulsUtil.AnyBossAlive() && closestP >= 0)
+            if (CrimsonEnemies.Contains(npc.type) && !FargoUtils.AnyBossAlive() && closestP >= 0)
             {
                 for (int i = 0; i < Main.rand.Next(2, 5); i++)
                 {

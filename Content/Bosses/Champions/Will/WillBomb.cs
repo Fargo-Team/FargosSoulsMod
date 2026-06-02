@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 if (WorldSavingSystem.EternityMode)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<WillRitual>(), Projectile.damage, 0f, Main.myPlayer, 0f, Projectile.ai[1]);
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
                 {
                     if (Main.npc[EModeGlobalNPC.championBoss].ai[0] > -1)
                     {

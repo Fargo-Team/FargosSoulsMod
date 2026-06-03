@@ -37,6 +37,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
             Item.consumable = true;
             Item.rare = ItemRarityID.Purple;
             Item.createTile = ModContent.TileType<MainframePaintingTile>();
+            Item.value = Item.sellPrice(0, 0, 10);
         }
     }
 

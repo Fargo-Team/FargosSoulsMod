@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Patreon.AubreyFlower
             Item.height = 14;
             Item.rare = ItemRarityID.Cyan;
             Item.vanity = true;
+            Item.value = Terraria.Item.sellPrice(0, 0, 1);
         }
 
         public override void AddRecipes()

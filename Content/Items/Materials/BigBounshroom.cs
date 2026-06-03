@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.scale = 0.9f;
             Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
-            Item.value = Item.sellPrice(0, 0, 0, 0);
+            Item.value = Item.sellPrice(0, 0, 1);
             Item.DefaultToPlaceableTile(ModContent.TileType<BigBounshroomTile>());
         }
         public override void UseStyle(Player player, Rectangle heldItemFrame)

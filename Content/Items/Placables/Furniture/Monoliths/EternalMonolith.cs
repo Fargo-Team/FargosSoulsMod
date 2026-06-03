@@ -1,12 +1,6 @@
-﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -30,6 +24,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             Item.accessory = true;
             Item.vanity = true;
             Item.rare = ModContent.RarityType<EternitySoulRarity>();
+            Item.value = Item.sellPrice(0, 0, 20);
         }
         public override void UpdateEquip(Player player)
         {

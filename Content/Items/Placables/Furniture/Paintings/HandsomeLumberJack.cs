@@ -19,6 +19,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<HandsomeLumberJackTile>());
+            Item.value = Item.sellPrice(0, 0, 10);
         }
     }
 

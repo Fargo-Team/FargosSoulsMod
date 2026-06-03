@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -19,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<TapedAcornTile>());
+            Item.value = Item.sellPrice(0, 0, 10);
         }
 
         public override void AddRecipes()

@@ -1,16 +1,9 @@
-﻿using Daybreak.Common.Features.Hooks;
-using FargowiltasSouls.Assets.Textures;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.GameContent.ObjectInteractions;
-using Terraria.GameContent.UI.Elements;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
@@ -29,6 +22,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             Item.accessory = true;
             Item.vanity = true;
             Item.rare = ItemRarityID.Cyan;
+            Item.value = Item.sellPrice(0, 0, 20);
         }
         public override void UpdateEquip(Player player)
         {

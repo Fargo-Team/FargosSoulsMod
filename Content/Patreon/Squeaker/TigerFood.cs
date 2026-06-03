@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
             Item.CloneDefaults(ItemID.DogWhistle);
             Item.shoot = ModContent.ProjectileType<Rambo>();
             Item.buffType = ModContent.BuffType<TigerFoodBuff>();
+            Item.value = Item.sellPrice(0, 10);
         }
 
         public override bool? UseItem(Player player)

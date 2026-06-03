@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
             Item.height = 32;
             Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
-            Item.value = Item.buyPrice(0, 1);
+            Item.value = Item.sellPrice(0, 1);
         }
     }
 }

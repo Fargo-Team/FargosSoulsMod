@@ -2,6 +2,7 @@
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria;
 
 namespace FargowiltasSouls.Content.Items.Vanity.Masks
 {
@@ -15,6 +16,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.Masks
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
             Item.vanity = true;
+            Item.value = Item.sellPrice(0, 0, 75);
         }
     }
 }

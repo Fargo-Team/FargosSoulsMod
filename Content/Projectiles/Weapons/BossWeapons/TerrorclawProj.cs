@@ -1,8 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -31,12 +31,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            //Projectile.light = 2f;
             Projectile.friendly = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
             Projectile.penetrate = -1;
-            Projectile.scale = 1f;
             Projectile.DamageType = DamageClass.Magic;
 
             Projectile.ownerHitCheck = true;
@@ -132,8 +130,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             float progress = ItemTime / SwingTime;
             progress %= 1;
 
-            const float swingDuration = 0.25f;
-            const float pauseDuration = 0.25f;
+            const float swingDuration = 0.2f;
+            const float pauseDuration = 0.3f;
 
             const float prepEnd = 1 - (2 * swingDuration + pauseDuration);
             const float firstSwingEnd = prepEnd + swingDuration;
@@ -159,14 +157,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             if (progress < prepEnd) // prep
             {
-
                 float lerp = 0.2f;
                 lerp *= increment;
                 SwingRotation = MathHelper.Lerp(SwingRotation, -maxAngle, 0.2f);
                 Swinging = false;
 
                 float animProgress = progress / prepEnd;
-                if (animProgress < 0.2f && !FirstSwing)
+                if (!FirstSwing)
                     flip = true;
                 Projectile.ResetLocalNPCHitImmunity();
 
@@ -197,8 +194,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 float animProgress = (progress - firstSwingEnd) / pauseDuration;
                 SwingRotation = maxAngle;
-                if (animProgress > 0.5f)
-                    flip = true;
+                //if (animProgress > 0.5f)
+                    //flip = true;
                 Swinging = false;
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);
@@ -273,6 +270,31 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             player.itemTime = 2;
             player.itemAnimation = 2;
 
+            if (Swinging) //dust
+            {
+                int start = 200;
+                int end = 355;
+                int slashes = 4;
+                for (int i = 0; i < slashes; i++)
+                {
+                    float dist = MathHelper.Lerp(start, end, (float)i / slashes) * Projectile.scale;
+                    dist += Main.rand.Next(-3, 3);
+                    float oldRot = OldRotations[i] * Projectile.direction + Projectile.velocity.ToRotation();
+                    float rot = MathHelper.Lerp(Projectile.rotation, oldRot, 0);
+                    Vector2 dustpos = Projectile.Center + rot.ToRotationVector2() * dist + player.velocity;
+
+                    if (Main.rand.NextBool(4))
+                    {
+                        Dust d = Dust.NewDustPerfect(dustpos, DustID.FireworksRGB, newColor: Color.Lerp(Color.DarkSlateBlue, Color.Black, 0.2f));
+                        d.velocity = new Vector2(2, 0).RotatedBy(oldRot) + Main.rand.NextVector2Circular(1, 1);
+                        //d.noLight = true;
+                        if (Main.rand.NextBool(3))
+                            d.scale *= 0.7f;
+                        else d.noGravity = true;
+                        break;
+                    }
+                }
+            }
 
             return false;
         }
@@ -295,6 +317,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Color color = Color.Lerp(Color.DarkSlateBlue, Color.Black, 0.2f);
             return Color.Lerp(color, Color.Black, completionRatio) * 0.7f;
         }
+
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -311,6 +334,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (effects != SpriteEffects.None)
                 rotation += MathHelper.PiOver2;
 
+
+            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
+            return false;
+        }
+
+        public override void PostDraw(Color lightColor)
+        {
             if (Swinging)
             {
                 SlashOpacity = MathHelper.Lerp(SlashOpacity, 1f, 0.1f);
@@ -323,33 +353,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     SlashOpacity = 0f;
             }
 
-            if (true)
+            int start = 200;
+            int end = 355;
+            int slashes = 4;
+            for (int i = 0; i < slashes; i++)
             {
-                int start = 200;
-                int end = 355;
-                int slashes = 4;
-                float oldRotLast = OldRotations[OldRotations.Length - 1] * Projectile.direction + Projectile.velocity.ToRotation();
-                for (int i = 0; i < slashes; i++)
+                var positions = (Vector2[])Projectile.oldPos.Clone();
+                for (int j = 0; j < positions.Length; j++)
                 {
-
-                    var positions = (Vector2[])Projectile.oldPos.Clone();
-                    for (int j = 0; j < positions.Length; j++)
-                    {
-                        float dist = MathHelper.Lerp(start, end, (float)i / slashes) * Projectile.scale;
-                        dist += Main.rand.Next(-2, 2);
-                        float oldRot = OldRotations[i] * Projectile.direction + Projectile.velocity.ToRotation();
-                        float rot = MathHelper.Lerp(Projectile.rotation, oldRot, (float)j / positions.Length);
-                        positions[j] = Projectile.Center + rot.ToRotationVector2() * dist;
-                    }
-                    ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-                    FargoAssets.FadedStreak.Value.SetTexture1();
-                    PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
+                    float dist = MathHelper.Lerp(start, end, (float)i / slashes) * Projectile.scale;
+                    dist += Main.rand.Next(-3, 3);
+                    float oldRot = OldRotations[i] * Projectile.direction + Projectile.velocity.ToRotation();
+                    float rot = MathHelper.Lerp(Projectile.rotation, oldRot, (float)j / positions.Length);
+                    positions[j] = Projectile.Center + rot.ToRotationVector2() * dist;
                 }
+                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+                FargoAssets.FadedStreak.Value.SetTexture1();
+                PrimitiveRenderer.RenderTrail(positions, new(WidthFunction, ratio => ColorFunction(ratio) * SlashOpacity, _ => Vector2.Zero, Pixelate: false, Shader: shader), 44);
             }
-
-
-            Main.EntitySpriteDraw(texture, pos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin, Projectile.scale, effects, 0);
-            return false;
         }
     }
 }

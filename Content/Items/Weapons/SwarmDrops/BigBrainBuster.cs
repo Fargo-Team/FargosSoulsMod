@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             //Item.buffType = ModContent.BuffType<BigBrainMinion>();
             //Item.buffTime = 3600;
             Item.autoReuse = true;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 20);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

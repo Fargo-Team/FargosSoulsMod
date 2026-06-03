@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.knockBack = 2.5f;
             Item.damage = 340;
 
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
         }
 

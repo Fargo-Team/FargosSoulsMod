@@ -41,8 +41,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
 
             Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 10); //
-            Item.rare = ModContent.RarityType<CosmosRarity>(); //
+            Item.value = Item.sellPrice(0, 20);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.DamageType = DamageClass.Ranged;
         }
 

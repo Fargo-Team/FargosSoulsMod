@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noUseGraphic = true;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 3;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.shootSpeed = 10;
             Item.shoot = ProjectileID.WoodenArrowFriendly;

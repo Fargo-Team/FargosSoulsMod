@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.knockBack = 6f;
             //Item.UseSound = SoundID.Item62 with { Volume = 0.4f };
             Item.useAmmo = AmmoID.Rocket;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 20);
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<RockeaterLauncherHeld>();

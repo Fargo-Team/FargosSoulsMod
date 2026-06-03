@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useAnimation = 36;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 5);
+            Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
             Item.autoReuse = true;
             Item.channel = true;

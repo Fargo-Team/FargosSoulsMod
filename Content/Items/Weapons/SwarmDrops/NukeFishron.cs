@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.knockBack = 7.7f;
             Item.UseSound = FargosSoundRegistry.NukeFishronFire with { Volume = 0.6f };
             Item.useAmmo = AmmoID.Rocket;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<FishNuke>();

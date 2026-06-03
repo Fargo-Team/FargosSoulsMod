@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public override void SetDefaults()
         {
             Item.damage = 24;
+            Item.value = Item.sellPrice(0, 0, 50);
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
             Item.shoot = ModContent.ProjectileType<DesertEagleHoldout>();

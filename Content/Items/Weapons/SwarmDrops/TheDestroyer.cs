@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             Item.DefaultToWhip(ModContent.ProjectileType<TheDestroyerProj>(), 1110, 20, 9, 45);
             Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
         }
 
         public override bool MeleePrefix() => true;

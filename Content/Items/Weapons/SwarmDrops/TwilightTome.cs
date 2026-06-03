@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.autoReuse = true;
             Item.channel = true;
 
-            Item.value = Item.sellPrice(0, 2, 50, 0);
+            Item.value = Item.sellPrice(0, 20);
         }
 
         public override Vector2? HoldoutOffset()

@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2f;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 4);
             Item.rare = ItemRarityID.LightRed;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<FleshHandHeld>();

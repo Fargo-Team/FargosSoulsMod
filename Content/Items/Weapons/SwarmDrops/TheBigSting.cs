@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.2f;
-            Item.value = 500000;
+            Item.value = Item.sellPrice(0, 20);
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BigStinger>();

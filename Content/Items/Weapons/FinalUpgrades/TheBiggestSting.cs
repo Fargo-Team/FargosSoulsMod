@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.2f;
-            Item.value = 500000;
+            Item.value = Item.sellPrice(1);
             Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BigStinger>();

@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.reuseDelay = 20;
             Item.UseSound = null;
             Item.shootSpeed = 15f;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.shoot = ModContent.ProjectileType<DiffractorBlasterHeld>();
             Item.noUseGraphic = true;

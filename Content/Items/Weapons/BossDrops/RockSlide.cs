@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 20;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
             Item.mana = 30;
             Item.UseSound = null;

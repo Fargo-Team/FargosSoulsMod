@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 4, 0);
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.shootsEveryUse = true;
             Item.UseSound = SoundID.Item1;

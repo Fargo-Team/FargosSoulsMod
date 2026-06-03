@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noMelee = true;
             Item.knockBack = 1.5f;
             Item.UseSound = SoundID.NPCDeath13;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<DestroyerHead>();

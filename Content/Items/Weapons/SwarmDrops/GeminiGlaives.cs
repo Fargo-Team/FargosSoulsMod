@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noUseGraphic = true;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 3;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.shootSpeed = 20;
             Item.shoot = ProjectileID.WoodenArrowFriendly;

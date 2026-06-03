@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useAnimation = 23;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 20);
             Item.rare = ModContent.RarityType<CosmosRarity>();
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;

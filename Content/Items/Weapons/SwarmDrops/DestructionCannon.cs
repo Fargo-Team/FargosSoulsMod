@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noMelee = true;
             Item.knockBack = 1.5f;
             Item.UseSound = SoundID.NPCDeath13;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<DestroyerHead2>();

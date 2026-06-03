@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useTime = 2;
             Item.useAnimation = 24;
             Item.shootSpeed = 15f;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.shoot = ModContent.ProjectileType<RefractorBlasterHoldout>();
             Item.mana = 2;

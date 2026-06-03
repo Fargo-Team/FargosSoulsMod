@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.DamageType = DamageClass.Melee;

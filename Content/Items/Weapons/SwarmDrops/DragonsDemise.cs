@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.UseSound = SoundID.DD2_BetsyFlameBreath;
 
             Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 15);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.DamageType = DamageClass.Ranged;
         }

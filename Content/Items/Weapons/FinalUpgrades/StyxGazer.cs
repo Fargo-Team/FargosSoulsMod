@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<StyxScythe>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             //Item.noMelee = true; //no melee hitbox
             //Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;

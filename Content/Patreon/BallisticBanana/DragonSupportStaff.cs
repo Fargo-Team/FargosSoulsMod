@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             Item.shoot = ModContent.ProjectileType<DragonSupportMinion>();
             Item.shootSpeed = 10f;
             Item.buffType = ModContent.BuffType<DragonSupportBuff>();
-            Item.value = Item.sellPrice(0, 8);
+            Item.value = Item.sellPrice(0, 4);
 
             //rare lava fishing drops are lime instead of following normal rules
             //this is pretty weird but its necessary to make it noticeable as a rare drop when using sonar potion

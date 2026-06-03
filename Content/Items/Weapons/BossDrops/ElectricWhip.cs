@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         {
             Item.DefaultToWhip(ModContent.ProjectileType<ElectricWhipProj>(), 69, 2, 10, 35);
             Item.rare = ItemRarityID.Pink;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
         }
 
         public override bool MeleePrefix() => true;

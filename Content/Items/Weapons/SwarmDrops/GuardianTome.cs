@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useTurn = false;
             Item.noMelee = true;
             Item.knockBack = 2;
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.mana = 100;
             Item.UseSound = SoundID.Item21;

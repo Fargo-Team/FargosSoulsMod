@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = FargosSoundRegistry.DeviSwing;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.SparklingLove>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             Item.noMelee = true; //no melee hitbox
             Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;

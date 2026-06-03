@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noMelee = true;
             Item.knockBack = 3f;
             Item.UseSound = SoundID.Item82;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.buffType = ModContent.BuffType<OmniscienceBuff>();
             Item.shoot = ModContent.ProjectileType<OpticRetinazer>();

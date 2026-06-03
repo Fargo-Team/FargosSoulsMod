@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.damage = 250;
             Item.width = 30;
             Item.height = 10;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 20);
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;

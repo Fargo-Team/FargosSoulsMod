@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.autoReuse = true;
             Item.channel = true;
 
-            Item.value = Item.sellPrice(0, 2, 50, 0);
+            Item.value = Item.sellPrice(0, 2);
         }
 
         public override void HoldItem(Player player)

@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ShinobiEnchantActive = false;
         public bool CanShinobiTeleport;
 
-        public bool TitaniumDRBuff;
+        public bool TitaniumDR;
         public bool TitaniumCD;
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;

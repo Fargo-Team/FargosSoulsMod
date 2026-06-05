@@ -62,21 +62,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => (int)(30 * player.ActualClassDamage(DamageClass.Melee));
         public override void ModifyHitByNPC(Player player, NPC npc, ref Player.HurtModifiers modifiers)
         {
-            float dr = TitaniumDR(player, npc);
+            float dr = CalcTitaniumDR(player, npc);
             modifiers.FinalDamage *= 1 - dr;
         }
         public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)
         {
-            float dr = TitaniumDR(player, projectile);
+            float dr = CalcTitaniumDR(player, projectile);
             modifiers.FinalDamage *= 1 - dr;
         }
-        public static float TitaniumDR(Player player, Entity attacker)
+        public static float CalcTitaniumDR(Player player, Entity attacker)
         {
             if (!player.HasEffectEnchant<TitaniumEffect>())
                 return 0;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (!modPlayer.TitaniumDRBuff)
+            if (!modPlayer.TitaniumDR)
                 return 0;
             NPC sourceNPC = null;
             if (attacker is NPC attackerNPC)
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             }
             else if (player.ownedProjectileCounts[ProjectileID.TitaniumStormShard] > 19)
             {
-                if (!player.HasBuff(ModContent.BuffType<TitaniumDRBuff>()))
+                if (!modPlayer.TitaniumDR)
                 {
                     //dust ring
                     for (int j = 0; j < 20; j++)
@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.TitaniumDRBuff && modPlayer.prevDyes == null)
+            if (modPlayer.TitaniumDR && modPlayer.prevDyes == null)
             {
                 modPlayer.prevDyes = [];
                 int reflectiveSilver = GameShaders.Armor.GetShaderIdFromItemId(ItemID.ReflectiveSilverDye);
@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                 player.UpdateDyes();
             }
-            else if (!player.HasBuff(ModContent.BuffType<TitaniumDRBuff>()) && modPlayer.prevDyes != null)
+            else if (!modPlayer.TitaniumDR && modPlayer.prevDyes != null)
             {
                 for (int i = 0; i < player.dye.Length; i++)
                 {

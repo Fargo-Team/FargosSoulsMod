@@ -31,8 +31,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
-            Main.tileSolid[Type] = true;
-            Main.tileTable[Type] = true;
+            Main.tileSolid[Type] = false;
             Main.tileBlockLight[Type] = false;
             TileID.Sets.DrawsWalls[Type] = true;
             TileID.Sets.DrawTileInSolidLayer[Type] = true;
@@ -59,40 +58,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void Load()
         {
             Terraria.On_Main.DrawWalls += DrawWithWalls;
-            Terraria.On_Collision.TileCollision += NotActuallySolid;
-        }
-        private Vector2 NotActuallySolid(On_Collision.orig_TileCollision orig, Vector2 Position, Vector2 Velocity, int Width, int Height, bool fallThrough, bool fall2, int gravDir)
-        {
-            int posxtile = (int)(Position.X / 16f);
-            int posxwidthtile = (int)((Position.X + (float)Width) / 16f);
-            int posytile = (int)(Position.Y / 16f);
-            int posyheighttile = (int)((Position.Y + (float)Height) / 16f);
-
-            // limit values to 1 below max tile width and heights
-            posxtile = Utils.Clamp(posxtile, 0, Main.maxTilesX - 1);
-            posxwidthtile = Utils.Clamp(posxwidthtile, 0, Main.maxTilesX - 1);
-            posytile = Utils.Clamp(posytile, 0, Main.maxTilesY - 1);
-            posyheighttile = Utils.Clamp(posyheighttile, 0, Main.maxTilesY - 1);
-
-            Rectangle tilecoordinates = new(posxtile, posytile, posxwidthtile, posyheighttile);
-
-            tilecoordinates.Inflate(1, 1);
-
-            // for each value in posxtile, but below posxwidthtile
-            for (int i = tilecoordinates.X; i < tilecoordinates.Width; i++)
-            {
-                for (int j = tilecoordinates.Y; j < tilecoordinates.Height; j++)
-                {
-                    Tile tile = Main.tile[i, j];
-                    if (tile.HasTile && tile.TileType == ModContent.TileType<TentTile>())
-                    {
-                        return Velocity;
-                    }
-
-                }
-            }
-
-            return orig(Position,Velocity,Width,Height,fallThrough,fall2,gravDir);
         }
         #region drawing
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)

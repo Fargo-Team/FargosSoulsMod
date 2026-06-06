@@ -4411,3 +4411,8 @@ PlanksBeam: {
 	// DisplayName: Living Wood Planks Beam
 	// Tooltip: ""
 }
+
+Tent: {
+	// DisplayName: Tent
+	// Tooltip: ""
+}

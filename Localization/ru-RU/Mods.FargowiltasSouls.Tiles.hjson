@@ -1,4 +1,4 @@
-﻿FMMBanner.MapEntry: Знамя
+FMMBanner.MapEntry: Знамя
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
 SquidwardDoorOpen.MapEntry: Дверь-Сквидвард
 CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирпич
@@ -18,3 +18,4 @@ EternalMonolithTile.MapEntry: Вечный монолит
 LifeRevitalizerTile.MapEntry: Восстановитель жизни
 MutantStatueGiftTile.MapEntry: Статуя Мутанта
 MutantStatueTile.MapEntry: Статуя Мутанта
+// TentTile.MapEntry: Tent Tile

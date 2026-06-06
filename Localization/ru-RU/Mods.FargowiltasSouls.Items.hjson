@@ -4352,3 +4352,8 @@ PlanksBeam: {
 	DisplayName: Балка из живых досок
 	// Tooltip: ""
 }
+
+Tent: {
+	// DisplayName: Tent
+	// Tooltip: ""
+}

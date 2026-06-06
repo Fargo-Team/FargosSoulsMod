@@ -21,7 +21,9 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
+using Luminance.Assets;
 using Luminance.Core.Graphics;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Utilities;
@@ -99,6 +101,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.BossBestiaryPriority.Add(Type);
             NPCID.Sets.MustAlwaysDraw[Type] = true;
+            NPCID.Sets.TrailCacheLength[Type] = 8;
+            NPCID.Sets.TrailingMode[Type] = 3;
 
             NPC.AddDebuffImmunities(
             [
@@ -283,7 +287,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 #region phase 2
 
                 case 10: Phase2Transition(); break;
-
+                     
                 case 11: goto case 35;
                 case 12: QueenSlimeRain(); break;
 
@@ -525,52 +529,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                 if (FargoSoulsUtil.ProjectileExists(ringProj, ModContent.ProjectileType<MutantRitual5>()) == null)
-                    ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual5>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
-
-                if (FargoSoulsUtil.ProjectileExists(spriteProj, ModContent.ProjectileType<MutantBossProjectile>()) == null)
-                {
-                    /*if (Main.netMode == NetmodeID.Server)
-                        ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral("wheres my sprite"), Color.LimeGreen);
-                    else
-                        Main.NewText("wheres my sprite");*/
-                    if (Main.netMode == NetmodeID.SinglePlayer)
-                    {
-                        int number = 0;
-                        for (int index = 999; index >= 0; --index)
-                        {
-                            if (!Main.projectile[index].active)
-                            {
-                                number = index;
-                                break;
-                            }
-                        }
-                        if (number >= 0)
-                        {
-                            Projectile projectile = Main.projectile[number];
-                            projectile.SetDefaults(ModContent.ProjectileType<MutantBossProjectile>());
-                            projectile.Center = NPC.Center;
-                            projectile.owner = Main.myPlayer;
-                            projectile.velocity.X = 0;
-                            projectile.velocity.Y = 0;
-                            projectile.damage = 0;
-                            projectile.knockBack = 0f;
-                            projectile.identity = number;
-                            projectile.gfxOffY = 0f;
-                            projectile.stepSpeed = 1f;
-                            projectile.ai[1] = NPC.whoAmI;
-
-                            spriteProj = number;
-                        }
-                    }
-                    else //server
-                    {
-                        spriteProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantBossProjectile>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
-                        /*if (Main.netMode == NetmodeID.Server)
-                            ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral($"got sprite {spriteProj}"), Color.LimeGreen);
-                        else
-                            Main.NewText($"got sprite {spriteProj}");*/
-                    }
-                }
+                    ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual5>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);      
             }
         }
 
@@ -4328,8 +4287,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (++NPC.frameCounter > 4)
             {
                 NPC.frameCounter = 0;
-                NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight)
+                NPC.frame.Y += 62;
+                if (NPC.frame.Y >= Main.npcFrameCount[Type] * 62)
                     NPC.frame.Y = 0;
             }
         }
@@ -4339,16 +4298,139 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             //spriteEffects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
         }
 
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height);
+        }
+
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+        {
+            Vector2 pos = NPC.position + new Vector2(0, 6).ToWorldCoordinates();
+            position.Y = pos.Y;
+            scale = 1.2f; // this mutant is infact a boss so draw the healthbar bigger (but not as big as other bosses since it looks wacky that way)
+            return true;
+        }
+
+        public float effectiveTime;
+        public float rotationLerp;
+        public int auraFrame;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[Type].Value;
+            SpriteBatch sb = spriteBatch;
+
+            #region main mutant drawing
+            Texture2D mutant = Terraria.GameContent.TextureAssets.Npc[Type].Value;
+            Rectangle mutantRectangle = new(34 * (NPC.spriteDirection < 0 ? 0 : 1), 0, 34, 46);
+            Vector2 mutantOrigin = mutantRectangle.Size() / 2f;
+
+            // 26 = ID of the fishron wings texture.
+
+            Vector2 scale = new(1);
+            
+            Texture2D wings = TextureAssets.Wings[26].Value;
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
-            Rectangle rectangle = NPC.frame;
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
 
-            SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            Vector2 wingsOrigin = wingsRectangle.Size() / 2f;
+            Vector2 wingOffset = new(NPC.spriteDirection < 0? 12 : -12, 0);
 
-            Main.EntitySpriteDraw(texture2D13, position, new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Texture2D aura = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/MutantBoss/MutantAura{FargoSoulsUtil.TryAprilFoolsTexture}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            int auraFrameHeight = aura.Height / 19;
+
+            if (NPC.frameCounter == 0 && !Main.gamePaused)
+            {
+                if (auraFrame++ >= 19)
+                    auraFrame = 0;
+            }
+            int auraY = auraFrameHeight * auraFrame;
+            Rectangle auraRectangle = new(0, auraY, aura.Width, auraFrameHeight);
+
+            SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+            #region afterimages
+            for (int i = 0; i < NPCID.Sets.TrailCacheLength[Type]; i++)
+            {
+                Color color27 = Color.Cyan;
+                color27 *= (float)(NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                Vector2 mutantSize = new(60, 60);
+                Vector2 afterimagePosition = NPC.oldPos[i] + mutantSize - screenPos + new Vector2(0, NPC.gfxOffY);
+                float rot = NPC.oldRot[i];
+
+                sb.Draw(wings, afterimagePosition + wingOffset, new Microsoft.Xna.Framework.Rectangle?(wingsRectangle), color27, rot, wingsOrigin, scale, effects, 0);
+                sb.Draw(mutant, afterimagePosition, new Microsoft.Xna.Framework.Rectangle?(mutantRectangle), color27, rot, mutantOrigin, scale, SpriteEffects.None, 0);
+            }
+            #endregion
+
+            sb.Draw(wings, position + wingOffset, wingsRectangle, NPC.GetAlpha(drawColor), NPC.rotation, wingsOrigin, scale, effects, 0);
+            sb.Draw(mutant, position, mutantRectangle , NPC.GetAlpha(drawColor), NPC.rotation, mutantOrigin, scale, SpriteEffects.None, 0);
+
+            if (NPC.localAI[3] >= 3)
+                sb.Draw(aura, position - new Vector2(0, 24), new Microsoft.Xna.Framework.Rectangle?(auraRectangle), Color.White, NPC.rotation, auraRectangle.Size() / 2f, (Main.mouseTextColor / 200f - 0.35f) * 0.4f + 0.9f, effects, 0);
+
+            #endregion
+
+            #region eye glare
+            bool eyeGlare =
+                    NPC.ai[0] == 10 && NPC.ai[1] > 150
+                    || NPC.ai[0] == -5 && NPC.ai[2] > 420 - 90 && NPC.ai[2] < 420;
+
+            bool forcedMasoEye = WorldSavingSystem.MasochistModeReal;
+
+            if (eyeGlare || forcedMasoEye)
+            {
+
+                bool stop = player.ownedProjectileCounts[ModContent.ProjectileType<MutantSpearAim>()] > 0
+                    || player.ownedProjectileCounts[ModContent.ProjectileType<MutantSpearDash>()] > 0
+                    || player.ownedProjectileCounts[ModContent.ProjectileType<MutantSpearSpin>()] > 0
+                    || player.ownedProjectileCounts[ModContent.ProjectileType<MutantSlimeRain>()] > 0;
+
+                if (stop)
+                    return false;
+
+                if (!Main.gamePaused)
+                    effectiveTime++;
+
+                Color color = new(51, 255, 191);
+
+                const int maxTime = 120;
+                effectiveTime = MathHelper.Clamp(effectiveTime, 0, maxTime);
+
+                rotationLerp = MathHelper.Lerp(rotationLerp, 1f, 0.05f);
+                float rotation = MathHelper.TwoPi * (forcedMasoEye? 0 : rotationLerp);
+                float modifier = Math.Min(1f, (float)Math.Sin(Math.PI * effectiveTime / maxTime) * 2f);
+
+                float opacity =
+                    forcedMasoEye
+                    ? 1f
+                    : Math.Min(1f, modifier * 2f);
+
+                float glareScale =
+                    forcedMasoEye
+                    ? scale.X * Main.cursorScale * 0.8f * Main.rand.NextFloat(0.75f, 1.25f)
+                    : scale.X * modifier * Main.cursorScale * 1.25f;
+
+                Texture2D star = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Effects/LifeStar", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Rectangle rect = new(0, 0, star.Width, star.Height);
+                Vector2 origin = new(star.Width / 2 + glareScale, star.Height / 2 + glareScale);
+
+                Vector2 drawPos = position;
+                drawPos.X += 6 * NPC.spriteDirection;
+                drawPos.Y -= 11;
+
+                sb.UseBlendState(BlendState.Additive);
+
+              
+                sb.Draw(star, drawPos, new Rectangle?(rect), color * opacity, rotation, origin, glareScale, SpriteEffects.None, 0);
+                sb.Draw(star, drawPos, new Rectangle?(rect), Color.White * opacity * 0.75f, rotation, origin, glareScale, SpriteEffects.None, 0);
+                /*DrawData starDraw = new DrawData(star, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rect), Color.White * opacity, rotation, origin, sansScale, SpriteEffects.None, 0);
+                GameShaders.Misc["LCWingShader"].UseColor(Color.LimeGreen * opacity).UseSecondaryColor(color * opacity);
+                GameShaders.Misc["LCWingShader"].Apply(starDraw);
+                starDraw.Draw(spriteBatch);*/
+
+                sb.ResetToDefault();
+            }
+            #endregion
+
 
             Vector2 auraPosition = AuraCenter;
             if (ShouldDrawAura)

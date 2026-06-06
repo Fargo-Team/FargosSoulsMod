@@ -575,8 +575,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             TimeSinceHurt = 0;
 
-            if (Player.HasBuff(ModContent.BuffType<TitaniumDRBuff>())
-                && !Player.HasBuff(ModContent.BuffType<TitaniumCDBuff>()))
+            if (TitaniumDR && !TitaniumCD)
             {
                 Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
             }

@@ -391,7 +391,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             CobaltEnchantActive = false;
             SquireEnchantItem = null;
             ValhallaEnchantActive = false;
-            TitaniumDRBuff = false;
+            TitaniumDR = false;
             TitaniumCD = false;
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;

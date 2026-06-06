@@ -349,7 +349,7 @@ namespace FargowiltasSouls
                 && !BuffID.Sets.NurseCannotRemoveDebuff[type] //only affect debuffs that nurse can cleanse
                 && (modPlayer.ImmuneToDamage
                     || modPlayer.MonkDashing > 0
-                    || modPlayer.TitaniumDRBuff)
+                    || modPlayer.TitaniumDR)
                 && modPlayer.TurtleShellHP > 0
                 && SoulsBuffSets.Debuffs[type])
             {

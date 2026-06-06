@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         public override void Update(Player player, ref int buffIndex)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.TitaniumDRBuff = true;
+            modPlayer.TitaniumDR = true;
 
             //kill all shards before running out
             if (player.buffTime[buffIndex] == 2 && player.HasBuff<TitaniumCDBuff>())

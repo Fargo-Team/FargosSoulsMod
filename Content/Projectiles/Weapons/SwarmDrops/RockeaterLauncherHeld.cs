@@ -34,6 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public float ShootTimer;
         public override bool? CanDamage() => false;
         bool canShoot = true;
+        public float recoilTime;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -78,6 +79,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (player.ownedProjectileCounts[aura] <= 0)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, player.velocity, aura, 0, 0);
 
+                if (recoilTime >= 0)
+                {
+                    recoilTime -= 0.18f;
+                }
+
+                Projectile.Center += new Vector2(MathHelper.Lerp(0, 4, recoilTime), 0).RotatedBy(Projectile.rotation);
+                //Projectile.rotation += (recoilTime * -0.04f * Projectile.direction);
+
                 Vector2 dir = Vector2.Normalize(Projectile.velocity);
                 Vector2 velocity = dir * 24f;
                 Vector2 position = Projectile.Center + new Vector2(12, Projectile.direction > 0 ? 14 : -14).RotatedBy(Projectile.rotation) + dir * Projectile.width * 0.62f;
@@ -87,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 {
                     canShoot = false;
                     SoundEngine.PlaySound(SoundID.Item156 with { Volume = 0.4f }, Projectile.Center);
-                    Projectile.velocity += new Vector2(6, 0).RotatedBy(Projectile.rotation);
+                    recoilTime = 1;
                     Item item = player.HeldItem;
                     Dictionary<int, Item> Dict = ContentSamples.ItemsByType;
                     if (player.PickAmmo(item, out int type, out _, out _, out _, out int usedAmmo) && Dict[usedAmmo].consumable && !player.IsAmmoFreeThisShot(item, Dict[usedAmmo], type))

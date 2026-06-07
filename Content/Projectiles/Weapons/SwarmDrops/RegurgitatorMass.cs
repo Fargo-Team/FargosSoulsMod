@@ -22,6 +22,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 15;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+
+            ProjectileID.Sets.DrawScreenCheckFluff[Type] = 960;
         }
         public override void SetDefaults()
         {

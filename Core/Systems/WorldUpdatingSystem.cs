@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Core.Systems
         public static int CrimsonWaterTimer;
         public static int TavernkeepPortalTimer;
 
-        public static int VagrantSoul;
+        public static int VagrantSoul = -1;
         public static int InactiveCursedCoffin = -1;
         public static int ActiveCursedCoffin = -1;
         public static int ShadowMimic = -1;
@@ -54,6 +54,10 @@ namespace FargowiltasSouls.Core.Systems
             if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu))
             {
                 EModeGlobalNPC.eyeBoss = -1;
+            }
+            if (!Main.IsNPCActiveAndOneOfTypes(VagrantSoul, ModContent.NPCType<VagrantSoul>()))
+            {
+                VagrantSoul = -1;
             }
             if (!Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()))
             {

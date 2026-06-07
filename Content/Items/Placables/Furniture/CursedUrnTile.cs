@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)
         {
             bool animate = true;
-            if (WorldUpdatingSystem.VagrantSoul > 0 && Main.npc[WorldUpdatingSystem.VagrantSoul].ModNPC is VagrantSoul soul)
+            if (WorldUpdatingSystem.VagrantSoul > -1 && Main.npc[WorldUpdatingSystem.VagrantSoul].ModNPC is VagrantSoul soul)
             {
                 Point soulPos = soul.UrnCenter.ToTileCoordinates();
                 if ((soulPos.X == i || soulPos.X == i - 1) && (soulPos.Y == j || soulPos.Y == j + 1 || soulPos.Y == j - 1))

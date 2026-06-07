@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,6 +11,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
     public class EaterRocket : ModProjectile
@@ -130,7 +132,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
                 int lifetime = Main.rand.Next(18, 32);
-                new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.2f) / 4, color, lifetime, 1f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
+                new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity.RotatedByRandom(MathHelper.TwoPi) / 4, color, lifetime, 1f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
             }
         }
 

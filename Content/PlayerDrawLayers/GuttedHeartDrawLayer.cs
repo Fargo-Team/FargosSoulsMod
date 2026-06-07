@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
                 if (center.Z >= 0 && after || center.Z < 0 && !after)
                 {
-                    Vector2 drawCenter = new(center.X, center.Y);
+                    Vector2 drawCenter = new(center.X, center.Y + player.gfxOffY);
                     drawCenter -= Main.screenPosition;
                     DrawData data = new(texture, drawCenter, rectangle, color, 0f, origin2, drawScale, SpriteEffects.None, 0);
                     drawInfo.DrawDataCache.Add(data);

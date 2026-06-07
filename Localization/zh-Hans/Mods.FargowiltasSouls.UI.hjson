@@ -24,7 +24,7 @@ HoldShift: 按住Shift阅读更多内容
 Close: 关闭
 OpenKeybinds: 打开控件页面
 // ActiveSkillMenuButton: Open Active Skills
-// ModName: "[c/00FFFF:Fargo's Souls Mod] "
+// ModName: "[c/00FFFF:Fargo's Souls] "
 // ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {

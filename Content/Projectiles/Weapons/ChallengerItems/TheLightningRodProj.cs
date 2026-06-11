@@ -17,9 +17,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("The Lightning Rod");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
 
         public override void SetDefaults()
@@ -107,16 +107,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Projectile.ai[1] = 1f;
                 }
 
+                Projectile.direction = Projectile.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()).NonZeroSign();
+                player.ChangeDir(Projectile.direction);
+
+
                 if (Projectile.localAI[0] > 120) //time to throw
                 {
                     if (Projectile.owner == Main.myPlayer)
                     {
                         Projectile.ai[0] = 1f;
                         Projectile.localAI[0] = 0f;
-                        Projectile.localAI[1] = Projectile.Distance(Main.MouseWorld);
+                        Projectile.localAI[1] = Projectile.Distance(player.FargoSouls().GetLocalMousePosition());
                         if (Projectile.localAI[1] < 200) //minimum throwing distance
                             Projectile.localAI[1] = 200;
-                        Projectile.velocity = Projectile.SafeDirectionTo(Main.MouseWorld);
+                        Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
                         Projectile.netUpdate = true;
                     }
                 }
@@ -186,6 +190,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
 
             Projectile.Center = ownerMountedCenter;
+            Projectile.spriteDirection = Projectile.direction;
             return false;
         }
 
@@ -224,6 +229,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
+            SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             if (Projectile.ai[1] != 0f)
             {
@@ -238,17 +244,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                         Vector2 value4 = Projectile.oldPos[i];
                         float num165 = Projectile.oldRot[i];
-                        Main.EntitySpriteDraw(outline, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
+                        Main.EntitySpriteDraw(outline, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, dir, 0);
                     }
                 }
                 Main.EntitySpriteDraw(outline, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                color26, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                color26, Projectile.rotation, origin2, Projectile.scale, dir, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, dir, 0);
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle),
-                Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+                Color.White, Projectile.rotation, origin2, Projectile.scale, dir, 0);
 
             return false;
         }

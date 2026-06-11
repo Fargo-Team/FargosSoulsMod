@@ -157,6 +157,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.ResetLocalNPCHitImmunity();
                         Projectile.penetrate = (int)Strength * 3;
                         Projectile.timeLeft = 600;
+                        Projectile.alpha = 0;
 
                         if (Projectile.owner == Main.myPlayer)
                         {

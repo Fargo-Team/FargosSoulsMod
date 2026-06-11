@@ -147,7 +147,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         /// <summary>
         /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example. <br/>
-        /// Set <paramref name="minDistance"/> is the minimum distance away from the player center the position must be. You'll want to set this for holdouts if they constantly rotate when the mouse is near the player.
+        /// Range is automatically clamped within a 1920x1080 screen to prevent things like the multiple monitor Zenith bug. <br/>
+        /// <paramref name="minDistance"/> is the minimum distance away from the player center the position must be. You'll want to set this for holdouts if they constantly rotate when the mouse is near the player.
         /// </summary>
         public Vector2 GetLocalMousePosition(int minDistance = 0)
         {
@@ -602,10 +603,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Main.myPlayer == Player.whoAmI)
             {
                 LocalMousePosition = Main.MouseWorld;
+                Player.LimitPointToPlayerReachableArea(ref LocalMousePosition);
 
                 if (++MouseSyncTimer >= 20)
                 {
                     SyncLocalMousePosition(-1, Main.myPlayer);
+                    MouseSyncTimer = 0; //set to 0 in the packet but just in case
                 }
             }
         }

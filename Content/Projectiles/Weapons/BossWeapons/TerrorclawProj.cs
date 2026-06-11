@@ -287,7 +287,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         Dust d = Dust.NewDustPerfect(dustpos, DustID.FireworksRGB, newColor: Color.Lerp(Color.DarkSlateBlue, Color.Black, 0.2f));
                         d.velocity = new Vector2(2, 0).RotatedBy(oldRot) + Main.rand.NextVector2Circular(1, 1);
-                        //d.noLight = true;
+                        d.noLight = true;
                         if (Main.rand.NextBool(3))
                             d.scale *= 0.7f;
                         else d.noGravity = true;

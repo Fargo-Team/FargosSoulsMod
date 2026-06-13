@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             NPCID.Sets.MPAllowedEnemies[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
         }
         public const int BaseHP = 3333;

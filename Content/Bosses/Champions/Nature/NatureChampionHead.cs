@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Main.npcFrameCount[NPC.type] = 4;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             NPC.AddDebuffImmunities(
             [

@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
             //new
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true });
         }
 
         public override void SetDefaults()

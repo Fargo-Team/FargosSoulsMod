@@ -16,7 +16,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Crystal Slime");
             Main.npcFrameCount[NPC.type] = 2;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()

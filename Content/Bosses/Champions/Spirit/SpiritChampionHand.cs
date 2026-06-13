@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             NPC.AddDebuffImmunities(
             [

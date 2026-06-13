@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetStaticDefaults()
         {
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             base.SetStaticDefaults();
         }
@@ -225,7 +225,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetStaticDefaults()
         {
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
             base.SetStaticDefaults();
         }
         public override void DrawBehind(int index)

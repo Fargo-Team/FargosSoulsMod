@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
         public override void SetDefaults()
         {

@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.Items.Explosives;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -217,7 +218,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void PostUpdateEquips()
         {
-            if (LumUtils.AnyBosses())
+            if (FargoUtils.AnyBossAlive())
             {
                 if (!BossAliveLastFrame)
                 {

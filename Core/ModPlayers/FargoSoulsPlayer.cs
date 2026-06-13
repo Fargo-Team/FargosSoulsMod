@@ -1,3 +1,4 @@
+using Fargowiltas;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
@@ -641,11 +642,11 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CoffinPlayerSoul>(), 0, 0, Player.whoAmI);
             }
 
-            if (SandsofTime && !LumUtils.AnyBosses() && Player.respawnTimer > 10)
+            if (SandsofTime && !FargoUtils.AnyBossAlive() && Player.respawnTimer > 10)
                 Player.respawnTimer -= Eternity ? 6 : 1;
 
             //maso disables respawning during mp boss
-            /*if (WorldSavingSystem.MasochistModeReal && LumUtils.AnyBosses())
+            /*if (WorldSavingSystem.MasochistModeReal && FargoUtils.AnyBossAlive())
             {
                 if (Player.respawnTimer < 10)
                     Player.respawnTimer = 10;
@@ -1376,7 +1377,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (Player.statLife <= 0)
                 {
-                    if (LumUtils.AnyBosses())
+                    if (FargoUtils.AnyBossAlive())
                     {
                         ModContent.GetInstance<FiftyDeathToEternityBossAchievement>().IntCondition.Value++;
                     }

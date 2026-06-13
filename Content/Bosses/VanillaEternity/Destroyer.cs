@@ -1,3 +1,4 @@
+using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -1190,7 +1191,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            if (Main.rand.NextBool(4) && !LumUtils.AnyBosses() && npc.FargoSouls().CanHordeSplit)
+            if (Main.rand.NextBool(4) && !FargoUtils.AnyBossAlive() && npc.FargoSouls().CanHordeSplit)
                 EModeGlobalNPC.Horde(npc, 8);
         }
 

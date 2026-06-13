@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Content.Items
                 ePlayer.WeaponHitCounter = 0;
 
             /*
-            if (item.type == ItemID.RodOfHarmony && LumUtils.AnyBosses())
+            if (item.type == ItemID.RodOfHarmony && FargoUtils.AnyBossAlive())
             {
                 player.hurtCooldowns[0] = 0;
                 var defense = player.statDefense;

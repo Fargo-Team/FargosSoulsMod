@@ -1,3 +1,4 @@
+using Fargowiltas;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Metaballs;
@@ -222,7 +223,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (npc.boss || npc.type == NPCID.EaterofWorldsHead)
                 boss = npc.whoAmI;
-            if (!LumUtils.AnyBosses())
+            if (!FargoUtils.AnyBossAlive())
                 boss = -1;
 
             bool retval = base.PreAI(npc);

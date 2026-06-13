@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using Fargowiltas;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -29,7 +30,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!Player.Alive())
                 return;
 
-            if (LumUtils.AnyBosses())
+            if (FargoUtils.AnyBossAlive())
                 return;
 
             FargoSoulsPlayer fargoSoulsPlayer = Player.FargoSouls();
@@ -125,13 +126,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             //boss environs
             //deerclops
-            if (!NPC.downedDeerclops && Player.ZoneRockLayerHeight && Player.ZoneSnow && !LumUtils.AnyBosses() && !fargoSoulsPlayer.PureHeart)
+            if (!NPC.downedDeerclops && Player.ZoneRockLayerHeight && Player.ZoneSnow && !FargoUtils.AnyBossAlive() && !fargoSoulsPlayer.PureHeart)
             {
                 //DeerclopsHands();
             }
 
             // hallow lifelight sparks
-            if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight] && Player.ZoneHallow && Player.ZoneRockLayerHeight && !LumUtils.AnyBosses() && !fargoSoulsPlayer.PureHeart)
+            if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Lifelight] && Player.ZoneHallow && Player.ZoneRockLayerHeight && !FargoUtils.AnyBossAlive() && !fargoSoulsPlayer.PureHeart)
             {
                 //LifelightSparkles();
             }
@@ -507,7 +508,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                     */
 
-                    if (LumUtils.AnyBosses() && !WorldSavingSystem.MasochistModeReal)
+                    if (FargoUtils.AnyBossAlive() && !WorldSavingSystem.MasochistModeReal)
                     {
                         LightningCounter = 0;
                     }

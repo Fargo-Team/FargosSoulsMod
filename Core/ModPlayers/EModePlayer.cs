@@ -1,3 +1,4 @@
+using Fargowiltas;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Consumables;
@@ -36,7 +37,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void ResetEffects()
         {
 
-            if (!LumUtils.AnyBosses())
+            if (!FargoUtils.AnyBossAlive())
                 Respawns = 0;
         }
 
@@ -54,7 +55,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             else
                 diff = false;
 
-            return diff && LumUtils.AnyBosses() && Respawns >= 2;
+            return diff && FargoUtils.AnyBossAlive() && Respawns >= 2;
         }
         public override void UpdateDead()
         {
@@ -91,14 +92,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && FargoUtils.AnyBossAlive())
             {
                 if (alchNPC.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {
                     MurderBuff(greaterDangersense.Type);
                 }
             }
-            if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && FargoUtils.AnyBossAlive())
             {
                 if (alchNPCLite.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {
@@ -323,7 +324,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (WorldSavingSystem.MasochistModeReal && Player.whoAmI == Main.myPlayer)
             {
-                if (LumUtils.AnyBosses())
+                if (FargoUtils.AnyBossAlive())
                     Respawns++;
                 /*
                 foreach (NPC npc in Main.npc.Where(npc => npc.active && (npc.boss || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsTail)))
@@ -414,7 +415,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (LumUtils.AnyBosses())
+            if (FargoUtils.AnyBossAlive())
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<RushJobBuff>(), 10);
         }
 

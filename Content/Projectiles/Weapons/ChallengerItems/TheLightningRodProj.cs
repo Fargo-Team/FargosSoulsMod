@@ -230,7 +230,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            Main.NewText(Projectile.spriteDirection);
 
             if (Projectile.ai[1] != 0f)
             {

@@ -95,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Projectile.numHits = 0;
 
                 Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
-                Projectile.rotation += modifier * player.direction;
+                Projectile.rotation += modifier * Projectile.spriteDirection;
                 Projectile.velocity = Projectile.rotation.ToRotationVector2();
                 Projectile.position -= Projectile.velocity;
                 player.itemRotation = MathHelper.WrapAngle(Projectile.rotation);
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
                 }
 
-                Projectile.rotation += modifier * player.direction * 1.25f; //spin faster when thrown
+                Projectile.rotation += modifier * Projectile.spriteDirection * 1.25f; //spin faster when thrown
 
                 float distanceModifier = (float)Math.Sin(Math.PI / maxTime * Projectile.localAI[0]); //fly out and back
                 Projectile.velocity = Vector2.Normalize(Projectile.velocity) * distanceModifier * Projectile.localAI[1];
@@ -230,6 +230,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            Main.NewText(Projectile.spriteDirection);
 
             if (Projectile.ai[1] != 0f)
             {

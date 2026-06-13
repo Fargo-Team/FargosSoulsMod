@@ -104,9 +104,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             if (!Main.dedServ)
             {
-                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back").Asset;
-                GlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Glow").Asset;
-                MaskGlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_MaskGlow").Asset;
+                BackTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Back");
+                GlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_Glow");
+                MaskGlowTexture = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", "CursedCoffin_MaskGlow");
             }
 
         }

@@ -230,7 +230,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             
             if (perched)
             {
-                t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched").Asset;
+                t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched");
                 npc.frame.Y = 0;
                 npc.spriteDirection = npc.direction;
             }

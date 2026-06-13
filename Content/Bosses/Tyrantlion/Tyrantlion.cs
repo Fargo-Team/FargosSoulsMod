@@ -143,13 +143,13 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             if (!Main.dedServ)
             {
-                TyrantlionHead = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionHead").Asset;
+                TyrantlionHead = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", "TyrantlionHead");
                 TyrantlionUpperArm = new Asset<Texture2D>[2];
                 for (int i = 0; i < 2; i++)
-                    TyrantlionUpperArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Upper{i}").Asset;
+                    TyrantlionUpperArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Upper{i}");
                 TyrantlionLowerArm = new Asset<Texture2D>[3];
                 for (int i = 0; i < 3; i++)
-                    TyrantlionLowerArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Lower{i}").Asset;
+                    TyrantlionLowerArm[i] = FargoAssets.GetTexture2D("Content/Bosses/Tyrantlion", $"TyrantlionArm_Lower{i}");
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

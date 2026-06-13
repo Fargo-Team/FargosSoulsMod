@@ -98,10 +98,10 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             if (!Main.dedServ)
             {
-                Body = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "Escarghost").Asset;
-                Organs1 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans1").Asset;
-                Organs2 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans2").Asset;
-                Shell = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostShell").Asset;
+                Body = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "Escarghost");
+                Organs1 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans1");
+                Organs2 = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostOrgans2");
+                Shell = FargoAssets.GetTexture2D("Content/Bosses/Escarghost", "EscarghostShell");
             }
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

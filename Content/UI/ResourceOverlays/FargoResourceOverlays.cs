@@ -38,17 +38,17 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
             {
                 if (asset == TextureAssets.Heart || asset == TextureAssets.Heart2)
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Heart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Heart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, fancyFolder + "Heart_Fill") || CompareAssets(asset, fancyFolder + "Heart_Fill_B"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyHeart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyHeart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, barsFolder + "HP_Fill") || CompareAssets(asset, barsFolder + "HP_Fill_Honey"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarHeart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarHeart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
             }
@@ -92,17 +92,17 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
             {
                 if (asset == TextureAssets.Mana)
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Mana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Mana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, fancyFolder + "Star_Fill"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyMana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyMana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, barsFolder + "MP_Fill"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarMana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarMana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
             }

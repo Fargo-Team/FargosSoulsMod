@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             if (npc.IsABestiaryIconDummy) return true;
 
-            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Armless").Asset;
+            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Thief_Armless");
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

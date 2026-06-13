@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.UI
             private int FrameCounter;
             public SoulsModIcon() : base(TextureAssets.MagicPixel.Value)
             {
-                ModIcon = FargoAssets.GetTexture2D("UI", "ModIcon", AssetRequestMode.ImmediateLoad).Asset;
+                ModIcon = FargoAssets.GetTexture2D("UI", "ModIcon", AssetRequestMode.ImmediateLoad);
             }
 
             public override void Update(GameTime gameTime)

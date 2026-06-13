@@ -64,8 +64,8 @@ namespace FargowiltasSouls.Content.Items.Mounts
 
             if (!Main.dedServ)
             {
-                MountData.backTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "FlonxMount_Back").Asset;
-                MountData.frontTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "FlonxMount_Front").Asset;
+                MountData.backTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "FlonxMount_Back");
+                MountData.frontTexture = FargoAssets.GetTexture2D("Content/Items/Mounts", "FlonxMount_Front");
                 MountData.textureWidth = MountData.backTexture.Width();
                 MountData.textureHeight = MountData.backTexture.Height();
             }

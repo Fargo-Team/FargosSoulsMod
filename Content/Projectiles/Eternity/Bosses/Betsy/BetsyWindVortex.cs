@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -22,8 +23,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.tileCollide = false;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
-
-        LoopedSoundInstance windNoise;
 
         public override void AI()
         {
@@ -51,14 +50,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (progress > 0)
                 progress = 0;
 
-            windNoise ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.DeviFallLoop, () =>
+            SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true}, Projectile.Center, delegate (ActiveSound s)
             {
-                return !Projectile.active;
-            });
+                s.Volume = Main.gamePaused ? 0 : MathHelper.Lerp(0, 2, 1 + (progress / 3));
+                s.Position = Projectile.Center;
+                if (Main.gameMenu || !Projectile.Alive())
+                    return false;
+                return true;
 
-            windNoise?.Update(Projectile.Center, sound =>
-            {
-                sound.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
             });
 
             NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);

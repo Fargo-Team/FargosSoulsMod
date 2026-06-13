@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.NPCs
         int textpopup;
         int speedlerp;
         int questionmarkinterpolant;
-        LoopedSoundInstance FallingLoop;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[NPC.type] = 3;
@@ -135,14 +134,15 @@ namespace FargowiltasSouls.Content.NPCs
                 }
                 NPC.velocity.X += NPC.ai[1] * NPC.spriteDirection;
                 NPC.netUpdate = true;
-                FallingLoop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.DeviFallLoop, () =>
-                {
-                    return !NPC.active || NPC.ai[0] != 0;
-                });
 
-                FallingLoop?.Update(NPC.Center, sound =>
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true }, NPC.Center, delegate (ActiveSound s)
                 {
-                    sound.Volume = 2f;
+                    s.Volume = Main.gamePaused ? 0 : 1;
+                    s.Position = NPC.Center;
+
+                    if (Main.gameMenu || !NPC.Alive())
+                        return false;
+                    return true;
                 });
 
                 //CameraPanSystem.PanTowards(NPC.Center, ++camerapaninterpolant * 0.004f);

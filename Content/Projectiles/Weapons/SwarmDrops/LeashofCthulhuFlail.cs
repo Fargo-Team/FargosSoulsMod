@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         private static Asset<Texture2D> FlailTexture;
 
         public bool HasHitEnemy = false;
-        public LoopedSoundInstance Loop;
 
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
 
@@ -157,12 +156,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             EyeTimer = 0;
                         }
 
-                        Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.LeashSpin with { Volume = 0.5f }, () =>
+                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
                         {
-                            return CurrentAIState != AIState.Spinning || !Projectile.active;
-                        });
+                            s.Position = Projectile.Center;
+                            s.Volume = Main.gamePaused ? 0 : 0.5f;
+                            if (CurrentAIState != AIState.Spinning || !Projectile.active)
+                                return false;
+                            return true;
 
-                        Loop.Update(player.Center);
+                        });
 
                         offsetFromPlayer.Y *= 0.8f;
                         if (offsetFromPlayer.Y * player.gravDir > 0f)

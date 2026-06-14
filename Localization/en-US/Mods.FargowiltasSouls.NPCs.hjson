@@ -148,6 +148,7 @@ MutantBoss_April.DisplayName: Godkiller Yharim
 
 MutantBoss: {
 	DisplayName: Mutant
+	SurviveText: Survive.
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"

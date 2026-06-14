@@ -148,6 +148,7 @@ WillChampion: {
 
 MutantBoss: {
 	// DisplayName: Mutant
+	// SurviveText: Survive.
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"

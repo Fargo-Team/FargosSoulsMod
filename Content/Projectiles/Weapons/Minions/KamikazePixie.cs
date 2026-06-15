@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -50,10 +51,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public float HoverPos;
         public bool hoverDirection;
 
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(foundTarget);
+            writer.Write(timer);
+            writer.Write(HoverPos);
+            writer.Write(hoverDirection);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            foundTarget = reader.ReadBoolean();
+            timer = reader.Read();
+            HoverPos = reader.Read();
+            hoverDirection = reader.ReadBoolean();
+        }
+
         public override void OnSpawn(IEntitySource source)
         {
             HoverPos = Main.rand.NextFloat(12);
             hoverDirection = Main.rand.NextBool();
+            Projectile.netUpdate = true;
         }
 
         public override void AI()

@@ -45,13 +45,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 pcenter = player.RotatedRelativePoint(player.MountedCenter, true);
 
             float oldrot = Projectile.rotation;
-            if (Main.myPlayer == Projectile.owner && LockRotation == 0)
+            if (LockRotation == 0)
             {
-                Projectile.direction = player.HorizontalDirectionTo(Main.MouseWorld).NonZeroSign();
+                Projectile.direction = player.HorizontalDirectionTo(player.FargoSouls().GetLocalMousePosition()).NonZeroSign();
                 player.ChangeDir(Projectile.direction);
-                Projectile.velocity = pcenter.DirectionTo(Main.MouseWorld);
+                Projectile.velocity = pcenter.DirectionTo(player.FargoSouls().GetLocalMousePosition());
                 Projectile.rotation = Projectile.velocity.ToRotation();
-                Projectile.velocity = Projectile.Center.DirectionTo(Main.MouseWorld);
+                Projectile.velocity = Projectile.Center.DirectionTo(player.FargoSouls().GetLocalMousePosition());
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
             }
@@ -60,8 +60,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, LockRotation - MathHelper.PiOver2);
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, LockRotation - MathHelper.PiOver2);
             }
-
-            //Dust.QuickDust(Projectile.Center + Projectile.velocity * 60, Color.Green);
 
             Lighting.AddLight(Projectile.Center + Projectile.velocity * 60, TorchID.Pink);
 
@@ -73,9 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     if (Timer++ >= player.itemAnimationMax && count < 30 && player.CheckMana(player.HeldItem, pay: true))
                     {
                         int spread = 35;
-                        Vector2 pos = Main.MouseWorld + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
-                        if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<CrystallineCongregationProj>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
+                        Vector2 pos = player.FargoSouls().GetLocalMousePosition() + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<CrystallineCongregationProj>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
                         SoundEngine.PlaySound(SoundID.Item101, Projectile.Center);
                         Timer = 0;
                     }
@@ -107,10 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (LockRotation != 0)
             {
                 Projectile.rotation = LockRotation;
-                if (player != null && player.Alive())
-                {
-                    player.itemRotation = LockRotation + (player.direction < 1 ? MathHelper.Pi : 0);
-                }
+                player.itemRotation = LockRotation + (player.direction < 1 ? MathHelper.Pi : 0);
             }
         }
     }

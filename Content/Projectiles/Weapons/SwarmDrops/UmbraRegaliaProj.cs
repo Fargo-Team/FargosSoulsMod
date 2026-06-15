@@ -163,10 +163,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float HoldoutRangeMax = (float)Projectile.Size.Length() / 2; //since sprite is diagonal
             float HoldoutRangeMin = (float)-Projectile.Size.Length() / 6;
 
-            if ((Main.mouseLeft || chargeLevel < 60) && thrown < 2)
+            if ((player.channel || chargeLevel < 60) && thrown < 2)
             {
                 player.heldProj = Projectile.whoAmI;
-                Projectile.velocity = player.SafeDirectionTo(Main.MouseWorld);
+                Projectile.velocity = player.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
                 Projectile.Center = player.MountedCenter + Projectile.velocity * HoldoutRangeMin;
                 canDamage = false;
                 if (chargeLevel < maxCharge * 5) //yes, allow overcharge

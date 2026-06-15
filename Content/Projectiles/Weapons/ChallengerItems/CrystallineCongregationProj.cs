@@ -3,6 +3,7 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -49,6 +50,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Projectile.timeLeft = 1200;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
+        }
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(home);
+            writer.Write(homingonMouse);
+            writer.Write(chosenDirection);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            home = reader.ReadBoolean();
+            homingonMouse = reader.ReadBoolean();
+            chosenDirection = reader.ReadBoolean();
         }
 
         public override void AI()
@@ -113,6 +128,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Projectile.timeLeft = 60;
                     homingonMouse = true;
                     home = false;
+                    Projectile.netUpdate = true;
                 }
                 float num = vectorToIdlePosition.Length();
                 if (num < 200f && homingonMouse)

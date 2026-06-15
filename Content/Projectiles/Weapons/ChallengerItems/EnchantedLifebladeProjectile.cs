@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -17,9 +18,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public bool PlayedSound = false;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 4;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 4;
+            ProjectileID.Sets.TrailCacheLength[Type] = 8;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
         public override void SetDefaults()
@@ -40,9 +41,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         }
         private Vector2 Aim = Vector2.Zero;
         private Vector2 AimDir = Vector2.Zero;
-        private Vector2 Position = Vector2.Zero;
         const int ProjSpriteWidth = 74;
-        const int ProjSpriteHeight = 74;
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.WriteVector2(Aim);
+            writer.WriteVector2(AimDir);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Aim = reader.ReadVector2();
+            AimDir = reader.ReadVector2();
+        }
+
         public override void AI()
         {
             const int SpinTime = 15 + 1;
@@ -78,7 +89,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                         if (AimDir.HasNaNs())
                             AimDir = Vector2.UnitX * player.direction;
                         AimDir = AimDir.RotatedByRandom(MathHelper.ToRadians(10));
-                        SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash with { MaxInstances = 4 }, player.Center + Position);
+                        SoundEngine.PlaySound(SoundID.DD2_SonicBoomBladeSlash with { MaxInstances = 4 }, player.Center);
                         Projectile.netUpdate = true;
                     }
                     if (Projectile.ai[0] >= SpinTime)
@@ -151,8 +162,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
@@ -162,11 +173,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.5f)
+            for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i += 0.5f)
             {
                 Color color27 = new Color(255, 51, 153) * Projectile.Opacity * 0.5f;
                 color27.A = (byte)(color26.A / 2);
-                float fade = (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                float fade = (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
                 color27 *= fade * fade;
                 int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
                 if (max0 < 0)

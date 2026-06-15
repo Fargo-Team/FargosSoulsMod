@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     Vector2 vector = 4 * j * Vector2.UnitX.RotatedBy(rad);
 
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vector, ModContent.ProjectileType<LightslingerShot>(), Projectile.damage / 4, Projectile.knockBack / 3, Main.myPlayer, 1, rotationDirection);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vector, ModContent.ProjectileType<LightslingerShot>(), Projectile.damage / 4, Projectile.knockBack / 3, Projectile.owner, 1, rotationDirection);
                 }
             }
         }

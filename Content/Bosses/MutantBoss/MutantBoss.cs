@@ -4318,6 +4318,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             SpriteBatch sb = spriteBatch;
 
+            Vector2 auraPosition = AuraCenter;
+            if (ShouldDrawAura)
+                DrawAura(spriteBatch, auraPosition, AuraScale);
+
             #region main mutant drawing
             Texture2D mutant = Terraria.GameContent.TextureAssets.Npc[Type].Value;
             Rectangle mutantRectangle = new(34 * (NPC.spriteDirection < 0 ? 0 : 1), 0, 34, 46);
@@ -4430,11 +4434,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 sb.ResetToDefault();
             }
             #endregion
-
-
-            Vector2 auraPosition = AuraCenter;
-            if (ShouldDrawAura)
-                DrawAura(spriteBatch, auraPosition, AuraScale);
 
             return false;
         }

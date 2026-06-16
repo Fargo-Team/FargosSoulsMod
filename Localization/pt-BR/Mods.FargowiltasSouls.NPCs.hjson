@@ -148,7 +148,7 @@ RoyalSubject.DisplayName: Sujeito Real
 
 MutantBoss: {
 	// DisplayName: Mutant
-	// SurviveText: Survive.
+	// SurviveText: Survive
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"

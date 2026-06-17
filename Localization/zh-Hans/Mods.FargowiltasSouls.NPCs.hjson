@@ -148,7 +148,7 @@ MutantBoss_April.DisplayName: 弑神者，亚利姆
 
 MutantBoss: {
 	DisplayName: 突变体
-	// SurviveText: Survive
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"

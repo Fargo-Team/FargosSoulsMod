@@ -148,7 +148,7 @@ MutantBoss_April.DisplayName: Убийца богов Ярим
 
 MutantBoss: {
 	DisplayName: Мутант
-	// SurviveText: Survive
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"

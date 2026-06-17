@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.width = 20;
             Item.height = 20;
             Item.maxStack = Item.CommonMaxStack;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.White;
             Item.value = Item.sellPrice(0, 0, 0, 0);
             Item.DefaultToPlaceableTile(ModContent.TileType<PlanksTile>());
         }

@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             base.OnFirstTick(npc);
 
             //if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
-                //EModeGlobalNPC.Horde(npc, 3);
+            //EModeGlobalNPC.Horde(npc, 3);
         }
     }
 }

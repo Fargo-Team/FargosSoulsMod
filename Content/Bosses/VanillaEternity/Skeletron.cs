@@ -18,7 +18,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Policy;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -27,7 +26,6 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -633,7 +631,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
-            if (!recolor) 
+            if (!recolor)
                 return true;
 
             Texture2D texture = TextureAssets.Npc[npc.type].Value;
@@ -1582,7 +1580,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (shouldGhost)
             {
-                
+
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
                 var color = resprite ? Color.Red : Color.LightBlue;

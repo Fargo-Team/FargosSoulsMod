@@ -1,9 +1,8 @@
-﻿using System.IO;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Corruption;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

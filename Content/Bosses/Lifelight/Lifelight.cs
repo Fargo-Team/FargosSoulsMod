@@ -384,7 +384,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             }
 
             if (State != (int)States.Opening) //do not check during spawn anim
-            {            
+            {
                 //Targeting
                 if (!Player.active || Player.dead || Player.ghost || NPC.Distance(Player.Center) > 2400)
                 {

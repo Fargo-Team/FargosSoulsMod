@@ -1,9 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,7 +21,7 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     NPCID.Sets.NPCBestiaryDrawOffset[type[i]] = NPCID.Sets.NPCBestiaryDrawOffset[type[i]] with
                     {
-                        CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}" + (golem? $"_{WorldSavingSystem.DungeonBrickType}" : "")
+                        CustomTexturePath = $"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{type[i]}" + (golem ? $"_{WorldSavingSystem.DungeonBrickType}" : "")
                     };
                 }
 

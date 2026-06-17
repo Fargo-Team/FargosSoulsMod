@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Bosses.Champions.Shadow;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+﻿using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Stardust;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

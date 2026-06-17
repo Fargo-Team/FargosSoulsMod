@@ -197,7 +197,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                             numharps++;
                             if (numharps > 1)
                                 break;
-                        }else if (n.type == ModContent.NPCType<Harpoyle>() && ((Harpoyle)n.ModNPC).protectedChest == protectedChest)
+                        }
+                        else if (n.type == ModContent.NPCType<Harpoyle>() && ((Harpoyle)n.ModNPC).protectedChest == protectedChest)
                         {
                             numharps++;
                             if (numharps > 1)
@@ -227,7 +228,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
-            
+
             if (perched)
             {
                 t = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Space", "Harpy_Perched");
@@ -384,7 +385,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 FlapTimer = TimeToNextFlap;
 
                 SoundEngine.PlaySound(SoundID.Item32, npc.Center);
-                if (shootTimer == 0 && npc.Distance(target.Center) < 600) 
+                if (shootTimer == 0 && npc.Distance(target.Center) < 600)
                 {
                     npc.netUpdate = true;
                     shootTimer = shootCooldown + 3;

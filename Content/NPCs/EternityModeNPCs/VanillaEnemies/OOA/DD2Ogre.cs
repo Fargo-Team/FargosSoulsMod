@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
@@ -340,7 +339,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             Player p = Main.player[npc.target];
             if (State == (int)AttackStates.JumpSlash)
             {
-                
+
                 npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
                 if (Timer < 10)
                     npc.velocity *= 0.8f;

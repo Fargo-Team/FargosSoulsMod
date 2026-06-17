@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using Luminance.Assets;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -43,8 +41,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             //Projectile minionAnchor = Main.projectile[(int)Projectile.ai[1]];
             NPC targetAnchor = Main.npc[(int)Projectile.ai[2]];
 
-            if (Timer >= duration )//|| minionAnchor == null || !minionAnchor.Alive() || !minionAnchor.IsMinionOrSentryRelated
-                //|| targetAnchor == null || !targetAnchor.Alive())
+            if (Timer >= duration)//|| minionAnchor == null || !minionAnchor.Alive() || !minionAnchor.IsMinionOrSentryRelated
+                                  //|| targetAnchor == null || !targetAnchor.Alive())
             {
                 Projectile.Kill();
                 return;

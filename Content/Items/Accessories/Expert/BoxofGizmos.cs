@@ -4,11 +4,9 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ID;
@@ -16,7 +14,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
-using static AssGen.Assets;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
@@ -342,7 +339,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                     TextColor = Color.White * 0.95f,
                     ShadowColor = Color.Transparent
                 });
-                
+
 
 
 

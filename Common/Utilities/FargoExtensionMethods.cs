@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Misc;
+﻿using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Quests;
@@ -181,7 +180,7 @@ namespace FargowiltasSouls //lets everything access it without using
             int frameY = projectile.frame * sizeY;
             return new(0, frameY, texture.Width, sizeY);
         }
-        
+
         /// <summary>
         /// Checks whether the NPC is a bestiary dummy. <para/>
         /// Additionally checks if the NPC is the preview portrait or the full portrait.

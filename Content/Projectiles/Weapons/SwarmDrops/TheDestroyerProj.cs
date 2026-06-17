@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -260,7 +260,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile p = Main.projectile[i];
                     if (p.Alive() && (p.minion || p.sentry) && p.owner == Projectile.owner && Cooldowns[p.whoAmI] <= 0 && p.Distance(target.Center) < 640)
                     {
-                        SoundEngine.PlaySound(SoundID.Item91 with {Pitch = -0.5f}, p.Center);
+                        SoundEngine.PlaySound(SoundID.Item91 with { Pitch = -0.5f }, p.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Vector2 pos = p.Center + (Vector2.UnitX * p.width * 1.5f).RotateTowards(p.Center.SafeDirectionTo(target.Center).ToRotation(), 10);

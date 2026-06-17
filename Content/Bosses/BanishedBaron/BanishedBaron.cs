@@ -1807,7 +1807,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserTelegraph with { Volume = 1.25f }, NPC.Center);
                     NPC.netUpdate = true;
-                    
+
                     LockVector2 = player.Center;
                 }
                 AI3 = MathHelper.SmoothStep(0, 1, (Timer - PositioningTime) / WindupTime); // telegraph opacity

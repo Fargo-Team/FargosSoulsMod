@@ -31,4 +31,4 @@ namespace FargowiltasSouls.Content.Projectiles
         }
     }
 }
-        
+

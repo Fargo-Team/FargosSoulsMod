@@ -1,7 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Microsoft.Xna.Framework;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             Item.useStyle = ItemUseStyleID.Swing;
             Item.consumable = true;
             Item.createTile = ModContent.TileType<LifeRevitalizerTile>();
-            
+
             Item.expert = true;
         }
     }

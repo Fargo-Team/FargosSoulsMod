@@ -39,8 +39,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Features.Hooks.GlobalTileHooks;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
@@ -1200,7 +1198,7 @@ namespace FargowiltasSouls.Content.Projectiles
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-        
+
         }
 
         public static void AdeptEffect(Projectile projectile)

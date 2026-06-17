@@ -1,11 +1,10 @@
-using System;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
                     n.velocity.Y = (n.noGravity && n.aiStyle != NPCAIStyleID.SandShark) ? -4 : -12;
                     n.velocity.X = Projectile.direction * 2;
 
-                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { MaxInstances = 3}, n.Center);
+                    SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { MaxInstances = 3 }, n.Center);
                     for (int i = 0; i < 3; i++)
                     {
                         Color lightColor = Lighting.GetColor(n.Bottom.ToTileCoordinates());

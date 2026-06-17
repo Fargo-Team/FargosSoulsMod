@@ -1,15 +1,11 @@
-﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
-using FargowiltasSouls.Content.Quests.UI;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -17,7 +13,6 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -1086,8 +1081,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             drawColor = Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
-            
-                
+
+
             if (UpperArmRotations == null || LowerArmRotations == null)
             {
                 UpperArmRotations = new float[2, 2];
@@ -1323,7 +1318,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             width = (int)(width * 1.2f);
             for (int i = 0; i < amt; i++)
             {
-  
+
                 Vector2 bottomleft = position - Vector2.UnitX * width / 2;
                 Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
                 pos = FindGround(pos) - Vector2.UnitY * 8;

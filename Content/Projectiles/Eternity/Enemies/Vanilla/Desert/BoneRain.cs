@@ -1,6 +1,6 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Events;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
             Projectile.damage = 0;
             if (Projectile.timeLeft > 60)
                 Projectile.timeLeft = 60;
-            SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt with { Pitch = 0.5f, MaxInstances = 3}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt with { Pitch = 0.5f, MaxInstances = 3 }, Projectile.Center);
             Projectile.tileCollide = false;
             return false;
         }

@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
                 Vector2 vectorToMousePosition = Projectile.position - player.FargoSouls().GetLocalMousePosition();
                 float f = Projectile.Center.Distance(player.FargoSouls().GetLocalMousePosition()) / 2000f;
-                
+
                 if (Projectile.velocity.Length() <= 14.5f)
                     Projectile.velocity += f * Vector2.One.RotatedBy(vectorToMousePosition.ToRotation() + 3 * MathHelper.PiOver4);
                 else
@@ -115,8 +115,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 float randRot = Main.rand.NextFloat(-spread, spread);
 
                 if (FargoSoulsUtil.HostCheck)
-                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromAI(), Projectile.Center, vel.RotatedBy(randRot),
-                    ModContent.ProjectileType<TomeShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromAI(), Projectile.Center, vel.RotatedBy(randRot),
+                        ModContent.ProjectileType<TomeShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 
                 // Self-knockback
                 Projectile.velocity -= 0.15f * vel;

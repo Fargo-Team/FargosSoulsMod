@@ -573,15 +573,15 @@ namespace FargowiltasSouls.Core.Globals
             }
             else if (npc.type == ModContent.NPCType<CursedCoffin>())
             {
-                
+
             }
             else if (npc.type == ModContent.NPCType<BanishedBaron>())
             {
-                
+
             }
             else if (npc.type == ModContent.NPCType<Lifelight>())
             {
-                
+
             }
 
             switch (npc.type)
@@ -644,13 +644,13 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.TheDestroyer:
                     {
-                        
+
                     }
                     break;
 
                 case NPCID.SkeletronPrime:
                     {
-                        
+
                     }
                     break;
 

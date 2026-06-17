@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         float JawOpenness;
         int AttackTimer;
         Vector2 OriginPoint;
-        
+
         float sizeFactor = 10;
         public AttackStates AttackState = 0;
         public EatingStates EatingState = EatingStates.None;
@@ -163,14 +163,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public int SegmentLength = 1;
         public override bool SafePreAI(NPC npc)
         {
-            
+
             if (VerletChain == null || VerletChain.Count != ChainLength)
             {
                 VerletChain = new List<VerletSegment>(ChainLength);
                 for (int i = 0; i < ChainLength; i++)
                 {
                     VerletSegment segment = new(npc.Center + Vector2.UnitY * i);
-                    
+
                     VerletChain.Add(segment);
                 }
 
@@ -181,9 +181,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             VerletChain[0].Position = npc.Center;
             VerletChain[VerletChain.Count - 1].oldPosition = VerletChain[VerletChain.Count - 1].Position;
             VerletChain[VerletChain.Count - 1].Position = OriginPoint;
-            
-            
-            
+
+
+
             if (!npc.HasValidTarget)
             {
                 npc.TargetClosest(false);
@@ -194,8 +194,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 Player target = Main.player[npc.target];
                 if (target.Center.X < OriginPoint.X) grav.X *= -1;
             }
-            VerletChain = VerletSegment.VerletSimulation(VerletChain, SegmentLength , 1, grav);
-            
+            VerletChain = VerletSegment.VerletSimulation(VerletChain, SegmentLength, 1, grav);
+
             bool eating = true;
             switch (EatingState)
             {
@@ -393,7 +393,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             if (AttackTimer < 60)
             {
                 npc.velocity *= 0.98f;
-                npc.rotation = npc.rotation.ToRotationVector2().RotateTowards( npc.AngleTo(target.Center), MathHelper.ToRadians(10)).ToRotation();
+                npc.rotation = npc.rotation.ToRotationVector2().RotateTowards(npc.AngleTo(target.Center), MathHelper.ToRadians(10)).ToRotation();
                 JawOpenness = MathHelper.Lerp(0.1f, 0.8f, AttackTimer / 60f);
             }
             if (AttackTimer == 60)
@@ -516,16 +516,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             }
             if (AttackTimer >= 10)
             {
-                
+
                 npc.damage = npc.defDamage;
                 AttackTimer = 0;
                 if (npc.type == NPCID.Clinger)
                 {
                     AttackState = AttackStates.Flaming;
-                }else if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb)
+                }
+                else if (npc.type == NPCID.FungiBulb || npc.type == NPCID.GiantFungiBulb)
                 {
                     AttackState = AttackStates.Shrooming;
-                } else
+                }
+                else
                     AttackState = AttackStates.BigSnapping;
             }
         }
@@ -753,7 +755,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                         vine = TextureAssets.Chain11;
                     }
                     else if (npc.type == NPCID.Clinger) vine = TextureAssets.Chain10;
-                        Color segmentColor = Lighting.GetColor(segment.Position.ToTileCoordinates());
+                    Color segmentColor = Lighting.GetColor(segment.Position.ToTileCoordinates());
                     float rotation;
                     float sizeFactor;
                     if (i == 0)
@@ -769,7 +771,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
                     Main.EntitySpriteDraw(vine.Value, segment.Position - Main.screenPosition, null, segmentColor, rotation + MathHelper.PiOver2, new Vector2(vine.Width() / 2, 0), new Vector2(npc.scale, sizeFactor), SpriteEffects.None);
                 }
-            
+
 
             Color bushLight = Lighting.GetColor(OriginPoint.ToTileCoordinates());
             spriteBatch.Draw(t.Value, OriginPoint - Main.screenPosition, bush, bushLight, 0, bush.Size() / 2, 1, SpriteEffects.None, 1);

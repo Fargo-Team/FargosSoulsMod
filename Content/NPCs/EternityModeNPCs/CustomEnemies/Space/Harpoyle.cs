@@ -1,19 +1,12 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
-using Luminance.Common.Utilities;
 using Luminance.Core.Graphics;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -44,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             NPC.frame.Width = 90;
             NPC.knockBackResist = 0.5f;
             NPC.ai[2] = -10;
-            
+
             base.SetDefaults();
         }
         public override void SetStaticDefaults()
@@ -105,7 +98,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             if (Perch > 0)
             {
                 frame = 0;
-            }else if (AttackTimer > 0)
+            }
+            else if (AttackTimer > 0)
             {
                 frame = 7;
             }
@@ -114,7 +108,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 if (FlapTimer > TimeToNextFlap - 15)
                 {
                     frame = (int)(MathHelper.Lerp(1, 6, (TimeToNextFlap - FlapTimer) / 15f));
-                }else if (FlapTimer > TimeToNextFlap - 20)
+                }
+                else if (FlapTimer > TimeToNextFlap - 20)
                 {
                     frame = 6;
                 }
@@ -125,7 +120,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             }
 
             NPC.frame.Y = frame * NPC.frame.Height;
-            
+
         }
         public override void DrawBehind(int index)
         {
@@ -138,14 +133,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             Vector2 origin = source.Size() / 2 + new Vector2(8 * -NPC.spriteDirection, 8);
             if (NPC.IsABestiaryIconDummy)
             {
-               
-                spriteBatch.Draw(t.Value, NPC.Center + new Vector2(10,-10) , source, drawColor, NPC.rotation, source.Size()/2, NPC.scale, SpriteEffects.None, 1);
+
+                spriteBatch.Draw(t.Value, NPC.Center + new Vector2(10, -10), source, drawColor, NPC.rotation, source.Size() / 2, NPC.scale, SpriteEffects.None, 1);
                 return false;
             }
 
             float funnyRot = 0;
 
-            
+
 
             if (Perch == 2)
             {
@@ -155,7 +150,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             }
             for (int i = 0; i < NPC.localAI[0]; i++)
             {
-                spriteBatch.Draw(t.Value, NPC.oldPos[i] + NPC.Size/2 - Main.screenPosition, source, drawColor * MathHelper.Lerp(0.7f, 0f, (float)i / NPC.oldPos.Length), NPC.oldRot[i] + funnyRot, origin, MathHelper.Lerp(NPC.scale, NPC.scale * 0.8f, (float)i / NPC.oldPos.Length), NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                spriteBatch.Draw(t.Value, NPC.oldPos[i] + NPC.Size / 2 - Main.screenPosition, source, drawColor * MathHelper.Lerp(0.7f, 0f, (float)i / NPC.oldPos.Length), NPC.oldRot[i] + funnyRot, origin, MathHelper.Lerp(NPC.scale, NPC.scale * 0.8f, (float)i / NPC.oldPos.Length), NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             }
 
             if (AttackTimer > 0)
@@ -181,7 +176,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
 
             spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, Perch == 2 ? 28 : 0), source, drawColor, NPC.rotation + funnyRot, origin, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
 
-            
+
 
             return false;
         }
@@ -254,7 +249,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                         SoundEngine.PlaySound(SoundID.Grass with { Volume = 0.8f }, NPC.Center);
                     }
                 }
-                if (Perch ==2)
+                if (Perch == 2)
                     NPC.GravityMultiplier *= 0;
                 return;
             }
@@ -299,7 +294,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 if (NPC.Center.Y > targetPos.Y && ydist > 40)
                 {
                     TimeToNextFlap = 20;
-                    if (ydist > 250)  NPC.velocity.Y -= 1;
+                    if (ydist > 250) NPC.velocity.Y -= 1;
                 }
                 if (NPC.Center.Y < targetPos.Y && ydist > 40)
                 {
@@ -309,7 +304,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 FlapTimer = TimeToNextFlap;
 
                 SoundEngine.PlaySound(SoundID.Item32, NPC.Center);
-                
+
             }
             if (AttackTimer > 0)
             {
@@ -317,7 +312,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 {
                     Point left = NPC.Left.ToTileCoordinates();
                     Point right = NPC.Right.ToTileCoordinates();
-                    WorldGen.OpenDoor(left.X-1, left.Y, -1);
+                    WorldGen.OpenDoor(left.X - 1, left.Y, -1);
                     WorldGen.OpenDoor(right.X + 1, right.Y, 1);
                     Collision.HitTiles(NPC.position, NPC.velocity, NPC.width, NPC.height);
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
@@ -344,16 +339,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                     Particle feather = new FeatherParticle(Main.rand.NextVector2FromRectangle(new((int)NPC.position.X, (int)NPC.position.Y, (int)NPC.width, (int)NPC.height)), NPC.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, color, 0.6f, 60);
                     feather.Spawn();
                 }
-            }else if (NPC.localAI[0] > 0)
+            }
+            else if (NPC.localAI[0] > 0)
             {
                 NPC.localAI[0]--;
             }
-                float rotChange = NPC.rotation.ToRotationVector2().AngleBetween(targetRot.ToRotationVector2()) / 10;
+            float rotChange = NPC.rotation.ToRotationVector2().AngleBetween(targetRot.ToRotationVector2()) / 10;
             NPC.rotation = NPC.rotation.AngleTowards(targetRot, rotChange);
             if (FlapTimer > 0) FlapTimer--;
-            
+
             NPC.velocity.X *= 0.99f;
-            if (AttackTimer <= 0) {
+            if (AttackTimer <= 0)
+            {
                 NPC.spriteDirection = dir;
                 NPC.direction = dir;
             }

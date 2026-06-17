@@ -1,9 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -85,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
             if (tile.TileFrameX != 0)
             {
-                info.TargetDirection = 1; 
+                info.TargetDirection = 1;
             }
             info.AnchorTilePosition.X = i;
             info.AnchorTilePosition.Y = j;

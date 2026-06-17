@@ -300,7 +300,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         else
                             positions.Add(position);
                         i++;
-                            
+
                     }
                 i = 0;
                 foreach (var pos in positions)

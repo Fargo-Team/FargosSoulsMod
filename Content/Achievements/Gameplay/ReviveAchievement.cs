@@ -1,12 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Achievements.Obtainment;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Core.Systems;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;

@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Sky
                 }
             }
             else
-            {   
+            {
                 intensity -= increment;
                 if (intensity < 0f)
                 {

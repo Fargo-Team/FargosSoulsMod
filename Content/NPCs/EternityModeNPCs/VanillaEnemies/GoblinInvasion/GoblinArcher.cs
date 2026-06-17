@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     if (shootTimer == Goblins.ArcherArrowCD)
                     {
                         SoundEngine.PlaySound(SoundID.Item5, npc.Center);
-                        
+
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Vector2 vel = new Vector2(0, -19); //initial y launch vel

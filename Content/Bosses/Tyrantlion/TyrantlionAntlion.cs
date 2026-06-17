@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             Player player = FargoSoulsUtil.PlayerExists(PlayerID);
 
             if (player != null && player.Alive())
-               Projectile.velocity.X += Math.Sign(Projectile.HorizontalDirectionTo(player.Center)) * 0.2f;
+                Projectile.velocity.X += Math.Sign(Projectile.HorizontalDirectionTo(player.Center)) * 0.2f;
             Projectile.velocity.X = MathHelper.Clamp(Projectile.velocity.X, -6, 6);
 
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
@@ -58,8 +58,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             if (++Projectile.frameCounter > 4)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type] - (SpriteVariant - 1 == 0? 2 : 1))
-                {   
+                if (++Projectile.frame >= Main.projFrames[Type] - (SpriteVariant - 1 == 0 ? 2 : 1))
+                {
                     if (SpriteVariant - 1 == 1)
                     {
                         Projectile.frame = Main.projFrames[Type] - 1;

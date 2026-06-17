@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Quests.DeviQuestTasks
                 return;
 
             Item result = self.createItem;
-            foreach(var quest in FargowiltasSouls.questTracker.SortedQuests)
+            foreach (var quest in FargowiltasSouls.questTracker.SortedQuests)
             {
                 if (!quest.ShouldBeUpdated())
                     continue;
@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Quests.DeviQuestTasks
                 if (!quest.ShouldBeUpdated())
                     continue;
 
-                foreach(var task in quest.GetTasks())
+                foreach (var task in quest.GetTasks())
                 {
                     if (task is DeviQuestHuntTask hTask && !hTask.IsComplete() && hTask.GetID() == npc.type)
                     {

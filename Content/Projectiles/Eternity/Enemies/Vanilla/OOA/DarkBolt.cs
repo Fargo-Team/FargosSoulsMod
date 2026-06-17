@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                 if (Projectile.velocity.Length() < 20)
                     Projectile.velocity *= 1.05f;
             }
-                
+
 
             if (Projectile.ai[2] < 1)
                 Projectile.ai[2] += 1f / 30;

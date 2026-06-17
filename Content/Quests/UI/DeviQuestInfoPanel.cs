@@ -1,5 +1,4 @@
-﻿using Microsoft.Build.Tasks.Deployment.ManifestUtilities;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -53,7 +52,7 @@ namespace FargowiltasSouls.Content.Quests.UI
         public override void OnActivate()
         {
             RemoveAllChildren();
-            
+
 
             if (quest == null)
             {
@@ -82,7 +81,7 @@ namespace FargowiltasSouls.Content.Quests.UI
             Append(desc);
 
             // buttons
-            string[] keys = {"TaskButton","RewardButton","SubmitButton"};
+            string[] keys = { "TaskButton", "RewardButton", "SubmitButton" };
             for (int i = 0; i < 3; i++)
             {
                 var button = new DeviQuestInfoButton(quest, keys[i], i);

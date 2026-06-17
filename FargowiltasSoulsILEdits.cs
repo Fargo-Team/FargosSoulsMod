@@ -156,7 +156,7 @@ namespace FargowiltasSouls
                 return false;
             return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
         }
-}
+    }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Mount.DrillSmartCursor_Blocks += Mount_DrillSmartCursor_Blocks_IL;

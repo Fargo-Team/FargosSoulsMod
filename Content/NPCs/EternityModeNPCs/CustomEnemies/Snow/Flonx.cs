@@ -1,18 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -215,7 +208,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             }
             else if (Timer == delay)
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Sneeze with { Pitch = - 0.5f }, NPC.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.Sneeze with { Pitch = -0.5f }, NPC.Center);
                 SoundEngine.PlaySound(SoundID.NPCDeath12 with { Volume = 0.5f }, NPC.Center);
                 NPC.velocity.X -= NPC.direction * 15;
                 if (FargoSoulsUtil.HostCheck)

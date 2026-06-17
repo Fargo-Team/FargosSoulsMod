@@ -21,9 +21,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Assets;
 using Luminance.Core.Graphics;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Utilities;
@@ -109,7 +107,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 BuffID.Poisoned, BuffID.OnFire, BuffID.Bleeding, BuffID.Confused, BuffID.CursedInferno, BuffID.Frostburn, BuffID.Ichor, BuffID.Venom, BuffID.Midas,
                 BuffID.Wet, BuffID.Slimed, BuffID.Electrified, BuffID.ShadowFlame, BuffID.BetsysCurse, BuffID.Oiled, BuffID.Daybreak, BuffID.OnFire3, BuffID.Frostburn2,
                 ModContent.BuffType<AnticoagulationBuff>(), ModContent.BuffType<CurseoftheMoonBuff>(), ModContent.BuffType<IvyVenomBuff>(), ModContent.BuffType<LeadPoisonBuff>(),
-                ModContent.BuffType<LeadPoisonSpreadBuff>(), ModContent.BuffType<LightningRodBuff>(), ModContent.BuffType<OceanicMaulBuff>(), ModContent.BuffType<OriPoisonBuff>(), 
+                ModContent.BuffType<LeadPoisonSpreadBuff>(), ModContent.BuffType<LightningRodBuff>(), ModContent.BuffType<OceanicMaulBuff>(), ModContent.BuffType<OriPoisonBuff>(),
                 ModContent.BuffType<RottingBuff>(), ModContent.BuffType<SmiteBuff>(), ModContent.BuffType<SadismBuff>(),
             ]);
         }
@@ -287,14 +285,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 #region phase 2
 
                 case 10: Phase2Transition(); break;
-                     
+
                 case 11: goto case 35;
                 case 12: QueenSlimeRain(); break;
 
                 case 13: PrepareSpearDashPredictiveP2(); break;
                 case 14: SpearDashPredictiveP2(); break;
                 case 15: WhileDashingP2(); break;
-                    
+
                 case 16: SANSGOLEM(); break;
 
                 case 17: AttackChoice++; break;
@@ -529,7 +527,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     ritualProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
                 if (FargoSoulsUtil.ProjectileExists(ringProj, ModContent.ProjectileType<MutantRitual5>()) == null)
-                    ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual5>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);      
+                    ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MutantRitual5>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
             }
         }
 
@@ -4330,13 +4328,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             // 26 = ID of the fishron wings texture.
 
             Vector2 scale = new(1);
-            
+
             Texture2D wings = TextureAssets.Wings[26].Value;
             Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
             Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
 
             Vector2 wingsOrigin = wingsRectangle.Size() / 2f;
-            Vector2 wingOffset = new(NPC.spriteDirection < 0? 12 : -12, 0);
+            Vector2 wingOffset = new(NPC.spriteDirection < 0 ? 12 : -12, 0);
 
             Texture2D aura = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/MutantBoss/MutantAura{FargoSoulsUtil.TryAprilFoolsTexture}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int auraFrameHeight = aura.Height / 19;
@@ -4366,7 +4364,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             #endregion
 
             sb.Draw(wings, position + wingOffset, wingsRectangle, NPC.GetAlpha(drawColor), NPC.rotation, wingsOrigin, scale, effects, 0);
-            sb.Draw(mutant, position, mutantRectangle , NPC.GetAlpha(drawColor), NPC.rotation, mutantOrigin, scale, SpriteEffects.None, 0);
+            sb.Draw(mutant, position, mutantRectangle, NPC.GetAlpha(drawColor), NPC.rotation, mutantOrigin, scale, SpriteEffects.None, 0);
 
             if (NPC.localAI[3] >= 3)
                 sb.Draw(aura, position - new Vector2(0, 24), new Microsoft.Xna.Framework.Rectangle?(auraRectangle), Color.White, NPC.rotation, auraRectangle.Size() / 2f, (Main.mouseTextColor / 200f - 0.35f) * 0.4f + 0.9f, effects, 0);
@@ -4400,7 +4398,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 effectiveTime = MathHelper.Clamp(effectiveTime, 0, maxTime);
 
                 rotationLerp = MathHelper.Lerp(rotationLerp, 1f, 0.05f);
-                float rotation = MathHelper.TwoPi * (forcedMasoEye? 0 : rotationLerp);
+                float rotation = MathHelper.TwoPi * (forcedMasoEye ? 0 : rotationLerp);
                 float modifier = Math.Min(1f, (float)Math.Sin(Math.PI * effectiveTime / maxTime) * 2f);
 
                 float opacity =
@@ -4423,7 +4421,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 sb.UseBlendState(BlendState.Additive);
 
-              
+
                 sb.Draw(star, drawPos, new Rectangle?(rect), color * opacity, rotation, origin, glareScale, SpriteEffects.None, 0);
                 sb.Draw(star, drawPos, new Rectangle?(rect), Color.White * opacity * 0.75f, rotation, origin, glareScale, SpriteEffects.None, 0);
                 /*DrawData starDraw = new DrawData(star, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rect), Color.White * opacity, rotation, origin, sansScale, SpriteEffects.None, 0);

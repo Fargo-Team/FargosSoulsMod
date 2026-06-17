@@ -1,11 +1,8 @@
-﻿using Daybreak.Common.Rendering;
-using Luminance.Core.Graphics;
+﻿using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.GameContent.Biomes.Desert;
-using Terraria.Graphics.Renderers;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
@@ -13,7 +10,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
     {
         public override string AtlasTextureName => "FargowiltasSouls.SandParticle";
         public override BlendState BlendState => BlendState.Additive;
-        
+
 
         public float ScaleGrowRate;
         public float RotationDirection;

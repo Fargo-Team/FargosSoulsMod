@@ -1,9 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -52,6 +47,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
             AddMapEntry(new Microsoft.Xna.Framework.Color(191, 142, 111), Language.GetText("MapObject.Sink"));
-        }   
+        }
     }
 }

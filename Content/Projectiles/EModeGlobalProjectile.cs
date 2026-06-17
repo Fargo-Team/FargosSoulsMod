@@ -1,6 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
-using FargowiltasSouls.Content.Bosses.Champions.Spirit;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
@@ -877,7 +876,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
-                 default:
+                default:
                     break;
 
             }

@@ -152,7 +152,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 IEnumerable<Projectile> projs = Main.projectile.Where(p => p.active && p.type == Projectile.type && p.whoAmI != Projectile.whoAmI);
                 foreach (Projectile p in projs)
                 {
-                    if (p.Center.Distance(Projectile.Center) < 20)
+                    if (p.Center.DistanceSQ(Projectile.Center) < 400)
                     {
                         p.velocity -= 0.1f * p.SafeDirectionTo(Projectile.Center);
                     }

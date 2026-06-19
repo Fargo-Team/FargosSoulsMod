@@ -612,6 +612,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                     MouseSyncTimer = 0; //set to 0 in the packet but just in case
                 }
             }
+
+            GelatinMinions = new(0);
         }
         public override void OnRespawn()
         {

@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
                     if (npc.soundDelay == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.GlommerBounce with { MaxInstances = 1}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.GlommerBounce with { MaxInstances = 1 }, npc.Center);
                         npc.soundDelay = 10;
                     }
                 }

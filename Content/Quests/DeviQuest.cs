@@ -224,7 +224,7 @@ namespace FargowiltasSouls.Content.Quests
 
             if (arg0 != null)
                 task.ProgressTask(arg0, arg1, arg2);
-            else 
+            else
                 task.ProgressTask();
             CheckComplete();
             return true;

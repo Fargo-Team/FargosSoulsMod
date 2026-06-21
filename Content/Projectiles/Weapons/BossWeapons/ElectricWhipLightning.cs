@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Rectangle oldRect = new(0, oldFrameY, texture.Width, sizeY);
 
                 Color oldColor = Color.White * Projectile.Opacity;
-                oldColor *= ((float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type]) *2;
+                oldColor *= ((float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type]) * 2;
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2;
                 float oldRot = Projectile.oldRot[i];
 

@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -179,7 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.3f, PitchVariance = 0.3f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.3f, PitchVariance = 0.3f }, Projectile.Center);
                         player.CheckMana(player.HeldItem, -1, true, false);
                     }
                 }
@@ -195,7 +195,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 float animProgress = (progress - firstSwingEnd) / pauseDuration;
                 SwingRotation = maxAngle;
                 //if (animProgress > 0.5f)
-                    //flip = true;
+                //flip = true;
                 Swinging = false;
                 Projectile.ResetLocalNPCHitImmunity();
                 Projectile.damage = player.GetWeaponDamage(player.HeldItem);

@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath3 with { Pitch = -0.5f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath3 with { Pitch = -0.5f }, Projectile.Center);
             for (int i = 0; i < 20; i++)
             {
                 Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;

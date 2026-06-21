@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Misc;
+﻿using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Quests;
@@ -181,7 +180,7 @@ namespace FargowiltasSouls //lets everything access it without using
             int frameY = projectile.frame * sizeY;
             return new(0, frameY, texture.Width, sizeY);
         }
-        
+
         /// <summary>
         /// Checks whether the NPC is a bestiary dummy. <para/>
         /// Additionally checks if the NPC is the preview portrait or the full portrait.
@@ -339,10 +338,11 @@ namespace FargowiltasSouls //lets everything access it without using
             typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags);
         /// <summary>
         /// Allows tweaking _critOverride directly to get around its restrictions.
-        /// True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.
-        /// Null by default.
+        /// <br/>True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.
+        /// <br/>_critOverride is null by default.
         /// </summary>
         /// <param name="modifiers"></param>
+        /// <param name="_critOverride"></param>
         public static void SetCritOverride(ref this NPC.HitModifiers modifiers, bool? _critOverride = null)
         {
             object? unboxedModifiers = modifiers;
@@ -435,8 +435,8 @@ namespace FargowiltasSouls //lets everything access it without using
         public static Rectangle ToTileCoords(this Rectangle rectangle) => new(rectangle.X / 16, rectangle.Y / 16, rectangle.Width / 16, rectangle.Height / 16);
 
         /// <summary>
-        /// Checks ProjectileID.Sets.CultistIsResistantTo[projectile.type] for homing.
-        /// Additionally, allows manual checking specific projectile behaviours dynamically for homing.
+        /// Checks <see cref="ProjectileID.Sets.CultistIsResistantTo"/> for homing.
+        /// <br/>Additionally, allows manual checking specific projectile behaviours dynamically for homing.
         /// </summary>
         /// <param name="projectile"></param>
         /// <param name="player"></param>

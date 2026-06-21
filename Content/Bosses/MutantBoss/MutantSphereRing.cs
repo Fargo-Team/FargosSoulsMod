@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Content.Buffs.Boss;
+﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
@@ -9,6 +7,8 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnKill(int timeleft)
         {
             //if (Main.rand.NextBool(Main.player[Projectile.owner].ownedProjectileCounts[Projectile.type] / 10 + 1))
-                //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
+            //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
             MutantDust.ExplosionDust(10, Projectile.position, Projectile.width, Projectile.height, 1.5f, velocityMult: 5);
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 208;

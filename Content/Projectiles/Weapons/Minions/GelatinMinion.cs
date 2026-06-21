@@ -70,6 +70,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             writer.Write(State);
         }
 
+        public override bool PreAI()
+        {
+            Player player = Main.player[Projectile.owner];
+            if (player.Alive())
+            {
+                player.FargoSouls().GelatinMinions.Add(Projectile.whoAmI);
+            }
+            return base.PreAI();
+        }
+
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -149,10 +159,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.rotation = 0;
 
                 // Prevent slimes from stacking on top of each other
-                IEnumerable<Projectile> projs = Main.projectile.Where(p => p.active && p.type == Projectile.type && p.whoAmI != Projectile.whoAmI);
-                foreach (Projectile p in projs)
+                foreach (int i in player.FargoSouls().GelatinMinions)
                 {
-                    if (p.Center.Distance(Projectile.Center) < 20)
+                    Projectile p = Main.projectile[i];
+                    if (p.active && p.whoAmI != Projectile.whoAmI && p.Center.DistanceSQ(Projectile.Center) < 400)
                     {
                         p.velocity -= 0.1f * p.SafeDirectionTo(Projectile.Center);
                     }

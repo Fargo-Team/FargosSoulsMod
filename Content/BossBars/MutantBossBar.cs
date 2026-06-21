@@ -1,11 +1,8 @@
-﻿using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Graphics;
 using System;
-using System.Reflection.Metadata.Ecma335;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -101,7 +98,7 @@ namespace FargowiltasSouls.Content.BossBars
             // Bar.
             Vector2 stretchScale = new(scale / barFrame.Width, 1f);
             Main.spriteBatch.Draw(barTexture, barTopLeft, barFrame, Color.White * interpolant, 0f, Vector2.Zero, stretchScale, 0, 0f);
-            Main.spriteBatch.Draw(barTexture, barTopLeft + new Vector2(- 2, 0f), barTipFrame, Color.White * interpolant, 0f, Vector2.Zero, stretchScale, 0, 0f);
+            Main.spriteBatch.Draw(barTexture, barTopLeft + new Vector2(-2, 0f), barTipFrame, Color.White * interpolant, 0f, Vector2.Zero, stretchScale, 0, 0f);
 
             // Bar itself (shield).
             if (false)
@@ -123,7 +120,7 @@ namespace FargowiltasSouls.Content.BossBars
 
             // desperation
             if (desperation)
-            {   
+            {
                 if (npc.ai[0] < -1)
                 {
                     surviveInterpolant += npc.ai[0] <= -6 ? -0.04f : 0.04f;
@@ -149,7 +146,7 @@ namespace FargowiltasSouls.Content.BossBars
                 string text = "/";
                 Vector2 textSize = font.MeasureString(text);
                 Utils.DrawBorderStringFourWay(spriteBatch, font, text, center.X, center.Y, Color.White * textInterpolant, Color.Black * textInterpolant, textSize * 0.5f);
-                text = ((int)(desperation? lifeMax : life)).ToString();
+                text = ((int)(desperation ? lifeMax : life)).ToString();
                 textSize = font.MeasureString(text);
                 Utils.DrawBorderStringFourWay(spriteBatch, font, text, center.X - 5f, center.Y, Color.White * textInterpolant, Color.Black * textInterpolant, textSize * new Vector2(1f, 0.5f));
                 text = ((int)lifeMax).ToString();
@@ -167,7 +164,7 @@ namespace FargowiltasSouls.Content.BossBars
                 textInterpolant -= 0.04f;
             }
             else
-            {   
+            {
                 // undo the opacity change
                 interpolant += 0.04f;
                 textInterpolant += desperation ? -0.04f : 0.04f;

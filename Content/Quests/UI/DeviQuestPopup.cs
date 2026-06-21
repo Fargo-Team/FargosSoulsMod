@@ -1,20 +1,13 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Quests.UI
 {
@@ -54,7 +47,7 @@ namespace FargowiltasSouls.Content.Quests.UI
             Append(panel);
 
             UIText title = new UIText(displayText, Main.UIScale);
-            title.Left.Set(0,0);
+            title.Left.Set(0, 0);
             title.HAlign = 0.5f;
             title.VAlign = 0.5f;
 
@@ -76,7 +69,8 @@ namespace FargowiltasSouls.Content.Quests.UI
     {
         private static PopupState popupState = PopupState.None;
 
-        public enum PopupState {
+        public enum PopupState
+        {
             None = -1,
             QuestComplete,
             NewQuests

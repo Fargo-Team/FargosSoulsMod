@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using FargowiltasSouls.Common.Graphics.Verlet;
+﻿using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -110,7 +110,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             else if (Projectile.ai[1] == 0) //going outwards 
             {
                 //limited homing
-                if (Projectile.timeLeft <= 170 && target != null && target.Alive() && Projectile.Distance(target.Center) < 16*10 && Counter < 10)
+                if (Projectile.timeLeft <= 170 && target != null && target.Alive() && Projectile.Distance(target.Center) < 16 * 10 && Counter < 10)
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * 16;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / 8);

@@ -4,9 +4,7 @@ using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -50,7 +48,7 @@ namespace FargowiltasSouls.Core.Systems
             #region Pre Hardmode
             if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.slimeBoss, NPCID.KingSlime))
             {
-               EModeGlobalNPC.slimeBoss = -1;
+                EModeGlobalNPC.slimeBoss = -1;
             }
             if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu))
             {
@@ -493,7 +491,7 @@ namespace FargowiltasSouls.Core.Systems
                         }
                         else
                             SandElementalTimer = -postSpawnCooldown;
-                        
+
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {

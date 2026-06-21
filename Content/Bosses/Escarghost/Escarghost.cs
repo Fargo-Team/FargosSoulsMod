@@ -1,31 +1,15 @@
-﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
-using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using FargowiltasSouls.Content.Quests.UI;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
@@ -277,7 +261,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.direction = NPC.spriteDirection = NPC.HorizontalDirectionTo(player.Center).NonZeroSign();
                 NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (0f).ToRotationVector2(), 0.15f).ToRotation();
                 NPC.velocity.X *= 0.9f;
-                
+
 
 
                 if (NPC.Bottom.Y >= player.Top.Y)
@@ -543,7 +527,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
 
             DrawParts(drawPos, drawColor, NPC.rotation);
-            
+
             return false;
         }
         public override void OnKill()

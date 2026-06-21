@@ -1,13 +1,10 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
@@ -105,7 +102,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 if (Math.Abs(ShatterTimer) >= telegraphTime)
                 {
                     Projectile.netUpdate = true;
-                    
+
 
                     for (int i = 0; i < 16; i++)
                     {

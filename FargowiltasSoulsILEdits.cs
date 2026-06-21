@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor.Squirrel;
@@ -149,6 +150,12 @@ namespace FargowiltasSouls
             lenience = 379f;
             return lenience;
         }
+        public static bool StopDeerclopsSlow(NPC deerclops)
+        {
+            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour)
+                return false;
+            return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
+        }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
     {
@@ -200,6 +207,24 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_1); // Get player instance
             cursor.EmitDelegate(DrillMountRangeMult); // Calc the mult
             cursor.Emit(OpCodes.Mul); // Multiply
+        }
+    }
+    internal sealed class NPC_AI_123_Deerclops_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_NPC.AI_123_Deerclops += NPC_AI_123_Deerclops_IL;
+        public static void NPC_AI_123_Deerclops_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("creativeGodMode")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Deerclops AI IL Edit failed: Could not find Ldfld<Player>(\"creativeGodMode\")");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            // Put NPC object onto the stack
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(StopDeerclopsSlow);
+            cursor.Emit(OpCodes.Or);
         }
     }
     internal sealed class PlayerInput_GamePadInput_ILEdit : ModSystem

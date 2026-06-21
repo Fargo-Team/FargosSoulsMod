@@ -1,8 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using Terraria.GameContent.Creative;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria;
 
 namespace FargowiltasSouls.Content.Items.Vanity.Masks
 {

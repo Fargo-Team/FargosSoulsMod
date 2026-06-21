@@ -1,11 +1,11 @@
-﻿using System;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -178,7 +178,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                         swordRotation = Utils.AngleLerp(MathHelper.ToRadians(200), MathHelper.ToRadians(100), 1 - MathF.Pow(1 - x, 3));
                         if (AttackTimer == TelegraphTime)
                             SpawnHitbox(npc, 60, AttackTime);
-                        
+
                         if (armored && AttackTimer - TelegraphTime - EndlagTime / 3 == 0 && FargoSoulsUtil.HostCheck)
                         {
                             Vector2 vel = new Vector2(8 * npc.direction, 0).RotateTowards(npc.DirectionTo(player.Center).ToRotation(), 0.6f);

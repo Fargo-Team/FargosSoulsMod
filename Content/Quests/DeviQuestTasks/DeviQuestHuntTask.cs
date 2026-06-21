@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Quests.DeviQuestTasks
 
         public int GetID() => enemyId;
 
-        public override Func<string> CreateTaskDescription() 
+        public override Func<string> CreateTaskDescription()
             => (() => Language.GetTextValue("Mods.FargowiltasSouls.DeviQuests.HuntTask", NPC.GetFullnameByID(enemyId), currentCount, totalCount));
         public override Func<bool> CreateTaskFinishCondition() => (() => currentCount >= totalCount);
     }

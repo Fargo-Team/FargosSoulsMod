@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             {
                 if (SpinTimer < 302)
                 {
-                    SoundEngine.PlaySound(SoundID.Zombie20 with { Pitch = 0.5f}, npc.Center);
+                    SoundEngine.PlaySound(SoundID.Zombie20 with { Pitch = 0.5f }, npc.Center);
                     npc.velocity = new Vector2(10 * npc.direction, 0);
                 }
                 float dukerotation = (float)(Math.PI * 2f / (120 / 2));

@@ -59,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.Opacity += 0.012f;
                 if (Projectile.Opacity > 1)
                     Projectile.Opacity = 1;
-                
+
                 Telegraph++;
                 return;
             }
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Telegraph > 0 && Projectile.timeLeft > teleDur)
                 Projectile.timeLeft = teleDur;
 
-            
+
 
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 0.1f;

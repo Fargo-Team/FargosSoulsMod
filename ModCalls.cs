@@ -1,10 +1,11 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
+using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -12,13 +13,11 @@ using Luminance.Core.ModCalls;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using static FargowiltasSouls.FargowiltasSouls;
-using FargowiltasSouls.Common.Collections;
 
 namespace FargowiltasSouls
 {
@@ -564,29 +563,29 @@ namespace FargowiltasSouls
         }
     }
 
-        internal sealed class HuntTaskCall : ModCall
+    internal sealed class HuntTaskCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
         {
-            public override IEnumerable<string> GetCallCommands()
-            {
-                yield return "HuntTask";
-                yield return "CreateHuntTask";
-                yield return "CreateDeviHuntTask";
-                yield return "CreateDeviQuestHuntTask";
-            }
-
-            public override IEnumerable<Type> GetInputTypes()
-            {
-                return new List<Type> { typeof(int), typeof(int) };
-            }
-
-            protected override object SafeProcess(params object[] argsWithoutCommand)
-            {
-                var arg0 = (int)argsWithoutCommand[0];
-                var arg1 = (int)argsWithoutCommand[1];
-
-                return new DeviQuestHuntTask((int)arg0, (int)arg1);
-            }
+            yield return "HuntTask";
+            yield return "CreateHuntTask";
+            yield return "CreateDeviHuntTask";
+            yield return "CreateDeviQuestHuntTask";
         }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            return new List<Type> { typeof(int), typeof(int) };
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            var arg0 = (int)argsWithoutCommand[0];
+            var arg1 = (int)argsWithoutCommand[1];
+
+            return new DeviQuestHuntTask((int)arg0, (int)arg1);
+        }
+    }
 
     internal sealed class CraftTaskCall : ModCall
     {

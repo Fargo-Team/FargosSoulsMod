@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
             if (npc.type == NPCID.Herpling && Sticking)
             {
-                if (Counter >= 0) 
+                if (Counter >= 0)
                 {
                     npc.TargetClosest();
                     npc.spriteDirection = npc.direction;
@@ -120,8 +120,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(npc.GetSource_FromAI(), mouthPos, dir * 16, ModContent.ProjectileType<DerplingTongue>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.6f), 3, ai0: npc.whoAmI, ai2: target.whoAmI);
 
-                SoundEngine.PlaySound(SoundID.Item153 with { Volume = 0.6f}, mouthPos);
-                SoundEngine.PlaySound(SoundID.NPCDeath25 with { Volume = 0.6f}, mouthPos);
+                SoundEngine.PlaySound(SoundID.Item153 with { Volume = 0.6f }, mouthPos);
+                SoundEngine.PlaySound(SoundID.NPCDeath25 with { Volume = 0.6f }, mouthPos);
 
                 for (int i = 0; i < 25; i++)
                 {

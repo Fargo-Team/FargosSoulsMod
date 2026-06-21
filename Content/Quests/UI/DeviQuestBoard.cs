@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Quests.UI
         public override void OnOpen()
         {
             SoundEngine.PlaySound(SoundID.MenuOpen);
-            
+
             BackPanel?.RemoveAllChildren();
 
             UpdateElements();
@@ -157,7 +157,7 @@ namespace FargowiltasSouls.Content.Quests.UI
                     {
                         opt.BackgroundColor = new Color(63, 82, 151) * 0.7f;
                     }
-                } 
+                }
             }
         }
 

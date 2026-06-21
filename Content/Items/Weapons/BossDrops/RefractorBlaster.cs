@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -79,9 +78,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool? CanDamage() => false;
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         => overPlayers.Add(index);
-        
+
         public override bool PreAI()
-        {   
+        {
             Player player = Main.player[Projectile.owner];
             player.heldProj = Projectile.whoAmI;
 
@@ -156,13 +155,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
             Vector2 offset = new(0);
             if (player.channel)
-                offset =  new(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
+                offset = new(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-0.5f, 0.5f));
 
             Vector2 position = Projectile.Center - Main.screenPosition;
             position += offset.RotatedBy(Projectile.rotation);
 
             Main.EntitySpriteDraw(texture, position, rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect, 0);
-            return false;   
+            return false;
         }
     }
 }

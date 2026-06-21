@@ -1,7 +1,6 @@
 ﻿using Luminance.Assets;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria.ModLoader;
 
 // Base namespace for convinience

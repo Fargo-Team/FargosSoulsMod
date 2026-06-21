@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -71,7 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 spriteBatch.Draw(t.Value, drawpos - screenPos, pource, drawColor, rotation, new Vector2(pource.Width / 2, pource.Height / 2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
             }
 
-            
+
             //spriteBatch.Draw(t.Value, NPC.Center - screenPos, null, drawColor, NPC.rotation, new Vector2(t.Width()/2, t.Height()/2), NPC.scale, NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
             return false;
         }
@@ -278,15 +277,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             NPC owner = FargoSoulsUtil.NPCExists(NPC.ai[0], ModContent.NPCType<GoblinFlag>());
             if (owner != null)
             {
-                
+
                 NPC.Center = owner.Center;
             }
             else
             {
-                
+
                 NPC.active = false;
             }
-                base.AI();
+            base.AI();
         }
     }
 }

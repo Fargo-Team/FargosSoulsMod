@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -81,7 +79,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         Tyrantlion.SmokeParticle(dustPos, vel, Tyrantlion.DustColor, 30, 0.7f, 0.7f);
                     }
                 }
-                
+
             }
             if (Projectile.timeLeft < 10)
             {

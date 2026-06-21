@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Terraria;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 

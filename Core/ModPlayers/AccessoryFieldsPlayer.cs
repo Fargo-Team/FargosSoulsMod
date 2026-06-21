@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool BigBrainMinion;
         public bool DukeFishron;
         public bool GelatinMinion;
+        public HashSet<int> GelatinMinions = new(0);
         public bool OmniscienceMinion;
         public bool JungleKeyMinion;
         #endregion

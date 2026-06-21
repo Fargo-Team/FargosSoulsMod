@@ -1,7 +1,7 @@
-﻿using System;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -222,7 +222,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (!owner.TypeAlive<CursedCoffin>())
             {
                 NPC.realLife = -1;
-                if (FargoSoulsUtil.HostCheck) 
+                if (FargoSoulsUtil.HostCheck)
                     NPC.StrikeInstantKill();
                 return;
             }

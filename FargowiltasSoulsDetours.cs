@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Reflection;
-using FargowiltasSouls.Common.Collections;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -16,12 +13,16 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using ReLogic.Graphics;
+using System;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -68,7 +69,6 @@ namespace FargowiltasSouls
             //On_Main.HoverOverNPCs += HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
 
-            On_NPC.AI_123_Deerclops += AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
@@ -127,7 +127,6 @@ namespace FargowiltasSouls
             //On_Main.HoverOverNPCs -= HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
 
-            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
             On_NPC.ApplyTileCollision -= TileCollisionNPC;
@@ -340,8 +339,6 @@ namespace FargowiltasSouls
             Terraria.On_Player.orig_AddBuff orig,
             Player self, int type, int timeToAdd, bool quiet, bool foodHack)
         {
-            if (WorldSavingSystem.EternityMode && DeerclopsAICurrentlyRunning is NPC deer && deer.ai[0] == 3 && type == BuffID.Slow && timeToAdd == 720)
-                return; // Remove stupid Slow debuff from deer
             FargoSoulsPlayer modPlayer = self.FargoSouls();
             if (Main.debuff[type]
                 && timeToAdd > 3 //dont affect auras
@@ -719,11 +716,13 @@ namespace FargowiltasSouls
 
         public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC npc)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
             {
-                if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
+                if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand)
                     return;
-                if (npc.type is NPCID.QueenBee or NPCID.Bee or NPCID.BeeSmall && NPC.AnyNPCs(NPCID.QueenBee))
+                if (npc.type is NPCID.Creeper or NPCID.BrainofCthulhu)
+                    return;
+                if (npc.type == NPCID.QueenBee || (npc.type is NPCID.Bee or NPCID.BeeSmall && EModeGlobalNPC.beeBoss != -1))
                     return;
             }
             orig(self, npc);
@@ -922,7 +921,7 @@ namespace FargowiltasSouls
             {
                 int tile = (int)EModeGlobalTile.CaptureTileTypeBeingMined;
                 if (Main.tileAxe[tile] || (sItem.pick == 0 && Main.tileHammer[tile]))
-                { //Miner Enchantment
+                {// Miner Enchantment
                     float speedMult = self.FargoSouls().ForceEffect<MinerEnchant>() ? 0.25f : 0.5f; // This affects useTime
                     orig(self, sItem, multiplier * speedMult, callUseItem);
                     return;
@@ -933,7 +932,7 @@ namespace FargowiltasSouls
         private void MinerEnchWallHammerSpeed(On_Player.orig_ItemCheck_UseMiningTools_TryHittingWall orig, Player self, Item sItem, int wX, int wY)
         {
             if (self.FargoSouls().MiningImmunity)
-            { //Miner Enchantment
+            {// Miner Enchantment
                 float speedMult = self.FargoSouls().ForceEffect<MinerEnchant>() ? 0.25f : 0.5f;
                 int time = sItem.useTime;
                 sItem.useTime = (int)Math.Max(1, sItem.useTime * speedMult);
@@ -950,15 +949,9 @@ namespace FargowiltasSouls
             }
             orig(target, pickPower, ref damage);
         }
-        private void AI_123_Deerclops(On_NPC.orig_AI_123_Deerclops orig, NPC self)
-        {
-            DeerclopsAICurrentlyRunning = self;
-            orig(self); // Capture whether Deerclops is the one currently inflicting a debuff or the sorts.
-            DeerclopsAICurrentlyRunning = null;
-        }
         private void StatusPlayer(On_Projectile.orig_StatusPlayer orig, Projectile self, int playerIndex)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
             {
                 if (self.type == ProjectileID.DeerclopsIceSpike && self.GetSourceNPC()?.type == NPCID.Deerclops)
                     return; // Remove annoying Frozen debuff from EMode+ Deer spikes
@@ -969,16 +962,6 @@ namespace FargowiltasSouls
             }
             orig(self, playerIndex);
         }
-        /*private void HoverOverNPCs(On_Main.orig_HoverOverNPCs orig, Main self, Rectangle mouseRectangle)
-        {
-            orig(self, mouseRectangle);
-            if (WorldSavingSystem.EternityMode && WallofFleshEye.realLife > -1 && WallofFleshEye.realImmune != null)
-            {
-                Main.npc[WallofFleshEye.realLife].dontTakeDamage = (bool)WallofFleshEye.realImmune;
-                WallofFleshEye.realLife = -1;
-                WallofFleshEye.realImmune = null;
-            }
-        }*/
         private static readonly FieldInfo? Mount_active_FieldInfo = typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags);
         public void DontDismountOnGrappleShoot(On_Player.orig_QuickGrapple orig, Player self)
         {

@@ -1,8 +1,8 @@
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
-using Microsoft.Xna.Framework;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;

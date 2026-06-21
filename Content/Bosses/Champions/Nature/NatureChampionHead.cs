@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            return false; 
+            return false;
         }
 
         public override void AI()

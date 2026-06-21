@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -48,8 +43,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             Main.tileLavaDeath[Type] = true;
 
             TileID.Sets.HasOutlines[Type] = true;
-            TileID.Sets.CanBeSleptIn[Type] = true; 
-            TileID.Sets.InteractibleByNPCs[Type] = true; 
+            TileID.Sets.CanBeSleptIn[Type] = true;
+            TileID.Sets.InteractibleByNPCs[Type] = true;
             TileID.Sets.IsValidSpawnPoint[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
 
@@ -95,8 +90,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         }
 
         public override void ModifySmartInteractCoords(ref int width, ref int height, ref int frameWidth, ref int frameHeight, ref int extraY)
-        {        
-            width = 2; 
+        {
+            width = 2;
             height = 2;
         }
 

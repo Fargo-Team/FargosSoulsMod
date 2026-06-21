@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -87,7 +82,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             Main.tileLavaDeath[Type] = true;
             Main.tileNoSunLight[Type] = true;
 
-            TileID.Sets.HousingWalls[Type] = true; 
+            TileID.Sets.HousingWalls[Type] = true;
             TileID.Sets.HasOutlines[Type] = true;
             TileID.Sets.DisableSmartCursor[Type] = true;
             TileID.Sets.CloseDoorID[Type] = ModContent.TileType<PlanksDoorClosed>();

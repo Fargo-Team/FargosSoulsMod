@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Scale += Vector2.One * 0.025f * GrowRate;
 
             Rotation += RotationSpeed;
-            
+
             // TODO:
             // it's not worky
             // WHY NOT YOU STUPID BASTARD

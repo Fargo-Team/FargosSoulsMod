@@ -1,10 +1,8 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -16,7 +14,6 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.Utilities.Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain
 {
@@ -82,7 +79,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;
             npc.spriteDirection = npc.velocity.X < 0 ? 1 : -1;
             Player target = Main.player[npc.target];
-            switch (Attack){
+            switch (Attack)
+            {
                 case AttackState.ApproachToCurve:
                     movement(target.Center);
                     AttackTimer++;
@@ -95,7 +93,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     }
                     break;
                 case AttackState.Curving:
-                    npc.velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(ai * 2.5f ));
+                    npc.velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(ai * 2.5f));
                     //Main.NewText(MathHelper.ToDegrees(npc.velocity.ToRotation()));
                     AttackTimer++;
                     float rot = MathHelper.ToDegrees(FargoSoulsUtil.RotationDifference(npc.velocity, npc.DirectionTo(target.Center)));
@@ -110,14 +108,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     AttackTimer++;
                     npc.velocity *= 0.95f;
                     npc.velocity = npc.velocity.RotatedBy(MathHelper.ToRadians(ai * 2.5f * (npc.velocity.Length() / 8f)));
-                    if (AttackTimer > telegraphTime+swingTime)
+                    if (AttackTimer > telegraphTime + swingTime)
                     {
                         Attack = AttackState.Charge;
                         AttackTimer = 0;
                         ai = 0;
                         npc.netUpdate = true;
                     }
-                    
+
                     break;
                 case AttackState.Charge:
                     if (ai == 0)
@@ -147,14 +145,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     {
                         if (AttackTimer < 20)
                         {
-                            SparkParticle p = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(140))*2, Color.White, 1, 10);
-                            SparkParticle p2 = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(-140))*2, Color.White, 1, 10);
+                            SparkParticle p = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(140)) * 2, Color.White, 1, 10);
+                            SparkParticle p2 = new(npc.Center + npc.velocity.SafeNormalize(Vector2.Zero) * 120, npc.velocity.RotatedBy(MathHelper.ToRadians(-140)) * 2, Color.White, 1, 10);
                             p.Spawn();
                             p2.Spawn();
                         }
                         movement(target.Center);
                         AttackTimer++;
-                        if(AttackTimer > 30 && (npc.Distance(target.Center) < 200 || AttackTimer > 200)){
+                        if (AttackTimer > 30 && (npc.Distance(target.Center) < 200 || AttackTimer > 200))
+                        {
                             ai++;
                             AttackTimer = 0;
                         }
@@ -196,12 +195,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 {
                     npc.velocity = npc.DirectionTo(targetpos) * npc.velocity.Length();
                 }
-                
+
 
             }
             return false;
         }
-        
+
     }
 
     public class WyvernSegment : EModeNPCBehaviour
@@ -228,7 +227,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 npc.spriteDirection = head.spriteDirection;
             }
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
-            Main.EntitySpriteDraw(t.Value, npc.Center - Main.screenPosition, null, drawColor, npc.rotation, t.Size() / 2 + new Vector2(0,14), npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+            Main.EntitySpriteDraw(t.Value, npc.Center - Main.screenPosition, null, drawColor, npc.rotation, t.Size() / 2 + new Vector2(0, 14), npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
             return false;
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
@@ -240,12 +239,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             {
                 return true;
             }
-            
-            
+
+
             int dist = npc.whoAmI - head.whoAmI - 6; //whoami distance from the head (which number segment this is) starting from the 6th segment
             if (!head.TryGetGlobalNPC(out Wyvern wead) || wead.Attack != Wyvern.AttackState.TailSwipe || dist < 0 || !head.HasValidTarget)
                 return true;
-            
+
             if (wead.AttackTimer < Wyvern.telegraphTime)
             {
                 startRotation = npc.AngleTo(prev.Center);
@@ -255,7 +254,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                 float x = (wead.AttackTimer - Wyvern.telegraphTime) / (float)Wyvern.swingTime;
                 float disttosegments = head.Distance(Main.npc[head.whoAmI + 1].Center);
                 float lerp = x < 0.5 ? 16 * x * x * x * x * x : 1 - MathF.Pow(-2 * x + 2, 5) / 2; //in out quint
-                float angle = Utils.AngleLerp(startRotation, prev.rotation + MathHelper.ToRadians(10* wead.ai) - MathHelper.PiOver2, lerp);
+                float angle = Utils.AngleLerp(startRotation, prev.rotation + MathHelper.ToRadians(10 * wead.ai) - MathHelper.PiOver2, lerp);
                 angle = Utils.AngleLerp(angle, prev.rotation - MathHelper.PiOver2, 0.03f);
                 //Main.NewText(MathHelper.ToDegrees(startRotation) + ", " + MathHelper.ToDegrees(prev.rotation -MathHelper.PiOver2) + ", ");
                 Vector2 pos = prev.Center + new Vector2(-disttosegments, 0).RotatedBy(angle);
@@ -274,7 +273,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
                     }
                 }
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, (npc.rotation + MathHelper.PiOver2).ToRotationVector2(), ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, Main.myPlayer, ai2:1);
+                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, (npc.rotation + MathHelper.PiOver2).ToRotationVector2(), ModContent.ProjectileType<BaronShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, Main.myPlayer, ai2: 1);
             }
 
             return true;

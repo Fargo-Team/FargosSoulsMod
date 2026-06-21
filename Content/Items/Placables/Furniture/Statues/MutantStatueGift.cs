@@ -1,6 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;

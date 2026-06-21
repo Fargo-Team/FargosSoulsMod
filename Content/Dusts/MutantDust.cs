@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Dusts
             }
         }
 
-        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with {A = 25};
+        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.Lerp(lightColor, Color.White, 0.6f) with { A = 25 };
 
         public override bool PreDraw(Dust dust)
         {

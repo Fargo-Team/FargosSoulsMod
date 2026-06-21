@@ -350,7 +350,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
 
-            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -8 : 12, player.gravDir == -1 ? 16 : 8) 
+            Vector2 shoulderPosition = new Vector2(player.direction == 1 ? -8 : 12, player.gravDir == -1 ? 16 : 8)
                 + Main.OffsetsPlayerHeadgear[drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height];
             Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiTail").Value;
             Rectangle rect = new((texture.Width / 4) * fargoplayer.ArmorTailFrame, (texture.Height / 2) * (player.velocity.X != 0 ? 0 : 1), texture.Width / 4, texture.Height / 2);

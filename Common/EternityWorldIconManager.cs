@@ -1,7 +1,42 @@
-﻿namespace FargowiltasSouls.Common
+﻿using Daybreak.Common.Features.InfoIcons;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core.Systems;
+using Terraria.IO;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+
+namespace FargowiltasSouls.Common
 {
-    /*
-    public class EternityWorldIconManager : ModSystem
+    public class EternityWorldIcon : WorldIcon
+    {
+        public override string Texture => FargoAssets.GetAssetString("UI", "EternityModeIcon");
+        public override LocalizedText Description => Language.GetText("Mods.FargowiltasSouls.UI.EternityEnabled");
+        public override bool IsVisible(WorldFileData worldFile)
+        {
+            if (worldFile.TryGetHeaderData<WorldIconManager>(out TagCompound tags))
+            {
+                if (!tags.TryGet("MasochistWorld", out bool masochist) || !masochist)
+                    return tags.TryGet("EternityWorld", out bool eternity) && eternity;
+            }
+            return false;
+        }
+    }
+    public class MasochistWorldIcon : WorldIcon
+    {
+        public override string Texture => FargoAssets.GetAssetString("UI", "MasochistModeIcon");
+        public override LocalizedText Description => Language.GetText("Mods.FargowiltasSouls.UI.MasochistEnabled");
+        public override bool IsVisible(WorldFileData worldFile)
+        {
+            if (worldFile.TryGetHeaderData<WorldIconManager>(out TagCompound tags))
+            {
+                return tags.TryGet("MasochistWorld", out bool masochist) && masochist;
+            }
+            return false;
+        }
+    }
+
+    public class WorldIconManager : ModSystem
     {
         public override void SaveWorldHeader(TagCompound tag)
         {
@@ -9,39 +44,4 @@
             tag["MasochistWorld"] = WorldSavingSystem.MasochistModeReal;
         }
     }
-    public class ÉternityInfoUIManager : InfoUIManager
-    {
-        public static bool EternityWorld(TagCompound tag) => tag.ContainsKey("EternityWorld") && tag.GetBool("EternityWorld");
-        public static bool MasoWorld(TagCompound tag) => tag.ContainsKey("MasochistWorld") && tag.GetBool("MasochistWorld");
-        public override IEnumerable<WorldInfoIcon> GetWorldInfoIcons()
-        {
-            yield return new WorldInfoIcon(
-                EternityIconPath, 
-                "Mods.FargowiltasSouls.UI.EternityEnabled", 
-                worldFileData =>
-                {
-                    if (worldFileData.TryGetHeaderData<EternityWorldIconManager>(out TagCompound tag))
-                        if (EternityWorld(tag) && !MasoWorld(tag))
-                            return true;
-                    return false;
-                },
-                byte.MinValue);
-            yield return new WorldInfoIcon(
-                MasochistIconPath,
-                "Mods.FargowiltasSouls.UI.MasochistEnabled",
-                worldFileData =>
-                {
-                    if (worldFileData.TryGetHeaderData<EternityWorldIconManager>(out TagCompound tag))
-                        if (MasoWorld(tag))
-                            return true;
-                    return false;
-                },
-                byte.MinValue);
-        }
-
-        internal static string EternityIconPath => FargoAssets.GetAssetString("UI", "EternityModeIcon");
-        internal static string MasochistIconPath => FargoAssets.GetAssetString("UI", "MasochistModeIcon");
-        
-    }
-    */
 }

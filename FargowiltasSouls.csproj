@@ -6,20 +6,24 @@
 	  <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <AdditionalFiles Remove="compile_temp\**" />
     <AdditionalFiles Remove="Content\Items\Items\**" />
     <AdditionalFiles Remove="Content\Projectiles\Eternity\Accessories\**" />
     <AdditionalFiles Remove="Content\Projectiles\Masomode\**" />
     <AdditionalFiles Remove="Content\WorldGen\**" />
+    <Compile Remove="compile_temp\**" />
     <Compile Remove="Content\Items\Items\**" />
     <Compile Remove="Content\Projectiles\Eternity\Accessories\**" />
     <Compile Remove="Content\Projectiles\Masomode\**" />
     <Compile Remove="Content\WorldGen\**" />
     <Compile Remove="Folders to Port\**" />
+    <EmbeddedResource Remove="compile_temp\**" />
     <EmbeddedResource Remove="Content\Items\Items\**" />
     <EmbeddedResource Remove="Content\Projectiles\Eternity\Accessories\**" />
     <EmbeddedResource Remove="Content\Projectiles\Masomode\**" />
     <EmbeddedResource Remove="Content\WorldGen\**" />
     <EmbeddedResource Remove="Folders to Port\**" />
+    <None Remove="compile_temp\**" />
     <None Remove="Content\Items\Items\**" />
     <None Remove="Content\Projectiles\Eternity\Accessories\**" />
     <None Remove="Content\Projectiles\Masomode\**" />

@@ -1,8 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
+using System;
+using System.Collections.Generic;
 using Terraria.ID;
 using static FargowiltasSouls.Content.Quests.DeviQuestFactory;
 using static Terraria.ModLoader.ModContent;

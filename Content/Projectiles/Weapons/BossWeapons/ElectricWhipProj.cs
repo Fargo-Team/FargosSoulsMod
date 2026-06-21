@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 //use Item193 (electric eel) sound here in 1.4.5
                 SoundEngine.PlaySound(SoundID.Item153, vector);
-                SoundEngine.PlaySound(SoundID.Item94 with { Pitch = 0.5f}, vector);
+                SoundEngine.PlaySound(SoundID.Item94 with { Pitch = 0.5f }, vector);
             }
         }
 

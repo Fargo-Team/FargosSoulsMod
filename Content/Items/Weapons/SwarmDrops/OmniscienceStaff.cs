@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return false;
         }
 
-        
+
         public override void AddRecipes()
         {
             CreateRecipe()
@@ -67,6 +67,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
-        
+
     }
 }

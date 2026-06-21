@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             TileObjectData.newTile.CoordinateWidth = 16;
             TileObjectData.newTile.CoordinatePadding = 2;
             TileObjectData.newTile.UsesCustomCanPlace = true;
-            TileObjectData.newTile.Origin = new(0, 3); 
+            TileObjectData.newTile.Origin = new(0, 3);
             TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.SolidWithTop, TileObjectData.newTile.Width, 0);
             TileObjectData.addTile(Type);
 
@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
             for (int x = topX; x < topX + 2; x++)
             {
                 for (int y = topY; y < topY + 4; y++)
-                {                   
+                {
                     Main.tile[x, y].TileFrameY += frameAdjustment;
                 }
             }
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
                 frameCounter = 0;
                 if (++frame >= 4)
                     frame = 1;
-            }    
+            }
         }
         public override void HitWire(int i, int j)
         {

@@ -251,7 +251,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
 
-            bool drainLifeInP3 = true;
+            //bool drainLifeInP3 = true;
 
             if (TelegraphSound != null)
             {
@@ -356,7 +356,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                 #region phase 3
 
-                case -1: drainLifeInP3 = Phase3Transition(); break;
+                case -1: Phase3Transition(); break;
 
                 case -2: VoidRaysP3(); break;
 
@@ -399,11 +399,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Main.bloodMoon = false; //disable blood moon
             }
 
-            if (AttackChoice < 0 && NPC.life > 1 && drainLifeInP3) //in desperation
+            if (AttackChoice < -1 && NPC.life > 1) //in desperation
             {
-                int time = 480 + 240 + 420 + 480 + 1020 - 60;
+                int time = /*480 +*/ 240 + 420 + 480 + 1020 - 60;
                 if (WorldSavingSystem.MasochistModeReal)
-                    time = Main.getGoodWorld ? 5000 : 4350;
+                    time = Main.getGoodWorld ? 4520 : 3870;
                 int drain = NPC.lifeMax / time;
                 NPC.life -= drain;
                 if (NPC.life < 1)
@@ -3675,9 +3675,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         #region p3
 
-        bool Phase3Transition()
+        void Phase3Transition()
         {
-            bool retval = true;
+            //bool retval = true;
 
             PhaseState = 3;
 
@@ -3706,10 +3706,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (++NPC.ai[1] > 480)
             {
-                retval = false; //dont drain life during this time, ensure it stays synced
+                //retval = false; //dont drain life during this time, ensure it stays synced
 
                 if (!AliveCheck(player))
-                    return retval;
+                    return; //retval;
                 Vector2 targetPos = player.Center;
                 targetPos.Y -= 300;
                 Movement(targetPos, 1f, true, false);
@@ -3752,7 +3752,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 }
             }
 
-            return retval;
+            //return retval;
         }
 
         void VoidRaysP3()

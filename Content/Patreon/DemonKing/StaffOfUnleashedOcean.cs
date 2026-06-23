@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -7,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.DemonKing
 {
-    public class StaffOfUnleashedOcean : PatreonModItem
+    public class StaffOfUnleashedOcean : PatreonModItem, IFloatingLootItem
     {
         public override void SetStaticDefaults()
         {

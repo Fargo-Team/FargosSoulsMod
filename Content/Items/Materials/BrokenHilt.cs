@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -6,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
-    public class BrokenHilt : SoulsItem
+    public class BrokenHilt : SoulsItem, IFloatingLootItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
 

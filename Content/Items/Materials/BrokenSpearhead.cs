@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Materials
 {
     [LegacyName("PhantasmalEnergy")]
-    public class BrokenSpearhead : SoulsItem
+    public class BrokenSpearhead : SoulsItem, IFloatingLootItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Materials", Name);
 

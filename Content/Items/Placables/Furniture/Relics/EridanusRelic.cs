@@ -2,7 +2,7 @@
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 {
-    public class EridanusRelic : BaseRelic
+    public class EridanusRelic : BaseRelic, IFloatingLootItem
     {
         protected override int TileType => ModContent.TileType<EridanusRelicTile>();
     }

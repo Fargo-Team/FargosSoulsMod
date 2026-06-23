@@ -7,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.BossBags
 {
-    public class CosmosBag : BossBag
+    public class CosmosBag : BossBag, IFloatingLootItem
     {
         protected override bool IsPreHMBag => false;
 

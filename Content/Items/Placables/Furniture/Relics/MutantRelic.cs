@@ -2,7 +2,7 @@
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
 {
-    public class MutantRelic : BaseRelic
+    public class MutantRelic : BaseRelic, IFloatingLootItem
     {
         protected override int TileType => ModContent.TileType<MutantRelicTile>();
     }

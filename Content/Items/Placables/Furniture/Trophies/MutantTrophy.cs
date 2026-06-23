@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
 {
-    public class MutantTrophy : BaseTrophy
+    public class MutantTrophy : BaseTrophy, IFloatingLootItem
     {
         protected override int TileType => ModContent.TileType<MutantTrophyTile>();
     }

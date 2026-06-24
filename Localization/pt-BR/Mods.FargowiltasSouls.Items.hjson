@@ -28,13 +28,12 @@ AncientHallowEnchant: {
 	// DisplayName: Ancient Hallowed Enchantment
 	/* Tooltip:
 		'''
-		Summons a magical sword that follows the direction of your mouse
-		Press <right> to slash with the sword
-		Slashing enemy projectiles reflects them back at the enemy
-		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
+		Summons a magical sword to fight for you
+		Occasionally stops attacking to deflect enemy projectiles that get close to you
+		Deflects have a 15 second cooldown
 		'Have you power enough to wield me?'
 		''' */
-	// WizardEffect: Sword damage increased, projectile damage cap increased to 200
+	// WizardEffect: Sword damage increased, deflects grant you brief invincibility
 }
 
 AncientShadowEnchant: {

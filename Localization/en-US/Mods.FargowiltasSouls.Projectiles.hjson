@@ -386,7 +386,7 @@ EridanusMinion.DisplayName: Eridanus
 EridanusRitual.DisplayName: Lunar Ritual
 FlameburstMinion.DisplayName: Flameburst Minion
 FriendRay.DisplayName: Love Ray
-HallowSword.DisplayName: HallowSword
+HallowSword.DisplayName: Hallow Sword
 LunarCultist.DisplayName: Lunar Cultist
 LunarCultistFireball.DisplayName: Fireball
 LunarCultistIceMist.DisplayName: Ice Mist
@@ -998,3 +998,4 @@ DestroyerWhipLaser.DisplayName: Death Laser
 SandWave.DisplayName: Sand Wave
 BoneRain.DisplayName: Bone Rain
 GoblinFlagAura.DisplayName: Goblin Flag Aura
+HallowReflectStar.DisplayName: Hallowed Missile

@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             {
                 Asset<Texture2D> glow = TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask];
                 Color c = new(250, 250, 250, drawInfo.drawPlayer.HeldItem.alpha);
-                drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, c, rot, origin, scale, effects, 0));
+                drawInfo.DrawDataCache.Add(new DrawData(glow.Value, position, null, c, rot, origin, scale, effects, 0));
             }
         }
     }

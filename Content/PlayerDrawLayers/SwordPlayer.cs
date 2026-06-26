@@ -29,28 +29,27 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             SpriteEffects effects = SpriteEffects.None;
             float rotationAdd = 0;
-            Vector2 origin = new Vector2(2, t.Height() - 2);
+            Vector2 origin = new(2, t.Height() - 2);
             if (dir == -1 && swingDir == 1 || swingDir == -1 && dir == 1)
             {
-
                 effects = SpriteEffects.FlipHorizontally;
                 origin = new Vector2(t.Width() - 2, t.Height() - 2);
             }
             if (swingDir == -1)
             {
                 rotationAdd += MathHelper.ToRadians(90 * dir);
-
             }
 
             float rot = drawInfo.drawPlayer.itemRotation + rotationAdd;
             float scale = drawInfo.drawPlayer.GetAdjustedItemScale(drawInfo.heldItem);
-            drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()), rot, origin, scale, effects, 0));
+            Color color = drawInfo.heldItem.GetAlpha(Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()));
+            drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, color, rot, origin, scale, effects, 0));
 
             if (drawInfo.drawPlayer.HeldItem.glowMask >= 0)
             {
-                Asset<Texture2D> glow = TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask];
-                Color c = new(250, 250, 250, drawInfo.drawPlayer.HeldItem.alpha);
-                drawInfo.DrawDataCache.Add(new DrawData(glow.Value, position, null, c, rot, origin, scale, effects, 0));
+                Asset<Texture2D> g = TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask];
+                color = new(250, 250, 250, drawInfo.drawPlayer.HeldItem.alpha);
+                drawInfo.DrawDataCache.Add(new DrawData(g.Value, position, null, color, rot, origin, scale, effects, 0));
             }
         }
     }

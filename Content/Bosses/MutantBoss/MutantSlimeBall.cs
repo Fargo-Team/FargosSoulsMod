@@ -67,15 +67,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeleft)
         {
-            Color color = Color.Blue;
+            Color color = new(0, 80, 255, 100);
             switch (Projectile.ai[2])
             {
-                case <= 2: color = Color.Blue; break;
-                case <= 5: color = Color.LightGreen; break;
-                case <= 8: color = Color.Magenta; break;
-                case <= 11: color = Color.Pink; break;
-                case <= 14: color = Color.LightGray; break;
-                case <= 17: color = Color.Red; break;
+                case <= 2: color = new(0, 80, 255, 100); break;
+                case <= 5: color = new(0, 220, 40, 100); break;
+                case <= 8: color = new(200, 0, 255, 150); break;
+                case <= 11: color = new(250, 30, 90, 90); break;
+                case <= 14: color = new(0, 0, 0, 50); break;
+                case <= 17: color = new(255, 30, 0, 100); break;
             }
 
             if (!Projectile.hostile)

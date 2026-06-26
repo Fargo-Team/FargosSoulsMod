@@ -16,14 +16,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => "Terraria/Images/NPC_134";
 
         public float modifier;
-        private int syncTimer;
-        private Vector2 mousePos;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Destroyer Head");
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         }
 
         public override void SetDefaults()
@@ -48,9 +45,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             writer.Write(Projectile.localAI[0]);
             writer.Write(Projectile.localAI[1]);
             writer.Write(modifier);
-
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -58,24 +52,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
             modifier = reader.ReadSingle();
-
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-            }
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             behindProjectiles.Add(index);
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return lightColor;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -84,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "DestroyerHead2_Glow").Value;
             int num214 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];
             int y6 = num214 * Projectile.frame;
-            Color color25 = Projectile.GetAlpha(Lighting.GetColor((int)(Projectile.Center.X / 16), (int)(Projectile.Center.Y / 16)));
+            Color color25 = Projectile.GetAlpha(lightColor);
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),
                 color25, Projectile.rotation, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
                 Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
@@ -98,17 +79,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Player player = Main.player[Projectile.owner];
 
-            if (player.whoAmI == Main.myPlayer)
-            {
-                mousePos = Main.MouseWorld;
-
-                if (++syncTimer > 20)
-                {
-                    syncTimer = 0;
-                    Projectile.netUpdate = true;
-                }
-            }
-
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
@@ -120,7 +90,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         minionSlotsUsed += Main.projectile[i].minionSlots;
                 }
 
-                float modifier = Main.player[Projectile.owner].maxMinions - minionSlotsUsed;
+                modifier = Main.player[Projectile.owner].maxMinions - minionSlotsUsed;
                 if (modifier < 0)
                     modifier = 0;
                 if (modifier > 5)
@@ -132,9 +102,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                     int current = Projectile.whoAmI;
                     for (int i = 0; i <= modifier * 3; i++)
-                        current = FargoSoulsUtil.NewSummonProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerBody2>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
+                        current = FargoSoulsUtil.NewSummonProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerBody2>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
                     int previous = current;
-                    current = FargoSoulsUtil.NewSummonProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerTail2>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
+                    current = FargoSoulsUtil.NewSummonProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ModContent.ProjectileType<DestroyerTail2>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity);
                     Main.projectile[previous].localAI[1] = Main.projectile[current].identity;
                     Main.projectile[previous].netUpdate = true;
                 }
@@ -146,17 +116,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             const int aislotHomingCooldown = 0;
             const int homingDelay = 30;
-            float desiredFlySpeedInPixelsPerFrame = 40 + modifier * 4;
-            float amountOfFramesToLerpBy = 30 + 30 - modifier * 6; // minimum of 1, please keep in full numbers even though it's a float!
+            float desiredFlySpeedInPixelsPerFrame = 30 + modifier * 3;
+            float amountOfFramesToLerpBy = 30 + 30 - modifier * 3; // minimum of 1, please keep in full numbers even though it's a float!
 
             Projectile.ai[aislotHomingCooldown]++;
             if (Projectile.ai[aislotHomingCooldown] > homingDelay)
             {
                 Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
 
-                if (Projectile.Distance(mousePos) > 50)
+                if (Projectile.Distance(player.FargoSouls().GetLocalMousePosition()) > 50)
                 {
-                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(mousePos) * desiredFlySpeedInPixelsPerFrame;
+                    Vector2 desiredVelocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition()) * desiredFlySpeedInPixelsPerFrame;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
                 }
             }
@@ -164,22 +134,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            //target.immune[Projectile.owner] = 6;
-            target.AddBuff(ModContent.BuffType<LightningRodBuff>(), Main.rand.Next(300, 1200));
+            //target.AddBuff(ModContent.BuffType<LightningRodBuff>(), Main.rand.Next(300, 1200));
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 4; i++)
             {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 2f;
-                dust = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[dust].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.TheDestroyer, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 100);
+                if (Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else
+                {
+                    d.velocity *= 0.6f;
+                    d.scale *= 0.6f;
+                }
             }
+
             SoundEngine.PlaySound(SoundID.NPCDeath14, Projectile.Center);
         }
     }

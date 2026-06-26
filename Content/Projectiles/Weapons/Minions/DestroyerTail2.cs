@@ -1,9 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System.Collections.Generic;
+using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,6 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
 
         public override void SetDefaults()
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.alpha = 0;
+            Projectile.alpha = 255;
             Projectile.netImportant = true;
             Projectile.hide = true;
             Projectile.usesIDStaticNPCImmunity = true;
@@ -49,11 +49,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.localAI[1] = reader.ReadSingle();
         }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return lightColor;
-        }
-
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             behindProjectiles.Add(index);
@@ -65,7 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "DestroyerTail2_Glow").Value;
             int num214 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];
             int y6 = num214 * Projectile.frame;
-            Color color25 = Projectile.GetAlpha(Lighting.GetColor((int)(Projectile.Center.X / 16), (int)(Projectile.Center.Y / 16)));
+            Color color25 = Projectile.GetAlpha(lightColor);
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),
                 color25, Projectile.rotation, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
                 Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
@@ -77,9 +72,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void AI()
         {
-            Player player = Main.player[Projectile.owner];
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
             if ((int)Main.time % 120 == 0) Projectile.netUpdate = true;
 
             int num1038 = 30;
@@ -134,21 +126,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            //target.immune[Projectile.owner] = 6;
-            target.AddBuff(ModContent.BuffType<LightningRodBuff>(), Main.rand.Next(300, 1200));
+            //target.AddBuff(ModContent.BuffType<LightningRodBuff>(), Main.rand.Next(300, 1200));
         }
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 4; i++)
             {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 2f;
-                dust = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[dust].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.TheDestroyer, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 100);
+                if (Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else
+                {
+                    d.velocity *= 0.6f;
+                    d.scale *= 0.6f;
+                }
             }
         }
     }

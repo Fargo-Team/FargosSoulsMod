@@ -15,8 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public float modifier;
-        private int syncTimer;
-        private Vector2 mousePos;
 
         public override void SetStaticDefaults()
         {
@@ -34,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.friendly = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.alpha = 255;
+            Projectile.alpha = 0;
             Projectile.netImportant = true;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 30;
@@ -53,11 +51,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.localAI[0] = reader.ReadSingle();
             Projectile.localAI[1] = reader.ReadSingle();
             modifier = reader.ReadSingle();
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return lightColor;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -104,9 +97,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                     int current = Projectile.whoAmI;
                     for (int i = 0; i <= (modifier * 3) + 2; i++)
-                        current = FargoSoulsUtil.NewSummonProjectile(Projectile.InheritSource(Projectile)!, Projectile.Center, Projectile.velocity, body, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
+                        current = FargoSoulsUtil.NewSummonProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, body, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
                     int previous = current;
-                    current = FargoSoulsUtil.NewSummonProjectile(Projectile.InheritSource(Projectile)!, Projectile.Center, Projectile.velocity, tail, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
+                    current = FargoSoulsUtil.NewSummonProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, tail, Projectile.originalDamage, Projectile.knockBack, Projectile.owner, Main.projectile[current].identity, ai2: Projectile.identity);
                     if (previous.IsWithinBounds(Main.maxProjectiles) && current.IsWithinBounds(Main.maxProjectiles))
                     {
                         Main.projectile[previous].localAI[1] = Main.projectile[current].identity;

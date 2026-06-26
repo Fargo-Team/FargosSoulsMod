@@ -6,12 +6,12 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -231,6 +231,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 d.alpha = 100;
                 d.velocity += Vector2.UnitX.RotatedBy(Projectile.rotation - MathHelper.PiOver2) * 5;
             }
+
+            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.Excalibur, new ParticleOrchestraSettings
+            {
+                PositionInWorld = target.Center
+            });
         }
 
         public override bool PreDraw(ref Color lightColor)

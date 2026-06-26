@@ -42,22 +42,16 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             }
 
+            float rot = drawInfo.drawPlayer.itemRotation + rotationAdd;
+            float scale = drawInfo.drawPlayer.GetAdjustedItemScale(drawInfo.heldItem);
+            drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()), rot, origin, scale, effects, 0));
 
-            drawInfo.DrawDataCache.Add(new DrawData(
-                t.Value,
-                position,
-                null,
-                Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()),
-                drawInfo.drawPlayer.itemRotation + rotationAdd,
-                origin,
-                drawInfo.drawPlayer.GetAdjustedItemScale(drawInfo.heldItem),
-                effects,
-                0
-
-
-                )
-            );
-
+            if (drawInfo.drawPlayer.HeldItem.glowMask >= 0)
+            {
+                Asset<Texture2D> glow = TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask];
+                Color c = new(250, 250, 250, drawInfo.drawPlayer.HeldItem.alpha);
+                drawInfo.DrawDataCache.Add(new DrawData(glow.Value, position, null, c, rot, origin, scale, effects, 0));
+            }
         }
     }
 }

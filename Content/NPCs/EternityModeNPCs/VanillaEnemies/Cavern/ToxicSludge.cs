@@ -1,12 +1,13 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using System.Linq;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
@@ -71,7 +72,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 c.noGravity = true;
                 c.fadeIn = -0.5f;
             }
-
+            
             for (int i = 0; i < 30; i++)
             {
                 Dust g = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.TintableDust, DustID.ToxicBubble), Alpha: 100);
@@ -88,7 +89,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 if (g.type == 4)
                     g.color = new Color(80, 170, 40, 120);
             }
+
+            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.GasTrap, new ParticleOrchestraSettings
+            {
+                PositionInWorld = npc.Center
+            });
         }
+
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (Exploding)

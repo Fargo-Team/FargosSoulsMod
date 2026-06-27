@@ -53,11 +53,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SendExtraAI(BinaryWriter writer)
         {
+            writer.Write(Projectile.localAI[0]);
             writer.Write(SlashPosRot);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
+            Projectile.localAI[0] = reader.ReadSingle();
             SlashPosRot = reader.Read();
         }
 
@@ -76,6 +78,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.originalDamage = AncientHallowEnchant.BaseDamage(player);
             if (Projectile.Distance(player.Center) > 2000)
                 Projectile.Center = player.Center;
+
+            // for the wizard exclusive sprite
+            if (player.ForceEffect<AncientHallowMinion>())
+                Projectile.localAI[0] = 1;
+            else
+                Projectile.localAI[0] = 0;
 
             Vector2 visualOffset = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * TextureAssets.Projectile[Type].Value.Width * Projectile.scale / 2;
             Vector2 visualCenter = Projectile.Center + visualOffset;
@@ -240,9 +248,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override bool PreDraw(ref Color lightColor)
         {
+            bool force = Projectile.localAI[0] == 1;
             Vector2 pos = Projectile.Center - Main.screenPosition;
-            Texture2D value = TextureAssets.Projectile[Type].Value;
-            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSword" + "_glow").Value;
+            Texture2D value = force ? FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSwordWizard").Value : TextureAssets.Projectile[Type].Value;
+            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSword" + (force ? "Wizard" : "") + "_glow").Value;
             Vector2 offset = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
             pos += offset;
             Vector2 origin = value.Size() / 2f;

@@ -4356,3 +4356,8 @@ Tent: {
 	DisplayName: Навес
 	// Tooltip: ""
 }
+
+SquirrelSkinCap: {
+	// DisplayName: Squirrel Skin Cap
+	// Tooltip: ""
+}

@@ -4329,3 +4329,8 @@ Tent: {
 	DisplayName: Tent
 	Tooltip: ""
 }
+
+SquirrelSkinCap: {
+	DisplayName: Squirrel Skin Cap
+	Tooltip: "Increases whip speed by 10%"
+}

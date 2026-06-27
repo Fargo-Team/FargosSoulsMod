@@ -603,7 +603,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (npc.IsABestiaryIconDummy)
             {
-                if (npc.frameCounter > 5.0)
+                if (npc.frameCounter >= 12.0)
                 {
                     npc.frameCounter = 0.0;
                     npc.frame.Y += frameHeight;
@@ -615,41 +615,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
+                if (npc.frameCounter >= 12.0)
+                {
+                    npc.frameCounter = 0.0;
+                }
                 switch ((Animation)AnimationState)
                 {
                     case Animation.Float:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 4) * frameHeight;
                         break;
 
                     case Animation.HoldUp:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 7) * frameHeight;
                         break;
                     case Animation.HoldForward:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 10) * frameHeight;
                         break;
 
                     case Animation.Laugh:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 13) * frameHeight;
                         break;
                 }
             }
-            npc.frameCounter += 1.0;
+            //npc.frameCounter += 1.0;
         }
         public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
         {

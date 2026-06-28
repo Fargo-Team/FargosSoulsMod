@@ -2675,7 +2675,7 @@ FleshHand: {
 	Tooltip:
 		'''
 		Fires lasers and slowly generates rabid Hungries while in use
-		'The enslaved minions of a defeated foe...'
+		'Need a hand!?'
 		'''
 }
 

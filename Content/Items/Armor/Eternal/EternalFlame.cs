@@ -77,7 +77,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         {
             player.AddEffect<MasoAbom>(item);
             player.AddEffect<MasoRing>(item);
-            player.AddBuff(ModContent.BuffType<MutantPowerBuff>(), 2);
 
             player.FargoSouls().MutantSetBonusItem = item;
             player.FargoSouls().GodEaterImbue = true;

@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<BombKeyEffect>()];
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 18));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 26));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 

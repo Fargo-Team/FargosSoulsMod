@@ -3350,7 +3350,7 @@ Lightslinger: {
 	/* Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press <right> to fire a lightbomb
+		After hitting 40 shots, <right> to fire a lightbomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3536,7 +3536,7 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
@@ -3654,7 +3654,7 @@ UmbraRegalia: {
 	// DisplayName: Umbra Regalia
 	/* Tooltip:
 		'''
-		Hold <left> to charge a spear toss
+		Hold to charge a spear toss
 		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
@@ -4070,7 +4070,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4082,7 +4082,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4127,7 +4127,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Bullets deal extra damage when hitting the center of foes
+		Deals more damage when hitting the dead center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */

@@ -53,12 +53,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            type = Item.shoot;
+            int held = ModContent.ProjectileType<DesertEagleHoldout>();
             velocity = Vector2.Zero;
 
             if (player.altFunctionUse == 2)
-                Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ai2: 1);
-            else Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: -1);
+            else Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: type);
 
             return false;
         }
@@ -143,7 +143,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             }
 
             //goto reload
-            if ((mp.shotsFired >= mp.MaxShots && Projectile.frame == 3) || Projectile.ai[2] == 1 && Projectile.ai[0] != 1)
+            if ((mp.shotsFired >= mp.MaxShots && Projectile.frame == 3) || Projectile.ai[2] == -1 && Projectile.ai[0] != 1)
             {
                 SoundEngine.PlaySound(SoundID.Item149, Projectile.Center);
                 Projectile.ai[0] = 1;
@@ -180,7 +180,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                             recoilTime = 4;
 
                             SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
-                            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition()) * player.HeldItem.shootSpeed, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI);
+                            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * player.HeldItem.shootSpeed, (int)Projectile.ai[2], Projectile.damage, 10, player.whoAmI);
                             p?.GetGlobalProjectile<DesertEagleGlobalProjectile>().EagleShot = true;
 
                             int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
@@ -204,7 +204,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                             if (Projectile.frame++ >= Main.projFrames[Type] - 1)
                             {
                                 mp.shotsFired = 0;
-                                if (Projectile.ai[2] == 1)
+                                if (Projectile.ai[2] == -1)
                                 {
                                     Projectile.Kill();
                                     return false;
@@ -227,19 +227,18 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Texture2D glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", Name + "_glow").Value;
             Rectangle rect = new(Projectile.width * frameX, Projectile.height * Projectile.frame, Projectile.width, Projectile.height);
 
-
             Player player = Main.player[Projectile.owner];
             SpriteEffects effect = player.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
-            Main.EntitySpriteDraw(glowMask, Projectile.Center - Main.screenPosition, rect, Color.White, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
+            Main.EntitySpriteDraw(texture, Projectile.GetDrawPosition().Floor(), rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
+            Main.EntitySpriteDraw(glowMask, Projectile.GetDrawPosition().Floor(), rect, Color.White, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
 
             Texture2D muzzleFlash = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", "DesertEagleMuzzleFlash").Value;
-            if (Projectile.frame == 0 && Projectile.ai[2] != 1)
+            if (Projectile.frame == 0 && Projectile.ai[2] != -1)
             {
                 Rectangle muzzleRect = new(0, 26 * Main.rand.Next(0, 3), 24, 26);
                 Vector2 flashPos = Projectile.Center + new Vector2(36 * player.direction, -6).RotatedBy(Projectile.rotation) - Main.screenPosition;
-                Main.EntitySpriteDraw(muzzleFlash, flashPos, muzzleRect, Color.White, Projectile.rotation, muzzleRect.Size() / 2f, Projectile.scale, effect);
+                Main.EntitySpriteDraw(muzzleFlash, flashPos.Floor(), muzzleRect, Color.White, Projectile.rotation, muzzleRect.Size() / 2f, Projectile.scale, effect);
             }
             return false;
         }

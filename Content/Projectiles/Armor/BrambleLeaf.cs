@@ -62,7 +62,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void OnKill(int timeLeft)
         {
-            Collision.HitTiles(Projectile.position + Projectile.velocity, Projectile.velocity, Projectile.width, Projectile.height);
             //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
             for (int d = 0; d < 7; d++)
             {

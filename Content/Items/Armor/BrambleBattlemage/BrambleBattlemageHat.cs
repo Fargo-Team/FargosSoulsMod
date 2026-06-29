@@ -1,14 +1,17 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Weapons;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Squirrel
+namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
 {
     [AutoloadEquip(EquipType.Head)]
     public class BrambleBattlemageHat : SoulsItem
@@ -97,18 +100,16 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 float mult = 1f;
                 CombinedHooks.ModifyManaCost(player, item, ref reduce, ref mult);
                 manaCost = (int)(manaCost * reduce * mult);
-
                 if (player.CheckMana(item, manaCost, true, false))
                 {
                     if (player.whoAmI == Main.myPlayer)
                     {
                         for (int i = 0; i < 3; i++)
                         {
-                            Vector2 dir = Vector2.Normalize(Main.MouseWorld - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
+                            Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
                             float damage = item.damage * 2f / 3f;
                             damage *= player.ActualClassDamage(DamageClass.Magic) / player.ActualClassDamage(DamageClass.Melee);
-                            int p = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
-
+                            Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
                         }
                     }
                     player.manaRegenDelay = player.maxRegenDelay;
@@ -129,17 +130,16 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             if (!damageClass.CountsAsClass(DamageClass.Melee))
                 return;
 
-            if (projectile != null && player.heldProj != projectile.whoAmI)
+            if (projectile != null && !(player.heldProj == projectile.whoAmI || projectile.aiStyle == ProjAIStyleID.NightsEdge))
                 return;
 
             float useSpeed = 0;
             if (item != null)
             {
-                useSpeed = item.useTime;
                 // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
                 // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
-                if (item.useAnimation < item.useTime)
-                    useSpeed = item.useAnimation;
+                // clockwork assault rifle behavior only affects projectile spawns for broadswords, so useanimation is preferred
+                useSpeed = item.useAnimation;
             }
 
             else if (projectile != null && player.HeldItem != null)
@@ -149,8 +149,29 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                     useSpeed = projectile.idStaticNPCHitCooldown;
                 if (projectile.usesLocalNPCImmunity && projectile.localNPCHitCooldown > 0 && projectile.localNPCHitCooldown < useSpeed)
                     useSpeed = projectile.localNPCHitCooldown;
-            }
 
+                //things that need to be dictated by global iframes instead of anything else to prevent absurd mana gain
+                if (!projectile.usesIDStaticNPCImmunity && !projectile.usesLocalNPCImmunity)
+                {
+                    //default global is 10f but exceptions are hardcoded as shit
+                    switch (projectile.type)
+                    {
+                        case ProjectileID.Arkhalis:
+                        case ProjectileID.Terragrim:
+                            useSpeed = 5; break;
+
+                        case ProjectileID.PiercingStarlight:
+                            useSpeed = 4; break;
+
+                        default: break;
+                    }
+
+                    //non-reworked spears or other melee held styles that need to be dictated by global iframes
+                    if (projectile.aiStyle == ProjAIStyleID.Spear && (!SpearRework.ReworkedSpears.Contains(projectile.type) || !WorldSavingSystem.EternityMode || !SoulConfig.Instance.WeaponReworks)
+                        || projectile.aiStyle == ProjAIStyleID.Drill || projectile.aiStyle == ProjAIStyleID.Yoyo)
+                        useSpeed = Math.Min(10f, useSpeed);
+                }
+            }
 
             float gen = 100f * useSpeed / 60f;
             player.statMana += (int)gen;

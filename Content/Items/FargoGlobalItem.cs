@@ -4,7 +4,7 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Armor.Squirrel;
+using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
@@ -304,11 +304,14 @@ namespace FargowiltasSouls.Content.Items
             }
 
             if (item.IsWeapon() && player.HasAmmo(item) && !(item.mana > 0 && player.statMana < item.mana) //non weapons and weapons with no ammo begone
-                && item.shoot == ProjectileID.None && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
+                 && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
             {
-                int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
-                modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
-                player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                if (item.shoot == ProjectileID.None)
+                {
+                    int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
+                    modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
+                    player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                }
 
                 if (modPlayer.BrambleArmor)
                 {

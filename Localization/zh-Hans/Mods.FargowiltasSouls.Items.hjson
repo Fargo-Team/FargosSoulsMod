@@ -4115,7 +4115,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4127,7 +4127,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */

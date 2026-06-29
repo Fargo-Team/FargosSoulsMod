@@ -2756,7 +2756,7 @@ TwinRangs: {
 	// DisplayName: Twinrangs
 	/* Tooltip:
 		'''
-		<left> to throw a Spazmarang that rapidly tears enemies apart
+		Throws Spazmarangs that rapidly tears enemies apart
 		<right> to throw a Retirang that fires lasers towards the nearest enemy
 		Only 3 Retirangs can exist at any given time
 		'The compressed forms of defeated foes...'
@@ -2952,7 +2952,7 @@ GeminiGlaives: {
 	// DisplayName: Gemini Glaives
 	/* Tooltip:
 		'''
-		<left> to throw 3 Spazmaglaives that rapidly tear enemies apart
+		Throws 3 Spazmaglaives that rapidly tear enemies apart
 		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
 		Alternating clicks will enhance attacks
 		'The compressed forms of defeated foes...'
@@ -4006,7 +4006,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4018,7 +4018,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */

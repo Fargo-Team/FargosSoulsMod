@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 else
                 {
                     color = gray;
-                    text += $" [i:{ModContent.ItemType<OncomingMutantItem>()}]";
+                    text += $" [s:FargowiltasSouls/OncomingMutant]";
                 }
             }
             Utils.DrawBorderString(spriteBatch, text, position, color);

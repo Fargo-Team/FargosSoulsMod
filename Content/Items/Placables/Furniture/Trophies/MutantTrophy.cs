@@ -1,5 +1,3 @@
-using FargowiltasSouls.Content.UI.Elements;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
@@ -16,7 +14,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OncomingMutantItem>();
         }
     }
 }

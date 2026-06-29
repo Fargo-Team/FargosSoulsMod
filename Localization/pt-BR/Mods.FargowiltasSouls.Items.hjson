@@ -2795,7 +2795,7 @@ Eyeleash: {
 	/* Tooltip:
 		'''
 		Servants gather around you whilst spun, flying towards your cursor when released
-		'The mutilated carcass of a defeated foe...'
+		'I can see in the dark, you know!'
 		''' */
 }
 
@@ -3058,7 +3058,7 @@ LeashofCthulhu: {
 		Spawns homing servants whilst spun
 		Every 3rd direct hit with the leash causes the eye to break free and dash at enemies
 		Only one eye can be loose at a time
-		'The reward for a mighty rematch...'
+		'The question is... can you?'
 		''' */
 }
 

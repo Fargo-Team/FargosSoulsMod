@@ -2980,7 +2980,7 @@ HellZone: {
 		'''
 		Uses bones for ammo
 		80% chance to not consume ammo
-		<left> attack inflicts Soul Burn
+		Inflicts Soul Burn
 		<right> to fire a skull that marks enemies
 		Marked enemies take 5x damage over time from Soul Burn
 		'The reward for a mighty rematch...'
@@ -3207,7 +3207,7 @@ NanoCore: {
 	/* Tooltip:
 		'''
 		When holding this, 7 nano units will appear and construct weapons
-		<left> to attack and <right> to switch weapons
+		<right> to switch weapons
 		'The science sits in our side'
 		''' */
 }
@@ -3286,7 +3286,7 @@ Lightslinger: {
 	/* Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press <right> to fire a lightbomb
+		After hitting 40 shots, <right> to fire a lightbomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3472,7 +3472,7 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
@@ -3590,7 +3590,7 @@ UmbraRegalia: {
 	// DisplayName: Umbra Regalia
 	/* Tooltip:
 		'''
-		Hold <left> to charge a spear toss
+		Hold to charge a spear toss
 		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
@@ -4063,7 +4063,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Bullets deal extra damage when hitting the center of foes
+		Deals more damage when hitting the dead center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */

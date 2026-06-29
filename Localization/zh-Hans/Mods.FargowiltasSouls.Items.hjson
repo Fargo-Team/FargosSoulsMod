@@ -3585,7 +3585,7 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
@@ -4172,7 +4172,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Bullets deal extra damage when hitting the center of foes
+		Deals more damage when hitting the dead center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */

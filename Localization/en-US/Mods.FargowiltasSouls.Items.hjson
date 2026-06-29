@@ -2734,7 +2734,7 @@ TwinRangs: {
 	DisplayName: Twinrangs
 	Tooltip:
 		'''
-		<left> to throw a Spazmarang that rapidly tears enemies apart
+		Throws Spazmarangs that rapidly tears enemies apart
 		<right> to throw a Retirang that fires lasers towards the nearest enemy
 		Only 3 Retirangs can exist at any given time
 		'The compressed forms of defeated foes...'
@@ -2930,7 +2930,7 @@ GeminiGlaives: {
 	DisplayName: Gemini Glaives
 	Tooltip:
 		'''
-		<left> to throw 3 Spazmaglaives that rapidly tear enemies apart
+		Throws 3 Spazmaglaives that rapidly tear enemies apart
 		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
 		Alternating clicks will enhance attacks
 		'The compressed forms of defeated foes...'
@@ -2958,7 +2958,7 @@ HellZone: {
 		'''
 		Uses bones for ammo
 		80% chance to not consume ammo
-		<left> attack inflicts Soul Burn
+		Inflicts Soul Burn
 		<right> to fire a skull that marks enemies
 		Marked enemies take 5x damage over time from Soul Burn
 		'The reward for a mighty rematch...'
@@ -3185,7 +3185,7 @@ NanoCore: {
 	Tooltip:
 		'''
 		When holding this, 7 nano units will appear and construct weapons
-		<left> to attack and <right> to switch weapons
+		<right> to switch weapons
 		'The science sits in our side'
 		'''
 }
@@ -3264,7 +3264,7 @@ Lightslinger: {
 	Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press <right> to fire a lightbomb
+		After hitting 40 shots, <right> to fire a lightbomb
 		25% chance to not consume ammo
 		'''
 }
@@ -3450,7 +3450,7 @@ CursedArtifact: {
 	DisplayName: Cursed Artifact
 	Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		'''
 }
@@ -3568,7 +3568,7 @@ UmbraRegalia: {
 	DisplayName: Umbra Regalia
 	Tooltip:
 		'''
-		Hold <left> to charge a spear toss
+		Hold to charge a spear toss
 		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
@@ -3984,7 +3984,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		'''
@@ -3996,7 +3996,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		'''

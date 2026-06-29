@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -21,33 +22,45 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         }
         public override void SetDefaults()
         {
-            Item.damage = 24;
+            Item.damage = 25;
+            Item.width = 48;
+            Item.height = 34;
+            Item.useTime = Item.useAnimation = 45;
+            Item.shootSpeed = 15;
+            Item.knockBack = 4;
             Item.value = Item.sellPrice(0, 0, 50);
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
-            Item.shoot = ModContent.ProjectileType<DesertEagleHoldout>();
             Item.channel = true;
+            Item.noMelee = true;
             Item.noUseGraphic = true;
+            Item.useAmmo = AmmoID.Bullet;
+            Item.shoot = ModContent.ProjectileType<DesertEagleHoldout>();
             Item.rare = ItemRarityID.Blue;
             Item.autoReuse = true;
         }
+
         public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != 2 && base.CanConsumeAmmo(ammo, player); 
 
         public override bool CanUseItem(Player player)
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<DesertEagleHoldout>()] >= 1)
                 return false;
-            return true;
+            return base.CanUseItem(player);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
+            type = Item.shoot;
+            velocity = Vector2.Zero;
+
             if (player.altFunctionUse == 2)
-            {
                 Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ai2: 1);
-                return false;
-            }
-            return true;
+            else Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
+
+            return false;
         }
 
     }
@@ -69,6 +82,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Projectile.friendly = true;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.penetrate = -1;
+            Projectile.hide = true;
         }
         public bool justFiredShot;
 
@@ -90,6 +104,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Player player = Main.player[Projectile.owner];
             DesertEagleModPlayer mp = player.GetModPlayer<DesertEagleModPlayer>();
 
+            bool firstShot = player.ItemAnimationJustStarted;
             player.heldProj = Projectile.whoAmI;
 
             player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).X.NonZeroSign());
@@ -157,8 +172,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                         if (player.channel)
                             Projectile.ai[1]--;
 
-
-                        if (Projectile.ai[1] <= 0)
+                        if (Projectile.ai[1] <= 0 && (firstShot || player.PickAmmo(player.inventory[player.selectedItem], out int _, out float _, out int _, out float _, out int _)))
                         {
                             Projectile.frame = 0;
                             justFiredShot = true;
@@ -166,14 +180,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                             recoilTime = 4;
 
                             SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
-                            if (Projectile.owner == Main.myPlayer)
-                            {
-                                FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
-                                FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(Main.MouseWorld) * 15, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI);
-                            }
+                            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition()) * player.HeldItem.shootSpeed, ProjectileID.Bullet, Projectile.damage, 10, player.whoAmI);
+                            p?.GetGlobalProjectile<DesertEagleGlobalProjectile>().EagleShot = true;
+
                             int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
                             Main.gore[i].timeLeft = 5;
-                            Projectile.ai[1] = 45;
+                            Projectile.ai[1] = player.itemAnimationMax;
                             Projectile.netUpdate = true;
                         }
                     }
@@ -213,7 +225,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Texture2D glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", Name + "_glow").Value;
-            Rectangle rect = new(52 * frameX, 50 * Projectile.frame, 52, 50);
+            Rectangle rect = new(Projectile.width * frameX, Projectile.height * Projectile.frame, Projectile.width, Projectile.height);
 
 
             Player player = Main.player[Projectile.owner];
@@ -226,17 +238,65 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             if (Projectile.frame == 0 && Projectile.ai[2] != 1)
             {
                 Rectangle muzzleRect = new(0, 26 * Main.rand.Next(0, 3), 24, 26);
-
-                Vector2 flashPos = Projectile.Center +
-                    new Vector2(36 * player.direction, -6).RotatedBy(Projectile.rotation) +
-                    -
-                    Main.screenPosition;
-
+                Vector2 flashPos = Projectile.Center + new Vector2(36 * player.direction, -6).RotatedBy(Projectile.rotation) - Main.screenPosition;
                 Main.EntitySpriteDraw(muzzleFlash, flashPos, muzzleRect, Color.White, Projectile.rotation, muzzleRect.Size() / 2f, Projectile.scale, effect);
             }
             return false;
         }
     }
+
+    public class DesertEagleGlobalProjectile : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+        public bool EagleShot;
+        public override void AI(Projectile projectile)
+        {
+            if (EagleShot)
+            {
+
+            }
+        }
+
+        public static bool PowerShot(Projectile projectile, NPC target) //this should only be called on hit
+        {
+            Vector2 linePoint = Utils.ClosestPointOnLine(target.Center, projectile.Center, projectile.Center + projectile.velocity * 20);
+
+            //detects whether the hit was from the sides or the top/bottom
+            Vector2 pos = projectile.Center - (projectile.velocity * 3);
+            bool fromSide = Math.Abs(pos.X - target.Center.X) > Math.Abs(pos.Y - target.Center.Y);
+
+            //how close the shot was to the center relative to the npc size
+            float accuracy = MathHelper.Lerp(1, 0, fromSide ? Math.Abs(linePoint.Y - target.Center.Y) / (target.height / 2) : Math.Abs(linePoint.X - target.Center.X) / (target.width / 2));
+
+            return MathHelper.Clamp(accuracy, 0, 1) >= 0.5f;
+        }
+
+        public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (EagleShot && PowerShot(projectile, target))
+            {
+                //SoundEngine.PlaySound(SoundID.Item89 with { Pitch = 0f }, projectile.Center);
+
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector2 pos = (MathHelper.PiOver2 * i).ToRotationVector2() * (i/2);
+                    Dust d1 = Dust.NewDustPerfect(projectile.Center, DustID.GoldFlame, pos, Scale: 1.2f + Math.Abs(i - 8) / 8f);
+                    d1.noGravity = true;
+                    Dust d2 = Dust.NewDustPerfect(projectile.Center, DustID.GoldFlame, -pos, Scale: 1.2f + Math.Abs(i - 8) / 8f);
+                    d2.noGravity = true;
+                }
+            }
+        }
+
+        public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (EagleShot && PowerShot(projectile, target))
+            {
+                modifiers.SourceDamage *= 1.5f;
+            }
+        }
+    }
+
     public class DesertEagleModPlayer : ModPlayer
     {
         public int shotsFired;

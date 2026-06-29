@@ -2587,11 +2587,6 @@ AbomsCurse: {
 	Tooltip: Должно быть использовано на поверхности
 }
 
-ChampionySigil: {
-	DisplayName: Чемпионский символ
-	Tooltip: Призывает чемпионов
-}
-
 DevisCurse: {
 	DisplayName: Проклятие Девиантт
 	Tooltip: ""

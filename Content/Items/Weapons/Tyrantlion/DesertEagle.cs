@@ -248,13 +248,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
     {
         public override bool InstancePerEntity => true;
         public bool EagleShot;
-        public override void AI(Projectile projectile)
-        {
-            if (EagleShot)
-            {
-
-            }
-        }
 
         public static bool PowerShot(Projectile projectile, NPC target) //this should only be called on hit
         {

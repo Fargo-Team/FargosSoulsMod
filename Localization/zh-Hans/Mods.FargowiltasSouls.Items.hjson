@@ -2702,11 +2702,6 @@ AbomsCurse: {
 	Tooltip: 必须在地表使用
 }
 
-ChampionySigil: {
-	DisplayName: 英灵证章
-	Tooltip: 召唤英灵
-}
-
 DevisCurse: {
 	DisplayName: 戴薇安的诅咒
 	Tooltip: ""

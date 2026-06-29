@@ -2563,11 +2563,6 @@ AbomsCurse: {
 	Tooltip: Must be used on the surface
 }
 
-ChampionySigil: {
-	DisplayName: Championy Sigil
-	Tooltip: Summons the Champions
-}
-
 DevisCurse: {
 	DisplayName: Deviantt's Curse
 	Tooltip: ""

@@ -74,6 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 p.usesIDStaticNPCImmunity = false; //in the rare instance you are using super star cannon
                 p.usesLocalNPCImmunity = true;
                 p.localNPCHitCooldown = -1;
+                p.Name = Projectile.Name;
                 p.netUpdate = true;
             }
 

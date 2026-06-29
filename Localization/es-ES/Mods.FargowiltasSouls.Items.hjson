@@ -2697,7 +2697,7 @@ FleshHand: {
 	/* Tooltip:
 		'''
 		Fires lasers and slowly generates rabid Hungries while in use
-		'The enslaved minions of a defeated foe...'
+		'Need a hand!?'
 		''' */
 }
 
@@ -4063,7 +4063,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Converts musket balls into special rounds that deal extra damage if you hit the center
+		Bullets deal extra damage when hitting the center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */

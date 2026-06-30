@@ -83,6 +83,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
             }
         }
+
+        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)npc.position.X, (int)npc.position.Y, 142, 106);
+        }
         public void SetAnimationFrame(NPC npc, int x)
         {
             if (MouthAnimationType != x)
@@ -847,6 +852,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
+        }
+
+        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)npc.position.X, (int)npc.position.Y, 130, 106);
         }
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

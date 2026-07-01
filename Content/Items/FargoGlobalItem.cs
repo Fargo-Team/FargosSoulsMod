@@ -580,7 +580,7 @@ namespace FargowiltasSouls.Content.Items
                 //probably not the best way to do this but it works
                 if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
                 {
-                    int crit = Main.LocalPlayer.GetWeaponCrit(item);
+                    int crit = (int)(Main.LocalPlayer.GetTotalCritChance(item.DamageType) + 5E-06f);
                     if (crit > 0)
                         tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }

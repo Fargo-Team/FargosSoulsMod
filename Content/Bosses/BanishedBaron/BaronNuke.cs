@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer >= Duration - 1)
             {
                 Projectile.tileCollide = false;
-                Projectile.alpha = 0;
+                Projectile.alpha = 255;
                 Projectile.position = Projectile.Center;
                 Projectile.width = ExplosionDiameter;
                 Projectile.height = ExplosionDiameter;

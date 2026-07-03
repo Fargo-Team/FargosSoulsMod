@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;

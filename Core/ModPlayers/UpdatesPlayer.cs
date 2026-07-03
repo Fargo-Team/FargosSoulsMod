@@ -1,4 +1,6 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -23,8 +25,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Core.AccessoryEffectSystem;

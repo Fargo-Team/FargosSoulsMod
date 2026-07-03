@@ -98,11 +98,27 @@ namespace FargowiltasSouls.Core
 
         [DefaultValue(true)]
         [ReloadRequired]
+        public bool PatreonRailgun;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonTopHat;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
         public bool PatreonNanoCore;
 
         [DefaultValue(true)]
         [ReloadRequired]
         public bool PatreonROB;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonVest;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonRazor;
 
         [DefaultValue(true)]
         [ReloadRequired]
@@ -115,6 +131,10 @@ namespace FargowiltasSouls.Core
         [DefaultValue(true)]
         [ReloadRequired]
         public bool PatreonDogs;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonMadoka;
 
         #endregion
     }

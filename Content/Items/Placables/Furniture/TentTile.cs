@@ -1,8 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Reflection;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
@@ -31,8 +35,10 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
-            Main.tileSolid[Type] = false;
+            Main.tileSolid[Type] = true;
+            Main.tileSolidTop[Type] = true;
             Main.tileBlockLight[Type] = false;
+            Main.tileTable[Type] = true;
             TileID.Sets.DrawsWalls[Type] = true;
             TileID.Sets.DrawTileInSolidLayer[Type] = true;
 
@@ -58,6 +64,63 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void Load()
         {
             Terraria.On_Main.DrawWalls += DrawWithWalls;
+            // Terraria.On_Collision.TileCollision += NotActuallySolid;
+            //Terraria.On_Collision.StepUp += FallThrough;
+        }
+
+        private void FallThrough(On_Collision.orig_StepUp orig, ref Vector2 position, ref Vector2 velocity, int width, int height, ref float stepSpeed, ref float gfxOffY, int gravDir, bool holdsMatching, int specialChecksMode)
+        {
+            Rectangle hitbox = new((int)position.X / 16, (int)position.Y / 16, width / 16, height / 16);
+            hitbox.Inflate(1, 1);
+
+            int startX = hitbox.Left;
+            int endX = hitbox.Right;
+            int startY = hitbox.Top;
+            int endY = hitbox.Bottom;
+
+            for (int x = startX; x <= endX; x++)
+            {
+                for (int y = startY; y <= endY; y++)
+                {
+                    Tile tile = Main.tile[x, y];
+                    bool Tenttile = tile.TileType == ModContent.TileType<TentTile>();
+
+                    if (tile.HasTile && !Main.tileSolid[tile.TileType] || Tenttile)
+                    {
+                        return;
+                    }
+
+                }
+            }
+
+            orig(ref position, ref velocity, width, height, ref stepSpeed, ref gfxOffY, gravDir, holdsMatching, specialChecksMode);
+        }
+
+        private Vector2 NotActuallySolid(On_Collision.orig_TileCollision orig, Vector2 Position, Vector2 Velocity, int Width, int Height, bool fallThrough, bool fall2, int gravDir)
+        {
+            Rectangle hitbox = new((int)Position.X / 16, (int)Position.Y / 16, Width / 16, Height / 16);
+            hitbox.Inflate(1, 1);
+
+            int startX = hitbox.Left;
+            int endX = hitbox.Right;
+            int startY = hitbox.Top;
+            int endY = hitbox.Bottom;
+
+            for (int x = startX; x <= endX; x++)
+            {
+                for (int y = startY; y <= endY; y++)
+                {
+                    Tile tile = Main.tile[x, y];
+                    bool Tenttile = tile.TileType == ModContent.TileType<TentTile>();
+
+                    if (tile.HasTile && Tenttile)
+                    {
+                        return Velocity;
+                    }
+
+                }
+            }
+            return orig(Position, Velocity, Width, Height, fallThrough, fall2, gravDir);
         }
         #region drawing
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
@@ -167,7 +230,20 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         }
         #endregion
 
+    }
 
-
+    public class TentSystem : ModSystem
+    {
+        /*public override void PostSetupContent()
+        {
+            int[] tent = [ModContent.TileType<TentTile>()];
+            for (int tiletype = 0; tiletype <= TileID.Count; tiletype++)
+            {
+                TileObjectData.GetTileData(tiletype, 0).AnchorAlternateTiles = tent;
+                for (int i = 0; i < 3; ++i)
+                    TileObjectData.GetTileData(tiletype, 0, i + 1).AnchorAlternateTiles = tent;
+            }
+        }
+        */
     }
 }

@@ -4351,3 +4351,8 @@ SquirrelSkinCap: {
 	// DisplayName: Squirrel Skin Cap
 	// Tooltip: Increases whip speed by 10%
 }
+
+Chimes: {
+	// DisplayName: Chimes
+	// Tooltip: "'Ding-dong! The Witch is dead!'"
+}

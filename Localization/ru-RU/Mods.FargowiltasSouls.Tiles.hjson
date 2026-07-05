@@ -18,4 +18,5 @@ EternalMonolithTile.MapEntry: Вечный монолит
 LifeRevitalizerTile.MapEntry: Восстановитель жизни
 MutantStatueGiftTile.MapEntry: Статуя Мутанта
 MutantStatueTile.MapEntry: Статуя Мутанта
-// TentTile.MapEntry: Tent Tile
+// TentTile.MapEntry: Tent
+// ChimesTile.MapEntry: Chimes

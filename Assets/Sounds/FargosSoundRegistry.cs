@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Assets.Sounds
 
         public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
         public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
-        public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 5 };
+        public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 8 };
 
         public static readonly SoundStyle Sneeze = new(SoundsPath + "Sneeze");
 

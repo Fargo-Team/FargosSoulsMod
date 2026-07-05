@@ -108,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             TileObjectData.newTile.CoordinateWidth = 22;
             TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16, 16];
             TileObjectData.newTile.CoordinatePadding = 2;
-            TileObjectData.newTile.Origin = new Point16(1, 0);
+            TileObjectData.newTile.Origin = new Point16(0, 0);
             TileObjectData.newTile.DrawYOffset = -2;
             TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance<ChimesTileEntity>().Generic_HookPostPlaceMyPlayer;
             TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom, TileObjectData.newTile.Width, 0);

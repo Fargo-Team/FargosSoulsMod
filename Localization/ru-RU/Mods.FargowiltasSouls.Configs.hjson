@@ -211,7 +211,7 @@ SoulConfig: {
 	}
 
 	PatreonMadoka: {
-		// Label: "[i:FargowiltasSouls/FortissimoHairpin] [c/ffffff:{$Mods.FargowiltasSouls.Items.FortissimoHairpin.DisplayName}]"
+		// Label: "[i:FargowiltasSouls/FortissimoHairpin] [c/ffffff:Azureknight's set]"
 		// Tooltip: ""
 	}
 

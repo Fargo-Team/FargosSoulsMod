@@ -56,14 +56,14 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
         public override void Update()
         {
-            if ((Main.windSpeedCurrent < -0.4 && Main.windSpeedCurrent > -1) 
-                || (Main.windSpeedCurrent > 0.4 && Main.windSpeedCurrent < 1))
+            if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1) 
+                || (Main.windSpeedCurrent >= 0.4f && Main.windSpeedCurrent <= 1))
             {
                 if (WorldGen.genRand.NextBool(70))
                 {
                     MadeSound = true;
                     if (MadeSound)
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes, Position.ToVector2());
+                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
 
                     if (Main.netMode == NetmodeID.Server)
                     {
@@ -77,7 +77,9 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 {
                     MadeSound = true;
                     if (MadeSound)
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes, Position.ToVector2());
+                    {
+                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
+                    }
                     if (Main.netMode == NetmodeID.Server)
                     {
                         NetMessage.SendData(MessageID.TileEntitySharing, number: ID);
@@ -144,7 +146,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-                SoundEngine.PlaySound(FargosSoundRegistry.Chimes);
+                SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, new Vector2(i, j).ToWorldCoordinates());
             }
             return false;
         }

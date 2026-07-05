@@ -62,8 +62,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 if (WorldGen.genRand.NextBool(70))
                 {
                     MadeSound = true;
-                    if(MadeSound)
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes);
+                    if (MadeSound)
+                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes, Position.ToVector2());
 
                     if (Main.netMode == NetmodeID.Server)
                     {
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 {
                     MadeSound = true;
                     if (MadeSound)
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes);
+                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes, Position.ToVector2());
                     if (Main.netMode == NetmodeID.Server)
                     {
                         NetMessage.SendData(MessageID.TileEntitySharing, number: ID);

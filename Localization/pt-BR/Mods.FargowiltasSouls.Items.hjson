@@ -2822,7 +2822,7 @@ TheSmallSting: {
 		50% chance to not consume ammo
 		Stingers will stick to enemies, hitting the same spot again will deal extra damage
 		Scales with your bee damage
-		'Repurposed from the abdomen of a defeated foe...'
+		'Experts rank the pain at a 4'
 		''' */
 }
 
@@ -3012,7 +3012,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		''' */
 }
 
@@ -3098,7 +3098,7 @@ TheBigSting: {
 		Uses darts for ammo
 		Scales with your bee damage
 		66% chance to not consume ammo
-		'The reward for a mighty rematch...'
+		'No leather hat is brave enough for this stinger'
 		''' */
 }
 
@@ -3474,7 +3474,7 @@ Blastbiter: {
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
-		'The rotting remains of a defeated foe...'
+		'Try to piece THAT back together!'
 		''' */
 }
 
@@ -3668,7 +3668,7 @@ ElectricWhip: {
 		{$CommonItemTooltip.Whips}
 		Flung directly outwards at a higher range
 		Strike enemies to fire jolts from nearby minions
-		'The lifeblood of a defeated foe...'
+		'It's the amps that kill, not the volts'
 		''' */
 }
 

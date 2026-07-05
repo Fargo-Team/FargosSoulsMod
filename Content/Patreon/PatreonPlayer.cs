@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Content.Patreon.Potato;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -17,7 +18,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace FargowiltasSouls.Core.ModPlayers
+namespace FargowiltasSouls.Content.Patreon
 {
     public class PatreonPlayer : ModPlayer
     {
@@ -270,25 +271,25 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Player.controlHook && Player.releaseHook)
                 {
-                    Vector2 pointPoisition = default(Vector2);
-                    pointPoisition.X = (float)Main.mouseX + Main.screenPosition.X;
+                    Vector2 pointPoisition = default;
+                    pointPoisition.X = Main.mouseX + Main.screenPosition.X;
                     if (Player.gravDir == 1f)
                     {
-                        pointPoisition.Y = (float)Main.mouseY + Main.screenPosition.Y - (float)Player.height;
+                        pointPoisition.Y = Main.mouseY + Main.screenPosition.Y - Player.height;
                     }
                     else
                     {
-                        pointPoisition.Y = Main.screenPosition.Y + (float)Main.screenHeight - (float)Main.mouseY;
+                        pointPoisition.Y = Main.screenPosition.Y + Main.screenHeight - Main.mouseY;
                     }
                     pointPoisition.X -= Player.width / 2;
                     Player.LimitPointToPlayerReachableArea(ref pointPoisition);
-                    if (!(pointPoisition.X > 50f) || !(pointPoisition.X < (float)(Main.maxTilesX * 16 - 50)) || !(pointPoisition.Y > 50f) || !(pointPoisition.Y < (float)(Main.maxTilesY * 16 - 50)))
+                    if (!(pointPoisition.X > 50f) || !(pointPoisition.X < Main.maxTilesX * 16 - 50) || !(pointPoisition.Y > 50f) || !(pointPoisition.Y < Main.maxTilesY * 16 - 50))
                     {
                         return;
                     }
                     int num = (int)(pointPoisition.X / 16f);
                     int num2 = (int)(pointPoisition.Y / 16f);
-                    if ((Main.tile[num, num2].WallType == WallID.LihzahrdBrickUnsafe && !NPC.downedPlantBoss && (Main.remixWorld || (double)num2 > Main.worldSurface)) || Collision.SolidCollision(pointPoisition, Player.width, Player.height))
+                    if (Main.tile[num, num2].WallType == WallID.LihzahrdBrickUnsafe && !NPC.downedPlantBoss && (Main.remixWorld || num2 > Main.worldSurface) || Collision.SolidCollision(pointPoisition, Player.width, Player.height))
                     {
                         return;
                     }
@@ -307,7 +308,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void ModifyStartingInventory(IReadOnlyDictionary<string, List<Item>> itemsByMod, bool mediumCoreDeath)
         {
-            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
             {
                 itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.CopperShortsword);
                 itemsByMod["Terraria"].RemoveAll(item => item.type == ItemID.IronShortsword);
@@ -317,17 +318,17 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
         {
             //post update does not run before this, do not check patreon bools it wont work
-            if (!mediumCoreDeath && Player.name.Equals("Dartslinger", System.StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath && Player.name.Equals("Dartslinger", StringComparison.OrdinalIgnoreCase))
             {
                 yield return new Item(ItemID.Blowpipe, prefix: PrefixID.Unreal);
                 yield return new Item(ItemID.PoisonDart, 500);
                 yield return new Item(ItemID.GlommerPetItem);
             }
-            if (!mediumCoreDeath && Player.name.Equals("Sayaka", System.StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath && Player.name.Equals("Sayaka", StringComparison.OrdinalIgnoreCase))
             {
                 yield return new Item(ItemID.Katana, prefix: PrefixID.Legendary);
             }
-            if (!mediumCoreDeath && Player.name.Equals("Ariyah", System.StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath && Player.name.Equals("Ariyah", StringComparison.OrdinalIgnoreCase))
             {
                 yield return new Item(ItemID.CapricornMask);
                 yield return new Item(ItemID.CapricornChestplate);
@@ -336,7 +337,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 yield return new Item(ItemID.PumpkingPetItem);
                 yield return new Item(ItemID.HandOfCreation);
             }
-            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", System.StringComparison.OrdinalIgnoreCase))
+            if (!mediumCoreDeath && Player.name.Equals("RunkeyMonkeyy", StringComparison.OrdinalIgnoreCase))
             {
                 yield return new Item(ItemID.Grasshopper, 3000);
             }
@@ -535,7 +536,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Item.NewItem(Player.GetSource_Death(), Player.Hitbox, ModContent.ItemType<ParadoxWolfSoul>());
                 }
             }
-            if ((Player.numberOfDeathsPVP + Player.numberOfDeathsPVE) % 5 == 0 && (Player.numberOfDeathsPVP + Player.numberOfDeathsPVE) > 0 && dolvan)
+            if ((Player.numberOfDeathsPVP + Player.numberOfDeathsPVE) % 5 == 0 && Player.numberOfDeathsPVP + Player.numberOfDeathsPVE > 0 && dolvan)
             {
                 Main.NewText("[c/a80000:" + Language.GetTextValue("Mods.FargowiltasSouls.Message.DolvanSorry") + "]");
             }
@@ -678,7 +679,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             try
             {
-                if (drawPlayer.TryGetModPlayer<PatreonPlayer>(out PatreonPlayer modPlayer) &&
+                if (drawPlayer.TryGetModPlayer(out PatreonPlayer modPlayer) &&
                     modPlayer.needsAfterimage)
                 {
                     SamplerState samplerState = camera.Sampler;

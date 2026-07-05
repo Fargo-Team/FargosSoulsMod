@@ -19,7 +19,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
-            Asset<Texture2D> t = TextureAssets.Item[drawInfo.drawPlayer.HeldItem.type];
+            Item item = drawInfo.heldItem;
+            Asset<Texture2D> t = TextureAssets.Item[item.type];
 
             FargoSoulsPlayer player = drawInfo.drawPlayer.FargoSouls();
             Vector2 position = drawInfo.drawPlayer.itemLocation - Main.screenPosition;
@@ -41,14 +42,17 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             }
 
             float rot = drawInfo.drawPlayer.itemRotation + rotationAdd;
-            float scale = drawInfo.drawPlayer.GetAdjustedItemScale(drawInfo.heldItem);
-            Color color = drawInfo.heldItem.GetAlpha(Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()));
-            drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, color, rot, origin, scale, effects, 0));
+            float scale = drawInfo.drawPlayer.GetAdjustedItemScale(item);
+            Color color = item.GetAlpha(Lighting.GetColor(drawInfo.drawPlayer.itemLocation.ToTileCoordinates()));
 
-            if (drawInfo.drawPlayer.HeldItem.glowMask >= 0)
+            drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, color, rot, origin, scale, effects, 0));
+            if (item.color != Color.Transparent) // vanilla draws it twice like this yeah idk
+                drawInfo.DrawDataCache.Add(new DrawData(t.Value, position, null, item.color, rot, origin, scale, effects, 0));
+
+            if (item.glowMask >= 0)
             {
-                Asset<Texture2D> g = TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask];
-                color = new(250, 250, 250, drawInfo.drawPlayer.HeldItem.alpha);
+                Asset<Texture2D> g = TextureAssets.GlowMask[item.glowMask];
+                color = new(250, 250, 250, item.alpha);
                 drawInfo.DrawDataCache.Add(new DrawData(g.Value, position, null, color, rot, origin, scale, effects, 0));
             }
         }

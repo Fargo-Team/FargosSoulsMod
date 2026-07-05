@@ -3049,7 +3049,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		''' */
 }
 
@@ -3523,7 +3523,7 @@ Blastbiter: {
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
-		'The rotting remains of a defeated foe...'
+		'Try to piece THAT back together!'
 		''' */
 }
 

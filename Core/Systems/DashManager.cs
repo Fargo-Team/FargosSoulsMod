@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Reflection;
 using Terraria;

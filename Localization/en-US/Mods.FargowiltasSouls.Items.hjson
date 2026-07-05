@@ -2626,13 +2626,13 @@ DestroyerGun: {
 	Tooltip:
 		'''
 		Becomes longer and faster with up to 3 empty minion slots
-		'An old foe beaten into submission...'
+		'Too cool to die'
 		'''
 }
 
 Dicer: {
 	DisplayName: The Dicer
-	Tooltip: "'A defeated foe's attack now on a string'"
+	Tooltip: "'You're gonna be dicing your troubles away!'"
 }
 
 DragonBreath: {
@@ -2721,7 +2721,7 @@ TheSmallSting: {
 		50% chance to not consume ammo
 		Stingers will stick to enemies, hitting the same spot again will deal extra damage
 		Scales with your bee damage
-		'Repurposed from the abdomen of a defeated foe...'
+		'Experts rank the pain at a 4'
 		'''
 }
 
@@ -2732,7 +2732,7 @@ TwinRangs: {
 		Throws Spazmarangs that rapidly tears enemies apart
 		<right> to throw a Retirang that fires lasers towards the nearest enemy
 		Only 3 Retirangs can exist at any given time
-		'The compressed forms of defeated foes...'
+		'Prepare for trouble!'
 		'''
 }
 
@@ -2876,7 +2876,7 @@ BigBrainBuster: {
 
 Blender: {
 	DisplayName: The Blender
-	Tooltip: "'The reward for a mighty rematch...'"
+	Tooltip: "'As seen on TV!'"
 }
 
 DestructionCannon: {
@@ -2917,7 +2917,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		'''
 }
 
@@ -2928,7 +2928,7 @@ GeminiGlaives: {
 		Throws 3 Spazmaglaives that rapidly tear enemies apart
 		<right> to throw 3 Retiglaives that rapidly fire lasers at the cursor
 		Alternating clicks will enhance attacks
-		'The compressed forms of defeated foes...'
+		'And make it double!'
 		'''
 }
 
@@ -2997,7 +2997,7 @@ DiffractorBlaster: {
 
 SlimeSlingingSlasher: {
 	DisplayName: Slime Slinging Slasher
-	Tooltip: "'The reward for a mighty rematch...'"
+	Tooltip: "'Nosferatu!'"
 }
 
 TheBigSting: {
@@ -3007,7 +3007,7 @@ TheBigSting: {
 		Uses darts for ammo
 		Scales with your bee damage
 		66% chance to not consume ammo
-		'The reward for a mighty rematch...'
+		'No leather hat is brave enough for this stinger'
 		'''
 }
 
@@ -3388,7 +3388,7 @@ Blastbiter: {
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
-		'The rotting remains of a defeated foe...'
+		'Try to piece THAT back together!'
 		'''
 }
 
@@ -3582,7 +3582,7 @@ ElectricWhip: {
 		{$CommonItemTooltip.Whips}
 		Flung directly outwards at a higher range
 		Strike enemies to fire jolts from nearby minions
-		'The lifeblood of a defeated foe...'
+		'It's the amps that kill, not the volts'
 		'''
 }
 

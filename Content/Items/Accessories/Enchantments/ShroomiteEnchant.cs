@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged) / (player.ForceEffect<ShroomiteShroomEffect>() ? 2.5 : 4));
+            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged) / (player.ForceEffect<ShroomiteShroomEffect>() ? 3 : 5));
             if (scaling < 0)
                 scaling = 0;
 
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             damageClass = DamageClass.Ranged;
             tooltipColor = null;
-            return player.ForceEffect<ShroomiteShroomEffect>() ? 40 : 25;
+            return player.ForceEffect<ShroomiteShroomEffect>() ? 33 : 20;
         }
     }
     public class ShroomiteHealEffect : AccessoryEffect
@@ -112,12 +112,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void SpawnShrooms(Player player, NPC target, NPC.HitInfo hitInfo, int baseDamage)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            float shroomDamage = baseDamage / 4; // 0.25x or 25%
-            int num = 3;
+            float shroomDamage = baseDamage / 5f; // 0.2x or 20%
+            int num = 6;
             if (modPlayer.ForceEffect<ShroomiteEnchant>())
             {
-                num = 5;
-                shroomDamage = baseDamage / 2.5f; // 0.4x or 40%
+                num = 10;
+                shroomDamage = baseDamage / 3f; // 0.33x or 33.3%
             }
             if (!player.HasEffect<NatureEffect>())
             {
@@ -130,8 +130,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             foreach (Projectile p in projs)
             {
-                p.velocity = p.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.15f);
-                p.velocity *= Main.rand.NextFloat(0.8f, 1.2f);
+                Vector2 vel = Main.rand.NextVector2Square(-100, 100);
+                vel.Normalize();
+                vel *= Main.rand.NextFloat(0.1f, 2f);
+                p.velocity = vel;
+
+                if (modPlayer.ForceEffect<ShroomiteEnchant>())
+                {
+                    p.timeLeft *= 2;
+                    p.ai[2] *= 2;
+                }
+
+                p.netUpdate = true;
             }
 
             player.SetCooldown<ShroomiteShroomEffect>(20);

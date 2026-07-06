@@ -4462,12 +4462,12 @@ SquirrelSkinCap: {
 }
 
 Chimes: {
-	// DisplayName: Chimes
+	// DisplayName: Wind Chimes
 	// Tooltip: ""
 }
 
 StargazersSpectacles: {
-	// DisplayName: Stargazers Spectacles
+	// DisplayName: Stargazer's Spectacles
 	/* Tooltip:
 		'''
 		Drinking healing potions generates up to 10 reflective stars

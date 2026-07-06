@@ -593,7 +593,7 @@ ShroomiteEnchant: {
 		'Made with real shrooms!'
 		'''
 	AndMushroomPower: and grants the Mushroom Power buff
-	WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and count increased
+	WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and size increased
 }
 
 SilverEnchant: {

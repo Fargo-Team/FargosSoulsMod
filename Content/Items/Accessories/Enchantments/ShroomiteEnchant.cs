@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged) / (player.ForceEffect<ShroomiteShroomEffect>() ? 3 : 5));
+            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged) / (player.ForceEffect<ShroomiteShroomEffect>() ? 2.5 : 4));
             if (scaling < 0)
                 scaling = 0;
 
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             damageClass = DamageClass.Ranged;
             tooltipColor = null;
-            return player.ForceEffect<ShroomiteShroomEffect>() ? 33 : 20;
+            return player.ForceEffect<ShroomiteShroomEffect>() ? 40 : 25;
         }
     }
     public class ShroomiteHealEffect : AccessoryEffect
@@ -112,12 +112,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void SpawnShrooms(Player player, NPC target, NPC.HitInfo hitInfo, int baseDamage)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            float shroomDamage = baseDamage / 5f; // 0.2x or 20%
+            float shroomDamage = baseDamage / 4f; // 0.25x or 25%
             int num = 6;
             if (modPlayer.ForceEffect<ShroomiteEnchant>())
             {
                 num = 10;
-                shroomDamage = baseDamage / 3f; // 0.33x or 33.3%
+                shroomDamage = baseDamage / 2.5f; // 0.4x or 40%
             }
             if (!player.HasEffect<NatureEffect>())
             {

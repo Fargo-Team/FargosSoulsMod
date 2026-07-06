@@ -136,6 +136,10 @@ namespace FargowiltasSouls.Core
         [ReloadRequired]
         public bool PatreonMadoka;
 
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonGlasses;
+
         #endregion
     }
 }

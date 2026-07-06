@@ -90,5 +90,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
+        public override bool? CanDamage() => Projectile.Opacity >= 0.2f ? base.CanDamage() : false;
     }
 }

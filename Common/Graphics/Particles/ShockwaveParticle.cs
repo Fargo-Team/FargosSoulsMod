@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         private void PrepareRenderTarget()
         {
             var shockwaveInstance = ModContent.GetInstance<ShockwaveRenderer>();
-            if (shockwaveInstance.Particles?.Count <= 0)
+            if (shockwaveInstance == null || shockwaveInstance.Particles?.Count <= 0)
                 return;
 
             var graphicDevice = Main.instance.GraphicsDevice;

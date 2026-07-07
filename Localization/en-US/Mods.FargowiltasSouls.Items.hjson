@@ -4334,3 +4334,8 @@ Chimes: {
 	DisplayName: Wind Chimes
 	Tooltip: ""
 }
+
+BoxLantern: {
+	DisplayName: Box Lantern
+	Tooltip: "{$CycleStyle}"
+}

@@ -2754,7 +2754,7 @@ KamikazeSquirrelStaff: {
 	DisplayName: Dynamite Squirrel Staff
 	Tooltip:
 		'''
-		Summons a improvised squirrel to fight for you
+		Summons an improvised squirrel to fight for you
 		'Don't leave them unattended...'
 		'''
 }

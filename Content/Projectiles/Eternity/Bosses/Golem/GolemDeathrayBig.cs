@@ -132,10 +132,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Main.spriteBatch.ResetToDefault();
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color with { A = 0 } * 0.15f * Projectile.Opacity, Projectile.rotation, origin - Vector2.UnitY * texture.Height / 15, scale * 1.25f, effects, 0);
-
-            var pixel = TextureAssets.MagicPixel.Value;
-            Main.spriteBatch.Draw(pixel, GetHitbox(Projectile.Center - Main.screenPosition), Color.Red * 0.15f);
-
             return false;
         }
     }

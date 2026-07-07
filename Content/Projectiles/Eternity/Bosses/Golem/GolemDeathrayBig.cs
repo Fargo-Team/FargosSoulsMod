@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -30,7 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         public ref float Tick => ref Projectile.localAI[0];
         public ref float LaserLength => ref Projectile.localAI[1];
 
-        public int MaxTime = 30;
+        public int MaxTime = 120;
         public Vector2 StoredPos;
 
         public int Direction => Math.Sign(-Projectile.velocity.Y);
@@ -57,6 +58,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             SpawnParticles();
         }
+
+        public override void ModifyDamageHitbox(ref Rectangle hitbox) => hitbox = GetHitbox(Projectile.Center);
 
         private void SpawnParticles()
         {
@@ -86,15 +89,20 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             }
         }
 
-        public static Rectangle GetHitbox(Vector2 position)
+        public Rectangle GetHitbox(Vector2 position)
         {
-            int width = 25;
-            int height = 320;
+            int width = 20;
+            int height = 250;
             int heightOffset = height / 2;
 
             Rectangle rectangle = new(0, 0, width, height);
             rectangle.X += (int)position.X - width / 2;
             rectangle.Y += (int)position.Y - height / 2 - heightOffset;
+
+            if (Direction < 0) // down
+            {
+                rectangle.Y += height;
+            }
 
             return rectangle;
         }
@@ -125,8 +133,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color with { A = 0 } * 0.15f * Projectile.Opacity, Projectile.rotation, origin - Vector2.UnitY * texture.Height / 15, scale * 1.25f, effects, 0);
 
-            //var pixel = TextureAssets.MagicPixel.Value;
-            //Main.spriteBatch.Draw(pixel, GetHitbox(Projectile.Center - Main.screenPosition), Color.Red * 0.15f);
+            var pixel = TextureAssets.MagicPixel.Value;
+            Main.spriteBatch.Draw(pixel, GetHitbox(Projectile.Center - Main.screenPosition), Color.Red * 0.15f);
 
             return false;
         }

@@ -41,11 +41,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.Opacity = 0;
         }
 
-        int trueAlpha;
+        public ref float Side => ref NPC.ai[0];
+        public ref float Timer => ref NPC.ai[1];
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            return trueAlpha == 0;
+            return NPC.Opacity > 0.6f;
         }
 
         public override void AI()
@@ -70,6 +71,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 NPC.DelBuff(0);
             }
 
+            if (NPC.Opacity < 0.7f)
+                NPC.Opacity += 0.1f;
+            else
+                NPC.Opacity = 0.7f;
+
             NPC.target = brain.target;
             NPC.damage = brain.damage;
             NPC.defDamage = brain.defDamage;
@@ -79,32 +85,38 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.lifeMax = brain.lifeMax;
             NPC.knockBackResist = 0;
 
-            NPC.ai[2]++;
-            int time = Main.getGoodWorld ? 110 : 80;
-            if (Main.npc.Any(n => n.TypeAlive<BrainIllusionAttack>() && n.localAI[0] < BrainIllusionAttack.attackDelay))
-                NPC.ai[2] = 9999;
-            if (NPC.ai[2] < time && NPC.HasPlayerTarget)
-            {
-                if (NPC.Opacity < 1)
-                    NPC.Opacity += 0.05f;
-                Player player = Main.player[NPC.target];
-                if (brain.GetGlobalNPC<BrainofCthulhu>().ClonefadeDashTimer <= 0 && NPC.ai[1] == 0) // ai1: if has not yet dashed
-                {
-                    NPC.velocity *= 0;
-                    NPC.Center = player.Center + (player.Center - brain.Center);
-                }
-                else
-                {
-                    NPC.velocity += NPC.DirectionTo(player.Center) * 0.28f;
-                    NPC.ai[1] = 1; // lock to "dashing state" for rest of duration
-                }
+            NPC.dontTakeDamage = true;
 
+            Player target = Main.player[brain.target];
+
+            if (target == null)
+            {
+                NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                NPC.active = false;
+                return;
+            }
+
+
+            int outTime = 70;
+            float xMult = 0.5f;
+            if (Timer == 0)
+                NPC.velocity.X = Side * 25;
+
+            Timer++;
+
+            if (Timer < outTime)
+            {
+                NPC.velocity.X -= Side * xMult;
+
+                float yDif = target.Center.Y - NPC.Center.Y;
+                NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, yDif / 15f, 0.05f);
             }
             else
             {
-                NPC.Opacity -= 0.05f;
-                NPC.damage = 0;
-                if (NPC.Opacity <= 0.05f)
+                NPC.velocity.X -= Side * xMult;
+                NPC.velocity.Y *= 0.85f;
+
+                if (Timer > outTime * 4)
                 {
                     NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
                     NPC.active = false;

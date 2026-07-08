@@ -3,6 +3,8 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -11,6 +13,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -26,34 +29,55 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BrainofCthulhu);
 
-        public int ConfusionTimer;
-        public int ConfusionIdleTimer;
-        public int IllusionTimer;
-        public int ForceDespawnTimer;
+        public enum States
+        {
+            Idle,
+            CreeperLance,
+            CreeperScissor,
+            CreeperEject,
+            Confusion,
+            BloodLimb,
+            BigDash,
+            CloneSpin, // spins around player, stops, removes clones, dashes, repeat 2 times and swapping places with clones during spins
+            CloneShower // hovers above you and vibrates, raining blood projs, while sending clone to sides to dash horizontally at you
+        }
+        public List<int> P1Attacks = [(int)States.CreeperLance, (int)States.CreeperScissor, (int)States.CreeperEject];
+        public List<int> P2Attacks = [(int)States.BigDash, (int)States.CloneSpin, (int)States.CloneShower];
 
-        public bool EnteredPhase2;
+        // ai vars
+        public NPC NPC;
+        public Player Player => Main.player[NPC.target];
+        public List<int> AvailableStates = [];
+        public bool PhaseTwo;
+        public int State;
+        public int Timer;
+        public int AI2;
+        public Vector2 LockVector1;
+        public int Creepers;
 
-        public bool DroppedSummon;
+        public static int TeleportTime => 80;
+        public int LanceTelegraphTime => 25;
 
-        public int ClonefadeDashTimer;
+        // visual
+
         public float CloneFade = 0f;
         public bool ManuallyDrawing;
-        public bool KnockbackImmune;
-
         public float GlowOpacity = 0f;
 
-        public const int ConfusionIdleTime = 60;
+        // misc
+
+        public int ForceDespawnTimer;
+        public bool DroppedSummon;
+        public bool KnockbackImmune;
+        public bool SpawnCheck;
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write(ConfusionTimer);
-            binaryWriter.Write(ConfusionIdleTimer);
-            binaryWriter.Write(IllusionTimer);
-            binaryWriter.Write(ClonefadeDashTimer);
             binaryWriter.Write(CloneFade);
-            bitWriter.WriteBit(EnteredPhase2);
+            binaryWriter.Write(Timer);
+            bitWriter.WriteBit(PhaseTwo);
             bitWriter.WriteBit(KnockbackImmune);
         }
 
@@ -61,12 +85,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            ConfusionTimer = binaryReader.ReadInt32();
-            ConfusionIdleTimer = binaryReader.ReadInt32();
-            IllusionTimer = binaryReader.ReadInt32();
-            ClonefadeDashTimer = binaryReader.ReadInt32();
             CloneFade = binaryReader.ReadSingle();
-            EnteredPhase2 = bitReader.ReadBit();
+            Timer = binaryReader.ReadInt32();
+            PhaseTwo = bitReader.ReadBit();
             KnockbackImmune = bitReader.ReadBit();
         }
 
@@ -89,9 +110,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             return npc.alpha == 0;
         }
-
+        #region AI stuff
         public override bool SafePreAI(NPC npc)
         {
+            NPC = npc;
             NPC.crimsonBoss = npc.whoAmI;
             EModeGlobalNPC.brainBoss = npc.whoAmI;
 
@@ -112,340 +134,486 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 ForceDespawnTimer = 0;
             }
 
-            if (npc.alpha > 0 && (npc.ai[0] == 2 || npc.ai[0] == -3) && npc.HasValidTarget) //stay at a minimum distance
+            if (!SpawnCheck)
             {
-                const float safeRange = 360;
-                /*Vector2 stayAwayFromHere = Main.player[npc.target].Center + Main.player[npc.target].velocity * 30f;
-                if (npc.Distance(stayAwayFromHere) < safeRange)
-                    npc.Center = stayAwayFromHere + npc.DirectionFrom(stayAwayFromHere) * safeRange;*/
-                Vector2 stayAwayFromHere = Main.player[npc.target].Center;
-                if (npc.Distance(stayAwayFromHere) < safeRange)
-                    npc.Center = stayAwayFromHere + npc.DirectionFrom(stayAwayFromHere) * safeRange;
+                SpawnCheck = true;
+                return true;
             }
 
-            if (EnteredPhase2)
+
+            if (!PhaseTwo)
             {
-                int confusionThreshold = 400;
-                int confusionThreshold2 = confusionThreshold - 60;
-                // Fade dash
-                float cloneTime = WorldSavingSystem.MasochistModeReal ? 50 : 50;
-                int dashTime = 60;
-                ref float teleportTimer = ref npc.localAI[1];
-                bool confused = npc.HasPlayerTarget && Main.player[npc.target].HasBuff(BuffID.Confused);
-                bool noFadeDash = ConfusionTimer.IsWithinBounds(confusionThreshold2 - 60, confusionThreshold2);
-                //if (npc.life > npc.lifeMax / 2 && !WorldSavingSystem.MasochistModeReal && !(npc.HasPlayerTarget && !Main.player[npc.target].HasBuff(BuffID.Confused)))
-                //    noFadeDash = false;
-                if (teleportTimer >= cloneTime - 25 && !noFadeDash)
+                int i = 0;
+                foreach (var otherNPC in Main.ActiveNPCs)
                 {
-                    if (CloneFade == 0 && npc.HasPlayerTarget)
+                    if (otherNPC.TypeAlive(NPCID.Creeper) && otherNPC.GetGlobalNPC<Creeper>() is Creeper c && c.BrainIndex == NPC.whoAmI)
                     {
-                        if (FargoSoulsUtil.HostCheck)
+                        c.MyIndex = i;
+                        i++;
+                    }
+                }
+                Creepers = i;
+            }
+
+            if (PhaseTwo)
+            {
+                npc.dontTakeDamage = false;
+                npc.knockBackResist = 0;
+            }
+                
+
+            switch ((States)State)
+            {
+                case States.Idle:
+                    {
+                        npc.velocity = npc.DirectionTo(Player.Center);
+                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+
+                        if (Creepers < 7)
                         {
-                            Player player = Main.player[npc.target];
-                            if (WorldSavingSystem.MasochistModeReal)
-                                FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), player.Center + (player.Center - npc.Center), ModContent.NPCType<BrainClone>(), npc.whoAmI);
-                        }
-                    }
-                    if (CloneFade < 1)
-                        CloneFade += 0.05f;
-                }
-                else
-                {
-                    CloneFade = 0;
-                }
-                if (teleportTimer >= cloneTime && teleportTimer <= 60 && !noFadeDash)
-                {
-                    if (!confused)
-                    {
-                        ConfusionTimer++;
-                    }
-                    if (ClonefadeDashTimer < dashTime && npc.HasPlayerTarget)
-                    {
-                        Player player = Main.player[npc.target];
-                        if (ClonefadeDashTimer == 0)
-                        {
-                            npc.netUpdate = true;
-                        }
+                            if (npc.Opacity < 1)
+                                npc.Opacity += 0.1f;
+                            else
+                                npc.Opacity = 1;
 
-
-                        KnockbackImmune = true;
-                        ClonefadeDashTimer++;
-                        teleportTimer = cloneTime + 5;
-                        npc.velocity += npc.DirectionTo(player.Center) * 0.28f;
-                    }
-                    else
-                    {
-                        teleportTimer = 60;
-                        npc.netUpdate = true;
-                    }
-
-                }
-                if (teleportTimer < cloneTime)
-                {
-                    const float safeRange = 360;
-                    Vector2 stayAwayFromHere = Main.player[npc.target].Center;
-                    if (npc.Distance(stayAwayFromHere) < safeRange)
-                        npc.Center = stayAwayFromHere + npc.DirectionFrom(stayAwayFromHere) * safeRange;
-
-                    ClonefadeDashTimer = 0;
-                    KnockbackImmune = false;
-                }
-
-
-                //debuff cleanse when tp'ing
-                if (npc.alpha > 0 && npc.buffType[0] != 0)
-                {
-                    npc.DelBuff(0);
-                }
-
-                void TelegraphConfusion(Vector2 spawn)
-                {
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 180);
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 200);
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 8, 220);
-                }
-                ;
-
-                void LaserSpread(Vector2 spawn)
-                {
-                    if (npc.life > npc.lifeMax / 2 && !WorldSavingSystem.MasochistModeReal)
-                        return;
-
-                    if (npc.HasValidTarget && FargoSoulsUtil.HostCheck) //laser spreads from each illusion
-                    {
-                        int max = WorldSavingSystem.MasochistModeReal ? 7 : 3;
-                        int degree = WorldSavingSystem.MasochistModeReal ? 2 : 3;
-                        int laserDamage = FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 4f / 3);
-
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, new Vector2(0, -4), ModContent.ProjectileType<BrainofConfusion>(), 0, 0, Main.myPlayer);
-                        for (int i = -max; i <= max; i++)
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, 0.2f * Main.player[npc.target].DirectionFrom(spawn).RotatedBy(MathHelper.ToRadians(degree) * i), ModContent.ProjectileType<DestroyerLaser>(), laserDamage, 0f, Main.myPlayer);
-                    }
-                }
-                ;
-
-                if (--ConfusionTimer < 0)
-                {
-                    ConfusionTimer = confusionThreshold;
-
-                    if (!Main.player[npc.target].HasBuff(BuffID.Confused))
-                    {
-                        SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
-                        Vector2 offset = npc.Center - Main.player[npc.target].Center;
-                        Vector2 spawnPos = Main.player[npc.target].Center;
-
-                        TelegraphConfusion(new Vector2(spawnPos.X + offset.X, spawnPos.Y + offset.Y));
-                        TelegraphConfusion(new Vector2(spawnPos.X + offset.X, spawnPos.Y - offset.Y));
-                        TelegraphConfusion(new Vector2(spawnPos.X - offset.X, spawnPos.Y + offset.Y));
-                        TelegraphConfusion(new Vector2(spawnPos.X - offset.X, spawnPos.Y - offset.Y));
-                    }
-
-                    npc.netUpdate = true;
-                    NetSync(npc);
-                }
-                else if (ConfusionTimer > confusionThreshold2) // after telegraph
-                {
-                    KnockbackImmune = false;
-                    // no teleporting
-                    teleportTimer = 2;
-                    if (!(npc.life > npc.lifeMax / 2 && !WorldSavingSystem.MasochistModeReal))
-                    {
-                        ClonefadeDashTimer = 0;
-                        CloneFade = 0;
-                    }
-
-                    bool isConfused = Main.player[npc.target].HasBuff(BuffID.Confused);
-                    bool shouldMove = ConfusionTimer == confusionThreshold2 + 1 ? confused : !confused;
-
-                    if (shouldMove)
-                    {
-                        if (npc.HasPlayerTarget)
-                        {
-                            Player player = Main.player[npc.target];
-                            Vector2 desiredPos = player.Center;
-                            Vector2 toNPC = npc.Center - desiredPos;
-                            desiredPos += Vector2.UnitX * MathF.Sign(toNPC.X) * 300f + Vector2.UnitY * MathF.Sign(toNPC.Y) * 300f;
-                            npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(desiredPos) * Math.Min(10, npc.Distance(desiredPos)), 0.2f);
-                            KnockbackImmune = true;
-                        }
-                    }
-                    void TelegraphCircle()
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            float size = 20f + 180f * (ConfusionTimer - confusionThreshold2) / (confusionThreshold - confusionThreshold2);
-                            foreach (Player p in Main.player.Where(p => p.Alive()))
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), p.Center, Vector2.Zero, ModContent.ProjectileType<GlowRingHollow>(), 0, 0f, Main.myPlayer, 15, size);
-                        }
-                    }
-                    if (ConfusionTimer % 15 == 0 && !WorldSavingSystem.MasochistModeReal)
-                        if (!Main.dedServ)
-                        {
-                            TelegraphCircle();
-                            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/ReticleBeep"), Main.LocalPlayer.Center);
-                        }
-
-
-                    if (ConfusionTimer == confusionThreshold2 + 2)
-                    {
-                        if (!WorldSavingSystem.MasochistModeReal)
-                        {
-                            ConfusionIdleTimer = ConfusionIdleTime;
-                            npc.netUpdate = true;
-                            if (!Main.dedServ)
+                            npc.velocity *= 0.95f;
+                            if (Creepers <= 0)
                             {
-                                TelegraphCircle();
-                                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/ReticleBeep") with { Pitch = -0.5f }, Main.LocalPlayer.Center);
-                            }
-                        }
-                        if (npc.Distance(Main.LocalPlayer.Center) < 3000) //inflict confusion
-                        {
-                            if (!Main.LocalPlayer.HasBuff(BuffID.Confused))
-                            {
-                                int idle = WorldSavingSystem.MasochistModeReal ? 0 : ConfusionIdleTime;
-                                FargoSoulsUtil.AddDebuffFixedDuration(Main.LocalPlayer, BuffID.Confused, confusionThreshold + 10 + idle, false);
+                                if (Timer < 0)
+                                    Timer = 0;
+                                if (Timer == 0)
+                                {
+                                    PhaseTwo = true;
+                                    npc.ai[0] = -1; // phase 2
+                                    AvailableStates.Clear();
+                                    CloneFade = 1;
+
+                                    SoundEngine.PlaySound(SoundID.Roar, npc.Center);
+                                    npc.netUpdate = true;
+                                }
+
+                                Timer++;
+                                if (Timer == 60)
+                                {
+                                    StateReset();
+                                }
                             }
                             else
-                                Main.LocalPlayer.ClearBuff(BuffID.Confused);
+                                Timer--;
+                            break;
+                        }
+
+                        Timer++;
+                        if (Timer > 60 * 4)
+                        {
+                            StateReset();
                         }
                     }
-
-                    if (ConfusionTimer == confusionThreshold2 + 1)
+                    break;
+                case States.CreeperLance:
                     {
-                        if (ConfusionIdleTimer > 0)
+                        npc.velocity = npc.DirectionTo(Player.Center);
+                        Timer++;
+
+                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+                        if (Timer < TeleportTime + LanceTelegraphTime)
                         {
-                            ConfusionIdleTimer--;
-                            ConfusionTimer++; // stall
+                            LockVector1 = NPC.DirectionTo(Player.Center);
+                        }
+                        if (Timer > TeleportTime + LanceTelegraphTime + 140)
+                        {
+                            StateReset();
                         }
                     }
-                }
-                else if (ConfusionTimer == confusionThreshold2)
-                {
-                    //npc.netUpdate = true; //disabled because might be causing mp issues???
-                    //NetSync(npc);
-
-                    if (!Main.player[npc.target].HasBuff(BuffID.Confused))
+                    break;
+                case States.CreeperScissor:
                     {
-                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
-                        TelegraphConfusion(npc.Center);
+                        npc.velocity = npc.DirectionTo(Player.Center);
 
-                        IllusionTimer = 120 + 90;
-
-                        if (FargoSoulsUtil.HostCheck)
+                        if (Timer == 0)
                         {
-                            int type = ModContent.ProjectileType<BrainIllusionProj>(); //make illusions attack
-                            int alpha = (int)(255f * npc.life / npc.lifeMax);
+                            AI2 = Main.rand.NextBool() ? 1 : -1;
+                        }
+                        Timer++;
 
-                            void SpawnClone(Vector2 center)
+                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+
+                        if (Timer < TeleportTime)
+                        {
+                            LockVector1 = NPC.DirectionTo(Player.Center);
+                        }
+                        if (Timer > TeleportTime + 65 + 125)
+                        {
+                            StateReset();
+                        }
+                    }
+                    
+                    break;
+                case States.CreeperEject:
+                    {
+                        npc.velocity = npc.DirectionTo(Player.Center);
+
+                        Timer++;
+
+                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+
+                        if (Timer < TeleportTime)
+                        {
+                            LockVector1 = NPC.DirectionTo(Player.Center);
+                        }
+                        if (Timer > TeleportTime + 65 + 125)
+                        {
+                            StateReset();
+                        }
+                    }
+                    break;
+                case States.Confusion:
+                    StateReset();
+                    break;
+                case States.BloodLimb:
+                    StateReset();
+                    break;
+                case States.BigDash:
+                    {
+                        Timer++;
+
+                        int startTime = 40;
+                        int telegraphTime = startTime + 25;
+                        int dashTime = telegraphTime + 75;
+                        int endlagTime = 50;
+                        if (Timer < telegraphTime) // rear back
+                        {
+                            Vector2 dest = Player.Center + Vector2.UnitX.RotateRandom(MathHelper.TwoPi) * 480;
+                            if (Timer < startTime)
                             {
-                                int n = NPC.NewNPC(npc.GetSource_FromAI(), (int)center.X, (int)center.Y, ModContent.NPCType<BrainIllusionAttack>(), npc.whoAmI, npc.whoAmI, alpha);
-                                if (n != Main.maxNPCs)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                                NPC.Opacity -= 1f / startTime;
+                                NPC.velocity *= 0.9f;
+
                             }
-
-                            foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == type && p.ai[0] == npc.whoAmI && p.ai[1] == 0f))
+                            else if (Timer == startTime)
                             {
-                                if (p.Distance(Main.player[npc.target].Center) < 1000)
+                                NPC.Center = dest;
+                                NPC.netUpdate = true;
+                            }
+                            else
+                            {
+                                NPC.Opacity += 1f / 10;
+                                npc.velocity -= npc.DirectionTo(Player.Center) * 0.5f;
+                            }
+                        }
+                        else if (Timer < telegraphTime + dashTime) // forward
+                        {
+                            npc.velocity += npc.DirectionTo(Player.Center) * 0.55f;
+                            float maxSpeed = 25f;
+                            if (npc.velocity.Length() > maxSpeed)
+                                npc.velocity = npc.velocity.SafeNormalize(Vector2.Zero) * maxSpeed;
+                        }
+                        else
+                        {
+                            npc.velocity *= 0.97f;
+                            npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(Player.Center), 0.1f);
+                        }
+                        if (Timer > telegraphTime + dashTime + endlagTime)
+                        {
+                            StateReset();
+                            break;
+                        }
+                        // projs
+                        int projStart = telegraphTime + 50;
+                        if (Timer >= projStart && Timer < telegraphTime + dashTime)
+                        {
+                            int freq = 5;
+                            if (Timer % freq == 0)
+                            {
+                                float i = (Timer - projStart) / freq;
+                                i = (int)i;
+                                if (FargoSoulsUtil.HostCheck)
                                 {
-                                    //p.ai[1] = 1f;
-                                    //p.netUpdate = true;
+                                    int side = Timer % (2 * freq) == 0 ? 1 : -1;
+                                    Vector2 dir = (NPC.velocity.ToRotation() + side * MathHelper.PiOver2).ToRotationVector2();
+                                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.1f);
+                                    dir *= Main.rand.NextFloat(0.1f, 0.3f);
+                                    dir *= 20;
+                                    dir *= 1 + i % 3;
 
-                                    SpawnClone(p.Center);
+                                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, dir, ModContent.ProjectileType<BrainBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+
                                 }
-                                p.Kill();
                             }
+                        } 
+                    }
+                    break;
+                case States.CloneSpin:
+                    {
+                        float spinTime = 120;
+                        float dashTime = 80;
+                        float cycleTime = spinTime + dashTime;
+                        float timer = Timer % cycleTime;
+                        float cycles = 3;
+                        float totalTime = cycleTime * cycles;
+                        if (Timer < totalTime)
+                        {
+                            CloneFade -= 0.1f;
+                            if (CloneFade < 0)
+                                CloneFade = 0;
+                            if (timer == 0)
+                            {
+                                AI2 = Main.rand.NextBool() ? 1 : -1;
+                                NPC.netUpdate = true;
+                            }
+                                
+                            if (timer < spinTime)
+                            {
+                                float startup = 40;
+                                if (timer < startup)
+                                {
 
-                            Vector2 offset = npc.Center - Main.player[npc.target].Center;
-                            Vector2 spawnPos = Main.player[npc.target].Center;
+                                }
+                                else if (timer < startup + 20)
+                                {
+                                    npc.Opacity -= 0.05f;
+                                }
+                                else if (timer == startup + 20)
+                                {
+                                    Vector2 teleOffset = npc.Center - Player.Center;
+                                    switch (Main.rand.Next(4))
+                                    {
+                                        case 0:
+                                            break;
+                                        case 1:
+                                            teleOffset.X *= -1;
+                                            break;
+                                        case 2:
+                                            teleOffset.Y *= -1;
+                                            break;
+                                        case 3:
+                                            teleOffset *= -1;
+                                            break;
+                                    }
+                                    npc.Center = Player.Center + teleOffset;
+                                    npc.netUpdate = true;
+                                }
+                                else if (timer < startup + 40)
+                                {
+                                    npc.Opacity += 0.05f;
+                                }
+                                Vector2 offset = NPC.Center - Player.Center;
+                                offset.Normalize();
+                                offset *= 420;
+                                Vector2 dest = Player.Center + offset.RotatedBy(AI2 * MathHelper.TwoPi * 0.05f);
+                                float strength = 1f;
 
-                            SpawnClone(new Vector2(spawnPos.X + offset.X, spawnPos.Y + offset.Y));
-                            SpawnClone(new Vector2(spawnPos.X + offset.X, spawnPos.Y - offset.Y));
-                            SpawnClone(new Vector2(spawnPos.X - offset.X, spawnPos.Y + offset.Y));
-                            SpawnClone(new Vector2(spawnPos.X - offset.X, spawnPos.Y - offset.Y));
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, strength, strength);
+                            }
+                            else
+                            {
+                                
+                                if (timer - spinTime <= 9)
+                                {
+                                    npc.velocity *= 0.75f;
+                                    npc.velocity -= NPC.DirectionTo(Player.Center) * 2f;
+                                    LockVector1 = npc.DirectionTo(Player.Center);
+                                    if (timer - spinTime == 1)
+                                        SoundEngine.PlaySound(SoundID.ForceRoarPitched, npc.Center);
+                                }
+                                else
+                                {
+                                    npc.velocity += LockVector1 * 1.3f;
+                                    if (npc.velocity.Length() > 28f)
+                                        npc.velocity = npc.velocity.SafeNormalize(Vector2.Zero) * 28f;
+
+                                    float dif = FargoSoulsUtil.RotationDifference(npc.velocity, npc.DirectionTo(Player.Center));
+                                    dif = Math.Abs(dif);
+                                    if (timer > spinTime + 30 && dif > MathHelper.PiOver2)
+                                        Timer += (int)(cycleTime - timer);
+                                }
+                                    
+                            }
+                        }
+                        else
+                        {
+                            CloneFade += 0.1f;
+                            if (CloneFade > 1)
+                                CloneFade = 1;
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Player.Center + Player.DirectionTo(npc.Center) * 420, npc.velocity, 1f, 1f);
+                        }
+                        if (Timer > totalTime + 40)
+                        {
+                            CloneFade = 1;
+                            StateReset();
+                            break;
+                        }
+
+                        Timer++;
+                    }
+                    break;
+                case States.CloneShower:
+                    {
+                        Timer++;
+                        float totalTime = 440;
+
+                        Vector2 dest = Player.Center - Vector2.UnitY * 260;
+
+                        if (npc.Distance(Player.Center) < 160)
+                            npc.velocity -= npc.DirectionTo(Player.Center) * 4f;
+
+
+                        if (npc.velocity.Length() > 22f)
+                            npc.velocity = npc.velocity.SafeNormalize(Vector2.Zero) * 22f;
+
+                        int startTime = 50;
+                        if (Timer < startTime)
+                        {
+                            int teleTime = 20;
+                            if (Timer < teleTime)
+                            {
+                                NPC.Opacity -= 1f / teleTime;
+                                NPC.velocity *= 0.96f;
+                            }
+                            else if (Timer == teleTime)
+                            {
+                                NPC.Center = dest;
+                                NPC.netUpdate = true;
+                            }
+                            else
+                            {
+                                NPC.Opacity += 1f / 10;
+                                if (NPC.Opacity > 1)
+                                    NPC.Opacity = 1;
+
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
+                            }
+                        }
+                        if (Timer > startTime)
+                        {
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
+
+                            int brainFreq = 105;
+                            if (Timer % brainFreq == 0)
+                            {
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    int side = Timer % (brainFreq * 2) == 0 ? 1 : -1;
+
+                                    Vector2 dir = Vector2.UnitX * side;
+                                    NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, ModContent.NPCType<BrainClone>(), npc.whoAmI, side);
+                                }
+                            }
+                            if (Timer % 12 == 0)
+                            {
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    Vector2 dir = -Vector2.UnitY;
+                                    dir *= 4.8f;
+                                    float max = 6;
+                                    dir.X += MathF.Sin(Timer * MathHelper.PiOver2 / 23f);
+                                    dir.X = MathF.Sign(dir.X) * MathF.Pow(MathF.Abs(dir.X), 2f);
+                                    dir.X *= max;
+                                    Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                }
+                            }
+                        }
+                        
+
+                        if (Timer > totalTime)
+                        {
+                            StateReset();
                         }
                     }
-                    else
-                    {
-                        Vector2 offset = npc.Center - Main.player[npc.target].Center;
-                        Vector2 spawnPos = Main.player[npc.target].Center;
+                    break;
 
-                        LaserSpread(new Vector2(spawnPos.X + offset.X, spawnPos.Y + offset.Y));
-                        LaserSpread(new Vector2(spawnPos.X + offset.X, spawnPos.Y - offset.Y));
-                        LaserSpread(new Vector2(spawnPos.X - offset.X, spawnPos.Y + offset.Y));
-                        LaserSpread(new Vector2(spawnPos.X - offset.X, spawnPos.Y - offset.Y));
-                    }
-                }
-
-                if (--IllusionTimer < 0) //spawn illusions
-                {
-                    IllusionTimer = Main.rand.Next(5, 11);
-                    if (npc.life > npc.lifeMax / 2)
-                        IllusionTimer += 5;
-                    if (npc.life < npc.lifeMax / 10)
-                        IllusionTimer -= 2;
-                    if (WorldSavingSystem.MasochistModeReal)
-                        IllusionTimer -= 2;
-                    npc.netUpdate = true;
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Vector2 spawn = Main.player[npc.target].Center + Main.rand.NextVector2CircularEdge(1200f, 1200f);
-                        Vector2 speed = Main.player[npc.target].Center + Main.player[npc.target].velocity * 45f + Main.rand.NextVector2Circular(-600f, 600f) - spawn;
-                        speed = Vector2.Normalize(speed) * Main.rand.NextFloat(12f, 48f);
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawn, speed, ModContent.ProjectileType<BrainIllusionProj>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 4f / 3), 0f, Main.myPlayer, npc.whoAmI);
-                    }
-                }
-
-                if (IllusionTimer > 60)
-                {
-                    if (npc.ai[0] == -1f && npc.localAI[1] < 80) //force a tp
-                    {
-                        npc.localAI[1] = 80f;
-                    }
-                    if (npc.ai[0] == -3f && npc.ai[3] > 200) //stay invis
-                    {
-                        npc.dontTakeDamage = true;
-                        npc.ai[0] = -3f;
-                        npc.ai[3] = 255;
-                        npc.alpha = 255;
-                        return false;
-                    }
-                }
-                if (IllusionTimer == 60)
-                {
-                    npc.localAI[1] = 120;
-                    npc.ai[0] = -1;
-                }
             }
-            else if (!npc.dontTakeDamage)
-            {
-                EnteredPhase2 = true;
 
-                if (FargoSoulsUtil.HostCheck) //spawn illusions
-                {
-                    bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-                    int type = recolor ? ModContent.NPCType<BrainIllusion2>() : ModContent.NPCType<BrainIllusion>();
-
-                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, type, npc.whoAmI, npc.whoAmI, -1, 1);
-                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, type, npc.whoAmI, npc.whoAmI, 1, -1);
-                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, type, npc.whoAmI, npc.whoAmI, 1, 1);
-
-                    for (int i = 0; i < Main.maxProjectiles; i++) //clear old golden showers
-                    {
-                        if (Main.projectile[i].active && Main.projectile[i].type == ModContent.ProjectileType<GoldenShowerHoming>())
-                            Main.projectile[i].Kill();
-                    }
-                }
-            }
 
             EModeUtils.DropSummon(npc, ItemID.BloodySpine, NPC.downedBoss2, ref DroppedSummon);
 
             npc.defense = 0;
             npc.defDefense = 0;
 
-            return base.SafePreAI(npc);
+            return false;
         }
+        public void Teleport(int timerStart, int timerEnd, Vector2 destination)
+        {
+            int teleTimer = Timer - timerStart;
+            int teleDuration = timerEnd - timerStart;
+            float fadeIncrement = 1f / (teleDuration / 2.5f);
+
+            if (teleTimer < teleDuration / 2)
+            {
+                if (NPC.Opacity > 0f)
+                    NPC.Opacity -= fadeIncrement;
+                else
+                    NPC.Opacity = 0f;
+            }
+            else if (teleTimer == teleDuration / 2)
+            {
+                NPC.Center = destination;
+                NPC.netUpdate = true;
+                foreach (var otherNPC in Main.ActiveNPCs)
+                {
+                    if (otherNPC.TypeAlive(NPCID.Creeper) && otherNPC.GetGlobalNPC<Creeper>().BrainIndex == NPC.whoAmI)
+                    {
+                        otherNPC.Center = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
+                        otherNPC.velocity = otherNPC.velocity.SafeNormalize(Vector2.UnitX);
+                        otherNPC.netUpdate = true;
+                    }
+                }
+            }
+            else
+            {
+                if (NPC.Opacity < 1f)
+                    NPC.Opacity += fadeIncrement;
+                else
+                    NPC.Opacity = 1f;
+            }
+        }
+        public void StateReset()
+        {
+            Timer = 0;
+            RandomizeState();
+        }
+        void RandomizeState() // cycles between attacks in a random order: for increased variety
+        {
+            List<int> GetAttacks()
+            {
+                List<int> attacks = AvailableStates.ToArray().ToList(); // copy
+
+                attacks.Remove((int)State); // just to make sure
+
+                if (attacks.Count == 0)
+                {
+                    AvailableStates.Clear();
+                    if (PhaseTwo)
+                        AvailableStates.AddRange(P2Attacks);
+                    else
+                        AvailableStates.AddRange(P1Attacks);
+                    AvailableStates.Remove(State); //avoid possible repeat after refilling list
+                    attacks = GetAttacks();
+                }
+
+                return attacks;
+            }
+
+            int index;
+            var attacks = GetAttacks();
+            if (FargoSoulsUtil.HostCheck) //only run for host in mp, will sync to others
+            {
+                index = Main.rand.Next(attacks.Count);
+                State = attacks[index];
+                AvailableStates.Remove(State);
+            }
+
+            if (!PhaseTwo)
+            {
+                if (Creepers < 7)
+                {
+                    State = (int)States.Idle;
+                }
+            }
+            NPC.netUpdate = true;
+        }
+        #endregion
+
         public override Color? GetAlpha(NPC npc, Color drawColor)
         {
             if (!ManuallyDrawing)
@@ -455,6 +623,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+
             if (CloneFade > 0)
             {
                 Asset<Texture2D> texture = TextureAssets.Npc[npc.type];
@@ -470,17 +639,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.position.Y - screenPos.Y + (float)npc.height - (float)texture.Height() * npc.scale / (float)Main.npcFrameCount[npc.type] + 4f + halfSize.Y * npc.scale + num36 + num35 + npc.gfxOffY);
 
                 // glow
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
-                if (GlowOpacity < 1)
-                    GlowOpacity += 0.1f;
-                Color glowColor = npc.GetAlpha(Color.DarkRed) * GlowOpacity;
-                for (int i = 0; i < 12; i++)
-                {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * i / 12f).ToRotationVector2() * 6f;
-
-                    spriteBatch.Draw(texture.Value, drawPos + afterimageOffset, npc.frame, glowColor, npc.rotation, halfSize, npc.scale, effects, 0f);
-                }
-                Main.spriteBatch.ResetToDefault();
                 spriteBatch.Draw(texture.Value, drawPos, npc.frame, color, npc.rotation, halfSize, npc.scale, effects, 0f);
                 ManuallyDrawing = false;
                 //Main.EntitySpriteDraw(texture, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY + Main.NPCAddHeight(npc)), npc.frame, color, npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0);
@@ -539,6 +697,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int IchorAttackTimer;
 
+        public int BrainIndex = -1;
+        public int MyIndex;
+        public int MyIndexCache;
+        public int Creepers;
+        public int State;
+
+        public Vector2 LockVector1;
+
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
@@ -558,8 +724,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.2);
-
-            IchorAttackTimer = Main.rand.Next(60 * NPC.CountNPCS(NPCID.Creeper)) + Main.rand.Next(61) + 60;
         }
 
         public override void OnFirstTick(NPC npc)
@@ -573,28 +737,203 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool result = base.SafePreAI(npc);
 
-            if (--IchorAttackTimer < 0)
+            if (BrainIndex < 0)
             {
-                IchorAttackTimer = 60 * NPC.CountNPCS(NPCID.Creeper) - 30;
-                if (IchorAttackTimer >= 60)
-                    IchorAttackTimer += Main.rand.Next(-30, 31);
+                if (NPC.AnyNPCs(NPCID.BrainofCthulhu))
+                    BrainIndex = Main.npc.Where(n => n.TypeAlive(NPCID.BrainofCthulhu)).OrderBy(n => n.DistanceSQ(npc.Center)).First().whoAmI;
+            }
 
-                if (npc.HasPlayerTarget && FargoSoulsUtil.HostCheck)
-                {
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, 10f * npc.DirectionFrom(Main.player[npc.target].Center).RotatedByRandom(Math.PI),
-                        ModContent.ProjectileType<GoldenShowerHoming>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.target, -60f);
-                }
+            NPC brain = Main.npc[BrainIndex];
+            var brainAI = brain.GetGlobalNPC<BrainofCthulhu>();
 
+            
+
+            if (brain == null)
+                return result;
+
+            npc.Opacity = brain.Opacity;
+
+            int teleportTime = BrainofCthulhu.TeleportTime;
+            float indexFrac = 0f;
+            if (Creepers > 0)
+                indexFrac = (float)MyIndexCache / Creepers;
+            int timer = brainAI.Timer;
+
+            // update variables when selecting new state
+            // this is so that positioning doesn't suddenly change when you kill another creeper; changing indexFrac
+            int newState = brainAI.State;
+            if (State != newState)
+            {
+                State = newState;
                 npc.netUpdate = true;
-                NetSync(npc);
+                MyIndexCache = MyIndex;
+                Creepers = brainAI.Creepers;
             }
 
-            if (IchorAttackTimer % 60 == 0) //update timer periodically for if player suddenly kills a lot of creepers at once
+            void IdleAI(float strength = 1f, float coreMult = 1f)
             {
-                IchorAttackTimer = Math.Min(IchorAttackTimer, 60 * NPC.CountNPCS(npc.type));
+                if (npc.Distance(brain.Center) > brain.width * 1f * coreMult)
+                {
+                    Vector2 dest = Main.rand.NextVector2FromRectangle(brain.Hitbox);
+                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 0.6f * strength, 0.6f * strength);
+                }
+                else
+                {
+                    if (npc.velocity.Length() < 6f)
+                        npc.velocity *= 1.01f;
+                }
             }
+            switch ((BrainofCthulhu.States)State)
+            {
+                case BrainofCthulhu.States.Idle:
+                    {
+                        if (brainAI.Creepers < 7)
+                        {
+                            IdleAI(1.25f, 0.25f);
+                            if (timer < -80 && Main.rand.NextBool(10))
+                            {
+                                
+                                npc.StrikeInstantKill();
+                            }
+                        }
+                        else
+                            IdleAI();
+                    }
+                    break;
+                case BrainofCthulhu.States.CreeperLance:
+                    {
+                        int side = MyIndex % 2 == 0 ? 1 : -1;
 
-            return result;
+                        if (timer <= teleportTime * 0.6f)
+                        {
+                            IdleAI();
+                        }
+                        else
+                        {
+                            int telegraphTime = teleportTime + brainAI.LanceTelegraphTime;
+
+                            Vector2 basePos = brain.Center;
+                            Vector2 dir = brainAI.LockVector1;
+
+                            float offset = brain.width * 1.2f;
+
+                            basePos += dir.RotatedBy(side * MathHelper.PiOver2) * offset;
+                            basePos += dir * offset * 0.3f;
+
+                            Vector2 lanceDirection = basePos.DirectionTo(brainAI.Player.Center);
+
+                            
+
+                            if (timer < telegraphTime)
+                            {
+                                Vector2 desiredPos = basePos + lanceDirection * (indexFrac - 0.6f) * 420f;
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.75f, 0.75f);
+                                LockVector1 = lanceDirection;
+                            }
+                            else 
+                            {
+                                if (timer <= telegraphTime + 22)
+                                {
+                                    npc.velocity = Vector2.Lerp(npc.velocity, LockVector1 * 28f, 0.08f);
+                                    if (brain.HasPlayerTarget)
+                                    {
+                                        npc.velocity = npc.velocity.RotateTowards(npc.DirectionTo(Main.player[brain.target].Center).ToRotation(), 0.01f);
+                                    }
+                                    
+                                }
+
+                                if (timer > telegraphTime + 44 - MyIndex)
+                                {
+                                    IdleAI(1.25f, 0.2f);
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case BrainofCthulhu.States.CreeperScissor:
+                    {
+
+                        int startTime = (teleportTime / 2) + 2;
+
+
+                        if (timer <= startTime)
+                        {
+                            IdleAI();
+                        }
+                        else
+                        {
+                            float max = 7;
+                            float frac = indexFrac;
+                            if (Creepers > max)
+                            {
+                                if (MyIndex >= max)
+                                {
+                                    IdleAI();
+                                    break;
+                                }
+                                frac = MyIndexCache / max;
+                            }
+                            int side = brainAI.AI2;
+
+                            float angle = -side * MathHelper.PiOver2 * 2.2f;
+
+                            int attackTime = teleportTime + 120;
+
+                            angle += side * MathHelper.TwoPi * 0.8f * timer / (float)attackTime;
+
+                            Vector2 basePos = brain.Center;
+                            Vector2 dir = brainAI.LockVector1.RotatedBy(angle);
+                            
+
+                            float offset = npc.width / 2 + 1100f * frac;
+
+                            if (timer < attackTime)
+                            {
+                                Vector2 desiredPos = basePos + dir * offset;
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.9f, 0.9f);
+                            }
+                            else
+                            {
+                                IdleAI(1.25f, 0.2f);
+                            }
+                        }
+                    }
+                    break;
+                case BrainofCthulhu.States.CreeperEject:
+                    {
+                        int side = (MyIndex % 3) switch { 1 => 1, 2 => -1, _ => 0 };
+
+                        if (timer <= teleportTime * 0.55f)
+                        {
+                            IdleAI();
+                        }
+                        else
+                        {
+                            int attackTime = teleportTime + 30;
+                            float angle = side * MathHelper.PiOver2 * 0.3f;
+                            Vector2 basePos = brain.Center;
+                            Vector2 dir = brainAI.LockVector1.RotatedBy(angle);
+                            dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.15f);
+                            float offset = brain.width * 0.64f;
+
+                            if (timer < attackTime)
+                            {
+                                Vector2 desiredPos = basePos + dir * offset;
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.9f, 0.9f);
+                            }
+                            else if (timer < attackTime + 35f)
+                            {
+                                npc.velocity += brain.DirectionTo(npc.Center) * 0.8f;
+                            }
+                            else
+                            {
+                                IdleAI(1.25f, 0.2f);
+                            }
+                        }
+                    }
+                    break;
+            }
+            return false;
         }
         public override void SafeModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
         {

@@ -9,6 +9,7 @@ using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.Patreon;
+using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -130,6 +131,9 @@ namespace FargowiltasSouls.Content.Items
             if (item.healLife > 0 && item.potion && player.HasBuff(BuffID.PotionSickness))
             {
                 PatreonPlayer.Lumina_ConsumePotion(player);
+                if (player.HasEffect<StargazerEffect>())
+                    StargazerEffect.StargazerSpawnStars(player, item.healLife);
+
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
                     if (item.type == ItemID.Mushroom)

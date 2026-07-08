@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2Top);
             TileObjectData.newTile.StyleLineSkip = 2;
-            TileObjectData.newAlternate.DrawYOffset = -2;
+            TileObjectData.newTile.DrawYOffset = -2;
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
             TileObjectData.newAlternate.AnchorTop = new Terraria.DataStructures.AnchorData(Terraria.Enums.AnchorType.Platform, TileObjectData.newTile.Width, 0);

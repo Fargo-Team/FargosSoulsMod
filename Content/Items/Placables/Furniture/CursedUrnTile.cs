@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             b = 0.3f;
         }
 
-        public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
+        public static List<int> CoolItems => [ModContent.ItemType<Soulpiercer>(), ModContent.ItemType<SoulLight>(), ItemID.ThunderStaff, ModContent.ItemType<VagrantCurse>()];
         public static List<int> Items => [.. CoolItems, ModContent.ItemType<ForbiddenScarab>()];
 
         public override IEnumerable<Item> GetItemDrops(int i, int j)

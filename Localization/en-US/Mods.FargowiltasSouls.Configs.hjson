@@ -234,6 +234,11 @@ SoulConfig: {
 		Label: "[i:FargowiltasSouls/ScientificRailgun] [c/ffffff:{$Mods.FargowiltasSouls.Items.ScientificRailgun.DisplayName}]"
 		Tooltip: ""
 	}
+
+	PatreonGlasses: {
+		Label: "[i:FargowiltasSouls/StargazersSpectacles] [c/ffffff:{$Mods.FargowiltasSouls.Items.StargazersSpectacles.DisplayName}]"
+		Tooltip: ""
+	}
 }
 
 RespawnPreventionSetting: {

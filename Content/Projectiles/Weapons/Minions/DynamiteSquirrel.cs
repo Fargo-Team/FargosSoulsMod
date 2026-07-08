@@ -102,6 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
 
                         Vector2 pawpos = -Projectile.direction > 0 ? (trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation - MathHelper.Pi)) : trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation + MathHelper.Pi + MathHelper.PiOver2);
+                        SoundEngine.PlaySound(SoundID.Item169 with { Pitch = 0.6f }, pawpos);
                         for (int i = 0; i < 10; i++)
                         {
                             Dust d = Dust.NewDustPerfect(pawpos + Projectile.velocity / 10, DustID.Smoke);
@@ -345,7 +346,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle rectangle = texture.Frame(2, Main.projFrames[Type], FrameX, Projectile.frame);
             Vector2 origin = rectangle.Size() / 2f;
-            Vector2 drawpos = Projectile.Center - Vector2.UnitY * 1;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Color c = lightColor;
@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 c = Color.Lerp(Color.White, Color.Orange, (ExplosionTimer - 480) / 120) * lightLevel;
                 c.A = 255;
             }
-            Main.EntitySpriteDraw(texture, drawpos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(c), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture, Projectile.GetDrawPosition(), rectangle, Projectile.GetAlpha(c), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

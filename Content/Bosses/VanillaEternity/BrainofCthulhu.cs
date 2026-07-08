@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             CloneShower // hovers above you and vibrates, raining blood projs, while sending clone to sides to dash horizontally at you
         }
         public List<int> P1Attacks = [(int)States.CreeperLance, (int)States.CreeperScissor, (int)States.CreeperEject];
-        public List<int> P2Attacks = [(int)States.Confusion, (int)States.BloodLimb, (int)States.BigDash, (int)States.CloneSpin, (int)States.CloneShower];
+        public List<int> P2Attacks = [(int)States.BigDash, (int)States.CloneSpin, (int)States.CloneShower];
 
         // ai vars
         public NPC NPC;
@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int Creepers;
 
         public static int TeleportTime => 80;
-        public int LanceTelegraphTime => 40;
+        public int LanceTelegraphTime => 25;
 
         // visual
 
@@ -279,16 +279,27 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         int startTime = 40;
                         int telegraphTime = startTime + 25;
-                        int dashTime = telegraphTime + 85;
+                        int dashTime = telegraphTime + 75;
                         int endlagTime = 50;
                         if (Timer < telegraphTime) // rear back
                         {
-                            if (Timer < startTime - 5)
-                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Player.Center + Player.DirectionTo(npc.Center) * 420, npc.velocity, 1f, 1f);
-                            else if (Timer < startTime)
-                                npc.velocity *= 0.92f;
+                            Vector2 dest = Player.Center + Vector2.UnitX.RotateRandom(MathHelper.TwoPi) * 480;
+                            if (Timer < startTime)
+                            {
+                                NPC.Opacity -= 1f / startTime;
+                                NPC.velocity *= 0.9f;
+
+                            }
+                            else if (Timer == startTime)
+                            {
+                                NPC.Center = dest;
+                                NPC.netUpdate = true;
+                            }
                             else
-                                npc.velocity -= npc.DirectionTo(Player.Center) * 0.55f;
+                            {
+                                NPC.Opacity += 1f / 10;
+                                npc.velocity -= npc.DirectionTo(Player.Center) * 0.5f;
+                            }
                         }
                         else if (Timer < telegraphTime + dashTime) // forward
                         {
@@ -442,21 +453,42 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         float totalTime = 440;
 
                         Vector2 dest = Player.Center - Vector2.UnitY * 260;
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
 
                         if (npc.Distance(Player.Center) < 160)
                             npc.velocity -= npc.DirectionTo(Player.Center) * 4f;
-                        if (npc.Center.Y > Player.Bottom.Y)
-                            npc.velocity.X += Player.HorizontalDirectionTo(NPC.Center);
+
 
                         if (npc.velocity.Length() > 22f)
                             npc.velocity = npc.velocity.SafeNormalize(Vector2.Zero) * 22f;
 
-                        if (npc.Distance(dest) < 40 && Timer < 90)
-                            Timer = 90;
-                        if (Timer > 90)
+                        int startTime = 50;
+                        if (Timer < startTime)
                         {
-                            int brainFreq = 85;
+                            int teleTime = 20;
+                            if (Timer < teleTime)
+                            {
+                                NPC.Opacity -= 1f / teleTime;
+                                NPC.velocity *= 0.96f;
+                            }
+                            else if (Timer == teleTime)
+                            {
+                                NPC.Center = dest;
+                                NPC.netUpdate = true;
+                            }
+                            else
+                            {
+                                NPC.Opacity += 1f / 10;
+                                if (NPC.Opacity > 1)
+                                    NPC.Opacity = 1;
+
+                                npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
+                            }
+                        }
+                        if (Timer > startTime)
+                        {
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, 1f, 1f);
+
+                            int brainFreq = 105;
                             if (Timer % brainFreq == 0)
                             {
                                 if (FargoSoulsUtil.HostCheck)
@@ -783,10 +815,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Vector2 basePos = brain.Center;
                             Vector2 dir = brainAI.LockVector1;
 
-                            float offset = brain.width * 0.8f;
+                            float offset = brain.width * 1.2f;
 
                             basePos += dir.RotatedBy(side * MathHelper.PiOver2) * offset;
-                            basePos += dir * offset * 0.5f;
+                            basePos += dir * offset * 0.3f;
 
                             Vector2 lanceDirection = basePos.DirectionTo(brainAI.Player.Center);
 
@@ -803,6 +835,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (timer <= telegraphTime + 22)
                                 {
                                     npc.velocity = Vector2.Lerp(npc.velocity, LockVector1 * 28f, 0.08f);
+                                    if (brain.HasPlayerTarget)
+                                    {
+                                        npc.velocity = npc.velocity.RotateTowards(npc.DirectionTo(Main.player[brain.target].Center).ToRotation(), 0.01f);
+                                    }
+                                    
                                 }
 
                                 if (timer > telegraphTime + 44 - MyIndex)
@@ -873,7 +910,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else
                         {
                             int attackTime = teleportTime + 30;
-                            float angle = side * MathHelper.PiOver2 * 0.75f;
+                            float angle = side * MathHelper.PiOver2 * 0.3f;
                             Vector2 basePos = brain.Center;
                             Vector2 dir = brainAI.LockVector1.RotatedBy(angle);
                             dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.15f);

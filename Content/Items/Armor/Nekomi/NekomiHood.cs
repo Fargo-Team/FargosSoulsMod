@@ -66,6 +66,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         public const int maxTokens = 9;
         public const int SuperAttackMaxWindow = 30;
 
+        public const int HealPerToken = 2;
+
         public static void NekomiSetBonusKey(Player player)
         {
             player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
@@ -82,6 +84,14 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                     np.NekomiMeter = 0;
                     np.NekomiAttackReadyTimer = 0;
 
+                    for (int i = 0; i < Main.maxProjectiles; i++)
+                    {
+                        Projectile p = Main.projectile[i];
+                        if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
+                            p.ai[2] = 1;
+                       
+                    }
+
                     if (Main.myPlayer == player.whoAmI)
                     {
                         ModContent.GetInstance<SuperAttackAchievement>().Condition.Complete();
@@ -95,11 +105,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                     {   
                         Projectile p = Main.projectile[i];
                         if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
-                        {
-                            p.ai[1] = 1;
-                            p.ai[2] = 1;
-                        }
-
+                            p.ai[1] = 1; 
                     }
 
                     if (hearts > 0)

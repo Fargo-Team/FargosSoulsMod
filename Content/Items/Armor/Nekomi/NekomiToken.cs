@@ -1,11 +1,18 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using Daybreak.Common.Mathematics;
+using Daybreak.Common.Rendering;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Armor.Nekomi
@@ -27,10 +34,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             Projectile.friendly = true;
             Projectile.netImportant = true;
             Projectile.FargoSouls().TimeFreezeImmune = true;
+            //Projectile.FargoSouls()
         }
 
-        public int index = 0;
-
+        public int index;
+        public int count;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -45,66 +53,62 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 return;
             }
 
-            Projectile.Center = player.Center + new Vector2(0, player.gfxOffY);
-            Projectile.Center.Floor();
+            bool goingToPlayer = Projectile.ai[1] == 1 || Projectile.ai[2] == 1;
+            bool fullChargeExpend = Projectile.ai[2] == 1;
+            bool prematureExpend = Projectile.ai[1] == 1;
+
             Projectile.timeLeft++;
 
-            List<Projectile> heart = Main.projectile.Where(p => p.TypeAlive(ModContent.ProjectileType<NekomiToken>())).ToList();
-            if (Projectile.ai[2] != 1)
+            List<Projectile> heart = [.. Main.projectile.Where(p => p.TypeAlive(ModContent.ProjectileType<NekomiToken>()))];
+            if (!goingToPlayer)
+            {
                 index = heart.IndexOf(Projectile) + 1;
+                count = heart.Count;
+            }
 
-            int realHeartCount = (int)((double)np.NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
-            if (index > realHeartCount && Projectile.ai[2] != 1)
+            int tokenCount = (int)((double)np.NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
+            if (index > tokenCount && !goingToPlayer)
                 Projectile.Kill();
 
-            if (player.ownedProjectileCounts[Projectile.type] > 0)
+            float rot = (index - 1) * MathF.Tau / count;
+
+            float interpolant = 0.2f;
+            Vector2 target = player.Center + Vector2.UnitX.RotatedBy(rot - MathHelper.PiOver2) * 70;
+
+            if (fullChargeExpend)
+                target = player.Center;
+            if (prematureExpend)
             {
-                if (player.whoAmI == Main.myPlayer)
-                {
-                    int threshold = Projectile.localAI[1] == 0 ? 300 : 5; //check more often when something seems off, check slower when everything seems normal
-                    if (++Projectile.localAI[0] > threshold)
-                    {
-                        Projectile.localAI[0] = 0;
-                        Projectile.localAI[1] = 0;
-                        for (int i = 0; i < Main.maxProjectiles; i++)
-                        {
-                            if (Main.projectile[i].active && Main.projectile[i].type == Projectile.type && Main.projectile[i].owner == Projectile.owner && Projectile.whoAmI != i)
-                            {
-                                if (Projectile.localAI[0] == Main.projectile[i].localAI[0])
-                                    Projectile.localAI[0] += 5; //deliberately desync
-                                if (Projectile.ai[0] == Main.projectile[i].ai[0])
-                                {
-                                    Projectile.ai[0]++;
-                                    Projectile.localAI[1] = 1;
-                                }
-                            }
-                        }
-                        Projectile.netUpdate = true;
-                    }
-
-                    if (Projectile.ai[0] >= player.ownedProjectileCounts[Projectile.type])
-                    {
-                        Projectile.ai[0] = 0;
-                        Projectile.localAI[1] = 1;
-                    }
-                }
-
-                Vector2 target = -70f * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / player.ownedProjectileCounts[Projectile.type] * (index - NekomiHood.maxTokens));
-                if (Projectile.ai[1] != 1)
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, target, 0.2f);
+                if (++Projectile.localAI[2] >= (index * 5) + 15)
+                    target = player.Center;
             }
-           
-            //Main.NewText(Projectile.ai[1] + ":" + " " + Projectile.localAI[2]);
-           // Main.NewText((index * 15) + 25);
-            if (Projectile.ai[1] == 1)
+
+            Projectile.Center = Vector2.Lerp(Projectile.Center, target, interpolant);
+            Projectile.Center.Floor();
+
+            if (goingToPlayer)
             {
-                int threshold = (index * 5) + 25;
-                if (++Projectile.localAI[2] >= threshold)
+                if (Projectile.Distance(player.Center) <= 15)
                 {
-                    int healAmount = 2;
-                    player.HealEffect(2);
+                    if (fullChargeExpend)
+                    {
+                        Projectile.Kill();
+                        return;
+                    }
+
+                    byte color = (byte)(Main.rgbToHsl(Color.HotPink).X * 255f);
+                    ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
+                        {
+                            PositionInWorld = player.Center,
+                            MovementVector = player.velocity,
+
+                            UniqueInfoPiece = color
+                        });
+
+                    int healAmount = NekomiHood.HealPerToken;
+                    player.HealEffect(healAmount);
                     player.statLife += healAmount;
-                    Projectile.Kill();
+                    Projectile.Kill();           
                 }
             }
 
@@ -127,24 +131,15 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Vector2 origin = rectangle.Size() / 2f;
 
-            Color color26 = Projectile.GetAlpha(lightColor);
-
-            float interpolant = Projectile.localAI[2] / ((index * 5) + 25);
-            //Main.NewText(index);
-            //Main.NewText(interpolant);
-            //Vector2 scale = new(1);
             float scale = Projectile.scale;
-            //scale.Y = MathHelper.Lerp(1, 0.3f, interpolant);
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, SpriteEffects.None, 0);
+            Color color = Color.White * Projectile.Opacity;
+
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center.Floor() - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, color, Projectile.rotation, origin, scale, SpriteEffects.None, 0);
+
             return false;
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White * Projectile.Opacity * 0.9f;
         }
     }
 }

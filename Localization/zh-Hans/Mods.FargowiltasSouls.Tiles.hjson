@@ -20,3 +20,7 @@ PlanksChestTile: {
 // MutantStatueTile.MapEntry: Mutant Statue
 // TentTile.MapEntry: Tent
 // ChimesTile.MapEntry: Wind Chimes
+// BoxLanternTile.MapEntry: Box Lantern
+// BoxLanternTileDefaults.MapEntry: NOT A TILE
+// BoxLanternTileThree.MapEntry: Box Lantern
+// BoxLanternTileTwo.MapEntry: Box Lantern

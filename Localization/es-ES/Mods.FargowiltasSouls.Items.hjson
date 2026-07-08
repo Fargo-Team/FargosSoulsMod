@@ -4356,7 +4356,6 @@ Chimes: {
 	// DisplayName: Wind Chimes
 	// Tooltip: ""
 }
-
 StargazersSpectacles: {
 	// DisplayName: Stargazer's Spectacles
 	/* Tooltip:
@@ -4371,4 +4370,9 @@ StargazersSpectacles: {
 SoulLight: {
 	// DisplayName: Ghastlight
 	// Tooltip: Summons a drifted spirit to fight for you
+}
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
 }

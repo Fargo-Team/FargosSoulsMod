@@ -4436,3 +4436,8 @@ SoulLight: {
 	// DisplayName: Ghastlight
 	// Tooltip: Summons a drifted spirit to fight for you
 }
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
+}

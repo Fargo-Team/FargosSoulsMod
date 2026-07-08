@@ -1,10 +1,12 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Souls;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.PlayerDrawLayers
@@ -36,11 +38,19 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 {
                     var value = drawInfo.DrawDataCache[j];
                     value.position = drawInfo.DrawDataCache[j].position - drawPlayer.GetAdvancedShadow(i).Position + drawPlayer.GetAdvancedShadow(i + skip).Position;
+
                     if (value.rotation == drawPlayer.fullRotation)
                     {
                         value.ignorePlayerRotation = true;
                         value.rotation = drawPlayer.GetAdvancedShadow(i).Rotation;
                     }
+
+                    //do not include swung items/weapons in afterimages
+                    if (value.texture == TextureAssets.Item[drawInfo.drawPlayer.HeldItem.type].Value)
+                        continue;
+                    if (drawInfo.drawPlayer.HeldItem.glowMask != -1 && value.texture == TextureAssets.GlowMask[drawInfo.drawPlayer.HeldItem.glowMask].Value)
+                        continue;
+
                     value.shader = 108; //dye id for color only dye
                     value.color = c;
                     shadows.Add(value);

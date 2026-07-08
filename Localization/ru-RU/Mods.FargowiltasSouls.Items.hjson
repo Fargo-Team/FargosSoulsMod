@@ -31,13 +31,12 @@ AncientHallowEnchant: {
 	DisplayName: Зачарование древнего освящения
 	Tooltip:
 		'''
-		Призывает магический меч, который преследует ваш курсор
-		Нажмите ПКМ, чтобы взмахнуть им
-		Попадания мечом по вражеским выстрелам отразят их обратно во врага
-		Отражения перезаряжаются 15 секунд и могут влиять лишь на выстрелы, наносящие меньше 150 урона
+		Призывает волшебный меч сражаться за вас
+		Меч отражает любые вражеские снаряды, приближающиеся к вас, обратно
+		Отражение перезаряжкается 15 секунд
 		«Есть ли достаточно мощи в тебе, чтобы меня удержать?»
 		'''
-	WizardEffect: Урон меча увеличен, максимальный урон снаряда увеличен до 200
+	WizardEffect: Урон меча увеличен, отражение даёт кратковременную неуязвимость
 }
 
 AncientShadowEnchant: {
@@ -2588,11 +2587,6 @@ AbomsCurse: {
 	Tooltip: Должно быть использовано на поверхности
 }
 
-ChampionySigil: {
-	DisplayName: Чемпионский символ
-	Tooltip: Призывает чемпионов
-}
-
 DevisCurse: {
 	DisplayName: Проклятие Девиантт
 	Tooltip: ""
@@ -4354,6 +4348,37 @@ PlanksBeam: {
 }
 
 Tent: {
-	// DisplayName: Tent
+	DisplayName: Навес
 	// Tooltip: ""
+}
+
+SquirrelSkinCap: {
+	// DisplayName: Squirrel Skin Cap
+	// Tooltip: Increases whip speed by 10%
+}
+
+Chimes: {
+	// DisplayName: Wind Chimes
+	// Tooltip: ""
+}
+
+StargazersSpectacles: {
+	// DisplayName: Stargazer's Spectacles
+	/* Tooltip:
+		'''
+		Drinking healing potions generates up to 10 reflective stars
+		10% increased damage and 5% increased critical strike chance while any stars are active
+		Critical strikes deal 10% more damage for each star that exists
+		Stars can absorb half of the used healing potion's health in damage before shattering
+		''' */
+}
+
+SoulLight: {
+	// DisplayName: Ghastlight
+	// Tooltip: Summons a drifted spirit to fight for you
+}
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
 }

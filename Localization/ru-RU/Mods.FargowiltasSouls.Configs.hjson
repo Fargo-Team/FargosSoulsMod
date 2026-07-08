@@ -1,4 +1,4 @@
-﻿ClientConfig: {
+ClientConfig: {
 	DisplayName: Конфигурация: сторона клиента
 
 	Headers: {
@@ -207,6 +207,36 @@ SoulConfig: {
 
 	PatreonDogs: {
 		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonMadoka: {
+		// Label: "[i:FargowiltasSouls/FortissimoHairpin] [c/ffffff:Azureknight's set]"
+		// Tooltip: ""
+	}
+
+	PatreonRazor: {
+		// Label: "[i:FargowiltasSouls/RazorContainer] [c/ffffff:{$Mods.FargowiltasSouls.Items.RazorContainer.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonVest: {
+		// Label: "[i:FargowiltasSouls/EulogistsDoomsdayScenario] [c/ffffff:{$Mods.FargowiltasSouls.Items.EulogistsDoomsdayScenario.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonTopHat: {
+		// Label: "[i:FargowiltasSouls/VermillionTopHat] [c/ffffff:{$Mods.FargowiltasSouls.Items.VermillionTopHat.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonRailgun: {
+		// Label: "[i:FargowiltasSouls/ScientificRailgun] [c/ffffff:{$Mods.FargowiltasSouls.Items.ScientificRailgun.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonGlasses: {
+		// Label: "[i:FargowiltasSouls/StargazersSpectacles] [c/ffffff:{$Mods.FargowiltasSouls.Items.StargazersSpectacles.DisplayName}]"
 		// Tooltip: ""
 	}
 }

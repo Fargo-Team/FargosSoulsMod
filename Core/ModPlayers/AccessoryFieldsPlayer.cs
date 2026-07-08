@@ -33,6 +33,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         #region minions
         public bool SquirrelMinion;
+        public bool SoulMinion;
         public bool BrainMinion;
         public bool EaterMinion;
         public bool PixieMinion;

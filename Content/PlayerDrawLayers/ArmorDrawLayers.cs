@@ -168,6 +168,10 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (player.body != EquipLoader.GetEquipSlot(Mod, "SquirrelBreastplate", EquipType.Body))
                 return false;
 
+            //only one tail can exist at a time
+            if (player.legs == EquipLoader.GetEquipSlot(Mod, "NekomiLeggings", EquipType.Legs))
+                return false;
+
             return true;
         }
 
@@ -186,7 +190,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             if (!player.isDisplayDollOrInanimate && (player.velocity != Vector2.Zero || !player.ItemTimeIsZero))
             {
-                if (++fargoplayer.ArmorTailFrameCounter >= 5)
+                if (!Main.gamePaused && ++fargoplayer.ArmorTailFrameCounter >= 5)
                 {
                     fargoplayer.ArmorTailFrame++;
                     fargoplayer.ArmorTailFrameCounter = 0;
@@ -196,11 +200,10 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                     }
                 }
             }
-            else
-                fargoplayer.ArmorTailFrame = 0;
+            else fargoplayer.ArmorTailFrame = 0;
 
             DrawData shoulderitem = new DrawData(texture,
-                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition,
+                (new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) + (float)(drawInfo.drawPlayer.width / 2)), (int)(drawInfo.Position.Y - Main.screenPosition.Y + (float)drawInfo.drawPlayer.height - (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) + drawInfo.drawPlayer.bodyPosition + new Vector2(drawInfo.drawPlayer.bodyFrame.Width / 2, drawInfo.drawPlayer.bodyFrame.Height / 2) + shoulderPosition).Floor(),
                 new Rectangle?(rect),
                 drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorBody, drawInfo.shadow),
                 drawInfo.drawPlayer.bodyRotation,
@@ -255,7 +258,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             int frame = drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height;
             Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
 
-            DrawData item = new(texture, Position, textureFrame, drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, textureFrame.Size() / 2f, 1f, drawInfo.playerEffect);
+            DrawData item = new(texture, Position.Floor(), textureFrame, drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, textureFrame.Size() / 2f, 1f, drawInfo.playerEffect);
             item.shader = drawInfo.cHead;
             drawInfo.DrawDataCache.Add(item);
             return;
@@ -327,6 +330,55 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
     }
     #endregion
 
+    #region Squirrel Skin Cap
+    public class SquirrelCap : PlayerDrawLayer
+    {
+        public int maxFrames = 20;
+        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Head);
+
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+            if (drawInfo.shadow != 0)
+                return false;
+
+            if (player.head != EquipLoader.GetEquipSlot(Mod, "SquirrelSkinCap", EquipType.Head))
+                return false;
+
+            return true;
+        }
+
+        public override bool IsHeadLayer => true;
+
+        protected override void Draw(ref PlayerDrawSet drawInfo)
+        {
+            Player drawPlayer = drawInfo.drawPlayer;
+
+            Rectangle bodyFrame = drawInfo.drawPlayer.bodyFrame;
+
+            Vector2 Position = drawInfo.helmetOffset +
+                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) +
+                (float)(drawInfo.drawPlayer.width / 2)),
+                (int)(drawInfo.Position.Y - Main.screenPosition.Y +
+                (float)drawInfo.drawPlayer.height -
+                (float)drawInfo.drawPlayer.bodyFrame.Height + 6f)) +
+                drawInfo.drawPlayer.headPosition +
+                drawInfo.headVect +
+                new Vector2(drawPlayer.direction == -1 ? 4 : -4, 4);
+
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelSkinCap_HeadReal").Value;
+
+            int frame = drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height;
+            Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
+
+            DrawData item = new(texture, Position.Floor(), textureFrame, drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, textureFrame.Size() / 2f, 1f, drawInfo.playerEffect);
+            item.shader = drawInfo.cHead;
+            drawInfo.DrawDataCache.Add(item);
+            return;
+        }
+    }
+    #endregion
+
     #region Nekomi Armor
     public class NekomiTail : PlayerDrawLayer
     {
@@ -359,7 +411,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             if (!player.isDisplayDollOrInanimate)
             {
-                if (++fargoplayer.ArmorTailFrameCounter >= 5)
+                if (!Main.gamePaused && ++fargoplayer.ArmorTailFrameCounter >= 5)
                 {
                     fargoplayer.ArmorTailFrame++;
                     fargoplayer.ArmorTailFrameCounter = 0;

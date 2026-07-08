@@ -4,10 +4,12 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Armor.Squirrel;
+using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
+using FargowiltasSouls.Content.Patreon;
+using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -129,6 +131,9 @@ namespace FargowiltasSouls.Content.Items
             if (item.healLife > 0 && item.potion && player.HasBuff(BuffID.PotionSickness))
             {
                 PatreonPlayer.Lumina_ConsumePotion(player);
+                if (player.HasEffect<StargazerEffect>())
+                    StargazerEffect.StargazerSpawnStars(player, item.healLife);
+
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
                     if (item.type == ItemID.Mushroom)
@@ -304,11 +309,14 @@ namespace FargowiltasSouls.Content.Items
             }
 
             if (item.IsWeapon() && player.HasAmmo(item) && !(item.mana > 0 && player.statMana < item.mana) //non weapons and weapons with no ammo begone
-                && item.shoot == ProjectileID.None && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
+                 && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
             {
-                int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
-                modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
-                player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                if (item.shoot == ProjectileID.None)
+                {
+                    int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
+                    modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
+                    player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                }
 
                 if (modPlayer.BrambleArmor)
                 {
@@ -577,7 +585,7 @@ namespace FargowiltasSouls.Content.Items
                 //probably not the best way to do this but it works
                 if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
                 {
-                    int crit = Main.LocalPlayer.GetWeaponCrit(item);
+                    int crit = (int)(Main.LocalPlayer.GetTotalCritChance(item.DamageType) + 5E-06f);
                     if (crit > 0)
                         tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }

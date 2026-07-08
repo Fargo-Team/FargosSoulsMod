@@ -36,7 +36,7 @@ Bonez.DisplayName: 骸骨
 MechElectricOrbFriendly.DisplayName: 闪电球
 Dash.DisplayName: 洞察者冲刺
 Dash2.DisplayName: 洞察者冲刺
-DicerMine.DisplayName: 切肉机空雷
+// DicerOrbital.DisplayName: The Dicer
 DicerSpray.DisplayName: 切肉机空雷尖刺
 DicerYoyo.DisplayName: 切肉机
 DragonBreathProj.DisplayName: 巨龙之息
@@ -999,3 +999,6 @@ EmpressRitual.DisplayName: 女皇结界
 // BoneRain.DisplayName: Bone Rain
 // GoblinFlagAura.DisplayName: Goblin Flag Aura
 // BrainBomb.DisplayName: Brain Bomb
+// HallowReflectStar.DisplayName: Hallowed Missile
+// OrbitingStar.DisplayName: Orbiting Star
+// SoulMinion.DisplayName: Drifted Spirit

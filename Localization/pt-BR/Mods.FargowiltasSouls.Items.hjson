@@ -28,13 +28,12 @@ AncientHallowEnchant: {
 	// DisplayName: Ancient Hallowed Enchantment
 	/* Tooltip:
 		'''
-		Summons a magical sword that follows the direction of your mouse
-		Press <right> to slash with the sword
-		Slashing enemy projectiles reflects them back at the enemy
-		Reflects have a 15 second cooldown and can only affect projectiles that deal less than 150 damage
+		Summons a magical sword to fight for you
+		The sword will deflect enemy projectiles that get close to you and send them back at foes
+		Deflects have a 15 second cooldown
 		'Have you power enough to wield me?'
 		''' */
-	// WizardEffect: Sword damage increased, projectile damage cap increased to 200
+	// WizardEffect: Sword damage increased, deflects grant you brief invincibility
 }
 
 AncientShadowEnchant: {
@@ -594,7 +593,7 @@ ShroomiteEnchant: {
 		'Feito com cogumelos de verdade!'
 		'''
 	// AndMushroomPower: and grants the Mushroom Power buff
-	// WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and count increased
+	// WizardEffect: Mushroom Power stats increased to 25%, mushroom cloud damage and size increased
 }
 
 SilverEnchant: {
@@ -2690,11 +2689,6 @@ AbomsCurse: {
 	// Tooltip: Must be used on the surface
 }
 
-ChampionySigil: {
-	DisplayName: Símbolo meio Campeão
-	Tooltip: Invoca os Campeões
-}
-
 DevisCurse: {
 	DisplayName: Maldição da Deviantt
 	// Tooltip: ""
@@ -2801,7 +2795,7 @@ Eyeleash: {
 	/* Tooltip:
 		'''
 		Servants gather around you whilst spun, flying towards your cursor when released
-		'The mutilated carcass of a defeated foe...'
+		'I can see in the dark, you know!'
 		''' */
 }
 
@@ -2828,7 +2822,7 @@ TheSmallSting: {
 		50% chance to not consume ammo
 		Stingers will stick to enemies, hitting the same spot again will deal extra damage
 		Scales with your bee damage
-		'Repurposed from the abdomen of a defeated foe...'
+		'Experts rank the pain at a 4'
 		''' */
 }
 
@@ -3018,7 +3012,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		''' */
 }
 
@@ -3064,7 +3058,7 @@ LeashofCthulhu: {
 		Spawns homing servants whilst spun
 		Every 3rd direct hit with the leash causes the eye to break free and dash at enemies
 		Only one eye can be loose at a time
-		'The reward for a mighty rematch...'
+		'The question is... can you?'
 		''' */
 }
 
@@ -3104,7 +3098,7 @@ TheBigSting: {
 		Uses darts for ammo
 		Scales with your bee damage
 		66% chance to not consume ammo
-		'The reward for a mighty rematch...'
+		'No leather hat is brave enough for this stinger'
 		''' */
 }
 
@@ -3351,7 +3345,7 @@ Lightslinger: {
 	/* Tooltip:
 		'''
 		Converts bullets to hallowed shots of light
-		After hitting 40 shots, press <right> to fire a lightbomb
+		After hitting 40 shots, <right> to fire a lightbomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3480,7 +3474,7 @@ Blastbiter: {
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
-		'The rotting remains of a defeated foe...'
+		'Try to piece THAT back together!'
 		''' */
 }
 
@@ -3537,7 +3531,7 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
@@ -3655,7 +3649,7 @@ UmbraRegalia: {
 	// DisplayName: Umbra Regalia
 	/* Tooltip:
 		'''
-		Hold <left> to charge a spear toss
+		Hold to charge a spear toss
 		<right> to rapidly stab with the spear and steal life
 		Can continue to gain damage for a while after full charge
 		'The reward for a mighty rematch...'
@@ -3674,7 +3668,7 @@ ElectricWhip: {
 		{$CommonItemTooltip.Whips}
 		Flung directly outwards at a higher range
 		Strike enemies to fire jolts from nearby minions
-		'The lifeblood of a defeated foe...'
+		'It's the amps that kill, not the volts'
 		''' */
 }
 
@@ -4071,7 +4065,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4083,7 +4077,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4128,7 +4122,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Converts musket balls into special rounds that deal extra damage if you hit the center
+		Deals more damage when hitting the dead center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */
@@ -4415,4 +4409,35 @@ PlanksBeam: {
 Tent: {
 	// DisplayName: Tent
 	// Tooltip: ""
+}
+
+SquirrelSkinCap: {
+	// DisplayName: Squirrel Skin Cap
+	// Tooltip: Increases whip speed by 10%
+}
+
+Chimes: {
+	// DisplayName: Wind Chimes
+	// Tooltip: ""
+}
+
+StargazersSpectacles: {
+	// DisplayName: Stargazer's Spectacles
+	/* Tooltip:
+		'''
+		Drinking healing potions generates up to 10 reflective stars
+		10% increased damage and 5% increased critical strike chance while any stars are active
+		Critical strikes deal 10% more damage for each star that exists
+		Stars can absorb half of the used healing potion's health in damage before shattering
+		''' */
+}
+
+SoulLight: {
+	// DisplayName: Ghastlight
+	// Tooltip: Summons a drifted spirit to fight for you
+}
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
 }

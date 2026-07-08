@@ -2702,11 +2702,6 @@ AbomsCurse: {
 	Tooltip: 必须在地表使用
 }
 
-ChampionySigil: {
-	DisplayName: 英灵证章
-	Tooltip: 召唤英灵
-}
-
 DevisCurse: {
 	DisplayName: 戴薇安的诅咒
 	Tooltip: ""
@@ -2819,7 +2814,7 @@ Eyeleash: {
 	/* Tooltip:
 		'''
 		Servants gather around you whilst spun, flying towards your cursor when released
-		'The mutilated carcass of a defeated foe...'
+		'I can see in the dark, you know!'
 		''' */
 }
 
@@ -3054,7 +3049,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		''' */
 }
 
@@ -3104,7 +3099,7 @@ LeashofCthulhu: {
 		Spawns homing servants whilst spun
 		Every 3rd direct hit with the leash causes the eye to break free and dash at enemies
 		Only one eye can be loose at a time
-		'The reward for a mighty rematch...'
+		'The question is... can you?'
 		''' */
 }
 
@@ -3528,7 +3523,7 @@ Blastbiter: {
 		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
-		'The rotting remains of a defeated foe...'
+		'Try to piece THAT back together!'
 		''' */
 }
 
@@ -3585,7 +3580,7 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		<left> to resummon a dormant Cursed Coffin
+		Use to resummon a dormant Cursed Coffin
 		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
@@ -4115,7 +4110,7 @@ SilverSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4127,7 +4122,7 @@ TungstenSkewer: {
 		'''
 		Charge and throw the skewer
 		Skewer sticks to enemies and tiles
-		<left> again to pull yourself to it
+		Use again to pull yourself to it
 		<right> to cancel
 		'You're not getting away this time'
 		''' */
@@ -4172,7 +4167,7 @@ DesertEagle: {
 	// DisplayName: Desert Eagle
 	/* Tooltip:
 		'''
-		Converts musket balls into special rounds that deal extra damage if you hit the center
+		Deals more damage when hitting the dead center of foes
 		Reloads every 8 shots
 		<right> to manually reload
 		''' */
@@ -4459,4 +4454,35 @@ PlanksBeam: {
 Tent: {
 	// DisplayName: Tent
 	// Tooltip: ""
+}
+
+SquirrelSkinCap: {
+	// DisplayName: Squirrel Skin Cap
+	// Tooltip: Increases whip speed by 10%
+}
+
+Chimes: {
+	// DisplayName: Wind Chimes
+	// Tooltip: ""
+}
+
+StargazersSpectacles: {
+	// DisplayName: Stargazer's Spectacles
+	/* Tooltip:
+		'''
+		Drinking healing potions generates up to 10 reflective stars
+		10% increased damage and 5% increased critical strike chance while any stars are active
+		Critical strikes deal 10% more damage for each star that exists
+		Stars can absorb half of the used healing potion's health in damage before shattering
+		''' */
+}
+
+SoulLight: {
+	// DisplayName: Ghastlight
+	// Tooltip: Summons a drifted spirit to fight for you
+}
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
 }

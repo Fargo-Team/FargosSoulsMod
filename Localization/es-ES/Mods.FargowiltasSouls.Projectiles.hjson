@@ -36,9 +36,9 @@
 // MechElectricOrbFriendly.DisplayName: Electric Orb
 // Dash.DisplayName: Dash
 // Dash2.DisplayName: Dash2
-// DicerMine.DisplayName: Dicer Mine
+// DicerOrbital.DisplayName: The Dicer
 // DicerSpray.DisplayName: Dicer Spray
-// DicerYoyo.DisplayName: Dicer Yoyo
+// DicerYoyo.DisplayName: The Dicer
 // DragonBreathProj.DisplayName: Dragon's Breath
 // DragonFireball.DisplayName: Fireball
 // DragonFireballBoom.DisplayName: Fireball
@@ -386,7 +386,7 @@
 // EridanusRitual.DisplayName: Lunar Ritual
 // FlameburstMinion.DisplayName: Flameburst Minion
 // FriendRay.DisplayName: Love Ray
-// HallowSword.DisplayName: HallowSword
+// HallowSword.DisplayName: Hallow Sword
 // LunarCultist.DisplayName: Lunar Cultist
 // LunarCultistFireball.DisplayName: Fireball
 // LunarCultistIceMist.DisplayName: Ice Mist
@@ -510,7 +510,7 @@
 // RainCloud.DisplayName: Rain Cloud
 // ShadowBall.DisplayName: Shadow Ball
 // ShadowEnchantOrb.DisplayName: Shadow Orb
-// ShroomiteShroom.DisplayName: Shroom
+// ShroomiteShroom.DisplayName: Mushroom Cloud
 // Snowstorm.DisplayName: Snowstorm
 // SpookyScythe.DisplayName: Scythe
 // StardustKnife.DisplayName: Stardust Knife
@@ -998,4 +998,6 @@
 // SandWave.DisplayName: Sand Wave
 // BoneRain.DisplayName: Bone Rain
 // GoblinFlagAura.DisplayName: Goblin Flag Aura
-// BrainBomb.DisplayName: Brain Bomb
+// HallowReflectStar.DisplayName: Hallowed Missile
+// OrbitingStar.DisplayName: Orbiting Star
+// SoulMinion.DisplayName: Drifted Spirit

@@ -36,7 +36,7 @@ Bonez.DisplayName: Козте
 MechElectricOrbFriendly.DisplayName: Электрическая сфера
 Dash.DisplayName: Рывок
 Dash2.DisplayName: Рывок2
-DicerMine.DisplayName: Мина измельчителя
+// DicerOrbital.DisplayName: The Dicer
 DicerSpray.DisplayName: Распыление измельчителя
 DicerYoyo.DisplayName: Измельчитель йо-йо
 DragonBreathProj.DisplayName: Дыхание дракона
@@ -386,7 +386,7 @@ EridanusMinion.DisplayName: Эридан
 EridanusRitual.DisplayName: Лунный ритуал
 FlameburstMinion.DisplayName: Огнемётный миньон
 FriendRay.DisplayName: Луч любви
-HallowSword.DisplayName: СвятойМеч
+HallowSword.DisplayName: Святой меч
 LunarCultist.DisplayName: Культист-лунатик
 LunarCultistFireball.DisplayName: Огненный шар
 LunarCultistIceMist.DisplayName: Ледяной туман
@@ -994,8 +994,10 @@ AcornPileProjectile.DisplayName: Кучка желудей
 LooseSpikeBall.DisplayName: Шипастый шар
 ShadowMimicBallofFire.DisplayName: Шар огня
 // EscarghostSlam.DisplayName: Escarghost Slam
-// DestroyerWhipLaser.DisplayName: Death Laser
-// SandWave.DisplayName: Sand Wave
-// BoneRain.DisplayName: Bone Rain
+DestroyerWhipLaser.DisplayName: Лазер смерти
+SandWave.DisplayName: Песчаная волна
+BoneRain.DisplayName: Дождь костей
 // GoblinFlagAura.DisplayName: Goblin Flag Aura
-// BrainBomb.DisplayName: Brain Bomb
+HallowReflectStar.DisplayName: Святая ракета
+// OrbitingStar.DisplayName: Orbiting Star
+// SoulMinion.DisplayName: Drifted Spirit

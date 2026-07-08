@@ -24,10 +24,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = 1;
 
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 6;
+            //Projectile.usesIDStaticNPCImmunity = true;
+            //Projectile.idStaticNPCHitCooldown = 6;
         }
 
         public override void AI()
@@ -55,10 +55,5 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.ai[1] < 60)
                 Projectile.velocity *= 1.065f;
         }
-
-        /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-          {
-              target.immune[Projectile.owner] = 6;
-          }*/
     }
 }

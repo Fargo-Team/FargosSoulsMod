@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Squirrel
+namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
 {
     [AutoloadEquip(EquipType.Legs)]
     public class BrambleBattlemageLeggings : SoulsItem

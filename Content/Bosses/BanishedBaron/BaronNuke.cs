@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer >= Duration - 1)
             {
                 Projectile.tileCollide = false;
-                Projectile.alpha = 0;
+                Projectile.alpha = 255;
                 Projectile.position = Projectile.Center;
                 Projectile.width = ExplosionDiameter;
                 Projectile.height = ExplosionDiameter;
@@ -190,6 +190,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
+
+            new ShockwaveParticle(Projectile.Center, 50, 30).Spawn();
             /*
             for (int i = 0; i < 200; i++)
             {

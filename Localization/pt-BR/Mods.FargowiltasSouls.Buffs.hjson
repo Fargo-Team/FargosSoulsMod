@@ -807,3 +807,8 @@ DestroyerWhipDebuff: {
 	// DisplayName: Destroyer Whip Debuff
 	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }
+
+SoulMinionBuff: {
+	// DisplayName: Drifted Spirit
+	// Description: The drifted spirits will fight for you
+}

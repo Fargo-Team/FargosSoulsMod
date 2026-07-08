@@ -1,4 +1,6 @@
-﻿using Fargowiltas;
+﻿using System;
+using System.Linq;
+using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -23,12 +25,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -775,11 +776,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                             float val = Main.rand.NextFloat(2, 12);
                             float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                             Vector2 pos = Player.HandPosition.Value + val * 10 * Vector2.UnitX.RotatedBy(randRot);
-                            Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
+                            Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 1.8f);
                             d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
                             d.noGravity = true;
                             d.customData = Player;
                             d.fadeIn = 1;
+                            d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
                         }
                     }
                 }

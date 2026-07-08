@@ -1,3 +1,4 @@
+using Daybreak.Core.Hooks;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -605,6 +606,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return base.CheckDead(npc);
         }
 
+        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
+        {   
+            boundingBox = new((int)npc.position.X, (int)npc.position.Y - 18, 114, 132);
+        }
+
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
@@ -623,6 +629,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadProjectile(recolor, ProjectileID.Skull);
 
             LoadSpecial(recolor, ref TextureAssets.BoneArm, ref FargowiltasSouls.TextureBuffer.BoneArm, "Arm_Bone");
+
+            // Chippy Skeletron assets
+            // Do not load these until 1.4.5 or bad things will happen!! probably
+            //LoadGoreRange(recolor, 1399, 1402);
+            //LoadSpecial(recolor, ref TextureAssets.BoneArm3, ref FargowiltasSouls.TextureBuffer.BoneArm3, "Arm_Bone_3"); 
         }
 
         public int frameCounter;
@@ -631,13 +642,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool chippyMode = false;
             if (!recolor)
                 return true;
 
             Texture2D texture = TextureAssets.Npc[npc.type].Value;
             Texture2D glow = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/NPC_{NPCID.SkeletronHead}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int maxFrame = 7;
-            Rectangle rect = new(0, 108 * currentFrame, 80, 108);
+            Rectangle rect = new(0, 132 * (currentFrame + (chippyMode? 7 : 0)), 114, 132);
 
             if (frameCounter > 4)
             {
@@ -1570,6 +1582,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             bool shouldGhost = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors && rCurrentNPC.type == NPCID.SkeletronHand && rCurrentNPC.TryGetGlobalNPC<SkeletronHand>(out var hand) && hand != null && rCurrentNPC.dontTakeDamage;
             bool resprite = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
+            bool chippyMode = false;
             NPC npc = rCurrentNPC;
 
             if (rCurrentNPC.type != NPCID.SkeletronHand)
@@ -1615,10 +1628,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 float rotation5 = (float)Math.Atan2((double)num15, (double)num14) - 1.57f;
                 Color color5 = Lighting.GetColor((int)vector5.X / 16, (int)(vector5.Y / 16f));
-                Texture2D bonetexture = TextureAssets.BoneArm.Value;
+                Texture2D bonetexture = chippyMode? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/Arm_Bone_3", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value : TextureAssets.BoneArm.Value;
+                Rectangle rect = new Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height());
                 if (j == 1 && resprite)
+                {   
+                    rect = new Rectangle(0, 100 * (chippyMode? 1 : 0), 26, 100);
                     bonetexture = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/Arm_Bone_Humerus", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                mySpriteBatch.Draw(bonetexture, new Vector2(vector5.X - screenPos.X, vector5.Y - screenPos.Y), new Rectangle?(new Rectangle(0, 0, TextureAssets.BoneArm.Width(), TextureAssets.BoneArm.Height())), color5, rotation5, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
+                }
+                mySpriteBatch.Draw(bonetexture, new Vector2(vector5.X - screenPos.X, vector5.Y - screenPos.Y), rect, color5, rotation5, new Vector2((float)TextureAssets.BoneArm.Width() * 0.5f, (float)TextureAssets.BoneArm.Height() * 0.5f), 1f, SpriteEffects.None, 0f);
                 if (j == 0)
                 {
                     vector5.X += num14 * num16 / 2f;
@@ -1643,7 +1660,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     return;
                 }
-                Rectangle rect = npc.frame;
+                Rectangle rect = new Rectangle(0, 78 * (chippyMode? 1 : 0), 58, 78); //npc.frame;
                 var spef = SpriteEffects.None;
                 bool punch = false;
                 punch |= head.GetGlobalNPC<SkeletronHead>().P1State == (int)SkeletronHead.State.WindupPunches && npc.localAI[1] > 0;

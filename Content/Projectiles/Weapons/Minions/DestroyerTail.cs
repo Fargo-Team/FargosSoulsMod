@@ -16,12 +16,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 14;
-            Projectile.height = 14;
+            Projectile.width = Projectile.height = 16;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 300;
             Projectile.DamageType = DamageClass.Summon;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return lightColor;
+            return base.GetAlpha(lightColor);
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D glow = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "DestroyerTail_Glow").Value;
             int num214 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];
             int y6 = num214 * Projectile.frame;
-            Color color25 = Projectile.GetAlpha(Lighting.GetColor((int)(Projectile.Center.X / 16), (int)(Projectile.Center.Y / 16)));
+            Color color25 = Projectile.GetAlpha(lightColor);
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle(0, y6, texture2D13.Width, num214),
                 color25, Projectile.rotation - MathHelper.PiOver2, new Vector2(texture2D13.Width / 2f, num214 / 2f), Projectile.scale,
                 Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically, 0);
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if ((int)Main.time % 120 == 0) Projectile.netUpdate = true;
 
-            int num1038 = 30;
+            int num1038 = 16;
 
             bool flag67 = false;
             Vector2 value67 = Vector2.Zero;
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (!flag67) return;
 
-            Projectile.alpha -= 42;
+            Projectile.alpha -= 22;
             if (Projectile.alpha < 0) Projectile.alpha = 0;
             Projectile.velocity = Vector2.Zero;
             Vector2 vector134 = value67 - Projectile.Center;
@@ -127,15 +127,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 2; i++)
             {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 2f;
-                dust = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.RedTorch, -Projectile.velocity.X * 0.2f,
-                    -Projectile.velocity.Y * 0.2f, 100);
-                Main.dust[dust].velocity *= 2f;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.TheDestroyer, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 100);
+                if (Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else
+                {
+                    d.velocity *= 0.6f;
+                    d.scale *= 0.6f;
+                }
             }
             if (!Main.dedServ)
             {
@@ -150,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             int index = target.whoAmI;
             int headIdentity = (int)Projectile.ai[2];
             int headIndex = FargoSoulsUtil.GetProjectileByIdentity(Projectile.owner, headIdentity, ModContent.ProjectileType<DestroyerHead>());
-            if (headIndex != -1 && Main.projectile[headIndex] is Projectile p && (p.localNPCImmunity[index] != 0 || p.ModProjectile.CanHitNPC(target) == false))
+            if (headIndex == -1 || (Main.projectile[headIndex] is Projectile p && (p.localNPCImmunity[index] != 0 || p.ModProjectile.CanHitNPC(target) == false)))
                 return false;
 
             return base.CanHitNPC(target);

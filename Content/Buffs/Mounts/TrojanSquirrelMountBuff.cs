@@ -8,6 +8,7 @@ namespace FargowiltasSouls.Content.Buffs.Mounts
     public class TrojanSquirrelMountBuff : ModBuff
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Buffs/Mounts", Name);
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;

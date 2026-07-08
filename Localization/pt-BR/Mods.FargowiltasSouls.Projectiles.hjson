@@ -36,7 +36,7 @@ Bonez.DisplayName: Ossoz
 MechElectricOrbFriendly.DisplayName: Estrela das Sombras
 Dash.DisplayName: Corrida
 Dash2.DisplayName: Corrida2
-DicerMine.DisplayName: Mina do Cortador
+// DicerOrbital.DisplayName: The Dicer
 DicerSpray.DisplayName: Disparo do Cortador
 DicerYoyo.DisplayName: Ioiô do Cortador
 DragonBreathProj.DisplayName: Sopro do Dragão
@@ -998,4 +998,6 @@ PlasmaProj.DisplayName: Raio de Plasma
 // SandWave.DisplayName: Sand Wave
 // BoneRain.DisplayName: Bone Rain
 // GoblinFlagAura.DisplayName: Goblin Flag Aura
-// BrainBomb.DisplayName: Brain Bomb
+// HallowReflectStar.DisplayName: Hallowed Missile
+// OrbitingStar.DisplayName: Orbiting Star
+// SoulMinion.DisplayName: Drifted Spirit

@@ -2,7 +2,6 @@
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -27,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 1.5f;
-            Item.UseSound = SoundID.NPCDeath13;
+            Item.UseSound = SoundID.Item94 with { Volume = 0.6f, Pitch = 0.5f};
             Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.autoReuse = true;
@@ -35,10 +34,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.shootSpeed = 10f;
         }
 
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        public override Vector2? HoldoutOffset() => new Vector2(-12, 0);
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            FargoSoulsUtil.NewSummonProjectile(source, position, velocity, type, Item.damage, knockback, player.whoAmI);
-            return false;
+            damage = Item.damage;
         }
     }
 }

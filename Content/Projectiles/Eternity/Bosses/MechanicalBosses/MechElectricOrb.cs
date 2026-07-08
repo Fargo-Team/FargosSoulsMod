@@ -1,3 +1,4 @@
+using System;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -9,7 +10,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -170,20 +170,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
         {
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
 
-            //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 58, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, new Color(), 1.2f);
-            /*int Type = Main.rand.Next(16, 18);
-            if (Projectile.type == 503)
-                Type = 16;
-            if (!Main.dedServ)
-                Gore.NewGore(Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Type, 1f);*/
-            int dustID = ColorType switch
+            Color color = ColorType switch
             {
-                Blue => DustID.BlueTorch,
-                Green => DustID.GreenTorch,
-                Yellow => DustID.YellowTorch,
-                _ => DustID.RedTorch
+                Blue => Color.Teal,
+                Green => Color.Green,
+                Yellow => Color.Yellow,
+                _ => Color.Red
             };
-            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, dustID, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, new Color(), 1.2f);
+
+            for (int i = 0; i < 3; i++)
+            {
+                Vector2 dir = Vector2.Normalize(-Projectile.velocity.RotatedByRandom(MathF.PI)) * Main.rand.NextFloat();
+                float spd = Math.Max(2, Projectile.velocity.Length() / 4);
+                Particle p = new ElectricSpark(Projectile.Center, dir * spd, color * 0.7f, Main.rand.NextFloat(0.7f, 1f), 20);
+                p.Spawn();
+            }
+
             if (!Main.dedServ)
                 Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Main.rand.Next(16, 18), 1f);
         }

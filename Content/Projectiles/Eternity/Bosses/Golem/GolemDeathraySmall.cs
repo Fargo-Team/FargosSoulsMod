@@ -102,15 +102,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
             //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
+
             Projectile.position -= Projectile.velocity;
 
             TelegraphEffects();
         }
 
-        //public override bool? CanDamage()
-        //{
-        //    return false;
-        //}
+        public override bool? CanDamage()
+        {
+            return false;
+        }
 
         //public override Color? GetAlpha(Color lightColor)
         //{

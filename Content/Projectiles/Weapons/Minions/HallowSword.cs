@@ -1,17 +1,17 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
+﻿using System;
+using System.IO;
+using System.Linq;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameInput;
-using Terraria.Graphics.Capture;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -19,315 +19,282 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
     public class HallowSword : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
-        private Vector2 mousePos;
-        private int syncTimer;
-
-        public Vector2 handlePos = Vector2.Zero;
-        private int HitsLeft = 0;
-        public int SlashCDMax = 60 * 2;
-        public const int MaxDistance = 300;
-        public bool Reflected = false;
-        ref float SlashCD => ref Projectile.ai[1];
-
-        ref float SlashRotation => ref Projectile.localAI[0];
-        ref float SlashArc => ref Projectile.localAI[1];
-        ref float Action => ref Projectile.localAI[2];
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", "HallowSword");
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
-            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
         {
             Projectile.netImportant = true;
-            Projectile.CloneDefaults(ProjectileID.EmpressBlade);
-            AIType = -1;
-            Projectile.DamageType = DamageClass.Summon;
+            Projectile.width = Projectile.height = 10;
+            Projectile.penetrate = -1;
+            Projectile.ignoreWater = true;
+            Projectile.tileCollide = false;
+            Projectile.friendly = true;
             Projectile.minion = true;
-            Projectile.timeLeft = 18000;
-            Projectile.minionSlots = 0;
-            Projectile.hide = false;
-
-            Projectile.scale = 1;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 10; //only a 10 frame window where it hits anyways
+            Projectile.DamageType = DamageClass.Summon;
         }
+
+        public ref float AttackTimer => ref Projectile.ai[0];
+        public ref float ReflectingTimer => ref Projectile.ai[1];
+        public ref float SlashDist => ref Projectile.ai[2];
+        public float SlashPosRot = -1;
+        const int reflectTime = 40;
+
+        public float AfterimageRotStart;
+        public float AfterimageRotEnd;
 
         public override void SendExtraAI(BinaryWriter writer)
         {
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-            writer.Write(Action);
+            writer.Write(Projectile.localAI[0]);
+            writer.Write(SlashPosRot);
         }
+
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            float actionBuffer = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-                Action = actionBuffer;
-            }
+            Projectile.localAI[0] = reader.ReadSingle();
+            SlashPosRot = reader.Read();
         }
 
-        //actions:
-        //0: idle
-        //1: slashing
-        //2: recovering
+        public override bool? CanDamage() => AttackTimer <= 100 && AttackTimer > 90 ? base.CanDamage() : false;
+
         public override void AI()
         {
-            if (handlePos == Vector2.Zero)
-            {
-                handlePos = Projectile.position + Vector2.UnitY * Projectile.height;
-            }
             Player player = Main.player[Projectile.owner];
-
-            if (player.whoAmI == Main.myPlayer && (player.dead || !player.HasEffect<AncientHallowMinion>()))
+            if (player.whoAmI == Main.myPlayer && (!player.Alive() || !player.HasEffect<AncientHallowMinion>()))
             {
                 Projectile.Kill();
                 return;
             }
 
-            //why does this exist if it's instantly cleared?????
-            //List<int> ai156_blacklistedTargets = new();
+            Projectile.timeLeft = 2;
+            Projectile.originalDamage = AncientHallowEnchant.BaseDamage(player);
+            if (Projectile.Distance(player.Center) > 2000)
+                Projectile.Center = player.Center;
 
-            DelegateMethods.v3_1 = Color.Transparent.ToVector3();
-            Point point2 = Projectile.Center.ToTileCoordinates();
-            DelegateMethods.CastLightOpen(point2.X, point2.Y);
-
-            Position(player);
-
-            if (Action == 1)
-            {
-                Action = 2;
-            }
-            if (Action == 2)
-            {
-                Recover(player);
-            }
-
-            if (CheckRightClick(player) && SlashCD <= 0 && Projectile.owner == Main.myPlayer)
-            {
-                Action = 22;
-                Projectile.netUpdate = true;
-            }
-            if (Action == 22)
-            {
-                HitsLeft = 10;
-                Slash(player);
-                Projectile.netUpdate = true;
-            }
-            //ai156_blacklistedTargets.Clear();
-
-            if (Projectile.TryGetOwner(out Player owner))
-            {
-                Projectile.originalDamage = AncientHallowEnchant.BaseDamage(owner);
-            }
-        }
-        private void Position(Player player)
-        {
-            const int offsetX = 50;
-            Vector2 offset = Vector2.UnitX * offsetX * Projectile.scale * GetSide(player) + Vector2.UnitY * 0;
-
-            if (player.whoAmI == Main.myPlayer)
-            {
-                mousePos = MousePos(player);
-
-                if (++syncTimer > 20)
-                {
-                    syncTimer = 0;
-                    Projectile.netUpdate = true;
-                }
-            }
-
-
-            Vector2 desiredPos = mousePos + offset;
-            handlePos = Vector2.Lerp(handlePos, desiredPos, 0.5f);
-
-            Vector2 desiredCenter = handlePos;
-            //Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, Main.MouseWorld, Projectile.velocity, 1f, 1f);
-            Projectile.velocity = (desiredCenter - Projectile.Center) / 3;
-
-            if (Action == 0)
-            {
-                Projectile.rotation = Wobble();
-            }
-        }
-        private float Wobble()
-        {
-            const int resist = 200;
-            if (Projectile.velocity.ToRotation() > MathHelper.Pi)
-            {
-                return 0f - MathHelper.Pi * Projectile.velocity.X / resist;
-            }
+            // for the wizard exclusive sprite
+            if (player.ForceEffect<AncientHallowMinion>())
+                Projectile.localAI[0] = 1;
             else
-            {
-                return 0f + MathHelper.Pi * Projectile.velocity.X / resist;
-            }
-        }
-        private void Slash(Player player)
-        {
-            Action = 1;
-            Projectile.knockBack = 3;
-            SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-            SlashRotation = Projectile.rotation;
-            Projectile.rotation -= GetSide(player) * MathHelper.Pi * 0.9f;
-            SlashArc = (Projectile.rotation - SlashRotation + MathHelper.Pi + MathHelper.TwoPi) % MathHelper.TwoPi - MathHelper.Pi;
+                Projectile.localAI[0] = 0;
 
-            for (int i = 0; i < Projectile.localNPCImmunity.Length; i++)
+            Vector2 visualOffset = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * TextureAssets.Projectile[Type].Value.Width * Projectile.scale / 2;
+            Vector2 visualCenter = Projectile.Center + visualOffset;
+            Lighting.AddLight(visualCenter, 0.5f, 0.5f, 0.5f);
+
+            const int damageCap = 999;
+            const int cooldown = 900; //15s
+            if (ReflectingTimer <= 0 && player.GetCooldown<AncientHallowMinion>() <= 0)
             {
-                Projectile.localNPCImmunity[i] = 0;
-            }
-            Reflected = false;
-            if (!player.HasBuff<HallowCooldownBuff>())
-            {
-                Reflect(Projectile);
-            }
-            SlashCDMax = Reflected ? 60 * 2 : 60;
-            SlashCD = SlashCDMax;
-        }
-        private void Recover(Player player)
-        {
-            if (SlashCD <= SlashCDMax - 10)
-            {
-                float desiredRot = Wobble();
-                RotateTowards(desiredRot, 2f / ((float)SlashCD / SlashCDMax));
-            }
-            if (SlashCD > 0)
-            {
-                SlashCD--;
-                if (SlashCD <= 0)
+                foreach (Projectile p in Main.projectile.Where(p => p.active && p.hostile && p.Distance(player.MountedCenter) < 80 && p.damage <= damageCap &&
+                ProjectileLoader.CanDamage(p) != false && ProjectileLoader.CanHitPlayer(p, player) && FargoSoulsUtil.CanDeleteProjectile(p)))
                 {
-                    Action = 0;
+                    ReflectingTimer = reflectTime;
+
+                    Projectile.velocity = Vector2.Zero;
+                    Projectile.Center = p.Center + (p.DirectionTo(player.MountedCenter) * 40);
+                    Projectile.rotation = AfterimageRotStart = Projectile.Center.AngleTo(p.Center) + MathHelper.Pi;
+                    Projectile.rotation -= MathHelper.Pi * 0.9f * (-Math.Sign(Projectile.Center.X - player.Center.X));
+                    AfterimageRotEnd = (Projectile.rotation - AfterimageRotStart + MathHelper.Pi + MathHelper.TwoPi) % MathHelper.TwoPi - MathHelper.Pi;
+
+                    p.Kill();
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/parrynmuse") with { Volume = 0.6f }, p.Center);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 20 * Projectile.Center.AngleTo(p.Center).ToRotationVector2(), ModContent.ProjectileType<HallowReflectStar>(), Projectile.damage * 2, Projectile.knockBack * 2, player.whoAmI);
+
+                    player.SetCooldown<AncientHallowMinion>(cooldown);
+                    if (player.ForceEffect<AncientHallowMinion>()) //wiz effect gives iframes
+                    {
+                        int iframes = player.longInvince ? 45 : 30;
+                        player.immune = true;
+                        player.immuneTime = Math.Max(player.immuneTime, iframes);
+                        player.hurtCooldowns[0] = Math.Max(player.hurtCooldowns[0], iframes);
+                        player.hurtCooldowns[1] = Math.Max(player.hurtCooldowns[1], iframes);
+                    }
+
+                    for (int i = 0; i < 10; i++)
+                    {
+                        new SmallSparkle(visualCenter, Main.rand.NextFloat(0f, 5f) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi), Color.Silver, Main.rand.NextFloat(1f, 1.6f), 18).Spawn();
+                    }
+                    break;
                 }
             }
-        }
-        private void RotateTowards(float rotToAlignWith, float speed)
-        {
-            Vector2 PV = rotToAlignWith.ToRotationVector2();
-            Vector2 LV = Projectile.rotation.ToRotationVector2();
-            float anglediff = (float)Math.Atan2(PV.Y * LV.X - PV.X * LV.Y, LV.X * PV.X + LV.Y * PV.Y); //real
-                                                                                                       //change rotation towards target
-            Projectile.rotation = Projectile.rotation.ToRotationVector2().RotatedBy(Math.Sign(anglediff) * Math.Min(Math.Abs(anglediff), speed * MathHelper.Pi / 180)).ToRotation();
-        }
-        private int GetSide(Player player)
-        {
-            return -Math.Sign(MousePos(player).X - player.Center.X);
-        }
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            Player player = Main.player[Projectile.owner];
-            if (player == null || !player.active || player.dead || HitsLeft <= 0)
-            {
-                return false;
-            }
-            int width = TextureAssets.Projectile[Type].Value.Width;
-            int height = TextureAssets.Projectile[Type].Value.Height;
-            if (Action != 1)
-            {
-                return false;
-            }
-            if (projHitbox.ClosestPointInRect(handlePos).Distance(handlePos) > width * Projectile.scale) //optimization, don't do any laser checks if too far away
-            {
-                return false;
-            }
-            const int CollisionChecks = 25; //maybe excessive
-            for (int i = 0; i < CollisionChecks; i++)
-            {
-                float frac = (float)i / CollisionChecks;
-                float angle = SlashRotation + SlashArc * frac - MathHelper.PiOver2;
-                float num6 = 0f;
-                if (Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), handlePos, handlePos + angle.ToRotationVector2() * width * Projectile.scale, height * Projectile.scale, ref num6))
-                {
-                    HitsLeft--;
-                    return true;
-                }
-            }
-            return false;
-        }
 
-        private void Reflect(Projectile sword)
-        {
-            Player player = Main.player[sword.owner];
-            if (player == null || !player.active)
+            if (ReflectingTimer > 0)
             {
+                AttackTimer = 0;
+                SlashPosRot = -1;
+                ReflectingTimer--;
                 return;
             }
-            int damageCap = player.FargoSouls().ForceEffect<AncientHallowEnchant>() ? 200 : 150;
+            else player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
 
-            foreach (Projectile p in Main.projectile.Where(p => p.active && p.hostile && p.damage > 0 && FargoSoulsUtil.CanDeleteProjectile(p) && p.damage <= damageCap && sword.Colliding(sword.Hitbox, p.Hitbox)))
+            CooldownBarManager.Activate("AncientHallowReflect", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientHallowEnchant").Value, Color.Silver, () => player.GetCooldown<AncientHallowMinion>() / cooldown, true, activeFunction: player.HasEffect<AncientHallowMinion>);
+
+            //todo: add semi-line of sight checks like prisma has
+            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
+            if (target != null && target.Alive()) //attacking
             {
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/parrynmuse"), p.Center);
-                Reflected = true;
-                p.FargoSouls().Reflected = true;
-                p.hostile = false;
-                p.friendly = true;
-                player.AddBuff(ModContent.BuffType<HallowCooldownBuff>(), 60 * 15);
-                p.owner = sword.owner;
-                p.damage = (int)(sword.damage * 1.5f);
-                p.DamageType = sword.DamageType;
-                const int speed = 30;
-                Vector2 targetVel = Vector2.Normalize(-p.velocity) * speed; //by default, reverse velocity
-                NPC targetNPC = p.GetSourceNPC();
-                if (!(targetNPC != null && targetNPC.active && !targetNPC.townNPC)) //if cannot find source npc, send towards closest npc instead
-                {
-                    int target = p.FindTargetWithLineOfSight(800);
-                    targetNPC = Main.npc[target];
-                }
-                if (targetNPC != null && targetNPC.active && !targetNPC.townNPC) //check if found any of the above npc checks, if so, send towards the npc
-                {
-                    targetVel = Vector2.Normalize(targetNPC.Center - p.Center) * speed;
-                }
-                p.velocity = targetVel;
-                // Don't know if this will help but here it is
-                p.netUpdate = true;
+                if (AttackTimer == 0 && SlashPosRot == -1)
+                    SetSlashValues();
 
+                AttackTimer++;
+                Vector2 rot = SlashDist * Vector2.UnitX.RotatedBy(SlashPosRot);
+                Vector2 pos = target.Center + rot;
+                Vector2 goal = target.Center - rot;
+
+                if (AttackTimer < 90) //readying
+                {
+                    //Vector2 yFloat = Vector2.UnitY * (Math.Abs(AttackTimer - 90) / 2);
+                    SlashDist += MathHelper.Lerp(3, 0, AttackTimer / 90f);
+                    Movement(pos, visualCenter);
+                    Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.Center.AngleTo(target.Center) + MathHelper.PiOver2, 0.1f);
+                }
+                else if (AttackTimer <= 100) //slashing
+                {
+                    if (AttackTimer == 90)
+                    {
+                        SoundEngine.PlaySound(SoundID.DD2_GoblinBomberThrow, visualCenter);
+                        SoundEngine.PlaySound(SoundID.DD2_WitherBeastDeath with { Pitch = 0.5f }, visualCenter);
+                    }
+
+                    for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
+                    {
+                        if (AttackTimer == 90)
+                            Projectile.oldPos[i] = Vector2.Zero;
+                    }
+
+                    //move between 2 points over 10 frames
+                    Projectile.Center = Vector2.SmoothStep(pos, goal, (AttackTimer - 90) / 10) - visualOffset;
+                }
+                else if (AttackTimer < 120) //aftermath period
+                {
+                    Projectile.velocity = Vector2.Zero;
+                }
+                else //reset
+                {
+                    SetSlashValues();
+                }
+            }
+            else //idle
+            {
+                //todo: real idle behavior
+                Movement(player.MountedCenter - Vector2.UnitY * 100, visualCenter);
+                AttackTimer = 0;
+                SlashPosRot = -1;
+                Projectile.rotation = Projectile.rotation.AngleLerp(0, 0.1f);
+            }
+        }
+
+        public void SetSlashValues()
+        {
+            AttackTimer = 0;
+            SlashDist = 120;
+            if (Main.player[Projectile.owner] == Main.LocalPlayer)
+                SlashPosRot = (SlashPosRot + MathHelper.Pi).ToRotationVector2().RotatedByRandom(MathHelper.Pi / 3f).ToRotation();
+            Projectile.netUpdate = true;
+        }
+
+        public void Movement(Vector2 loc, Vector2 pos)
+        {
+            /*float speed = MathHelper.Lerp(0.5f, 2f, MathHelper.Lerp(0, 1, Math.Min(Projectile.Distance(loc), 100f) / 100f));
+            float accel = 0.7f * speed;
+            float decel = 1.2f * speed;
+            float resistance = Projectile.velocity.Length() * accel / (20f * speed);
+            Projectile.velocity = FargoSoulsUtil.SmartAccel(pos, loc, Projectile.velocity, accel - resistance, decel + resistance);*/
+
+            Vector2 vel = loc - pos;
+            if (Vector2.Distance(loc, pos) < 1f)
+                Projectile.velocity *= 0.25f;
+            if (vel != Vector2.Zero)
+            {
+                if (vel.Length() < 1f)
+                    Projectile.velocity = vel; //snap to position
+                else Projectile.velocity = vel * 0.1f;
+            }
+        }
+
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        {
+            int width = TextureAssets.Projectile[Type].Value.Width;
+            float length = Math.Max(width, Projectile.velocity.Length() * 2);
+            float dummy = 0f;
+            Vector2 offset = length * Projectile.scale * (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2();
+            Vector2 end = Projectile.Center;
+            Vector2 tip = Projectile.Center + offset;
+            return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), end, tip, 8f * Projectile.scale, ref dummy);
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            for (int i = 0; i < 16; i++)
+            {
+                Dust d = Dust.NewDustPerfect(Vector2.Lerp(target.Center, Projectile.Center, 0.5f), DustID.SparkForLightDisc, newColor: Color.White, Scale: 1.5f);
+                d.alpha = 100;
+                d.velocity += Vector2.UnitX.RotatedBy(Projectile.rotation - MathHelper.PiOver2) * 5;
             }
 
-        }
-        private Vector2 MousePos(Player player)
-        {
-            return player.Center + player.Center.SafeDirectionTo(Main.MouseWorld) * Math.Min((Main.MouseWorld - player.Center).Length(), MaxDistance);
-        }
-        private bool CheckRightClick(Player player)
-        {
-            return player.controlUseTile && !player.tileInteractionHappened && !player.mouseInterface && !CaptureManager.Instance.Active && !Main.HoveringOverAnNPC
-                && !Main.SmartInteractShowingGenuine && PlayerInput.Triggers.Current.MouseRight;
+            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.Excalibur, new ParticleOrchestraSettings
+            {
+                PositionInWorld = target.Center
+            });
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Vector2 vector = Projectile.Center - Main.screenPosition;
-            Texture2D value = TextureAssets.Projectile[Type].Value;
-            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", Name + "_glow").Value;
-
-            vector += (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
+            bool force = Projectile.localAI[0] == 1;
+            Vector2 pos = Projectile.Center - Main.screenPosition;
+            Texture2D value = force ? FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSwordWizard").Value : TextureAssets.Projectile[Type].Value;
+            Texture2D glowValue = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Minions", "HallowSword" + (force ? "Wizard" : "") + "_glow").Value;
+            Vector2 offset = (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
+            pos += offset;
             Vector2 origin = value.Size() / 2f;
             float scale = Projectile.scale;
             float rot = Projectile.rotation - MathHelper.PiOver2;
 
+            //deflect afterimages
             const float slashTime = 5;
-            float fade = (float)(SlashCD + slashTime - SlashCDMax) / slashTime;
+            float fade = (float)(ReflectingTimer + slashTime - reflectTime) / slashTime;
             Color fadeColor = Color.Lerp(Color.Transparent, Color.Silver with { A = 0 }, fade);
-            if (Action == 2 && SlashCD >= SlashCDMax - slashTime)
+            if (ReflectingTimer >= reflectTime - slashTime)
             {
                 const int SlashImages = 100; //lol
                 for (int i = 0; i < SlashImages; i++)
                 {
                     float frac = 1 - (float)i / SlashImages;
-                    float angle = SlashRotation + SlashArc * frac;
+                    float angle = AfterimageRotStart + AfterimageRotEnd * frac;
                     Vector2 imagePos = Projectile.Center - Main.screenPosition + (angle - MathHelper.PiOver2).ToRotationVector2() * value.Width * Projectile.scale / 2;
                     float imageRot = angle - MathHelper.PiOver2;
                     Color imageColor = Color.Lerp(Color.Transparent, fadeColor, frac);
                     Main.EntitySpriteDraw(glowValue, imagePos, null, imageColor, imageRot, origin, scale, SpriteEffects.None, 0);
                 }
             }
-            Main.EntitySpriteDraw(value, vector, null, lightColor, rot, origin, scale, SpriteEffects.None, 0);
-            Main.EntitySpriteDraw(glowValue, vector, null, Color.White * Projectile.Opacity * Math.Max(fade, 0.6f), rot, origin, scale, SpriteEffects.None, 0);
+
+            //normal slash afterimages
+            if (AttackTimer < 120 && AttackTimer >= 90)
+            {
+                int length = ProjectileID.Sets.TrailCacheLength[Type];
+                for (int i = 0; i < length; i++)
+                {
+                    Color oldColor = Color.Silver * ((float)(length - i) / length);
+                    Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2 + offset;
+                    float oldRot = Projectile.oldRot[i] - MathHelper.PiOver2;
+                    Main.spriteBatch.Draw(value, oldPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), value.Bounds, oldColor, oldRot, value.Size() / 2, scale, SpriteEffects.None, 0);
+                }
+            }
+
+            Main.EntitySpriteDraw(value, pos, null, lightColor, rot, origin, scale, SpriteEffects.None, 0);
+
+            float glowmult = (Main.player[Projectile.owner].GetCooldown<AncientHallowMinion>() == 0 || ReflectingTimer > 0) ? 1 : 0;
+            Color glow = Projectile.GetAlpha(Color.White) * glowmult;
+            Main.EntitySpriteDraw(glowValue, pos, null, glow, rot, origin, scale, SpriteEffects.None, 0);
+
             return false;
         }
     }

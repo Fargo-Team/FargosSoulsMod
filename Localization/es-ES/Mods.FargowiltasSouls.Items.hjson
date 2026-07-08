@@ -2776,7 +2776,7 @@ KamikazeSquirrelStaff: {
 	// DisplayName: Dynamite Squirrel Staff
 	/* Tooltip:
 		'''
-		Summons a improvised squirrel to fight for you
+		Summons an improvised squirrel to fight for you
 		'Don't leave them unattended...'
 		''' */
 }
@@ -4366,4 +4366,9 @@ StargazersSpectacles: {
 		Critical strikes deal 10% more damage for each star that exists
 		Stars can absorb half of the used healing potion's health in damage before shattering
 		''' */
+}
+
+SoulLight: {
+	// DisplayName: Ghastlight
+	// Tooltip: Summons a drifted spirit to fight for you
 }

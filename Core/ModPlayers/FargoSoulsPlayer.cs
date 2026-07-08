@@ -347,6 +347,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }*/
 
             SquirrelMinion = false;
+            SoulMinion = false;
             BrainMinion = false;
             EaterMinion = false;
             PixieMinion = false;

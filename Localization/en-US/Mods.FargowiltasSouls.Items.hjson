@@ -4345,3 +4345,8 @@ StargazersSpectacles: {
 		Stars can absorb half of the used healing potion's health in damage before shattering
 		'''
 }
+
+SoulLight: {
+	DisplayName: Ghastlight
+	Tooltip: Summons a drifted spirit to fight for you
+}

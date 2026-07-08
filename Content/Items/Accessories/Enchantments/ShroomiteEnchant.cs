@@ -112,11 +112,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void SpawnShrooms(Player player, NPC target, NPC.HitInfo hitInfo, int baseDamage)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            float shroomDamage = baseDamage / 4; // 0.25x or 25%
-            int num = 3;
+            float shroomDamage = baseDamage / 4f; // 0.25x or 25%
+            int num = 6;
             if (modPlayer.ForceEffect<ShroomiteEnchant>())
             {
-                num = 5;
+                num = 10;
                 shroomDamage = baseDamage / 2.5f; // 0.4x or 40%
             }
             if (!player.HasEffect<NatureEffect>())
@@ -130,8 +130,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             foreach (Projectile p in projs)
             {
-                p.velocity = p.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.15f);
-                p.velocity *= Main.rand.NextFloat(0.8f, 1.2f);
+                Vector2 vel = Main.rand.NextVector2Square(-100, 100);
+                vel.Normalize();
+                vel *= Main.rand.NextFloat(0.1f, 2f);
+                p.velocity = vel;
+
+                if (modPlayer.ForceEffect<ShroomiteEnchant>())
+                {
+                    p.timeLeft *= 2;
+                    p.ai[2] *= 2;
+                }
+
+                p.netUpdate = true;
             }
 
             player.SetCooldown<ShroomiteShroomEffect>(20);

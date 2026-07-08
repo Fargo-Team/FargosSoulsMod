@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using Fargowiltas;
+﻿using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -25,6 +23,8 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -227,7 +227,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.SetCooldown<EbonwoodEffect>(0);
                     Player.SetCooldown<ShadewoodEffect>(0);
                     HuntressStage = 0;
-                    NekomiMeter = 0;
 
                     Beetles = 0;
                     BeetleCharge = 0;
@@ -236,10 +235,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else
                 BossAliveLastFrame = false;
-            if (Graze && NekomiSet)
-            {
-                GrazeRadius *= DeviGraze ? 1.5f : 0.75f;
-            }
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
@@ -306,7 +301,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
             }
 
-
             if (StyxCharge)
             {
                 Player.accDreamCatcher = true; //dps counter is on
@@ -341,7 +335,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
 
                 if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
-                {
+                {       
                     StyxMeter = 0;
                     StyxTimer = 0;
                     StyxAttackReadyTimer = SuperAttackMaxWindow;

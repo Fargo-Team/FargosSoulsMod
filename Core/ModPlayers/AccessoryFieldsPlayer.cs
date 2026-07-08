@@ -23,11 +23,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int StyxMeter;
         public int StyxTimer;
         public int StyxAttackReadyTimer;
-        public bool NekomiSet;
-        public int NekomiMeter;
-        public int NekomiTimer;
-        public int NekomiHitCD;
-        public int NekomiAttackReadyTimer;
         public const int SuperAttackMaxWindow = 30;
         #endregion
 

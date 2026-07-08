@@ -1561,9 +1561,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.CanHitPlayer(projectile, Main.LocalPlayer) && GrazeCheck(projectile))
                         {
                             GrazeCD = 30 * projectile.MaxUpdates;
-
-                            if (fargoPlayer.NekomiSet)
-                                NekomiHood.OnGraze(fargoPlayer, projectile.damage * 4);
+                       
+                            if (player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet)
+                                NekomiHood.OnGraze(player);//, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
                                 SparklingAdoration.OnGraze(player, fargoPlayer, projectile.damage * 4);
                         }

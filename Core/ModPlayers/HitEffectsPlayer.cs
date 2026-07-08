@@ -585,24 +585,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Slow, (int)(60 * 2.5f));
             }
 
-            if (NekomiSet && NekomiHitCD <= 0 && info.Damage > 10)
-            {
-                NekomiHitCD = 60;
-
-                const int heartsLost = 1;
-                int meterPerHeart = NekomiHood.MAX_METER / NekomiHood.MAX_HEARTS;
-                int meterLost = meterPerHeart * heartsLost;
-
-                int heartsToConsume = NekomiMeter / meterPerHeart;
-                if (heartsToConsume > heartsLost)
-                    heartsToConsume = heartsLost;
-                Player.AddBuff(BuffID.RapidHealing, LumUtils.SecondsToFrames(heartsToConsume) * 4 / heartsLost);
-
-                NekomiMeter -= meterLost;
-                if (NekomiMeter < 0)
-                    NekomiMeter = 0;
-            }
-
             if (Defenseless)
             {
                 int defenseloss = Math.Max((int)Math.Round(info.SourceDamage / 3f), 1);

@@ -49,11 +49,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
             float radius = Player.defaultHeight + fargoPlayer.GrazeRadius;
 
             Projectile.timeLeft = 2;
-            Projectile.Center = player.Center;
+            Projectile.Center = player.Center + new Vector2(0, player.gfxOffY);
             Projectile.scale = radius * 2f / 1000f;
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = (int)(1000 * Projectile.scale);
-            Projectile.Center = Projectile.position;
+            Projectile.Center = Projectile.position.Floor();
         }
 
         public override Color? GetAlpha(Color lightColor)

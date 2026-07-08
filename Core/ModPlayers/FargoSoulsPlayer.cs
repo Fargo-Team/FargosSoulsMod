@@ -334,11 +334,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             StyxCharge = false;
             if (StyxAttackReadyTimer > 0)
                 StyxAttackReadyTimer--;
-            NekomiSet = false;
-            if (NekomiHitCD > 0)
-                NekomiHitCD--;
-            if (NekomiAttackReadyTimer > 0)
-                NekomiAttackReadyTimer--;
             /*if (!Player.HasBuff<RunicRitualBuff>())
             {
                 RunicRitualManaGoal = 0;
@@ -668,9 +663,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             StyxMeter = 0;
             StyxTimer = 0;
             StyxAttackReadyTimer = 0;
-            NekomiMeter = 0;
-            NekomiTimer = 0;
-            NekomiAttackReadyTimer = 0;
             RunicRitualManaGoal = 0;
             RunicRitualManaStored = 0;
             RunicRitualTime = 0;

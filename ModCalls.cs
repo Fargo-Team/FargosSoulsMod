@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -278,7 +279,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return Main.LocalPlayer.FargoSouls().NekomiSet;
+            return Main.LocalPlayer.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet;
         }
     }
     internal sealed class EridanusArmorCall : ModCall

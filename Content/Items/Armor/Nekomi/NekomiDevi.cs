@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
+namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 {
     public class NekomiDevi : ModProjectile
     {

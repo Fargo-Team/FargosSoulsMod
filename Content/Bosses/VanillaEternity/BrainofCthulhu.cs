@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public Vector2 LockVector1;
         public int Creepers;
 
-        public static int TeleportTime => 80;
+        public static int TeleportTime => 50;
         public int LanceTelegraphTime => 25;
 
         // visual
@@ -159,6 +159,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.dontTakeDamage = false;
                 npc.knockBackResist = 0;
+
+                // Main.LocalPlayer.AddBuff(BuffID.Confused, 2);
             }
                 
 
@@ -617,38 +619,63 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override Color? GetAlpha(NPC npc, Color drawColor)
         {
             if (!ManuallyDrawing)
-                drawColor *= (1 - CloneFade);
+                drawColor *= WorldSavingSystem.MasochistModeReal ? (1 - CloneFade) : 0;
             drawColor *= npc.Opacity;
             return drawColor;
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
 
-            if (CloneFade > 0)
+            Asset<Texture2D> texture = TextureAssets.Npc[npc.type];
+            ManuallyDrawing = true;
+            Color color = npc.GetAlpha(drawColor);
+            SpriteEffects effects = npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            Vector2 halfSize = new(texture.Width() / 2, texture.Height() / Main.npcFrameCount[npc.type] / 2);
+            float num35 = 50f * npc.scale;
+            float num36 = Main.NPCAddHeight(npc);
+
+            Vector2 drawPos = new(npc.position.X - screenPos.X + (float)(npc.width / 2) - (float)TextureAssets.Npc[npc.type].Width() * npc.scale / 2f + halfSize.X * npc.scale,
+                npc.position.Y - screenPos.Y + (float)npc.height - (float)texture.Height() * npc.scale / (float)Main.npcFrameCount[npc.type] + 4f + halfSize.Y * npc.scale + num36 + num35 + npc.gfxOffY);
+
+            // glow
+            Vector2 screenCenter = Main.ScreenSize.ToVector2() / 2;
+            bool vanillaStyle = false;
+            if (PhaseTwo)
             {
-                Asset<Texture2D> texture = TextureAssets.Npc[npc.type];
-                ManuallyDrawing = true;
-                Color color = npc.GetAlpha(drawColor);
-                SpriteEffects effects = npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-                Vector2 halfSize = new(texture.Width() / 2, texture.Height() / Main.npcFrameCount[npc.type] / 2);
-                float num35 = 50f * npc.scale;
-                float num36 = Main.NPCAddHeight(npc);
-
-                Vector2 drawPos = new(npc.position.X - screenPos.X + (float)(npc.width / 2) - (float)TextureAssets.Npc[npc.type].Width() * npc.scale / 2f + halfSize.X * npc.scale,
-                    npc.position.Y - screenPos.Y + (float)npc.height - (float)texture.Height() * npc.scale / (float)Main.npcFrameCount[npc.type] + 4f + halfSize.Y * npc.scale + num36 + num35 + npc.gfxOffY);
-
-                // glow
-                spriteBatch.Draw(texture.Value, drawPos, npc.frame, color, npc.rotation, halfSize, npc.scale, effects, 0f);
-                ManuallyDrawing = false;
-                //Main.EntitySpriteDraw(texture, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY + Main.NPCAddHeight(npc)), npc.frame, color, npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0);
-                return true;
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 diff = drawPos - screenCenter;
+                    if (vanillaStyle)
+                    {
+                        switch (i)
+                        {
+                            case 0:
+                                diff.X *= -1;
+                                break;
+                            case 1:
+                                diff.Y *= -1;
+                                break;
+                            case 2:
+                                diff *= -1;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        diff = diff.RotatedBy(MathHelper.PiOver2 * (i + 1));
+                    }
+                    float cloneOpacity = MathHelper.Lerp(0.95f, 0.7f, NPC.GetLifePercent());
+                    if (WorldSavingSystem.MasochistModeReal)
+                        cloneOpacity = 0.95f;
+                    Color cloneColor = color * cloneOpacity * (1f - CloneFade);
+                    spriteBatch.Draw(texture.Value, screenCenter + diff, npc.frame, cloneColor, npc.rotation, halfSize, npc.scale, effects, 0f);
+                }
             }
-            else
-            {
-                GlowOpacity = 0;
-            }
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+            spriteBatch.Draw(texture.Value, drawPos, npc.frame, color, npc.rotation, halfSize, npc.scale, effects, 0f);
+            ManuallyDrawing = false;
+            //Main.EntitySpriteDraw(texture, npc.Center - screenPos + new Vector2(0f, npc.gfxOffY + Main.NPCAddHeight(npc)), npc.frame, color, npc.rotation, npc.frame.Size() / 2, npc.scale, effects, 0);
+            return true;
         }
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)

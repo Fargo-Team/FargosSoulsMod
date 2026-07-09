@@ -135,7 +135,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
             if (ringScale >= 1)
                 ringScale = 1;
 
-            float bloomOpacity = 0.2f;
+            float bloomOpacity = 0.3f;
             Texture2D bloomTexture = FargoAssets.BloomParticleTexture.Value;
             float bloomScale = ExplosionRadius * ringScale * 0.05f;
             Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.DarkGoldenrod with { A = 0 } * bloomOpacity, Projectile.rotation, bloomTexture.Size() * 0.5f, bloomScale, SpriteEffects.None, 0f);

@@ -39,6 +39,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.aiStyle = -1;
 
             NPC.Opacity = 0;
+
+            
         }
 
         public ref float Side => ref NPC.ai[0];
@@ -70,6 +72,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 NPC.buffImmune[NPC.buffType[0]] = true;
                 NPC.DelBuff(0);
             }
+
+            Lighting.AddLight(NPC.Center, new Vector3(1, 1, 1));
 
             if (NPC.Opacity < 0.7f)
                 NPC.Opacity += 0.1f;

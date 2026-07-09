@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.tileCollide = false;
                 if (Main.npc[npc].Alive() && Main.npc[npc].CanBeChasedBy(Projectile))
                 {
-                    Projectile.Center = Main.npc[npc].Center - Projectile.velocity * LatchOffset;
+                    Projectile.Center = Main.npc[npc].Center - Projectile.velocity - new Vector2(LatchOffset, 0).RotatedBy(Projectile.velocity.ToRotation());
                     Projectile.gfxOffY = Main.npc[npc].gfxOffY;
                     Projectile.rotation = Projectile.rotation.AngleTowards(Projectile.velocity.ToRotation() + (-Projectile.direction > 0 ? -MathHelper.Pi : MathHelper.TwoPi), 0.1f);
                     Vector2 trueCenter = Projectile.Center + Projectile.velocity;
@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (!player.Alive()) player.FargoSouls().SquirrelMinion = false;
             if (player.FargoSouls().SquirrelMinion) Projectile.timeLeft = 2;
 
-
+            //jump if grounded and very close to enemies (grounded velocity is always +0.4f from vanilla gravity)
             if (Projectile.velocity.Y == 0.4f && !Latched)
             {
                 NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 16 * 3, true));
@@ -238,7 +238,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
             else if (!Latched) //running
             {
-                realFrameCounter += System.Math.Abs(Projectile.velocity.X);
+                realFrameCounter += Math.Abs(Projectile.velocity.X);
                 if (realFrameCounter > 6)
                 {
                     realFrameCounter = 0;
@@ -266,21 +266,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Player player = Main.player[Projectile.owner];
-            if (!Latched && Projectile.ai[0] != 1 && target.CanBeChasedBy(Projectile) && (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC))
+            if (!Latched && Projectile.ai[0] != 1 && target.CanBeChasedBy(Projectile))
             {
-                Latched = true;
-                AttackTimer = 0;
-                StuckNPC = target.whoAmI;
-                LatchOffset = Main.rand.NextFloat(1.4f, 1.8f);
-                Projectile.velocity = Main.npc[target.whoAmI].Center - Projectile.Center;
-                Projectile.netUpdate = true;
+                if (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)
+                {
+                    Latched = true;
+                    AttackTimer = 0;
+                    StuckNPC = target.whoAmI;
+                    LatchOffset = Math.Min(target.width, target.height) * Main.rand.NextFloat(0.3f, 0.7f);
+                    Projectile.velocity = Main.npc[target.whoAmI].Center - Projectile.Center;
+                    Projectile.netUpdate = true;
+                }
+                else
+                {
+                    Projectile.velocity.Y -= 6f;
+                }
             }
         }
 
         public override bool? CanHitNPC(NPC target)
         {
-            Player player = Main.player[Projectile.owner];
-            return (target.CanBeChasedBy(Projectile) && (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)) || CanExplode ? base.CanHitNPC(target) : false;
+            return (target.CanBeChasedBy(Projectile) /*&& (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)*/) || CanExplode ? base.CanHitNPC(target) : false;
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

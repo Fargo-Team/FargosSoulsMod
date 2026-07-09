@@ -1,4 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.FastParticleSystems;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -35,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         public Vector2 StoredPos;
 
         public int Direction => Math.Sign(-Projectile.velocity.Y);
-        public float Progress => MathF.Sin(Timer * MathHelper.Pi / MaxTime) * Projectile.scale;
+        public float Progress(float adjust = 0) => MathF.Sin(0.5f + Timer * MathHelper.Pi / (MaxTime * adjust)) * Projectile.scale;
 
         public override void AI()
         {
@@ -53,8 +55,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 TickEffects();
             }
 
-            Projectile.Opacity = Progress;
+            Projectile.Opacity = Progress(1);
             Projectile.Center = StoredPos;
+
+            int max = 250;
+            LaserLength = max * Progress(1);
 
             SpawnParticles();
         }
@@ -65,14 +70,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         {
             int direction = Math.Sign(Projectile.velocity.Y);
             int amount = 2;
+            float scale = 50;
 
             for (int i = 0; i < amount; i++)
             {
-                Vector2 velocity = new Vector2(Main.rand.NextFloat(-1.5f, 1.5f), 0) * direction;
+                Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(5, 0.5f)) * direction;
                 Vector2 spawnPos = Main.rand.NextVector2FromRectangle(GetHitbox(Projectile.Center));
 
-                var p = new ScorchParticle(spawnPos, velocity, Color.Orange, 30, Main.rand.NextFloat(0.1f, 1), false);
-                p.Spawn();
+                ModContent.GetInstance<FlameMetaball>().CreateParticle(spawnPos, velocity, scale);
             }
         }
 
@@ -109,14 +114,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
         public override bool PreDraw(ref Color lightColor)
         {
-            var texture = FargoAssets.BlobBloomTexture.Value;
+            var texture = FargoAssets.GenericStreak.Value;
             Vector2 origin = texture.Size() / 2;
-            origin.Y += texture.Height / 2.25f;
+            origin.X += texture.Width / 2;
 
             SpriteEffects effects = SpriteEffects.FlipVertically;
             Color color = Color.OrangeRed * 1.25f;
 
-            Vector2 scale = new Vector2(0.35f, 1.75f) * Projectile.scale * Direction;
+            Vector2 scale = new Vector2(1, 0.35f) * Projectile.scale * Direction;
+            scale = new Vector2(2 * Progress(2f), 0.35f) * Direction;
 
             var shader = ShaderManager.GetShader("FargowiltasSouls.GolemGeyserShader");
             shader.SetTexture(FargoAssets.HarshNoise, 1);
@@ -128,10 +134,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, shader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color * Projectile.Opacity, Projectile.rotation, origin, scale, effects, 0);
-            Main.spriteBatch.ResetToDefault();
 
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color with { A = 0 } * 0.15f * Projectile.Opacity, Projectile.rotation, origin - Vector2.UnitY * texture.Height / 15, scale * 1.25f, effects, 0);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, color * Projectile.Opacity, Projectile.rotation + MathHelper.PiOver2, origin, scale, effects, 0);
+
+            Main.spriteBatch.ResetToDefault();
             return false;
         }
     }

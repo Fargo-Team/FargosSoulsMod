@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Luminance.Core.Graphics;
@@ -7,6 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.ModLoader;
+using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
 {
@@ -131,18 +133,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             if (!Main.rand.NextBool())
                 return;
 
-            Vector2 offset = Projectile.Size / 2;
-            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(new((int)Projectile.position.X + (int)offset.X / 2, (int)Projectile.position.Y, Projectile.width - (int)offset.X, Projectile.height - (int)offset.Y));
-            int amount = 3;
+            int direction = Math.Sign(Projectile.velocity.Y);
+            int amount = 2;
+            float scale = 50;
 
             for (int i = 0; i < amount; i++)
             {
-                bool scorch = Main.rand.NextBool();
+                Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(5, 0.5f)) * direction;
+                Vector2 spawnPos = Projectile.Center + Main.rand.NextVector2Circular(10, 10);
 
-                float scale = scorch ? Main.rand.NextFloat(1f, 1.5f) : Main.rand.NextFloat(0.5f, 1f);
-                Color color = scorch ? Color.Orange : Color.Lerp(Color.Orange, Color.Gray, 0.85f);
-                var p = new ScorchParticle(spawnPos, Projectile.velocity * Main.rand.NextFloat(1, 5), color, 35, scale, ambient: false);
-                p.Spawn();
+                ModContent.GetInstance<FlameMetaball>().CreateParticle(spawnPos, velocity, scale);
             }
         }
 

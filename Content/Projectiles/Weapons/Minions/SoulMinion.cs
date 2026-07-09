@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.tileCollide = false;
             Projectile.alpha = 255;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 20;
+            Projectile.localNPCHitCooldown = -1;
         }
 
         public override bool MinionContactDamage() => IsAttacking;
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Player player = Main.player[Projectile.owner];
             if (!player.Alive()) player.FargoSouls().SoulMinion = false;
             if (player.FargoSouls().SoulMinion) Projectile.timeLeft = 2;
-            if (Projectile.Distance(player.Center) > 1000)
+            if (Projectile.Distance(player.Center) > 2000)
                 Projectile.Center = player.Center;
 
             Projectile.alpha -= 50;
@@ -82,8 +82,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
 
             NPC target = Main.npc[(int)CurrentTarget];
-            if (target != null && target.Alive() && target.CanBeChasedBy(this) && target.Distance(player.Center) < 1000) //attacking
+            if (target != null && target.Alive() && target.CanBeChasedBy(this) && target.Distance(player.Center) < 2000) //attacking
             {
+                //can only retarget mid attack if the minion target changes
+                NPC selectTarget = Projectile.OwnerMinionAttackTargetNPC;
+                if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(this) && selectTarget.Distance(player.Center) < 2000)
+                {
+                    target = selectTarget;
+                    CurrentTarget = selectTarget.whoAmI;
+                }
+
                 if (AttackTimer == -1f)
                     AttackTimer = Main.rand.Next(25, 36);
 
@@ -92,10 +100,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (AttackTimer == 0f)
                 {
-                    Movement(target.Center + Projectile.DirectionTo(target.Center) * 16, 18f);
+                    Movement(target.Center + Projectile.DirectionTo(target.Center) * 16, 12f);
                     if (Math.Abs(Projectile.velocity.X) > 0.2f)
                         Projectile.spriteDirection = -Projectile.direction;
                     LockDir = Projectile.spriteDirection;
+                    Projectile.ResetLocalNPCHitImmunity();
                 }
                 else
                 {

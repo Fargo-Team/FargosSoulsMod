@@ -18,8 +18,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         private int fpf = 4;
         public override void SetDefaults()
         {
-            Projectile.width = 300;
-            Projectile.height = 300;
+            Projectile.width = 200;
+            Projectile.height = 200;
             Projectile.aiStyle = 0;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;

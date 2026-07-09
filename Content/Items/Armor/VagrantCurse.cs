@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Items.Armor
             Item.width = 18;
             Item.height = 18;
             Item.rare = ItemRarityID.Blue;
-            Item.value = Item.sellPrice(0, 0, 50);
+            Item.value = Item.sellPrice(0, 0, 40);
             Item.defense = 3;
         }
 

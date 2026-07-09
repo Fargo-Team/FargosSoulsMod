@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.useAnimation = 37;
             Item.useTime = 37;
             Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 8);
+            Item.value = Item.sellPrice(0, 0, 40);
             Item.knockBack = 2f;
             Item.rare = ItemRarityID.Blue;
             Item.DamageType = DamageClass.Summon;

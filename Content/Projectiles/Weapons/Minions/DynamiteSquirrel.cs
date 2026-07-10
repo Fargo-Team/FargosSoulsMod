@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         AttackTimer = Main.rand.Next(-2, 3) * minioncount;
                         Vector2 pos = trueCenter + ((Main.npc[npc].Center - trueCenter) / 2);
-                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
+                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Main.npc[npc].Center, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
 
                         Vector2 pawpos = -Projectile.direction > 0 ? (trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation - MathHelper.Pi)) : trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation + MathHelper.Pi + MathHelper.PiOver2);
                         SoundEngine.PlaySound(SoundID.Item169 with { Pitch = 0.6f }, pawpos);
@@ -273,7 +273,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Latched = true;
                     AttackTimer = 0;
                     StuckNPC = target.whoAmI;
-                    LatchOffset = Math.Min(target.width, target.height) * Main.rand.NextFloat(0.3f, 0.7f);
+                    LatchOffset = ((target.width + target.height) / 2) * Main.rand.NextFloat(0.3f, 0.7f);
                     Projectile.velocity = Main.npc[target.whoAmI].Center - Projectile.Center;
                     Projectile.netUpdate = true;
                 }

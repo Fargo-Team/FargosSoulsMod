@@ -44,7 +44,4 @@
       <HintPath>StructureHelper.dll</HintPath>
     </Reference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Assets\Textures\Content\NPCs\EternityModeNPCs\CustomEnemies\Snow\" />
-  </ItemGroup>
 </Project>

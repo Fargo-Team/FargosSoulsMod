@@ -1,0 +1,352 @@
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Mono.Cecil;
+using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
+{
+    public class SnowElemental : ModNPC
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/Snow", Name);
+        public override void SetDefaults()
+        {
+            NPC.frame.Width = 48;
+            NPC.frame.Height = 74;
+            Main.npcFrameCount[Type] = 7;
+            NPC.damage = 20;
+            NPC.width = 30;
+            NPC.height = 30;
+            NPC.value = 50;
+            NPC.aiStyle = -1;
+            NPC.hide = true;
+            NPC.knockBackResist = 0.1f;
+            NPC.lifeMax = 80;
+            NPC.HitSound = SoundID.NPCHit11;
+            NPC.DeathSound = SoundID.NPCDeath15;
+
+            NPC.ShowNameOnHover = false;
+
+            NPC.noGravity = true;
+
+            // TODO:
+            //Banner = Type;
+            //BannerItem = ModContent.ItemType<CactusMimicBanner>();
+            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+        }
+
+        public override void SetStaticDefaults()
+        {
+            
+        }
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
+            {
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Snow,
+                new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.SnowElemental")
+            });
+            base.SetBestiary(database, bestiaryEntry);
+        }
+        public override int SpawnNPC(int tileX, int tileY)
+        {
+            /*
+            Tile tile = Main.tile[tileX, tileY];
+            int ai = 0;
+            if (tile.HasTile)
+            {
+                if (tile.TileType == TileID.Ebonsand) ai = 1;
+                if (tile.TileType == TileID.Pearlsand) ai = 2;
+                if (tile.TileType == TileID.Crimsand) ai = 3;
+            }
+            return NPC.NewNPC(Terraria.Entity.GetSource_NaturalSpawn(), tileX * 16 + 8, tileY * 16, NPC.type, ai2: ai);
+            */
+            return base.SpawnNPC(tileX, tileY);
+        }
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+        {
+            return base.DrawHealthBar(hbPosition, ref scale, ref position);
+        }
+        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        {
+            return spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon ? 0.05f : 0f;
+        }
+        public override void DrawBehind(int index)
+        {
+            Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+            base.DrawBehind(index);
+        }
+        public ref float State => ref NPC.ai[0];
+        public ref float Timer => ref NPC.ai[1];
+        public ref float Animation => ref NPC.ai[2];
+        public enum States
+        {
+            Hide,
+            Hover = 0,
+            Charge,
+            Stuck
+        }
+        public override void AI()
+        {
+            if (!NPC.HasValidTarget)
+            {
+                NPC.TargetClosest();
+                NPC.velocity *= 0.95f;
+                return;
+
+            }
+            Player target = Main.player[NPC.target];
+
+            
+
+            int dir = 0;
+            switch ((States)State)
+            {
+                case States.Hover: // hover
+                    {
+                        NPC.knockBackResist = 0.1f;
+
+                        Animation = 0;
+
+                        dir = NPC.DirectionTo(target.Center).X > 0 ? 1 : -1;
+
+                        float desiredRot = dir > 0 ? 0 : MathHelper.Pi;
+
+                        NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), desiredRot.ToRotationVector2(), 0.1f).ToRotation();
+
+                        if (NPC.direction != dir || NPC.localAI[0] == 0 && dir < 0)
+                        {
+                            NPC.localAI[0] = 1;
+
+                            var rot = NPC.rotation.ToRotationVector2();
+                            rot.X *= -1;
+                            NPC.rotation = rot.ToRotation();
+                        }
+
+                        Vector2 dest = target.Center - Vector2.UnitY * 150 + Vector2.UnitX * target.HorizontalDirectionTo(NPC.Center) * 50;
+                        NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, dest, NPC.velocity, 0.2f, 0.04f);
+
+                        int maxSpd = 5;
+                        if (NPC.velocity.Length() > maxSpd)
+                            NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * maxSpd;
+
+                        Timer++;
+
+                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100)
+                        {
+                            State = (int)States.Charge;
+                            Timer = 0;
+                            NPC.netUpdate = true;
+                        }
+                    }
+                    break;
+                case States.Charge:
+                    {
+                        NPC.knockBackResist = 0f;
+
+                        float teleTime = 40;
+                        float chargeTime = 50;
+
+                        Timer++;
+
+                        dir = NPC.rotation.ToRotationVector2().X > 0 ? 1 : -1;
+
+                        if (Timer < teleTime)
+                        {
+                            Animation = 1;
+
+                            NPC.velocity *= 0.95f;
+                            NPC.velocity.Y -= 0.2f;
+
+                            Vector2 rotDir = NPC.DirectionTo(target.Center);
+
+                            NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.08f).ToRotation();
+                        }
+                        else
+                        {
+                            Animation = 2;
+
+                            NPC.velocity += NPC.rotation.ToRotationVector2() * 0.3f;
+                            float maxSpd = 14f;
+
+                            if (NPC.velocity.Length() > maxSpd)
+                                NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * maxSpd;
+
+                            Vector2 rotDir = NPC.DirectionTo(target.Center);
+
+                            if (Timer < teleTime + 30)
+                                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), rotDir, 0.05f).ToRotation();
+
+                            NPC.velocity = NPC.rotation.ToRotationVector2() * NPC.velocity.Length();
+
+                            if (Collision.SolidCollision(NPC.position + NPC.velocity, NPC.width, NPC.height))
+                            {
+                                SoundEngine.PlaySound(SoundID.Item48, NPC.Center);
+
+                                for (int i = 0; i < 11; i++)
+                                {
+                                    Vector2 vDir = NPC.rotation.ToRotationVector2();
+                                    Vector2 pos = NPC.Center + vDir * NPC.width / 3;
+                                    float size = NPC.width / 3;
+                                    pos -= Vector2.One * size / 2;
+                                    Dust d = Dust.NewDustDirect(pos, (int)size, (int)size, DustID.SnowBlock);
+                                    d.velocity = -vDir.RotatedByRandom(MathHelper.PiOver2 * 0.7f) * Main.rand.NextFloat(1f, 7f);
+                                }
+
+                                State = (int)States.Stuck;
+                                Timer = 0;
+                                NPC.netUpdate = true;
+                                NPC.noTileCollide = true;
+                                NPC.position += NPC.velocity;
+                                NPC.velocity *= 0;
+                                break;
+                            }
+
+                            if (Timer > teleTime + chargeTime)
+                            {
+                                State = (int)States.Hover;
+                                Timer = 0;
+                                NPC.netUpdate = true;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                case States.Stuck:
+                    {
+                        NPC.knockBackResist = 0f;
+
+                        Animation = 2;
+
+                        Timer++;
+
+                        dir = NPC.rotation.ToRotationVector2().X > 0 ? 1 : -1;
+
+                        if (Timer == 70)
+                        {
+                            NPC.velocity -= 4f * NPC.rotation.ToRotationVector2();
+                        }
+                        if (Timer > 70 && !Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                        {
+                            NPC.noTileCollide = false;
+                        }
+                        if (Timer > 90)
+                        {
+                            State = (int)States.Hover;
+                            Timer = 0;
+                            NPC.noTileCollide = false;
+                            NPC.netUpdate = true;
+                            break;
+                        }
+                    }
+                    break;
+            }
+
+            NPC.direction = dir;
+        }
+        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
+        {
+            if (State == (int)States.Stuck)
+            {
+                modifiers.FinalDamage *= 1.5f;
+            }
+        }
+        public int Frame;
+        public override void FindFrame(int frameHeight)
+        {
+            int frameWidth = 58;
+
+            int frameCount = Main.npcFrameCount[Type];
+
+            switch (Animation)
+            {
+                case 0:
+                    NPC.frame.X = 0;
+                    break;
+                case 1:
+                    NPC.frame.X = frameWidth;
+                    frameCount = 4;
+                    break;
+                case 2:
+                    NPC.frame.Y = frameWidth * 2;
+                    frameCount = 5;
+                    break;
+            }
+
+            if (++NPC.frameCounter > 4)
+            {
+                Frame++;
+                NPC.frameCounter = 0;
+            }
+
+            if (Frame >= frameCount - 1)
+                Frame = 0;
+
+            NPC.spriteDirection = NPC.direction;
+            NPC.frame.Y = frameHeight * Frame;
+            NPC.frame.Width = frameWidth;
+            NPC.frame.Height = frameHeight;
+
+        }
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Texture2D texture = NPC.GetTexture();
+            var spef = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+
+            Vector2 drawPos = NPC.Center - Main.screenPosition + Vector2.UnitY * NPC.gfxOffY;
+
+            if (State == (int)States.Stuck)
+            {
+                if (Timer < 70)
+                    drawPos += Main.rand.NextVector2Circular(6f, 6f) * MathF.Pow(Timer / 70f, 2);
+            }
+
+            spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, NPC.rotation + MathHelper.Pi, NPC.frame.Size() / 2, NPC.scale, spef, 0);
+            return false;
+        }
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            npcLoot.Add(ItemDropRule.Common(ItemID.SnowBlock, 1, 10, 40));
+            base.ModifyNPCLoot(npcLoot);
+        }
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (Main.dedServ)
+                return;
+
+            int dust = DustID.SnowBlock;
+
+            for (int i = 0; i < 5; i++)
+            {
+                Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
+            }
+            if (NPC.life <= 0)
+            {
+                for (int i = 0; i < 30; i++)
+                {
+                    var d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
+                   
+                }
+
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "SnowElementalGore1").Type);
+                Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "SnowElementalGore2").Type);
+            }
+            base.HitEffect(hit);
+        }
+
+    }
+}

@@ -176,7 +176,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
 
             spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, Perch == 2 ? 28 : 0), source, drawColor, NPC.rotation + funnyRot, origin, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
 
+            if (TelegraphTimer > 0)
+            {
+                spriteBatch.UseBlendState(BlendState.Additive);
+                float opacity;
+                if (TelegraphTimer > 50)
+                {
+                    opacity = 1.4f * MathHelper.Lerp(1, 0, (TelegraphTimer - 50f) / 30f);
+                }
+                else
+                {
+                    opacity = 1.4f * TelegraphTimer / 50f;
+                }
+                    
+                TelegraphTimer--;
 
+                spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, Perch == 2 ? 28 : 0), source, drawColor * opacity, NPC.rotation + funnyRot, origin, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
+                spriteBatch.ResetToDefault();
+            }
 
             return false;
         }
@@ -217,6 +234,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             set { NPC.ai[3] = value; }
         }
         public Vector2 protectedChest = Vector2.Zero;
+        public int TelegraphTimer;
         public override void AI()
         {
             NPC.TargetClosest();
@@ -282,13 +300,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 if (AttackTimer == 0)
                 {
                     NPC.velocity.X += dir * 3;
+
+                    TelegraphTimer = 80;
                 }
                 else
                 {
                     float velAmount = Math.Min(2, NPC.Distance(targetPos) / 100);
                     NPC.velocity.X += (NPC.DirectionTo(targetPos) * velAmount).X;
                 }
-
                 NPC.velocity.Y = -3.2f;
                 TimeToNextFlap = 40;
                 if (NPC.Center.Y > targetPos.Y && ydist > 40)
@@ -300,6 +319,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 {
                     TimeToNextFlap = 50;
                 }
+
+                if (AttackTimer == 0)
+                    TimeToNextFlap = 50;
 
                 FlapTimer = TimeToNextFlap;
 

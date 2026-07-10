@@ -3097,7 +3097,6 @@ TheBigSting: {
 		'''
 		Uses darts for ammo
 		Scales with your bee damage
-		66% chance to not consume ammo
 		'No leather hat is brave enough for this stinger'
 		''' */
 }

@@ -51,8 +51,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override Vector2? HoldoutOffset() => new Vector2(-30, 0);
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool(3);
-
         public override void AddRecipes()
         {
             CreateRecipe()

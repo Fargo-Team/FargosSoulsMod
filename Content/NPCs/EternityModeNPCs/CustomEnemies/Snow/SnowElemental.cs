@@ -64,18 +64,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         }
         public override int SpawnNPC(int tileX, int tileY)
         {
-            /*
-            Tile tile = Main.tile[tileX, tileY];
-            int ai = 0;
-            if (tile.HasTile)
-            {
-                if (tile.TileType == TileID.Ebonsand) ai = 1;
-                if (tile.TileType == TileID.Pearlsand) ai = 2;
-                if (tile.TileType == TileID.Crimsand) ai = 3;
-            }
-            return NPC.NewNPC(Terraria.Entity.GetSource_NaturalSpawn(), tileX * 16 + 8, tileY * 16, NPC.type, ai2: ai);
-            */
-            return base.SpawnNPC(tileX, tileY);
+            return NPC.NewNPC(Terraria.Entity.GetSource_NaturalSpawn(), tileX * 16 + 8, tileY * 16, NPC.type);
+            
         }
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
@@ -83,11 +73,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         }
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            return spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon ? 0.05f : 0f;
+            int[] blocks = [TileID.SnowBlock];
+            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
+            
+            // check adjacent blocks too
+            if (condition)
+            {
+                if (!blocks.Contains(Main.tile[spawnInfo.SpawnTileX - 1, spawnInfo.SpawnTileY].TileType) || !blocks.Contains(Main.tile[spawnInfo.SpawnTileX + 1, spawnInfo.SpawnTileY].TileType))
+                {
+                    return 0f;
+                }
+            }
+           
+            return condition ? Main.hardMode ? 0.2f : 0.7f : 0f;
         }
         public override void DrawBehind(int index)
         {
-            Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+            if (NPC.hide)
+                Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
             base.DrawBehind(index);
         }
         public ref float State => ref NPC.ai[0];
@@ -96,9 +99,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public enum States
         {
             Hide,
-            Hover = 0,
+            Hover,
             Charge,
             Stuck
+        }
+        public override bool CanHitPlayer(Player target, ref int cooldownSlot)
+        {
+            if (Animation >= 3)
+                return false;
+            return base.CanHitPlayer(target, ref cooldownSlot);
         }
         public override void AI()
         {
@@ -111,11 +120,50 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             }
             Player target = Main.player[NPC.target];
 
-            
-
             int dir = 0;
             switch ((States)State)
             {
+                case States.Hide:
+                    {
+                        NPC.direction = 1;
+                        NPC.dontTakeDamage = true;
+                        if (Timer == 0)
+                        {
+                            Animation = 3;
+
+                            if (target.Distance(NPC.Center) < 100)
+                            {
+                                Timer = 1;
+                                NPC.netUpdate = true;
+                            }
+                        }
+                        else
+                        {
+                            Animation = 4;
+                            Timer++;
+
+                            if (Timer > 40)
+                            {
+                                NPC.velocity.Y -= 4;
+                                NPC.dontTakeDamage = false;
+                                State = (int)States.Hover;
+                                Timer = 0;
+                                NPC.ShowNameOnHover = true;
+                                NPC.hide = false;
+                                NPC.netUpdate = true;
+                                Animation = 0;
+
+                                if (NPC.DirectionTo(target.Center).X > 0)
+                                {
+                                    var rot = NPC.rotation.ToRotationVector2();
+                                    rot.X *= -1;
+                                    NPC.rotation = rot.ToRotation();
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    break;
                 case States.Hover: // hover
                     {
                         NPC.knockBackResist = 0.1f;
@@ -126,16 +174,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                         float desiredRot = dir > 0 ? 0 : MathHelper.Pi;
 
-                        NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), desiredRot.ToRotationVector2(), 0.1f).ToRotation();
-
-                        if (NPC.direction != dir || NPC.localAI[0] == 0 && dir < 0)
+                        if (NPC.direction != dir)
                         {
-                            NPC.localAI[0] = 1;
-
                             var rot = NPC.rotation.ToRotationVector2();
                             rot.X *= -1;
                             NPC.rotation = rot.ToRotation();
                         }
+
+                        NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), desiredRot.ToRotationVector2(), 0.1f).ToRotation();
 
                         Vector2 dest = target.Center - Vector2.UnitY * 150 + Vector2.UnitX * target.HorizontalDirectionTo(NPC.Center) * 50;
                         NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, dest, NPC.velocity, 0.2f, 0.04f);
@@ -209,6 +255,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                                 State = (int)States.Stuck;
                                 Timer = 0;
+                                NPC.hide = true;
                                 NPC.netUpdate = true;
                                 NPC.noTileCollide = true;
                                 NPC.position += NPC.velocity;
@@ -230,7 +277,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     {
                         NPC.knockBackResist = 0f;
 
-                        Animation = 2;
+                        Animation = 1;
 
                         Timer++;
 
@@ -239,6 +286,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                         if (Timer == 70)
                         {
                             NPC.velocity -= 4f * NPC.rotation.ToRotationVector2();
+                            NPC.hide = false;
                         }
                         if (Timer > 70 && !Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
                         {
@@ -250,6 +298,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                             Timer = 0;
                             NPC.noTileCollide = false;
                             NPC.netUpdate = true;
+                            
                             break;
                         }
                     }
@@ -270,22 +319,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         {
             int frameWidth = 58;
 
-            int frameCount = Main.npcFrameCount[Type];
-
-            switch (Animation)
+            int frameCount = Animation switch
             {
-                case 0:
-                    NPC.frame.X = 0;
-                    break;
-                case 1:
-                    NPC.frame.X = frameWidth;
-                    frameCount = 4;
-                    break;
-                case 2:
-                    NPC.frame.Y = frameWidth * 2;
-                    frameCount = 5;
-                    break;
-            }
+                1 => 4,
+                2 => 5,
+                3 => 1,
+                4 => 3,
+                _ => Main.npcFrameCount[Type]
+            };
+
+            NPC.frame.X = (int)(Animation * frameWidth);
 
             if (++NPC.frameCounter > 4)
             {
@@ -308,6 +351,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             var spef = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
             Vector2 drawPos = NPC.Center - Main.screenPosition + Vector2.UnitY * NPC.gfxOffY;
+
+            if (Animation >= 3) // hiding
+            {
+                drawPos.Y -= 4;
+            }
 
             if (State == (int)States.Stuck)
             {

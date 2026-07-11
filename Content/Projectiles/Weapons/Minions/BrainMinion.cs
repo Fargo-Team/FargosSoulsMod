@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Vector2 idlePos = player.MountedCenter - new Vector2(0, 90f);
             Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, idlePos, Projectile.velocity, 0.5f, 0.5f);
-            if (Projectile.Distance(idlePos) < 8f || Projectile.Distance(idlePos) > 2000f)
+            if (Projectile.Distance(idlePos) < 2f || Projectile.Distance(idlePos) > 2000f)
             {
                 Projectile.Center = idlePos;
                 Projectile.position -= Projectile.velocity;

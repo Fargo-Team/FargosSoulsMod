@@ -73,20 +73,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         else Projectile.velocity.Y += 0.2f;
                     }
                     if (p.minionPos > Projectile.minionPos)
-                        p.ai[2]++;
+                        p.localAI[2]++;
                 }
 
                 Vector2 brainCenter = Main.projectile[Brain].Center + Vector2.UnitY * ((float)Math.Sin(Main.projectile[Brain].localAI[0]) * 30);
 
                 //line of sight from player center, checks projectile center if that fails
-                NPC targetnpc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true, center: player.MountedCenter));
-                if (targetnpc == null)
-                    FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true);
+                NPC possibleTarget = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true, center: player.MountedCenter));
+                if (possibleTarget == null)
+                    possibleTarget = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true));
 
-                bool targetting = targetnpc != null;
+                if (Projectile.ai[0] == 0 && possibleTarget != null)
+                    Projectile.ai[2] = possibleTarget.whoAmI;
+
+                NPC target = Main.npc[(int)Projectile.ai[2]];
+                bool targetting = target != null && target.Alive() && target.CanBeChasedBy(this);
                 if (!targetting || Projectile.ai[0] == 0)
                 {
-                    float rotation = Main.projectile[Brain].localAI[0] + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.ai[2] / creeperCount);
+                    float rotation = Main.projectile[Brain].localAI[0] + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.localAI[2] / creeperCount);
                     Vector2 offset = new Vector2(50, 0f).RotatedBy(rotation);
                     Vector2 desiredPos = brainCenter + offset;
 
@@ -107,18 +111,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 }
                 if (targetting && Projectile.ai[0] == 1)
                 {
-                    float movespeed = Math.Max(Projectile.Distance(targetnpc.Center) / 40f, 14f);
+                    //can only retarget mid attack if the minion target changes
+                    NPC selectTarget = Projectile.OwnerMinionAttackTargetNPC;
+                    if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(this) && selectTarget.Distance(player.Center) < 2000)
+                    {
+                        target = selectTarget;
+                        Projectile.ai[2] = selectTarget.whoAmI;
+                    }
 
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(targetnpc.Center) * movespeed, 0.05f);
+                    float movespeed = Math.Max(Projectile.Distance(target.Center) / 40f, 14f);
+
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(target.Center) * movespeed, 0.05f);
                 }
 
-                Projectile.ai[2] = 0; //reset for other counters to work
+                Projectile.localAI[2] = 0; //reset for other counters to work
             }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Projectile.ai[0] = 0;
+            Projectile.ai[2] = 0;
         }
 
         public override bool PreDraw(ref Color lightColor)

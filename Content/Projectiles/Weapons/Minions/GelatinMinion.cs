@@ -1,12 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -181,29 +179,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.frame = 0;
             }
 
-            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, false);
+            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, cursorPos);
+            if (target == -1)
+                target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true);
             if (target >= 0 && Timer >= 60)
             {
-
                 NPC npc = Main.npc[target];
                 if (!npc.Alive())
                     return;
 
                 if (npc.Distance(cursorPos) > 200)
                 {
-                    if (Collision.CanHitLine(Projectile.Center, 1, 1, npc.Center, 1, 1))
-                    {
-                        FargoSoulsUtil.DustRing(Projectile.Center, 10, DustID.Grubby, 2f, scale: 1.5f);
-                        SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
-                        Projectile.frame = 4;
-                        Projectile.frameCounter = 0;
-                        float shootSpeed = 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)).Length();
-                        Vector2 velocity = FargoSoulsUtil.PredictiveAim(Projectile.Center, npc.Center, npc.velocity, shootSpeed);
-                        if (Main.myPlayer == Projectile.owner)
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, velocity, ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
-                        Timer = 0;
-                        State = (int)States.Shooting;
-                    }
+                    FargoSoulsUtil.DustRing(Projectile.Center, 10, DustID.Grubby, 2f, scale: 1.5f);
+                    SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
+                    Projectile.frame = 4;
+                    Projectile.frameCounter = 0;
+                    float shootSpeed = 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)).Length();
+                    Vector2 velocity = FargoSoulsUtil.PredictiveAim(Projectile.Center, npc.Center, npc.velocity, shootSpeed);
+                    if (Main.myPlayer == Projectile.owner)
+                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, velocity, ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
+                    Timer = 0;
+                    State = (int)States.Shooting;
                 }
                 else
                 {

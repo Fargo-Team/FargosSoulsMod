@@ -191,13 +191,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 }
                 if (Projectile.ai[1] <= 0)
                 {
-                    if (FargoSoulsUtil.HostCheck)
+                    /*if (FargoSoulsUtil.HostCheck)
                     {
                         for (int i = 0; i < 5; i++)
                         {
                             Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + new Vector2(0, Main.rand.Next(-10, 16)), new Vector2(Main.rand.NextFloat(2, 5) * owner.spriteDirection, 0), ProjectileID.SkeletonBone, FargoSoulsUtil.ScaledProjectileDamage(owner.damage), 1);
                         }
-                    }
+                    }*/
                     SoundEngine.PlaySound(SoundID.NPCDeath43, Projectile.Center);
                     owner.knockBackResist = 0.3f;
                     owner.GetGlobalNPC<AngryBones>().HeldProjectile = -1;

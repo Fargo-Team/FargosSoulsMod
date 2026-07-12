@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     Projectile.ai[2] = possibleTarget.whoAmI;
 
                 NPC target = Main.npc[(int)Projectile.ai[2]];
-                bool targetting = target != null && target.Alive() && target.CanBeChasedBy(this);
+                bool targetting = target != null && target.Alive() && target.CanBeChasedBy(Projectile);
                 if (!targetting || Projectile.ai[0] == 0)
                 {
                     float rotation = Main.projectile[Brain].localAI[0] + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.localAI[2] / creeperCount);
@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     //can only retarget mid attack if the minion target changes
                     NPC selectTarget = Projectile.OwnerMinionAttackTargetNPC;
-                    if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(this) && selectTarget.Distance(player.Center) < 2000)
+                    if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(Projectile) && selectTarget.Distance(player.Center) < 2000)
                     {
                         target = selectTarget;
                         Projectile.ai[2] = selectTarget.whoAmI;

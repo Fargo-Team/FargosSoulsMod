@@ -25,8 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Projectile.DamageType = DamageClass.Summon;
             Projectile.friendly = true;
-            Projectile.width = 20;
-            Projectile.height = 30;
+            Projectile.width = Projectile.height = 18;
             Projectile.tileCollide = false;
         }
 

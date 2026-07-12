@@ -179,9 +179,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.frame = 0;
             }
 
-            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, cursorPos);
+            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, cursorPos, ignoreSightForWallHackers: true);
             if (target == -1)
-                target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true);
+                target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, ignoreSightForWallHackers: true);
             if (target >= 0 && Timer >= 60)
             {
                 NPC npc = Main.npc[target];

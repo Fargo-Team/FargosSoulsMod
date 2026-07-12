@@ -1,9 +1,8 @@
-using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
+using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -63,7 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == Type && p.whoAmI != Projectile.whoAmI && p.owner == Projectile.owner))
                 {
                     creeperCount++;
-                    if (p.Center.Distance(Projectile.Center) < Projectile.width)
+                    if (p.Center.Distance(Projectile.Center) < Projectile.width && Projectile.ai[0] == 1)
                     {
                         if (Projectile.position.X < p.position.X)
                             Projectile.velocity.X -= 0.2f;
@@ -83,31 +82,38 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 if (possibleTarget == null)
                     possibleTarget = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true));
 
-                if (Projectile.ai[0] == 0 && possibleTarget != null)
+                if ((Projectile.ai[0] == 0 || Projectile.ai[2] == 0) && possibleTarget != null)
                     Projectile.ai[2] = possibleTarget.whoAmI;
 
                 NPC target = Main.npc[(int)Projectile.ai[2]];
-                bool targetting = target != null && target.Alive() && target.CanBeChasedBy(Projectile);
+                bool targetting = target != null && target.Alive() && target.CanBeChasedBy(Projectile) && target.Distance(player.MountedCenter) < 1000;
+                if (!targetting)
+                    Projectile.ai[2] = 0;
+
                 if (!targetting || Projectile.ai[0] == 0)
                 {
                     float rotation = Main.projectile[Brain].localAI[0] + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.localAI[2] / creeperCount);
                     Vector2 offset = new Vector2(50, 0f).RotatedBy(rotation);
+
+                    Vector2 dif = (Main.projectile[Brain].position - Main.projectile[Brain].oldPosition);
                     Vector2 desiredPos = brainCenter + offset;
 
-                    float movespeed = Math.Max(Projectile.Distance(desiredPos) / 40f, 10f);
-                    Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, desiredPos, Projectile.velocity, 0.5f, 0.5f);
-                    //Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(desiredPos) * movespeed, 0.04f);
+                    float maxSpeed = 16f;
+                    float accel = 0.5f;
+                    float decel = 0.5f;
+                    float resistance = Projectile.velocity.Length() * accel / maxSpeed;
+                    Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, desiredPos, Projectile.velocity, accel - resistance, decel + resistance);
 
-                    Projectile.ai[1]++;
-                    if (Projectile.Distance(desiredPos) / 40f < 2.5f && Projectile.ai[1] >= 50)
+                    if (Projectile.Distance(desiredPos - dif * 10) < 40f)
                     {
-                        if (targetting)
+                        if (targetting && ++Projectile.ai[1] >= 20)
                         {
                             Projectile.ai[0] = 1;
                             Projectile.ai[1] = 0;
                             Projectile.velocity -= new Vector2(10, 0).RotatedBy(Projectile.AngleTo(brainCenter));
                         }
                     }
+
                 }
                 if (targetting && Projectile.ai[0] == 1)
                 {

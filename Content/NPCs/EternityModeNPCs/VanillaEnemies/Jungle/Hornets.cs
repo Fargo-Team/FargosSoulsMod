@@ -95,7 +95,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                             pos = target.Center + Vector2.Lerp(offset, offset / 4, i / 10f);
 
                         }
-                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, 0.08f, 0.3f);
+
+                        float maxSpeed = 8f;
+                        float accel = 0.08f;
+                        float decel = 0.3f;
+                        float resistance = npc.velocity.Length() * accel / maxSpeed;
+                        npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, pos, npc.velocity, accel - resistance, decel + resistance);
 
                         foreach (var n in Main.ActiveNPCs)
                         {
@@ -103,9 +108,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
                             {
                                 npc.velocity += n.DirectionTo(npc.Center);
                             }
-
                         }
-                        npc.velocity = npc.velocity.ClampLength(0, 4);
+                        //npc.velocity = npc.velocity.ClampLength(0, 4);
                     }
                     if (ShootTimer == timeMax)
                     {

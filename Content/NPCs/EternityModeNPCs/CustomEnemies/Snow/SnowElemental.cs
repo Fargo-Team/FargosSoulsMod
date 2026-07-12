@@ -16,15 +16,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
     public class SnowElemental : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/Snow", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 7;
+        }
         public override void SetDefaults()
         {
-            NPC.frame.Width = 48;
-            NPC.frame.Height = 74;
-            Main.npcFrameCount[Type] = 7;
             NPC.damage = 20;
             NPC.width = 30;
             NPC.height = 30;
-            NPC.value = 50;
+            NPC.value = Item.buyPrice(0, 0, 1, 0);
             NPC.aiStyle = -1;
             NPC.hide = true;
             NPC.knockBackResist = 0.1f;
@@ -42,10 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             //ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
-        public override void SetStaticDefaults()
-        {
-            
-        }
+
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
@@ -67,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] blocks = [TileID.SnowBlock];
-            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
+            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneOverworldHeight && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
             
             // check adjacent blocks too
             if (condition)

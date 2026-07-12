@@ -1,18 +1,11 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
-using ReLogic.Content;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -383,6 +376,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             npcLoot.Add(ItemDropRule.Common(ItemID.SnowBlock, 1, 10, 40));
             base.ModifyNPCLoot(npcLoot);
         }
+
+        public override bool? CanFallThroughPlatforms() => State != (int)States.Hide;
+
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.dedServ)

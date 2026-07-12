@@ -348,7 +348,7 @@ namespace FargowiltasSouls //lets everything access it without using
             Main.gore[index7].velocity *= 0.4f;
         }
 
-        public static int FindClosestHostileNPC(Vector2 location, float detectionRange, bool lineCheck = false, bool prioritizeBoss = false)
+        public static int FindClosestHostileNPC(Vector2 location, float detectionRange, bool lineCheck = false, bool prioritizeBoss = false, bool ignoreSightForWallHackers = false)
         {
             NPC closestNpc = null;
 
@@ -360,7 +360,7 @@ namespace FargowiltasSouls //lets everything access it without using
                     if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
                         continue;
                     if (n.CanBeChasedBy() && n.Distance(location) < range
-                        && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0)))
+                        && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0) || (ignoreSightForWallHackers && n.noTileCollide)))
                     {
                         range = n.Distance(location);
                         closestNpc = n;
@@ -376,14 +376,14 @@ namespace FargowiltasSouls //lets everything access it without using
             return closestNpc == null ? -1 : closestNpc.whoAmI;
         }
 
-        public static int FindClosestHostileNPCPrioritizingMinionFocus(Projectile projectile, float detectionRange, bool lineCheck = false, Vector2 center = default, bool prioritizeBoss = false)
+        public static int FindClosestHostileNPCPrioritizingMinionFocus(Projectile projectile, float detectionRange, bool lineCheck = false, Vector2 center = default, bool prioritizeBoss = false, bool ignoreSightForWallHackers = false)
         {
             if (center == default)
                 center = projectile.Center;
 
             NPC minionAttackTargetNpc = projectile.OwnerMinionAttackTargetNPC;
             if (minionAttackTargetNpc != null && minionAttackTargetNpc.CanBeChasedBy() && minionAttackTargetNpc.Distance(center) < detectionRange
-                && (!lineCheck || Collision.CanHitLine(center, 0, 0, minionAttackTargetNpc.Center, 0, 0)))
+                && (!lineCheck || Collision.CanHitLine(center, 0, 0, minionAttackTargetNpc.Center, 0, 0) || (ignoreSightForWallHackers && minionAttackTargetNpc.noTileCollide)))
             {
                 return minionAttackTargetNpc.whoAmI;
             }

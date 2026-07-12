@@ -38,7 +38,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void AI()
         {
-
             if (Projectile.ai[1] != 2)
             {
                 Projectile.rotation = Projectile.velocity.ToRotation();
@@ -63,9 +62,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
 
                 NPC target = Main.npc[(int)Projectile.ai[0]];
-                if (Projectile.ai[1] != 1 && target.Alive())
+                if (Projectile.ai[1] != 1)
                 {
-                    Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 1f);
+                    if (target.Alive() && target.CanBeChasedBy(Projectile))
+                        Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 1f);
+                    else Projectile.tileCollide = true;
                 }
             }
             else Projectile.rotation = Projectile.oldRot[1];
@@ -77,6 +78,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.velocity = Vector2.Zero;
                 Projectile.timeLeft = 20;
             }
+        }
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            Projectile.position = Projectile.oldPosition;
+            Projectile.velocity = oldVelocity;
+            Projectile.ai[1] = 1;
+            return false;
         }
 
         public override bool? CanDamage() => Projectile.ai[1] != 0 ? false : base.CanDamage();

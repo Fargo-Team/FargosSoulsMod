@@ -25,8 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             if (Exploding)
             {
                 npc.ai[0] = -3000; //stop jumping
-                if (npc.velocity.Y == 0)
-                    Timer++;
+                Timer++;
 
                 if (Timer % 10 == 0 && Timer != 0)
                     SoundEngine.PlaySound(SoundID.Zombie55 with { Pitch = MathHelper.Lerp(0, 1, Timer / 15f) }, npc.Center);
@@ -39,7 +38,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     if (Timer >= 30)
                     {
                         npc.life = 0;
-                        npc.dontTakeDamage = false;
                         npc.checkDead();
                     }
                 }
@@ -51,17 +49,26 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             npc.life = 1;
             npc.active = true;
             Exploding = true;
-            npc.dontTakeDamage = true;
+            npc.chaseable = false;
             npc.netUpdate = true;
             if (npc.buffType[0] != 0) //cleanse all buffs
                 npc.DelBuff(0);
             return false;
         }
+
+        public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
+        {
+            if (Exploding)
+                modifiers.SetMaxDamage(1);
+        }
+
+        public override bool? DrawHealthBar(NPC npc, byte hbPosition, ref float scale, ref Vector2 position) => Exploding ? false : base.DrawHealthBar(npc, hbPosition, ref scale, ref position);
+
         public override void OnKill(NPC npc)
         {
             foreach (Player p in Main.player.Where(p => p.Alive() && p.Distance(npc.Center) < 180))
             {
-                p.AddBuff(BuffID.OgreSpit, 900);
+                p.AddBuff(BuffID.OgreSpit, 720);
             }
 
             for (int i = 0; i < 120; i++)

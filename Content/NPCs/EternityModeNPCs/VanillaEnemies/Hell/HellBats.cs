@@ -77,6 +77,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
             npc.life = 1;
             npc.active = true;
             Death = true;
+            npc.chaseable = false;
             //npc.dontTakeDamage = true;
             npc.knockBackResist = 0.01f;
             npc.netUpdate = true;

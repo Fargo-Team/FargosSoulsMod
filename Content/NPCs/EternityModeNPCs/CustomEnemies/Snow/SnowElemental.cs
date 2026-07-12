@@ -144,6 +144,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                             if (Timer > 40)
                             {
+                                SoundEngine.PlaySound(SoundID.Item49, NPC.Center);
+
+                                for (int i = 0; i < 20; i++)
+                                {
+                                    Vector2 vDir = Vector2.UnitY;
+                                    Vector2 pos = NPC.Center;
+                                    float size = NPC.width / 3;
+                                    pos -= Vector2.One * size / 2;
+                                    Dust d = Dust.NewDustDirect(pos, (int)size, (int)size, DustID.SnowBlock);
+                                    d.velocity = -vDir.RotatedByRandom(MathHelper.PiOver2 * 0.7f) * Main.rand.NextFloat(1f, 7f);
+                                }
+
                                 NPC.velocity.Y -= 4;
                                 NPC.dontTakeDamage = false;
                                 State = (int)States.Hover;
@@ -192,7 +204,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                         Timer++;
 
-                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100)
+                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100 || Timer > 60 * 4)
                         {
                             State = (int)States.Charge;
                             Timer = 0;

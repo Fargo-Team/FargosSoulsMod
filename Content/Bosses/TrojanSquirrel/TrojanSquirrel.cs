@@ -157,7 +157,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (body != null)
                 body = FargoSoulsUtil.NPCExists(body.whoAmI, ModContent.NPCType<TrojanSquirrel>());
-
+            
             if (body == null)
             {
                 if (FargoSoulsUtil.HostCheck)
@@ -235,6 +235,17 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public static float BaseWalkSpeed => 4f;
         string TownNPCName;
         bool hasplayedbreaksound;
+
+        public static Asset<Texture2D> ArmTexture;
+        public static Asset<Texture2D> LegTexture;
+        public const int LegFrameMax = 7;
+        public int LegFrameType;
+        public Rectangle LegFrame = new(0, 0, 96, 104);
+        public float LegFramecounter;
+
+        public Rectangle LegFrameAlt = new(0, 0, 96, 104);
+        public int LegAltFramecounter;
+        public int AnimationLengthOverride;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -250,6 +261,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 PortraitPositionXOverride = 16 * 1.5f,
                 PortraitPositionYOverride = 16 * 3
             });
+
+            if (!Main.dedServ)
+            {   
+                ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad);
+                LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad);
+            }
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -274,28 +291,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             NPC.BossBar = ModContent.GetInstance<TrojanSquirrelBossBar>();
         }
-        /*
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return base.PreDraw(spriteBatch, screenPos, drawColor);
-        }
-        */
-        public NPC head;
-        public NPC arms;
+
+        public NPC head, arms;
         public int lifeMaxHead;
         public int lifeMaxArms;
-
-        //Used to create a convincing "stepping" animation.
-        public static Asset<Texture2D> ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", AssetRequestMode.ImmediateLoad);
-        public Rectangle LegFrameAlt = new Rectangle(0, 0, LegTexture.Width() / 5, LegTexture.Height() / LegFrameMax);
-        public int LegAltFramecounter;
-
-        public static Asset<Texture2D> LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad);
-        public int LegFrameType;
-        public Rectangle LegFrame = new Rectangle(0, 0, LegTexture.Width() / 5, LegTexture.Height() / LegFrameMax);
-        public const int LegFrameMax = 7;
-        public float LegFramecounter;
-        public int AnimationLengthOverride;
 
         private bool spawned;
         private bool introJump;
@@ -303,6 +302,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override void SendExtraAI(BinaryWriter writer)
         {
             base.SendExtraAI(writer);
+
+            writer.Write(LegFrameType);
+            writer.Write(LegFramecounter);
+            writer.Write(LegAltFramecounter);
 
             writer.Write(NPC.localAI[0]);
             writer.Write(NPC.localAI[1]);
@@ -315,6 +318,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             base.ReceiveExtraAI(reader);
+
+            LegFrameType = reader.ReadInt32();
+            LegFramecounter = reader.ReadSingle();
+            LegAltFramecounter = reader.ReadInt32();
 
             NPC.localAI[0] = reader.ReadSingle();
             NPC.localAI[1] = reader.ReadSingle();
@@ -474,6 +481,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public bool playedLoop = false;
 
         #region AI
+
+        public ref float State => ref NPC.ai[0];
+        public enum StateEnum
+        {
+            Walking,
+            TelegraphAttack,
+            Jumping,
+        }
         public override void AI()
         {
 
@@ -493,7 +508,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<SquirrelCoatofArms>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel], ref spawned);
 
                 //start by jumping
-                NPC.ai[0] = 1f;
+                State = (int)StateEnum.TelegraphAttack;
                 NPC.ai[3] = 1f;
 
                 LegFrameType = 1;
@@ -513,16 +528,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
 
 
-            //NPC.ai[0] = -1;
-
             Player player = Main.player[NPC.target];
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
 
             bool despawn = false;
 
-            switch ((int)NPC.ai[0])
+            switch ((int)State)
             {
-                case 0: //mourning wood movement
+                case (int)StateEnum.Walking: //mourning wood movement
                     {
 
                         Vector2 target = player.Bottom - Vector2.UnitY;
@@ -539,7 +552,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 {
                                     s.Position = NPC.Center;
                                     s.Volume = Main.gamePaused ? 0 : 0.8f;
-                                    if (Main.gameMenu || !NPC.active || NPC.ai[0] != 0 || NPC.localAI[0] <= 0)
+                                    if (Main.gameMenu || !NPC.active || State != 0 || NPC.localAI[0] <= 0)
                                     {
                                         playedLoop = false;
                                         return false;
@@ -596,7 +609,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             else
                             {
                                 NPC.localAI[3] -= 1;
-                                NPC.ai[0] = 1f;
+                                State = (int)StateEnum.TelegraphAttack;
                                 NPC.ai[3] = 1f;
                             }
 
@@ -642,7 +655,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 {
                                     if (canProceed)
                                     {
-                                        NPC.ai[0] = 1f;
+                                        State = (int)StateEnum.TelegraphAttack;
                                         NPC.ai[1] = 0f;
                                         //NPC.ai[2] = 0f;
                                         NPC.ai[3] = 0f;
@@ -659,7 +672,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 {
                                     if (canProceed)
                                     {
-                                        NPC.ai[0] = 1f;
+                                        State = (int)StateEnum.TelegraphAttack;
                                         //NPC.ai[1] = 0f;
                                         NPC.ai[2] = 0f;
                                         NPC.ai[3] = 1f;
@@ -676,7 +689,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 1: //telegraph something
+                case (int)StateEnum.TelegraphAttack: //telegraph something
                     {
                         NPC.velocity.X = 0;
 
@@ -735,7 +748,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                             if (NPC.ai[3] == 0f)
                             {
-                                NPC.ai[0] = 0f;
+                                State = (int)StateEnum.Walking;
 
                                 NPC.localAI[0] = 300f;
                                 NPC.localAI[1] = Math.Sign(player.Center.X - NPC.Center.X);
@@ -743,13 +756,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
                             else
                             {
-                                NPC.ai[0] = 2f;
+                                State = (int)StateEnum.Jumping;
                             }
                         }
                     }
                     break;
 
-                case 2: //jump
+                case (int)StateEnum.Jumping: //jump
                     {
 
                         const float gravity = 0.4f;
@@ -822,7 +835,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             NPC.velocity.X = Utils.Clamp(NPC.velocity.X, -20, 20);
                             NPC.velocity.Y = Utils.Clamp(NPC.velocity.Y, -10, 10);
 
-                            NPC.ai[0] = 0f;
+                            State = (int)StateEnum.Walking;
                             NPC.localAI[0] = 0f;
                             NPC.netUpdate = true;
                         }
@@ -830,7 +843,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     break;
 
                 default:
-                    NPC.ai[0] = 0;
+                    State = (int)StateEnum.Walking;
                     goto case 0;
             }
 
@@ -1054,8 +1067,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             //Main.NewText("framex: " + LegFrame.X);
             //140 is the width of each X Frame.
 
-            if (Main.netMode == NetmodeID.Server) // mp
-                return;
+            //if (Main.netMode == NetmodeID.Server) // mp
+            //    return;
 
             NPC.frame.X = 0;
             if (++NPC.frameCounter >= 7)
@@ -1069,7 +1082,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             switch (LegFrameType)
             {
-
                 //Walk Animation
                 case 1:
                     {
@@ -1130,9 +1142,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         int framesPerFrame = 3;
                         if (animLength > 0)
                             framesPerFrame = (int)(animLength / 5f);
-                        bool PreparingJump = NPC.ai[0] == 2;
-                        bool BeforeJump = (NPC.ai[0] == 1 && NPC.ai[3] != 0f);
-                        bool PreparingRun = NPC.ai[0] == 0 || (NPC.ai[0] == 1 && NPC.ai[3] == 0f);
+                        bool PreparingJump = State == (int)StateEnum.Jumping;
+                        bool PreparingRun = State == (int)StateEnum.Walking || (State == (int)StateEnum.TelegraphAttack && NPC.ai[3] == 0f);
 
                         LegFrame.X = 0;
                         if (++LegFramecounter >= framesPerFrame)
@@ -1173,7 +1184,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         ++LegFramecounter;
 
                         //Reverse running to move to next stage
-                        if (NPC.ai[0] == 0 && NPC.localAI[0] <= 0)
+                        if (State == (int)StateEnum.Walking && NPC.localAI[0] <= 0)
                         {
                             LegFrame.X = 96;
                             if (LegFramecounter >= 16)
@@ -1258,12 +1269,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 return true;
             }
 
-
-
-            Texture2D ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Texture2D LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Texture2D BodyTexture = TextureAssets.Npc[NPC.type].Value;
-            Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 2, NPC.frame.Height);
+            Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 2, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
             //Legs
             Rectangle LegRectangle = LegFrame;
@@ -1306,16 +1313,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Rectangle armsFrame = trojanArms.GetFrame(animationType, arms.frame.Height);
                 Rectangle ArmRectangle = new(armsFrame.X, armsFrame.Y, armsFrame.Width / 3, armsFrame.Height);
                 Vector2 ArmOrigin = ArmRectangle.Size() / 2f;
-                Main.EntitySpriteDraw(ArmTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(ArmRectangle), color26, NPC.rotation, origin2, NPC.scale * 0.9f, effects, 0);
+                Main.EntitySpriteDraw(ArmTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(ArmRectangle), color26, NPC.rotation, origin2, NPC.scale * 0.9f, effects, 0);
             }
 
 
 
-            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
             Main.EntitySpriteDraw(BodyTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -25f, NPC.gfxOffY - 43 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
 
-            Main.EntitySpriteDraw(LegTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
 
             return false;
         }

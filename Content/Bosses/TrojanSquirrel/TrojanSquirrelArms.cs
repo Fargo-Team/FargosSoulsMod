@@ -38,14 +38,22 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void SendExtraAI(BinaryWriter writer)
         {
+            writer.Write(ArmsAnimationType);
+            writer.Write(ArmsAnimationAngle);
+            writer.Write(AltArmAnimationType);
             writer.Write(looptimer);
             writer.Write(hasPlayedLoop);
+            base.SendExtraAI(writer);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
+            ArmsAnimationType = reader.ReadInt32();
+            ArmsAnimationAngle = reader.ReadInt32();
+            AltArmAnimationType = reader.ReadInt32();
             looptimer = reader.ReadInt32();
             hasPlayedLoop = reader.ReadBoolean();
+            base.ReceiveExtraAI(reader);
         }
 
         public override void AI()
@@ -386,16 +394,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
-            Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 3, NPC.frame.Height);
+            Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 3, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //NPC.direction = 1;
-
 
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
 
             SpriteEffects effects = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
             if (body != null)
             {
                 var trojan = body.As<TrojanSquirrel>();

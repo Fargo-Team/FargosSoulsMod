@@ -39,8 +39,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (body == null)
                 return;
 
-            //NPC.ai[0] = 1;
-
             NPC.velocity = Vector2.Zero;
             NPC.target = body.target;
             NPC.direction = NPC.spriteDirection = body.direction;
@@ -202,9 +200,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void FindFrame(int frameHeight)
         {
-            //Main.NewText("X Frame:" + NPC.frame.X);
-            //Main.NewText("Y Frame:" + NPC.frame.Y);
-            //Main.NewText("AnimationType:" + HeadAnimationType);
+
             switch (HeadAnimationType)
             {
                 //Walking.

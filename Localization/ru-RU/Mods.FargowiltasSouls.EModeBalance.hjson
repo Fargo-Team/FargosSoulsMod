@@ -74,4 +74,4 @@ FlameburstSentry: Точность снарядов улучшена, тепер
 TitaniumMelee: Получение урона даёт увядающий бонус +25% к скорости атаки на 4 секунды
 AdamantiteMelee: Каждое попадание даёт +5% к скорости атаки, до 25%, снижается со временем
 ImprovedGroundMinion: Поведение миньонов при атаке отмеченного врага улучшено
-ManaRegen: Часть эффекта теперь доступна сама по себе
+// ManaRegenPotion: Part of effect is now granted by default

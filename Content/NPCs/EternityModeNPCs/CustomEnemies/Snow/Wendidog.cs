@@ -13,7 +13,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using static Daybreak.Common.Mathematics.Angle;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 {
     public class Wendidog : ModNPC
     {
@@ -66,7 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             
             condition &= Main.IsItRaining;
 
-            return condition ? Main.hardMode ? 0.04f : 0.08f : 0f;
+            float rate = condition ? Main.hardMode ? 0.08f : 0.16f : 0f;
+            return rate;
         }
         public override void DrawBehind(int index)
         {

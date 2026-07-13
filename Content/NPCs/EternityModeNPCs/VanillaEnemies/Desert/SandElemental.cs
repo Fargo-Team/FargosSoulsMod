@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
             if (npc.ai[0] == 1)
             {
-                Main.rand.Next(0, 2);
+                CurrentAttack = Main.rand.Next(0, 2);
                 ReversingAnimation = 0;
                 NetSync(npc);
             }

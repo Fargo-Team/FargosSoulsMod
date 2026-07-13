@@ -3,6 +3,7 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -13,12 +14,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 {
     public class BrainBomb : ModProjectile
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Bosses/BrainOfCthulhu", Name);
+        public static Asset<Texture2D> glowMask;
         public static int ExplosionRadius => 180;
         public static int ExplosionTime => 80;
         public bool Exploding => Timer >= ExplosionTime;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3; // vertically
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Bosses/BrainOfCthulhu", Name + "_glow", AssetRequestMode.ImmediateLoad);
         }
         public override void SetDefaults()
         {
@@ -157,6 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
 
             Main.spriteBatch.ResetToDefault();
             Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(glowMask.Value, drawPos, frame, Color.White, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
 
             return false;
         }

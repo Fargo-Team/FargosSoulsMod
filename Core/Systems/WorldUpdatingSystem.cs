@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
@@ -482,7 +483,7 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        if (!NPC.AnyNPCs(NPCID.IceGolem))
+                        if (!NPC.AnyNPCs(ModContent.NPCType<Escarghost>()))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
                             SeenIceGolemMessage = true;
@@ -495,7 +496,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, NPCID.IceGolem);
+                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, ModContent.NPCType<Escarghost>());
                         IceGolemTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);

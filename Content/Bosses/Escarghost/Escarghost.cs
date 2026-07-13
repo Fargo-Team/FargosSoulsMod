@@ -1,4 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -27,15 +29,16 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         #region Variables
         public enum States
         {
+            Neutral,
             DashSlam,
             ThreeSlams,
-            Control1,
-            Control2
+            Summon
         }
         public List<int> Attacks =>
         [
             (int)States.DashSlam,
-            (int)States.ThreeSlams
+            (int)States.ThreeSlams,
+            (int)States.Summon
         ];
         // AI-related
         /// <summary>
@@ -48,6 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         public ref float AI1 => ref NPC.ai[1];
         public ref float AI2 => ref NPC.ai[2];
         public ref float AI3 => ref NPC.ai[3];
+        public int SpawnTimer = 12 * 60;
 
         /// <summary>
         /// Contact damage
@@ -173,18 +177,55 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             if (!Spawned)
                 Spawned = true;
 
+            SpawnTimer++;
+
             Lighting.AddLight(NPC.Center, TorchID.Ice);
 
             switch ((States)State)
             {
+                case States.Neutral:
+                    Neutral();
+                    break;
                 case States.DashSlam:
                     DashSlam();
                     break;
                 case States.ThreeSlams:
                     ThreeSlams();
                     break;
+                case States.Summon:
+                    Summon();
+                    break;
             }
 
+        }
+        public void Neutral()
+        {
+            float time = 200;
+
+            int projStart = 60;
+            int delay = 30;
+            int amt = 3;
+
+            if (Timer >= projStart && (Timer - projStart) % delay == 0 && Timer < projStart + delay * amt)
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Vector2 dir = -Vector2.UnitY + -NPC.direction * Vector2.UnitX * 3f;
+                    dir *= 1.2f;
+                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.45f);
+                    dir *= Main.rand.NextFloat(0.8f, 1.2f);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir,
+                            ModContent.ProjectileType<FrostfireballHostile>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, 60);
+                }
+            }
+
+            Timer++;
+
+            if (Timer > time)
+            {
+                StateReset();
+                return;
+            }
         }
         public void DashSlam()
         {
@@ -192,7 +233,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             float prepTime = 140;
             float prep2Time = 70;
-            float endlag = 80;
+            float endlag = 40;
 
             HitPlayer = false;
             if (substate != 0)
@@ -303,7 +344,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     NPC.velocity *= 0;
                     ShellInterpolate = 0;
-                    StateReset();
+                    StateReset(false, true);
                     return;
                 }
             }
@@ -316,7 +357,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             ref float substate = ref AI3;
             float floatup = 40;
-            float endlag = 80;
+            float endlag = 40;
 
             float gravity = 0.45f;
             float maxVelY = 22;
@@ -455,12 +496,68 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     NPC.velocity *= 0;
                     ShellInterpolate = 0;
-                    StateReset();
+                    StateReset(false, true);
                     return;
                 }
             }
             NPC.rotation += NPC.velocity.X / 75f;
             Timer++;
+        }
+        public void Summon()
+        {
+            // up in the air, twirl, summon two snow elementals, down, continue
+            Timer++;
+
+            int duration = 140;
+            float floatup = duration / 2;
+            float spinStart = duration / 4;
+            float spinEnd = 3 * duration / 4;
+
+            if (Timer < floatup)
+            {
+                float ac = MathHelper.Lerp(1f, 0f, Timer / floatup);
+                NPC.velocity.X *= 0.9f;
+                NPC.velocity.Y -= ac;
+                NPC.velocity.Y *= 0.9f;
+
+                ShellInterpolate = (float)Timer * 2f / floatup;
+                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+            }
+            if (Timer >= spinEnd)
+            {
+                ShellInterpolate = MathHelper.Lerp(1, 0, (Timer - spinEnd) / (duration - spinEnd));
+                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+            }
+            if (Timer >= spinStart)
+            {
+                float spinprogress = (Timer - spinStart) / (spinEnd - spinStart);
+                float rotation = MathHelper.SmoothStep(0f, MathF.Tau, spinprogress);
+                NPC.rotation = rotation;
+
+                int spinHalf = (int)(spinStart + (spinEnd - spinStart) / 2);
+
+                int off = 5;
+                if (Timer == spinHalf - off || Timer == spinHalf + off)
+                {
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        int dirX = Timer < spinHalf ? -1 : 1;
+                        dirX *= NPC.direction;
+                        Vector2 vel = dirX * Vector2.UnitX * 2;
+                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<SnowElemental>(), ai1: 41, velocity: vel);
+                    }
+                }
+            }
+
+            if (Timer >= duration)
+            {
+                StateReset(false, true);
+                ShellInterpolate = 0;
+
+                SpawnTimer = 60 * 4;
+
+                return;
+            }
         }
         #endregion
         #region Overrides
@@ -568,15 +665,20 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         #endregion
 
         #region Help Methods
-        void StateReset(bool randomizeState = true)
+        void StateReset(bool randomizeState = true, bool toNeutral = false)
         {
             HitPlayer = false;
             NPC.TargetClosest(false);
 
-            if (randomizeState)
+            if (toNeutral)
+            {
+                State = (int)States.Neutral;
+            }
+            else if (randomizeState)
             {
                 RandomizeState();
             }
+
 
             Timer = 0;
             AI2 = 0;
@@ -589,6 +691,11 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 List<int> attacks = AvailableStates.ToArray().ToList(); // copy
 
                 attacks.Remove((int)State); // just to make sure
+
+                if (SpawnTimer <= 60 * 20)
+                {
+                    attacks.Remove((int)States.Summon);
+                }
 
                 if (attacks.Count == 0)
                 {

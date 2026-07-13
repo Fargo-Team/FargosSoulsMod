@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
 
         public int index;
         public int count;
+        public float interpolant = 1;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -63,28 +64,37 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             if (!goingToPlayer)
             {
                 index = heart.IndexOf(Projectile) + 1;
-                count = heart.Count;
+                if (count < heart.Count)
+                {
+                    count = heart.Count;
+                    interpolant = 0.33f;
+                }
             }
+            interpolant = Math.Clamp(interpolant + 0.009f, 0, 1);
+
 
             int tokenCount = (int)((double)np.NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
             if (index > tokenCount && !goingToPlayer)
                 Projectile.Kill();
 
             float rot = (index - 1) * MathF.Tau / count;
-
-            float interpolant = 0.2f;
             Vector2 target = player.Center + Vector2.UnitX.RotatedBy(rot - MathHelper.PiOver2) * 70;
 
             if (fullChargeExpend)
+            {
                 target = player.Center;
+                interpolant = 0.2f;
+            }
             if (prematureExpend)
             {
                 if (++Projectile.localAI[2] >= (index * 5) + 15)
+                {
+                    interpolant = 0.2f;
                     target = player.Center;
+                }
             }
 
             Projectile.Center = Vector2.Lerp(Projectile.Center, target, interpolant);
-            Projectile.Center.Floor();
 
             if (goingToPlayer)
             {

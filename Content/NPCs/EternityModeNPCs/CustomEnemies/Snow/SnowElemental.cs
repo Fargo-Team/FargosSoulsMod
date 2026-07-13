@@ -11,7 +11,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 {
     public class SnowElemental : ModNPC
     {
@@ -148,11 +148,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                                 }
 
                                 NPC.velocity.Y -= 4;
-                                NPC.dontTakeDamage = false;
                                 State = (int)States.Hover;
                                 Timer = 0;
-                                NPC.ShowNameOnHover = true;
-                                NPC.hide = false;
+
                                 NPC.netUpdate = true;
                                 Animation = 0;
 
@@ -162,6 +160,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                                     rot.X *= -1;
                                     NPC.rotation = rot.ToRotation();
                                 }
+                                NPC.localAI[0] = 1;
+
                                 break;
                             }
                         }
@@ -169,6 +169,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     break;
                 case States.Hover: // hover
                     {
+                        NPC.dontTakeDamage = false;
+                        NPC.ShowNameOnHover = true;
+                        NPC.hide = false;
+
                         NPC.knockBackResist = 0.1f;
 
                         Animation = 0;

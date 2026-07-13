@@ -4391,3 +4391,8 @@ VagrantSoulBanner: {
 	// DisplayName: Vagrant Soul Banner
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
 }
+
+PlanksSwitch: {
+	// DisplayName: Living Wood Planks Switch
+	// Tooltip: <right> when placed to signal
+}

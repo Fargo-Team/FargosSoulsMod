@@ -1,12 +1,34 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+using FargowiltasSouls.Core.Systems;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 
 namespace FargowiltasSouls.Content.Items.Placables
 {
     public class FargoGlobalTile : GlobalTile
     {
+        public override void SetStaticDefaults()
+        {
+            // add living wood planks beams to switch anchor
+            TileObjectData SwitchAlt1 = TileObjectData.GetTileData(TileID.Switches, 0, 1);
+            SwitchAlt1.AnchorAlternateTiles = SwitchAlt1.AnchorAlternateTiles.Append(ModContent.TileType<PlanksBeamTile>()).ToArray();
+
+            TileObjectData SwitchAlt2 = TileObjectData.GetTileData(TileID.Switches, 0, 2);
+            SwitchAlt2.AnchorAlternateTiles = SwitchAlt2.AnchorAlternateTiles.Append(ModContent.TileType<PlanksBeamTile>()).ToArray();
+        }
+
+        public override void Unload()
+        {
+            TileObjectData SwitchAlt1 = TileObjectData.GetTileData(TileID.Switches, 0, 1);
+            SwitchAlt1.AnchorAlternateTiles = SwitchAlt1.AnchorAlternateTiles.Except([ModContent.TileType<PlanksBeamTile>()]).ToArray();
+
+            TileObjectData SwitchAlt2 = TileObjectData.GetTileData(TileID.Switches, 0, 2);
+            SwitchAlt2.AnchorAlternateTiles = SwitchAlt2.AnchorAlternateTiles.Except([ModContent.TileType<PlanksBeamTile>()]).ToArray();
+        }
         //internal static Point16 PlayerCenterTile(Player player) => new Point16((int)(player.Center.X / 16), (int)(player.Center.Y / 16));
         //internal static int PlayerCenterTileX(Player player) => (int)(player.Center.X / 16);
         //internal static int PlayerCenterTileY(Player player) => (int)(player.Center.Y / 16);

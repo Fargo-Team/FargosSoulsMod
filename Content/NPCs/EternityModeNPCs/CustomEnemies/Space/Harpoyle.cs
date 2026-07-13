@@ -1,12 +1,13 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using System.IO;
+using System.Reflection;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.IO;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -37,6 +38,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
             NPC.frame.Width = 90;
             NPC.knockBackResist = 0.5f;
             NPC.ai[2] = -10;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<HarpoyleBanner>();
 
             base.SetDefaults();
         }

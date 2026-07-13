@@ -1,25 +1,11 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using Terraria;
-using Terraria.Enums;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.Banners
 {
-    public class CactusMimicBanner : SoulsItem
+    public class CactusMimicBanner : BaseBanner
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
+        protected override int TileType => ModContent.TileType<CactusMimicBannerTile>();
+    }
 
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<CactusMimicBannerTile>());
-            Item.width = 14;
-            Item.height = 36;
-            Item.SetShopValues(ItemRarityColor.Blue1, Terraria.Item.buyPrice(silver: 10));
-        }
-    }
-    [LegacyName("CactusMimicBannerSheet")]
-    public class CactusMimicBannerTile : ModBannerTile
-    {
-        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/Banners", Name);
-    }
+    public class CactusMimicBannerTile : BaseBannerTile { }
 }

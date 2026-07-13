@@ -2560,7 +2560,7 @@ ScremPainting: {
 
 TophatSquirrelBanner: {
 	// DisplayName: Tophat Squirrel Banner
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"
 }
 
 TwentyTwoPainting: {
@@ -3733,7 +3733,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	// DisplayName: Cactus Mimic Banner
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Cactus Mimic"
 }
 
 CactusStaff: {
@@ -4375,4 +4375,19 @@ SoulLight: {
 BoxLantern: {
 	// DisplayName: Box Lantern
 	// Tooltip: "{$CycleStyle}"
+}
+
+FlonxBanner: {
+	// DisplayName: Flonx Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+}
+
+HarpoyleBanner: {
+	// DisplayName: Harpoyle Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+}
+
+VagrantSoulBanner: {
+	// DisplayName: Vagrant Soul Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
 }

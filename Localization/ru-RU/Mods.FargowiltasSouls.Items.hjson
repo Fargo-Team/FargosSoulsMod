@@ -4382,3 +4382,18 @@ BoxLantern: {
 	// DisplayName: Box Lantern
 	// Tooltip: "{$CycleStyle}"
 }
+
+FlonxBanner: {
+	// DisplayName: Flonx Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+}
+
+HarpoyleBanner: {
+	// DisplayName: Harpoyle Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+}
+
+VagrantSoulBanner: {
+	// DisplayName: Vagrant Soul Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+}

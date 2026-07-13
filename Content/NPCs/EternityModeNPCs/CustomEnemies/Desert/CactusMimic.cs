@@ -40,7 +40,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             Banner = Type;
             BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            ItemID.Sets.KillsToBanner[BannerItem] = 50;
             //base.SetDefaults();
         }
 

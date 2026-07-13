@@ -132,7 +132,10 @@ namespace FargowiltasSouls.Content.Items
             {
                 PatreonPlayer.Lumina_ConsumePotion(player);
                 if (player.HasEffect<StargazerEffect>())
-                    StargazerEffect.StargazerSpawnStars(player, item.healLife);
+                {
+                    int heal = (int)(item.healLife * (!player.HasEffect<HallowEffect>() ? 1f : player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f));
+                    StargazerEffect.StargazerSpawnStars(player, heal);
+                }
 
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {

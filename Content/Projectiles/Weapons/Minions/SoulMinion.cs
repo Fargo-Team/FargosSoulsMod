@@ -76,17 +76,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             //we do not want target to change mid attack, so only updated when attacktimer <= 0
             NPC possibleTarget = FargoSoulsUtil.NPCExists(GetTarget());
-            if (AttackTimer <= 0 && possibleTarget != null && possibleTarget.Alive() && possibleTarget.CanBeChasedBy(this))
+            if (AttackTimer <= 0 && possibleTarget != null && possibleTarget.Alive() && possibleTarget.CanBeChasedBy(Projectile))
             {
                 CurrentTarget = possibleTarget.whoAmI;
             }
 
             NPC target = Main.npc[(int)CurrentTarget];
-            if (target != null && target.Alive() && target.CanBeChasedBy(this) && target.Distance(player.Center) < 2000) //attacking
+            if (target != null && target.Alive() && target.CanBeChasedBy(Projectile) && target.Distance(player.Center) < 2000) //attacking
             {
                 //can only retarget mid attack if the minion target changes
                 NPC selectTarget = Projectile.OwnerMinionAttackTargetNPC;
-                if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(this) && selectTarget.Distance(player.Center) < 2000)
+                if (selectTarget != null && selectTarget.whoAmI != target.whoAmI && selectTarget.CanBeChasedBy(Projectile) && selectTarget.Distance(player.Center) < 2000)
                 {
                     target = selectTarget;
                     CurrentTarget = selectTarget.whoAmI;

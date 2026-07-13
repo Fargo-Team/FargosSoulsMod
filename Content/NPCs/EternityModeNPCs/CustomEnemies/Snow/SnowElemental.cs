@@ -1,18 +1,11 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
-using ReLogic.Content;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -23,15 +16,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
     public class SnowElemental : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/Snow", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 7;
+        }
         public override void SetDefaults()
         {
-            NPC.frame.Width = 48;
-            NPC.frame.Height = 74;
-            Main.npcFrameCount[Type] = 7;
             NPC.damage = 20;
             NPC.width = 30;
             NPC.height = 30;
-            NPC.value = 50;
+            NPC.value = Item.buyPrice(0, 0, 1, 0);
             NPC.aiStyle = -1;
             NPC.hide = true;
             NPC.knockBackResist = 0.1f;
@@ -49,10 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             //ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
-        public override void SetStaticDefaults()
-        {
-            
-        }
+
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
@@ -74,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] blocks = [TileID.SnowBlock];
-            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
+            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneOverworldHeight && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
             
             // check adjacent blocks too
             if (condition)
@@ -144,6 +135,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                             if (Timer > 40)
                             {
+                                SoundEngine.PlaySound(SoundID.Item49, NPC.Center);
+
+                                for (int i = 0; i < 20; i++)
+                                {
+                                    Vector2 vDir = Vector2.UnitY;
+                                    Vector2 pos = NPC.Center;
+                                    float size = NPC.width / 3;
+                                    pos -= Vector2.One * size / 2;
+                                    Dust d = Dust.NewDustDirect(pos, (int)size, (int)size, DustID.SnowBlock);
+                                    d.velocity = -vDir.RotatedByRandom(MathHelper.PiOver2 * 0.7f) * Main.rand.NextFloat(1f, 7f);
+                                }
+
                                 NPC.velocity.Y -= 4;
                                 NPC.dontTakeDamage = false;
                                 State = (int)States.Hover;
@@ -192,7 +195,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                         Timer++;
 
-                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100)
+                        if (Timer > 60 * 1 && Main.rand.NextBool(30) && NPC.Distance(dest) < 100 || Timer > 60 * 4)
                         {
                             State = (int)States.Charge;
                             Timer = 0;
@@ -371,6 +374,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             npcLoot.Add(ItemDropRule.Common(ItemID.SnowBlock, 1, 10, 40));
             base.ModifyNPCLoot(npcLoot);
         }
+
+        public override bool? CanFallThroughPlatforms() => State != (int)States.Hide;
+
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (Main.dedServ)

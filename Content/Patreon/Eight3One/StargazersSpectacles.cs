@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Eight3One
 {
+    [AutoloadEquip(EquipType.Face)]
     public class StargazersSpectacles : PatreonModItem
     {
         public override void SetStaticDefaults()
@@ -30,10 +31,17 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
         {
             player.AddEffect<StargazerEffect>(Item);
 
-            if (player.IncrementCooldownTowards<StargazerEffect>(-1, 0))
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<OrbitingStar>()] > 0)
             {
                 player.GetDamage(DamageClass.Generic) += 0.1f;
                 player.GetCritChance(DamageClass.Generic) += 5;
+            }
+
+            //using cooldown as the spin float between stars since it needs to be synced between all stars
+            player.IncrementCooldownTowards<StargazerEffect>(0.05f, MathHelper.Pi);
+            if (player.GetCooldown<StargazerEffect>() >= MathHelper.Pi)
+            {
+                player.SetCooldown<StargazerEffect>(-MathHelper.Pi);
             }
         }
 
@@ -42,7 +50,6 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
             CreateRecipe()
                 .AddIngredient(ItemID.FallenStar, 15)
                 .AddIngredient(ItemID.HallowedBar, 15)
-                .AddIngredient(ItemID.SoulofMight, 5)
                 .AddIngredient(ItemID.SoulofMight, 5)
                 .AddIngredient(ItemID.SoulofSight, 5)
                 .AddIngredient(ItemID.SoulofFright, 5)
@@ -56,7 +63,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
     public class StargazerEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        public static int BaseDamage(Player player) => (int)(30 * player.ActualClassDamage(DamageClass.Magic));
+        public static int BaseDamage(Player player) => (int)(60 * player.ActualClassDamage(DamageClass.Magic));
         public override void ModifyHitNPCBoth(Player player, NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
         {
             int starCount = player.ownedProjectileCounts[ModContent.ProjectileType<OrbitingStar>()];
@@ -64,24 +71,21 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                 modifiers.CritDamage += 0.1f * starCount;
         }
 
-        //for the sake of code simplicity, kills and respawns all old stars to update their rotation values
-        //if healLife is -1, only respawns old stars instead
-        //TODO: do this the non sociopathic way (the sociopathic way?)
         public static void StargazerSpawnStars(Player player, int healLife)
         {
-            int oldStars = 0;
-            int[] oldLife = new int[10];
-            foreach (Projectile p in Main.projectile.Where(p => p != null && p.Alive() && p.type == ModContent.ProjectileType<OrbitingStar>() && p.owner == player.whoAmI))
+            int totalStars = Math.Min((healLife / 50) + 1, 10); //capped at 10
+            int currentStars = 0;
+            foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == ModContent.ProjectileType<OrbitingStar>() && p.owner == player.whoAmI))
             {
-                oldLife[oldStars] = (int)p.ai[2];
-                oldStars++;
-                p.Kill();
+                currentStars++;
+                p.ai[1] = 60;
             }
-            int totalStars = healLife == -1 ? oldStars : Math.Min((healLife / 50) + 1 + oldStars, 10); //capped at 10
+            if (currentStars + totalStars > 10)
+                totalStars = Math.Max(10 - currentStars, 0);
+
             for (int i = 0; i < totalStars; i++)
             {
-                int starHealth = oldLife[i] > 0 ? healLife / 2 : oldLife[i];
-                Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<StargazerEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<OrbitingStar>(), BaseDamage(player) * 2, 6, player.whoAmI, i, totalStars, starHealth);
+                Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<StargazerEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<OrbitingStar>(), BaseDamage(player), 12, player.whoAmI, ai1: 60, ai2: healLife / 2);
             }
         }
     }

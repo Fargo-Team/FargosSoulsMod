@@ -212,13 +212,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return baseDamage;
             }
 
-            if (StyxCharge)
-            {
-                StyxMeter += (int)(hitInfo.Damage * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DealDamage));
-                if (StyxTimer <= 0 && target.Hostile())
-                    StyxTimer = 60;
-            }
-
 
             if (Player.HasEffect<TitaniumEffect>() && (projectile == null || projectile.type != ProjectileID.TitaniumStormShard))
             {
@@ -498,33 +491,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.DisableSound();
                 SoundEngine.PlaySound(SoundID.Item148 with { Volume = 2f }, Player.Center);
-            }
-
-            if (StyxCharge && !ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxArmorScythe>()] > 0)
-            {
-                modifiers.ModifyHurtInfo += (ref Player.HurtInfo hurtInfo) =>
-                {
-                    if (hurtInfo.Damage <= 1) return;
-
-                    int scythesSacrificed = 0;
-                    const int maxSacrifice = 4;
-                    const double maxDR = 0.20;
-                    int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                    for (int i = 0; i < Main.maxProjectiles; i++)
-                    {
-                        if (Main.projectile[i].active && Main.projectile[i].type == scytheType && Main.projectile[i].owner == Player.whoAmI)
-                        {
-                            if (Player.whoAmI == Main.myPlayer)
-                                Main.projectile[i].Kill();
-                            if (++scythesSacrificed >= maxSacrifice)
-                                break;
-                        }
-                    }
-
-                    // should not go below 1 due to math so no hacking here
-                    if (AnabasisCellItem != null)
-                        hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
-                };
             }
         }
         public override bool FreeDodge(Player.HurtInfo info)

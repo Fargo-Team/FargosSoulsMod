@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             if (!goingToPlayer)
             {
                 index = heart.IndexOf(Projectile) + 1;
-                if (count < heart.Count)
+                if (count < heart.Count || count > heart.Count)
                 {
                     count = heart.Count;
                     interpolant = 0.33f;
@@ -90,7 +90,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 if (++Projectile.localAI[2] >= (index * 5) + 15)
                 {
                     interpolant = 0.2f;
-                    target = player.Center;
+                    target = player.Center + (player.velocity * 4); // plus player velocity so you can't outrun it
+                    
                 }
             }
 
@@ -131,6 +132,16 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                         Projectile.frame = Main.projFrames[Type] - 1;
                 }
             }
+            else
+            {
+                if (++Projectile.frameCounter >= 7)
+                {
+                    Projectile.frameCounter = 0;
+                    if (--Projectile.frame <= 0)
+                        Projectile.frame = 0;
+                }
+            }
+
         }
 
         public override bool? CanDamage() => false;

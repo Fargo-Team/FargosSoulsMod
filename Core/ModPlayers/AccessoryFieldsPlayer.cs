@@ -18,12 +18,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EridanusTimer;
         public bool GaiaSet;
         public bool GaiaOffense;
-        public bool StyxCharge;
-        public bool StyxSet;
-        public int StyxMeter;
-        public int StyxTimer;
-        public int StyxAttackReadyTimer;
-        public const int SuperAttackMaxWindow = 30;
         #endregion
 
         #region minions

@@ -4,6 +4,7 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.WorldGeneration;
@@ -305,7 +306,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return Main.LocalPlayer.FargoSouls().StyxSet;
+            return Main.LocalPlayer.TryGetModPlayer<StyxPlayer>(out StyxPlayer sp) && sp.StyxSet;
         }
     }
     internal sealed class MutantArmorCall : ModCall

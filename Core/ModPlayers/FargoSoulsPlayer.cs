@@ -330,10 +330,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BrambleArmor = false;
             AdeptArmor = false;
             GaiaSet = false;
-            StyxSet = false;
-            StyxCharge = false;
-            if (StyxAttackReadyTimer > 0)
-                StyxAttackReadyTimer--;
             /*if (!Player.HasBuff<RunicRitualBuff>())
             {
                 RunicRitualManaGoal = 0;
@@ -661,9 +657,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             AnabasisCellRevived = false;
 
             EridanusTimer = 0;
-            StyxMeter = 0;
-            StyxTimer = 0;
-            StyxAttackReadyTimer = 0;
             RunicRitualManaGoal = 0;
             RunicRitualManaStored = 0;
             RunicRitualTime = 0;
@@ -1317,11 +1310,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.NewText(text, Color.Yellow);
                     Player.AddBuff(ModContent.BuffType<AbomRebirthBuff>(), 900);
                     retVal = false;
+                    /*
                     for (int i = 0; i < 24; i++)
                     {
                         Projectile.NewProjectile(Player.GetSource_Accessory(AnabasisCellItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
                             ModContent.ProjectileType<StyxArmorScythe2>(), 0, 10f, Main.myPlayer, -60 - Main.rand.Next(60), -1);
                     }
+                    */
                 }
             }
 

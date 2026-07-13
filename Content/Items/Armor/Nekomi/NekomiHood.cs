@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 CooldownBarManager.Activate("NekomiHoodGraze", FargoAssets.GetTexture2D("Content/Items/Armor/Nekomi", "NekomiHood").Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, true, 0, () => np.NekomiSet);
 
                 if (np.NekomiMeter >= maxMeter)
-                    np.NekomiAttackReadyTimer = FargoSoulsPlayer.SuperAttackMaxWindow;
+                    np.NekomiAttackReadyTimer = SuperAttackMaxWindow;
             }
         }
 
@@ -178,7 +178,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
     {
         public bool NekomiSet;
 
-        public int NekomiTokens;
         public int NekomiMeter;
         public int NekomiTimer;
         public int NekomiHitCD;
@@ -187,7 +186,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         {
             NekomiMeter = 0;
             NekomiTimer = 0;
-            NekomiTokens = 0;
             NekomiAttackReadyTimer = 0;
         }
         public override void ResetEffects()
@@ -213,13 +211,9 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             if (NekomiSet)
             {
                 int heartType = ModContent.ProjectileType<NekomiToken>();
-                //Main.NewText(NekomiMeter % NekomiHood.maxMeter);
-                //Main.NewText(NekomiMeter);
-                //Main.NewText(NekomiAttackReadyTimer);
                 int heartCount = (int)((double)NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
                 if (Player.ownedProjectileCounts[heartType] < heartCount)
                 {
-                    //NekomiTokens++;
                     if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[heartType] < NekomiHood.maxTokens)
                     {
                         Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, heartType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[heartType], -1f);
@@ -241,7 +235,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             {
                 NekomiMeter = 0;
                 NekomiTimer = 0;
-                NekomiTokens = 0;
             }
         }
 

@@ -26,6 +26,8 @@ namespace FargowiltasSouls.Content.Buffs
             player.controlHook = false;
             player.controlMount = false;
 
+            player.SetCCed();
+
             //player.immune = true;
             //player.immuneTime = Math.Max(player.immuneTime, 2);
             //player.hurtCooldowns[0] = Math.Max(player.hurtCooldowns[0], 2);

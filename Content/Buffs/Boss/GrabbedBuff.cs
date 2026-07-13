@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
             fargoPlayer.GrabDamage = true;
 
             player.Incapacitate();
+            player.SetCCed();
         }
 
     }

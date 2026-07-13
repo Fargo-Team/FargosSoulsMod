@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
         public override void Update(Player player, ref int buffIndex)
         {
             player.Incapacitate();
+            player.SetCCed();
             player.FargoSouls().Stunned = true;
 
             player.velocity = Vector2.Normalize(player.velocity) * 30;

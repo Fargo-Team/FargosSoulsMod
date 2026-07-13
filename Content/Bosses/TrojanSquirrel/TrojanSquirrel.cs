@@ -181,51 +181,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             npcLoot.Add(ItemDropRule.DropNothing());
         }
-
-        public override void FindFrame(int frameHeight)
-        {
-            base.FindFrame(frameHeight);
-
-            //if (body != null)
-            //    NPC.frame = body.frame;
-        }
-        public bool Trail => body.ai[0] == 0 && body.localAI[0] > 0; //while charging
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            return true;
-
-            if (body == null)
-                return base.PreDraw(spriteBatch, screenPos, drawColor);
-
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-            Rectangle rectangle = NPC.frame;
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = drawColor;
-            color26 = NPC.GetAlpha(color26);
-
-            SpriteEffects effects = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            if (Trail)
-            {
-                for (int i = 0; i < NPCID.Sets.TrailCacheLength[Type]; i++) //math.min to safeguard against uncached trail
-                {
-                    float oldrot = NPC.oldRot[i];
-                    Vector2 oldCenter = body.oldPos[i] + body.Size / 2;
-                    DrawData oldGlow = new(texture2D13, oldCenter - screenPos + new Vector2(0f, NPC.gfxOffY - 53 * body.scale), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26 * (0.5f / i), oldrot, origin2, NPC.scale, effects, 0);
-                    GameShaders.Misc["LCWingShader"].UseColor(Color.Blue).UseSecondaryColor(Color.Black);
-                    GameShaders.Misc["LCWingShader"].Apply(oldGlow);
-                    oldGlow.Draw(spriteBatch);
-                }
-            }
-
-
-            Vector2 center = body.Center;
-
-            Main.EntitySpriteDraw(texture2D13, center - screenPos + new Vector2(0f, NPC.gfxOffY - 53 * body.scale), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
-
-            return false;
-        }
     }
 
     [AutoloadBossHead]

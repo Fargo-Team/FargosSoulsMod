@@ -9,6 +9,7 @@ using Terraria.DataStructures;
 using Terraria.Enums;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
+using Terraria.IO;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
@@ -23,8 +24,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void SetDefaults()
         {
             Item.DefaultToPlaceableTile(ModContent.TileType<TentTile>());
-            Item.width = 21;
-            Item.height = 23;
+            Item.width = 30;
+            Item.height = 22;
             Item.maxStack = Terraria.Item.CommonMaxStack;
             Item.rare = ItemRarityID.White;
         }
@@ -232,18 +233,4 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
     }
 
-    public class TentSystem : ModSystem
-    {
-        /*public override void PostSetupContent()
-        {
-            int[] tent = [ModContent.TileType<TentTile>()];
-            for (int tiletype = 0; tiletype <= TileID.Count; tiletype++)
-            {
-                TileObjectData.GetTileData(tiletype, 0).AnchorAlternateTiles = tent;
-                for (int i = 0; i < 3; ++i)
-                    TileObjectData.GetTileData(tiletype, 0, i + 1).AnchorAlternateTiles = tent;
-            }
-        }
-        */
-    }
 }

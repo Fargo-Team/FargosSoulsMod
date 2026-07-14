@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         }
         public override bool PreAI()
         {
-            //Projectile rambo = Main.projectile[Projectile.Rambo];
             Player player = Main.player[Projectile.owner];
             PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
 
@@ -88,8 +87,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
 
                         foreach (Projectile p in Main.projectile.Where(p => p.active && p.aiStyle == Projectile.aiStyle && p.whoAmI != Projectile.whoAmI))
                         {
-                            Main.NewText(p.Center.Distance(Main.player[Projectile.owner].Center));
-
                             if (p.Center.Distance(Projectile.Center) < 20 && Math.Abs(p.Center.X - Main.player[Projectile.owner].Center.X) <= 75)
                             {
                                 if (Projectile.position.X < p.position.X)

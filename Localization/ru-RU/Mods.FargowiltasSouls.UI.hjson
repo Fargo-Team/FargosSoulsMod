@@ -12,6 +12,11 @@ DeviQuestBoard: {
 	// RewardsHeader: Completion Rewards
 }
 
+StatSheet: {
+	// AttackSpeed: Attack Speed: {0}%
+	// SummonCritical: Summon Critical: {0}%
+}
+
 Standard: Обычный режим
 Eternity: Режим Вечность
 Masochist: Режим Мазохиста

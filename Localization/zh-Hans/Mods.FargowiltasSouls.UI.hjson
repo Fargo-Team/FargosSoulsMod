@@ -12,6 +12,11 @@ DeviQuestBoard: {
 	// RewardsHeader: Completion Rewards
 }
 
+StatSheet: {
+	// AttackSpeed: Attack Speed: {0}%
+	// SummonCritical: Summon Critical: {0}%
+}
+
 Standard: 标准模式
 Eternity: 永恒模式
 Masochist: 受虐模式

@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
                 .AddIngredient(ModContent.ItemType<Materials.Planks>(), 5)
                 .AddIngredient(ItemID.Wire, 4)
                 .AddTile(TileID.Anvils)
+                .DisableDecraft()
                 .Register();
         }
     }
@@ -61,20 +62,19 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
             TileObjectData.newAlternate.AnchorLeft = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
             TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
-            TileObjectData.newAlternate.DrawXOffset = -2;
+            TileObjectData.newAlternate.DrawXOffset = 2;
             TileObjectData.addAlternate(1);
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
             TileObjectData.newAlternate.AnchorRight = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
             TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
-            TileObjectData.newAlternate.DrawXOffset = 2;
+            TileObjectData.newAlternate.DrawXOffset = -2;
             TileObjectData.addAlternate(2);
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
             TileObjectData.newAlternate.AnchorWall = true;
             TileObjectData.addAlternate(3);
 
-            TileObjectData.newTile.DrawYOffset = 2;
             TileObjectData.addTile(Type);
 
             DustType = DustID.WoodFurniture;

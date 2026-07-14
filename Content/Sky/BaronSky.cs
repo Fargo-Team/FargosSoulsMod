@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawDarkenBackground(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             var pixel = TextureAssets.MagicPixel.Value;
-            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
             Color color = Color.Black * 0.65f * intensity;
 
             spriteBatch.Draw(pixel, fullScreen, color);
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawGradient(SpriteBatch spriteBatch)
         {
             var texture = Texture.Value;
-            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
 
             spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.65f);
         }
@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawLightningClouds(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             var pixel = TextureAssets.MagicPixel.Value;
-            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
+            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
 
             var clouds = ShaderManager.GetShader("FargowiltasSouls.BaronSkyShader");
             clouds.SetTexture(FargoAssets.TurbulentNoise, 1);

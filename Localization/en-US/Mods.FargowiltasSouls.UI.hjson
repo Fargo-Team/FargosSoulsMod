@@ -11,10 +11,12 @@ DeviQuestBoard: {
 	TasksHeader: Current Tasks
 	RewardsHeader: Completion Rewards
 }
-StatSheet:{
+
+StatSheet: {
 	AttackSpeed: Attack Speed: {0}%
 	SummonCritical: Summon Critical: {0}%
 }
+
 Standard: Standard Mode
 Eternity: Eternity Mode
 Masochist: Masochist Mode

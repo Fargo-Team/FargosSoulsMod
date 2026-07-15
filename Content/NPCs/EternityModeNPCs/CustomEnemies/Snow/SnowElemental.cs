@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -217,6 +218,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                         Timer++;
 
                         dir = NPC.rotation.ToRotationVector2().X > 0 ? 1 : -1;
+
+                        if (Timer == 5 && !Main.dedServ)
+                        {
+                            SoundEngine.PlaySound(FargosSoundRegistry.SnowElementalCharge, NPC.Center);
+                        }
 
                         if (Timer < teleTime)
                         {

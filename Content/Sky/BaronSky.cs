@@ -111,7 +111,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawDarkenBackground(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             var pixel = TextureAssets.MagicPixel.Value;
-            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
             Color color = Color.Black * 0.65f * intensity;
 
             spriteBatch.Draw(pixel, fullScreen, color);
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawGradient(SpriteBatch spriteBatch)
         {
             var texture = Texture.Value;
-            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
             spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.65f);
         }
@@ -128,7 +128,7 @@ namespace FargowiltasSouls.Content.Sky
         void DrawLightningClouds(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             var pixel = TextureAssets.MagicPixel.Value;
-            Rectangle fullScreen = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
             var clouds = ShaderManager.GetShader("FargowiltasSouls.BaronSkyShader");
             clouds.SetTexture(FargoAssets.TurbulentNoise, 1);
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Sky
             clouds.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
+            spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
             spriteBatch.Draw(pixel, fullScreen, Color.White);
             spriteBatch.ResetToDefault();
         }

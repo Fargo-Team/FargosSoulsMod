@@ -1,7 +1,9 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,32 +14,30 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Moth);
 
         public int Counter;
-
         public override void SetDefaults(NPC npc)
         {
-            base.SetDefaults(npc);
-
             npc.lifeMax *= 2;
         }
 
         public override void AI(NPC npc)
         {
-            base.AI(npc);
+            if (!Collision.SolidCollision(npc.position + npc.velocity, npc.width, npc.height))
+                npc.position += npc.velocity;
 
-            npc.position += npc.velocity;
-            for (int i = 0; i < 2; i++)
+            Lighting.AddLight(npc.Center, TorchID.Purple); //this is mostly for the blackout debuff
+
+            if (npc.life < npc.lifeMax)
             {
-                int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.PurpleCrystalShard);
-                Main.dust[d].scale += 1f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 5f;
-            }
-            if (++Counter > 6)
-            {
-                Counter = 0;
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2Unit() * 12f,
-                        ModContent.ProjectileType<MothDust>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer);
+                if (Counter++ >= 30)
+                {
+                    SoundEngine.PlaySound(SoundID.Zombie125 with { Pitch = 0.4f }, npc.Center);
+                    Counter = -330;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        int debuff = Main.rand.Next(9);
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<MothWave>(), 0, 0f, Main.myPlayer, ai1: debuff);
+                    }
+                }
             }
         }
     }

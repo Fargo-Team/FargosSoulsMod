@@ -330,7 +330,7 @@ MoonLordNebulaBlaze2.DisplayName: Chama de Nébula
 MoonLordSun.DisplayName: Sol
 MoonLordSunBlast.DisplayName: Explosão do Sol
 MoonLordVortex.DisplayName: Vórtice
-MothDust.DisplayName: Poeira de Mariposa
+// MothWave.DisplayName: Moth Wave
 MothronZenith.DisplayName: Zênite
 PhantasmalBolt2.DisplayName: Raio Fantasmagórico
 PhantasmalSphereDeathray.DisplayName: Raio da Morte Fantasmagórico
@@ -601,25 +601,15 @@ PlasmaProj.DisplayName: Raio de Plasma
 // WillDeathrayBig.DisplayName: Will Deathray
 // DeviBossProjectile.DisplayName: Deviantt
 // LifelightLifeblade.DisplayName: Enchanted Lightblade
-// LifeBlaster.DisplayName: Life Blaster
-// LifeBomb.DisplayName: Life Mine
-// LifeTransitionBomb.DisplayName: Life Mine
-// LifeBombExplosion.DisplayName: Life Bomb
-// LifeCageExplosion.DisplayName: Cage Explosion
-// LifeCageProjectile.DisplayName: Life Cage
-// LifeCageTelegraph.DisplayName: Cage Telegraph
-// LifelightBlasterDeathray.DisplayName: Holy Deathray
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 // LifelightDeathray.DisplayName: Holy Deathray
-// LifeCrosshair.DisplayName: Crosshair
-// LifeHomingProj.DisplayName: Lesser Fairy
-// LifeNeggravProj.DisplayName: Cross
-// LifeNuke.DisplayName: Life Bomb
-// LifeProjLarge.DisplayName: Cross
-// LifeProjSmall.DisplayName: Lifeshot
+// HomingPixie.DisplayName: Homing Pixie
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 // LifeRuneHitbox.DisplayName: Life Rune
-// LifeScar.DisplayName: Life Mine
 // LifeSlurp.DisplayName: Gem
-// LifeSplittingProjSmall.DisplayName: Life Shot
 // LifeTpTelegraph.DisplayName: Teleport Telegraph
 // LifeWave.DisplayName: Life Wave
 // MutantBossProjectile.DisplayName: Mutant
@@ -728,7 +718,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // SpiritTornado.DisplayName: Spirit Tornado
 // TerrariaSoulMoon.DisplayName: Moon of Terraria
 // DeviDevilScythe.DisplayName: Devil Scythe
-// LifeHomingProjSmall.DisplayName: Lifeshot
+// HomingSmallPixie.DisplayName: Homing Small Pixie
 // LifeRuneExplosion.DisplayName: Life Rune Explosion
 // LifeRunespearHitbox.DisplayName: Life Runespear
 // LifeRunespearExplosion.DisplayName: Life Runespear Explosion

@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 {
                     if (target.Alive() && target.CanBeChasedBy(Projectile))
                         Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 1f);
-                    else Projectile.tileCollide = true;
+                    else Projectile.Kill();
                 }
             }
             else Projectile.rotation = Projectile.oldRot[1];

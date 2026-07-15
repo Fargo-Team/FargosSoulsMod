@@ -330,7 +330,7 @@ MoonLordNebulaBlaze2.DisplayName: Пламя туманности
 MoonLordSun.DisplayName: Солнце
 MoonLordSunBlast.DisplayName: Солнечный взрыв
 MoonLordVortex.DisplayName: Вихрь
-MothDust.DisplayName: Пыльца моли
+// MothWave.DisplayName: Moth Wave
 MothronZenith.DisplayName: Зенит
 PhantasmalBolt2.DisplayName: Призрачный снаряд
 PhantasmalSphereDeathray.DisplayName: Призрачный луч смерти
@@ -601,25 +601,15 @@ ShadowOrbProjectile.DisplayName: Сфера Тени
 WillDeathrayBig.DisplayName: Луч смерти Воли
 DeviBossProjectile.DisplayName: Девиантт
 LifelightLifeblade.DisplayName: Зачарованный клинок света
-LifeBlaster.DisplayName: Бластер Жизни
-LifeBomb.DisplayName: Мина Жизни
-LifeTransitionBomb.DisplayName: Мина Жизни
-LifeBombExplosion.DisplayName: Бомба Жизни
-LifeCageExplosion.DisplayName: Взрыв клетки
-LifeCageProjectile.DisplayName: Клетка Жизни
-LifeCageTelegraph.DisplayName: Клетка Телеграф
-LifelightBlasterDeathray.DisplayName: Святой луч смерти
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 LifelightDeathray.DisplayName: Святой луч смерти
-LifeCrosshair.DisplayName: Прицел
-LifeHomingProj.DisplayName: Малая фея
-LifeNeggravProj.DisplayName: Крест
-LifeNuke.DisplayName: Бомба Жизни
-LifeProjLarge.DisplayName: Крест
-LifeProjSmall.DisplayName: Выстрел Жизни
+// HomingPixie.DisplayName: Homing Pixie
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 LifeRuneHitbox.DisplayName: Руна Жизни
-LifeScar.DisplayName: Мина Жизни
 LifeSlurp.DisplayName: Самородок
-LifeSplittingProjSmall.DisplayName: Выстрел Жизни
 LifeTpTelegraph.DisplayName: Телепорт телеграф
 LifeWave.DisplayName: Волна Жизни
 MutantBossProjectile.DisplayName: Мутант
@@ -728,7 +718,7 @@ ShadowDash.DisplayName: Теневой рывок
 SpiritTornado.DisplayName: Торнадо Духа
 TerrariaSoulMoon.DisplayName: Луны души Террарии
 DeviDevilScythe.DisplayName: Дьявольская коса Деви
-LifeHomingProjSmall.DisplayName: Жизневыстрел
+// HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: Взрыв руны жизни
 LifeRunespearHitbox.DisplayName: Рунное копьё жизни
 LifeRunespearExplosion.DisplayName: Взрыв рунного копья

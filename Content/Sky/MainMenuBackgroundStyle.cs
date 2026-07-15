@@ -98,8 +98,8 @@ namespace FargowiltasSouls.Content.Sky
             //Main.spriteBatch.GraphicsDevice.Textures[2] = noise2.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Rectangle rekt = new(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
             spriteBatch.Draw(blackTile.Value, rekt, default);
 
             // aurora

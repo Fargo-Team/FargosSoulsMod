@@ -5,18 +5,20 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
 
-    public class LifeBombExplosion : ModProjectile
+    public class PixieBombExplosion : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 1;
+            Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -39,26 +41,35 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
         public override void AI()
         {
-            /*
+            
             if (++Projectile.frameCounter >= 5)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= 3)
+                if (++Projectile.frame >= Main.projFrames[Type])
                     Projectile.frame = 0;
             }
-            */
-            Projectile.rotation += 2f;
+            
             if (Main.rand.NextBool(6))
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity *= 0.5f;
             }
-
-            //pulsate
-            if (Projectile.localAI[0] == 0)
-                Projectile.localAI[0] += Main.rand.Next(60);
-            Projectile.scale = 1.1f + 0.1f * (float)Math.Sin(MathHelper.TwoPi / 15 * ++Projectile.localAI[1]);
+            // obliterate big pixies caught in the deathray's sweep
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile p = Main.projectile[i];
+                if (p.Alive() && p.type == ModContent.ProjectileType<LifelightDeathray>())
+                {
+                    float zero = 0;
+                    if (Collision.CheckAABBvLineCollision(Projectile.Hitbox.TopLeft(), Projectile.Hitbox.Size(), p.Center,
+                        p.Center + p.velocity * p.localAI[1], 22f * p.scale + Projectile.height, ref zero))
+                    {
+                        SoundEngine.PlaySound(SoundID.NPCDeath7 with { Volume = 0.12f }, Projectile.Center);
+                        Projectile.Kill();
+                    }
+                }
+            }
 
             if (Projectile.ai[0] > MaxTime - 30)
             {
@@ -89,38 +100,15 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public override bool PreDraw(ref Color lightColor)
         {
 
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Rectangle rectangle = new(0, y3, texture.Width, num156);
+            Vector2 origin = rectangle.Size() / 2f;
 
-            //Main.spriteBatch.End();
-            //Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-            //draw bloom
-            float bloomScale = Projectile.scale * 1.5f;
-            float bloomOpacity = 1;
-            Texture2D bloomTexture = FargoAssets.BloomParticleTexture.Value;
-            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.DarkGoldenrod with { A = 0 } * bloomOpacity, Projectile.rotation, bloomTexture.Size() * 0.5f, bloomScale, SpriteEffects.None, 0f);
-            Main.spriteBatch.Draw(bloomTexture, drawPos, null, Color.Gold with { A = 0 } * 0.4f * bloomOpacity, Projectile.rotation, bloomTexture.Size() * 0.5f, bloomScale * 0.66f, SpriteEffects.None, 0f);
-            //Main.spriteBatch.End();
-            //Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            Main.EntitySpriteDraw(texture, drawPos, rectangle, lightColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None, 0);
             return false;
-
-            /*
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 1f;
-                Color glowColor = new Color(1f, 1f, 0f, 0f) * 0.7f;
-
-                Main.spriteBatch.Draw(texture2D13, drawPos + afterimageOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(glowColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0f);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, drawPos, new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-            return false;
-            */
         }
     }
 }

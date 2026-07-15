@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.Sky
         public List<LightRay> LightRays = [];
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
-            if (maxDepth < 0 && minDepth >= 0)
+            if (maxDepth < 0 || minDepth >= 0)
                 return;
             //if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
             //return;

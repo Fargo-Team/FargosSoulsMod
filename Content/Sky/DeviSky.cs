@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Sky
 
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
-            if (maxDepth < 0 || minDepth >= float.MaxValue)
+            if (maxDepth < 0 || minDepth >= 0)
                 return;
 
             Vector2 auraPos = Main.screenPosition + new Vector2(Main.screenWidth / 2, Main.screenHeight * 1.6f);
@@ -70,9 +70,7 @@ namespace FargowiltasSouls.Content.Sky
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
             Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, default);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            return;
+            Main.spriteBatch.ResetToDefault();
         }
 
         public override float GetCloudAlpha()

@@ -490,5 +490,11 @@ namespace FargowiltasSouls //lets everything access it without using
             }
             return false;
         }
+
+        public static void ResetToDefault(this SpriteBatch spriteBatch, bool ui = false)
+        {
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, ui ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
+        }
     }
 }

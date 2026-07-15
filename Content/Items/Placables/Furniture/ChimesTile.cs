@@ -111,7 +111,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             TileObjectData.newTile.Origin = new Point16(0, 0);
             TileObjectData.newTile.DrawYOffset = -2;
             TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance<ChimesTileEntity>().Generic_HookPostPlaceMyPlayer;
-            TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom, TileObjectData.newTile.Width, 0);
+            TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom | AnchorType.AlternateTile, TileObjectData.newTile.Width, 0);
+            TileObjectData.newTile.AnchorAlternateTiles = [ModContent.TileType<TentTile>()];
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
             TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.Platform | AnchorType.PlanterBox, TileObjectData.newTile.Width, 0);

@@ -140,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Opening,
             P1Transition,
             Deathray,
-            FTWDesperation,
+            unused, // formerly FTWDesperation
 
             // precision
             RuneExpand,
@@ -412,9 +412,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 case States.Deathray:
                     LaserSpin();
                     break;
-                case States.FTWDesperation:
-                    FTWDesperation();
-                    break;
                 case States.RuneExpand:
                     RuneExpand();
                     break;
@@ -626,7 +623,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     int bombwidth = 22;
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int bombType = ModContent.ProjectileType<LifeTransitionBomb>();
+                        int bombType = ModContent.ProjectileType<PixieBomb>();
                         //for (int i = 0; i < MineAmount; i++)
                         //{
                         int i = (int)(AI_Timer - (180 - mineAmount));
@@ -672,10 +669,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     {
                         foreach (Projectile p in Main.projectile)
                         {
-                            if (p.type == ModContent.ProjectileType<LifeBombExplosion>())
+                            if (p.type == ModContent.ProjectileType<PixieBombExplosion>())
                             {
                                 //make them fade
-                                p.ai[0] = Math.Max(p.ai[0], LifeBombExplosion.MaxTime - 30);
+                                p.ai[0] = Math.Max(p.ai[0], PixieBombExplosion.MaxTime - 30);
                                 p.netUpdate = true;
                             }
                         }
@@ -760,7 +757,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         {
                             SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                             if (FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(player.Center).RotatedBy(MathF.PI * 0.75f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(player.Center).RotatedBy(MathF.PI * 0.75f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                         }
                     }
                 }
@@ -832,10 +829,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 foreach (Projectile p in Main.projectile)
                 {
-                    if (p.type == ModContent.ProjectileType<LifeBombExplosion>())
+                    if (p.type == ModContent.ProjectileType<PixieBombExplosion>())
                     {
                         //make them fade
-                        p.ai[0] = Math.Max(p.ai[0], LifeBombExplosion.MaxTime - 30);
+                        p.ai[0] = Math.Max(p.ai[0], PixieBombExplosion.MaxTime - 30);
                         p.netUpdate = true;
                     }
                     //kill deathray, just to be sure
@@ -1051,7 +1048,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     {
                         SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                     }
                 }
                 if (AI_Timer < 30)
@@ -1222,7 +1219,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                 }
             }
 
@@ -1377,7 +1374,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.4f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                 }
             }
             GunRotation = GunRotation.ToRotationVector2().RotateTowards(NPC.SafeDirectionTo(Player.Center).ToRotation(), 0.1f).ToRotation();
@@ -1403,7 +1400,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     float length = 8f + 6f * rampRatio;
                     vel *= length;
 
-                    int projType = ModContent.ProjectileType<LifeHomingProjSmall>(); //length > 8f ? ModContent.ProjectileType<LifeHomingProjSmall>() : ModContent.ProjectileType<LifeProjSmall>();
+                    int projType = ModContent.ProjectileType<HomingSmallPixie>(); //length > 8f ? ModContent.ProjectileType<LifeHomingProjSmall>() : ModContent.ProjectileType<LifeProjSmall>();
 
                     for (int i = -1; i <= 1; i++)
                     {
@@ -1479,7 +1476,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 {
                     SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.2f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Player.Center).RotatedBy(MathF.PI * 0.2f * (Main.rand.NextBool() ? 1 : -1)) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                 }
 
                 if (AI_Timer == StartTime + 1) // sfx
@@ -1715,7 +1712,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                 foreach (Projectile p in Main.projectile.Where(p => p.Alive()))
                 {
-                    if (p.type == ModContent.ProjectileType<LifeHomingProj>())
+                    if (p.type == ModContent.ProjectileType<HomingPixie>())
                         p.ai[2] = 1;
                 }
                 Flying = true;
@@ -1755,7 +1752,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         shootoffset4 /= 2;
                     }
 
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, shootoffset4, ModContent.ProjectileType<LifeHomingProj>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), knockBack10, Main.myPlayer, ai0, NPC.whoAmI);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, shootoffset4, ModContent.ProjectileType<HomingPixie>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), knockBack10, Main.myPlayer, ai0, NPC.whoAmI);
                 }
             }
             NPC.velocity *= 0.99f;
@@ -1866,7 +1863,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
                         float speedMod = 0.7f;
 
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel * speedMod, ModContent.ProjectileType<LifeNeggravProj>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, ai1: yaccel * speedMod, ai2: accel * speedMod);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel * speedMod, ModContent.ProjectileType<NegativeGravityPixie>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, ai1: yaccel * speedMod, ai2: accel * speedMod);
 
                         int j = k - 1;
                         float shards2 = shards - 1;
@@ -1878,7 +1875,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                         if (k >= shards - 1)
                             continue;
 
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel * speedMod, ModContent.ProjectileType<LifeNeggravProj>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, ai1: 0.9f * yaccel * speedMod, ai2: accel2 * speedMod);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel * speedMod, ModContent.ProjectileType<NegativeGravityPixie>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, ai1: 0.9f * yaccel * speedMod, ai2: accel2 * speedMod);
                     }
                     SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact, NPC.Center);
                 }
@@ -1982,7 +1979,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     {
                         SoundEngine.PlaySound(SoundID.Item91, NPC.Center);
                         if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (Vector2.UnitY - NPC.DirectionTo(player.Center)).SafeNormalize(Vector2.UnitY) * 10f, ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (Vector2.UnitY - NPC.DirectionTo(player.Center)).SafeNormalize(Vector2.UnitY) * 10f, ModContent.ProjectileType<PixieNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer, 32f, 0);
                     }
                 }
 
@@ -2246,181 +2243,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 StateReset();
             }
-        }
-        public void FTWDesperation()
-        {
-            ref float RandomFloat = ref NPC.ai[0];
-
-            Player Player = Main.player[NPC.target];
-
-            NPC.chaseable = false;
-
-            if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost && NPC.Distance(Main.LocalPlayer.Center) < 3000)
-            {
-                if (Main.LocalPlayer.grapCount > 0)
-                    Main.LocalPlayer.RemoveAllGrapplingHooks();
-
-                Main.LocalPlayer.controlUseItem = false;
-                Main.LocalPlayer.controlUseTile = false;
-                Main.LocalPlayer.FargoSouls().NoUsingItems = 2;
-            }
-            if (AttackF1)
-            {
-                AttackF1 = false;
-                NPC.netUpdate = true;
-                Flying = true;
-            }
-
-            FlyingState();
-
-            //for (int i = 0; i < Main.musicFade.Length; i++) //shut up music
-            //    if (Main.musicFade[i] > 0f)
-            //        Main.musicFade[i] -= 1f / 60;
-            const int InitTime = 120;
-
-            if (AI_Timer == 0 && FargoSoulsUtil.HostCheck) // cage size is 600x600, 300 from center, 25 projectiles per side, 24x24 each
-            {
-                Projectile.NewProjectile(NPC.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<LifeCageTelegraph>(), 0, 0f, Main.myPlayer, ai1: Player.whoAmI);
-            }
-            if (AI_Timer == InitTime)
-            {
-                SoundEngine.PlaySound(SoundID.DD2_DefenseTowerSpawn, Player.Center);
-                for (int i = 0; i < 26; i++)
-                {
-                    for (int j = 0; j < 2; j++)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(Player.Center.X - 300 + 600 * j, Player.Center.Y - 300 + 24 * i), Vector2.Zero, ModContent.ProjectileType<LifeCageProjectile>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer, j);
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), new Vector2(Player.Center.X - 300 + 24 * i, Player.Center.Y - 300 + 600 * j), Vector2.Zero, ModContent.ProjectileType<LifeCageProjectile>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer, 2 + j);
-                        }
-                    }
-                }
-                /*if (FargoSoulsUtil.HostCheck) //bars
-                {
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<LifeCageBars>(), 0, 0, Main.myPlayer);
-                }*/
-                LockVector1 = Player.Center;
-                NPC.netUpdate = true;
-            }
-
-            if (AI_Timer > InitTime) //make sure to teleport any player outside the cage inside
-            {
-                if (Main.LocalPlayer.active && (Math.Abs(Main.LocalPlayer.Center.X - LockVector1.X) > 320 || Math.Abs(Main.LocalPlayer.Center.Y - LockVector1.Y) > 320) && Main.LocalPlayer.active && (Math.Abs(Main.LocalPlayer.Center.X - LockVector1.X) < 1500 || Math.Abs(Main.LocalPlayer.Center.Y - LockVector1.Y) < 1500))
-                {
-                    Main.LocalPlayer.position = LockVector1;
-                }
-            }
-            #region GridShots (removed)
-            const int Attack1Start = InitTime + 40;
-            const int Attack1End = Attack1Start;
-            #endregion
-            #region BulletHell
-            //start of shooting attack: cum god fires a nuke or two straight up while he shoots slow shots straight down from him
-            const int Attack2Time = 25;
-            const int Attack2Start = Attack1End + 60;
-            const int Attack2End = Attack2Start + 60 * 8;
-            int time2 = (int)AI_Timer - Attack2Start;
-
-            if (AI_Timer > Attack2Start && time2 % (Attack2Time * 3) + 1 == 1 && AI_Timer < Attack2End) //cum nuke up
-            {
-                if (FargoSoulsUtil.HostCheck)
-                    for (int i = 0; i < 2; i++)
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(-4 + 8 * i, -2f), ModContent.ProjectileType<LifeNuke>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer, 24f);
-            }
-            if (AI_Timer > Attack2Start && time2 % (Attack2Time * 2) + 1 == 1 && AI_Timer < Attack2End) //fire shots down
-            {
-                SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact, NPC.Center);
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(0, 2.5f), ModContent.ProjectileType<LifeProjLarge>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer);
-            }
-            #endregion
-
-            #region Blaster1
-            //GASTER BLASTER 1
-            const int Attack3Time = 90;
-            const int Attack3Start = Attack2End + 60;
-            const int Attack3End = Attack3Start + Attack3Time * 8;
-            int time5 = (int)AI_Timer - Attack3Start;
-            if (AI_Timer >= Attack3Start && time5 % Attack3Time + 1 == 1 && AI_Timer < Attack3End) // get random angle
-            {
-                RandomFloat = Main.rand.Next(-90, 90);
-                NPC.netUpdate = true;
-            }
-            if (AI_Timer >= Attack3Start && time5 % Attack3Time + 1 == Attack3Time && AI_Timer < Attack3End) // spawn blasters
-            {
-                Vector2 aim = new(0, 450);
-                if (firstblaster < 1 || firstblaster > 1)
-                    SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-                for (int i = 0; i <= 12; i++)
-                {
-                    if (FargoSoulsUtil.HostCheck && (firstblaster < 1 || firstblaster > 1))
-                    {
-                        Vector2 vel = -Vector2.Normalize(aim).RotatedBy(i * MathHelper.Pi / 6 + MathHelper.ToRadians(NPC.ai[0]));
-                        float ai0 = vel.ToRotation();
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), LockVector1 + aim.RotatedBy(i * MathHelper.Pi / 6 + MathHelper.ToRadians(NPC.ai[0])), Vector2.Zero, ModContent.ProjectileType<LifeBlaster>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer, ai0, firstblaster);
-                    }
-                }
-                if (firstblaster > 0)
-                    firstblaster -= 1;
-                NPC.netUpdate = true;
-
-            }
-            #endregion
-            #region Blaster2
-            //GASTER BLASTER 2 FINAL BIG SPIN FINAL CUM GOD DONE DUN DEAL
-            const int Attack4Time = 4;
-            const int Attack4Start = Attack3End + 90;
-            const int Attack4End = Attack4Start + 180 * 5; //2 seconds per rotation
-            int time6 = (int)AI_Timer - Attack4Start;
-            if (AI_Timer >= Attack4Start && time6 == 0) // reset NPC.ai[0]
-            {
-                RandomFloat = 0;
-                NPC.netUpdate = true;
-                LockVector2 = Player.Center;
-            }
-
-            if (AI_Timer > Attack4Start && time5 % Attack4Time == Attack4Time - 1 && AI_Timer < Attack4End) // spawn blasters. 1 every 4th frame, 2 seconds per rotation, 45 total
-            {
-                SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-                Vector2 aim = (Vector2.Normalize(LockVector2 - LockVector1) * 550).RotatedBy(MathHelper.PiOver2);
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    Vector2 vel = -Vector2.Normalize(aim).RotatedBy(RandomFloat * MathHelper.Pi / 18);
-                    float ai0 = vel.ToRotation();
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), LockVector1 + aim.RotatedBy(RandomFloat * MathHelper.Pi / 18), Vector2.Zero, ModContent.ProjectileType<LifeBlaster>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 3f, Main.myPlayer, ai0);
-                }
-                NPC.netUpdate = true;
-                RandomFloat += 1;
-            }
-            #endregion
-            #region End
-            int end = Attack4End + 120;
-            if (AI_Timer >= end)
-            {
-                NPC.dontTakeDamage = false;
-                SoundEngine.PlaySound(SoundID.ScaryScream, NPC.Center);
-            }
-            if (AI_Timer >= end && AI_Timer % 10 == 0)
-            {
-                for (int i = 0; i < 50; i++)
-                {
-                    int DustType = Main.rand.NextFromList(DustID.YellowTorch, DustID.PinkTorch, DustID.UltraBrightTorch);
-                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustType);
-                }
-
-                NPC.position = NPC.position + new Vector2(Main.rand.Next(-60, 60), Main.rand.Next(-60, 60));
-                NPC.netUpdate = true;
-                SoundEngine.PlaySound(SoundID.Item84, NPC.Center);
-            }
-            if (AI_Timer == end + 90)
-            {
-                AI_Timer = -200;
-                NPC.life = 0;
-                NPC.checkDead();
-                //there was dialogue here before
-            }
-            #endregion
         }
         #endregion
         #endregion

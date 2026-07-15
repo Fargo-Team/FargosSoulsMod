@@ -71,7 +71,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
 
             Projectile.Animate(3);
-            Lighting.AddLight(Projectile.oldPosition, TorchID.Purple);
+            DelegateMethods.v3_1 = new(0.9f, 0, 0.9f);
+            Utils.PlotTileLine(Projectile.Center, Projectile.Center - 36f * Projectile.scale * Projectile.rotation.ToRotationVector2(), 10, DelegateMethods.CastLight);
             int chargeLevel = (int)(Charge / ChargeTime);
 
             if (ThrowState == 0) //while held

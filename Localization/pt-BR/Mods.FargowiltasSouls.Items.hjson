@@ -3701,7 +3701,7 @@ DarkTome: {
 
 TouhouStaff: {
 	// DisplayName: Children of Nature's Eulogy
-	// Tooltip: Summons up to five yokais and fairies to fight for you
+	// Tooltip: Summons up to five youkai and fairies to fight for you
 }
 
 BaronMask: {
@@ -4454,4 +4454,9 @@ HarpoyleBanner: {
 VagrantSoulBanner: {
 	// DisplayName: Vagrant Soul Banner
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+}
+
+PlanksSwitch: {
+	// DisplayName: Living Wood Planks Switch
+	// Tooltip: <right> when placed to signal
 }

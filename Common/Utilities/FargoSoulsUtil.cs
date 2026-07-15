@@ -1939,6 +1939,19 @@ namespace FargowiltasSouls //lets everything access it without using
             return lightColor;
         }
 
+        /// <summary>
+        /// Should be used to do fullscreen based drawing, such as drawing clouds via shaders or fullscreen vignette in custom skies
+        /// </summary>
+        public static Matrix VanillaTransformationMatrix
+        {
+            get
+            {
+                var result = Main.BackgroundViewMatrix.TransformationMatrix;
+                result.Translation -= Main.BackgroundViewMatrix.ZoomMatrix.Translation * new Vector3(1f, Main.BackgroundViewMatrix.Effects.HasFlag(SpriteEffects.FlipVertically) ? (-1f) : 1f, 1f);
+                return result;
+            }
+        }
+
         #endregion
 
         #region Easings

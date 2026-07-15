@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
     public class LightslingerBomb : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeNuke");
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "PixieNuke");
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;

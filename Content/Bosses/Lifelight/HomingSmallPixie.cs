@@ -4,9 +4,9 @@ using Terraria;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-    public class LifeHomingProjSmall : LifeProjSmall
+    public class HomingSmallPixie : SmallPixie
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeProjSmall");
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
         public override void SetDefaults()
         {
             base.SetDefaults();

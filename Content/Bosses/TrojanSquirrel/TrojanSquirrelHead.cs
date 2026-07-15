@@ -31,6 +31,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.height = baseHeight = 78;
         }
 
+        public ref float State => ref NPC.ai[0];
+        public enum StateEnum
+        {
+            Idle,
+            Acorns,
+            Squirrels
+        }
         public override void AI()
         {
             //return;
@@ -39,17 +46,15 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (body == null)
                 return;
 
-            //NPC.ai[0] = 1;
-
             NPC.velocity = Vector2.Zero;
             NPC.target = body.target;
             NPC.direction = NPC.spriteDirection = body.direction;
             NPC.Center = body.Bottom + new Vector2(NPC.direction < 0 ? -10 : 30f * NPC.direction, -163f) * body.scale;
             NPC.damage = 0; // no contact damage
 
-            switch ((int)NPC.ai[0])
+            switch ((int)State)
             {
-                case 0:
+                case (int)StateEnum.Idle:
                     if (body.ai[0] == 0 && body.localAI[0] <= 0)
                     {
                         NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
@@ -72,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         if (NPC.ai[1] > threshold && Math.Abs(body.velocity.Y) < 0.05f)
                         {
-                            NPC.ai[0] = 1 + NPC.ai[2];
+                            State = 1 + NPC.ai[2];
                             NPC.ai[1] = 0;
                             if (Main.expertMode)
                                 NPC.ai[2] = NPC.ai[2] == 0 ? 1 : 0;
@@ -82,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 1: //acorn spray
+                case (int)StateEnum.Acorns: //acorn spray
                     if (NPC.ai[1] == 0 && !WorldSavingSystem.MasochistModeReal)
                     {
                         //telegraph
@@ -141,14 +146,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                     if (NPC.ai[1] > 210)
                     {
-                        NPC.ai[0] = 0;
+                        State = (int)StateEnum.Idle;
                         NPC.ai[1] = 0;
                         NPC.netUpdate = true;
                         //HeadAnimationType = 1;
                     }
                     break;
 
-                case 2: //squirrel barrage
+                case (int)StateEnum.Squirrels: //squirrel barrage
                     {
                         HeadAnimationType = 4;
                         if (WorldSavingSystem.MasochistModeReal && NPC.ai[1] == 90)
@@ -190,7 +195,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         if (NPC.ai[1] > end)
                         {
-                            NPC.ai[0] = 0;
+                            State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
                             NPC.netUpdate = true;
                             //HeadAnimationType = 1;
@@ -202,9 +207,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void FindFrame(int frameHeight)
         {
-            //Main.NewText("X Frame:" + NPC.frame.X);
-            //Main.NewText("Y Frame:" + NPC.frame.Y);
-            //Main.NewText("AnimationType:" + HeadAnimationType);
+
             switch (HeadAnimationType)
             {
                 //Walking.
@@ -278,7 +281,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
                         }
 
-                        if (NPC.ai[0] != 1)
+                        if (State != (int)StateEnum.Acorns)
                             HeadAnimationType = 3;
 
                     }
@@ -386,7 +389,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
                         }
 
-                        if (NPC.ai[0] != 2)
+                        if (State != (int)StateEnum.Squirrels)
                             HeadAnimationType = 3;
                     }
                     break;

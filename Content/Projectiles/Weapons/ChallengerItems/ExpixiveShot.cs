@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
     public class ExpixiveShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeProjSmall");
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.MinionShot[Projectile.type] = true;

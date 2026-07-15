@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Misc;
 using System.Linq;
 using Terraria;
@@ -300,6 +301,12 @@ namespace FargowiltasSouls.Core.Systems
 
             group = new RecipeGroup(() => ItemXOrY(ItemID.FrogGear, ItemID.FrogWebbing), ItemID.FrogGear, ItemID.FrogWebbing);
             RecipeGroup.RegisterGroup("FargowiltasSouls:FrogGearOrWebbing", group);
+
+            if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
+            {
+                group = RecipeGroup.recipeGroups[index];
+                group.ValidItems.Add(ModContent.ItemType<Planks>());
+            }
         }
         public override void PostAddRecipes()
         {

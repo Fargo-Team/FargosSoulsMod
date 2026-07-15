@@ -604,7 +604,7 @@ LifelightLifeblade.DisplayName: Enchanted Lightblade
 PixieBomb.DisplayName: Life Mine
 PixieBombExplosion.DisplayName: Life Bomb
 LifelightDeathray.DisplayName: Holy Deathray
-HomingPixie.DisplayName: Lesser Fairy
+HomingPixie.DisplayName: Homing Pixie
 NegativeGravityPixie.DisplayName: Cross
 PixieNuke.DisplayName: Life Bomb
 SmallPixie.DisplayName: Lifeshot
@@ -718,7 +718,7 @@ ShadowDash.DisplayName: Shadow Dash
 SpiritTornado.DisplayName: Spirit Tornado
 TerrariaSoulMoon.DisplayName: Moon of Terraria
 DeviDevilScythe.DisplayName: Devil Scythe
-HomingSmallPixie.DisplayName: Lifeshot
+HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: Life Rune Explosion
 LifeRunespearHitbox.DisplayName: Life Runespear
 LifeRunespearExplosion.DisplayName: Life Runespear Explosion
@@ -994,5 +994,3 @@ SoulMinion.DisplayName: Drifted Spirit
 BrainBomb.DisplayName: Brain Bomb
 NekomiToken.DisplayName: Nekomi Token
 StyxToken.DisplayName: Styx Token
-HomingPixie.DisplayName: Homing Pixie
-HomingSmallPixie.DisplayName: Homing Small Pixie

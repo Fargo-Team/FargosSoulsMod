@@ -604,7 +604,7 @@ DeviBossProjectile.DisplayName: 戴薇安
 // PixieBomb.DisplayName: Life Mine
 // PixieBombExplosion.DisplayName: Life Bomb
 // LifelightDeathray.DisplayName: Holy Deathray
-LifeHomingProj.DisplayName: 小妖精
+// HomingPixie.DisplayName: Homing Pixie
 // NegativeGravityPixie.DisplayName: Cross
 // PixieNuke.DisplayName: Life Bomb
 // SmallPixie.DisplayName: Lifeshot
@@ -718,7 +718,7 @@ ShadowDash.DisplayName: 暗影冲刺
 SpiritTornado.DisplayName: 心灵龙卷风
 TerrariaSoulMoon.DisplayName: 泰拉之魂月亮
 DeviDevilScythe.DisplayName: 戴薇安恶魔镰刀
-LifeHomingProjSmall.DisplayName: 生命之力的弹幕
+// HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: 生命符文爆炸
 LifeRunespearHitbox.DisplayName: 生命符文矛的碰撞箱
 LifeRunespearExplosion.DisplayName: 生命符文矛的爆炸
@@ -994,5 +994,3 @@ EmpressRitual.DisplayName: 女皇结界
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
-// HomingPixie.DisplayName: Homing Pixie
-// HomingSmallPixie.DisplayName: Homing Small Pixie

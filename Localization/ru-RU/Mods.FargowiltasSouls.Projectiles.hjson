@@ -604,7 +604,7 @@ LifelightLifeblade.DisplayName: Зачарованный клинок света
 // PixieBomb.DisplayName: Life Mine
 // PixieBombExplosion.DisplayName: Life Bomb
 LifelightDeathray.DisplayName: Святой луч смерти
-LifeHomingProj.DisplayName: Малая фея
+// HomingPixie.DisplayName: Homing Pixie
 // NegativeGravityPixie.DisplayName: Cross
 // PixieNuke.DisplayName: Life Bomb
 // SmallPixie.DisplayName: Lifeshot
@@ -718,7 +718,7 @@ ShadowDash.DisplayName: Теневой рывок
 SpiritTornado.DisplayName: Торнадо Духа
 TerrariaSoulMoon.DisplayName: Луны души Террарии
 DeviDevilScythe.DisplayName: Дьявольская коса Деви
-LifeHomingProjSmall.DisplayName: Жизневыстрел
+// HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: Взрыв руны жизни
 LifeRunespearHitbox.DisplayName: Рунное копьё жизни
 LifeRunespearExplosion.DisplayName: Взрыв рунного копья
@@ -994,5 +994,3 @@ HallowReflectStar.DisplayName: Святая ракета
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
-// HomingPixie.DisplayName: Homing Pixie
-// HomingSmallPixie.DisplayName: Homing Small Pixie

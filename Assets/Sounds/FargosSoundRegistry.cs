@@ -153,5 +153,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle TyrantRumble = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRumble");
         public static readonly SoundStyle TyrantScoop = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantScoop");
         public static readonly SoundStyle TyrantUnburrow = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
+
+        // Enemies
+        public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
     }
 }

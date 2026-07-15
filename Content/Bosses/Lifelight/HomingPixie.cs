@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -10,30 +11,28 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
 
-    public class LifeHomingProj : ModProjectile
+    public class HomingPixie : ModProjectile
     {
         public bool home = true;
         public bool BeenOutside = false;
-        public override string Texture => "Terraria/Images/NPC_75";
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lesser Fairy");
-            Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.Pixie];
+            Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
         public override void SetDefaults()
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
+            Projectile.width = 20;
+            Projectile.height = 20;
             Projectile.aiStyle = 0;
             Projectile.hostile = true;
             AIType = ProjectileID.Bullet;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.scale = 1.2f;
         }
 
         public override void AI()
@@ -119,7 +118,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
-        public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;

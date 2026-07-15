@@ -13,13 +13,14 @@ using Rectangle = Microsoft.Xna.Framework.Rectangle;
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
 
-    public class LifeProjSmall : ModProjectile
+    public class SmallPixie : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 7;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -30,8 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.scale = 1.5f;
-        }
+        } 
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
@@ -50,10 +50,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public override void AI()
         {
             //Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 91, Projectile.velocity.X, Projectile.velocity.Y, 0, default(Color), 0.25f);
-            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2f;
+            Projectile.rotation = Projectile.velocity.ToRotation(); //+ (float)Math.PI / 2f;
 
-            //if (Timer > 120 && Timer < 240)
-            //    Projectile.velocity *= 1.015f;
+            if (++Projectile.frameCounter >= 5)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+            }
 
             if (++Projectile.ai[0] > 600f)
             {
@@ -67,20 +71,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     Projectile.velocity = Projectile.velocity.RotatedBy(Math.PI / 3.0);
             }
 
-
-            //flag to be accelerating rain 
-            //commented out because rain is unused
-            /*
-            if (Projectile.ai[1] == -1)
-            {
-                if (Timer > 120)
-                    Projectile.velocity *= 1.04f;
-                if (Timer > 240)
-                    Projectile.Kill();
-            }
-            else //i.e. rain does not do this
-            {
-            */
             //a bit after spawning, become tangible when it finds an open space
             if (!Projectile.tileCollide && Projectile.ai[0] > 60 * Projectile.MaxUpdates && Projectile.ai[1] < 3)
             {
@@ -88,7 +78,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
                     Projectile.tileCollide = true;
             }
-            //}
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
@@ -103,11 +92,6 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Main.dust[d].noGravity = true;
             }
         }
-        /*public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
-        }*/
-        public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -119,7 +103,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {

@@ -601,25 +601,15 @@ ShadowOrbProjectile.DisplayName: 暗影珠
 WillDeathrayBig.DisplayName: 意志死亡射线
 DeviBossProjectile.DisplayName: 戴薇安
 // LifelightLifeblade.DisplayName: Enchanted Lightblade
-LifeBlaster.DisplayName: 生命湮灭炮
-LifeBomb.DisplayName: 生命空雷
-LifeTransitionBomb.DisplayName: 生命空雷
-LifeBombExplosion.DisplayName: 生命空雷
-LifeCageExplosion.DisplayName: 囚笼爆炸
-LifeCageProjectile.DisplayName: 生命囚笼
-LifeCageTelegraph.DisplayName: 生命囚笼预警
-// LifelightBlasterDeathray.DisplayName: Holy Deathray
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 // LifelightDeathray.DisplayName: Holy Deathray
-LifeCrosshair.DisplayName: 生命瞄准点
 LifeHomingProj.DisplayName: 小妖精
-LifeNeggravProj.DisplayName: 水晶十字
-LifeNuke.DisplayName: 生命炸弹
-LifeProjLarge.DisplayName: 水晶十字
-LifeProjSmall.DisplayName: 曙光子弹
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 LifeRuneHitbox.DisplayName: 生命符文
-LifeScar.DisplayName: 生命雷
 LifeSlurp.DisplayName: 水晶宝石
-LifeSplittingProjSmall.DisplayName: 曙光子弹
 LifeTpTelegraph.DisplayName: 传送预警
 LifeWave.DisplayName: 生命涌波
 MutantBossProjectile.DisplayName: 突变体
@@ -1004,3 +994,5 @@ EmpressRitual.DisplayName: 女皇结界
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
+// HomingPixie.DisplayName: Homing Pixie
+// HomingSmallPixie.DisplayName: Homing Small Pixie

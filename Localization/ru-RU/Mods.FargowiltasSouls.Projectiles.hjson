@@ -601,25 +601,15 @@ ShadowOrbProjectile.DisplayName: Сфера Тени
 WillDeathrayBig.DisplayName: Луч смерти Воли
 DeviBossProjectile.DisplayName: Девиантт
 LifelightLifeblade.DisplayName: Зачарованный клинок света
-LifeBlaster.DisplayName: Бластер Жизни
-LifeBomb.DisplayName: Мина Жизни
-LifeTransitionBomb.DisplayName: Мина Жизни
-LifeBombExplosion.DisplayName: Бомба Жизни
-LifeCageExplosion.DisplayName: Взрыв клетки
-LifeCageProjectile.DisplayName: Клетка Жизни
-LifeCageTelegraph.DisplayName: Клетка Телеграф
-LifelightBlasterDeathray.DisplayName: Святой луч смерти
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 LifelightDeathray.DisplayName: Святой луч смерти
-LifeCrosshair.DisplayName: Прицел
 LifeHomingProj.DisplayName: Малая фея
-LifeNeggravProj.DisplayName: Крест
-LifeNuke.DisplayName: Бомба Жизни
-LifeProjLarge.DisplayName: Крест
-LifeProjSmall.DisplayName: Выстрел Жизни
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 LifeRuneHitbox.DisplayName: Руна Жизни
-LifeScar.DisplayName: Мина Жизни
 LifeSlurp.DisplayName: Самородок
-LifeSplittingProjSmall.DisplayName: Выстрел Жизни
 LifeTpTelegraph.DisplayName: Телепорт телеграф
 LifeWave.DisplayName: Волна Жизни
 MutantBossProjectile.DisplayName: Мутант
@@ -1004,3 +994,5 @@ HallowReflectStar.DisplayName: Святая ракета
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
+// HomingPixie.DisplayName: Homing Pixie
+// HomingSmallPixie.DisplayName: Homing Small Pixie

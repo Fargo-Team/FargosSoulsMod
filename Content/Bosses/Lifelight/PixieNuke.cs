@@ -11,7 +11,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Lifelight
 {
-    public class LifeNuke : ModProjectile
+    public class PixieNuke : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", Name);
         public override void SetStaticDefaults()
@@ -80,11 +80,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 Vector2 vector = Projectile.velocity.RotatedBy(rad) * speed;
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    bool useSplitProj = Projectile.ai[1] != 0;
-                    int type = useSplitProj ? ModContent.ProjectileType<LifeSplittingProjSmall>() : ModContent.ProjectileType<LifeProjSmall>();
-                    float ai0 = useSplitProj ? -180 : 0;
-                    float ai1 = useSplitProj ? 2 : 0;
-                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vector, type, damage, knockBack, Main.myPlayer, ai0, ai1);
+                    int type = ModContent.ProjectileType<SmallPixie>();
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vector, type, damage, knockBack, Main.myPlayer);
                     if (p != Main.maxProjectiles)
                     {
                         Main.projectile[p].hostile = Projectile.hostile;

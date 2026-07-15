@@ -601,25 +601,15 @@
 // WillDeathrayBig.DisplayName: Will Deathray
 // DeviBossProjectile.DisplayName: Deviantt
 // LifelightLifeblade.DisplayName: Enchanted Lightblade
-// LifeBlaster.DisplayName: Life Blaster
-// LifeBomb.DisplayName: Life Mine
-// LifeTransitionBomb.DisplayName: Life Mine
-// LifeBombExplosion.DisplayName: Life Bomb
-// LifeCageExplosion.DisplayName: Cage Explosion
-// LifeCageProjectile.DisplayName: Life Cage
-// LifeCageTelegraph.DisplayName: Cage Telegraph
-// LifelightBlasterDeathray.DisplayName: Holy Deathray
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 // LifelightDeathray.DisplayName: Holy Deathray
-// LifeCrosshair.DisplayName: Crosshair
 // LifeHomingProj.DisplayName: Lesser Fairy
-// LifeNeggravProj.DisplayName: Cross
-// LifeNuke.DisplayName: Life Bomb
-// LifeProjLarge.DisplayName: Cross
-// LifeProjSmall.DisplayName: Lifeshot
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 // LifeRuneHitbox.DisplayName: Life Rune
-// LifeScar.DisplayName: Life Mine
 // LifeSlurp.DisplayName: Gem
-// LifeSplittingProjSmall.DisplayName: Life Shot
 // LifeTpTelegraph.DisplayName: Teleport Telegraph
 // LifeWave.DisplayName: Life Wave
 // MutantBossProjectile.DisplayName: Mutant
@@ -1004,3 +994,5 @@
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
+// HomingPixie.DisplayName: Homing Pixie
+// HomingSmallPixie.DisplayName: Homing Small Pixie

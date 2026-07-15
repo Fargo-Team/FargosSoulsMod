@@ -144,7 +144,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             Rectangle rectangle = new(96 * frameX, 98 * Projectile.frame, 96, 98);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.NewText(Projectile.direction);
+
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
 
             if (frameX != 0)

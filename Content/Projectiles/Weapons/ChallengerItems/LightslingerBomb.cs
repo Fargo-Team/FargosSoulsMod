@@ -132,7 +132,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Vector2 pos = Projectile.Center;
             Rectangle rect = new(96 * frameX, 98 * Projectile.frame, 96, 98);
             Vector2 origin = rect.Size() / 2f;
-            Main.NewText(Projectile.direction);
+
             SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
             if (frameX != 0)
                 effects = SpriteEffects.None;

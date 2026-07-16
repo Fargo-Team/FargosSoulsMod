@@ -495,11 +495,6 @@ namespace FargowiltasSouls.Core.Globals
                             {
                                 pool[NPCID.CreatureFromTheDeep] = .02f;
                             }
-                            if (Main.bloodMoon && spawnInfo.Water && wallHackerSpawn)
-                            {
-                                pool[NPCID.BloodEelHead] = .02f;
-                                pool[NPCID.GoblinShark] = .02f;
-                            }
                         }
                         else if (desert && normalSpawn)
                         {
@@ -508,7 +503,6 @@ namespace FargowiltasSouls.Core.Globals
                     }
                     else if (wideUnderground)
                     {
-
                         if (!NPC.savedWizard && !NPC.AnyNPCs(NPCID.BoundWizard))
                             pool[NPCID.BoundWizard] = .5f;
                     }

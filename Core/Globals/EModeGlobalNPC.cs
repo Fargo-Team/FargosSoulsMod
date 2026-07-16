@@ -327,7 +327,7 @@ namespace FargowiltasSouls.Core.Globals
             bool wallHackerSpawn = !spawnInfo.PlayerSafe;
 
 
-            //MASOCHIST MODE
+            //ETERNITY MODE
             if (WorldSavingSystem.EternityMode)
             {
                 //all the pre hardmode
@@ -375,8 +375,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.GoblinScout] = scoutRate;
                         }
-
-
                     }
                     else if (wideUnderground)
                     {
@@ -423,13 +421,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.AnglerFish] = .1f;
                         }
-
-                        if (Main.bloodMoon && spawnInfo.Water)
-                        {
-                            pool[NPCID.EyeballFlyingFish] = .02f;
-                            if (wallHackerSpawn) //technically yeah he does
-                                pool[NPCID.ZombieMerman] = .02f;
-                        }
                     }
 
                     if (normalSpawn && (!surface || Main.tile[x, y].WallType == WallID.DirtUnsafe))
@@ -442,15 +433,7 @@ namespace FargowiltasSouls.Core.Globals
                     //mutually exclusive world layers
                     if (surface && !lunarEvents)
                     {
-                        if (day)
-                        {
-                            if (normalSpawn)
-                            {
-                                if (NPC.downedGolemBoss && (noBiome || dungeon))
-                                    pool[NPCID.CultistArcherWhite] = .01f;
-                            }
-                        }
-                        else //night
+                        if (night)
                         {
                             if (normalSpawn)
                             {
@@ -484,14 +467,7 @@ namespace FargowiltasSouls.Core.Globals
                             }
                         }
 
-                        if (ocean && normalSpawn)
-                        {
-                            if (night)
-                            {
-                                pool[NPCID.CreatureFromTheDeep] = .02f;
-                            }
-                        }
-                        else if (desert && normalSpawn)
+                        if (desert && !ocean && normalSpawn)
                         {
                             pool[NPCID.DesertBeast] = .1f;
                         }

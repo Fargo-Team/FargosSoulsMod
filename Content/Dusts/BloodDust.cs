@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Dusts
         public override bool Update(Dust dust)
         {
             float light = dust.scale * 0.6f;
-            Lighting.AddLight(dust.position, light * 1.68f, light * 0.08f, light * 0.67f);
+            Lighting.AddLight(dust.position - new Vector2(0, 4), light, 0, 0);
             return true;
         }
     }

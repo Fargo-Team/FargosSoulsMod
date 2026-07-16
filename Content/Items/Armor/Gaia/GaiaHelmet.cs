@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -123,6 +125,51 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             .AddTile(TileID.LunarCraftingStation)
 
             .Register();
+        }
+    }
+
+    public class GaiaHelmetDrawLayer : PlayerDrawLayer
+    {
+        public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Head);
+
+        public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
+        {
+            Player player = drawInfo.drawPlayer;
+            if (drawInfo.shadow != 0)
+                return false;
+
+            if (player.head != EquipLoader.GetEquipSlot(Mod, "GaiaHelmet", EquipType.Head))
+                return false;
+
+            return true;
+        }
+
+        public override bool IsHeadLayer => true;
+
+        protected override void Draw(ref PlayerDrawSet drawInfo)
+        {
+            Player drawPlayer = drawInfo.drawPlayer;
+
+            Rectangle bodyFrame = drawInfo.drawPlayer.bodyFrame;
+
+            Vector2 Position = drawInfo.helmetOffset +
+                new Vector2((int)(drawInfo.Position.X - Main.screenPosition.X - (float)(drawInfo.drawPlayer.bodyFrame.Width / 2) +
+                (float)(drawInfo.drawPlayer.width / 2)),
+                (int)(drawInfo.Position.Y - Main.screenPosition.Y +
+                (float)drawInfo.drawPlayer.height -
+                (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
+                drawInfo.drawPlayer.headPosition +
+                drawInfo.headVect +
+                new Vector2(-2 * drawPlayer.direction, drawPlayer.gravDir == 1 ? -11 : 12) +
+                Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
+
+            Texture2D helmetTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Gaia", "GaiaHelmet").Value;
+            
+
+            DrawData item = new DrawData(helmetTexture, Position, helmetTexture.Frame(), drawInfo.drawPlayer.GetImmuneAlphaPure(drawInfo.colorArmorHead, drawInfo.shadow), drawInfo.drawPlayer.headRotation, helmetTexture.Frame().Size() / 2f, 1f, drawInfo.playerEffect);
+            item.shader = drawInfo.cHead;
+            drawInfo.DrawDataCache.Add(item);
+            return;
         }
     }
 }

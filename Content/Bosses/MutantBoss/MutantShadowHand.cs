@@ -1,4 +1,5 @@
 using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
@@ -40,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1;
-                p = FargoUtils.AnyBossAlive() ? Main.npc[FargoSoulsGlobalNPC.boss].target : Player.FindClosest(Projectile.Center, 0, 0);
+                p = FargoUtils.AnyBossAlive() ? Main.npc[FargoGlobalNPC.Boss].target : Player.FindClosest(Projectile.Center, 0, 0);
                 Projectile.netUpdate = true;
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
             }

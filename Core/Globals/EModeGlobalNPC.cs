@@ -1,4 +1,5 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
@@ -1048,7 +1049,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (PaladinsShield)
                     modifiers.FinalDamage *= 0.5f;
 
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ((npc.boss || FargoUtils.AnyBossAlive()) && FargoSoulsGlobalNPC.boss.IsWithinBounds(Main.maxNPCs) && npc.Distance(Main.npc[FargoSoulsGlobalNPC.boss].Center) < 3000))
+                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoUtils.AnyBossAlive() && npc.DistanceSQ(Main.npc[FargoGlobalNPC.Boss].Center) < 9000000f)
                     modifiers.FinalDamage *= 0.9f;
             }
 

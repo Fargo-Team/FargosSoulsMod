@@ -1,4 +1,5 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -225,7 +226,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             {
                 TryTalkWithCD(TalkType.BossSpawn, ShortCD);
 
-                if (Main.npc[FargoSoulsGlobalNPC.boss].life < Main.npc[FargoSoulsGlobalNPC.boss].lifeMax / 4)
+                if (Main.npc[FargoGlobalNPC.Boss].life < Main.npc[FargoGlobalNPC.Boss].lifeMax / 4)
                     TryTalkWithCD(TalkType.BossAlmostDead, MediumCD);
             }
             else

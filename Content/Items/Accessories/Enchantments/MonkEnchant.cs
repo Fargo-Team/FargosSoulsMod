@@ -200,7 +200,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (teleportPos.X > 50 && teleportPos.X < (double)(Main.maxTilesX * 16 - 50) && teleportPos.Y > 50 && teleportPos.Y < (double)(Main.maxTilesY * 16 - 50))
                 {
                     FargoSoulsUtil.GrossVanillaDodgeDust(player);
-                    player.Teleport(teleportPos, 1);
+                    player.Teleport(teleportPos, TeleportationStyleID.DebugTeleport);
                     FargoSoulsUtil.GrossVanillaDodgeDust(player);
                     NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, player.whoAmI, teleportPos.X, teleportPos.Y, 1);
                 }

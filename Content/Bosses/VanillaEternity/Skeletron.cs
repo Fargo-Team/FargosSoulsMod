@@ -1679,7 +1679,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 punch |= head.GetGlobalNPC<SkeletronHead>().P1State == (int)SkeletronHead.State.NormalSlaps && npc.localAI[1] > 0;
                 if (punch)
                 {
-                    rect = new Rectangle(0, 0, punchTexture.Width, punchTexture.Height);
+                    rect = new Rectangle(0, 54 * (chippyMode ? 1 : 0), 56, 54); ;
                     var rot = npc.localAI[0];
                     Vector2 rotDir = rot.ToRotationVector2();
                     if (rotDir.X < 0)

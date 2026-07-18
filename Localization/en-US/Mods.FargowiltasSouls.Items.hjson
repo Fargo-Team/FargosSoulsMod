@@ -4374,3 +4374,13 @@ PlanksSwitch: {
 	DisplayName: Living Wood Planks Switch
 	Tooltip: <right> when placed to signal
 }
+
+SnowElementalBanner: {
+	DisplayName: Snow Elemental Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+}
+
+WendidogBanner: {
+	DisplayName: Wendidog Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+}

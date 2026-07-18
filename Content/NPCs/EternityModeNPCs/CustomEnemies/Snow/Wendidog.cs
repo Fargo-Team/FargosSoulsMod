@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -40,10 +41,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             NPC.npcSlots = 2;
 
-            // TODO:
-            //Banner = Type;
-            //BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<WendidogBanner>();
+            ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)

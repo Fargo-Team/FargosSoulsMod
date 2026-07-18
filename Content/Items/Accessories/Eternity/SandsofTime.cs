@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             float scaleIfSelected = 1.15f;
 
             var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTimeMapIcon").Value;
-            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger() ? Color.Gray : Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
+            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true) ? Color.Gray : Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
             {
                 if (!MouseOver)
                 {
@@ -129,13 +129,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                     MouseOver = true;
                 }
 
-                text = NPC.AnyDanger() ? Language.GetTextValue("Mods.FargowiltasSouls.UI.ThreatTeleportDeny") : Language.GetTextValue("Game.TeleportTo", ContentSamples.ItemsByType[ModContent.ItemType<SandsofTime>()].Name);
+                text = NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true) ? Language.GetTextValue("Mods.FargowiltasSouls.UI.ThreatTeleportDeny") : Language.GetTextValue("Game.TeleportTo", ContentSamples.ItemsByType[ModContent.ItemType<SandsofTime>()].Name);
                 if (Main.mouseLeft && Main.mouseLeftRelease)
                 {
                     Main.mouseLeftRelease = false;
                     Main.mapFullscreen = false;
 
-                    if (NPC.AnyDanger())
+                    if (NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true))
                     {
                         SoundEngine.PlaySound(SoundID.MenuTick);
                         return;

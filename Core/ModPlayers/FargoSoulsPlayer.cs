@@ -633,7 +633,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             DevianttIntroduction = false;
 
-            if (!SpawnedCoffinGhost && NPC.AnyNPCs(ModContent.NPCType<CursedCoffin>()))
+            if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {
                 SpawnedCoffinGhost = true;
                 Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CoffinPlayerSoul>(), 0, 0, Player.whoAmI);

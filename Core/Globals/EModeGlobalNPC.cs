@@ -537,7 +537,7 @@ namespace FargowiltasSouls.Core.Globals
             base.OnKill(npc);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()))
+            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && mutantBoss != -1)
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<ScremPainting>());
 
             if (BeetleTimer > 0 && BeetleUtilAura)

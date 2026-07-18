@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Core.Systems
             //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
             if (!DownedBoss[(int)Downed.CursedCoffin] && !Main.hardMode)
             {
-                bool noCoffin = InactiveCursedCoffin == -1 && ActiveCursedCoffin == -1;
+                bool noCoffin = !Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()) && !Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>());
 
                 if (noCoffin || !ShiftingSandEvent)
                 {

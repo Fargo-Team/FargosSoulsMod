@@ -18,6 +18,13 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Gaia", Name);
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            int slot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Back);
+            ArmorIDs.Body.Sets.IncludedCapeBack[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body)] = slot;
+            ArmorIDs.Body.Sets.IncludedCapeBackFemale[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body)] = slot;
+        }
         public override void SetDefaults()
         {
             Item.width = 18;
@@ -26,12 +33,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Gaia
             Item.value = Item.sellPrice(0, 6);
             Item.defense = 20;
         }
-
-        public override void EquipFrameEffects(Player player, EquipType type)
-        {
-            player.back = (sbyte)EquipLoader.GetEquipSlot(Mod, Name, EquipType.Back);
-        }
-
         public override void UpdateEquip(Player player)
         {
             DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();

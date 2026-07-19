@@ -42,13 +42,31 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Player player = Main.player[Projectile.owner];
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            bool force = Projectile.ai[2] != 0;
+            bool flying = Projectile.ai[2] == 2;
+
             //falls to the ground
-            if (!modPlayer.ForceEffect<PumpkinEnchant>())
+            if (!flying)
             {
                 Projectile.velocity.Y = Projectile.velocity.Y + 0.2f;
                 if (Projectile.velocity.Y > 16f)
-                {
                     Projectile.velocity.Y = 16f;
+            }
+            else
+            {
+                Projectile.velocity = Vector2.Zero;
+                Projectile.localAI[0] += 1;
+                if (Projectile.localAI[0] >= 60)
+                    Projectile.localAI[0] = 0;
+                if (Projectile.localAI[0] > 30)
+                    Projectile.position.Y -= 0.1f;
+                else Projectile.position.Y += 0.1f;
+
+                if (Main.rand.NextBool(Projectile.frame < 4 ? 20 : 10))
+                {
+                    Dust d = Dust.NewDustPerfect(Projectile.Bottom + Vector2.UnitX * Projectile.width * (Projectile.frame < 4 ? 4 : 2), DustID.Dirt, Scale: Projectile.scale * 0.2f);
+                    d.velocity = new(Main.rand.NextFloatDirection() * 0.3f);
+                    d.fadeIn = 0.6f;
                 }
             }
 
@@ -84,9 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     {
                         if (Main.myPlayer == hitPlayer.whoAmI)
                         {
-                            int heal = 18;
-                            if (modPlayer.ForceEffect<PumpkinEnchant>())
-                                heal *= 2;
+                            int heal = force ? 36 : 18;
                             FargoGlobalItem.OnRetrievePickup(hitPlayer);
                             hitPlayer.FargoSouls().HealPlayer(heal);
                         }
@@ -144,8 +160,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D t = TextureAssets.Projectile[Type].Value;
-            Rectangle rectangle = Projectile.GetDefaultFrame();
+            Texture2D t = Projectile.ai[2] == 2 ? FargoAssets.GetTexture2D("Content/Projectiles/Accessories/Souls", Name + "Force").Value : TextureAssets.Projectile[Type].Value;
+            int sizeY = t.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int frameY = Projectile.frame * sizeY;
+            Rectangle rectangle = new(0, frameY, t.Width, sizeY);
+
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             float scale = Projectile.ai[1] == 0 ? Projectile.scale : Projectile.ai[1];

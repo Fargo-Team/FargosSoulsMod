@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                 if (Main.rand.NextBool(Projectile.frame < 4 ? 20 : 10))
                 {
-                    Dust d = Dust.NewDustPerfect(Projectile.Bottom + Vector2.UnitX * Projectile.width * (Projectile.frame < 4 ? 4 : 2), DustID.Dirt, Scale: Projectile.scale * 0.2f);
+                    Dust d = Dust.NewDustPerfect(Projectile.Bottom + Vector2.UnitX * Projectile.width * Main.rand.NextFloatDirection() / (Projectile.frame < 4 ? 4 : 2), DustID.Dirt, Scale: Projectile.scale * 0.4f);
                     d.velocity = new(Main.rand.NextFloatDirection() * 0.3f);
                     d.fadeIn = 0.6f;
                 }

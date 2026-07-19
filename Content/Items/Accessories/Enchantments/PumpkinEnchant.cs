@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     if (!Main.tile[x, y].HasTile && Main.tile[x, y].LiquidType == LiquidID.Water && Main.tile[x, y + 1] != null && (WorldGen.SolidTile(x, y + 1) || Main.tile[x, y + 1].TileType == TileID.Platforms)
                         || modPlayer.ForceEffect<PumpkinEnchant>())
                     {
-                        Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI);
+                        Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center + new Vector2(0, 5), Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI);
                         player.SetCooldown<PumpkinEffect>(7.5f * 60);
                     }
                 }

@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     public class PalladOrb : ModProjectile
     {
         public const int TrailLength = 6;
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;

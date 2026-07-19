@@ -9,11 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
     {
         private bool launchArrow = true;
 
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", Name);
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Arrow Rain");
-        }
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
 
         public override void SetDefaults()
         {

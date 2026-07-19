@@ -34,6 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.lifeMax = 80;
             NPC.HitSound = SoundID.NPCHit11;
             NPC.DeathSound = SoundID.NPCDeath15;
+            NPC.coldDamage = true;
 
             NPC.ShowNameOnHover = false;
 

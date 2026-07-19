@@ -472,7 +472,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case ProjectileID.DeerclopsRangedProjectile:
                     {
-                        if (projectile.light < 1f)
+                        if (projectile.light < 1f && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deerBoss, NPCID.Deerclops))
                             projectile.light = 1f;
                     }
                     break;

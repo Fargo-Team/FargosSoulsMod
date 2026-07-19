@@ -478,7 +478,9 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             Texture2D FlameTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Eternal", "EternalFlame").Value;
 
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
-            if (++fargoplayer.EternalFrameCounter >= 8)
+            if (!Main.gamePaused)
+                fargoplayer.EternalFrameCounter++;
+            if (fargoplayer.EternalFrameCounter >= 8)
             {
                 fargoplayer.EternalFrameCounter = 0;
                 fargoplayer.EternalFrame++;
@@ -501,7 +503,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             && !drawInfo.drawPlayer.dead
             && !drawInfo.drawPlayer.ghost
             && drawInfo.shadow == 0
-            && drawInfo.drawPlayer.FargoSouls().MutantSetBonusItem != null && false;
+            && drawInfo.drawPlayer.FargoSouls().MutantSetBonusItem != null;
 
         public override Position GetDefaultPosition() => new Between();
 

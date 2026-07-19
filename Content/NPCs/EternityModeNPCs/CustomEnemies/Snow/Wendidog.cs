@@ -87,10 +87,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             Animation = reader.ReadInt32();
         }
         public static int ScoopTelegraph => 40;
-        public enum States
-        {
-            
-        }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
             return base.CanHitPlayer(target, ref cooldownSlot);

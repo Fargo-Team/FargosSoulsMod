@@ -45,6 +45,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public ref float Side => ref NPC.ai[0];
         public ref float Timer => ref NPC.ai[1];
+        public ref float State => ref NPC.ai[2];
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
@@ -100,31 +101,47 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 return;
             }
 
-
-            int outTime = 70;
-            float xMult = 0.5f;
-            if (Timer == 0)
-                NPC.velocity.X = Side * 25;
-
-            Timer++;
-
-            if (Timer < outTime)
+            if (State == 0) // side dash
             {
-                NPC.velocity.X -= Side * xMult;
+                int outTime = 70;
+                float xMult = 0.5f;
+                if (Timer == 0)
+                    NPC.velocity.X = Side * 25;
 
-                float yDif = target.Center.Y - NPC.Center.Y;
-                NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, yDif / 15f, 0.05f);
-            }
-            else
-            {
-                NPC.velocity.X -= Side * xMult;
-                NPC.velocity.Y *= 0.85f;
+                Timer++;
 
-                if (Timer > outTime * 4)
+                if (Timer < outTime)
                 {
-                    NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                    NPC.velocity.X -= Side * xMult;
+
+                    float yDif = target.Center.Y - NPC.Center.Y;
+                    NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, yDif / 15f, 0.05f);
+                }
+                else
+                {
+                    NPC.velocity.X -= Side * xMult;
+                    NPC.velocity.Y *= 0.85f;
+
+                    if (Timer > outTime * 4)
+                    {
+                        NPC.active = false;
+                        return;
+                    }
+                }
+            }
+            else if (State == 1) // roof slam
+            {
+                NPC.velocity = brain.velocity;
+
+                Timer++;
+                float fadeout = 30;
+                if (Timer > Side - fadeout)
+                {
+                    NPC.Opacity = MathHelper.Lerp(NPC.Opacity, 0f, (Timer - (Side - fadeout)) / fadeout);
+                }
+                if (Timer > Side)
+                {
                     NPC.active = false;
-                    return;
                 }
             }
         }

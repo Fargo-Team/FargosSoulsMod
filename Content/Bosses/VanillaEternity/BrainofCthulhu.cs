@@ -1,3 +1,4 @@
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles;
@@ -55,8 +56,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public Vector2 LockVector1;
         public int Creepers;
 
-        public static int TeleportTime => 50;
-        public int LanceTelegraphTime => 25;
+        public int ConfusionCooldown;
+
+        public static int TeleportTime => WorldSavingSystem.MasochistModeReal ? 30 : 50;
+        public int LanceTelegraphTime => 35;
 
         // visual
 
@@ -161,6 +164,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.knockBackResist = 0;
 
                 // Main.LocalPlayer.AddBuff(BuffID.Confused, 2);
+
+                if (ConfusionCooldown > 0)
+                    ConfusionCooldown--;
             }
                 
 
@@ -222,7 +228,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        if (Timer > TeleportTime + LanceTelegraphTime + 140)
+                        int endlag = WorldSavingSystem.MasochistModeReal ? 140 - 25 : 140;
+                        if (Timer > TeleportTime + LanceTelegraphTime + endlag)
                         {
                             StateReset();
                         }
@@ -244,7 +251,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        if (Timer > TeleportTime + 65 + 125)
+                        int endlag = WorldSavingSystem.MasochistModeReal ? 100 : 125;
+                        if (Timer > TeleportTime + 65 + endlag)
                         {
                             StateReset();
                         }
@@ -263,14 +271,138 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
                         }
-                        if (Timer > TeleportTime + 65 + 125)
+                        int endlag = WorldSavingSystem.MasochistModeReal ? 100 : 125;
+                        if (Timer > TeleportTime + 65 + endlag)
                         {
                             StateReset();
                         }
                     }
                     break;
                 case States.Confusion:
-                    StateReset();
+                    {
+                        int teleTime = 40;
+                        int teleEndTime = teleTime + 30;
+                        int confusionTime = teleEndTime + 80;
+                        int lineupTime = confusionTime + 120;
+                        int dashTime = lineupTime + 100;
+                        int endTime = dashTime + 15;
+
+                        Vector2 dest = Player.Center - Vector2.UnitY * 280;
+
+                        Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1.5f : Vector2.Zero;
+
+                        Timer++;
+
+                        if (Timer == 5)
+                        {
+                            AI2 = Main.rand.NextBool() ? 1 : -1;
+                            NPC.netUpdate = true;
+                        }
+
+                        if (Timer < teleTime)
+                        {
+                            NPC.Opacity -= 1f / teleTime;
+                            NPC.velocity *= 0.9f;
+                        }
+                        else if (Timer == teleTime)
+                        {
+                            NPC.Center = dest;
+                            NPC.netUpdate = true;
+                        }
+                        else if (Timer <= teleEndTime)
+                        {
+                            NPC.Opacity += 1f / (10);
+                            if (NPC.Opacity >= 1)
+                                NPC.Opacity = 1;
+                        }
+                        else if (Timer < confusionTime)
+                        {
+                            Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
+                            var p = new SparkParticle(NPC.Center - Vector2.UnitY * 35 + vel * 30, vel * 8, Color.Magenta, 0.5f, 8, true, Color.White);
+                            p.Spawn();
+
+                            SoundEngine.PlaySound(SoundID.Item15 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Main.LocalPlayer.Center);
+
+                            foreach (var player in Main.ActivePlayers)
+                            {
+                                vel = Main.rand.NextVector2CircularEdge(1, 1);
+
+                                p = new SparkParticle(player.Center - vel * 80, vel * 10, Color.Magenta, 0.5f, 8, true, Color.White);
+                                p.Spawn();
+                            }
+                            
+                        }
+                        else if (Timer == confusionTime)
+                        {
+                            
+                            foreach (var player in Main.ActivePlayers)
+                            {
+                                FargoSoulsUtil.AddDebuffFixedDuration(player, BuffID.Confused, dashTime - confusionTime);
+                                SoundEngine.PlaySound(SoundID.NPCDeath17, Main.LocalPlayer.Center);
+                                
+                                for (int i = 0; i < 24; i++)
+                                {
+                                    Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
+                                    var p = new SparkParticle(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 0.5f, 8, true, Color.White);
+                                    p.Spawn();
+                                }
+                                
+                            }
+                        }
+                        else if (Timer < lineupTime)
+                        {
+                            NPC.velocity = Vector2.Lerp(NPC.velocity, -Vector2.UnitY * 1.5f + extra, 0.1f);
+
+                            int amt = 8; // 4 on each side
+                            int lineupTimer = Timer - confusionTime;
+                            int freq = 8;
+                            if (lineupTimer % freq == 0 && lineupTimer <= freq * amt)
+                            {
+                                int i = lineupTimer / freq;
+                                int j = i % 2 == 0 ? (-i / 2) : (i + 1) / 2; // 1 2 3 4 -> 1 -1 2 -2 
+                                if (FargoSoulsUtil.HostCheck && j != AI2)
+                                {
+                                    Vector2 pos = NPC.Center;
+                                    pos.X += j * NPC.width * 1.2f;
+
+                                    NPC.NewNPC(npc.GetSource_FromAI(), (int)pos.X, (int)pos.Y, ModContent.NPCType<BrainClone>(), npc.whoAmI, dashTime - Timer, ai2: 1);
+                                }
+                            }
+                        }
+                        else if (Timer < dashTime)
+                        {
+                            float dashDur = dashTime - lineupTime;
+                            float dashTimer = Timer - lineupTime;
+
+                            if (dashTimer == 5)
+                                SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                            
+                            if (dashTimer < dashDur / 2f)
+                            {
+                                
+                                NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.UnitY * 26 + extra, 0.1f);
+
+                            }
+                            else
+                            {
+                                NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.Zero + extra, 0.1f);
+                            }
+                        }
+                        else
+                        {
+                            if (Timer >= endTime)
+                            {
+                                ConfusionCooldown = 60 * 18;
+                                StateReset();
+                                break;
+                            }
+                        }
+                        if (Timer > teleTime && Timer <= confusionTime)
+                        {
+                            float strength = 1f;
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, dest, npc.velocity, strength, strength);
+                        }
+                    }
                     break;
                 case States.BloodLimb:
                     StateReset();
@@ -301,6 +433,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 NPC.Opacity += 1f / 10;
                                 npc.velocity -= npc.DirectionTo(Player.Center) * 0.5f;
+                                if (NPC.Opacity >= 1)
+                                    NPC.Opacity = 1;
                             }
                         }
                         else if (Timer < telegraphTime + dashTime) // forward
@@ -340,6 +474,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                                     Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, dir, ModContent.ProjectileType<BrainBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
 
+                                    if (WorldSavingSystem.MasochistModeReal && i % 4 == 0)
+                                    {
+                                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BrainBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    }
                                 }
                             }
                         } 
@@ -355,17 +493,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         float totalTime = cycleTime * cycles;
                         if (Timer < totalTime)
                         {
-                            CloneFade -= 0.1f;
-                            if (CloneFade < 0)
-                                CloneFade = 0;
                             if (timer == 0)
                             {
-                                AI2 = Main.rand.NextBool() ? 1 : -1;
+                                if (AI2 == 0)
+                                    AI2 = Main.rand.NextBool() ? 1 : -1;
+                                else
+                                    AI2 *= -1;
                                 NPC.netUpdate = true;
                             }
                                 
                             if (timer < spinTime)
                             {
+
                                 float startup = 40;
                                 if (timer < startup)
                                 {
@@ -397,6 +536,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                                 else if (timer < startup + 40)
                                 {
+                                    CloneFade -= 0.1f;
+                                    if (CloneFade < 0)
+                                        CloneFade = 0;
                                     npc.Opacity += 0.05f;
                                 }
                                 Vector2 offset = NPC.Center - Player.Center;
@@ -420,6 +562,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                                 else
                                 {
+                                    CloneFade += 0.1f;
+                                    if (CloneFade > 0.5f)
+                                        CloneFade = 0.5f;
+
                                     npc.velocity += LockVector1 * 1.3f;
                                     if (npc.velocity.Length() > 28f)
                                         npc.velocity = npc.velocity.SafeNormalize(Vector2.Zero) * 28f;
@@ -437,7 +583,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             CloneFade += 0.1f;
                             if (CloneFade > 1)
                                 CloneFade = 1;
-                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, Player.Center + Player.DirectionTo(npc.Center) * 420, npc.velocity, 1f, 1f);
                         }
                         if (Timer > totalTime + 40)
                         {
@@ -512,6 +657,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     dir.X = MathF.Sign(dir.X) * MathF.Pow(MathF.Abs(dir.X), 2f);
                                     dir.X *= max;
                                     Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
+                                    
+                                    if (WorldSavingSystem.MasochistModeReal)
+                                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
                                 }
                             }
                         }
@@ -569,10 +717,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     NPC.Opacity = 1f;
             }
         }
-        public void StateReset()
+        public void StateReset(bool randomize = true)
         {
             Timer = 0;
-            RandomizeState();
+            AI2 = 0;
+            NPC.netUpdate = true;
+            if (PhaseTwo && ConfusionCooldown <= 0)
+                State = (int)States.Confusion;
+            else if (randomize)
+                RandomizeState();
         }
         void RandomizeState() // cycles between attacks in a random order: for increased variety
         {
@@ -799,6 +952,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             void IdleAI(float strength = 1f, float coreMult = 1f)
             {
+                if (WorldSavingSystem.MasochistModeReal)
+                    strength *= 1.5f;
                 if (npc.Distance(brain.Center) > brain.width * 1f * coreMult)
                 {
                     Vector2 dest = Main.rand.NextVector2FromRectangle(brain.Hitbox);
@@ -936,7 +1091,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         else
                         {
-                            int attackTime = teleportTime + 30;
+                            int attackTime = teleportTime + 42;
                             float angle = side * MathHelper.PiOver2 * 0.3f;
                             Vector2 basePos = brain.Center;
                             Vector2 dir = brainAI.LockVector1.RotatedBy(angle);

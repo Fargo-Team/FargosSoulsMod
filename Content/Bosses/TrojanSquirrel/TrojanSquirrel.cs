@@ -181,6 +181,15 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             npcLoot.Add(ItemDropRule.DropNothing());
         }
+
+        public override void FindFrame(int frameHeight)
+        {
+            base.FindFrame(frameHeight);
+        }
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            return true;
+        }
     }
 
     [AutoloadBossHead]
@@ -247,11 +256,12 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.BossBar = ModContent.GetInstance<TrojanSquirrelBossBar>();
         }
 
-        public NPC head, arms;
+        public NPC head;
+        public NPC arms;
         public int lifeMaxHead;
         public int lifeMaxArms;
 
-        private bool spawned;
+        private bool spawned = false;
         private bool introJump;
 
         public override void SendExtraAI(BinaryWriter writer)
@@ -446,7 +456,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         }
         public override void AI()
         {
-
             if (!spawned)
             {
                 spawned = true;
@@ -456,8 +465,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    head = FargoSoulsUtil.NPCExists(FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<TrojanSquirrelHead>(), NPC.whoAmI, target: NPC.target));
-                    arms = FargoSoulsUtil.NPCExists(FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<TrojanSquirrelArms>(), NPC.whoAmI, target: NPC.target));
+                    head = FargoSoulsUtil.NPCExists(FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<TrojanSquirrelHead>(), NPC.whoAmI, 0, target: NPC.target), ModContent.NPCType<TrojanSquirrelHead>());
+                    arms = FargoSoulsUtil.NPCExists(FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<TrojanSquirrelArms>(), NPC.whoAmI, 0, target: NPC.target), ModContent.NPCType<TrojanSquirrelArms>());
                 }
                 //drop summon
                 EModeUtils.DropSummon(NPC, ModContent.ItemType<SquirrelCoatofArms>(), WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel], ref spawned);
@@ -1268,16 +1277,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Rectangle armsFrame = trojanArms.GetFrame(animationType, arms.frame.Height);
                 Rectangle ArmRectangle = new(armsFrame.X, armsFrame.Y, armsFrame.Width / 3, armsFrame.Height);
                 Vector2 ArmOrigin = ArmRectangle.Size() / 2f;
-                Main.EntitySpriteDraw(ArmTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(ArmRectangle), color26, NPC.rotation, origin2, NPC.scale * 0.9f, effects, 0);
+                Main.EntitySpriteDraw(ArmTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 0 : 73f, NPC.gfxOffY + 26 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(ArmRectangle), color26, NPC.rotation, origin2, NPC.scale * 0.9f, effects, 0);
             }
 
 
 
-            Main.EntitySpriteDraw(LegTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? -32 : 46f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegFrameType == 1 ? LegRectangleAlt : LegRectangle), color26, NPC.rotation, LegAltOrigin, NPC.scale, effects, 0);
 
             Main.EntitySpriteDraw(BodyTexture, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -25f, NPC.gfxOffY - 43 * NPC.scale) + bodyOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
 
-            Main.EntitySpriteDraw(LegTexture?.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(LegTexture.Value, NPC.Center - screenPos + new Vector2(NPC.direction < 0 ? 40 : -24f, NPC.gfxOffY + 32 * NPC.scale), new Microsoft.Xna.Framework.Rectangle?(LegRectangle), color26, NPC.rotation, LegOrigin, NPC.scale, effects, 0);
 
             return false;
         }

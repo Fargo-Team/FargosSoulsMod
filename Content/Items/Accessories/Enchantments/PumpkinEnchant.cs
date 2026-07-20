@@ -70,12 +70,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     int x = (int)player.Center.X / 16;
                     int y = (int)(player.position.Y + player.height - 1f) / 16;
 
-                    //Main.tile[x, y] ??= new Tile();
-
-                    if (!Main.tile[x, y].HasTile && Main.tile[x, y].LiquidType == LiquidID.Water && Main.tile[x, y + 1] != null && (WorldGen.SolidTile(x, y + 1) || Main.tile[x, y + 1].TileType == TileID.Platforms)
-                        || modPlayer.ForceEffect<PumpkinEnchant>())
+                    bool force = modPlayer.ForceEffect<PumpkinEnchant>();
+                    bool grounded = !Main.tile[x, y].HasTile && Main.tile[x, y].LiquidType == LiquidID.Water && Main.tile[x, y + 1] != null && (WorldGen.SolidTile(x, y + 1) || Main.tile[x, y + 1].TileType == TileID.Platforms);
+                    if (grounded || force)
                     {
-                        Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center + new Vector2(0, 5), Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI);
+                        Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PumpkinEffect>()), player.Center + new Vector2(0, grounded ? 0 : 5), Vector2.Zero, ModContent.ProjectileType<GrowingPumpkin>(), 0, 0, player.whoAmI, ai2: force ? !grounded ? 2 : 1 : 0);
                         player.SetCooldown<PumpkinEffect>(7.5f * 60);
                     }
                 }

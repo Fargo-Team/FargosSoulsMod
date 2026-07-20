@@ -77,19 +77,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     if (Projectile.ai[1] >= 60)
                         Projectile.ai[1] = 0;
                     if (Projectile.ai[1] > 30)
-                        Projectile.velocity.Y -= 0.1f;
+                        Projectile.position.Y -= 0.1f;
                     else
-                        Projectile.velocity.Y += 0.1f;
+                        Projectile.position.Y += 0.1f;
                 }
-                //worst possible fucking way to do this LETS FUCKING GOOOOOOOOOOOOOOOO
-
-                /*for (int i = 0; i < 4; i++) //smoke to make the floating convincing
-                {
-                    int d = Dust.NewDust(Projectile.BottomLeft, Projectile.width, 0, DustID.Wraith);
-                    Main.dust[d].position.Y -= 4;
-                    Main.dust[d].velocity *= 0.5f;
-                    Main.dust[d].noGravity = true;
-                }*/
             }
             else
             {

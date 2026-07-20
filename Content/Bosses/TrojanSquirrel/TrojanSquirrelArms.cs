@@ -38,22 +38,22 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void SendExtraAI(BinaryWriter writer)
         {
+            base.SendExtraAI(writer);
             writer.Write(ArmsAnimationType);
             writer.Write(ArmsAnimationAngle);
             writer.Write(AltArmAnimationType);
             writer.Write(looptimer);
             writer.Write(hasPlayedLoop);
-            base.SendExtraAI(writer);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
+            base.ReceiveExtraAI(reader);
             ArmsAnimationType = reader.ReadInt32();
             ArmsAnimationAngle = reader.ReadInt32();
             AltArmAnimationType = reader.ReadInt32();
             looptimer = reader.ReadInt32();
-            hasPlayedLoop = reader.ReadBoolean();
-            base.ReceiveExtraAI(reader);
+            hasPlayedLoop = reader.ReadBoolean();        
         }
 
         public ref float State => ref NPC.ai[0];
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (body == null)
                 return;
 
-            if (!hasPlayedLoop && looptimer > 0 && NPC.ai[0] != 1)
+            if (!hasPlayedLoop && looptimer > 0 && State != (int)StateEnum.Hookshots)
                 looptimer = 0;
 
             NPC.velocity = Vector2.Zero;

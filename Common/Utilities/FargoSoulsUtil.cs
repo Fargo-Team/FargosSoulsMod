@@ -193,7 +193,7 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static NPC NPCExists(int whoAmI, params int[] types)
         {
-            return Main.IsNPCActiveAndOneOfTypes(whoAmI, types) ? Main.npc[whoAmI] : null;
+            return whoAmI > -1 && whoAmI < Main.maxNPCs && Main.npc[whoAmI].active && (types.Length == 0 || types.Contains(Main.npc[whoAmI].type)) ? Main.npc[whoAmI] : null;
         }
 
         public static NPC NPCExists(float whoAmI, params int[] types)

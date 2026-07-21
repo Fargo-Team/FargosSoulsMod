@@ -903,7 +903,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.2);
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.5);
         }
 
         public override void OnFirstTick(NPC npc)

@@ -4419,11 +4419,6 @@ MantisBlade: {
 		Hold to charge, increasing damage and range
 		Reduced size benefit from Tungsten Enchantment
 		''' */
-	/* Tooltip:
-		'''
-		Hold to charge, increasing damage and range
-		Reduced size benefit from Tungsten Enchantment
-		''' */
 }
 
 LivingLeafPlatform: {

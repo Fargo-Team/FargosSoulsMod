@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -264,6 +265,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.Leather, 1, 1, 2));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WendidogSkull>(), 4));
         }
 
         public override void HitEffect(NPC.HitInfo hit)

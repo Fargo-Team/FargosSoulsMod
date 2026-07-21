@@ -540,6 +540,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Swarming = false;
             LowGround = false;
             Illuminated = false;
+            WendidogSkull = false;
             //LihzahrdBlessing = false;
             Berserked = false;
             Stunned = false;

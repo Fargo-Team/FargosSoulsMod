@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
         public override void SetDefaults()
         {
-            Item.damage = 38;
+            Item.damage = 45;
             Item.DamageType = DamageClass.Melee;
             Item.width = 40;
             Item.height = 44;

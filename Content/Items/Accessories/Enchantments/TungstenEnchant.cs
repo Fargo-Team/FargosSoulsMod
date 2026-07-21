@@ -11,6 +11,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Items.Weapons.Tyrantlion.MantisBlade;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -159,7 +160,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjectileID.PiercingStarlight,
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
-            ModContent.ProjectileType<PrismaRegaliaProj>()
+            ModContent.ProjectileType<PrismaRegaliaProj>(),
+            ModContent.ProjectileType<MantisBladeProj>()
         ];
         public static bool TungstenAlwaysAffectProj(Projectile projectile)
         {

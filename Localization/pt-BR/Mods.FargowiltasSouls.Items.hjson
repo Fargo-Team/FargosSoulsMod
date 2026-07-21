@@ -4473,5 +4473,10 @@ WendidogBanner: {
 
 WendidogSkull: {
 	// DisplayName: Wendidog Skull
+	// Tooltip: Doubles enemy spawn rate
+}
+
+MantisBlade: {
+	// DisplayName: Mantis Blade
 	// Tooltip: ""
 }

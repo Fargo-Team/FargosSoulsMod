@@ -4387,5 +4387,15 @@ WendidogBanner: {
 
 WendidogSkull: {
 	DisplayName: Wendidog Skull
-	Tooltip: "Doubles enemy spawn rate"
+	Tooltip: Doubles enemy spawn rate
+}
+
+MantisBlade: {
+	DisplayName: Mantis Blade
+	Tooltip: 
+	'''
+	Hold to charge, increasing damage and range
+	Reduced size benefit from Tungsten Enchantment
+	'''
+
 }

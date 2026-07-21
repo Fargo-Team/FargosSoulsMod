@@ -172,7 +172,7 @@ namespace FargowiltasSouls
 
             On_Projectile.GetLastPrismHue -= GetLastPrismHue;
             On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
-            Terraria.On_Main.DrawWalls += DrawWithWalls;
+            On_Main.DrawWalls -= DrawWithWalls;
         }
 
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)

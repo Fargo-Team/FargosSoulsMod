@@ -55,6 +55,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         }
         public override void Update()
         {
+            //use abs
             if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1) 
                 || (Main.windSpeedCurrent >= 0.4f && Main.windSpeedCurrent <= 1))
             {

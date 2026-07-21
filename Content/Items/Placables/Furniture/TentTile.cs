@@ -119,11 +119,36 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 return false;
             }
 
-            if (TileObjectData.IsTopLeft(tile))
+            float screencenterX = Main.screenPosition.X + Main.screenWidth / 2;
+            int partFrameX = tile.TileFrameX / 370;
+
+            bool PlayerLeft = partFrameX == 0;
+            bool PlayerCenter = partFrameX == 22 && i >= screencenterX / 16;
+            bool PlayerRight = partFrameX == 22 && i <= screencenterX / 16;
+
+            if (PlayerLeft)
             {
                 spriteBatch.Draw(
                     ModContent.Request<Texture2D>(Texture + "_Wood").Value,
                     new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
+                    new Rectangle(0, 0, 370, 152),
+                    Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+            }
+
+            if (PlayerCenter)
+            {
+                spriteBatch.Draw(
+                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
+                    new Rectangle(0, 0, 370, 152),
+                    Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+            }
+
+            if (PlayerRight)
+            {
+                spriteBatch.Draw(
+                    ModContent.Request<Texture2D>(Texture + "_Wood").Value,
+                    new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                     new Rectangle(0, 0, 370, 152),
                     Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
             }
@@ -134,13 +159,38 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             Tile tile = Main.tile[i, j];
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 
-            if (TileObjectData.IsTopLeft(tile))
+            float screencenterX = Main.screenPosition.X + Main.screenWidth / 2;
+            int partFrameX = tile.TileFrameX / 370;
+
+            bool PlayerLeft = partFrameX == 0;
+            bool PlayerCenter = partFrameX == 22 && i >= screencenterX / 16;
+            bool PlayerRight = partFrameX == 22 && i <= screencenterX / 16;
+
+            if (PlayerLeft)
             {
-                spriteBatch.Draw(
+               spriteBatch.Draw(
                ModContent.Request<Texture2D>(Texture + "_Front").Value,
                new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76),
                new Rectangle(0, 0, 370, 152),
                Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+            }
+
+            if (PlayerCenter)
+            {
+                spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
+                new Rectangle(0, 0, 370, 152),
+                Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
+            }
+
+            if (PlayerRight)
+            {
+                spriteBatch.Draw(
+                ModContent.Request<Texture2D>(Texture + "_Front").Value,
+                new Vector2(i * 16 - (int)Main.screenPosition.X - 352, j * 16 - (int)Main.screenPosition.Y - 76),
+                new Rectangle(0, 0, 370, 152),
+                Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
             }
         }
         #endregion

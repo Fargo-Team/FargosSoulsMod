@@ -4524,5 +4524,14 @@ WendidogSkull: {
 
 MantisBlade: {
 	// DisplayName: Mantis Blade
+	/* Tooltip:
+		'''
+		Hold to charge, increasing damage and range
+		Reduced size benefit from Tungsten Enchantment
+		''' */
+}
+
+LivingLeafPlatform: {
+	// DisplayName: Living Leaf Platform
 	// Tooltip: ""
 }

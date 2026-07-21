@@ -150,7 +150,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DashCD;
 
-        public bool SnowVisual;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;

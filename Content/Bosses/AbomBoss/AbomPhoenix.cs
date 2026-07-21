@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -15,10 +16,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn Sickle");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.DD2PhoenixBowShot];
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.DD2PhoenixBowShot];
         }
 
         public override void SetDefaults()
@@ -66,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 dust1.fadeIn = 1.4f;
                 dust1.scale = 1.15f;
                 dust1.noLight = true;
-                dust1.position += Projectile.velocity * 1.2f;
+                //dust1.position += Projectile.velocity * 1.2f;
                 dust1.velocity += vector2_2 * 2f;
 
                 Dust dust2 = Dust.NewDustDirect(Projectile.Center - Projectile.Size / 4f, Projectile.width / 2, Projectile.height / 2, dustID, 0.0f, 0.0f, 0, default, 1f);
@@ -76,8 +76,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 dust2.fadeIn = 1.4f;
                 dust2.scale = 1.15f;
                 dust2.noLight = true;
-                dust2.position += Projectile.velocity * 0.5f;
-                dust2.position += Projectile.velocity * 1.2f;
+                //dust2.position += Projectile.velocity * 0.5f;
+                //dust2.position += Projectile.velocity * 1.2f;
                 dust2.velocity += vector2_2 * 2f;
             }
             int num9 = Projectile.frameCounter + 1;
@@ -112,6 +112,32 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.rotation = Projectile.velocity.ToRotation();
             if (Projectile.direction < 0)
                 Projectile.rotation += (float)Math.PI;
+
+            AbomBoss.KillProjectileOutsideBorder(Projectile);
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork);
+                Main.dust[d].velocity *= 3;
+                if (!Main.rand.NextBool(3))
+                    Main.dust[d].noGravity = true;
+                else Main.dust[d].velocity /= 2f;
+            }
+
+            Projectile.position = Projectile.Center;
+            Projectile.width = Projectile.height = 112;
+            Projectile.position.X -= Projectile.width / 2;
+            Projectile.position.Y -= Projectile.height / 2;
+            for (int index = 0; index < 4; ++index)
+                Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.Smoke);
+            for (int index1 = 0; index1 < 20; ++index1)
+            {
+                Dust index2 = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.InfernoFork, Scale: 1.2f);
+                index2.noGravity = true;
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)

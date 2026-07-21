@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -33,15 +34,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.lifeMax = 80;
             NPC.HitSound = SoundID.NPCHit11;
             NPC.DeathSound = SoundID.NPCDeath15;
+            NPC.coldDamage = true;
 
             NPC.ShowNameOnHover = false;
 
             NPC.noGravity = true;
 
-            // TODO:
-            //Banner = Type;
-            //BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<SnowElementalBanner>();
         }
 
 

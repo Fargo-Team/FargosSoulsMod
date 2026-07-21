@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -7,7 +8,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             base.SetDefaults();
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.extraUpdates = 1;
+            Projectile.alpha = 0;
             Projectile.netImportant = true;
         }
         public override void AI()
@@ -168,20 +169,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             vel *= Main.rand.NextFloat(2f, 4f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
 
-                            int index = Gore.NewGore(Projectile.GetSource_FromThis(), spawnPos, vel, Main.rand.Next(61, 64), 1f);
+                            Particle p = new SmokeCloudParticle(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), Vector2.One / 2f, 1f);
+                            p.Spawn();
+                            /*int index = Gore.NewGore(Projectile.GetSource_FromThis(), spawnPos, vel, Main.rand.Next(61, 64), 1f);
                             Main.gore[index].scale *= Main.rand.NextFloat(0.6f, 0.9f);
-                            Main.gore[index].rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                            Main.gore[index].rotation = Main.rand.NextFloat(MathHelper.TwoPi);*/
                         }
                     }
                 }
-                /*
-                for (int i = 0; i < 15; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position + Projectile.velocity * Main.rand.NextFloat(2000), Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
-                }
-                */
             }
 
             if (!spawnedHandle)
@@ -206,6 +201,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
+
+        public override Color? GetAlpha(Color lightColor) => null;
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
         public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));

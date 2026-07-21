@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -30,34 +31,49 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 80;
 
-            Projectile.scale = 1f;
             Projectile.Opacity = 0.5f;
         }
 
-        public override bool? CanDamage() => false; // WorldSavingSystem.MasochistModeReal;
+        public override bool? CanDamage() => false;
+
+        public int frameX;
 
         public override void AI()
         {
-
+            Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
+            Projectile.rotation = frameX == 0 ? Projectile.velocity.ToRotation() : 0;
             if (Projectile.timeLeft < 20)
             {
                 float interpolant = 1f - (Projectile.timeLeft / 20f);
                 Projectile.position -= Projectile.velocity * interpolant;
-                Projectile.scale = MathHelper.Lerp(Projectile.scale, 3f, 0.1f);
+                if (frameX != 2)
+                {
+                    frameX = 2;
+                    Projectile.frame = 0;
+                }
+
+                if (++Projectile.frameCounter >= 5)
+                {
+                    Projectile.frameCounter = 0;
+                    if (++Projectile.frame >= Main.projFrames[Type])
+                        Projectile.frame = Main.projFrames[Type] - 1;
+                }
+
                 Projectile.Opacity = MathHelper.Lerp(Projectile.Opacity, 1f, 0.1f);
             }
-
-            Projectile.rotation += Projectile.velocity.Length() * 0.075f * Math.Sign(Projectile.velocity.X);
+            else
+            {
+                if (Projectile.timeLeft < 30)
+                    frameX = 1;
+                if (++Projectile.frameCounter >= 5)
+                {
+                    Projectile.frameCounter = 0;
+                    if (++Projectile.frame >= Main.projFrames[Type])
+                        Projectile.frame = 0;
+                }
+            }
             Projectile.alpha = (int)(150 * Math.Sin(++Projectile.localAI[0] / 3));
 
-            /*
-            for (int i = 0; i < 4; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PinkTorch, Scale: 3f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 0.5f;
-            }
-            */
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
@@ -125,13 +141,14 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 
 
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Rectangle rectangle = new(96 * frameX, 98 * Projectile.frame, 96, 98);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects effects = Projectile.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
+
+            if (frameX != 0)
+                effects = SpriteEffects.None;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
@@ -139,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
             Vector2 offset = Vector2.Zero;
             Color drawColor = Projectile.GetAlpha(lightColor);
@@ -149,12 +166,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 offset = Main.rand.NextVector2Circular(10, 10) * interpolant;
                 //drawColor = Color.Lerp(drawColor, Color.White, interpolant);
             }
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), drawColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             Main.spriteBatch.ResetToDefault();
+
+            Main.EntitySpriteDraw(texture, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), drawColor, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
-
-        public override Color? GetAlpha(Color lightColor) => lightColor * Projectile.Opacity;
     }
 }

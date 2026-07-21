@@ -219,7 +219,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override bool SafePreAI(NPC npc)
         {
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
-            FargoSoulsGlobalNPC.boss = npc.whoAmI;
 
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{

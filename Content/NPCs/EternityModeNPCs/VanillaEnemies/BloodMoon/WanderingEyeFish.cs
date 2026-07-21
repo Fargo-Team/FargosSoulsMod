@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 {
                     npc.velocity = Vector2.Zero;
                     npc.spriteDirection = npc.direction = Math.Sign(npc.HorizontalDirectionTo(Pos1));
-                    npc.rotation = FargoSoulsUtil.NPCRotateTowards(npc, Pos1, 10, npc.rotation) * npc.spriteDirection;
+                    npc.rotation = npc.SafeDirectionTo(Pos1).ToRotation() + (npc.spriteDirection == -1 ? MathHelper.Pi : 0);
                 }
                 if (TeleDashTimer >= 390)
                 {
@@ -101,10 +101,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     npc.rotation = npc.velocity.ToRotation() * npc.spriteDirection;
                     for (int i = 0; i < 2; ++i)
                     {
-                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.FireworksRGB, npc.velocity.X, npc.velocity.Y, 100, newColor: Color.DarkRed, Scale: 1.2f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity /= 4f;
-                        Main.dust[d].velocity -= npc.velocity;
+                        Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.FireworksRGB, npc.velocity.X, npc.velocity.Y, 100, newColor: Color.DarkRed, Scale: 1.2f);
+                        d.noGravity = true;
+                        d.velocity /= 4f;
+                        d.velocity -= npc.velocity;
                     }
                 }
                 if (TeleDashTimer >= 1200 || DashCount == 3) // reset everything

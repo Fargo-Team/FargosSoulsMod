@@ -1,4 +1,5 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Achievements.Boss;
 using FargowiltasSouls.Content.Achievements.Gameplay;
@@ -327,7 +328,7 @@ namespace FargowiltasSouls.Core.Globals
             bool wallHackerSpawn = !spawnInfo.PlayerSafe;
 
 
-            //MASOCHIST MODE
+            //ETERNITY MODE
             if (WorldSavingSystem.EternityMode)
             {
                 //all the pre hardmode
@@ -375,8 +376,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.GoblinScout] = scoutRate;
                         }
-
-
                     }
                     else if (wideUnderground)
                     {
@@ -423,13 +422,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.AnglerFish] = .1f;
                         }
-
-                        if (Main.bloodMoon && spawnInfo.Water)
-                        {
-                            pool[NPCID.EyeballFlyingFish] = .02f;
-                            if (wallHackerSpawn) //technically yeah he does
-                                pool[NPCID.ZombieMerman] = .02f;
-                        }
                     }
 
                     if (normalSpawn && (!surface || Main.tile[x, y].WallType == WallID.DirtUnsafe))
@@ -442,21 +434,8 @@ namespace FargowiltasSouls.Core.Globals
                     //mutually exclusive world layers
                     if (surface && !lunarEvents)
                     {
-                        if (day)
+                        if (night)
                         {
-                            if (normalSpawn)
-                            {
-                                if (NPC.downedGolemBoss && (noBiome || dungeon))
-                                    pool[NPCID.CultistArcherWhite] = .01f;
-                            }
-                        }
-                        else //night
-                        {
-                            if (Main.bloodMoon && normalSpawn && wallHackerSpawn && NPC.CountNPCS(NPCID.BloodSquid) < 1)
-                            {
-                                pool[NPCID.BloodSquid] = .03f;
-                            }
-
                             if (normalSpawn)
                             {
                                 if (noBiome)
@@ -489,26 +468,13 @@ namespace FargowiltasSouls.Core.Globals
                             }
                         }
 
-                        if (ocean && normalSpawn)
-                        {
-                            if (night)
-                            {
-                                pool[NPCID.CreatureFromTheDeep] = .02f;
-                            }
-                            if (Main.bloodMoon && spawnInfo.Water && wallHackerSpawn)
-                            {
-                                pool[NPCID.BloodEelHead] = .02f;
-                                pool[NPCID.GoblinShark] = .02f;
-                            }
-                        }
-                        else if (desert && normalSpawn)
+                        if (desert && !ocean && normalSpawn)
                         {
                             pool[NPCID.DesertBeast] = .1f;
                         }
                     }
                     else if (wideUnderground)
                     {
-
                         if (!NPC.savedWizard && !NPC.AnyNPCs(NPCID.BoundWizard))
                             pool[NPCID.BoundWizard] = .5f;
                     }
@@ -571,7 +537,7 @@ namespace FargowiltasSouls.Core.Globals
             base.OnKill(npc);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()))
+            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && mutantBoss != -1)
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<ScremPainting>());
 
             if (BeetleTimer > 0 && BeetleUtilAura)
@@ -1083,7 +1049,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (PaladinsShield)
                     modifiers.FinalDamage *= 0.5f;
 
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ((npc.boss || FargoUtils.AnyBossAlive()) && FargoSoulsGlobalNPC.boss.IsWithinBounds(Main.maxNPCs) && npc.Distance(Main.npc[FargoSoulsGlobalNPC.boss].Center) < 3000))
+                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoUtils.AnyBossAlive() && npc.DistanceSQ(Main.npc[FargoGlobalNPC.Boss].Center) < 9000000f)
                     modifiers.FinalDamage *= 0.9f;
             }
 

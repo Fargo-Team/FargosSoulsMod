@@ -1615,7 +1615,7 @@ SandsofTime: {
 		'''
 		Grants immunity to Mighty Wind
 		You respawn twice as fast when no boss is alive
-		Use and channel for 5 seconds to save your current location
+		Use for 3 seconds to save your current location
 		You can teleport to this location by clicking it on the map
 		''' */
 }
@@ -4459,4 +4459,14 @@ VagrantSoulBanner: {
 PlanksSwitch: {
 	// DisplayName: Living Wood Planks Switch
 	// Tooltip: <right> when placed to signal
+}
+
+SnowElementalBanner: {
+	// DisplayName: Snow Elemental Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+}
+
+WendidogBanner: {
+	// DisplayName: Wendidog Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
 }

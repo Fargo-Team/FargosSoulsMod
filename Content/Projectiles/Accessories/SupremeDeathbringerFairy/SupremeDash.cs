@@ -109,6 +109,16 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 Main.dust[d].velocity *= 4f;
                 Main.dust[d].velocity += Projectile.velocity;
             }
+
+            if (!Main.dedServ) 
+            {
+                for (int i = 1; i <= 3; i++)
+                {
+                    Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width), Main.rand.NextFloat(Projectile.height));
+                    if (!Main.dedServ)
+                        Gore.NewGore(Projectile.GetSource_FromThis(), pos, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, $"SDFPunchGore{i}").Type, Projectile.scale);
+                }
+            }
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -120,11 +130,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
         {
             if (Projectile.localAI[0] != 0)
             {
-                Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-                int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-                int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-                Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-                Vector2 origin2 = rectangle.Size() / 2f;
+                Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+                Rectangle rectangle = new(0, 0, 56, 54);
+                Vector2 origin = rectangle.Size() / 2f;
 
                 Color color26 = Projectile.GetAlpha(lightColor);
 
@@ -141,10 +149,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                     color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                     Vector2 value4 = Projectile.oldPos[i];
                     float num165 = Projectile.oldRot[i] + rotationOffset;
-                    Main.EntitySpriteDraw(texture2D13, posOffset + value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
+                    Main.EntitySpriteDraw(texture, posOffset + value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin, scale, effects, 0);
                 }
 
-                Main.EntitySpriteDraw(texture2D13, posOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + rotationOffset, origin2, scale, effects, 0);
+                Main.EntitySpriteDraw(texture, posOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + rotationOffset, origin, scale, effects, 0);
             }
             return false;
         }

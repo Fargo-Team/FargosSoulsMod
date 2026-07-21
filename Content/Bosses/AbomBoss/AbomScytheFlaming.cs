@@ -116,8 +116,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             float speed = 3;
             for (int i = 0; i < dustMax; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, Scale: 1f);
-                Main.dust[d].velocity *= speed;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Scale: 1f);
+                Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                 Main.dust[d].noGravity = true;
             }
             for (int i = 0; i < dustMax; i++)

@@ -472,13 +472,15 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 (float)drawInfo.drawPlayer.bodyFrame.Height + 4f)) +
                 drawInfo.drawPlayer.headPosition +
                 drawInfo.headVect +
-                new Vector2(drawPlayer.direction == -1 ? 2 : -2, drawPlayer.gravDir == 1 ? -6 : 16) +
+                new Vector2(-1 * drawPlayer.direction, drawPlayer.gravDir == 1 ? -6 : 17) +
                 Main.OffsetsPlayerHeadgear[drawPlayer.bodyFrame.Y / drawPlayer.bodyFrame.Height] * drawPlayer.gravDir;
 
             Texture2D FlameTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Eternal", "EternalFlame").Value;
 
             FargoSoulsPlayer fargoplayer = drawInfo.drawPlayer.FargoSouls();
-            if (++fargoplayer.EternalFrameCounter >= 8)
+            if (!Main.gamePaused)
+                fargoplayer.EternalFrameCounter++;
+            if (fargoplayer.EternalFrameCounter >= 8)
             {
                 fargoplayer.EternalFrameCounter = 0;
                 fargoplayer.EternalFrame++;
@@ -487,7 +489,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             }
             Rectangle flameframe = new(0, (FlameTexture.Height / maxFrames) * fargoplayer.EternalFrame, FlameTexture.Width, FlameTexture.Height / maxFrames);
 
-            DrawData item = new DrawData(FlameTexture, Position, flameframe, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, flameframe.Size() / 2f, 1.2f, drawInfo.playerEffect);
+            DrawData item = new DrawData(FlameTexture, Position, flameframe, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, flameframe.Size() / 2f, 1, drawInfo.playerEffect);
             item.shader = drawInfo.cHead;
             drawInfo.DrawDataCache.Add(item);
             return;

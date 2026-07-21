@@ -49,11 +49,6 @@ namespace FargowiltasSouls.Core.Globals
         #region Variables
         public override bool InstancePerEntity => true;
 
-#pragma warning disable CA2211
-
-        public static int boss = -1;
-#pragma warning restore CA2211
-
         public bool BrokenArmor;
 
         public bool CanHordeSplit = true;
@@ -220,11 +215,6 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override bool PreAI(NPC npc)
         {
-            if (npc.boss || npc.type == NPCID.EaterofWorldsHead)
-                boss = npc.whoAmI;
-            if (!FargoUtils.AnyBossAlive())
-                boss = -1;
-
             bool retval = base.PreAI(npc);
             if (TimeFrozen)
             {

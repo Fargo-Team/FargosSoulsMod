@@ -4414,5 +4414,9 @@ WendidogSkull: {
 
 MantisBlade: {
 	// DisplayName: Mantis Blade
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Hold to charge, increasing damage and range
+		Reduced size benefit from Tungsten Enchantment
+		''' */
 }

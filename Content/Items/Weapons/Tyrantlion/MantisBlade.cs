@@ -7,6 +7,8 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Fargowiltas.Common.Systems.InstaVisual;
+using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 {
@@ -99,6 +101,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                 FreezeTime = 4;
             }
+            bool soundCheck = false;
             public override bool PreAI()
             {
                 Player player = Main.player[Projectile.owner];
@@ -134,8 +137,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                     Charge = LumUtils.InverseLerp(prepEnd * 0.2f, prepEnd, progress);
                     Charge = LumUtils.Saturate(Charge);
-                    if (Charge > 0.99f)
-                        Charge = 1f;
+                    
+                }
+                if (Charge > 0.96f)
+                    Charge = 1f;
+                if (Charge > 0.9f && !soundCheck)
+                {
+                    soundCheck = true;
+                    SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.4f}, Projectile.Center);
                 }
 
                 float maxAngle = MathHelper.PiOver2 * 1.5f;

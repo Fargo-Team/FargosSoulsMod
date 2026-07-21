@@ -25,6 +25,12 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             Item.value = Item.sellPrice(0, 0, 0, 0);
             Item.DefaultToPlaceableTile(ModContent.TileType<AcornPileTile>());
         }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ItemID.Acorn, 3)
+                .Register();
+        }
     }
 
     public class AcornPileTile : ModTile

@@ -48,8 +48,13 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         {
             Main.tileSolid[Type] = true;
             Main.tileMergeDirt[Type] = true;
-            Main.tileBlendAll[Type] = true;
+            Main.tileMerge[TileID.LivingWood][Type] = true;
+            Main.tileMerge[Type][TileID.LivingWood] = true;
+            Main.tileMerge[TileID.LeafBlock][Type] = true;
+            Main.tileMerge[Type][TileID.LeafBlock] = true;
+            Main.tileMerge[ModContent.TileType<PlanksTile>()][Type] = true;
             Main.tileBlockLight[Type] = true;
+
             DustType = DustID.WoodFurniture;
             VanillaFallbackOnModDeletion = TileID.LivingWood;
             AddMapEntry(new Color(77, 58, 44));

@@ -4343,7 +4343,7 @@ PlanksBeam: {
 
 Tent: {
 	// DisplayName: Tent
-	// Tooltip: ""
+	// Tooltip: Needs solid tiles on both sides to be placed
 }
 
 SquirrelSkinCap: {

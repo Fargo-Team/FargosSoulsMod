@@ -53,7 +53,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         {
             reader.ReadFlags(out MadeSound);
         }
-
         public override void Update()
         {
             if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1) 

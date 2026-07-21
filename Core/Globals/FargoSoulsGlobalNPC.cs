@@ -950,6 +950,11 @@ namespace FargowiltasSouls.Core.Globals
                 Main.NewText(maxSpawns);
                 */
             }
+            if (modPlayer.WendidogSkull)
+            {
+                spawnRate /= 2;
+                maxSpawns *= 2;
+            }
 
             if (player.HasEffect<SinisterIconEffect>())
             {

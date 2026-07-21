@@ -4470,3 +4470,13 @@ WendidogBanner: {
 	// DisplayName: Wendidog Banner
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
 }
+
+WendidogSkull: {
+	// DisplayName: Wendidog Skull
+	// Tooltip: Doubles enemy spawn rate
+}
+
+MantisBlade: {
+	// DisplayName: Mantis Blade
+	// Tooltip: ""
+}

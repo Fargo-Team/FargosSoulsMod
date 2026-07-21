@@ -368,6 +368,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool LowGround;
         public int FallthroughTimer;
         public bool Illuminated;
+        public bool WendidogSkull;
         public bool Mash;
         public bool GrabDamage;
         public bool[] MashPressed = new bool[4];

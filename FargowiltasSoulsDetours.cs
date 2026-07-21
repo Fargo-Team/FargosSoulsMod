@@ -36,6 +36,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 using Terraria.UI;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
@@ -114,6 +115,7 @@ namespace FargowiltasSouls
             On_Projectile.GetLastPrismHue += GetLastPrismHue;
 
             On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
+            Terraria.On_Main.DrawWalls += DrawWithWalls;
         }
 
         public void UnloadDetours()
@@ -170,6 +172,37 @@ namespace FargowiltasSouls
 
             On_Projectile.GetLastPrismHue -= GetLastPrismHue;
             On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+            Terraria.On_Main.DrawWalls += DrawWithWalls;
+        }
+
+        private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
+        {
+            int offScreenRange = Main.offScreenRange;
+            Vector2 screenPosition = Main.screenPosition;
+            int screenWidth = Main.screenWidth;
+            int screenHeight = Main.screenHeight;
+            Vector2 vector = new Vector2(offScreenRange, offScreenRange);
+            int num5 = (int)((screenPosition.X - vector.X) / 16f - 1f);
+            int num6 = (int)((screenPosition.X + (float)screenWidth + vector.X) / 16f) + 2;
+            int num7 = (int)((screenPosition.Y - vector.Y) / 16f - 1f);
+            int num8 = (int)((screenPosition.Y + (float)screenHeight + vector.Y) / 16f) + 5;
+            int num9 = offScreenRange / 16;
+            int num10 = offScreenRange / 16;
+            Point screenOverdrawOffset = Main.GetScreenOverdrawOffset();
+
+            for (int i = num7 - num10 + screenOverdrawOffset.Y; i < num8 + num10 - screenOverdrawOffset.Y; i++)
+            {
+                for (int j = num5 - num9 + screenOverdrawOffset.X; j < num6 + num9 - screenOverdrawOffset.X; j++)
+                {
+                    Tile tile = Framing.GetTileSafely(j, i);
+
+                    if (tile.HasTile && tile.TileType == ModContent.TileType<TentTile>())
+                        if (TileObjectData.IsTopLeft(tile))
+                            TentTile.DrawBack(j, i);
+                }
+            }
+
+            orig(self);
         }
 
         private Color On_Projectile_GetFairyQueenWeaponsColor(On_Projectile.orig_GetFairyQueenWeaponsColor orig, Projectile self, float alphaChannelMultiplier, float lerpToWhite, float? rawHueOverride)

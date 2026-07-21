@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -68,55 +69,19 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             AddMapEntry(Color.White, name);
 
         }
-        public override void Load()
-        {
-            Terraria.On_Main.DrawWalls += DrawWithWalls;
-        }
-
         #region drawing
-        private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
-        {
-            int offScreenRange = Main.offScreenRange;
-            Vector2 screenPosition = Main.screenPosition;
-            int screenWidth = Main.screenWidth;
-            int screenHeight = Main.screenHeight;
-            Vector2 vector = new Vector2(offScreenRange, offScreenRange);
-            int num5 = (int)((screenPosition.X - vector.X) / 16f - 1f);
-            int num6 = (int)((screenPosition.X + (float)screenWidth + vector.X) / 16f) + 2;
-            int num7 = (int)((screenPosition.Y - vector.Y) / 16f - 1f);
-            int num8 = (int)((screenPosition.Y + (float)screenHeight + vector.Y) / 16f) + 5;
-            int num9 = offScreenRange / 16;
-            int num10 = offScreenRange / 16;
-            Point screenOverdrawOffset = Main.GetScreenOverdrawOffset();
-
-            for (int i = num7 - num10 + screenOverdrawOffset.Y; i < num8 + num10 - screenOverdrawOffset.Y; i++)
-            {
-                for (int j = num5 - num9 + screenOverdrawOffset.X; j < num6 + num9 - screenOverdrawOffset.X; j++)
-                {
-                    Tile tile = Framing.GetTileSafely(j, i);
-
-                    if (tile.HasTile && tile.TileType == ModContent.TileType<TentTile>())
-                        if (TileObjectData.IsTopLeft(tile))
-                            DrawBack(j, i);
-                }
-            }
-
-            orig(self);
-        }
-
-        private void DrawBack(int i, int j)
+        public static void DrawBack(int i, int j)
         {
             SpriteBatch spriteBatch = Main.spriteBatch;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
             spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture).Value,
+                FargoAssets.TentTileBack.Value,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y - 76) + zero,
                 new Rectangle(0, 0, 370, 152),
                 Lighting.GetColor(i, j), 0f, default, 1f, SpriteEffects.None, 0f);
         }
         public override bool PreDrawPlacementPreview(int i, int j, SpriteBatch spriteBatch, ref Rectangle frame, ref Vector2 position, ref Color color, bool validPlacement, ref SpriteEffects spriteEffects)
         {
-            Tile tile = Framing.GetTileSafely(i, j);
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 
             if (frame.X / 18 == 0)

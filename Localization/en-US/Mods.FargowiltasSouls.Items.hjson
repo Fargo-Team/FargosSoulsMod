@@ -4326,7 +4326,7 @@ Tent: {
 
 SquirrelSkinCap: {
 	DisplayName: Squirrel Skin Cap
-	Tooltip: Increases whip speed by 10%
+	Tooltip: Increases whip range by 10%
 }
 
 Chimes: {

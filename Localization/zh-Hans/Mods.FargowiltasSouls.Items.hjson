@@ -4529,12 +4529,9 @@ MantisBlade: {
 		Hold to charge, increasing damage and range
 		Reduced size benefit from Tungsten Enchantment
 		''' */
-<<<<<<< HEAD
 }
 
 LivingLeafPlatform: {
 	// DisplayName: Living Leaf Platform
 	// Tooltip: ""
-=======
->>>>>>> 614736d9278cef82d7773f1adb6278d22c6b89cb
 }

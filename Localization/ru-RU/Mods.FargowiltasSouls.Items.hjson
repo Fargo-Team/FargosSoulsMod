@@ -4429,5 +4429,5 @@ MantisBlade: {
 
 LivingLeafPlatform: {
 	DisplayName: Платформа из живых листьев
-	ooltip: ""
+	Tooltip: ""
 }

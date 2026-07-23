@@ -1119,5 +1119,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
             }
         }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            bitWriter.WriteBit(RunEmodeAI);
+            if (RunEmodeAI)
+            {
+                bitWriter.WriteBit(npc.lavaImmune);
+                bitWriter.WriteBit(npc.buffImmune[BuffID.OnFire]);
+            }
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            RunEmodeAI = bitReader.ReadBit();
+            if (RunEmodeAI)
+            {
+                npc.lavaImmune = bitReader.ReadBit();
+                npc.buffImmune[BuffID.OnFire] = bitReader.ReadBit();
+            }
+        }
     }
 }

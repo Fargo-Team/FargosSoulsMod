@@ -36,7 +36,7 @@ Bonez.DisplayName: Козте
 MechElectricOrbFriendly.DisplayName: Электрическая сфера
 Dash.DisplayName: Рывок
 Dash2.DisplayName: Рывок2
-// DicerPetal.DisplayName: The Dicer
+DicerPetal.DisplayName: Лепесток измельчителя
 DicerSpray.DisplayName: Распыление измельчителя
 DicerYoyo.DisplayName: Измельчитель йо-йо
 DragonBreathProj.DisplayName: Дыхание дракона
@@ -330,7 +330,7 @@ MoonLordNebulaBlaze2.DisplayName: Пламя туманности
 MoonLordSun.DisplayName: Солнце
 MoonLordSunBlast.DisplayName: Солнечный взрыв
 MoonLordVortex.DisplayName: Вихрь
-// MothWave.DisplayName: Moth Wave
+MothWave.DisplayName: Волна мотылька
 MothronZenith.DisplayName: Зенит
 PhantasmalBolt2.DisplayName: Призрачный снаряд
 PhantasmalSphereDeathray.DisplayName: Призрачный луч смерти
@@ -601,17 +601,17 @@ ShadowOrbProjectile.DisplayName: Сфера Тени
 WillDeathrayBig.DisplayName: Луч смерти Воли
 DeviBossProjectile.DisplayName: Девиантт
 LifelightLifeblade.DisplayName: Зачарованный клинок света
-// PixieBomb.DisplayName: Life Mine
-// PixieBombExplosion.DisplayName: Life Bomb
+PixieBomb.DisplayName: Мина жизни
+PixieBombExplosion.DisplayName: Бомба жизни
 LifelightDeathray.DisplayName: Святой луч смерти
-// HomingPixie.DisplayName: Homing Pixie
-// NegativeGravityPixie.DisplayName: Cross
-// PixieNuke.DisplayName: Life Bomb
-// SmallPixie.DisplayName: Lifeshot
-LifeRuneHitbox.DisplayName: Руна Жизни
+HomingPixie.DisplayName: Самонаводящаяся фея
+NegativeGravityPixie.DisplayName: Крест
+PixieNuke.DisplayName: Бомба жизни
+SmallPixie.DisplayName: Снаряд жизни
+LifeRuneHitbox.DisplayName: Руна жизни
 LifeSlurp.DisplayName: Самородок
 LifeTpTelegraph.DisplayName: Телепорт телеграф
-LifeWave.DisplayName: Волна Жизни
+LifeWave.DisplayName: Волна жизни
 MutantBossProjectile.DisplayName: Мутант
 ArcTelegraph.DisplayName: Арка Телеграф
 BloomLine.DisplayName: Линия свечения
@@ -718,7 +718,7 @@ ShadowDash.DisplayName: Теневой рывок
 SpiritTornado.DisplayName: Торнадо Духа
 TerrariaSoulMoon.DisplayName: Луны души Террарии
 DeviDevilScythe.DisplayName: Дьявольская коса Деви
-// HomingSmallPixie.DisplayName: Homing Small Pixie
+HomingSmallPixie.DisplayName: Маленькая самонаводящаяся фея
 LifeRuneExplosion.DisplayName: Взрыв руны жизни
 LifeRunespearHitbox.DisplayName: Рунное копьё жизни
 LifeRunespearExplosion.DisplayName: Взрыв рунного копья
@@ -867,7 +867,7 @@ TimHatSummon.DisplayName: Волшебная шляпа Тима
 BloodTrail.DisplayName: Кровавый след
 MermanAnchor.DisplayName: Кровавый якорь
 MoonChaliceCup.DisplayName: Лунная чаша
-// MutantFancyMovementTell.DisplayName: Mutant Fancy Movement Tell
+MutantFancyMovementTell.DisplayName: Подсказка Мутанта
 TrojanSnowPile.DisplayName: Сугроб
 ChloroBomb.DisplayName: Хлорофитовая бомба
 ChloroRay.DisplayName: Хлорофитовый луч
@@ -983,16 +983,16 @@ RefractorBlasterHoldout.DisplayName: Преломляющий бластер
 AcornPileProjectile.DisplayName: Кучка желудей
 LooseSpikeBall.DisplayName: Шипастый шар
 ShadowMimicBallofFire.DisplayName: Шар огня
-// EscarghostSlam.DisplayName: Escarghost Slam
+EscarghostSlam.DisplayName: Удар о землю эскардуха
 DestroyerWhipLaser.DisplayName: Лазер смерти
 SandWave.DisplayName: Песчаная волна
 BoneRain.DisplayName: Дождь костей
-// GoblinFlagAura.DisplayName: Goblin Flag Aura
+GoblinFlagAura.DisplayName: Аура гоблинского флага
 HallowReflectStar.DisplayName: Святая ракета
-// OrbitingStar.DisplayName: Orbiting Star
-// SoulMinion.DisplayName: Drifted Spirit
-// BrainBomb.DisplayName: Brain Bomb
-// NekomiToken.DisplayName: Nekomi Token
-// StyxToken.DisplayName: Styx Token
-// CongregatingPixie.DisplayName: Congregating Pixie
-// MantisBladeProj.DisplayName: Mantis Blade Proj
+OrbitingStar.DisplayName: Орбитальная звезда
+SoulMinion.DisplayName: Дрейфующий дух
+BrainBomb.DisplayName: Бомба мозга
+NekomiToken.DisplayName: Жетон Некоми
+StyxToken.DisplayName: Жетон Стикс
+CongregatingPixie.DisplayName: Скапливающаяся фея
+MantisBladeProj.DisplayName: Снаряд клешни богомола

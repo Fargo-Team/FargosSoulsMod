@@ -146,6 +146,19 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
                     {
                         Gore.NewGoreDirect(entity.GetSource_TileInteraction(i, j), playerbottom, new Vector2 (0,entity.oldVelocity.Y), GoreID.TreeLeaf_Normal);
                     }
+
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                    {
+                        ModPacket packet = Mod.GetPacket();
+
+                        packet.Write((byte)FargowiltasSouls.PacketID.SyncLeaf);
+                        packet.Write(i);
+                        packet.Write(j);
+                        packet.Write((byte)entity.whoAmI);
+                        packet.WriteVector2(playerbottom);
+                        packet.Write(entity.oldVelocity.Y);
+                        packet.Send(ignoreClient: entity.whoAmI);
+                    }
                 }
             }
             return false;

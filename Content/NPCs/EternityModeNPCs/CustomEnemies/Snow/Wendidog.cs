@@ -26,8 +26,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         {
             NPC.damage = 24;
 
-            NPC.width = 80;
-            NPC.height = 60;
+            NPC.width = 70;
+            NPC.height = 48;
 
             NPC.value = Item.buyPrice(silver: 8);
             NPC.aiStyle = NPCAIStyleID.Fighter;
@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                                     {
                                         int num3 = sourceTileCoords.X + num2 * NPC.direction;
                                         int num4 = sourceTileCoords.Y + i;
-                                        if (WorldGen.SolidTile(num3, num4))
+                                        if (WorldGen.SolidTileAllowBottomSlope(num3, num4))
                                         {
                                             Vector2 vector3 = new Vector2(0f, -1f).RotatedBy((float)(amt * NPC.direction) * 0.7f * ((float)Math.PI / 4f / 3f));
                                             int num5 = 6 + Main.rand.Next(6);
@@ -249,16 +249,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.frame.Y = frameHeight * Frame;
             NPC.frame.Width = frameWidth;
             NPC.frame.Height = frameHeight;
-
         }
+
+        public override bool ModifyCollisionData(Rectangle victimHitbox, ref int immunityCooldownSlot, ref MultipliableFloat damageMultiplier, ref Rectangle npcHitbox)
+        {
+            return base.ModifyCollisionData(victimHitbox, ref immunityCooldownSlot, ref damageMultiplier, ref npcHitbox);
+        }
+
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = NPC.GetTexture();
-            var spef = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            Vector2 drawPos = NPC.Center - Main.screenPosition + Vector2.UnitY * NPC.gfxOffY;
-
-            spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
+            var spef = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            spriteBatch.Draw(texture, NPC.GetDrawPosition() + new Vector2(0, -5), NPC.frame, drawColor, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }
 

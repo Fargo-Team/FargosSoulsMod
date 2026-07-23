@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.Yoyo[Item.type] = true;
+            ItemID.Sets.Yoyo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -40,6 +40,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             damage = Item.damage; //continuous scaling requires this
         }
 
-        public override void HoldItem(Player player) => player.stringColor = 5;
+        public override void HoldItem(Player player) => player.stringColor = 11;
     }
 }

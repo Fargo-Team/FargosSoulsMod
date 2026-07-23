@@ -4354,7 +4354,7 @@ Tent: {
 
 SquirrelSkinCap: {
 	DisplayName: Шапка из беличьей кожи
-	Tooltip: Увеличивает скорость атаки хлыстов на 10%
+	// Tooltip: Increases whip range by 10%
 }
 
 Chimes: {

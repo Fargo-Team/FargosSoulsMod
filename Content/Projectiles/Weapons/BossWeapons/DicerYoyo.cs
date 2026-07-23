@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Level < 3)
                     Buildup += 12;
 
-                SoundEngine.PlaySound(SoundID.Item23, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item23 with { Pitch = 0.5f}, Projectile.Center);
 
                 if (Buildup >= 60 && Level < 3) //level up
                 {
@@ -140,12 +140,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     Level += 1;
                     PostGrow = 0.5f;
                     PostHitDir = MathHelper.TwoPi * (Main.rand.NextBool() ? -1 : 1) / 10;
-                    SoundEngine.PlaySound(SoundID.NPCDeath11, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.Grass, Projectile.Center);
                     Projectile.velocity *= 2;
 
-                    for (int i = 0; i < 6; i++)
+                    for (int i = 0; i < 6 * Level; i++)
                     {
-                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<DicerOrbital>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, i, Level * 2, Projectile.whoAmI);
+                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<DicerPetal>(), Projectile.damage / 4, Projectile.knockBack / 4, Projectile.owner, i, Level * 2, Projectile.whoAmI);
                     }
 
                     if (Level == 1) //grow one set of orbitals for the secondary yoyo
@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             {
                                 for (int i = 0; i < 6; i++)
                                 {
-                                    FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<DicerOrbital>(), p.damage / 4, p.knockBack / 4, p.owner, i, Level * 2, p.whoAmI);
+                                    FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<DicerPetal>(), p.damage / 4, p.knockBack / 4, p.owner, i, Level * 2, p.whoAmI);
                                 }
                                 break;
                             }
@@ -294,11 +294,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
 
                 num3 = (float)Math.Atan2(num2, num) - 1.57f;
-                Color green = WorldGen.paintColor(5); //why the fuck is the string color method private
-                green.A = (byte)((float)(int)green.A * 0.4f);
+                Color c = Color.Lerp(WorldGen.paintColor(5), Color.HotPink, (Main.mouseTextColor - 190f) / 65f); //why the fuck is the string color method private
+                c.A = (byte)((float)(int)c.A * 0.4f);
                 float num11 = 0.5f;
-                green = Lighting.GetColor((int)vector.X / 16, (int)(vector.Y / 16f), green);
-                Main.EntitySpriteDraw(color: new Color((byte)((float)(int)green.R * num11), (byte)((float)(int)green.G * num11), (byte)((float)(int)green.B * num11), (byte)((float)(int)green.A * num11)), texture: TextureAssets.FishingLine.Value, position: new Vector2(vector.X - Main.screenPosition.X + (float)TextureAssets.FishingLine.Width() * 0.5f, vector.Y - Main.screenPosition.Y + (float)TextureAssets.FishingLine.Height() * 0.5f) - new Vector2(6f, 0f), sourceRectangle: new Microsoft.Xna.Framework.Rectangle(0, 0, TextureAssets.FishingLine.Width(), (int)num6), rotation: num3, origin: new Vector2((float)TextureAssets.FishingLine.Width() * 0.5f, 0f), scale: 1f, effects: SpriteEffects.None);
+                c = Lighting.GetColor((int)vector.X / 16, (int)(vector.Y / 16f), c);
+                Main.EntitySpriteDraw(color: new Color((byte)((float)(int)c.R * num11), (byte)((float)(int)c.G * num11), (byte)((float)(int)c.B * num11), (byte)((float)(int)c.A * num11)), texture: TextureAssets.FishingLine.Value, position: new Vector2(vector.X - Main.screenPosition.X + (float)TextureAssets.FishingLine.Width() * 0.5f, vector.Y - Main.screenPosition.Y + (float)TextureAssets.FishingLine.Height() * 0.5f) - new Vector2(6f, 0f), sourceRectangle: new Microsoft.Xna.Framework.Rectangle(0, 0, TextureAssets.FishingLine.Width(), (int)num6), rotation: num3, origin: new Vector2((float)TextureAssets.FishingLine.Width() * 0.5f, 0f), scale: 1f, effects: SpriteEffects.None);
             }
         }
         #endregion

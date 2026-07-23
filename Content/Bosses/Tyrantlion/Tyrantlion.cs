@@ -28,10 +28,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
     [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
 
-        public const bool LoadThis = true;
-        public override bool IsLoadingEnabled(Mod mod) => LoadThis;
 
         #region Variables
         public enum States

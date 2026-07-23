@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 {
     public class MantisBlade : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", Name);
 
         public override void SetDefaults()

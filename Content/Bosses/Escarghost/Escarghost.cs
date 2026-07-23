@@ -21,10 +21,9 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
     [AutoloadBossHead]
     public class Escarghost : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Escarghost", Name);
 
-        public const bool LoadThis = true;
-        public override bool IsLoadingEnabled(Mod mod) => LoadThis;
 
         #region Variables
         public enum States

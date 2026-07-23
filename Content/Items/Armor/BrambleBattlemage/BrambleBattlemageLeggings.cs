@@ -9,6 +9,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
     [AutoloadEquip(EquipType.Legs)]
     public class BrambleBattlemageLeggings : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/BrambleBattlemage", Name);
 
         public override void SetDefaults()

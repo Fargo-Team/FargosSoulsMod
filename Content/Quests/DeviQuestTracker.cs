@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Quests
             InitializeFargoQuests();
         }
 
-        public List<DeviQuest> SortedQuests;
+        public List<DeviQuest> SortedQuests = [];
         internal bool QuestsFinalized = false;
 
         private void InitializeFargoQuests()
@@ -42,8 +42,10 @@ namespace FargowiltasSouls.Content.Quests
              *   - arg0: Function which detemines completion
              *   - arg1: Localized description of task (Displayed in UI task panel)
              */
+            if (!FargowiltasSouls.LoadWIP)
+                return;
             SortedQuests = new List<DeviQuest>
-            {
+        {
                 NewQuest("Dandelion", TaskSingle("Hunt", NPCID.Dandelion, 1), RewardSingle(ItemID.HerbBag, 2)),
                 NewQuest("Pinky", TaskSingle("Hunt", NPCID.Pinky, 1), RewardSingle(ItemID.HerbBag, 2)),
                 //NewQuest("Flonx", TaskSingle("Hunt", NPCID.Tim, 3), RewardSingle(ItemID.Cactus, 50)),

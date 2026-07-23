@@ -11,6 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class WiffleBat : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
 
         public override void SetDefaults()

@@ -136,21 +136,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
-            {
-                Projectile.Kill();
-                return false;
-            }
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive())
-            {
-                Projectile.Kill();
-                return false;
-            }
-            if (player.whoAmI != Main.myPlayer)
-                return false;
-
-
             Color darkColor = Color.Blue;
             Color mediumColor = Color.LightBlue;
 

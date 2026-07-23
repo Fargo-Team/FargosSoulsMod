@@ -422,7 +422,7 @@ namespace FargowiltasSouls.Core.Systems
         public void PostUpdateWorld_Eternity()
         {
             // ice golem, sand elemental and wyvern early spawn
-            if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == 0 && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
+            if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
             {
                 int baseCooldown = LumUtils.SecondsToFrames(40);
                 int postSpawnCooldown = LumUtils.MinutesToFrames(5);
@@ -436,8 +436,8 @@ namespace FargowiltasSouls.Core.Systems
                 bool sandstorm = Sandstorm.Happening;
                 bool blizzard = Main.IsItRaining;
 
-                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
-                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
+                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
+                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
                 Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 

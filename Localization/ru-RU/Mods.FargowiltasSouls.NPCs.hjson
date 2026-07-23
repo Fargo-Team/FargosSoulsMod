@@ -307,7 +307,7 @@ Lifelight: {
 		DespawnMessage: Жизнесвет угасает...
 	}
 
-	// FatherOfLies: It was a mistake to come here. (note: unused)
+	// FatherOfLies: It was a mistake to come here.
 }
 
 BanishedBaron: {

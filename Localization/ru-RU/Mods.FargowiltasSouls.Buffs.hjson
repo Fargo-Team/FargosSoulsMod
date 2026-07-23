@@ -211,7 +211,7 @@ CurseoftheMoonBuff: {
 DefenselessBuff: {
 	DisplayName: Пробитие
 	Description: Получаемый урон снижает вашу защиту
-	// DefenseLoss: -{0}
+	DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
@@ -799,16 +799,16 @@ AdeptBuff: {
 }
 
 FlonxMountBuff: {
-	// DisplayName: Flonx Mount Buff
+	DisplayName: Бафф наездного флонкса
 	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
 }
 
 DestroyerWhipDebuff: {
-	// DisplayName: Destroyer Whip Debuff
+	DisplayName: Дебафф хлыста уничтожителя
 	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
 }
 
 SoulMinionBuff: {
-	// DisplayName: Drifted Spirit
-	// Description: The drifted spirits will fight for you
+	DisplayName: Дрейфующий дух
+	Description: Дрейфующий дух сражается за вас
 }

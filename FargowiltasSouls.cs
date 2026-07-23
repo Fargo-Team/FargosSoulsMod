@@ -78,6 +78,8 @@ namespace FargowiltasSouls
         public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
 
+        public static bool LoadWIP => true;
+
 
         //internal static ModKeybind FreezeKey;
         //internal static ModKeybind GoldKey;

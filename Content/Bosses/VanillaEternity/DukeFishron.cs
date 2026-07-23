@@ -1087,25 +1087,55 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
+            RunEmodeAI = false;
 
-            npc.lavaImmune = true;
-            if (!NPC.downedBoss3)
-                npc.noTileCollide = false;
+        }
+
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            if (source is EntitySource_Parent e && e.Entity is NPC fish && fish.type == NPCID.DukeFishron && fish.TryGetGlobalNPC(out DukeFishron eFish) && eFish.RunEmodeAI)
+            {
+                RunEmodeAI = true;
+            }
         }
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.OnFire] = true;
+            if (RunEmodeAI)
+            {
+                npc.lavaImmune = true;
+                npc.buffImmune[BuffID.OnFire] = true;
+            }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            if (RunEmodeAI)
+            {
+                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
+                target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            }
+        }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            bitWriter.WriteBit(RunEmodeAI);
+            if (RunEmodeAI)
+            {
+                bitWriter.WriteBit(npc.lavaImmune);
+                bitWriter.WriteBit(npc.buffImmune[BuffID.OnFire]);
+            }
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            RunEmodeAI = bitReader.ReadBit();
+            if (RunEmodeAI)
+            {
+                npc.lavaImmune = bitReader.ReadBit();
+                npc.buffImmune[BuffID.OnFire] = bitReader.ReadBit();
+            }
         }
     }
 }

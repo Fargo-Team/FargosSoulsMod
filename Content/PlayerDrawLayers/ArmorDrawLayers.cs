@@ -219,6 +219,8 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
     #region Bramble Battlemage Armor
     public class BrambleHat : PlayerDrawLayer
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+
         public int maxFrames = 20;
         public override Position GetDefaultPosition() => new AfterParent(Terraria.DataStructures.PlayerDrawLayers.Head);
 

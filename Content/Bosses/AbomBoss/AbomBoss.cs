@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
@@ -49,12 +50,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn");
 
-            Main.npcFrameCount[NPC.type] = 4;
+            Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.MustAlwaysDraw[Type] = true;
+
+            NPCID.Sets.TrailCacheLength[Type] = 6;
+            NPCID.Sets.TrailingMode[Type] = 2;
 
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPC.AddDebuffImmunities(
@@ -216,45 +219,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (FargoSoulsUtil.ProjectileExists(ringProj, ModContent.ProjectileType<AbomRitual2>()) == null)
                     ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomRitual2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
-                if (FargoSoulsUtil.ProjectileExists(spriteProj, ModContent.ProjectileType<AbomBossProjectile>()) == null)
-                {
-                    if (Main.netMode == NetmodeID.SinglePlayer)
-                    {
-                        int number = 0;
-                        for (int index = 999; index >= 0; --index)
-                        {
-                            if (!Main.projectile[index].active)
-                            {
-                                number = index;
-                                break;
-                            }
-                        }
-                        if (number >= 0)
-                        {
-                            if (Main.netMode == NetmodeID.SinglePlayer)
-                            {
-                                Projectile projectile = Main.projectile[number];
-                                projectile.SetDefaults(ModContent.ProjectileType<AbomBossProjectile>());
-                                projectile.Center = NPC.Center;
-                                projectile.owner = Main.myPlayer;
-                                projectile.velocity.X = 0;
-                                projectile.velocity.Y = 0;
-                                projectile.damage = 0;
-                                projectile.knockBack = 0f;
-                                projectile.identity = number;
-                                projectile.gfxOffY = 0f;
-                                projectile.stepSpeed = 1f;
-                                projectile.ai[1] = NPC.whoAmI;
-
-                                spriteProj = number;
-                            }
-                        }
-                    }
-                    else //server
-                    {
-                        spriteProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomBossProjectile>(), 0, 0f, Main.myPlayer, 0, NPC.whoAmI);
-                    }
-                }
             }
 
             if (Main.LocalPlayer.active && NPC.Distance(Main.LocalPlayer.Center) < 3000f)
@@ -1783,41 +1747,62 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void FindFrame(int frameHeight)
         {
-            if (++NPC.frameCounter > 6)
+            if (++NPC.frameCounter >= 6)
             {
                 NPC.frameCounter = 0;
                 NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= 4 * frameHeight)
+                if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight)
                     NPC.frame.Y = 0;
             }
         }
 
-        public override void BossHeadSpriteEffects(ref SpriteEffects spriteEffects)
-        {
-            //spriteEffects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-        }
-
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (NPC.IsABestiaryIconDummy)
-            {
-                Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-                Rectangle rectangle = NPC.frame;
-                Vector2 origin2 = rectangle.Size() / 2f;
-
-                SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-                Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-                return false;
-            }
-
-            /*Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
+            Texture2D texture = TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = NPC.frame;
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Vector2 origin = rectangle.Size() / 2f;
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);*/
+            Color color = NPC.GetAlpha(drawColor);
+
+            bool glowAura = NPC.localAI[3] == 2 && WorldSavingSystem.EternityMode;
+
+            if (glowAura)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+
+                Terraria.Graphics.Shaders.ArmorShaderData shader = Terraria.Graphics.Shaders.GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
+                shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
+            }
+
+            for (int i = 0; i < NPCID.Sets.TrailCacheLength[Type]; i++)
+            {
+                Color trailColor;
+                if (glowAura)
+                {
+                    trailColor = Color.White;
+                    trailColor *= 0.5f + 0.5f * (NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                    trailColor.A = 0;
+                }
+                else
+                {
+                    trailColor = color;
+                    trailColor *= (float)(NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                }
+                Vector2 oldPos = NPC.oldPos[i];
+                float oldRot = NPC.oldRot[i];
+                Main.EntitySpriteDraw(texture, oldPos + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), trailColor, oldRot, origin, NPC.scale, effects, 0);
+            }
+
+            if (glowAura)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            }
+
+            Main.EntitySpriteDraw(texture, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, NPC.rotation, origin, NPC.scale, effects, 0);
 
             if (NPC.localAI[3] == 1) // draw aura
             {

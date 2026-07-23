@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.NPCs
                     s.Volume = Main.gamePaused ? 0 : 1;
                     s.Position = NPC.Center;
 
-                    if (Main.gameMenu || !NPC.Alive())
+                    if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)
                         return false;
                     return true;
                 });

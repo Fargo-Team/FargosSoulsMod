@@ -791,7 +791,7 @@ WizardEnchant: {
 		Улучшенные эффекты указаны в описании
 		«Всё по-честному, без обмана»
 		'''
-	// WizardEffect: ""
+	WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -2562,7 +2562,7 @@ ScremPainting: {
 
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"
 }
 
 TwentyTwoPainting: {
@@ -3739,7 +3739,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Знамя мимика-кактуса
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Мимик-кактус"
 }
 
 CactusStaff: {
@@ -3793,17 +3793,17 @@ DraconicCrystal: {
 
 SoulGuyBody: {
 	DisplayName: Рубашка З
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyHead: {
 	DisplayName: Маска Ч
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyLegs: {
 	DisplayName: Штаны Х
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 TerrysChocolateOrange: {
@@ -3843,12 +3843,12 @@ TreeChainsaw: {
 
 AzureknightsChestpiece: {
 	DisplayName: Нагрудник лазурного рыцаря
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AzureknightsLeggings: {
 	DisplayName: Поножи лазурного рыцаря
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 FortissimoHairpin: {
@@ -3940,17 +3940,17 @@ BurningDesire: {
 
 SquirrelBreastplate: {
 	DisplayName: Нагрудник беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 SquirrelGreaves: {
 	DisplayName: Поножи беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 SquirrelHelmet: {
 	DisplayName: Шлем беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BrambleBattlemageHat: {
@@ -3983,7 +3983,7 @@ RuneWizardStaff: {
 
 Bounshroom: {
 	DisplayName: Прыгогриб
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BigBounshroom: {
@@ -4073,97 +4073,97 @@ CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключит�
 
 PlanksTable: {
 	DisplayName: Стол из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
 	DisplayName: Книжный шкаф из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
 	DisplayName: Стул из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksDresser: {
 	DisplayName: Комод из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksPiano: {
 	DisplayName: Пианино из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksSink: {
 	DisplayName: Раковина из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksSofa: {
 	DisplayName: Диван из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
 	DisplayName: Верстак из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksLamp: {
 	DisplayName: Лампа из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksLantern: {
 	DisplayName: Светильник из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBathtub: {
 	DisplayName: Ванна из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
 	DisplayName: Канделябр из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksCandle: {
 	DisplayName: Свеча из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksChest: {
 	DisplayName: Сундук из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksClock: {
 	DisplayName: Напольные часы из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
 	DisplayName: Дверь из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksToilet: {
 	DisplayName: Унитаз из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBed: {
 	DisplayName: Кровать из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
 	DisplayName: Потолочный вентилятор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 InteractReset: {
@@ -4259,7 +4259,7 @@ EternalMonolith: {
 
 PlanksPanelWallItem: {
 	DisplayName: Панельная стена из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 Planks: {
@@ -4269,67 +4269,67 @@ Planks: {
 
 TyrantlionRelic: {
 	DisplayName: Реликвия Муравьиного льва-тирана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 TyrantlionMask: {
 	DisplayName: Маска Муравьиного льва-тирана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AcornPile: {
 	DisplayName: Кучка желудей
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksWall: {
 	DisplayName: Стена из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AbomTrophy: {
 	DisplayName: Трофей Отвратта
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BaronTrophy: {
 	DisplayName: Трофей Бранного Барона
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 CursedCoffinTrophy: {
 	DisplayName: Трофей Скверного Саркофага
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 DeviTrophy: {
 	DisplayName: Трофей Девиантт
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 EridanusTrophy: {
 	DisplayName: Трофей Эридана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 LifelightTrophy: {
 	DisplayName: Трофей Жизнесвета
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 MutantTrophy: {
 	DisplayName: Трофей Мутанта
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 TrojanSquirrelTrophy: {
 	DisplayName: Трофей Троянской белки
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksFence: {
 	DisplayName: Забор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 FlonxMountItem: {
@@ -4339,95 +4339,95 @@ FlonxMountItem: {
 
 PlanksPanelFence: {
 	DisplayName: Панельный забор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBeam: {
 	DisplayName: Балка из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 Tent: {
 	DisplayName: Навес
-	// Tooltip: Needs solid tiles on both sides to be placed
+	Tooltip: Небходимы твёрдые блоки с обеих сторон, чтобы поставить
 }
 
 SquirrelSkinCap: {
-	// DisplayName: Squirrel Skin Cap
-	// Tooltip: Increases whip speed by 10%
+	DisplayName: Шапка из беличьей кожи
+	Tooltip: Увеличивает скорость атаки хлыстов на 10%
 }
 
 Chimes: {
-	// DisplayName: Wind Chimes
-	// Tooltip: ""
+	DisplayName: Ветряные колокольчики
+	Tooltip: ""
 }
 
 StargazersSpectacles: {
-	// DisplayName: Stargazer's Spectacles
-	/* Tooltip:
+	DisplayName: Окуляры созерцателя звёзд
+	Tooltip:
 		'''
-		Drinking healing potions generates up to 10 reflective stars
-		10% increased damage and 5% increased critical strike chance while any stars are active
-		Critical strikes deal 10% more damage for each star that exists
-		Stars can absorb half of the used healing potion's health in damage before shattering
-		''' */
+		Употребление зелий лечения создаёт до 10 отражающих звёзд
+		Увеличивает урон на 10% и шанс критического удара на 5%, пока существует хоть одна звезда
+		Критические удары наносят на 10% больше урона за каждую звезду
+		Звёзды способны поглотить урон, равный половине от здоровья, восстановленного зельем, после чего раскалываются
+		'''
 }
 
 SoulLight: {
-	// DisplayName: Ghastlight
-	// Tooltip: Summons a drifted spirit to fight for you
+	DisplayName: Ужасающий свет
+	Tooltip: Призывает дрейфующего духа сражаться за вас
 }
 
 BoxLantern: {
-	// DisplayName: Box Lantern
-	// Tooltip: "{$CycleStyle}"
+	DisplayName: Подвесной фонарь
+	Tooltip: "{$CycleStyle}"
 }
 
 FlonxBanner: {
-	// DisplayName: Flonx Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+	DisplayName: Знамя флонкса
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Флонкс"
 }
 
 HarpoyleBanner: {
-	// DisplayName: Harpoyle Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+	DisplayName: Знамя гарпульи
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Гарпулья"
 }
 
 VagrantSoulBanner: {
-	// DisplayName: Vagrant Soul Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+	DisplayName: Знамя странствующей души
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Странствующая душа"
 }
 
 PlanksSwitch: {
-	// DisplayName: Living Wood Planks Switch
-	// Tooltip: <right> when placed to signal
+	DisplayName: Выключатель из живых досок
+	Tooltip: Нажмите <right> по установленному, чтобы подать сигнал
 }
 
 SnowElementalBanner: {
-	// DisplayName: Snow Elemental Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+	DisplayName: Знамя снежного элементаля
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Снежный элементаль"
 }
 
 WendidogBanner: {
-	// DisplayName: Wendidog Banner
-	// Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+	DisplayName: Знамя вендипса
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Вендипёс"
 }
 
 WendidogSkull: {
-	// DisplayName: Wendidog Skull
-	// Tooltip: Doubles enemy spawn rate
+	DisplayName: Череп вендипса
+	Tooltip: Увеличивает частоту появления врагов в два раза
 }
 
 MantisBlade: {
-	// DisplayName: Mantis Blade
-	/* Tooltip:
+	DisplayName: Клешня богомола
+	Tooltip:
 		'''
-		Hold to charge, increasing damage and range
-		Reduced size benefit from Tungsten Enchantment
-		''' */
+		Удерживайте, чтобы зарядить, увеличивая урон и дальность
+		Увеличение от зачарования вольфрама менее эффективно
+		'''
 }
 
 LivingLeafPlatform: {
-	// DisplayName: Living Leaf Platform
-	// Tooltip: ""
+	DisplayName: Платформа из живых листьев
+	Tooltip: ""
 }

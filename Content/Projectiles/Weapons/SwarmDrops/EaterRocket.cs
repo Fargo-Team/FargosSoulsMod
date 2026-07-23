@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
     public class EaterRocket : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
+        public float targetRotation;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 4;
@@ -46,6 +47,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Projectile.Opacity = 1f;
                 return;
+            }
+            if (Projectile.ai[2] != 0f)
+            {
+                const int period = 65;
+
+                if (Projectile.localAI[0] == 0f)
+                {
+                    Projectile.localAI[0] = 1f;
+                    Projectile.localAI[2] = 50;
+                    targetRotation = Projectile.velocity.ToRotation();
+                }
+
+                float speed = Projectile.velocity.Length();
+                float rotation = targetRotation + (float)Math.PI / 4 * (float)Math.Sin(2 * (float)Math.PI * Projectile.localAI[2] / period) * Projectile.ai[2];
+                if (++Projectile.localAI[2] > period)
+                    Projectile.localAI[2] = 0;
+                Projectile.velocity = speed * rotation.ToRotationVector2();
             }
 
             //dust!
@@ -81,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         bool sweetspot;
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            Player owner = Main.player[Projectile.owner];
+            /*Player owner = Main.player[Projectile.owner];
 
             int closeDistance = 300;
             int farDistance = EaterLauncher.BaseDistance;
@@ -95,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 modifiers.SourceDamage *= 1.5f;
                 sweetspot = true;
-            }
+            }*/
         }
 
         public override void OnKill(int timeLeft)

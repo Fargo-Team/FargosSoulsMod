@@ -75,9 +75,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 player.ChangeDir(Projectile.direction);
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
 
-                int aura = ModContent.ProjectileType<RockeaterAuraProj>();
-                if (player.ownedProjectileCounts[aura] <= 0)
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, player.velocity, aura, 0, 0);
+                //int aura = ModContent.ProjectileType<RockeaterAuraProj>();
+                //if (player.ownedProjectileCounts[aura] <= 0)
+                //    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), player.Center, player.velocity, aura, 0, 0);
 
                 if (recoilTime >= 0)
                 {
@@ -111,10 +111,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                     for (int i = 0; i < 3; i++)
                     {
-                        Vector2 vel = velocity.RotatedByRandom(MathHelper.ToRadians(18)) * Main.rand.NextFloat(0.9f, 1.1f);
+                        Vector2 vel = velocity;
+                        int damage = Projectile.damage;
+                        if (i != 1)
+                            damage = Math.Max(Projectile.damage / 2, 1);
                         if (Main.myPlayer == Projectile.owner)
                         {
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), position, vel, ModContent.ProjectileType<EaterRocket>(), Projectile.damage, 6f);
+                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), position, vel, ModContent.ProjectileType<EaterRocket>(), damage, 6f, ai2: i - 1);
                         }
 
                         for (int j = 0; j < 5; j++)

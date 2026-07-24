@@ -4403,3 +4403,27 @@ LivingLeafPlatform: {
 	DisplayName: Living Leaf Platform
 	Tooltip: ""
 }
+
+MyPrecious: {
+	DisplayName: My Precious
+	Tooltip: "'Mal Liam M.'"
+}
+
+APlaceOfReLeaf: {
+	DisplayName: A Place of Re-Leaf
+	Tooltip: "'Joe O. V.'"
+}
+
+TheSonOfSquirrel: {
+	DisplayName: The Son of Squirrel
+	Tooltip: "'Tru D.'"
+}
+
+SiblingCollection: {
+	DisplayName: Sibling Collection
+	Tooltip:
+		'''
+		"I'm glad we're all together again, my dear siblings!"
+		'Joe O. V.'
+		'''
+}

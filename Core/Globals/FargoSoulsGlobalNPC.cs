@@ -1,6 +1,7 @@
 using Fargowiltas;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -1398,6 +1399,29 @@ namespace FargowiltasSouls.Core.Globals
 
             if (shop.NpcType == ModContent.NPCType<LumberJack>())
                 shop.Add(new Item(ModContent.ItemType<HandsomeLumberJack>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
+
+            if (shop.NpcType == NPCID.Painter)
+            {
+                bool decorTab = true;
+                foreach (NPCShop.Entry entry in shop.Entries)
+                {
+                    if (!entry.Item.IsAir && entry.Item.type == ItemID.Paintbrush)
+                    {
+                        decorTab = false;
+                        break;
+                    }
+                }
+                if (!decorTab)
+                    return;
+
+                shop.Add(new Item(ModContent.ItemType<SiblingCollection>())
+                { shopCustomPrice = Item.buyPrice(gold: 1) },
+                    new Condition("Mods.Fargowiltas.Conditions.SiblingPylon", () =>
+                    Condition.NpcIsPresent(ModContent.NPCType<Deviantt>()).Predicate.Invoke()
+                    && Condition.NpcIsPresent(ModContent.NPCType<Abominationn>()).Predicate.Invoke()
+                    && Condition.NpcIsPresent(ModContent.NPCType<Mutant>()).Predicate.Invoke()));
+            }
+
         }
         public override void ModifyActiveShop(NPC npc, string shopName, Item[] items)
         {

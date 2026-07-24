@@ -104,8 +104,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EgyptianFlailCD = 0;
         public int SKSCancelTimer;
 
-        public int RockeaterDistance = EaterLauncher.BaseDistance;
-
         public int The22Incident;
         public bool DevianttIntroduction = false;
 

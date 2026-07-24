@@ -2926,8 +2926,6 @@ EaterLauncher: {
 	/* Tooltip:
 		'''
 		Uses rockets for ammo
-		Fires a spread of rockeaters
-		Increased damage to enemies outside the given radius
 		50% chance to not consume ammo
 		'The reward for a mighty rematch...'
 		''' */
@@ -4448,9 +4446,4 @@ SiblingCollection: {
 		"I'm glad we're all together again, my dear siblings!"
 		'Joe O. V.'
 		''' */
-}
-
-PhotoBeforeAlraving: {
-	// DisplayName: Photo Before Alraving
-	// Tooltip: ""
 }

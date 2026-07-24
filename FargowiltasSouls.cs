@@ -78,7 +78,11 @@ namespace FargowiltasSouls
         public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
 
-        public static bool LoadWIP => false;
+        /// <summary>
+        /// Toggles unfinished contentpieces.
+        /// Disable locally when building for Patreon Betas.
+        /// </summary>
+        public static bool LoadWIP => true;
 
 
         //internal static ModKeybind FreezeKey;

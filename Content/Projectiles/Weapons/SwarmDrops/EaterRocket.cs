@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             AIType = ProjectileID.Bullet;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
-            Projectile.timeLeft = 1200;
+            Projectile.timeLeft = 600;
             Projectile.extraUpdates = 1;
             Projectile.Opacity = 0f;
         }
@@ -44,10 +44,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void AI()
         {
             if (Projectile.Opacity < 1f)
-            {
-                Projectile.Opacity = 1f;
-                return;
-            }
+                Projectile.Opacity += 0.1f;
+            else Projectile.Opacity = 1f;
+
             if (Projectile.ai[2] != 0f)
             {
                 const int period = 65;
@@ -66,8 +65,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.velocity = speed * rotation.ToRotationVector2();
             }
 
-            //dust!
-            Projectile.ai[1]++;
+            if (Projectile.timeLeft == /*ContentSamples.ProjectilesByType[Type].timeLeft*/600 - 1)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
+                    int lifetime = Main.rand.Next(16, 24);
+                    new SmokeParticle(Projectile.Center - Projectile.velocity + (Main.player[Projectile.owner] != null ? Main.player[Projectile.owner].velocity : Vector2.Zero), Projectile.velocity * Main.rand.NextFloat(0.3f, 0.65f), color, lifetime, 0.5f, 0.02f, MathF.Tau / 4 + Main.rand.NextFloat(MathF.Tau / 4)).Spawn();
+                }
+            }
+
+            /*Projectile.ai[1]++;
             int width = 3;
             Vector2 dustCenter = Projectile.Center - Vector2.UnitX * width;
             Vector2 dustSpinny = Projectile.velocity;
@@ -78,14 +86,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             dustCenter += dustSpinny;
             int dustId = Dust.NewDust(dustCenter, width * 2, width * 2, DustID.CursedTorch, 0f, 0f, 100, default, 1.5f);
             Main.dust[dustId].noGravity = true;
-            Main.dust[dustId].velocity *= 0;
+            Main.dust[dustId].velocity *= 0;*/
 
-            if (++Projectile.frameCounter >= 4)
+            if (Projectile.Opacity > 0.2f)
             {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
+                float max = 3;
+                for (int i = 0; i < max; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(Projectile.Center - Projectile.velocity / max * i, DustID.CursedTorch, Main.rand.NextVector2Circular(0.2f, 0.2f), Scale: Projectile.scale * 0.8f);
+                    d.noGravity = true;
+                }
             }
+
+            Projectile.Animate(4);
 
             DelegateMethods.v3_1 = new Vector3(0, 0.8f, 0);
             Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity, 10, DelegateMethods.CastLight);
@@ -96,55 +109,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             target.AddBuff(BuffID.CursedInferno, 420);
         }
 
-        bool sweetspot;
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            /*Player owner = Main.player[Projectile.owner];
-
-            int closeDistance = 300;
-            int farDistance = EaterLauncher.BaseDistance;
-            int midDistance = (closeDistance + farDistance) / 2;
-
-            Vector2 middleOfSweetspot = owner.Center + owner.SafeDirectionTo(target.Center) * midDistance;
-            Vector2 targetPoint = FargoSoulsUtil.ClosestPointInHitbox(target.Hitbox, middleOfSweetspot);
-            float dist = Vector2.Distance(targetPoint, owner.Center);
-
-            if (dist > closeDistance)
-            {
-                modifiers.SourceDamage *= 1.5f;
-                sweetspot = true;
-            }*/
+            width = 6;
+            height = 6;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
         public override void OnKill(int timeLeft)
         {
-            if (sweetspot)
+            for (int i = 0; i < 3; i++)
             {
-                for (int i = 0; i < 3; i++)
-                {
-                    Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.5f) * Main.rand.NextFloat(1f, 1.5f);
-                    new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + vel, vel, Color.Lime, 0.2f, 40, true).Spawn();
-                }
-            }
-            else
-            {
-                for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    Main.dust[dust].velocity += Projectile.velocity / 10;
-                    dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, 0f, 0f, 100, default, 1f);
-                    Main.dust[dust].velocity *= 3f;
-                    Main.dust[dust].velocity += Projectile.velocity / 10;
-                }
+                Vector2 vel = Projectile.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.5f) * Main.rand.NextFloat(1f, 1.5f);
+                new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + vel, vel, Color.Lime, 0.2f, 40, true).Spawn();
             }
 
-            if (!sweetspot)
-                SoundEngine.PlaySound(SoundID.DD2_LightningBugZap with { Volume = 0.5f }, Projectile.Center);
-            else SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { MaxInstances = 2 }, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { MaxInstances = 2 }, Projectile.Center);
 
-            for (int j = 0; j < (sweetspot ? 4 : 2); j++)
+            for (int j = 0; j < 3; j++)
             {
                 Color color = Color.Lerp(Color.Lime, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
                 int lifetime = Main.rand.Next(18, 32);

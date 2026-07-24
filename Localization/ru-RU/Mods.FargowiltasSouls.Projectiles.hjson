@@ -10,7 +10,7 @@ AbomReticle.DisplayName: Прицел Отвратта
 AbomRitual.DisplayName: Печать Отвратта
 AbomRitual2.DisplayName: Печать Отвратта
 AbomRitualMaso.DisplayName: Печать Отвратта
-AbomRocket.DisplayName: Ракета
+AbomRocket.DisplayName: Ракета Стикс
 AbomScytheFlaming.DisplayName: Коса Отвратта
 AbomScytheSpin.DisplayName: Коса Отвратта
 AbomScytheSplit.DisplayName: Коса Отвратта
@@ -737,7 +737,7 @@ NebulaShot.DisplayName: Выстрел туманности
 SolarEnchFlare.DisplayName: Солнечная вспышка
 DeerclopsDarknessHand.DisplayName: Теневая рука
 SlimeKingSlasherProj.DisplayName: Катана короля слизней
-AbomStyxGazerDash.DisplayName: Созидатель Стикс
+AbomStyxGazerDash.DisplayName: Созерцатель Стикс
 EbonwoodAuraProj.DisplayName: Аура эбонитовой древесины
 ShadewoodAuraProj.DisplayName: Аура мрачной древесины
 MeteorExplosion.DisplayName: Взрыв метеора
@@ -910,7 +910,7 @@ TerraBolt.DisplayName: Терра-луч
 SniperLaser.DisplayName: Лазерный прицел
 Landmine.DisplayName: Мина
 CactusMineNeedle.DisplayName: Кактусовая колючка
-AbomMinionStyxGazer.DisplayName: Душа Созирцателя Стикс
+AbomMinionStyxGazer.DisplayName: Душа созерцателя Стикс
 DragonSupportMinion.DisplayName: Тартарийский дракон
 DragonSupportFireball.DisplayName: Тартарийский шар огня
 Eridinis.DisplayName: Минидан
@@ -996,4 +996,4 @@ NekomiToken.DisplayName: Жетон Некоми
 StyxToken.DisplayName: Жетон Стикс
 CongregatingPixie.DisplayName: Скапливающаяся фея
 MantisBladeProj.DisplayName: Снаряд клешни богомола
-// SpiritShot.DisplayName: Spirit Shot
+SpiritShot.DisplayName: Снаряд духа

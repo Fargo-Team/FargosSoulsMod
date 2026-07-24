@@ -248,8 +248,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
 
                 Texture2D clawTexture = ModContent.Request<Texture2D>(Texture.Replace("Handle", "Claw")).Value;
-                var clawOrigin = Vector2.UnitY * 16 + Vector2.UnitX * (Projectile.spriteDirection == -1 ? clawTexture.Width - 12 : 4);
-                var clawPos = pos + new Vector2(Projectile.spriteDirection == -1 ? -22 : 14, Projectile.spriteDirection == -1 ? -28 : -24).RotatedBy(rotation) * Projectile.scale;
+                var clawOrigin = Vector2.UnitY * 16 + Vector2.UnitX * (Projectile.spriteDirection == -1 ? clawTexture.Width - 4 : 4);
+                var clawPos = pos + new Vector2(Projectile.spriteDirection == -1 ? -14 : 14, Projectile.spriteDirection == -1 ? -24 : -24).RotatedBy(rotation) * Projectile.scale;
                 var clawRotation = rotation + MathHelper.SmoothStep(MathHelper.Pi * 0.58f, -MathHelper.Pi * 0.3f, Charge) * Projectile.spriteDirection;
                 Main.EntitySpriteDraw(clawTexture, clawPos, null, Projectile.GetAlpha(lightColor), clawRotation, clawOrigin, Projectile.scale, effects, 0);
 

@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
         public override void NumDust(int i, int j, bool fail, ref int num) => num = fail ? 3 : 5;
         public override void EmitParticles(int i, int j, Tile tile, short tileFrameX, short tileFrameY, Color tileLight, bool visible)
         {
-            if (tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType])
+            if (tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType])
                 return;
             if (j > Main.worldSurface)
                 return;

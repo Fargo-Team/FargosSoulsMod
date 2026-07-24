@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Systems;
@@ -202,19 +203,37 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             float time = 200;
 
             int projStart = 60;
-            int delay = 30;
-            int amt = 3;
+            int delay = 45;
+            int amt = 4;
+
+            Vector2 projPos = NPC.Center;
+            projPos.X += NPC.direction * NPC.width * 0.94f;
+            projPos.Y -= NPC.height * 0.47f;
+
+            if (Timer < projStart + delay * amt)
+            {
+                if (Timer % 5 == 0)
+                {
+                    Vector2 dustVel = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.24f) * Main.rand.NextFloat(3f, 4f);
+                    //Dust.NewDust(projPos + dustVel * Main.rand.NextFloat(0f, 3f), 0, 0, DustID.IceTorch, dustVel.X, dustVel.Y, Scale: 1f);
+                    new SmokeCloudParticle(projPos, dustVel, Color.HotPink, 30, 0.2f, 1f).Spawn();
+                    projPos.Y -= 8;
+                    projPos.X += Main.rand.NextFloat(-14, 14);
+                    new SparkParticle(projPos, dustVel, Color.HotPink, 0.5f, 15, true, Color.White).Spawn();
+                }
+                
+            }
 
             if (Timer >= projStart && (Timer - projStart) % delay == 0 && Timer < projStart + delay * amt)
             {
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 dir = -Vector2.UnitY + -NPC.direction * Vector2.UnitX * 3f;
+                    Vector2 dir = -Vector2.UnitY * 3f + -NPC.direction * Vector2.UnitX * 1f;
                     dir *= 1.2f;
-                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.45f);
+                    dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.44f);
                     dir *= Main.rand.NextFloat(0.8f, 1.2f);
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir,
-                            ModContent.ProjectileType<FrostfireballHostile>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, 60);
+                    Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, dir,
+                            ModContent.ProjectileType<SpiritShot>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target, 60);
                 }
             }
 

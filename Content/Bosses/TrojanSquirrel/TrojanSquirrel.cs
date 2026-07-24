@@ -1,5 +1,5 @@
 using Fargowiltas.Content.Items.Weapons;
-using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.SquirrelNPC;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Utilities;

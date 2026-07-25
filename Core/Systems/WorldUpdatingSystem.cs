@@ -433,6 +433,9 @@ namespace FargowiltasSouls.Core.Systems
                 int hellBaseCooldown = NPC.downedBoss2 ? LumUtils.MinutesToFrames(5) : LumUtils.MinutesToFrames(2);
                 int hellPostSpawnCooldown = hellBaseCooldown * 2;
 
+                int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
+                int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
+
                 int messageDelay = LumUtils.SecondsToFrames(10);
 
 
@@ -449,7 +452,7 @@ namespace FargowiltasSouls.Core.Systems
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
                     {
-                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        if (!NPC.AnyNPCs(desertNPC))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
                             SeenSandElementalMessage = true;
@@ -462,7 +465,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, ModContent.NPCType<Tyrantlion>());
+                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, desertNPC);
                         SandElementalTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
@@ -486,7 +489,7 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        if (!NPC.AnyNPCs(ModContent.NPCType<Escarghost>()))
+                        if (!NPC.AnyNPCs(blizzardNPC))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
                             SeenIceGolemMessage = true;
@@ -499,7 +502,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, ModContent.NPCType<Escarghost>());
+                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, blizzardNPC);
                         IceGolemTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);

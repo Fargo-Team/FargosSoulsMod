@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -34,7 +35,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[ModContent.BuffType<Buffs.Boss.AbomPresenceBuff>()] = true;
 
             player.FargoSouls().AnabasisCellItem = Item;
-            player.FargoSouls().StyxCharge = true;
+            player.TryGetModPlayer<StyxPlayer>(out StyxPlayer s);
+            s.StyxCharge = true;
         }
     }
 }

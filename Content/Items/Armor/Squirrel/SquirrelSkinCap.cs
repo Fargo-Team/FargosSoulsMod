@@ -10,11 +10,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
 
-        public override void SetStaticDefaults()
-        {
-
-        }
-
         public override void SetDefaults()
         {
             Item.width = 30;
@@ -26,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 
         public override void UpdateEquip(Player player)
         {
-            player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.1f;
+            player.whipRangeMultiplier += 0.1f;
         }
 
         public override void AddRecipes()

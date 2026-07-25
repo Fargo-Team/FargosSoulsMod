@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -65,6 +66,15 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public bool Underwater => Projectile.ai[0] == 3;
         public int EndTime => Floating ? 160 : 120;
         Vector2 Origin = Vector2.Zero;
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.WriteVector2(Origin);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            Origin = reader.ReadVector2();
+        }
         public override void OnSpawn(IEntitySource source)
         {
             Origin = Projectile.Center;
@@ -184,6 +194,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnKill(int timeLeft)
         {
+            Projectile.netUpdate = true;
             for (int i = 0; i < 5; i++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 0, default, 1.5f);
@@ -204,6 +215,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
             }
 
+            // the places the spikes spawn from are vaguely slightly offset visually from the rotation of the projectile. investigate:
             float speedmod = Flying ? 2.5f : Floating ? 1.5f : 1.5f;
             float offset = 24;
             for (int i = 0; i < 8; i++)

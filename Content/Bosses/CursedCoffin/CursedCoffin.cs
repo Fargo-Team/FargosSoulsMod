@@ -15,6 +15,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
@@ -36,6 +37,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         private static Asset<Texture2D> GlowTexture;
 
         private static Asset<Texture2D> MaskGlowTexture;
+
+        public static SoundStyle CoffinHitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Coffin/CoffinHit") with { Variants = [1, 2] };
 
         #region Variables
         float DrawcodeOpacity = 0f;
@@ -133,7 +136,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.lavaImmune = true;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
-            NPC.HitSound = SoundID.NPCHit54;
+            NPC.HitSound = CoffinHitSound with { Volume = 0.4f};
             NPC.DeathSound = SoundID.NPCDeath6;
 
 

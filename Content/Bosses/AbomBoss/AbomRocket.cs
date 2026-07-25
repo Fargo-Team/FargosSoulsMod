@@ -15,8 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Rocket");
-            Main.projFrames[Projectile.type] = 3;
+            Main.projFrames[Type] = 3;
         }
 
         public override void SetDefaults()
@@ -44,7 +43,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     for (int index1 = 0; index1 < 36; ++index1)
                     {
                         Vector2 vector2 = (Vector2.UnitX * -8f + -Vector2.UnitY.RotatedBy(index1 * 3.14159274101257 / 36 * 2, new Vector2()) * new Vector2(2f, 8f)).RotatedBy(Projectile.rotation - (float)Math.PI / 2, new Vector2());
-                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.GoldFlame, 0.0f, 0.0f, 0, new Color(), 1f);
+                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.OrangeTorch, 0.0f, 0.0f, 0, new Color(), 1f);
                         Main.dust[index2].scale = 1f;
                         Main.dust[index2].noGravity = true;
                         Main.dust[index2].position = Projectile.Center + vector2 * 6f;
@@ -73,16 +72,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }
 
                 Projectile.tileCollide = true;
-                if (++Projectile.localAI[0] > 10)
+                if (++Projectile.localAI[0] > 20)
                 {
                     Projectile.localAI[0] = 0f;
-                    for (int index1 = 0; index1 < 36; ++index1)
+                    int max = 12;
+                    for (int index1 = 0; index1 < max; ++index1)
                     {
-                        Vector2 vector2 = (Vector2.UnitX * -8f + -Vector2.UnitY.RotatedBy(index1 * 3.14159274101257 / 36 * 2, new Vector2()) * new Vector2(2f, 4f)).RotatedBy(Projectile.rotation - (float)Math.PI / 2, new Vector2());
-                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.GoldFlame, 0.0f, 0.0f, 0, new Color(), 1f);
+                        Vector2 vector2 = (Vector2.UnitX * -8f + -Vector2.UnitY.RotatedBy(index1 * 3.14159274101257 / max * 2, new Vector2()) * new Vector2(2f, 4f)).RotatedBy(Projectile.rotation - (float)Math.PI / 2, new Vector2());
+                        int index2 = Dust.NewDust(Projectile.Center, 0, 0, DustID.OrangeTorch, 0.0f, 0.0f, 0, new Color(), 1f);
                         Main.dust[index2].scale = 1f;
                         Main.dust[index2].noGravity = true;
-                        Main.dust[index2].position = Projectile.Center + vector2 * 6f;
+                        Main.dust[index2].position = Projectile.Center + vector2 * 2f;
                         Main.dust[index2].velocity = Projectile.velocity * 0.0f;
                     }
                 }
@@ -90,11 +90,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
 
-            Vector2 vector21 = Vector2.UnitY.RotatedBy(Projectile.rotation, new Vector2()) * 8f * 2;
-            int index21 = Dust.NewDust(Projectile.Center, 0, 0, DustID.GoldFlame, 0.0f, 0.0f, 0, new Color(), 1f);
-            Main.dust[index21].position = Projectile.Center + vector21;
-            Main.dust[index21].scale = 1f;
-            Main.dust[index21].noGravity = true;
+            Vector2 vector21 = Vector2.UnitY.RotatedBy(Projectile.rotation) * 8f * 2;
+            Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.OrangeTorch, Vector2.Zero);
+            d.position = Projectile.Center + vector21;
+            d.noGravity = true;
 
             if (++Projectile.frameCounter >= 3)
             {
@@ -102,6 +101,8 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (++Projectile.frame >= 3)
                     Projectile.frame = 0;
             }
+
+            AbomBoss.KillProjectileOutsideBorder(Projectile);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -114,31 +115,25 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
+            for (int i = 0; i < 8; i++)
+            {
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork);
+                Main.dust[d].velocity *= 3;
+                if (!Main.rand.NextBool(3))
+                    Main.dust[d].noGravity = true;
+                else Main.dust[d].velocity /= 2f;
+            }
+
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = 112;
             Projectile.position.X -= Projectile.width / 2;
             Projectile.position.Y -= Projectile.height / 2;
             for (int index = 0; index < 4; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-            for (int index1 = 0; index1 < 40; ++index1)
+                Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.Smoke);
+            for (int index1 = 0; index1 < 20; ++index1)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldFlame, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                Main.dust[index2].noGravity = true;
-                Dust dust1 = Main.dust[index2];
-                dust1.velocity *= 3f;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GoldFlame, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                Dust dust2 = Main.dust[index3];
-                dust2.velocity *= 2f;
-                Main.dust[index3].noGravity = true;
-            }
-            for (int index1 = 0; index1 < 1; ++index1)
-            {
-                int index2 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + new Vector2(Projectile.width * Main.rand.Next(100) / 100f, Projectile.height * Main.rand.Next(100) / 100f) - Vector2.One * 10f, new Vector2(), Main.rand.Next(61, 64), 1f);
-                Gore gore = Main.gore[index2];
-                gore.velocity *= 0.3f;
-                Main.gore[index2].velocity.X += Main.rand.Next(-10, 11) * 0.05f;
-                Main.gore[index2].velocity.Y += Main.rand.Next(-10, 11) * 0.05f;
+                Dust index2 = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.InfernoFork, Scale: 1.2f);
+                index2.noGravity = true;
             }
         }
 

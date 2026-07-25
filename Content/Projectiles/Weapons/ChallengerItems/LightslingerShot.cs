@@ -11,11 +11,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
     public class LightslingerShot : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "LifeProjSmall");
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Lifelight", "SmallPixie");
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
         {
@@ -67,11 +68,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     d.velocity = Projectile.velocity * Main.rand.NextFloat(0.1f, 0.2f);
                 }
             }
-            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+            Projectile.rotation = Projectile.velocity.ToRotation();
 
             if (Projectile.ai[1] != 0) //is from a bomb
             {
                 Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] * 0.1f);
+            }
+
+            if (++Projectile.frameCounter >= 5)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
             }
 
             Dust p = Dust.NewDustPerfect(Projectile.Center, DustID.PinkTorch, Vector2.Zero, 200);
@@ -107,8 +115,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
         }
 
-        public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;
-
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -120,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {

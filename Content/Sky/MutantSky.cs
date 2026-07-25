@@ -208,7 +208,7 @@ namespace FargowiltasSouls.Content.Sky
         public List<LightRay> LightRays = [];
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
-            if (maxDepth < 0 && minDepth >= 0)
+            if (maxDepth < 0 || minDepth >= 0)
                 return;
             //if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
             //return;
@@ -218,8 +218,8 @@ namespace FargowiltasSouls.Content.Sky
             float opacity = 0f;
             Color color = ColorToUse(ref opacity);
 
-            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value,
-                new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), color * opacity * 1.2f);
+            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value,
+                new Rectangle(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height), color * opacity * 1.2f);
 
             var blackTile = TextureAssets.MagicPixel;
             var noise = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
@@ -253,9 +253,9 @@ namespace FargowiltasSouls.Content.Sky
             spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+            spriteBatch.Draw(blackTile.Value, rekt, default);
 
             // aurora
 
@@ -315,7 +315,7 @@ namespace FargowiltasSouls.Content.Sky
             DoTvBands(spriteBatch, opacity);
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
 
 
 
@@ -348,8 +348,8 @@ namespace FargowiltasSouls.Content.Sky
             }
 
             spriteBatch.Draw(
-                ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value,
-                new Rectangle((int)(zoomedScreenPos.X - Main.screenPosition.X), (int)(zoomedScreenPos.Y - Main.screenPosition.Y), (int)zoomedScreenWidth, (int)zoomedScreenHeight),
+                ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantVignette").Value,
+                new Rectangle(0, 0, Main.screenWidth, Main.screenHeight),
                 (FargoSoulsUtil.AprilFools ? Color.Red : Color.Blue) * shaderIntensity * 0.15f);
         }
 
@@ -370,10 +370,10 @@ namespace FargowiltasSouls.Content.Sky
             spriteBatch.GraphicsDevice.Textures[1] = risingFlame.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, wavyTvShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, wavyTvShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
 
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+            spriteBatch.Draw(blackTile.Value, rekt, default);
         }
 
         public override float GetCloudAlpha()

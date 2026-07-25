@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         {
             for (int xOff = -PaddedWidth / 2; xOff < PaddedWidth / 2; xOff++)
             {
-                for (int yOff = 0; yOff < StructureSize.Y; yOff++)
+                for (int yOff = -3; yOff < StructureSize.Y; yOff++)
                 {
                     Tile tile = Main.tile[x + xOff, y + yOff];
                     if (tile.WallType == WallID.SandstoneBrick && !tile.HasTile) // invalid position if hallway

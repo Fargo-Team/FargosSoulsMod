@@ -85,6 +85,8 @@ namespace FargowiltasSouls.Assets.Textures
         public static Asset<Texture2D> WillStreak => ModContent.Request<Texture2D>(Filepath + "Trails/WillStreak");
         #endregion
 
+        public static Asset<Texture2D> TentTileBack => ModContent.Request<Texture2D>(Filepath + "Content/Items/Placables/Furniture/" + "TentTile");
+
         /*public class Tiles
         {
             public static Asset<Texture2D> CrackedSandstoneBricks => ModContent.Request<Texture2D>(TilePath + "CrackedSandstoneBricks");

@@ -152,17 +152,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             for (int i = 0; i < 3; i++)
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1f);
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1f);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
+                Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
             }
             if (NPC.life <= 0)
             {
                 for (int i = 0; i < 30; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 2.5f);
+                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 2.5f);
                     Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 12f;
+                    Main.dust[d].velocity = Main.rand.NextVector2Circular(30, 30);
                 }
             }
         }

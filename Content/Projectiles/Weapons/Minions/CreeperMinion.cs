@@ -34,10 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.localNPCHitCooldown = 20;
         }
 
-        public override bool? CanCutTiles()
-        {
-            return false;
-        }
+        public override bool? CanCutTiles() => false;
 
         public override void AI()
         {
@@ -76,6 +73,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 }
 
                 Vector2 brainCenter = Main.projectile[Brain].Center + Vector2.UnitY * ((float)Math.Sin(Main.projectile[Brain].localAI[0]) * 30);
+                if (Projectile.Distance(brainCenter) > 2000f)
+                    Projectile.Center = brainCenter;
 
                 //line of sight from player center, checks projectile center if that fails
                 NPC possibleTarget = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1000, true, center: player.MountedCenter));

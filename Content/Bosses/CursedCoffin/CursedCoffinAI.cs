@@ -286,8 +286,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             //NPC.velocity = -Vector2.UnitY * 5 * (1 - (Timer / (TransTime * 1.5f)));
             NPC.velocity = (CoffinArena.FightCenter - NPC.Center) * 0.05f;
             NPC.rotation = Main.rand.NextFloat(MathF.Tau * 0.06f * (Timer / TransTime));
-            SoundEngine.PlaySound(SpiritDroneSFX, NPC.Center);
-            NPC.HitSound = SoundID.NPCHit4;
+            SoundEngine.PlaySound(SpiritDroneSFX, NPC.Center); 
             NPC.netUpdate = true;
             if (Phase < 2)
                 Phase = 2;

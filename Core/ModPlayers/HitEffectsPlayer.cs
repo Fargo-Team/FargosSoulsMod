@@ -60,15 +60,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Hexed && HexedInflictor == target.whoAmI)
             {
-                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
-                dust7.velocity.X /= 2f;
-                dust7.noGravity = true;
-                dust7.position.Y += 4f;
-                if (FargoSoulsUtil.CanDeleteProjectile(proj))
-                {
-                    proj.timeLeft = 0;
-                    proj.penetrate = 0;
-                }
+                Dust d = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
             }
 
             ModifyHitNPCBoth(target, ref modifiers, proj.DamageType, proj);
@@ -210,13 +205,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 else if (item != null)
                     baseDamage = Player.GetWeaponDamage(item);
                 return baseDamage;
-            }
-
-            if (StyxCharge)
-            {
-                StyxMeter += (int)(hitInfo.Damage * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DealDamage));
-                if (StyxTimer <= 0 && target.Hostile())
-                    StyxTimer = 60;
             }
 
 
@@ -498,33 +486,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 modifiers.DisableSound();
                 SoundEngine.PlaySound(SoundID.Item148 with { Volume = 2f }, Player.Center);
-            }
-
-            if (StyxCharge && !ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxArmorScythe>()] > 0)
-            {
-                modifiers.ModifyHurtInfo += (ref Player.HurtInfo hurtInfo) =>
-                {
-                    if (hurtInfo.Damage <= 1) return;
-
-                    int scythesSacrificed = 0;
-                    const int maxSacrifice = 4;
-                    const double maxDR = 0.20;
-                    int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                    for (int i = 0; i < Main.maxProjectiles; i++)
-                    {
-                        if (Main.projectile[i].active && Main.projectile[i].type == scytheType && Main.projectile[i].owner == Player.whoAmI)
-                        {
-                            if (Player.whoAmI == Main.myPlayer)
-                                Main.projectile[i].Kill();
-                            if (++scythesSacrificed >= maxSacrifice)
-                                break;
-                        }
-                    }
-
-                    // should not go below 1 due to math so no hacking here
-                    if (AnabasisCellItem != null)
-                        hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
-                };
             }
         }
         public override bool FreeDodge(Player.HurtInfo info)

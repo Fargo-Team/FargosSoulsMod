@@ -1,9 +1,10 @@
 ﻿using Fargowiltas;
-using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
@@ -160,7 +161,7 @@ namespace FargowiltasSouls.Core.Systems
             //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
             if (!DownedBoss[(int)Downed.CursedCoffin] && !Main.hardMode)
             {
-                bool noCoffin = InactiveCursedCoffin == -1 && ActiveCursedCoffin == -1;
+                bool noCoffin = !Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()) && !Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>());
 
                 if (noCoffin || !ShiftingSandEvent)
                 {
@@ -172,7 +173,10 @@ namespace FargowiltasSouls.Core.Systems
                         {
                             float xDif = MathF.Abs(player.Center.X - coffinArenaCenter.X);
                             if (noCoffin && xDif < 2500 && Math.Abs(player.Center.Y - coffinArenaCenter.Y) < 2500)
+                            {
                                 NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
+                            }
+                                
                             if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
                             {
                                 ShiftingSandEvent = true;
@@ -421,7 +425,7 @@ namespace FargowiltasSouls.Core.Systems
         public void PostUpdateWorld_Eternity()
         {
             // ice golem, sand elemental and wyvern early spawn
-            if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == 0 && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
+            if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
             {
                 int baseCooldown = LumUtils.SecondsToFrames(40);
                 int postSpawnCooldown = LumUtils.MinutesToFrames(5);
@@ -429,14 +433,17 @@ namespace FargowiltasSouls.Core.Systems
                 int hellBaseCooldown = NPC.downedBoss2 ? LumUtils.MinutesToFrames(5) : LumUtils.MinutesToFrames(2);
                 int hellPostSpawnCooldown = hellBaseCooldown * 2;
 
+                int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
+                int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
+
                 int messageDelay = LumUtils.SecondsToFrames(10);
 
 
                 bool sandstorm = Sandstorm.Happening;
                 bool blizzard = Main.IsItRaining;
 
-                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
-                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
+                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
+                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
                 Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
                 Player? hellPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.ZoneUnderworldHeight && EModeGlobalNPC.DemonCondition(p), null);
 
@@ -445,7 +452,7 @@ namespace FargowiltasSouls.Core.Systems
                     SandElementalTimer++;
                     if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
                     {
-                        if (!NPC.AnyNPCs(ModContent.NPCType<Tyrantlion>()))
+                        if (!NPC.AnyNPCs(desertNPC))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
                             SeenSandElementalMessage = true;
@@ -458,7 +465,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (SandElementalTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, ModContent.NPCType<Tyrantlion>());
+                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, desertNPC);
                         SandElementalTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
@@ -482,7 +489,7 @@ namespace FargowiltasSouls.Core.Systems
                     IceGolemTimer++;
                     if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
                     {
-                        if (!NPC.AnyNPCs(NPCID.IceGolem))
+                        if (!NPC.AnyNPCs(blizzardNPC))
                         {
                             FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
                             SeenIceGolemMessage = true;
@@ -495,7 +502,7 @@ namespace FargowiltasSouls.Core.Systems
                     }
                     if (IceGolemTimer >= baseCooldown)
                     {
-                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, NPCID.IceGolem);
+                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, blizzardNPC);
                         IceGolemTimer = -postSpawnCooldown;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);

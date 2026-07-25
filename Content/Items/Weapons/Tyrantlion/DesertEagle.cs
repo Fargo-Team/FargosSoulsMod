@@ -14,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 {
     public class DesertEagle : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", Name);
 
         public override void SetStaticDefaults()
@@ -28,7 +29,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Item.useTime = Item.useAnimation = 45;
             Item.shootSpeed = 15;
             Item.knockBack = 4;
+
             Item.value = Item.sellPrice(0, 0, 50);
+            Item.rare = ItemRarityID.Blue;
+
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.DamageType = DamageClass.Ranged;
             Item.channel = true;
@@ -36,7 +40,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Item.noUseGraphic = true;
             Item.useAmmo = AmmoID.Bullet;
             Item.shoot = ModContent.ProjectileType<DesertEagleHoldout>();
-            Item.rare = ItemRarityID.Blue;
             Item.autoReuse = true;
         }
 

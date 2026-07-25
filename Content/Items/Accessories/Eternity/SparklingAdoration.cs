@@ -64,8 +64,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (fargoPlayer.DeviGrazeBonus > grazeCap)
             {
                 fargoPlayer.DeviGrazeBonus = grazeCap;
-                if (burningDesire && fargoPlayer.StyxCharge)
-                    fargoPlayer.StyxMeter += (int)(FargoSoulsUtil.HighestDamageTypeScaling(Main.LocalPlayer, damage) * 4 * StyxCrown.StyxChargeMultiplier(fargoPlayer.Player, StyxCrown.ChargeContext.Graze)); //as if gaining the damage, times SOU crit
+                player.TryGetModPlayer<StyxPlayer>(out StyxPlayer sp);
+                if (burningDesire && sp.StyxCharge)
+                    sp.StyxMeter += (int)(FargoSoulsUtil.HighestDamageTypeScaling(Main.LocalPlayer, damage) * 4 * StyxCrown.StyxChargeMultiplier()); //as if gaining the damage, times SOU crit
             }
             player.SetCooldown<MasoGraze>(-1); //reset counter whenever successful graze
 

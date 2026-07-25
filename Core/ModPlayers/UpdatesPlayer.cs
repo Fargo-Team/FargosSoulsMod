@@ -302,52 +302,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
             }
 
-            if (StyxCharge)
-            {
-                Player.accDreamCatcher = true; //dps counter is on
-
-                //even if you attack weaker enemies or with less dps, you'll eventually get a charge
-                if (StyxTimer > 0 && --StyxTimer == 1) //yes, 1, to avoid a possible edge case of frame perfect attacks blocking this
-                {
-                    int dps = Player.getDPS();
-                    if (dps != 0)
-                    {
-                        int diff = StyxCrown.MINIMUM_DPS - dps;
-                        if (diff > 0)
-                            StyxMeter += (int)(diff * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DPS) / 2f); //from testing: compared to 1.4.3, this was giving twice as much meter. thus we're halving it
-                    }
-
-                    //if (Player.getDPS() == 0) Main.NewText("bug! styx timer ran with 0 dps, show this to terry");
-                }
-
-                int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                if (StyxMeter > StyxCrown.METER_THRESHOLD)
-                {
-                    StyxMeter -= StyxCrown.METER_THRESHOLD;
-                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] < StyxCrown.MAX_SCYTHES)
-                    {
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, scytheType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[scytheType], -1f);
-                        if (++Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
-                        {
-                            if (!Main.dedServ && StyxSet) // only play max charge sfx with armor
-                                SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, Player.Center);
-                        }
-                    }
-                }
-
-                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
-                {       
-                    StyxMeter = 0;
-                    StyxTimer = 0;
-                    StyxAttackReadyTimer = SuperAttackMaxWindow;
-                }
-            }
-            else
-            {
-                StyxMeter = 0;
-                StyxTimer = 0;
-            }
-
             if (!GaiaSet)
                 GaiaOffense = false;
 

@@ -18,12 +18,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EridanusTimer;
         public bool GaiaSet;
         public bool GaiaOffense;
-        public bool StyxCharge;
-        public bool StyxSet;
-        public int StyxMeter;
-        public int StyxTimer;
-        public int StyxAttackReadyTimer;
-        public const int SuperAttackMaxWindow = 30;
         #endregion
 
         #region minions
@@ -156,7 +150,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DashCD;
 
-        public bool SnowVisual;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;
@@ -375,6 +368,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool LowGround;
         public int FallthroughTimer;
         public bool Illuminated;
+        public bool WendidogSkull;
         public bool Mash;
         public bool GrabDamage;
         public bool[] MashPressed = new bool[4];

@@ -78,6 +78,12 @@ namespace FargowiltasSouls
         public static Mod MagicStorageExtra;
         public static Mod RemnantsMod;
 
+        /// <summary>
+        /// Toggles unfinished contentpieces.
+        /// Disable locally when building for Patreon Betas.
+        /// </summary>
+        public static bool LoadWIP => true;
+
 
         //internal static ModKeybind FreezeKey;
         //internal static ModKeybind GoldKey;
@@ -722,7 +728,8 @@ namespace FargowiltasSouls
             SpawnNPCFromClient,
             SyncShadowChestsList,
             SendCombatText,
-            SyncShadowChestSingle
+            SyncShadowChestSingle,
+            SyncLeaf
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1269,6 +1276,31 @@ namespace FargowiltasSouls
                                 hideOthers.Write(y);
                                 hideOthers.Write(hide);
                                 hideOthers.Send(-1, whoAmI);
+                            }
+                        }
+                        break;
+
+                    case PacketID.SyncLeaf:
+                        {
+                            int i = reader.ReadInt32();
+                            int j = reader.ReadInt32();
+                            Entity entity = Main.player[reader.ReadByte()];
+                            Vector2 playerbottom = reader.ReadVector2();
+                            float oldVelocityY = reader.ReadSingle();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket packet = GetPacket();
+                                packet.Write((byte)PacketID.SyncLeaf);
+                                packet.Write(i);
+                                packet.Write(j);
+                                packet.Write((byte)entity.whoAmI);
+                                packet.WriteVector2(playerbottom);
+                                packet.Write(oldVelocityY);
+                                packet.Send(-1, whoAmI);
+                            }
+                            else
+                            {
+                                Gore.NewGoreDirect(entity.GetSource_TileInteraction(i, j), playerbottom, new Vector2(0, oldVelocityY), GoreID.TreeLeaf_Normal);
                             }
                         }
                         break;

@@ -132,7 +132,10 @@ namespace FargowiltasSouls.Content.Items
             {
                 PatreonPlayer.Lumina_ConsumePotion(player);
                 if (player.HasEffect<StargazerEffect>())
-                    StargazerEffect.StargazerSpawnStars(player, item.healLife);
+                {
+                    int heal = (int)(item.healLife * (!player.HasEffect<HallowEffect>() ? 1f : player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f));
+                    StargazerEffect.StargazerSpawnStars(player, heal);
+                }
 
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
@@ -590,8 +593,14 @@ namespace FargowiltasSouls.Content.Items
                         tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }
             }
-
-            int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
+            int craftsInto = 0;
+            if (SoulsItemSets.MaterialOfImportantItem[item.type] != null)
+            {
+                int timer = (int)(Main.GlobalTimeWrappedHourly * 60);
+                int index = timer / 60;
+                index %= SoulsItemSets.MaterialOfImportantItem[item.type].Count;
+                craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type][index];
+            }
             if (craftsInto > 0)
             {
                 if (tooltips.TryFindTooltipLine("Material", out var materialLine))

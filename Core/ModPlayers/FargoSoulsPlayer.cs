@@ -19,6 +19,7 @@ using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Eridanus;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Dyes;
@@ -67,6 +68,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Vector2 SandsOfTimePosition;
         public int SandsOfTimeChannel;
+        public int SandsOfTimeMapFrame;
 
         public bool IsStandingStill;
         public float AttackSpeed;
@@ -101,8 +103,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int EgyptianFlailCD = 0;
         public int SKSCancelTimer;
-
-        public int RockeaterDistance = EaterLauncher.BaseDistance;
 
         public int The22Incident;
         public bool DevianttIntroduction = false;
@@ -331,10 +331,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             BrambleArmor = false;
             AdeptArmor = false;
             GaiaSet = false;
-            StyxSet = false;
-            StyxCharge = false;
-            if (StyxAttackReadyTimer > 0)
-                StyxAttackReadyTimer--;
             /*if (!Player.HasBuff<RunicRitualBuff>())
             {
                 RunicRitualManaGoal = 0;
@@ -379,7 +375,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             LavaWet = false;
 
             WoodEnchantDiscount = false;
-            SnowVisual = false;
             ApprenticeEnchantActive = false;
             DarkArtistEnchantActive = false;
             CrystalEnchantActive = false;
@@ -544,6 +539,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Swarming = false;
             LowGround = false;
             Illuminated = false;
+            WendidogSkull = false;
             //LihzahrdBlessing = false;
             Berserked = false;
             Stunned = false;
@@ -636,7 +632,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             DevianttIntroduction = false;
 
-            if (!SpawnedCoffinGhost && NPC.AnyNPCs(ModContent.NPCType<CursedCoffin>()))
+            if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {
                 SpawnedCoffinGhost = true;
                 Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CoffinPlayerSoul>(), 0, 0, Player.whoAmI);
@@ -662,9 +658,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             AnabasisCellRevived = false;
 
             EridanusTimer = 0;
-            StyxMeter = 0;
-            StyxTimer = 0;
-            StyxAttackReadyTimer = 0;
             RunicRitualManaGoal = 0;
             RunicRitualManaStored = 0;
             RunicRitualTime = 0;
@@ -903,6 +896,17 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
+            Vector2 screenCenter = Main.screenPosition + Vector2.UnitX * Main.screenWidth / 2 + Vector2.UnitY * Main.screenHeight / 2;
+            if (SandsOfTimePosition != Vector2.Zero && drawInfo.shadow == 0f && screenCenter.Distance(SandsOfTimePosition) < 2000)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    Rectangle pos = new((int)SandsOfTimePosition.X, (int)SandsOfTimePosition.Y, drawInfo.drawPlayer.width, drawInfo.drawPlayer.height);
+                    Dust d = Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(pos), DustID.SandstormInABottle, Alpha: 150, Scale: 1.5f);
+                    d.noGravity = true;
+                }
+            }
+
             if (Shadowflame)
             {
                 if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
@@ -1318,11 +1322,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Main.NewText(text, Color.Yellow);
                     Player.AddBuff(ModContent.BuffType<AbomRebirthBuff>(), 900);
                     retVal = false;
+                    /*
                     for (int i = 0; i < 24; i++)
                     {
                         Projectile.NewProjectile(Player.GetSource_Accessory(AnabasisCellItem), Player.Center, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(4f, 16f),
                             ModContent.ProjectileType<StyxArmorScythe2>(), 0, 10f, Main.myPlayer, -60 - Main.rand.Next(60), -1);
                     }
+                    */
                 }
             }
 
@@ -1439,6 +1445,12 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.body == EquipLoader.GetEquipSlot(Mod, "StyxChestplate", EquipType.Body))
             {
                 drawInfo.bodyGlowMask = ModContent.ItemType<StyxChestplate>();
+                drawInfo.bodyGlowColor = Color.White;
+                drawInfo.armGlowColor = Color.White;
+            }
+            if (Player.body == EquipLoader.GetEquipSlot(Mod, "GaiaPlate", EquipType.Body))
+            {
+                drawInfo.bodyGlowMask = ModContent.ItemType<GaiaPlate>();
                 drawInfo.bodyGlowColor = Color.White;
                 drawInfo.armGlowColor = Color.White;
             }

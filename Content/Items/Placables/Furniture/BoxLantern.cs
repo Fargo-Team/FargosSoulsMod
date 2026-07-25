@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         {
             CreateRecipe()
                 .AddIngredient(ItemID.Chain, 5)
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 6)
+                .AddRecipeGroup(RecipeGroupID.Wood, 6)
                 .AddIngredient(ItemID.Torch)
                 .AddTile(TileID.WorkBenches)
                 .Register();

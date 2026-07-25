@@ -514,8 +514,7 @@ namespace FargowiltasSouls.Core.Globals
                     break;
 
                 case NPCID.Mimic:
-
-                    FargoSoulsUtil.EModeDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
                         ItemID.BandofRegeneration,
                         ItemID.MagicMirror,
                         ItemID.CloudinaBottle,
@@ -527,7 +526,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.IceMimic:
 
-                    FargoSoulsUtil.EModeDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
                         ItemID.IceBoomerang,
                         ItemID.IceBlade,
                         ItemID.IceSkates,

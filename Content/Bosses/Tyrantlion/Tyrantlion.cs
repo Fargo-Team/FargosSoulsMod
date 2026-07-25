@@ -28,10 +28,9 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
     [AutoloadBossHead]
     public class Tyrantlion : ModNPC
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/Tyrantlion", Name);
 
-        public const bool LoadThis = true;
-        public override bool IsLoadingEnabled(Mod mod) => LoadThis;
 
         #region Variables
         public enum States
@@ -1239,7 +1238,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
-            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>(), ModContent.ItemType<MantisBlade>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
         }

@@ -2,14 +2,19 @@ SoulToggler: "[s:FargowiltasSouls/EffectToggler] Переключатель эф
 ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Активные умения"
 
 DeviQuestBoard: {
-	// Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
-	// Title: Quest Board
-	// InfoBlank: Select a Quest!
-	// TaskButton: Tasks
-	// RewardButton: Rewards
-	// SubmitButton: Submit
-	// TasksHeader: Current Tasks
-	// RewardsHeader: Completion Rewards
+	Menu: "[s:FargowiltasSouls/DeviQuestBoard] Доска с заданиями"
+	Title: Доска с заданиями
+	InfoBlank: Выбери задание!
+	TaskButton: Задания
+	RewardButton: Награды
+	SubmitButton: Подтвердить
+	TasksHeader: Текущие задания
+	RewardsHeader: Награды за выполнение
+}
+
+StatSheet: {
+	AttackSpeed: Скорость атаки: {0}%
+	SummonCritical: Шанс крит. удара призывателя: {0}%
 }
 
 Standard: Обычный режим
@@ -24,12 +29,12 @@ HoldShift: Удерживайте Shift, чтобы узнать больше
 Close: Закрыть
 OpenKeybinds: Открыть настройки клавиш
 ActiveSkillMenuButton: Открыть активные умения
-// ModName: "[c/00FFFF:Fargo's Souls] "
+ModName: "[c/00FFFF:Fargo's Souls] "
 ThreatTeleportDeny: Необходимо победить угрозу, чтобы телепортироваться!
 
 TitleLinks: {
-	// Patreon: Patreon
-	// Github: Github
+	Patreon: Patreon
+	Github: Github
 }
 
 ExpandedStandard:

@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -63,17 +64,19 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.scale -= 1 / 20f;
             }
 
-            NPC coffin = Main.npc.FirstOrDefault(n => n.TypeAlive<CursedCoffin>());
-            if (coffin.Alive())
+            if (Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {
-                if (Projectile.Distance(coffin.Center) > coffin.width / 2)
+                if (Main.npc[WorldUpdatingSystem.ActiveCursedCoffin] is NPC coffin)
                 {
-                    Movement(coffin.Center, 0.038f, 8f, 2f, 0.01f, 30);
-                }
-                else
-                {
-                    Projectile.velocity = (coffin.Center - Projectile.Center) * 0.12f;
-                    Projectile.Opacity *= 0.8f;
+                    if (Projectile.DistanceSQ(coffin.Center) > coffin.width * coffin.width / 4)
+                    {
+                        Movement(coffin.Center, 0.038f, 8f, 2f, 0.01f, 30);
+                    }
+                    else
+                    {
+                        Projectile.velocity = (coffin.Center - Projectile.Center) * 0.12f;
+                        Projectile.Opacity *= 0.8f;
+                    }
                 }
             }
             else

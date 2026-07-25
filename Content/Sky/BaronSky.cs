@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Sky
             clouds.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
+            spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
             spriteBatch.Draw(pixel, fullScreen, Color.White);
             spriteBatch.ResetToDefault();
         }

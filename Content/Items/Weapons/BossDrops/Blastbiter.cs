@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -40,6 +41,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public const int MaxCharge = 1000;
         public int Charge = 0;
+        public float OldItemRotation;
+        public float RecoilTime;
         public override void SaveData(TagCompound tag)
         {
             tag.Add("BlastbiterCharge", Charge);
@@ -51,7 +54,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
                 Charge = tag.GetAsInt("BlastbiterCharge");
         }
 
-        public override Vector2? HoldoutOffset() => new Vector2(-2, -4);
+        public override Vector2? HoldoutOffset() => new Vector2(-4, -4);
+
+        public override void UseStyle(Player player, Rectangle heldItemFrame)
+        {
+            if (RecoilTime >= 0)
+                RecoilTime -= 0.18f;
+
+            player.itemLocation -= new Vector2(MathHelper.Lerp(0, 4 * player.direction, RecoilTime), 0).RotatedBy(player.itemRotation);
+            player.itemRotation = OldItemRotation + (RecoilTime * -0.04f * player.direction);
+        }
 
         public override bool CanRightClick() => Main.LocalPlayer.HasItem(ItemID.RottenChunk) && Charge < MaxCharge;
 
@@ -77,7 +89,17 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             if (Charge <= 0)
                 LoadChunk(player);
             Charge--;
+
+            OldItemRotation = (float)Math.Atan2(velocity.Y * player.direction, velocity.X * player.direction) - player.fullRotation;
+            RecoilTime = 1f;
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
+        }
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            Vector2 muzzleOffset = Vector2.Normalize(velocity) * 20f;
+            if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0))
+                position += muzzleOffset;
         }
 
         public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)

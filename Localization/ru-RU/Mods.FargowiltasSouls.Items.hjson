@@ -791,7 +791,7 @@ WizardEnchant: {
 		Улучшенные эффекты указаны в описании
 		«Всё по-честному, без обмана»
 		'''
-	// WizardEffect: ""
+	WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -2562,7 +2562,7 @@ ScremPainting: {
 
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"
 }
 
 TwentyTwoPainting: {
@@ -2650,13 +2650,13 @@ DestroyerGun: {
 	Tooltip:
 		'''
 		Становится длиннее и быстрее при наличии до 3 пустых слотов для миньонов
-		«Старый враг, вынужденный перейти в подчинение...»
+		«Слишком крут, чтоб умереть»
 		'''
 }
 
 Dicer: {
 	DisplayName: Измельчитель
-	Tooltip: «Атака побеждённого врага, подвешенная на ниточке»
+	Tooltip: «Резать надо не траву, а мясо!»
 }
 
 DragonBreath: {
@@ -2694,7 +2694,7 @@ FleshHand: {
 	Tooltip:
 		'''
 		Стреляет лазерами и постепенно призывает диких голодных
-		«Порабощённые прислужники побеждённого врага...»
+		«Рука нужна!?»
 		'''
 }
 
@@ -2703,7 +2703,7 @@ Eyeleash: {
 	Tooltip:
 		'''
 		Раскручивайте, чтобы призывать помощников. Отпустите, чтобы отправить их к своему курсору
-		«Изуродованный труп побеждённого врага...»
+		«Я вижу в темноте, знаешь ли!»
 		'''
 }
 
@@ -2745,7 +2745,7 @@ TheSmallSting: {
 		Шанс 50% сохранить боеприпасы
 		Жало втыкается во врагов, при попадании другого жала в то же место наносит дополнительный урон
 		Урон изменяется в зависимости от вашего пчелиного урона
-		«Брюхо побеждённого врага, нашедшее новое применение...»
+		«Экспертная оценка боли — 4»
 		'''
 }
 
@@ -2756,7 +2756,7 @@ TwinRangs: {
 		Нажмите ЛКМ, чтобы кинуть Спазмаранг, который разрывает врагов
 		Нажмите ПКМ, чтобы запустить Ретиранг, который стреляет лазерами в ближайших врагов
 		Только 3 Ретиранга могут существовать одновременно
-		«Сжатые версии побеждённых врагов...»
+		«Проблем хотите?»
 		'''
 }
 
@@ -2900,7 +2900,7 @@ BigBrainBuster: {
 
 Blender: {
 	DisplayName: Блендер
-	Tooltip: «Награда за шикарный реванш...»
+	Tooltip: «Прямо как в телевизоре!»
 }
 
 DestructionCannon: {
@@ -2928,8 +2928,6 @@ EaterLauncher: {
 	Tooltip:
 		'''
 		Использует ракеты в качестве боеприпасов
-		Стреляет залпом пожиракет
-		Наносит увеличенный урон по врагам, находящимся вне радиуса оружия
 		Шанс 50% сохранить боеприпасы
 		«Награда за шикарный реванш...»
 		'''
@@ -2941,7 +2939,7 @@ Regurgitator: {
 		'''
 		Из ствола вырастают два глаза, стреляющие лазерами в сторону курсора
 		Выращивает внутри себя до 6 голодных. Перестаньте атаковать, чтобы выпустить их	
-		«Порабощённые части побеждённого врага...»
+		«Я твоя муза...»
 		'''
 }
 
@@ -2952,7 +2950,7 @@ GeminiGlaives: {
 		Нажмите ЛКМ, чтобы кинуть Спазмаглефу, которая разрывает врагов
 		Нажмите ПКМ, чтобы запустить Ретиглефу, которая быстро стреляет лазерами в сторону курсора
 		При использовании глеф по очереди атаки усиливаются
-		«Сжатые версии побеждённых врагов...»
+		«Вдвойне получите!»
 		'''
 }
 
@@ -2991,7 +2989,7 @@ LeashofCthulhu: {
 		Раскручивайте, чтобы призывать самонаводящихся прислужников
 		После каждого 3-го попадания привязью, глаз срывается с цепи и рвётся к врагам
 		Без цепи может быть только один глаз
-		«Награда за шикарный реванш...»
+		«Вопрос в том... Видишь ли ты?»
 		'''
 }
 
@@ -3021,7 +3019,7 @@ DiffractorBlaster: {
 
 SlimeSlingingSlasher: {
 	DisplayName: Сыплющая слизневая сабля
-	Tooltip: «Награда за шикарный реванш...»
+	Tooltip: «Носферату!»
 }
 
 TheBigSting: {
@@ -3031,7 +3029,7 @@ TheBigSting: {
 		Использует дротики в качестве боеприпасов
 		Урон изменяется в зависимости от вашего пчелиного урона
 		Имеет 66% шанс не потратить боеприпасы 
-		«Награда за шикарный реванш...»
+		«Это жало проткнёт любую шляпу»
 		'''
 }
 
@@ -3415,7 +3413,7 @@ Blastbiter: {
 		Каждая единица гнили заряжает 100 выстрелов, до 1000 максимум
 		Стреляет кусками, которые поджигаются в полёте
 		Горящие куски наносят больше урона и накладывают на врагов «Гниение»
-		«Гниющие останки побеждённого врага...»
+		«Попробуй-ка собрать ЭТО по кусочкам!»
 		'''
 }
 
@@ -3609,7 +3607,7 @@ ElectricWhip: {
 		{$CommonItemTooltip.Whips}
 		Бьёт прямо и достаёт дальше
 		Попадания по врагам выпускают из ближайших миньонов молнии
-		«Жизненная энергия побеждённого врага...»
+		«Убивают вольты, а не амперы»
 		'''
 }
 
@@ -3739,7 +3737,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Знамя мимика-кактуса
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Мимик-кактус"
 }
 
 CactusStaff: {
@@ -3793,17 +3791,17 @@ DraconicCrystal: {
 
 SoulGuyBody: {
 	DisplayName: Рубашка З
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyHead: {
 	DisplayName: Маска Ч
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 SoulGuyLegs: {
 	DisplayName: Штаны Х
-	// Tooltip: "[i:FargowiltasSouls/Masochist]"
+	Tooltip: "[i:FargowiltasSouls/Masochist]"
 }
 
 TerrysChocolateOrange: {
@@ -3843,12 +3841,12 @@ TreeChainsaw: {
 
 AzureknightsChestpiece: {
 	DisplayName: Нагрудник лазурного рыцаря
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AzureknightsLeggings: {
 	DisplayName: Поножи лазурного рыцаря
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 FortissimoHairpin: {
@@ -3940,17 +3938,17 @@ BurningDesire: {
 
 SquirrelBreastplate: {
 	DisplayName: Нагрудник беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 SquirrelGreaves: {
 	DisplayName: Поножи беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 SquirrelHelmet: {
 	DisplayName: Шлем беличьих технологий
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BrambleBattlemageHat: {
@@ -3983,7 +3981,7 @@ RuneWizardStaff: {
 
 Bounshroom: {
 	DisplayName: Прыгогриб
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BigBounshroom: {
@@ -4073,97 +4071,97 @@ CycleStyle: Нажмите ВВЕРХ/ВНИЗ, чтобы переключит�
 
 PlanksTable: {
 	DisplayName: Стол из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
 	DisplayName: Книжный шкаф из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
 	DisplayName: Стул из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksDresser: {
 	DisplayName: Комод из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksPiano: {
 	DisplayName: Пианино из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksSink: {
 	DisplayName: Раковина из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksSofa: {
 	DisplayName: Диван из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
 	DisplayName: Верстак из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksLamp: {
 	DisplayName: Лампа из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksLantern: {
 	DisplayName: Светильник из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBathtub: {
 	DisplayName: Ванна из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
 	DisplayName: Канделябр из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksCandle: {
 	DisplayName: Свеча из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksChest: {
 	DisplayName: Сундук из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksClock: {
 	DisplayName: Напольные часы из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
 	DisplayName: Дверь из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksToilet: {
 	DisplayName: Унитаз из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBed: {
 	DisplayName: Кровать из живых досок
-	// Tooltip: "{$CycleStyle}"
+	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
 	DisplayName: Потолочный вентилятор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 InteractReset: {
@@ -4259,7 +4257,7 @@ EternalMonolith: {
 
 PlanksPanelWallItem: {
 	DisplayName: Панельная стена из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 Planks: {
@@ -4269,67 +4267,67 @@ Planks: {
 
 TyrantlionRelic: {
 	DisplayName: Реликвия Муравьиного льва-тирана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 TyrantlionMask: {
 	DisplayName: Маска Муравьиного льва-тирана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AcornPile: {
 	DisplayName: Кучка желудей
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksWall: {
 	DisplayName: Стена из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 AbomTrophy: {
 	DisplayName: Трофей Отвратта
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 BaronTrophy: {
 	DisplayName: Трофей Бранного Барона
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 CursedCoffinTrophy: {
 	DisplayName: Трофей Скверного Саркофага
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 DeviTrophy: {
 	DisplayName: Трофей Девиантт
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 EridanusTrophy: {
 	DisplayName: Трофей Эридана
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 LifelightTrophy: {
 	DisplayName: Трофей Жизнесвета
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 MutantTrophy: {
 	DisplayName: Трофей Мутанта
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 TrojanSquirrelTrophy: {
 	DisplayName: Трофей Троянской белки
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksFence: {
 	DisplayName: Забор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 FlonxMountItem: {
@@ -4339,46 +4337,119 @@ FlonxMountItem: {
 
 PlanksPanelFence: {
 	DisplayName: Панельный забор из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 PlanksBeam: {
 	DisplayName: Балка из живых досок
-	// Tooltip: ""
+	Tooltip: ""
 }
 
 Tent: {
 	DisplayName: Навес
-	// Tooltip: ""
+	Tooltip: Небходимы твёрдые блоки с обеих сторон, чтобы поставить
 }
 
 SquirrelSkinCap: {
-	// DisplayName: Squirrel Skin Cap
-	// Tooltip: Increases whip speed by 10%
+	DisplayName: Шапка из беличьей шкуры
+	Tooltip: Увеличивает дальность атаки хлыстов на 10%
 }
 
 Chimes: {
-	// DisplayName: Wind Chimes
-	// Tooltip: ""
+	DisplayName: Ветряные колокольчики
+	Tooltip: ""
 }
 
 StargazersSpectacles: {
-	// DisplayName: Stargazer's Spectacles
-	/* Tooltip:
+	DisplayName: Зеницы звездочёта
+	Tooltip:
 		'''
-		Drinking healing potions generates up to 10 reflective stars
-		10% increased damage and 5% increased critical strike chance while any stars are active
-		Critical strikes deal 10% more damage for each star that exists
-		Stars can absorb half of the used healing potion's health in damage before shattering
-		''' */
+		Употребление зелий лечения создаёт до 10 отражающих звёзд
+		Увеличивает урон на 10% и шанс критического удара на 5%, пока существует хоть одна звезда
+		Критические удары наносят на 10% больше урона за каждую звезду
+		Звёзды способны поглотить урон, равный половине от здоровья, восстановленного зельем, после чего раскалываются
+		'''
 }
 
 SoulLight: {
-	// DisplayName: Ghastlight
-	// Tooltip: Summons a drifted spirit to fight for you
+	DisplayName: Ужасающий свет
+	Tooltip: Призывает дрейфующего духа сражаться за вас
 }
 
 BoxLantern: {
-	// DisplayName: Box Lantern
-	// Tooltip: "{$CycleStyle}"
+	DisplayName: Подвесной фонарь
+	Tooltip: "{$CycleStyle}"
+}
+
+FlonxBanner: {
+	DisplayName: Знамя флонкса
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Флонкс"
+}
+
+HarpoyleBanner: {
+	DisplayName: Знамя гарпульи
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Гарпулья"
+}
+
+VagrantSoulBanner: {
+	DisplayName: Знамя странствующей души
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Странствующая душа"
+}
+
+PlanksSwitch: {
+	DisplayName: Выключатель из живых досок
+	Tooltip: Нажмите <right> по установленному, чтобы подать сигнал
+}
+
+SnowElementalBanner: {
+	DisplayName: Знамя снежного элементаля
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Снежный элементаль"
+}
+
+WendidogBanner: {
+	DisplayName: Знамя вендипса
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Вендипёс"
+}
+
+WendidogSkull: {
+	DisplayName: Череп вендипса
+	Tooltip: Увеличивает частоту появления врагов в два раза
+}
+
+MantisBlade: {
+	DisplayName: Клешня богомола
+	Tooltip:
+		'''
+		Удерживайте, чтобы зарядить, увеличивая урон и дальность
+		Увеличение от зачарования вольфрама менее эффективно
+		'''
+}
+
+LivingLeafPlatform: {
+	DisplayName: Платформа из живых листьев
+	Tooltip: ""
+}
+
+MyPrecious: {
+	DisplayName: Моя прелесть
+	Tooltip: «Mal Liam M.»
+}
+
+APlaceOfReLeaf: {
+	DisplayName: Место разветвления
+	Tooltip: «Joe O. V.»
+}
+
+TheSonOfSquirrel: {
+	DisplayName: Сын беличий
+	Tooltip: «Tru D.»
+}
+
+SiblingCollection: {
+	DisplayName: Семейная коллекция
+	Tooltip:
+		'''
+		«Я так рада, что мы снова вместе, мои дорогие братья!»
+		«Joe O. V.»
+		'''
 }

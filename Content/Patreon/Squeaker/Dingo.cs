@@ -1,6 +1,8 @@
+using System;
+using System.IO;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,7 +19,7 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         bool restingEars = false;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 28;
+            Main.projFrames[Projectile.type] = 7;
             Main.projPet[Projectile.type] = true;
         }
 
@@ -35,7 +37,6 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         }
         public override bool PreAI()
         {
-            //Projectile rambo = Main.projectile[Projectile.Rambo];
             Player player = Main.player[Projectile.owner];
             PatreonPlayer modPlayer = player.GetModPlayer<PatreonPlayer>();
 
@@ -49,7 +50,9 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                 Projectile.timeLeft = 2;
             }
             HandleAnimation();
-            return true;
+
+            player.puppy = false;
+            return base.PreAI();
         }
         private void HandleAnimation()
         {
@@ -69,10 +72,29 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                                 frameDelay = 0;
                             }
                         }
+
+                        Projectile? ramb = Main.projectile.FirstOrDefault(p => p.active && p.type == ModContent.ProjectileType<Rambo>() && p.owner == Projectile.owner, null);
+                        if (ramb != null && Projectile.velocity.Y != 0)
+                        {
+                            Projectile.hide = true;
+                            ramb.ai[2] = 1;
+                        }
                     }
                     break;
                 default: //not flying to player
                     {
+                        Projectile.hide = false;
+
+                        foreach (Projectile p in Main.projectile.Where(p => p.active && p.aiStyle == Projectile.aiStyle && p.whoAmI != Projectile.whoAmI))
+                        {
+                            if (p.Center.Distance(Projectile.Center) < 20 && Math.Abs(p.Center.X - Main.player[Projectile.owner].Center.X) <= 75)
+                            {
+                                if (Projectile.position.X < p.position.X)
+                                    Projectile.position.X -= 1f;
+                                else Projectile.position.X += 1f;
+                            }
+                        }
+
                         if (Projectile.velocity.Y != 0 && column == 6) //falling
                         {
                             goto case 1;

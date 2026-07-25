@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         public override void Update(Player player, ref int buffIndex)
         {
             player.Incapacitate();
+            player.SetCCed();
             player.velocity = player.oldVelocity;
             player.position = player.oldPosition;
 

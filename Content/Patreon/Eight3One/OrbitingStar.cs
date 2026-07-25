@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
 {
     public class OrbitingStar : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.HallowStar);
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -37,9 +36,8 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
         public override bool? CanCutTiles() => false;
 
         public ref float Order => ref Projectile.ai[0];
-        public ref float Total => ref Projectile.ai[1];
+        public ref float StarIframes => ref Projectile.ai[1];
         public ref float StarHealth => ref Projectile.ai[2];
-        public float StarIframes = 60; //starts immune on spawn
         public float VisualHitTimer;
 
         public override void SendExtraAI(BinaryWriter writer)
@@ -57,8 +55,16 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
             Player player = Main.player[Projectile.owner];
             if (player != null && player.Alive() && player.HasEffect<StargazerEffect>())
             {
+                int starCount = 1;
+                foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == Type && p.whoAmI != Projectile.whoAmI && p.owner == Projectile.owner))
+                {
+                    starCount++;
+                    if (p.identity > Projectile.identity)
+                        p.ai[0]++;
+                }
+
                 float distanceFromPlayer = 80;
-                float rotation = Projectile.localAI[0] + MathHelper.Lerp(0, MathHelper.TwoPi, Order / Total);
+                float rotation = player.GetCooldown<StargazerEffect>() + MathHelper.Lerp(0, MathHelper.TwoPi, Projectile.ai[0] / starCount);
                 Vector2 offset = new Vector2(distanceFromPlayer, 0f).RotatedBy(rotation);
                 Vector2 oldCenter = Projectile.Center - offset;
                 Vector2 desiredPos = player.Center + offset;
@@ -66,9 +72,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                 Projectile.Center = desiredPos;
                 Projectile.rotation = Math.Abs(Projectile.localAI[1]) - MathHelper.PiOver2 / 5f;
 
-                Projectile.localAI[0] += 0.05f;
-                if (Projectile.localAI[0] >= MathHelper.Pi)
-                    Projectile.localAI[0] = -MathHelper.Pi;
+                Projectile.ai[0] = 0;
 
                 Projectile.localAI[1] += 0.01f;
                 if (Projectile.localAI[1] >= MathHelper.Pi / 5f)
@@ -104,7 +108,6 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                 if (VisualHitTimer > 0 && Projectile.IsFinalExtraUpdate())
                     VisualHitTimer--;
                 Projectile.frameCounter++;
-                player.SetCooldown<StargazerEffect>(60);
 
                 if (StarIframes <= 0)
                 {
@@ -121,12 +124,12 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Enchanted_Pink, Alpha: 150, Scale: 0.8f);
                         x.Kill();
                         StarIframes = 60;
-                        VisualHitTimer = 10;
+                        VisualHitTimer = 20;
                         break;
                     }
                 }
 
-                if (StarHealth < 0)
+                if (StarHealth <= 0)
                 {
                     for (int i = 0; i < 12; i++)
                         Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Enchanted_Pink, Alpha: 150, Scale: 0.8f);
@@ -140,21 +143,29 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
                     SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.5f }, Projectile.Center);
                     SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.5f }, Projectile.Center);
 
-                    SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.5f }, Projectile.Center);
-                    SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.5f }, Projectile.Center);
+                    foreach (Projectile p in Main.projectile.Where(p => p.active && p.type == ModContent.ProjectileType<OrbitingStar>() && p.owner == player.whoAmI))
+                    {
+                        p.ai[1] = 60;
+                    }
+
                     Projectile.Kill();
-                    StargazerEffect.StargazerSpawnStars(player, -1);
                 }
             }
             else Projectile.Kill();
         }
 
-        public override bool? CanHitNPC(NPC target) => target.damage > 0 ? base.CanHitNPC(target) : false;
+        public override bool? CanHitNPC(NPC target) => target.damage > 0 && StarIframes == 0 ? base.CanHitNPC(target) : false;
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             StarHealth -= target.damage;
+            if (StarHealth > 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item50 with { Pitch = -0.5f }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.DD2_CrystalCartImpact, Projectile.Center);
+            }
             StarIframes = 60;
+            VisualHitTimer = 20;
         }
 
         public override Color? GetAlpha(Color lightColor) => Color.White * (StarIframes > 0 ? 0.5f : 1f);
@@ -163,8 +174,9 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
         {
             Texture2D t = TextureAssets.Projectile[Type].Value;
             SpriteEffects dir = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            float scale = MathHelper.Lerp(Projectile.scale, Projectile.scale * 2f, VisualHitTimer / 10f);
-            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), t.Bounds, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, scale, dir);
+            float scale = MathHelper.Lerp(Projectile.scale, Projectile.scale * 2f, Math.Max(VisualHitTimer / 10f - 1f, 0f));
+            float rot = MathHelper.Lerp(Projectile.rotation, Projectile.rotation + MathHelper.TwoPi, VisualHitTimer / 20f);
+            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), t.Bounds, Projectile.GetAlpha(lightColor), rot, t.Size() / 2, scale, dir);
             return false;
         }
     }

@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoo
                 if (owner.wet && owner.ai[0] == 3)
                 {
                     HoldPos = owner.Center + owner.velocity * 10;
-                    RotatePos = owner.SafeDirectionTo(Main.player[owner.target].Center).ToRotation() + MathHelper.PiOver2;
+                    RotatePos = owner.SafeDirectionTo(owner.Center + owner.velocity).ToRotation() + MathHelper.PiOver2;
                 }
 
                 float speed = owner.ai[0] == 3 ? 1f : (owner.ai[0] == 2 || owner.ai[1] > 0) ? 5 : 2;

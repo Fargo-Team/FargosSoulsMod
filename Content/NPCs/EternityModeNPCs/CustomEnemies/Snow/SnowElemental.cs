@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,41 +13,38 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 {
     public class SnowElemental : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/Snow", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 7;
+        }
         public override void SetDefaults()
         {
-            NPC.frame.Width = 48;
-            NPC.frame.Height = 74;
-            Main.npcFrameCount[Type] = 7;
             NPC.damage = 20;
             NPC.width = 30;
             NPC.height = 30;
-            NPC.value = 50;
+            NPC.value = Item.buyPrice(0, 0, 1, 0);
             NPC.aiStyle = -1;
             NPC.hide = true;
             NPC.knockBackResist = 0.1f;
             NPC.lifeMax = 80;
             NPC.HitSound = SoundID.NPCHit11;
             NPC.DeathSound = SoundID.NPCDeath15;
+            NPC.coldDamage = true;
 
             NPC.ShowNameOnHover = false;
 
             NPC.noGravity = true;
 
-            // TODO:
-            //Banner = Type;
-            //BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            //ItemID.Sets.KillsToBanner[BannerItem] = 50;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<SnowElementalBanner>();
         }
 
-        public override void SetStaticDefaults()
-        {
-            
-        }
+
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
@@ -67,7 +66,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] blocks = [TileID.SnowBlock];
-            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
+            bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneOverworldHeight && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
             
             // check adjacent blocks too
             if (condition)
@@ -150,11 +149,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                                 }
 
                                 NPC.velocity.Y -= 4;
-                                NPC.dontTakeDamage = false;
                                 State = (int)States.Hover;
                                 Timer = 0;
-                                NPC.ShowNameOnHover = true;
-                                NPC.hide = false;
+
                                 NPC.netUpdate = true;
                                 Animation = 0;
 
@@ -164,6 +161,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                                     rot.X *= -1;
                                     NPC.rotation = rot.ToRotation();
                                 }
+                                NPC.localAI[0] = 1;
+
                                 break;
                             }
                         }
@@ -171,6 +170,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     break;
                 case States.Hover: // hover
                     {
+                        NPC.dontTakeDamage = false;
+                        NPC.ShowNameOnHover = true;
+                        NPC.hide = false;
+
                         NPC.knockBackResist = 0.1f;
 
                         Animation = 0;
@@ -215,6 +218,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                         Timer++;
 
                         dir = NPC.rotation.ToRotationVector2().X > 0 ? 1 : -1;
+
+                        if (Timer == 5 && !Main.dedServ)
+                        {
+                            SoundEngine.PlaySound(FargosSoundRegistry.SnowElementalCharge, NPC.Center);
+                        }
 
                         if (Timer < teleTime)
                         {

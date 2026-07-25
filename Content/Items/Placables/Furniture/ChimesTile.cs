@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -38,56 +39,37 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
 
     public class ChimesTileEntity : ModTileEntity
     {
-        public bool MadeSound = false;
         public override bool IsTileValidForEntity(int x, int y)
         {
             Tile tile = Main.tile[x, y];
             return tile.HasTile && tile.TileType == ModContent.TileType<ChimesTile>();
         }
-        public override void NetSend(BinaryWriter writer)
-        {
-            writer.WriteFlags(MadeSound);
-        }
-
-        public override void NetReceive(BinaryReader reader)
-        {
-            reader.ReadFlags(out MadeSound);
-        }
-
         public override void Update()
         {
+            Tile tile = Main.tile[Position];
+
+            if (tile != null && tile.WallType > WallID.None && !WallID.Sets.AllowsWind[tile.WallType])
+                return;
+            if (Position.Y > Main.worldSurface)
+                return;
+
             if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1) 
                 || (Main.windSpeedCurrent >= 0.4f && Main.windSpeedCurrent <= 1))
             {
                 if (WorldGen.genRand.NextBool(70))
                 {
-                    MadeSound = true;
-                    if (MadeSound)
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
-
-                    if (Main.netMode == NetmodeID.Server)
-                    {
-                        NetMessage.SendData(MessageID.TileEntitySharing, number: ID);
-                    }
+                    SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
                 }
             }
             if (Main.windSpeedCurrent < -1 || Main.windSpeedCurrent > 1)
             {
                 if (WorldGen.genRand.NextBool(40))
                 {
-                    MadeSound = true;
-                    if (MadeSound)
-                    {
-                        SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
-                    }
-                    if (Main.netMode == NetmodeID.Server)
-                    {
-                        NetMessage.SendData(MessageID.TileEntitySharing, number: ID);
-                    }
+                    SoundEngine.PlaySound(FargosSoundRegistry.Chimes with { Type = SoundType.Ambient }, Position.ToWorldCoordinates());
                 }
             }
-            MadeSound = false;
         }
+
     }
     public class ChimesTile : ModTile
     {
@@ -111,7 +93,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             TileObjectData.newTile.Origin = new Point16(0, 0);
             TileObjectData.newTile.DrawYOffset = -2;
             TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance<ChimesTileEntity>().Generic_HookPostPlaceMyPlayer;
-            TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom, TileObjectData.newTile.Width, 0);
+            TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidBottom | AnchorType.AlternateTile, TileObjectData.newTile.Width, 0);
+            TileObjectData.newTile.AnchorAlternateTiles = [ModContent.TileType<TentTile>()];
 
             TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
             TileObjectData.newAlternate.AnchorTop = new AnchorData(AnchorType.Platform | AnchorType.PlanterBox, TileObjectData.newTile.Width, 0);
@@ -132,6 +115,16 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         public override void KillMultiTile(int i, int j, int frameX, int frameY)
         {
             ModContent.GetInstance<ChimesTileEntity>().Kill(i, j);
+        }
+
+        public override bool KillSound(int i, int j, bool fail)
+        {
+            if (!fail)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.ChimesBreak with { Type = SoundType.Sound }, new Vector2(i, j).ToWorldCoordinates());
+                return false;
+            }
+            return base.KillSound(i, j, fail);
         }
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {

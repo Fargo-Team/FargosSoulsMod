@@ -36,7 +36,7 @@ Bonez.DisplayName: 骸骨
 MechElectricOrbFriendly.DisplayName: 闪电球
 Dash.DisplayName: 洞察者冲刺
 Dash2.DisplayName: 洞察者冲刺
-// DicerOrbital.DisplayName: The Dicer
+// DicerPetal.DisplayName: The Dicer
 DicerSpray.DisplayName: 切肉机空雷尖刺
 DicerYoyo.DisplayName: 切肉机
 DragonBreathProj.DisplayName: 巨龙之息
@@ -330,7 +330,7 @@ MoonLordNebulaBlaze2.DisplayName: 星云烈焰
 MoonLordSun.DisplayName: 太阳
 MoonLordSunBlast.DisplayName: 太阳爆炸
 MoonLordVortex.DisplayName: 星旋旋涡
-MothDust.DisplayName: 蛾尘
+// MothWave.DisplayName: Moth Wave
 MothronZenith.DisplayName: 天顶剑
 PhantasmalBolt2.DisplayName: 幻影矢
 PhantasmalSphereDeathray.DisplayName: 幻影死亡射线
@@ -601,25 +601,15 @@ ShadowOrbProjectile.DisplayName: 暗影珠
 WillDeathrayBig.DisplayName: 意志死亡射线
 DeviBossProjectile.DisplayName: 戴薇安
 // LifelightLifeblade.DisplayName: Enchanted Lightblade
-LifeBlaster.DisplayName: 生命湮灭炮
-LifeBomb.DisplayName: 生命空雷
-LifeTransitionBomb.DisplayName: 生命空雷
-LifeBombExplosion.DisplayName: 生命空雷
-LifeCageExplosion.DisplayName: 囚笼爆炸
-LifeCageProjectile.DisplayName: 生命囚笼
-LifeCageTelegraph.DisplayName: 生命囚笼预警
-// LifelightBlasterDeathray.DisplayName: Holy Deathray
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
 // LifelightDeathray.DisplayName: Holy Deathray
-LifeCrosshair.DisplayName: 生命瞄准点
-LifeHomingProj.DisplayName: 小妖精
-LifeNeggravProj.DisplayName: 水晶十字
-LifeNuke.DisplayName: 生命炸弹
-LifeProjLarge.DisplayName: 水晶十字
-LifeProjSmall.DisplayName: 曙光子弹
+// HomingPixie.DisplayName: Homing Pixie
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
 LifeRuneHitbox.DisplayName: 生命符文
-LifeScar.DisplayName: 生命雷
 LifeSlurp.DisplayName: 水晶宝石
-LifeSplittingProjSmall.DisplayName: 曙光子弹
 LifeTpTelegraph.DisplayName: 传送预警
 LifeWave.DisplayName: 生命涌波
 MutantBossProjectile.DisplayName: 突变体
@@ -728,7 +718,7 @@ ShadowDash.DisplayName: 暗影冲刺
 SpiritTornado.DisplayName: 心灵龙卷风
 TerrariaSoulMoon.DisplayName: 泰拉之魂月亮
 DeviDevilScythe.DisplayName: 戴薇安恶魔镰刀
-LifeHomingProjSmall.DisplayName: 生命之力的弹幕
+// HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: 生命符文爆炸
 LifeRunespearHitbox.DisplayName: 生命符文矛的碰撞箱
 LifeRunespearExplosion.DisplayName: 生命符文矛的爆炸
@@ -1003,3 +993,7 @@ EmpressRitual.DisplayName: 女皇结界
 // SoulMinion.DisplayName: Drifted Spirit
 // BrainBomb.DisplayName: Brain Bomb
 // NekomiToken.DisplayName: Nekomi Token
+// StyxToken.DisplayName: Styx Token
+// CongregatingPixie.DisplayName: Congregating Pixie
+// MantisBladeProj.DisplayName: Mantis Blade Proj
+// SpiritShot.DisplayName: Spirit Shot

@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle Fizzle = new(SoundsPath + "Fizzle");
         public static readonly SoundStyle BigBounshroom = new SoundStyle(SoundsPath + "BigBounshroom_", 4) with { Volume = 1.5f, MaxInstances = 2 };
         public static readonly SoundStyle Chimes = new SoundStyle(SoundsPath + "Chimes_", 4) with { Volume = 1f, MaxInstances = 8 };
+        public static readonly SoundStyle ChimesBreak = new SoundStyle(SoundsPath + "Chimes_Break", 1) with { Volume = 0.8f, MaxInstances = 2 };
 
         public static readonly SoundStyle Sneeze = new(SoundsPath + "Sneeze");
 
@@ -153,5 +154,8 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle TyrantRumble = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantRumble");
         public static readonly SoundStyle TyrantScoop = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantScoop");
         public static readonly SoundStyle TyrantUnburrow = new SoundStyle(SoundsPath + "Enemies/Tyrantlion/TyrantUnburrow");
+
+        // Enemies
+        public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
     }
 }

@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
 
             const int timeToBeginAttack = 420;
 
-            if (++Counter == timeToBeginAttack)
+            /*if (++Counter == timeToBeginAttack)
             {
                 FargoSoulsUtil.DustRing(npc.Center, 48, DustID.YellowTorch, 9f, default, 3f);
                 npc.netUpdate = true;
@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEcl
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center.X, npc.position.Y + npc.width / 4f, vector2_2.X, vector2_2.Y, ProjectileID.Nail, (int)(npc.defDamage * 0.15), 1f);
                     }
                 }
-            }
+            }*/
         }
     }
 }

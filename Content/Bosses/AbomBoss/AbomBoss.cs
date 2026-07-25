@@ -1,5 +1,10 @@
+using System;
+using System.IO;
+using System.Linq;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -21,9 +26,6 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -48,12 +50,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn");
 
-            Main.npcFrameCount[NPC.type] = 4;
+            Main.npcFrameCount[NPC.type] = 5;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.MustAlwaysDraw[Type] = true;
+
+            NPCID.Sets.TrailCacheLength[Type] = 6;
+            NPCID.Sets.TrailingMode[Type] = 2;
 
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPC.AddDebuffImmunities(
@@ -215,45 +219,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (FargoSoulsUtil.ProjectileExists(ringProj, ModContent.ProjectileType<AbomRitual2>()) == null)
                     ringProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomRitual2>(), 0, 0f, Main.myPlayer, 0f, NPC.whoAmI);
 
-                if (FargoSoulsUtil.ProjectileExists(spriteProj, ModContent.ProjectileType<AbomBossProjectile>()) == null)
-                {
-                    if (Main.netMode == NetmodeID.SinglePlayer)
-                    {
-                        int number = 0;
-                        for (int index = 999; index >= 0; --index)
-                        {
-                            if (!Main.projectile[index].active)
-                            {
-                                number = index;
-                                break;
-                            }
-                        }
-                        if (number >= 0)
-                        {
-                            if (Main.netMode == NetmodeID.SinglePlayer)
-                            {
-                                Projectile projectile = Main.projectile[number];
-                                projectile.SetDefaults(ModContent.ProjectileType<AbomBossProjectile>());
-                                projectile.Center = NPC.Center;
-                                projectile.owner = Main.myPlayer;
-                                projectile.velocity.X = 0;
-                                projectile.velocity.Y = 0;
-                                projectile.damage = 0;
-                                projectile.knockBack = 0f;
-                                projectile.identity = number;
-                                projectile.gfxOffY = 0f;
-                                projectile.stepSpeed = 1f;
-                                projectile.ai[1] = NPC.whoAmI;
-
-                                spriteProj = number;
-                            }
-                        }
-                    }
-                    else //server
-                    {
-                        spriteProj = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<AbomBossProjectile>(), 0, 0f, Main.myPlayer, 0, NPC.whoAmI);
-                    }
-                }
             }
 
             if (Main.LocalPlayer.active && NPC.Distance(Main.LocalPlayer.Center) < 3000f)
@@ -296,9 +261,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     NPC.dontTakeDamage = true;
                     for (int i = 0; i < 5; i++)
                     {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 2.5f);
+                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 2.5f);
                         Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 12f;
+                        Main.dust[d].velocity = Main.rand.NextVector2Circular(30, 30);
                     }
                     if (++NPC.ai[1] > 180)
                     {
@@ -364,9 +329,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     NPC.dontTakeDamage = true;
                     for (int i = 0; i < 5; i++)
                     {
-                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 2.5f);
+                        int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 2.5f);
                         Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 12f;
+                        Main.dust[d].velocity = Main.rand.NextVector2Circular(30, 30);
                     }
                     if (++NPC.ai[1] > 180)
                     {
@@ -386,9 +351,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     {
                         for (int i = 0; i < 5; i++)
                         {
-                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
+                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1.5f);
                             Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 4f;
+                            Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                         }
                         NPC.localAI[3] = 2; //this marks p2
                         /*
@@ -649,9 +614,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            for (int i = 0; i < 44; i++)
+                            for (int i = -5; i < 5; i++)
                             {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(15f, 35f) * Vector2.Normalize(NPC.velocity).RotatedByRandom(MathHelper.ToRadians(40)),
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (40 - Math.Abs(i * 3)) * Vector2.Normalize(NPC.velocity).RotatedBy(MathHelper.ToRadians(8 * i)),
                                     ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: 1);
                             }
 
@@ -696,11 +661,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                                 for (int index1 = 0; index1 < ring; ++index1)
                                 {
                                     Vector2 vector2 = (-Vector2.UnitY.RotatedBy(index1 * 3.14159274101257 * 2 / ring) * new Vector2(8f, 16f)).RotatedBy(NPC.velocity.ToRotation());
-                                    int index2 = Dust.NewDust(NPC.Center, 0, 0, DustID.GemTopaz, 0.0f, 0.0f, 0, new Color(), 1f);
+                                    int index2 = Dust.NewDust(NPC.Center, 0, 0, DustID.InfernoFork);
                                     Main.dust[index2].scale = 3f;
                                     Main.dust[index2].noGravity = true;
                                     Main.dust[index2].position = NPC.Center;
                                     Main.dust[index2].velocity = Vector2.Zero;
+                                    Main.dust[index2].rotation = Main.dust[index2].position.AngleTo(NPC.Center);
                                     //Main.dust[index2].velocity = 5f * Vector2.Normalize(NPC.Center - NPC.velocity * 3f - Main.dust[index2].position);
                                     Main.dust[index2].velocity += vector2 * 1.5f + NPC.velocity * 0.5f;
                                 }
@@ -717,10 +683,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                     for (int i = 0; i < 2; i++)
                     {
-                        int d = Dust.NewDust(NPC.Center - NPC.velocity * Main.rand.NextFloat(), 0, 0, DustID.GemTopaz, 0f, 0f, 0, new Color());
+                        Particle p = new SparkParticle(NPC.Center - NPC.velocity, -NPC.velocity * 0.1f, Color.OrangeRed, (1f + 4f * (1f - NPC.ai[1] / 30f)) / 2f, 35, true, Color.White);
+                        p.Position -= NPC.velocity * i;
+                        p.Scale.Y *= 2;
+                        p.Spawn();
+                        /*int d = Dust.NewDust(NPC.Center - NPC.velocity * Main.rand.NextFloat(), 0, 0, DustID.InfernoFork, 0f, 0f, 0, new Color());
                         Main.dust[d].scale = 1f + 4f * (1f - NPC.ai[1] / 30f);
                         Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 0.1f;
+                        Main.dust[d].velocity *= 0.1f;*/
                     }
 
                     int delay = NPC.localAI[3] <= 1 ? 5 : 5;
@@ -999,9 +969,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         //make warning dust
                         for (int i = 0; i < 5; i++)
                         {
-                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
+                            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1.5f);
                             Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 4f;
+                            Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                         }
                     }
                     break;
@@ -1067,10 +1037,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         {
                             Vector2 dustVel = NPC.ai[3].ToRotationVector2() * j * 3f;
 
-                            for (int i = 0; i < 20; i++)
+                            /*for (int i = 0; i < 20; i++)
                             {
                                 int dust = Dust.NewDust(NPC.Center, 0, 0, DustID.Smoke, dustVel.X, dustVel.Y, 0, default, 3f);
                                 Main.dust[dust].velocity *= 1.4f;
+                            }*/
+
+                            Color purpl = new(102f / 255f, 84f / 255f, 150f / 255f);
+                            for (int i = 0; i < 20; i++)
+                            {
+                                Particle p = new SparkParticle(NPC.Center, dustVel.RotatedByRandom(MathHelper.ToRadians(60)) * Main.rand.NextFloat(3, 8), purpl, Main.rand.NextFloat(2f, 3f), 80, true, Color.White);
+                                p.Spawn();
                             }
 
                             for (int i = 1; i <= max + 2; i++)
@@ -1082,7 +1059,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
                                 for (int k = 0; k < 3; k++)
                                 {
-                                    int d = Dust.NewDust(NPC.Center, 0, 0, DustID.PurpleCrystalShard, vel.X, vel.Y, Scale: 3f);
+                                    int d = Dust.NewDust(NPC.Center, 0, 0, DustID.ShadowbeamStaff, vel.X, vel.Y, Scale: 3f);
                                     Main.dust[d].velocity *= 1.5f;
                                     Main.dust[d].noGravity = true;
                                 }
@@ -1304,9 +1281,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         const int max = 4;
                         for (int i = 0; i < max; i++)
                         {
-                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.PurpleCrystalShard, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
+                            int d = Dust.NewDust(NPC.Center + distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i), 0, 0, DustID.ShadowbeamStaff, NPC.velocity.X * 0.3f, NPC.velocity.Y * 0.3f, newColor: Color.White);
                             Main.dust[d].noGravity = true;
-                            Main.dust[d].scale = 6f - 4f * modifier;
+                            Main.dust[d].velocity *= 0;
+                            Main.dust[d].scale = (6f - 4f * modifier) * 1.3f;
                         }
                     }
 
@@ -1521,9 +1499,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             {
                 for (int i = 0; i < 5; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
+                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1.5f);
                     Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
+                    Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                 }
             }
 
@@ -1663,6 +1641,23 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 NPC.velocity.Y = 24 * Math.Sign(NPC.velocity.Y);
         }
 
+        public static void KillProjectileOutsideBorder(Projectile projectile)
+        {
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+            {
+                if (Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) //p2
+                {
+                    Projectile? ritual = Main.projectile.FirstOrDefault(p => p.active && p.type == ModContent.ProjectileType<AbomRitual>(), null);
+                    if (ritual != null && projectile.Center.Distance(ritual.Center) >= 1400)
+                        projectile.Kill();
+                }
+                else if(projectile.Distance(Main.npc[EModeGlobalNPC.abomBoss].Center) >= 2000)
+                {
+                    projectile.Kill();
+                }
+            }
+        }
+
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
             target.AddBuff(BuffID.Bleeding, 240);
@@ -1672,12 +1667,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void HitEffect(NPC.HitInfo hit)
         {
-            for (int i = 0; i < 3; i++)
+            /*for (int i = 0; i < 3; i++)
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1f);
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1f);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-            }
+                Main.dust[d].velocity *= Main.rand.NextVector2Circular(10, 10);
+            }*/
         }
 
         //public override bool StrikeNPC(ref double damage, int defense, ref float knockback, int hitDirection, ref bool crit)
@@ -1752,41 +1747,62 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void FindFrame(int frameHeight)
         {
-            if (++NPC.frameCounter > 6)
+            if (++NPC.frameCounter >= 6)
             {
                 NPC.frameCounter = 0;
                 NPC.frame.Y += frameHeight;
-                if (NPC.frame.Y >= 4 * frameHeight)
+                if (NPC.frame.Y >= Main.npcFrameCount[Type] * frameHeight)
                     NPC.frame.Y = 0;
             }
         }
 
-        public override void BossHeadSpriteEffects(ref SpriteEffects spriteEffects)
-        {
-            //spriteEffects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-        }
-
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (NPC.IsABestiaryIconDummy)
-            {
-                Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
-                Rectangle rectangle = NPC.frame;
-                Vector2 origin2 = rectangle.Size() / 2f;
-
-                SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-                Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-                return false;
-            }
-
-            /*Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
+            Texture2D texture = TextureAssets.Npc[NPC.type].Value;
             Rectangle rectangle = NPC.frame;
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Vector2 origin = rectangle.Size() / 2f;
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);*/
+            Color color = NPC.GetAlpha(drawColor);
+
+            bool glowAura = NPC.localAI[3] == 2 && WorldSavingSystem.EternityMode;
+
+            if (glowAura)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+
+                Terraria.Graphics.Shaders.ArmorShaderData shader = Terraria.Graphics.Shaders.GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
+                shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
+            }
+
+            for (int i = 0; i < NPCID.Sets.TrailCacheLength[Type]; i++)
+            {
+                Color trailColor;
+                if (glowAura)
+                {
+                    trailColor = Color.White;
+                    trailColor *= 0.5f + 0.5f * (NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                    trailColor.A = 0;
+                }
+                else
+                {
+                    trailColor = color;
+                    trailColor *= (float)(NPCID.Sets.TrailCacheLength[Type] - i) / NPCID.Sets.TrailCacheLength[Type];
+                }
+                Vector2 oldPos = NPC.oldPos[i];
+                float oldRot = NPC.oldRot[i];
+                Main.EntitySpriteDraw(texture, oldPos + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), trailColor, oldRot, origin, NPC.scale, effects, 0);
+            }
+
+            if (glowAura)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            }
+
+            Main.EntitySpriteDraw(texture, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, NPC.rotation, origin, NPC.scale, effects, 0);
 
             if (NPC.localAI[3] == 1) // draw aura
             {

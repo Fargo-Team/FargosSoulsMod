@@ -1549,7 +1549,7 @@ SandsofTime: {
 		Works from inventory or vanity slots:
 		    Grants immunity to Mighty Wind
 		    You respawn twice as fast when no boss is alive
-		    Use and channel for 5 seconds to save your current location
+		    Use for 3 seconds to save your current location
 		    You can teleport to this location by clicking it on the map
 		'Whatever you do, don't drop it'
 		'''
@@ -1557,7 +1557,7 @@ SandsofTime: {
 		'''
 		Grants immunity to Mighty Wind
 		You respawn twice as fast when no boss is alive
-		Use and channel for 5 seconds to save your current location
+		Use for 3 seconds to save your current location
 		You can teleport to this location by clicking it on the map
 		'''
 }
@@ -2538,7 +2538,7 @@ ScremPainting: {
 
 TophatSquirrelBanner: {
 	DisplayName: Tophat Squirrel Banner
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"
 }
 
 TwentyTwoPainting: {
@@ -2904,8 +2904,6 @@ EaterLauncher: {
 	Tooltip:
 		'''
 		Uses rockets for ammo
-		Fires a spread of rockeaters
-		Increased damage to enemies outside the given radius
 		50% chance to not consume ammo
 		'The reward for a mighty rematch...'
 		'''
@@ -3615,7 +3613,7 @@ DarkTome: {
 
 TouhouStaff: {
 	DisplayName: Children of Nature's Eulogy
-	Tooltip: Summons up to five yokais and fairies to fight for you
+	Tooltip: Summons up to five youkai and fairies to fight for you
 }
 
 BaronMask: {
@@ -3711,7 +3709,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	DisplayName: Cactus Mimic Banner
-	Tooltip: ""
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Cactus Mimic"
 }
 
 CactusStaff: {
@@ -4321,12 +4319,12 @@ PlanksBeam: {
 
 Tent: {
 	DisplayName: Tent
-	Tooltip: ""
+	Tooltip: Needs solid tiles on both sides to be placed
 }
 
 SquirrelSkinCap: {
 	DisplayName: Squirrel Skin Cap
-	Tooltip: Increases whip speed by 10%
+	Tooltip: Increases whip range by 10%
 }
 
 Chimes: {
@@ -4353,4 +4351,77 @@ SoulLight: {
 BoxLantern: {
 	DisplayName: Box Lantern
 	Tooltip: "{$CycleStyle}"
+}
+
+FlonxBanner: {
+	DisplayName: Flonx Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+}
+
+HarpoyleBanner: {
+	DisplayName: Harpoyle Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+}
+
+VagrantSoulBanner: {
+	DisplayName: Vagrant Soul Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+}
+
+PlanksSwitch: {
+	DisplayName: Living Wood Planks Switch
+	Tooltip: <right> when placed to signal
+}
+
+SnowElementalBanner: {
+	DisplayName: Snow Elemental Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+}
+
+WendidogBanner: {
+	DisplayName: Wendidog Banner
+	Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+}
+
+WendidogSkull: {
+	DisplayName: Wendidog Skull
+	Tooltip: Doubles enemy spawn rate
+}
+
+MantisBlade: {
+	DisplayName: Mantis Blade
+	Tooltip:
+		'''
+		Hold to charge, increasing damage and range
+		Reduced size benefit from Tungsten Enchantment
+		'''
+}
+
+LivingLeafPlatform: {
+	DisplayName: Living Leaf Platform
+	Tooltip: ""
+}
+
+MyPrecious: {
+	DisplayName: My Precious
+	Tooltip: "'Mal Liam M.'"
+}
+
+APlaceOfReLeaf: {
+	DisplayName: A Place of Re-Leaf
+	Tooltip: "'Joe O. V.'"
+}
+
+TheSonOfSquirrel: {
+	DisplayName: The Son of Squirrel
+	Tooltip: "'Tru D.'"
+}
+
+SiblingCollection: {
+	DisplayName: Sibling Collection
+	Tooltip:
+		'''
+		"I'm glad we're all together again, my dear siblings!"
+		'Joe O. V.'
+		'''
 }

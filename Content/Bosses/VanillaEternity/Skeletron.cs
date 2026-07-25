@@ -155,13 +155,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.life = (int)Math.Round(npc.lifeMax * 0.75f) + 10;
                 }
             }
-            if (npc.ai[1] == 0f)
+            if (Phase < 3 && npc.ai[1] == 0f)
             {
-                if (npc.ai[2] == 800 - 90) //telegraph spin
+                int telegraphTime = 60;
+                if (npc.ai[2] < 800 && npc.ai[2] >= 800 - telegraphTime) //telegraph spin
+                {
+                    npc.velocity *= 0.84f;
+                    if (Math.Abs(npc.Center.X - Target.Center.X) < 400)
+                        npc.velocity.X -= npc.HorizontalDirectionTo(Target.Center) * 0.7f;
+                    npc.rotation += npc.HorizontalDirectionTo(Target.Center) * MathF.Pow(LumUtils.InverseLerp(800 - telegraphTime, 800, npc.ai[2]), 1) * MathF.Tau / 20f;
+                    npc.ai[2]++;
+                    result = false;
+                }
+                /*
+                if (npc.ai[2] == 800 - 90)
                 {
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<TargetingReticle>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
                 }
+                */
                 if (npc.ai[2] < 800 - 5)
                 {
                     ReticleTarget = npc.target;
@@ -1667,7 +1679,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 punch |= head.GetGlobalNPC<SkeletronHead>().P1State == (int)SkeletronHead.State.NormalSlaps && npc.localAI[1] > 0;
                 if (punch)
                 {
-                    rect = new Rectangle(0, 0, punchTexture.Width, punchTexture.Height);
+                    rect = new Rectangle(0, 54 * (chippyMode ? 1 : 0), 56, 54); ;
                     var rot = npc.localAI[0];
                     Vector2 rotDir = rot.ToRotationVector2();
                     if (rotDir.X < 0)

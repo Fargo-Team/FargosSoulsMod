@@ -1,6 +1,7 @@
 using Fargowiltas;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
@@ -48,11 +49,6 @@ namespace FargowiltasSouls.Core.Globals
     {
         #region Variables
         public override bool InstancePerEntity => true;
-
-#pragma warning disable CA2211
-
-        public static int boss = -1;
-#pragma warning restore CA2211
 
         public bool BrokenArmor;
 
@@ -220,11 +216,6 @@ namespace FargowiltasSouls.Core.Globals
         }
         public override bool PreAI(NPC npc)
         {
-            if (npc.boss || npc.type == NPCID.EaterofWorldsHead)
-                boss = npc.whoAmI;
-            if (!FargoUtils.AnyBossAlive())
-                boss = -1;
-
             bool retval = base.PreAI(npc);
             if (TimeFrozen)
             {
@@ -960,6 +951,11 @@ namespace FargowiltasSouls.Core.Globals
                 Main.NewText(maxSpawns);
                 */
             }
+            if (modPlayer.WendidogSkull)
+            {
+                spawnRate /= 2;
+                maxSpawns *= 2;
+            }
 
             if (player.HasEffect<SinisterIconEffect>())
             {
@@ -1209,7 +1205,8 @@ namespace FargowiltasSouls.Core.Globals
 
 
                 case NPCID.Nymph:
-                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 4));
+                    if (FargowiltasSouls.LoadWIP)
+                        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 4));
                     break;
 
                 default:
@@ -1402,6 +1399,29 @@ namespace FargowiltasSouls.Core.Globals
 
             if (shop.NpcType == ModContent.NPCType<LumberJack>())
                 shop.Add(new Item(ModContent.ItemType<HandsomeLumberJack>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
+
+            if (shop.NpcType == NPCID.Painter)
+            {
+                bool decorTab = true;
+                foreach (NPCShop.Entry entry in shop.Entries)
+                {
+                    if (!entry.Item.IsAir && entry.Item.type == ItemID.Paintbrush)
+                    {
+                        decorTab = false;
+                        break;
+                    }
+                }
+                if (!decorTab)
+                    return;
+
+                shop.Add(new Item(ModContent.ItemType<SiblingCollection>())
+                { shopCustomPrice = Item.buyPrice(gold: 1) },
+                    new Condition("Mods.Fargowiltas.Conditions.SiblingPylon", () =>
+                    Condition.NpcIsPresent(ModContent.NPCType<Deviantt>()).Predicate.Invoke()
+                    && Condition.NpcIsPresent(ModContent.NPCType<Abominationn>()).Predicate.Invoke()
+                    && Condition.NpcIsPresent(ModContent.NPCType<Mutant>()).Predicate.Invoke()));
+            }
+
         }
         public override void ModifyActiveShop(NPC npc, string shopName, Item[] items)
         {

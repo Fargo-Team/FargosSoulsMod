@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -81,8 +82,9 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
             string text = Language.GetTextValue("Mods.FargowiltasSouls.Items.MechLure.TooltipTravelingMerchant");
+            int id = TownNPCProfiles.GetHeadIndexSafe(ContentSamples.NpcsByNetId[NPCID.TravellingMerchant]);
             tooltips.Add(new TooltipLine(Mod, "TooltipTravelingMerchant",
-                $"[i:Fargowiltas/TravellingMerchant] [c/AAAAAA:{text}]"));
+                $"[h:{id}] [c/AAAAAA:{text}]"));
         }
     }
 }

@@ -19,7 +19,7 @@ using Terraria.UI;
 using Header = FargowiltasSouls.Core.Toggler.Header;
 using UISearchBar = Fargowiltas.Content.UI.UISearchBar;
 
-namespace FargowiltasSouls.Content.UI
+namespace FargowiltasSouls.Content.UI.SoulToggler
 {
     public class SoulToggler : FargoUI
     {

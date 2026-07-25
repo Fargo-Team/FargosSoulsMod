@@ -13,6 +13,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
+using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.UI.Elements
 {
@@ -24,6 +25,8 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public AccessoryEffect Effect;
         public string Mod;
+
+        public float Opacity = 1f;
 
         public UIToggle(AccessoryEffect effect, string mod)
         {
@@ -51,7 +54,6 @@ namespace FargowiltasSouls.Content.UI.Elements
 
             if (IsMouseHovering)
             {
-
                 if (Main.mouseLeft && Main.mouseLeftRelease)
                 {
                     modPlayer.Toggler.Toggles[Effect].ToggleBool = !modPlayer.Toggler.Toggles[Effect].ToggleBool;
@@ -75,18 +77,18 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
 
 
-            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White);
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White * Opacity);
 
             if (disabledByMinos)
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), Color.Cyan);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), Color.Cyan * Opacity);
             else if ((disabledByPresence && modPlayer.PresenceTogglerTimer <= 50) || disabledByGlobalToggle)
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), toggled ? Color.White : Color.Gray);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), (toggled ? Color.White : Color.Gray) * Opacity);
             else if (toggled)
             {
-                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White * Opacity);
                 if (IsMouseHovering)
                 {
-                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White * Opacity);
                 }
             }
 
@@ -94,8 +96,8 @@ namespace FargowiltasSouls.Content.UI.Elements
             string text = Effect.ToggleDescription;
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
             position += new Vector2(CheckboxTextSpace, 0);
-            position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);
-            Color color = Color.White;
+            //position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);
+            Color color = Color.White * Opacity;
             if (Effect.ToggleItemType > 0)
             {
                 Item item = ContentSamples.ItemsByType[Effect.ToggleItemType];
@@ -124,6 +126,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     text += $" [s:FargowiltasSouls/OncomingMutant]";
                 }
             }
+            //ChatManager.DrawColorCodedStringWithShadow(spriteBatch, Font, text, position, color, 0f, Vector2.Zero, Vector2.One);
             Utils.DrawBorderString(spriteBatch, text, position, color);
 
             if (modPlayer.PresenceTogglerTimer > 0) // draw slash

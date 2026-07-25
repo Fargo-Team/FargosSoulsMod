@@ -124,6 +124,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
+        public bool Toggler_OpenAllTabs = false;
         public bool Toggler_ExtraAttacksDisabled = false;
         public bool Toggler_MinionsDisabled = false;
         public bool Toggler_ExtraJumpsDisabled = false;

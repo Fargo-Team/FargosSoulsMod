@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using ReLogic.Reflection;
+using System.Collections.Generic;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -76,6 +77,6 @@ namespace FargowiltasSouls.Common.Collections
                 ItemID.SoulBottleNight,
                 ItemID.SoulBottleSight
         ]);
-        public static int[] MaterialOfImportantItem = ItemFactory.CreateIntSet(0);
+        public static List<int>[] MaterialOfImportantItem = ItemFactory.CreateCustomSet<List<int>>(null);
     }
 }

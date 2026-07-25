@@ -593,8 +593,14 @@ namespace FargowiltasSouls.Content.Items
                         tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }
             }
-
-            int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
+            int craftsInto = 0;
+            if (SoulsItemSets.MaterialOfImportantItem[item.type] != null)
+            {
+                int timer = (int)(Main.GlobalTimeWrappedHourly * 60);
+                int index = timer / 60;
+                index %= SoulsItemSets.MaterialOfImportantItem[item.type].Count;
+                craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type][index];
+            }
             if (craftsInto > 0)
             {
                 if (tooltips.TryFindTooltipLine("Material", out var materialLine))

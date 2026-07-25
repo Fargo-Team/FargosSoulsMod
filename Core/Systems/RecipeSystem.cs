@@ -317,10 +317,21 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     recipe.DisableDecraft();
                     foreach (var item in recipe.requiredItem)
-                        SoulsItemSets.MaterialOfImportantItem[item.type] = recipe.createItem.type;
+                    {
+                        if (SoulsItemSets.MaterialOfImportantItem[item.type] == null)
+                            SoulsItemSets.MaterialOfImportantItem[item.type] = [];
+                        SoulsItemSets.MaterialOfImportantItem[item.type].Add(recipe.createItem.type);
+                    }
+                        
                     foreach (var i in recipe.acceptedGroups)
+                    {
                         foreach (var itemType in RecipeGroup.recipeGroups[i].ValidItems)
-                            SoulsItemSets.MaterialOfImportantItem[itemType] = recipe.createItem.type;
+                        {
+                            if (SoulsItemSets.MaterialOfImportantItem[itemType] == null)
+                                SoulsItemSets.MaterialOfImportantItem[itemType] = [];
+                            SoulsItemSets.MaterialOfImportantItem[itemType].Add(recipe.createItem.type);
+                        }
+                    }
                 }
 
 

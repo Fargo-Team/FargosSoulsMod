@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (player.channel && !player.noItems && !player.CCed)
             {
                 Projectile.timeLeft = 60;
-                player.SetDummyItemTime(20);
+                player.SetDummyItemTime(player.HeldItem.useTime);
                 player.heldProj = Projectile.whoAmI;
 
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Vector2 position = Projectile.Center + new Vector2(12, Projectile.direction > 0 ? 14 : -14).RotatedBy(Projectile.rotation) + dir * Projectile.width * 0.62f;
 
                 ShootTimer += player.FargoSouls().CachedAttackSpeed;
-                if (ShootTimer > 5 && canShoot)
+                if (canShoot)
                 {
                     canShoot = false;
                     SoundEngine.PlaySound(SoundID.Item156 with { Volume = 0.4f }, Projectile.Center);
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                 }
 
-                if (ShootTimer >= 20)
+                if (ShootTimer >= player.HeldItem.useTime)
                 {
                     canShoot = true;
                     ShootTimer = 0;
@@ -113,6 +113,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Kill();
             }
         }
+
+        public override void OnKill(int timeLeft)
+        {
+            Main.player[Projectile.owner].SetDummyItemTime(Main.player[Projectile.owner].HeldItem.useTime);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
             Player player = Main.player[Projectile.owner];

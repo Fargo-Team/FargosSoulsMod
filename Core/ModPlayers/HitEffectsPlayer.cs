@@ -60,15 +60,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Hexed && HexedInflictor == target.whoAmI)
             {
-                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
-                dust7.velocity.X /= 2f;
-                dust7.noGravity = true;
-                dust7.position.Y += 4f;
-                if (FargoSoulsUtil.CanDeleteProjectile(proj))
-                {
-                    proj.timeLeft = 0;
-                    proj.penetrate = 0;
-                }
+                Dust d = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
             }
 
             ModifyHitNPCBoth(target, ref modifiers, proj.DamageType, proj);

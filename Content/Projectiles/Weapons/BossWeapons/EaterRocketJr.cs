@@ -59,14 +59,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                     for (int i = 0; i < 4; i++)
                     {
-                        Dust f = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.WitherLightning, Scale: 0.6f);
+                        Dust f = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.FireworksRGB, newColor: Color.LawnGreen, Scale: 0.6f);
                         f.velocity *= 2;
                         f.position += Projectile.velocity;
                     }
                 }
                 if (Main.rand.NextBool())
                 {
-                    Dust f = Dust.NewDustPerfect(fuse, DustID.CorruptTorch, Scale: 1.4f);
+                    Dust f = Dust.NewDustPerfect(fuse, DustID.CursedTorch, Scale: 1.4f);
                     f.velocity *= 0.5f;
                     if (Main.rand.NextBool(4))
                         f.scale *= 0.7f;
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void OnKill(int timeLeft)
         {
             bool primed = Timer >= 36;
-            Color color = Color.Lerp(Color.DarkMagenta, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
+            Color color = Color.Lerp(Color.DarkGreen, Color.Black, Main.rand.NextFloat(0.3f, 0.7f));
             int lifetime = Main.rand.Next(20, 50);
             new SmokeParticle(Projectile.Center, Vector2.One.RotatedByRandom(MathHelper.Pi) + Projectile.velocity / 5, color, lifetime, Timer >= 36 ? 1.2f : 0.6f, 0.01f, Main.rand.NextFloat(MathF.Tau)).Spawn();
             SoundEngine.PlaySound(primed ? SoundID.Item45 : SoundID.Item118, Projectile.Center);
@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 int type = Main.rand.NextFromList(DustID.CorruptGibs, DustID.CorruptionThorns, DustID.CorruptPlants);
                 if (primed && Main.rand.NextBool())
-                    type = DustID.CorruptTorch;
+                    type = DustID.CursedTorch;
 
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, type, Scale: 1.4f);
                 d.velocity *= Timer > 36 ? 3 : 1.5f;
@@ -138,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
                 if (primed && i % 2 == 0)
                 {
-                    Dust f = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.WitherLightning, Scale: 0.6f);
+                    Dust f = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.FireworksRGB, newColor: Color.LawnGreen, Scale: 0.6f);
                     f.velocity *= 3;
                     f.position += Projectile.velocity;
                 }
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (Timer >= 36 && Timer < 48)
                 flareup = MathHelper.Lerp(0, 1, Math.Abs(Timer - 48) / 12);
 
-            Color c = Color.Lerp(Color.Transparent, Color.Plum, flareup);
+            Color c = Color.Lerp(Color.Transparent, Color.Lerp(Color.LawnGreen, Color.White, 0.3f), flareup);
             float scale = Projectile.scale + flareup / 3;
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, Projectile.GetAlpha(lightColor), Projectile.rotation, texture.Size() / 2, scale, spriteEffects, 0);

@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Common.Configs;
+﻿using System;
+using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
@@ -20,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             Projectile.width = Projectile.height = 12;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 60;
+            Projectile.timeLeft = 300;
         }
 
         public ref float AuraSize => ref Projectile.ai[0];
@@ -28,10 +29,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
 
         public override void AI()
         {
-            AuraSize += 30;
-            if (AuraSize >= 800)
+            AuraSize += 10;
+            if (AuraSize >= 600)
             {
-                Projectile.alpha += 50;
+                Projectile.alpha += 10;
                 if (Projectile.alpha >= 255)
                     Projectile.Kill();
             }
@@ -43,11 +44,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
                 case 0: debuff = BuffID.Confused; secs = 7; break;
                 case 1: debuff = BuffID.Blackout; secs = 10; break;
                 case 2: debuff = BuffID.VortexDebuff; secs = 7; break;
-                case 3: debuff = BuffID.Cursed; secs = 4; break;
-                case 4: debuff = BuffID.Webbed; secs = 2; break;
+                case 3: debuff = BuffID.Cursed; secs = 3; break;
+                case 4: debuff = BuffID.Webbed; secs = 1.5f; break;
                 case 5: debuff = ModContent.BuffType<ClippedWingsBuff>(); secs = 8; break;
-                case 6: debuff = ModContent.BuffType<SqueakyToyBuff>(); secs = 4; break;
-                case 7: debuff = ModContent.BuffType<HexedBuff>(); secs = 6; break;
+                case 6: debuff = ModContent.BuffType<SqueakyToyBuff>(); secs = 5; break;
+                case 7: debuff = ModContent.BuffType<HexedBuff>(); secs = 5; break;
                 case 8: debuff = ModContent.BuffType<MarkedforDeathBuff>(); secs = 12; break;
                 case 9: debuff = ModContent.BuffType<BerserkedBuff>(); secs = 9; break;
             }
@@ -55,24 +56,24 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
             if (WorldSavingSystem.MasochistModeReal)
                 secs *= 1.5f;
 
-            foreach (Player p in Main.ActivePlayers)
-            {
-                if (p.Alive() && Projectile.Distance(p.Center) < AuraSize && !p.creativeGodMode && (!p.HasBuff(debuff) || debuff == BuffID.Shimmer))
-                {
-                    if (!p.HasBuff(debuff) && !p.buffImmune[debuff])
-                        PlayerDust(p);
-
-                    if (!p.HasBuff(debuff) || debuff == BuffID.Shimmer)
-                    {
-                        FargoSoulsUtil.AddDebuffFixedDuration(p, debuff, (int)(secs * 60));
-                        if (debuff == ModContent.BuffType<HexedBuff>())
-                            p.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
-                    }
-                }
-            }
-
             if (Projectile.alpha == 0)
             {
+                foreach (Player p in Main.ActivePlayers)
+                {
+                    if (p.Alive() && Projectile.Distance(p.Center) < AuraSize && (Projectile.Distance(p.Center) > AuraSize * 0.8f || AuraSize <= 30f) && !p.creativeGodMode && (!p.HasBuff(debuff) || debuff == BuffID.Shimmer))
+                    {
+                        if (!p.HasBuff(debuff) && !p.buffImmune[debuff])
+                            PlayerDust(p);
+
+                        if (!p.HasBuff(debuff) || debuff == BuffID.Shimmer)
+                        {
+                            FargoSoulsUtil.AddDebuffFixedDuration(p, debuff, (int)(secs * 60));
+                            if (debuff == ModContent.BuffType<HexedBuff>())
+                                p.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+                        }
+                    }
+                }
+
                 Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(AuraSize, AuraSize), DustID.WitherLightning);
                 d.noGravity = true;
                 d.noLight = true;

@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.velocity = speed * rotation.ToRotationVector2();
             }
 
-            if (Projectile.timeLeft == /*ContentSamples.ProjectilesByType[Type].timeLeft*/600 - 1)
+            if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft)
             {
                 for (int j = 0; j < 3; j++)
                 {
@@ -88,7 +88,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Main.dust[dustId].noGravity = true;
             Main.dust[dustId].velocity *= 0;*/
 
-            if (Projectile.Opacity > 0.2f)
+            if (Projectile.Opacity > 0.3f)
             {
                 float max = 3;
                 for (int i = 0; i < max; i++)

@@ -106,8 +106,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                 {
                     if (ReversingAnimation % 6 == 0)
                     {
+                        float progress = ReversingAnimation / 60f;
+                        float x = MathHelper.Lerp(0, 1600, progress) * -Math.Sign(Main.windSpeedCurrent);
+                        x += Main.rand.NextFloat(-60, 60);
                         npc.TargetClosest();
-                        Vector2 pos = target.Center + new Vector2(Main.rand.NextFloat(0, 1600) * -Math.Sign(Main.windSpeedCurrent), -Main.rand.NextFloat(600, 800));
+                        Vector2 pos = target.Center + Vector2.UnitX * x + Vector2.UnitY * -Main.rand.NextFloat(600, 800);
 
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(npc.GetSource_FromAI(), pos, new(Main.rand.NextFloat(-4, 4), Main.rand.NextFloat(0, 4)), ModContent.ProjectileType<BoneRain>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
@@ -132,7 +135,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
             if (npc.ai[0] == 1)
             {
-                CurrentAttack = Main.rand.Next(0, 2);
+                if (CurrentAttack == 0)
+                    CurrentAttack = Main.rand.Next(1, 3);
+                else
+                    CurrentAttack = CurrentAttack == 1 ? 2 : 1;
                 ReversingAnimation = 0;
                 NetSync(npc);
             }

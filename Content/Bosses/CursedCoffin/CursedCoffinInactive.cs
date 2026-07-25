@@ -64,6 +64,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (WorldSavingSystem.VagrantSoulCount >= 2 && Player.FindClosest(NPC.position, NPC.width, NPC.height) is byte p && ((int)p).IsWithinBounds(Main.maxPlayers) && Main.player[p] is Player player && player.Alive() && CoffinArena.Rectangle.Contains((int)player.Center.X / 16, (int)player.Center.Y / 16))
             {
                 NPC.Transform(ModContent.NPCType<CursedCoffin>());
+                WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
                 SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, NPC.Center);
                 if (NPC.ModNPC is CursedCoffin coffin)
                     coffin.LockVector1 = NPC.Center + Vector2.UnitY * 16;

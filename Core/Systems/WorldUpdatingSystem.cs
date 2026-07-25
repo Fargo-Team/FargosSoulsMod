@@ -173,7 +173,10 @@ namespace FargowiltasSouls.Core.Systems
                         {
                             float xDif = MathF.Abs(player.Center.X - coffinArenaCenter.X);
                             if (noCoffin && xDif < 2500 && Math.Abs(player.Center.Y - coffinArenaCenter.Y) < 2500)
+                            {
                                 NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
+                            }
+                                
                             if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
                             {
                                 ShiftingSandEvent = true;

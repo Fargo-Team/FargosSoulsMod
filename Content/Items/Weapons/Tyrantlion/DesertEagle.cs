@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
     public class DesertEagleHoldout : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Tyrantlion", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Tyrantlion", Name);
         public int frameX = 0;
         public override void SetStaticDefaults()
         {
@@ -227,7 +227,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            Texture2D glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", Name + "_glow").Value;
+            Texture2D glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Tyrantlion", Name + "_glow").Value;
             Rectangle rect = new(Projectile.width * frameX, Projectile.height * Projectile.frame, Projectile.width, Projectile.height);
 
             Player player = Main.player[Projectile.owner];
@@ -236,7 +236,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
             Main.EntitySpriteDraw(texture, Projectile.GetDrawPosition().Floor(), rect, lightColor, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
             Main.EntitySpriteDraw(glowMask, Projectile.GetDrawPosition().Floor(), rect, Color.White, Projectile.rotation, rect.Size() / 2f, Projectile.scale, effect);
 
-            Texture2D muzzleFlash = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/Tyrantlion", "DesertEagleMuzzleFlash").Value;
+            Texture2D muzzleFlash = FargoAssets.GetTexture2D("Content/Items/Weapons/Tyrantlion", "DesertEagleMuzzleFlash").Value;
             if (Projectile.frame == 0 && Projectile.ai[2] != -1)
             {
                 Rectangle muzzleRect = new(0, 26 * Main.rand.Next(0, 3), 24, 26);

@@ -4455,6 +4455,6 @@ SiblingCollection: {
 }
 
 BaronMonolith: {
-	// DisplayName: Weather Radar
-	// Tooltip: "'Sustain the winds of a hurricane'"
+	DisplayName: Погодный радар
+	Tooltip: «Поддерживает ветра урагана»
 }

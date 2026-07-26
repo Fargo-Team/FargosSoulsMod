@@ -1,4 +1,7 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -9,11 +12,81 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
+namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 {
+    public class SisypheanFist : SoulsItem
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
+        private int delay = 0;
+        private bool LastMouse = false;
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
+
+        public override void SetDefaults()
+        {
+            Item.damage = 70;
+            Item.width = 20;
+            Item.height = 20;
+            Item.useTime = 30;
+            Item.useAnimation = 20;
+            Item.channel = true;
+            Item.noMelee = true;
+            Item.useStyle = ItemUseStyleID.Shoot;
+            Item.shoot = ModContent.ProjectileType<SandstoneBoulder>();
+            Item.DamageType = DamageClass.Melee;
+            Item.rare = ItemRarityID.Green;
+            Item.autoReuse = true;
+            Item.noUseGraphic = true;
+            Item.knockBack = 10f;
+            Item.value = Item.sellPrice(0, 2);
+        }
+
+        public override void HoldItem(Player player)
+        {
+            if (LastMouse && !Main.mouseLeft && delay == 0)
+            {
+                delay = (int)MathF.Ceiling(85f / player.FargoSouls().CachedAttackSpeed);
+            }
+            if (delay > 0)
+            {
+                delay--;
+            }
+            LastMouse = Main.mouseLeft;
+            base.HoldItem(player);
+        }
+
+        public override bool CanUseItem(Player player)
+        {
+            // Stupid grounded checks
+            bool grounded = player.velocity.Y == 0 && !player.mount.Active && player.gravDir > 0 && player.grapCount == 0;
+
+            Tile tile = Framing.GetTileSafely(player.Bottom);
+            Tile tile2 = Framing.GetTileSafely(player.BottomLeft);
+            Tile tile3 = Framing.GetTileSafely(player.BottomRight);
+            bool notPlatforms = !isPlatform(tile.TileType) && !isPlatform(tile2.TileType) && !isPlatform(tile3.TileType);
+
+            return grounded && notPlatforms && delay <= 0 && base.CanUseItem(player);
+
+            static bool isPlatform(int tileType)
+            {
+                return tileType == TileID.Platforms || tileType == TileID.PlanterBox;
+            }
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe().AddIngredient<CursedCoffinBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
+        }
+    }
+
     public class SandstoneBoulder : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
         private bool launched = false;
         private int bounceCount = 0;
 
@@ -162,6 +235,73 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             SoundEngine.PlaySound(SoundID.Item69, Projectile.Center);
             base.OnSpawn(source);
+        }
+    }
+
+    public class SandstoneShrapnel : ModProjectile
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name + "1");
+        public override void SetDefaults()
+        {
+            Projectile.width = 22;
+            Projectile.height = 24;
+            Projectile.friendly = true;
+            Projectile.penetrate = 2;
+            Projectile.ignoreWater = true;
+            Projectile.extraUpdates = 1;
+            Projectile.DamageType = DamageClass.Melee;
+        }
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (Projectile.ai[1] == 2)
+            {
+                Projectile.width = 16;
+                Projectile.height = 16;
+            }
+            else if (Projectile.ai[1] == 3)
+            {
+                Projectile.width = 12;
+                Projectile.height = 20;
+            }
+            else if (Projectile.ai[1] == 4)
+            {
+                Projectile.width = 18;
+                Projectile.height = 20;
+            }
+            base.OnSpawn(source);
+        }
+
+        public override void AI()
+        {
+            Projectile.velocity.Y += 0.4f;
+            Projectile.velocity.X *= 0.98f;
+            Projectile.rotation += 0.2f;
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            for (int i = 0; i < 5; i++)
+            {
+                Dust.NewDust(Projectile.Center, 10, 10, DustID.t_Honey);
+            }
+            base.OnKill(timeLeft);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D tex;
+            if (Projectile.ai[1] != 0)
+            {
+                tex = FargoAssets.GetTexture2D("Content/Items/Weapons/Coffin", GetType().Name + Projectile.ai[1]).Value;
+            }
+            else
+            {
+                tex = FargoAssets.GetTexture2D("Content/Items/Weapons/Coffin", GetType().Name + 1).Value;
+            }
+            FargoSoulsUtil.DrawTexture(Main.spriteBatch, tex, 0, Projectile, lightColor, true);
+            return false;
         }
     }
 }

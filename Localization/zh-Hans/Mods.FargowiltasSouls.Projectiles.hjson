@@ -710,7 +710,7 @@ RoyalSubjectProjectile.DisplayName: 贵重物品
 SandstoneBoulder.DisplayName: 砂岩巨石
 SandstoneShrapnel.DisplayName: 砂岩弹片
 EgyptianFlailProjectile.DisplayName: 奥西里斯沃壤鞭子
-SpiritBow.DisplayName: 灵魂弓
+// SpiritLongbowHoldout.DisplayName: Spirit Bow
 TimberBranch.DisplayName: 森林树枝
 CosmosForceMoon.DisplayName: 宇宙之力月亮
 GladiatorSpirit.DisplayName: 角斗士灵魂

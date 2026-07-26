@@ -22,6 +22,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;

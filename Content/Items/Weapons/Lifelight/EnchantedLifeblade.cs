@@ -1,27 +1,74 @@
-﻿using FargowiltasSouls.Assets.Textures;
+using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
+namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
+    public class EnchantedLifeblade : SoulsItem
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
+
+        public override void SetStaticDefaults()
+        {
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 5));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ItemID.Sets.BonusAttackSpeedMultiplier[Item.type] = 0.25f;
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
+        public override void SetDefaults()
+        {
+            Item.width = 80;
+            Item.height = 80;
+            Item.damage = 53;
+            Item.knockBack = 3f;
+            Item.useStyle = ItemUseStyleID.Swing;
+            Item.useAnimation = Item.useTime = 40;
+            Item.DamageType = DamageClass.Melee;
+            Item.autoReuse = true;
+            Item.noUseGraphic = true;
+            Item.noMelee = true;
+            //Item.channel = true;
+            Item.UseSound = SoundID.Item1;
+            Item.rare = ItemRarityID.LightPurple;
+            Item.value = Item.sellPrice(0, 10, 0, 0);
+            Item.shoot = ModContent.ProjectileType<EnchantedLifebladeProjectile>();
+            Item.shootSpeed = 30f;
+        }
+        public override void AddRecipes()
+        {
+            CreateRecipe().AddIngredient<LifelightBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
+        }
+    }
 
     public class EnchantedLifebladeProjectile : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Lifelight", Name);
         public bool PlayedSound = false;
+
+        public static Asset<Texture2D> glowMask;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Items/Weapons/Lifelight", Name + "_glow");
         }
         public override void SetDefaults()
         {
@@ -162,34 +209,34 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+            int height = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int frame = height * Projectile.frame; //ypos of upper left corner of sprite to draw
+            Rectangle rectangle = new(0, frame, texture.Width, height);
+            Vector2 origin = rectangle.Size() / 2f;
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+            Color color = Projectile.GetAlpha(lightColor);
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i += 0.5f)
             {
-                Color color27 = new Color(255, 51, 153) * Projectile.Opacity * 0.5f;
-                color27.A = (byte)(color26.A / 2);
+                Color afterImageColor = new Color(255, 51, 153) * Projectile.Opacity * 0.5f;
+                afterImageColor.A = (byte)(color.A / 2);
                 float fade = (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
-                color27 *= fade * fade;
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
-                if (max0 < 0)
+                afterImageColor *= fade * fade;
+                int max = (int)i - 1;//Math.Max((int)i - 1, 0);
+                if (max < 0)
                     continue;
-                float num165 = Projectile.oldRot[max0];
-                Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
+                float num165 = Projectile.oldRot[max];
+                Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max], 1 - i % 1);
                 center += Projectile.Size / 2;
-                Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), afterImageColor, num165, origin, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
+            Main.EntitySpriteDraw(glowMask.Value, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects, 0);
             return false;
         }
     }

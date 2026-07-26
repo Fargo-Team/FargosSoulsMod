@@ -4561,6 +4561,6 @@ SiblingCollection: {
 }
 
 BaronMonolith: {
-	// DisplayName: Baron Monolith
-	// Tooltip: ""
+	// DisplayName: Weather Radar
+	// Tooltip: "'Sustain the winds of a hurricane'"
 }

@@ -188,6 +188,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                             int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
                             Main.gore[i].timeLeft = 5;
+                            player.ApplyItemAnimation(player.HeldItem);
                             Projectile.ai[1] = player.itemAnimationMax;
                             Projectile.netUpdate = true;
                         }

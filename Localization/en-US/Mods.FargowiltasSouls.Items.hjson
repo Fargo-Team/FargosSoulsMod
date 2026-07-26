@@ -4425,3 +4425,8 @@ SiblingCollection: {
 		'Joe O. V.'
 		'''
 }
+
+BaronMonolith: {
+	DisplayName: Weather Radar
+	Tooltip: "'Sustain the winds of a hurricane'"
+}

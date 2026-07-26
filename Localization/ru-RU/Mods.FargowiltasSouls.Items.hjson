@@ -4453,3 +4453,8 @@ SiblingCollection: {
 		«Joe O. V.»
 		'''
 }
+
+BaronMonolith: {
+	// DisplayName: Baron Monolith
+	// Tooltip: ""
+}

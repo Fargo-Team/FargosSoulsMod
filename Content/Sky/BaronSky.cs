@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths;
 using FargowiltasSouls.Core.Globals;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -58,7 +59,9 @@ namespace FargowiltasSouls.Content.Sky
         {
             const float increment = 0.01f;
 
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
+            Main.LocalPlayer.TryGetModPlayer<BaronMonolithPlayer>(out BaronMonolithPlayer b);
+            bool active = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()) || b.baronMonolith > 0;
+            if (active)
             {
                 if (++SkyBoltTimer > SkyBoltMaxTime)
                 {

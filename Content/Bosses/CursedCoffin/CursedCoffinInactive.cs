@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public partial class CursedCoffinInactive : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         public override void SetStaticDefaults()
         {

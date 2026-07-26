@@ -372,20 +372,19 @@ namespace FargowiltasSouls
                     [ModContent.ItemType<MechLure>()],
                     false
                 );
-                if (CursedCoffin.Enabled)
-                {
-                    Add("Boss",
-                    "CursedCoffin",
-                    //TODO: ADD LOOT
-                    [ModContent.NPCType<CursedCoffin>()],
-                    () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
-                    () => true,
-                    [],
-                    [ModContent.ItemType<CursedArtifact>()],
-                    false
+
+                Add("Boss",
+                "CursedCoffin",
+                //TODO: ADD LOOT
+                [ModContent.NPCType<CursedCoffin>()],
+                () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
+                () => true,
+                [],
+                [ModContent.ItemType<CursedArtifact>()],
+                false
                 //"Content/NPCs/Challengers/CursedCoffin"
                 );
-                }
+                
 
                 #endregion challengers
 

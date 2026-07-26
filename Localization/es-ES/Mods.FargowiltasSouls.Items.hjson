@@ -3258,14 +3258,14 @@ CrystallineCongregation: {
 	// DisplayName: Crystalline Congregation
 	/* Tooltip:
 		'''
-		Summon up to 30 crystals near your mouse cursor that home towards you 
+		Conjures up to 30 pixies near your cursor that home towards you 
 		Release the button to send them towards your cursor
 		''' */
 }
 
 EnchantedLifeblade: {
 	// DisplayName: Enchanted Lifeblade
-	// Tooltip: A living blade that will attack your mouse position
+	// Tooltip: A living blade that will attack your cursor
 }
 
 KamikazePixieStaff: {
@@ -3277,8 +3277,8 @@ Lightslinger: {
 	// DisplayName: Lightslinger
 	/* Tooltip:
 		'''
-		Converts bullets to hallowed shots of light
-		After hitting 40 shots, <right> to fire a lightbomb
+		Converts bullets to pixies
+		After hitting 40 pixies, <right> to fire a pixiebomb
 		25% chance to not consume ammo
 		''' */
 }

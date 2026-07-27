@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Mine");
             Main.projFrames[Type] = 16;
         }
         public override void SetDefaults()

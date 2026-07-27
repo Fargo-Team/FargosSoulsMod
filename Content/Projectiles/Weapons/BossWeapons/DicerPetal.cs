@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            Projectile.localAI[0] = reader.Read();
+            Projectile.localAI[0] = reader.ReadSingle();
         }
 
         public override void AI()

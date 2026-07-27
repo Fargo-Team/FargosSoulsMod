@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 if (ReleaseState) //happens regardless of mouse click
                 {
-                    if (ReleaseHungry > 0 && Timer >= -200 && FargoSoulsUtil.HostCheck)
+                    if (ReleaseHungry > 0 && Timer >= -200 && Projectile.owner == Main.myPlayer)
                     {
                         Vector2 vel = velocity;
                         if (HungryCounter == 2)

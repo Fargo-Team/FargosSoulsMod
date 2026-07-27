@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronWhirlpool";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Mine");
             Main.projFrames[Type] = 16;
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 99999999;
         }

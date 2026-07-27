@@ -4429,3 +4429,8 @@ BaronMonolith: {
 	DisplayName: Weather Radar
 	Tooltip: "'Sustains the winds of a hurricane'"
 }
+
+OmmatophoreStaff: {
+	DisplayName: Ommatophore Staff
+	Tooltip: ""
+}

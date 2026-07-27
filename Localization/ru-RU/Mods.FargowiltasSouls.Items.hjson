@@ -4458,3 +4458,8 @@ BaronMonolith: {
 	DisplayName: Погодный радар
 	Tooltip: «Поддерживает ветра урагана»
 }
+
+OmmatophoreStaff: {
+	// DisplayName: Ommatophore Staff
+	// Tooltip: ""
+}

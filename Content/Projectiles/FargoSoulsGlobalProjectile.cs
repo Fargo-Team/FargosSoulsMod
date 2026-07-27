@@ -992,6 +992,62 @@ namespace FargowiltasSouls.Content.Projectiles
             return retVal;
         }
 
+        public override bool PreDrawExtras(Projectile projectile)
+        {
+            switch (projectile.type)
+            {
+                case ProjectileID.RedCounterweight:
+                case ProjectileID.BlackCounterweight:
+                case ProjectileID.BlueCounterweight:
+                case ProjectileID.GreenCounterweight:
+                case ProjectileID.PurpleCounterweight:
+                case ProjectileID.YellowCounterweight:
+                    {
+                        Player player = Main.player[projectile.owner];
+                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
+                        {
+                            Texture2D stringTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderString").Value;
+                            Vector2 position = projectile.Center;
+                            Vector2 mountedCenter = Main.player[projectile.owner].MountedCenter + Vector2.UnitY * 6;
+                            Rectangle? sourceRectangle = new Rectangle?();
+                            float scale = projectile.scale * 0.8f;
+                            Vector2 origin = new(stringTexture.Width * scale * 0.5f, stringTexture.Height * scale * 0.5f);
+                            float num1 = stringTexture.Width * scale;
+                            Vector2 vector2_4 = mountedCenter - position;
+                            float rotation = (float)Math.Atan2(vector2_4.Y, vector2_4.X) - MathHelper.PiOver2;
+                            bool draw = true;
+                            if (float.IsNaN(position.X) && float.IsNaN(position.Y))
+                                draw = false;
+                            if (float.IsNaN(vector2_4.X) && float.IsNaN(vector2_4.Y))
+                                draw = false;
+                            while (draw)
+                            {
+                                if ((double)vector2_4.Length() < (double)num1 + 1.0)
+                                {
+                                    draw = false;
+                                }
+                                else
+                                {
+                                    Vector2 vector2_1 = vector2_4;
+                                    vector2_1.Normalize();
+                                    position += vector2_1 * num1;
+                                    vector2_4 = mountedCenter - position;
+                                    Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
+                                    color2 = projectile.GetAlpha(color2);
+
+                                    //todo: compatability with colored string accessories
+                                    Main.EntitySpriteDraw(stringTexture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, scale, SpriteEffects.None, 0);
+                                }
+                            }
+                            return false;
+                        }
+                        break;
+                    }
+                default: 
+                    break;
+            }
+            return base.PreDrawExtras(projectile);
+        }
 
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
@@ -1009,17 +1065,12 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (player.HeldItem.type == ModContent.ItemType<Blender>())
                         {
                             Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderProj3").Value;
-                            Rectangle rectangle = new(0, 0, texture2D13.Width, texture2D13.Height);
-                            Vector2 origin2 = rectangle.Size() / 2f;
-
                             SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
                             Vector2 toPlayer = projectile.Center - player.Center;
-                            float drawRotation = toPlayer.ToRotation() + MathHelper.Pi;
-                            if (projectile.spriteDirection < 0)
-                                drawRotation += (float)Math.PI;
-                            Main.EntitySpriteDraw(texture2D13, projectile.Center - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), projectile.GetAlpha(lightColor),
-                                drawRotation, origin2, projectile.scale * 0.8f, spriteEffects, 0);
+                            float drawRotation = toPlayer.ToRotation();
+                            if (projectile.spriteDirection > 0)
+                                drawRotation += MathHelper.Pi;
+                            Main.EntitySpriteDraw(texture2D13, projectile.GetDrawPosition(), null, projectile.GetAlpha(lightColor), drawRotation, texture2D13.Size() / 2f, projectile.scale * 0.8f, spriteEffects, 0);
                             return false;
                         }
                     }

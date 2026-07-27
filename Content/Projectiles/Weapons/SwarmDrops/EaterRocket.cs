@@ -1,10 +1,9 @@
-﻿using FargowiltasSouls.Assets.Particles;
+﻿using System;
+using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -124,7 +123,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 new RectangleParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox) + vel, vel, Color.Lime, 0.2f, 40, true).Spawn();
             }
 
-            SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { MaxInstances = 2 }, Projectile.Center);
+            //i dont know how else to prevent one specific variant of a sound from playing so yeah
+            SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/dd2_betsy_fireball_impact_" + (Main.rand.NextBool() ? "1" : "2")) with { Volume = 0.7f, MaxInstances = 1}, Projectile.Center);
 
             for (int j = 0; j < 3; j++)
             {

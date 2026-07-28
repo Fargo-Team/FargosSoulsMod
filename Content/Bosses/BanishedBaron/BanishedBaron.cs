@@ -435,7 +435,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     int worldSide = (NPC.Center.X / 16f) <= Main.spawnTileX ? -1 : 1;
 
                     //Main.windSpeedCurrent = targetWindSpeed * worldSide;
-                    Main.windSpeedTarget = targetWindSpeed * worldSide;
+                    if (FargoSoulsUtil.HostCheck)
+                        Main.windSpeedTarget = targetWindSpeed * worldSide;
                 }
             }
 

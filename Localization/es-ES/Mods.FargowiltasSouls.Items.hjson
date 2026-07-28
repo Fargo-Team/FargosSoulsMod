@@ -4454,5 +4454,5 @@ BaronMonolith: {
 
 OmmatophoreStaff: {
 	// DisplayName: Ommatophore Staff
-	// Tooltip: ""
+	// Tooltip: Unleashes controllable beams from its stalk
 }

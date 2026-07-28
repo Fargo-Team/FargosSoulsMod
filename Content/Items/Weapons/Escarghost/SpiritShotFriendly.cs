@@ -1,12 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,32 +16,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Frostfireball");
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
+            Projectile.width = Projectile.height = 24;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
-            Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 600;
-            Projectile.coldDamage = true;
-
+            Projectile.DamageType = DamageClass.Magic;
             Projectile.penetrate = 3;
-
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = -1;
+            Projectile.localNPCHitCooldown = 30;
         }
 
-        public override void OnSpawn(IEntitySource source)
-        {
-            base.OnSpawn(source);
-        }
         public override void AI()
         {
             if (Projectile.localAI[0] == 0f)
@@ -52,34 +41,21 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
                 SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);
             }
 
-            //int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 135, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, new Color(), 2f);
-            //Main.dust[index2].noGravity = true;
-            //Main.dust[index2].velocity.X *= 0.3f;
-            //Main.dust[index2].velocity.Y *= 0.3f;
+            int maxSpd = 12;
+            Player player = Main.player[Projectile.owner];
 
-            int maxSpd = 25;
-
-            if (--Projectile.ai[1] > -60f && Projectile.ai[1] < 0f)
+            if (--Projectile.ai[1] > -90f && Projectile.ai[1] < 0f && --Projectile.ai[2] <= 0)
             {
-                Vector2 pos = Main.MouseWorld;
-                if (Main.myPlayer == Projectile.owner)
-                {
-                    Vector2 dist = pos - Projectile.Center;
-                    dist.Normalize();
-                    dist *= maxSpd;
-                    int str = 20;
-                    Projectile.velocity.X = (Projectile.velocity.X * str + dist.X) / (str + 1);
-                    Projectile.velocity.Y = (Projectile.velocity.Y * str + dist.Y) / (str + 1);
-                }
-                else
-                {
-                    Projectile.ai[0] = -1f;
-                    Projectile.netUpdate = true;
-                }
+                Vector2 mouse = player.FargoSouls().GetLocalMousePosition();
+                Vector2 dist = mouse - Projectile.Center;
+                dist.Normalize();
+                dist *= maxSpd;
+                int str = 20;
+                if (Projectile.Distance(mouse) > 30)
+                    Projectile.velocity = (Projectile.velocity * str + dist) / (str + 1);
             }
             if (Projectile.ai[1] < 0)
             {
-                Projectile.tileCollide = true;
                 if (Projectile.velocity.Length() < maxSpd)
                 {
                     Projectile.velocity *= 1.03f;
@@ -89,38 +65,64 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
                     Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.Zero) * maxSpd;
                 }
             }
-                
 
+            Lighting.AddLight(Projectile.Center, 0.625f, 0.3f, 0.6f);
             Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
             Projectile.rotation += 0.3f * Projectile.direction;
+        }
+
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (Projectile.numHits + 1 > 0)
+                modifiers.SourceDamage *= (1f + 2f) / (Projectile.numHits + 1 + 2f);
+        }
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            Projectile.ai[1] -= 10;
+        }
+
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 2;
+            height /= 2;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.ai[1] > -120)
+            {
+                if (Projectile.ai[2] <= 0)
+                    Projectile.penetrate -= 1;
+                Projectile.ai[2] = 10;
+                if (Projectile.velocity.X != oldVelocity.X)
+                    Projectile.velocity.X = -oldVelocity.X / 2;
+                if (Projectile.velocity.Y != oldVelocity.Y)
+                    Projectile.velocity.Y = -oldVelocity.Y / 2;
+                return false;
+            }
+            return base.OnTileCollide(oldVelocity);
         }
 
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
-            for (int index1 = 0; index1 < 10; ++index1)
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 100, new Color(), 2f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 2f;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 100, new Color(), 1f);
-                Main.dust[index3].velocity *= 2f;
+                Dust d = Dust.NewDustPerfect(Projectile.oldPos[i] + Projectile.Size / 2 + Projectile.velocity, DustID.HallowedTorch);
+                d.scale = MathHelper.Lerp(0.3f, 1.5f, (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type]);
+                d.noGravity = true;
+                if (i != 1)
+                    d.noLight = true;
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(BuffID.Frostburn, 180);
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return new Color(200, 200, 200, 25);
-        }
+        public override Color? GetAlpha(Color lightColor) =>  new Color(200, 200, 200, 25);
 
         public float WidthFunction(float completionRatio)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float baseWidth = Projectile.scale * Projectile.width * 0.85f;
             float threshold = 0.1f;
             if (completionRatio < threshold)
             {
@@ -136,16 +138,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
         }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-            return false;
-        }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");

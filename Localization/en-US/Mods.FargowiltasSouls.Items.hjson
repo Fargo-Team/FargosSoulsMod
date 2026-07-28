@@ -3504,7 +3504,7 @@ GildedSceptre: {
 	DisplayName: Gilded Sceptre
 	Tooltip:
 		'''
-		Conjures shadowflame bolts that you can use to draw a circle
+		Conjures shadowflame bolts that you can use to draw a circle with
 		Release to have the bolts chase after the nearest enemy, dealing more damage based on circle accuracy
 		'''
 }

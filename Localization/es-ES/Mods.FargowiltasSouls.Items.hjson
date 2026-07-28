@@ -3527,7 +3527,7 @@ GildedSceptre: {
 	/* Tooltip:
 		'''
 		Draw a circle to activate projectiles
-		Activated projectiles chase after the nearest enemy
+		Activated projectiles chase after the nearest enemy, and deal more damage based on circle accuracy
 		Activated projectiles deal more damage based on circle accuracy
 		''' */
 }

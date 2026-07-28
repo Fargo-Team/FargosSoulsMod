@@ -60,10 +60,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 delay--;
             if (delay == 1)
             {
-                if (player.whoAmI == Main.myPlayer)
-                {
-                    //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/ChargeSound"), player.Center);
-                }
                 //dust
                 double spread = 2 * Math.PI / 36;
                 for (int i = 0; i < 36; i++)

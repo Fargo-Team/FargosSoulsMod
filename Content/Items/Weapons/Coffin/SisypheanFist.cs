@@ -166,10 +166,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
             }
         }
-        public override bool? CanHitNPC(NPC target)
-        {
-            return base.CanHitNPC(target);
-        }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             if (target.life > Projectile.damage && Projectile.penetrate > 1)

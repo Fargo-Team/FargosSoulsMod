@@ -5,7 +5,7 @@ using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
-using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
@@ -29,8 +29,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public partial class CursedCoffin : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
-        public const bool Enabled = true;
-        public override bool IsLoadingEnabled(Mod mod) => Enabled;
 
         private static Asset<Texture2D> BackTexture;
 

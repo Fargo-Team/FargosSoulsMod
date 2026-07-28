@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables
 
@@ -47,6 +47,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         Vector2 LockVector1 = new();
 
+        public static Asset<Texture2D> glowMask; 
+
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -60,6 +62,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", Name + "_glow");
         }
         public override void SetDefaults()
         {
@@ -652,6 +657,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             */
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(glowMask.Value, drawPos, NPC.frame, NPC.GetAlpha(Color.White), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             return false;
         }
         public override void DrawBehind(int index)

@@ -25,7 +25,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public int MaxFrames => Rocket ? 2 : 4;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Rocket");
             Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()

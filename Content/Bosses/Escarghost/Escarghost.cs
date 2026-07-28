@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -224,6 +223,10 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 
             }
 
+            NPC.direction = NPC.spriteDirection = (int)NPC.HorizontalDirectionTo(player.Center);
+            NPC.velocity.X += NPC.HorizontalDirectionTo(player.Center) * 0.02f;
+            NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -1, 1);
+
             if (Timer >= projStart && (Timer - projStart) % delay == 0 && Timer < projStart + delay * amt)
             {
                 if (FargoSoulsUtil.HostCheck)
@@ -343,10 +346,10 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     }
                     return;
                 }
-                if (Timer < 22)
+                if (Timer < 15)
                     NPC.velocity.Y *= 0.9f;
                 else
-                    NPC.velocity.Y += 1.6f;
+                    NPC.velocity.Y += 2f;
                 NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -22, 22);
             }
             else // endlag
@@ -379,7 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
             float gravity = 0.45f;
             float maxVelY = 22;
-            float xAcc = 0.36f;
+            float xAcc = 0.4f;
             float maxVelX = 10;
 
             NPC.noGravity = true;
@@ -400,7 +403,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 {
                     substate++;
                     Timer = 0;
-                    NPC.velocity.Y = -18f;
+                    NPC.velocity.Y = -15f;
                     SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact, NPC.Center);
 
                     if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
@@ -466,7 +469,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.velocity.X *= 0.9f;
                 NPC.velocity.Y -= ac;
 
-                if (Timer >= 25)
+                if (Timer >= 15)
                 {
                     substate++;
                     Timer = 0;
@@ -497,7 +500,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     return;
                 }
 
-                NPC.velocity.Y += gravity * 3f;
+                NPC.velocity.Y += gravity * 5f;
                 NPC.velocity.Y = MathHelper.Clamp(NPC.velocity.Y, -maxVelY, maxVelY);
             }
             else // endlag

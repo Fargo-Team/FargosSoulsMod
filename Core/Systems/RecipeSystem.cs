@@ -234,6 +234,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.RottenChunk, ItemID.Vertebrae), ItemID.RottenChunk, ItemID.Vertebrae);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRottenChunk", group);
 
+            //vanilla copper and tin bar
+            group = new RecipeGroup(() => ItemXOrY(ItemID.CopperBar, ItemID.TinBar), ItemID.CopperBar, ItemID.TinBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCopperBar", group);
+
             //vanilla gold and plat ore
             group = new RecipeGroup(() => ItemXOrY(ItemID.GoldOre, ItemID.PlatinumOre), ItemID.GoldOre, ItemID.PlatinumOre);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGoldOre", group);

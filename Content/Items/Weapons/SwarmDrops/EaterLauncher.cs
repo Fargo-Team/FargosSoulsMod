@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (player.channel && player.ownedProjectileCounts[Item.shoot] < 1)
-                Projectile.NewProjectile(source, position, Vector2.Zero, type, Item.damage, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, position, Vector2.Zero, Item.shoot, Item.damage, knockback, player.whoAmI);
             return false;
         }
 

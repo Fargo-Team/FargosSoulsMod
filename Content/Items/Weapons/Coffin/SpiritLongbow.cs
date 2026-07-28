@@ -100,14 +100,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Projectile.frame = (int)charge;
             Player player = Main.player[Projectile.owner];
 
-            Vector2 playerRotatedPoint = player.RotatedRelativePoint(player.MountedCenter, true);
             Projectile.velocity = player.DirectionTo(player.FargoSouls().GetLocalMousePosition());
             float rot = Projectile.velocity.ToRotation();
 
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
 
-            float offset = 0f * Projectile.scale;
-            Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
+            Projectile.Center = player.RotatedRelativePoint(player.MountedCenter);
+            Projectile.Center -= Vector2.UnitX.RotatedBy(Projectile.rotation) * 14;
 
 
             bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems();
@@ -120,22 +119,35 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
                 Projectile.rotation = rot + MathHelper.Pi;
 
-                Projectile.direction = Main.MouseWorld.DirectionTo(player.Center).X < 0 ? 1 : -1;
+                Projectile.direction = player.FargoSouls().GetLocalMousePosition().DirectionTo(player.Center).X < 0 ? 1 : -1;
                 Projectile.spriteDirection = Projectile.direction;
 
                 player.ChangeDir(Projectile.direction);
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.ThreeQuarters, rot - MathHelper.PiOver2);
+                int amount = (int)MathHelper.Lerp(1, 4, charge / chargeMax + 0.2f);
+                Player.CompositeArmStretchAmount stretch = Player.CompositeArmStretchAmount.Full;
+                switch (amount)
+                {
+                    case 1: stretch = Player.CompositeArmStretchAmount.Full; break;
+                    case 2: stretch = Player.CompositeArmStretchAmount.ThreeQuarters; break;
+                    case 3: stretch = Player.CompositeArmStretchAmount.Quarter; break;
+                    case 4: stretch = Player.CompositeArmStretchAmount.None; break;
+                }
+                player.SetCompositeArmFront(true, stretch, rot - MathHelper.PiOver2);
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, rot - MathHelper.PiOver2);
+
 
                 if (charge <= chargeMax)
                 {
                     charge += player.FargoSouls().CachedAttackSpeed / 18f;
                 }
 
+                /*
                 if (charge >= chargeMax - 0.2f)
                 {
-                    float shake = 0.8f;
+                   float shake = 0.8f;
                     Projectile.position += new Vector2(Main.rand.NextFloat(-shake, shake), Main.rand.NextFloat(-shake, shake));
                 }
+                */
                 if (charge < chargeMax && charge > chargeMax - 1 / 30f * 1.5f)
                 {
                     for (int i = 0; i < 5; i++)

@@ -27,6 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            Item.staff[Type] = true;
 
             FargoItemSets.SacrificeCountDefault[Type] = 1;
         }

@@ -3592,9 +3592,8 @@ GildedSceptre: {
 	// DisplayName: Gilded Sceptre
 	/* Tooltip:
 		'''
-		Draw a circle to activate projectiles
-		Activated projectiles chase after the nearest enemy, and deal more damage based on circle accuracy
-		Activated projectiles deal more damage based on circle accuracy
+		Conjures shadowflame bolts that you can use to draw a circle with
+		Release to have the bolts chase after the nearest enemy, dealing more damage based on circle accuracy
 		''' */
 }
 
@@ -3607,10 +3606,8 @@ SisypheanFist: {
 	// DisplayName: Sisyphean Gauntlet
 	/* Tooltip:
 		'''
-		While grounded, grab a huge boulder from the earth
-		Release the button to hurl it towards your cursor
-		Boulder damage scales with its speed
-		Pierces enemies with low health
+		Allows you to pick up giant boulders while grounded and hurl them towards your cursor
+		Boulder damage scales with its speed, and pierces through enemies with low health
 		''' */
 }
 
@@ -3628,7 +3625,6 @@ SpiritLongbow: {
 	/* Tooltip:
 		'''
 		Converts arrows to Spirit Arrows that release spirit flames behind them
-		Hold button to charge shots for more damage and higher speed
 		Pierces enemies with low health
 		''' */
 }

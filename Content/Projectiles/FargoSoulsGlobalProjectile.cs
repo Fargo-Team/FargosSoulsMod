@@ -65,6 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public int TikiTagged;
         public int TikiTimer;
 
+        public int MushroomBounceCap;
         public int MushroomBounceCD;
 
         public Vector2 BounceVelocityMult;
@@ -1632,7 +1633,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             return base.Colliding(projectile, projHitbox, targetHitbox);
         }
-
+       
         public override bool TileCollideStyle(Projectile projectile, ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             if (projectile.type == ProjectileID.SmokeBomb)
@@ -1930,12 +1931,18 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
         {
+            #region bounshrooms
             Point p = (projectile.Center + oldVelocity).ToTileCoordinates();
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
                 return base.OnTileCollide(projectile, oldVelocity);
 
             if (MushroomBounceCD > 0 || SoulsProjectileSets.FallingTileProjectile[projectile.type])
                 return base.OnTileCollide(projectile, oldVelocity);
+
+            if (MushroomBounceCap >= 10 && !Main.projPet[projectile.type])
+            {
+               return base.OnTileCollide(projectile, oldVelocity);
+            }
 
             Rectangle futureHitbox = projectile.Hitbox;
             futureHitbox.Offset(oldVelocity.ToPoint());
@@ -1945,6 +1952,7 @@ namespace FargowiltasSouls.Content.Projectiles
             int endX = futureHitbox.Right / 16;
             int startY = futureHitbox.Top / 16;
             int endY = futureHitbox.Bottom / 16;
+
 
             for (int x = startX; x <= endX; x++)
             {
@@ -1957,28 +1965,63 @@ namespace FargowiltasSouls.Content.Projectiles
 
                     if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
                     {
-                        // bouncy
-                        SoundEngine.PlaySound(SoundID.Item56, projectile.position);
-                        for (int t = 0; t < 4; t++)
+                        if (projectile.velocity.X != oldVelocity.X && projectile.velocity.X != 0)
                         {
-                            Dust.NewDust(projectile.position + Vector2.Zero * projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
-                        }
+                            SoundEngine.PlaySound(SoundID.Item56, projectile.position);
 
-                        if (projectile.velocity.X != oldVelocity.X)
-                        {
                             projectile.velocity.X = -oldVelocity.X;
+                            if (Main.projPet[projectile.type])
+                                MushroomBounceCD += 50;
+                            else
+                                MushroomBounceCap += 1;
+
+                            if (projectile.velocity.X > 0)
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            else
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position + Vector2.UnitX * projectile.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
                         }
 
-                        if (projectile.velocity.Y != oldVelocity.Y)
+                        if (projectile.velocity.Y != oldVelocity.Y && projectile.velocity.Y != 0)
                         {
+                            SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+
                             projectile.velocity.Y = -oldVelocity.Y;
+                            if (Main.projPet[projectile.type])
+                                MushroomBounceCD += 50;
+                            else
+                                MushroomBounceCap += 1;
+
+                            if (projectile.velocity.Y > 0)
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            else
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position + Vector2.UnitX * projectile.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
                         }
-                        MushroomBounceCD = 10;
                         return false;
                     }
                 }
             }
             return base.OnTileCollide(projectile, oldVelocity);
+            #endregion
         }
     }
 }

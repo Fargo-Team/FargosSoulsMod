@@ -18,8 +18,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
     public class SpiritLongbow : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Coffin", Name);
-        private int delay = 0;
-        private bool lastLMouse = false;
 
         public static readonly SoundStyle PullSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowPull") with { Volume = 1f };
         public static readonly SoundStyle ReleaseSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowRelease") with { Volume = 1f };

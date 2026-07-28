@@ -5,11 +5,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
+namespace FargowiltasSouls.Content.Bosses.Escarghost
 {
     public class SpiritShot : ModProjectile, IPixelatedPrimitiveRenderer
     {
@@ -31,11 +30,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 600;
             Projectile.coldDamage = true;
-        }
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            base.OnSpawn(source);
         }
         public override void AI()
         {

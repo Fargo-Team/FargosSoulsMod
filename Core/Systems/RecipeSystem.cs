@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -311,6 +312,14 @@ namespace FargowiltasSouls.Core.Systems
                 group = RecipeGroup.recipeGroups[index];
                 group.ValidItems.Add(ModContent.ItemType<Planks>());
             }
+        }
+
+        public override void AddRecipes()
+        {
+            Recipe recipe = Recipe.Create(ItemID.Acorn, 3);
+            recipe.AddIngredient(ModContent.ItemType<AcornPile>());
+            recipe.Register();
+
         }
         public override void PostAddRecipes()
         {

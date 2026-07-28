@@ -2,7 +2,7 @@ using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
         public override void SetDefaults()
         {
-            Item.damage = 23;
+            Item.damage = 45;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 66;
             Item.height = 30;
@@ -51,46 +51,22 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Item.noMelee = true;
         }
 
-        private float Charge = 1;
-
-        public override void HoldItem(Player player)
-        {
-            if (lastLMouse && !Main.mouseLeft && CanUseItem(player) && FargoSoulsUtil.ActuallyClickingInGameplay(player))
-            {
-                delay = (int)MathF.Ceiling(30f / player.FargoSouls().CachedAttackSpeed);
-            }
-            if (delay-- < 0)
-            {
-                delay = 0;
-            }
-            if (player.channel)
-            {
-                if (Charge < 4)
-                {
-                    Charge += 1 / 30f;
-                }
-            }
-            else
-            {
-                Charge = 1;
-            }
-            lastLMouse = Main.mouseLeft;
-
-            if (player.channel && player.ownedProjectileCounts[Item.shoot] < 1 && delay == 0)
-            {
-                Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(Item, -1), player.Center, Vector2.Zero, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Ranged) * Item.damage), Item.knockBack, player.whoAmI);
-            }
-        }
-
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            return false; // projectile is manually spawned in HoldItem
-        }
 
         public override bool CanUseItem(Player player)
         {
-            return delay <= 0 && base.CanUseItem(player);
+            //if (player.ownedProjectileCounts[ModContent.ProjectileType<SpiritLongbowHoldout>()] >= 1)
+            //    return false;
+            return base.CanUseItem(player);
+        }
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<SpiritLongbowHoldout>()] >= 1)
+                return false;
+            int held = ModContent.ProjectileType<SpiritLongbowHoldout>();
+            velocity = Vector2.Zero;
+            Projectile.NewProjectile(source, position, velocity, held, damage, knockback, player.whoAmI, ai2: type);
 
+            return false;
         }
 
         public override void AddRecipes()
@@ -137,7 +113,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             float offset = 0f * Projectile.scale;
             Projectile.Center = playerRotatedPoint + Projectile.rotation.ToRotationVector2() * offset;
 
-            if (player.channel && !player.noItems && !player.CCed)
+
+            bool cancel = !player.channel || player.HeldItem == null || player.CannotUseItems();
+
+            if (charge < chargeMax)
             {
                 player.heldProj = Projectile.whoAmI;
                 player.SetDummyItemTime(2);
@@ -153,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
                 if (charge <= chargeMax)
                 {
-                    charge += 1 / 30f;
+                    charge += player.FargoSouls().CachedAttackSpeed / 18f;
                 }
 
                 if (charge >= chargeMax - 0.2f)
@@ -185,9 +164,18 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 {
                     Vector2 shootspeed = new(10f * charge, 0f);
                     SoundEngine.PlaySound(SpiritLongbow.ReleaseSound with { Pitch = -0.5f }, player.Center);
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, shootspeed.RotatedBy(rot), ModContent.ProjectileType<SpiritArrow>(), (int)(Projectile.damage * charge), 3f, Projectile.owner);
+                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, shootspeed.RotatedBy(rot), ModContent.ProjectileType<SpiritArrow>(), (int)(Projectile.damage), 3f, Projectile.owner);
                 }
-                Projectile.Kill();
+
+                if (cancel)
+                {
+                    Projectile.Kill();
+                }
+                else
+                {
+                    charge = 0;
+                }
+                
             }
             return false;
         }
@@ -248,7 +236,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
         {
             Projectile.velocity.Y += 0.1f;
             Projectile.rotation = Projectile.velocity.ToRotation();
-            if (Projectile.ai[1] >= 2 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
+            if (Projectile.ai[1] >= 3 * (40 / Projectile.velocity.Length())) //adjust this 40 according to max shoot speed
             {
                 if (Main.myPlayer == Projectile.owner)
                 {

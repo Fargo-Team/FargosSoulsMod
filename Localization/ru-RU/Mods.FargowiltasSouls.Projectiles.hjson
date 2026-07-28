@@ -995,8 +995,8 @@ BrainBomb.DisplayName: Бомба мозга
 NekomiToken.DisplayName: Жетон Некоми
 StyxToken.DisplayName: Жетон Стикс
 CongregatingPixie.DisplayName: Скапливающаяся фея
-MantisBladeProj.DisplayName: Снаряд клешни богомола
+MantisBladeProj.DisplayName: Клешня богомола
 SpiritShot.DisplayName: Снаряд духа
-// BlowKissHeart.DisplayName: Blow Kiss Heart
-// OmmatophoreStaffProj.DisplayName: Ommatophore Staff
-// SpiritShotFriendly.DisplayName: Spirit Shot
+BlowKissHeart.DisplayName: Сердце взрывного поцелуя
+OmmatophoreStaffProj.DisplayName: Посох омматофора
+SpiritShotFriendly.DisplayName: Снаряд духа

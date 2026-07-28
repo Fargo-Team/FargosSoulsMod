@@ -52,8 +52,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
 
         public override bool CanUseItem(Player player)
         {
-            //if (player.ownedProjectileCounts[ModContent.ProjectileType<SpiritLongbowHoldout>()] >= 1)
-            //    return false;
             return base.CanUseItem(player);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

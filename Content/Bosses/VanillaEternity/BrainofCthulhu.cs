@@ -282,20 +282,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         int teleTime = 40;
                         int teleEndTime = teleTime + 30;
-                        int confusionTime = teleEndTime + 80;
+                        int confusionTime = teleEndTime + (WorldSavingSystem.MasochistModeReal ? 50: 80);
                         int lineupTime = confusionTime + 120;
                         int dashTime = lineupTime + 100;
                         int endTime = dashTime + 15;
 
                         Vector2 dest = Player.Center - Vector2.UnitY * 280;
 
-                        Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1.5f : Vector2.Zero;
+                        Vector2 extra = WorldSavingSystem.MasochistModeReal ? Vector2.UnitX * AI2 * 1f : Vector2.Zero;
 
                         Timer++;
 
                         if (Timer == 5)
                         {
-                            AI2 = Main.rand.NextBool() ? 1 : -1;
+                            AI2 = Main.rand.NextBool() ? 2 : -2;
                             NPC.netUpdate = true;
                         }
 
@@ -355,7 +355,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             int amt = 8; // 4 on each side
                             int lineupTimer = Timer - confusionTime;
-                            int freq = 8;
+                            int freq = 4;
                             if (lineupTimer % freq == 0 && lineupTimer <= freq * amt)
                             {
                                 int i = lineupTimer / freq;

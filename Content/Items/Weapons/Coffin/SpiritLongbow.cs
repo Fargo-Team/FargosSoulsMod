@@ -261,6 +261,20 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
             Projectile.ai[0] += 1f;
             Projectile.ai[1] += 1f;
         }
+
+        public override void OnKill(int timeLeft)
+        {
+            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            for (int i = 0; i < 8; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Sand, Alpha: 50, Scale: Main.rand.NextFloat(0.75f, 1.25f));
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
+                                            
+            }
+        }
+
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;
 
         public override bool PreDraw(ref Color lightColor)

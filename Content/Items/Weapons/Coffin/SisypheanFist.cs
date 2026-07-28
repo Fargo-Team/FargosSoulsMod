@@ -133,7 +133,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 {
                     rot = player.direction * (MathHelper.Pi - timer * MathHelper.Pi / 30f);
                     if (Projectile.owner == Main.myPlayer)
-                        FargoSoulsUtil.ScreenshakeRumble(1.5f);
+                        FargoSoulsUtil.ScreenshakeRumble(0.5f);
                 }
                 Vector2 holdOffset = new Vector2(0f, -25f).RotatedBy(rot);
                 player.itemRotation = rot + MathHelper.Pi;
@@ -207,7 +207,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 if (Main.myPlayer == Projectile.owner)
                 {
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(0f, -14f).RotatedBy(direction), ModContent.ProjectileType<SandstoneShrapnel>(), damage, 0.25f, Projectile.owner, ai1: Main.rand.Next(1, 5));
-                    ScreenShakeSystem.StartShake(2, shakeStrengthDissipationIncrement: 0.1f);
+                    ScreenShakeSystem.StartShake(1.5f, shakeStrengthDissipationIncrement: 0.1f);
                 }
             }
             base.OnKill(timeLeft);

@@ -247,8 +247,8 @@ namespace FargowiltasSouls.Core.Globals
 
                 if (SnowChilledTimer % 2 == 1)
                 {
-                    npc.position = npc.oldPosition;
-                    retval = false;
+                    npc.position.X = npc.oldPosition.X;
+                    //retval = false;
                 }
             }
 

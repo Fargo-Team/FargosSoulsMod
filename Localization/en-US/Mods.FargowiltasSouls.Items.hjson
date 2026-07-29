@@ -3919,7 +3919,7 @@ SquirrelHelmet: {
 }
 
 BrambleBattlemageHat: {
-	DisplayName: Bramble Battlemage Hat
+	DisplayName: Bramblemage Hat
 	Tooltip:
 		'''
 		Increases maximum mana by 20
@@ -3928,12 +3928,12 @@ BrambleBattlemageHat: {
 }
 
 BrambleBattlemageLeggings: {
-	DisplayName: Bramble Battlemage Leggings
+	DisplayName: Bramblemage Leggings
 	Tooltip: 4% increased melee and magic damage
 }
 
 BrambleBattlemageRobe: {
-	DisplayName: Bramble Battlemage Robe
+	DisplayName: Bramblemage Robe
 	Tooltip: 4% increased melee and magic damage
 }
 

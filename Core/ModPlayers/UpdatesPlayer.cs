@@ -608,6 +608,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
 
+            if (BrambleCooldown > -60)
+                BrambleCooldown--;
+
             if (!Player.HasEffect<PearlwoodEffect>())
                 Player.SetCooldown<PearlwoodEffect>(0);
 

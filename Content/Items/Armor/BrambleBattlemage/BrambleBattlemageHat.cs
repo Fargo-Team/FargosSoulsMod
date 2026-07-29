@@ -89,18 +89,9 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
 
         public static void BrambleSwordSwing(Player player, Item item)
         {
-            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing && player.FargoSouls().BrambleCooldown <= 0)
             {
-                int useTime = item.useTime;
-                // some items such as katana have massive useTime (katana 100) but low useAnimation (katana 19), but still swing normally, because redigit is just like that
-                // clockwork assault rifle effect happens when useAnimation > useTime; nothing happens when useTime < useAnimation afaik except for consuming way too much mana here without this clause
-                if (item.useAnimation < item.useTime)
-                    useTime = item.useAnimation;
-                int manaCost = (int)Math.Ceiling(50f * useTime / 60f);
-                float reduce = 1f;
-                float mult = 1f;
-                CombinedHooks.ModifyManaCost(player, item, ref reduce, ref mult);
-                manaCost = (int)(manaCost * reduce * mult);
+                int manaCost = 20;
                 if (player.CheckMana(item, manaCost, true, false))
                 {
                     if (player.whoAmI == Main.myPlayer)
@@ -108,12 +99,13 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
                         for (int i = 0; i < 3; i++)
                         {
                             Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
-                            float damage = item.damage * 2f / 3f;
-                            damage *= player.ActualClassDamage(DamageClass.Magic) / player.ActualClassDamage(DamageClass.Melee);
+                            float damage = 20;
+                            damage *= player.ActualClassDamage(DamageClass.Magic);
                             Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
                         }
                     }
                     player.manaRegenDelay = player.maxRegenDelay;
+                    player.FargoSouls().BrambleCooldown += 60; // goes between 60 and -60 to allow overflow
                 }
             }
         }

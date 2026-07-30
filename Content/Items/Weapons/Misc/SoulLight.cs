@@ -10,13 +10,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
-    public class SoulLight : ModItem
+    public class SoulLight : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Misc", Name);
-        public override void SetStaticDefaults()
-        {
-
-        }
 
         public override void SetDefaults()
         {

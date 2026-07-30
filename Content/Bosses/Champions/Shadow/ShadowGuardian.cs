@@ -73,10 +73,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
             }
-
-            /*if (!Main.dedServ)
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 3, ModContent.Find<ModGore>(Mod.Name,
-                Main.rand.NextBool() ? "Gore_54" : "Gore_55").Type, Projectile.scale);*/
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

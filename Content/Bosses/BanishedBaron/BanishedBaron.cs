@@ -426,6 +426,19 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void AI()
         {
+            if (Phase == 2)
+            {   
+                float targetWindSpeed = MathHelper.Lerp(128, 78, NPC.GetLifePercent() + (Main.expertMode? 0.33f : 0.5f)) / 50f;
+                float currentWindSpeed = Math.Abs(Main.windSpeedCurrent);
+                if (currentWindSpeed <= targetWindSpeed || currentWindSpeed >= targetWindSpeed)
+                {                
+                    int worldSide = (NPC.Center.X / 16f) <= Main.spawnTileX ? -1 : 1;
+
+                    //Main.windSpeedCurrent = targetWindSpeed * worldSide;
+                    if (FargoSoulsUtil.HostCheck)
+                        Main.windSpeedTarget = targetWindSpeed * worldSide;
+                }
+            }
 
             if (Phase == 2 && !startedThrusterLoop)
             {

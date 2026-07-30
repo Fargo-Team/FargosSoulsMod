@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -107,6 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Player owner = Main.player[Projectile.owner];
                 owner.heldProj = Projectile.whoAmI;
                 owner.SetDummyItemTime(2);
+                Projectile.timeLeft++;
                 if (Projectile.Center.X > owner.Center.X)
                 {
                     owner.ChangeDir(1);
@@ -168,39 +168,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
         }
 
-        public override bool PreDraw(ref Color lightColor)
+        #region improving the string drawing since the vanilla one isnt built for large scale yoyos
+        public override bool PreDrawExtras()
         {
-            Texture2D t = TextureAssets.Projectile[Type].Value;
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), t.Bounds, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2f, Projectile.scale + PostGrow, spriteEffects, 0);
-            return false;
-        }
-
-        #region improving the string drawing since the vanilla one isnt built for larger scale yoyos
-        public override void Load() => On_Main.DrawProj_DrawYoyoString += DrawStringBetter;
-        public override void Unload() => On_Main.DrawProj_DrawYoyoString -= DrawStringBetter;
-        private void DrawStringBetter(On_Main.orig_DrawProj_DrawYoyoString orig, Main self, Projectile proj, Vector2 mountedCenter)
-        {
-            if (proj.type != ModContent.ProjectileType<DicerYoyo>() && proj.type != ModContent.ProjectileType<BlenderYoyoProj>())
-            {
-                orig(self, proj, mountedCenter);
-                return;
-            }
-
-            Vector2 vector = mountedCenter;
-            vector.Y += Main.player[proj.owner].gfxOffY;
-            float num = proj.Center.X - vector.X;
-            float num2 = proj.Center.Y - vector.Y;
+            Vector2 vector = Main.player[base.Projectile.owner].MountedCenter + new Vector2(0, Main.player[base.Projectile.owner].gfxOffY);
+            float num = Projectile.Center.X - vector.X;
+            float num2 = Projectile.Center.Y - vector.Y;
             Math.Sqrt(num * num + num2 * num2);
-            float num3 = (float)Math.Atan2(num2, num) - 1.57f;
-            if (!proj.counterweight)
+            if (!Projectile.counterweight)
             {
                 int num4 = -1;
-                if (proj.Center.X < Main.player[proj.owner].position.X + (float)(Main.player[proj.owner].width / 2))
+                if (Projectile.Center.X < Main.player[Projectile.owner].position.X + (float)(Main.player[Projectile.owner].width / 2))
                     num4 = 1;
 
                 num4 *= -1;
-                Main.player[proj.owner].itemRotation = (float)Math.Atan2(num2 * (float)num4, num * (float)num4);
+                Main.player[Projectile.owner].itemRotation = (float)Math.Atan2(num2 * (float)num4, num * (float)num4);
             }
 
             bool flag = true;
@@ -217,8 +199,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 num2 *= num5;
                 vector.X -= num * 0.1f;
                 vector.Y -= num2 * 0.1f;
-                num = proj.Center.X - vector.X;
-                num2 = proj.Center.Y - vector.Y;
+                num = Projectile.Center.X - vector.X;
+                num2 = Projectile.Center.Y - vector.Y;
             }
 
             while (flag)
@@ -251,12 +233,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     vector.Y += num2;
                 }
 
-                num = proj.Center.X - vector.X;
-                num2 = proj.Center.Y - (proj.height * 0.25f) - vector.Y;
+                num = Projectile.Center.X - vector.X;
+                num2 = Projectile.Center.Y - 0.25f * Projectile.height - vector.Y;
                 if (num8 > 12f)
                 {
                     float num9 = 0.3f;
-                    float num10 = Math.Abs(proj.velocity.X) + Math.Abs(proj.velocity.Y);
+                    float num10 = Math.Abs(Projectile.velocity.X) + Math.Abs(Projectile.velocity.Y);
                     if (num10 > 16f)
                         num10 = 16f;
 
@@ -279,7 +261,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                     else
                     {
-                        num10 = Math.Abs(proj.velocity.X) / 3f;
+                        num10 = Math.Abs(Projectile.velocity.X) / 3f;
                         if (num10 > 1f)
                             num10 = 1f;
 
@@ -293,14 +275,23 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     }
                 }
 
-                num3 = (float)Math.Atan2(num2, num) - 1.57f;
+                float num3 = (float)Math.Atan2(num2, num) - 1.57f;
                 Color c = Color.Lerp(WorldGen.paintColor(5), Color.HotPink, (Main.mouseTextColor - 190f) / 65f); //why the fuck is the string color method private
                 c.A = (byte)((float)(int)c.A * 0.4f);
                 float num11 = 0.5f;
                 c = Lighting.GetColor((int)vector.X / 16, (int)(vector.Y / 16f), c);
                 Main.EntitySpriteDraw(color: new Color((byte)((float)(int)c.R * num11), (byte)((float)(int)c.G * num11), (byte)((float)(int)c.B * num11), (byte)((float)(int)c.A * num11)), texture: TextureAssets.FishingLine.Value, position: new Vector2(vector.X - Main.screenPosition.X + (float)TextureAssets.FishingLine.Width() * 0.5f, vector.Y - Main.screenPosition.Y + (float)TextureAssets.FishingLine.Height() * 0.5f) - new Vector2(6f, 0f), sourceRectangle: new Microsoft.Xna.Framework.Rectangle(0, 0, TextureAssets.FishingLine.Width(), (int)num6), rotation: num3, origin: new Vector2((float)TextureAssets.FishingLine.Width() * 0.5f, 0f), scale: 1f, effects: SpriteEffects.None);
             }
+            return false;
         }
         #endregion
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D t = TextureAssets.Projectile[Type].Value;
+            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            Main.EntitySpriteDraw(t, Projectile.GetDrawPosition(), t.Bounds, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2f, Projectile.scale + PostGrow, spriteEffects, 0);
+            return false;
+        }
     }
 }

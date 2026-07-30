@@ -710,7 +710,7 @@ RoyalSubjectProjectile.DisplayName: 贵重物品
 SandstoneBoulder.DisplayName: 砂岩巨石
 SandstoneShrapnel.DisplayName: 砂岩弹片
 EgyptianFlailProjectile.DisplayName: 奥西里斯沃壤鞭子
-SpiritBow.DisplayName: 灵魂弓
+// SpiritLongbowHoldout.DisplayName: Spirit Bow
 TimberBranch.DisplayName: 森林树枝
 CosmosForceMoon.DisplayName: 宇宙之力月亮
 GladiatorSpirit.DisplayName: 角斗士灵魂
@@ -995,5 +995,8 @@ EmpressRitual.DisplayName: 女皇结界
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
 // CongregatingPixie.DisplayName: Congregating Pixie
-// MantisBladeProj.DisplayName: Mantis Blade Proj
-// SpiritShot.DisplayName: Spirit Shot
+// MantisBladeProj.DisplayName: Mantis Blade
+// SpiritShot.DisplayName: Escarghost Ectoplasm
+// BlowKissHeart.DisplayName: Fake Heart
+// OmmatophoreStaffProj.DisplayName: Ommatophore Staff
+// SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm

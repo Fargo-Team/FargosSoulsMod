@@ -80,6 +80,15 @@ namespace FargowiltasSouls.Content.Items
                     balanceTextKeys = ["ImprovedGroundMinion"];
                     return EModeChange.Buff;
 
+                case ItemID.Musket:
+                    balanceTextKeys = ["Speed"];
+                    balanceNumber = 0.75f;
+                    return EModeChange.Nerf;
+
+                case ItemID.TheUndertaker:
+                    balanceTextKeys = ["Speed"];
+                    balanceNumber = 0.75f;
+                    return EModeChange.Nerf;
 
                 case ItemID.ZapinatorGray:
                     balanceTextKeys = ["Zapinator"];

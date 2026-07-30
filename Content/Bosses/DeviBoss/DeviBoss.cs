@@ -641,50 +641,47 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     StrongAttackTeleport(teleportTarget);
                 }
 
+                void HeartCast(int side)
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartCast, NPC.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        int damage = (int)(NPC.damage / 3.2); //comes out to 20 raw, fake hearts ignore the usual multipliers
+
+                        Vector2 spawnVel = NPC.DirectionTo(Main.player[NPC.target].Center) * 14f;
+
+                        int boost = 0;
+                        if (WorldSavingSystem.EternityMode)
+                            boost += 1;
+                        if (WorldSavingSystem.MasochistModeReal)
+                            boost += 1;
+
+                        int hearts = 4 + boost;
+                        
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), damage, 0f, Main.myPlayer, side, hearts, NPC.target);
+                    }
+                }
                 if (--Timer < 0)
                 {
                     NPC.netUpdate = true;
-                    Timer = 75;
-                    if (++SubTimer > 3)
+                    Timer = Phase > 1 ? 100 : WorldSavingSystem.MasochistModeReal ? 65 : 75;
+                    if (++SubTimer > 4)
                     {
                         GetNextAttack();
                     }
                     else
                     {
-                        SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartCast, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            int damage = (int)(NPC.damage / 3.2); //comes out to 20 raw, fake hearts ignore the usual multipliers
-
-                            Vector2 spawnVel = NPC.DirectionFrom(Main.player[NPC.target].Center) * 10f;
-
-                            int boost = 0;
-                            if (WorldSavingSystem.EternityMode)
-                                boost += 1;
-                            if (WorldSavingSystem.MasochistModeReal)
-                                boost += 3;
-
-                            int maxP1 = 3 + boost;
-                            for (int i = -maxP1; i <= maxP1; i++)
-                            {
-                                float ai1 = 30;
-                                if (WorldSavingSystem.MasochistModeReal)
-                                    ai1 += 3 * Math.Abs(i);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel.RotatedBy(Math.PI / 7 * i),
-                                    ModContent.ProjectileType<FakeHeart2>(), damage, 0f, Main.myPlayer, 20, ai1, ai2: NPC.target);
-                            }
-                            if (Phase > 1)
-                            {
-                                int maxP2 = 5 + boost;
-                                for (int i = -maxP2; i <= maxP2; i++)
-                                {
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, 1.5f * spawnVel.RotatedBy(Math.PI / 10 * i),
-                                        ModContent.ProjectileType<FakeHeart2>(), damage, 0f, Main.myPlayer, 20, 40 + 5 * Math.Abs(i), ai2: NPC.target);
-                                }
-                            }
-                        }
+                        int side = SubTimer % 2 == 0 ? 1 : -1;
+                        HeartCast(side);
                     }
+                }
+
+                if (Phase > 1 && Timer == 60)
+                {
+                    int side = SubTimer % 2 == 0 ? 1 : -1;
+                    side *= -1;
+                    HeartCast(side);
                 }
             }
             void WyvernOrbSpiral()

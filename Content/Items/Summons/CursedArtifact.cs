@@ -23,8 +23,6 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.ResearchUnlockCount = 1;
         }
 
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
-
         public override void SetDefaults()
         {
             Item.width = 32;

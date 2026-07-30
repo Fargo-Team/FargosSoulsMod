@@ -92,6 +92,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int SquirrelRunTimer;
         public int SquirrelJumpTimer;
         public bool BrambleArmor;
+        public int BrambleCooldown;
         public int OldRunDirection;
 
         public int EternalFrameCounter;

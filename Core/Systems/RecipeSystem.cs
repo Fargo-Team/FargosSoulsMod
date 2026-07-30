@@ -5,6 +5,7 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -234,6 +235,10 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.RottenChunk, ItemID.Vertebrae), ItemID.RottenChunk, ItemID.Vertebrae);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRottenChunk", group);
 
+            //vanilla copper and tin bar
+            group = new RecipeGroup(() => ItemXOrY(ItemID.CopperBar, ItemID.TinBar), ItemID.CopperBar, ItemID.TinBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCopperBar", group);
+
             //vanilla gold and plat ore
             group = new RecipeGroup(() => ItemXOrY(ItemID.GoldOre, ItemID.PlatinumOre), ItemID.GoldOre, ItemID.PlatinumOre);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGoldOre", group);
@@ -307,6 +312,14 @@ namespace FargowiltasSouls.Core.Systems
                 group = RecipeGroup.recipeGroups[index];
                 group.ValidItems.Add(ModContent.ItemType<Planks>());
             }
+        }
+
+        public override void AddRecipes()
+        {
+            Recipe recipe = Recipe.Create(ItemID.Acorn, 3);
+            recipe.AddIngredient(ModContent.ItemType<AcornPile>());
+            recipe.Register();
+
         }
         public override void PostAddRecipes()
         {

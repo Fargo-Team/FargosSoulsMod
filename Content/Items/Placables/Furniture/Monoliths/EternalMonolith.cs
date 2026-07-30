@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -187,6 +189,22 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Monoliths
                 NetMessage.SendTileSquare(-1, topX, topY, 2, 4);
             }
             SoundEngine.PlaySound(SoundID.Mech, new Microsoft.Xna.Framework.Vector2(i * 16, j * 16));
+        }
+
+        public override void PostDraw(int i, int j, SpriteBatch sb)
+        {
+            Tile tile = Main.tile[i, j];
+            int frameOffset = Main.tileFrame[Type] * AnimationFrameHeight;
+            if (tile.TileFrameY < AnimationFrameHeight)
+                frameOffset = 0;
+            Rectangle rectangle = new(tile.TileFrameX, tile.TileFrameY + frameOffset, 16, 16);
+            Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
+
+            if (Main.drawToScreen)
+            {
+                zero = Vector2.Zero;
+            }
+            sb.Draw(ModContent.Request<Texture2D>(Texture + "_glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         }
     }
 }

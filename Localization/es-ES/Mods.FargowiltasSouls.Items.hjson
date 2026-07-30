@@ -3258,14 +3258,14 @@ CrystallineCongregation: {
 	// DisplayName: Crystalline Congregation
 	/* Tooltip:
 		'''
-		Summon up to 30 crystals near your mouse cursor that home towards you 
+		Conjures up to 30 pixies near your cursor that home towards you 
 		Release the button to send them towards your cursor
 		''' */
 }
 
 EnchantedLifeblade: {
 	// DisplayName: Enchanted Lifeblade
-	// Tooltip: A living blade that will attack your mouse position
+	// Tooltip: A living blade that will attack your cursor
 }
 
 KamikazePixieStaff: {
@@ -3277,8 +3277,8 @@ Lightslinger: {
 	// DisplayName: Lightslinger
 	/* Tooltip:
 		'''
-		Converts bullets to hallowed shots of light
-		After hitting 40 shots, <right> to fire a lightbomb
+		Converts bullets to pixies
+		After hitting 40 pixies, <right> to fire a pixiebomb
 		25% chance to not consume ammo
 		''' */
 }
@@ -3402,9 +3402,8 @@ Blastbiter: {
 	// DisplayName: The Blastbiter
 	/* Tooltip:
 		'''
-		<right> in inventory to load a Rotten Chunk for ammunition
+		<right> in inventory to load a Rotten Chunk for ammunition, providing 100 shots each
 		Attempting to fire also loads a Rotten Chunk if necessary
-		Each Rotten Chunk provides 100 rounds, up to 1000
 		Fires chunks that ignite while midair
 		Ignited chunks deal more damage and inflict Rotting
 		'Try to piece THAT back together!'
@@ -3527,9 +3526,8 @@ GildedSceptre: {
 	// DisplayName: Gilded Sceptre
 	/* Tooltip:
 		'''
-		Draw a circle to activate projectiles
-		Activated projectiles chase after the nearest enemy
-		Activated projectiles deal more damage based on circle accuracy
+		Conjures shadowflame bolts that you can use to draw a circle with
+		Release to have the bolts chase after the nearest enemy, dealing more damage based on circle accuracy
 		''' */
 }
 
@@ -3542,10 +3540,8 @@ SisypheanFist: {
 	// DisplayName: Sisyphean Gauntlet
 	/* Tooltip:
 		'''
-		While grounded, grab a huge boulder from the earth
-		Release the button to hurl it towards your cursor
-		Boulder damage scales with its speed
-		Pierces enemies with low health
+		Allows you to pick up giant boulders while grounded and hurl them towards your cursor
+		Boulder damage scales with its speed, and pierces through enemies with low health
 		''' */
 }
 
@@ -3563,7 +3559,6 @@ SpiritLongbow: {
 	/* Tooltip:
 		'''
 		Converts arrows to Spirit Arrows that release spirit flames behind them
-		Hold button to charge shots for more damage and higher speed
 		Pierces enemies with low health
 		''' */
 }
@@ -3946,7 +3941,7 @@ SquirrelHelmet: {
 }
 
 BrambleBattlemageHat: {
-	// DisplayName: Bramble Battlemage Hat
+	// DisplayName: Bramblemage Hat
 	/* Tooltip:
 		'''
 		Increases maximum mana by 20
@@ -3955,12 +3950,12 @@ BrambleBattlemageHat: {
 }
 
 BrambleBattlemageLeggings: {
-	// DisplayName: Bramble Battlemage Leggings
+	// DisplayName: Bramblemage Leggings
 	// Tooltip: 4% increased melee and magic damage
 }
 
 BrambleBattlemageRobe: {
-	// DisplayName: Bramble Battlemage Robe
+	// DisplayName: Bramblemage Robe
 	// Tooltip: 4% increased melee and magic damage
 }
 
@@ -4446,4 +4441,14 @@ SiblingCollection: {
 		"I'm glad we're all together again, my dear siblings!"
 		'Joe O. V.'
 		''' */
+}
+
+BaronMonolith: {
+	// DisplayName: Weather Radar
+	// Tooltip: "'Sustains the winds of a hurricane'"
+}
+
+OmmatophoreStaff: {
+	// DisplayName: Ommatophore Staff
+	// Tooltip: Unleashes controllable beams from its stalk
 }

@@ -15,6 +15,8 @@ using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Coffin;
+using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -605,6 +607,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 MythrilTimer--;
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
+
+            if (BrambleCooldown > -60)
+                BrambleCooldown--;
 
             if (!Player.HasEffect<PearlwoodEffect>())
                 Player.SetCooldown<PearlwoodEffect>(0);

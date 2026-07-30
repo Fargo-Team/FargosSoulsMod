@@ -620,9 +620,9 @@ PlasmaProj.DisplayName: Raio de Plasma
 // PrismaRegaliaStar.DisplayName: Star
 // CrystallineCongregationProj.DisplayName: Crystal Ball
 // EnchantedLifebladeProjectile.DisplayName: Enchanted Lifeblade
-// LightslingerBomb.DisplayName: Light Bomb
+// LightslingerBomb.DisplayName: Pixiebomb
 // ExpixiveShot.DisplayName: Light Wave
-// LightslingerShot.DisplayName: Light Shot
+// LightslingerShot.DisplayName: Small Pixie
 // SpiritArrow.DisplayName: Spirit Arrow
 // SpiritArrowFlame.DisplayName: Spirit Flame
 // RetinazerDeathray.DisplayName: Blazing Deathray
@@ -710,7 +710,7 @@ PlasmaProj.DisplayName: Raio de Plasma
 // SandstoneBoulder.DisplayName: Sandstone Boulder
 // SandstoneShrapnel.DisplayName: Sandstone Shrapnel
 // EgyptianFlailProjectile.DisplayName: Nekhakha
-// SpiritBow.DisplayName: Spirit Bow
+// SpiritLongbowHoldout.DisplayName: Spirit Bow
 // TimberBranch.DisplayName: Timber Branch
 // CosmosForceMoon.DisplayName: Cosmos Force Moon
 // GladiatorSpirit.DisplayName: Gladiator Spirit
@@ -995,5 +995,8 @@ PlasmaProj.DisplayName: Raio de Plasma
 // NekomiToken.DisplayName: Nekomi Token
 // StyxToken.DisplayName: Styx Token
 // CongregatingPixie.DisplayName: Congregating Pixie
-// MantisBladeProj.DisplayName: Mantis Blade Proj
-// SpiritShot.DisplayName: Spirit Shot
+// MantisBladeProj.DisplayName: Mantis Blade
+// SpiritShot.DisplayName: Escarghost Ectoplasm
+// BlowKissHeart.DisplayName: Fake Heart
+// OmmatophoreStaffProj.DisplayName: Ommatophore Staff
+// SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm

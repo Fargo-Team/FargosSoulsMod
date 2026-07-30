@@ -22,6 +22,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -371,20 +372,19 @@ namespace FargowiltasSouls
                     [ModContent.ItemType<MechLure>()],
                     false
                 );
-                if (CursedCoffin.Enabled)
-                {
-                    Add("Boss",
-                    "CursedCoffin",
-                    //TODO: ADD LOOT
-                    [ModContent.NPCType<CursedCoffin>()],
-                    () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
-                    () => true,
-                    [],
-                    [ModContent.ItemType<CursedArtifact>()],
-                    false
+
+                Add("Boss",
+                "CursedCoffin",
+                //TODO: ADD LOOT
+                [ModContent.NPCType<CursedCoffin>()],
+                () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin],
+                () => true,
+                [],
+                [ModContent.ItemType<CursedArtifact>()],
+                false
                 //"Content/NPCs/Challengers/CursedCoffin"
                 );
-                }
+                
 
                 #endregion challengers
 

@@ -281,7 +281,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         }
         public static int GetCD(Entity entity)
         {
-            if (entity is Projectile p)
+            if (entity is Projectile p && Main.projPet[p.type])
                 return p.FargoSouls().MushroomBounceCD;
             else if (entity is NPC npc)
                 return npc.FargoSouls().MushroomBounceCD;
@@ -292,16 +292,28 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
         }
         public static void SetCD(Entity entity, int cd)
         {
-            if (entity is Projectile p)
+            if (entity is Projectile p && Main.projPet[p.type])
                 p.FargoSouls().MushroomBounceCD = cd;
             else if (entity is NPC npc)
                 npc.FargoSouls().MushroomBounceCD = cd;
             else if (entity is Player player)
                 player.FargoSouls().MushroomBounceCD = cd;
         }
+        public static int GetCap(Entity entity)
+        {
+            if (entity is Projectile p && !Main.projPet[p.type])
+                return p.FargoSouls().MushroomBounceCap;
+            return 0;
+        }
+        public static void IncrementCap(Entity entity, int increment)
+        {
+            if (entity is Projectile p && !Main.projPet[p.type])
+                p.FargoSouls().MushroomBounceCap += increment;
+        }
+
         public override bool SwitchTiles(int i, int j, Entity entity, Vector2 position, int width, int height, Vector2 oldPosition, int objType)
         {
-            if (GetCD(entity) > 0 || (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
+            if (GetCD(entity) > 0 || (GetCap(entity)) >= 10|| (entity is Projectile falling && SoulsProjectileSets.FallingTileProjectile[falling.type])) // I'm falling
                 return base.SwitchTiles(i, j, entity, position, width, height, oldPosition, objType);
 
             Tile tile = Main.tile[i, j];
@@ -341,11 +353,14 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                 {
                     if (entity is Projectile p)
                         p.GetGlobalProjectile<FargoSoulsGlobalProjectile>().BounceVelocityMult.X = -mult;
+
                     else
                         entity.velocity.X *= -mult;
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     SetCD(entity, 10);
+                    IncrementCap(entity,1);
+
 
                     if (oldPlayerHitbox.Right < tileCoordinates.Left)
                     {
@@ -382,6 +397,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                     SoundEngine.PlaySound(FargosSoundRegistry.BigBounshroom, entity.position);
                     Animation.NewTemporaryAnimation(turningOnAnimationType, Type, TileModuloX(i, j), TileModuloY(i, j));
                     SetCD(entity, 10);
+                    IncrementCap(entity, 1);
 
                     if (oldPlayerHitbox.Bottom < tileCoordinates.Top)
                     {

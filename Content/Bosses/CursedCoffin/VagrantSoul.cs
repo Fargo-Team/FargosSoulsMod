@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public class VagrantSoul : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables
 

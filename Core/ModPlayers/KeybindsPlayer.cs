@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.GameInput;
@@ -37,7 +38,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 CombinedUI.ToggleUI<ActiveSkillMenu>();
 
             if (FargowiltasSouls.SoulToggleKey.JustPressed && Player.whoAmI == Main.myPlayer)
-                CombinedUI.ToggleUI<SoulToggler>();
+                CombinedUI.ToggleUI<SoulTogglerUI>();
 
             if (Mash)
             {

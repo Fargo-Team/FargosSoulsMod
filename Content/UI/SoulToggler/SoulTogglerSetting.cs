@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -8,6 +9,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
 
@@ -24,9 +26,18 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             Height.Set(50f, 0f);
         }
 
+        public static string BaseTexturePath => "UI/Toggler";
+
+        public virtual string Texture => "Extra_Attack_Toggle";
+
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            int textureIndex = IsActive ? 8 : 0;
+            string path = FargoAssets.GetAssetString(BaseTexturePath, Texture);
+
+            Asset<Texture2D> text = ModContent.Request<Texture2D>(Texture, AssetRequestMode.ImmediateLoad);
+
+            int textureIndex = IsActive ? 1 : 0;
+            Rectangle frame = text.Frame(1, 2, 0, textureIndex);
             if (ContainsPoint(Main.MouseScreen))
             {
                 if (Parent.Parent.Parent is SoulTogglerUI ui)
@@ -34,7 +45,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                     ui.SettingText.SetText(HoverText);
                 }
 
-                textureIndex += 1;
                 timeSinceHover++;
 
                 var blackTile = TextureAssets.MagicPixel;
@@ -69,10 +79,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             {
                 timeSinceHover = 0;
             }
-
-            Asset<Texture2D> text = TextureAssets.WireUi[textureIndex];
-
-            spriteBatch.Draw(text.Value, GetDimensions().Center(), text.Frame(), Color.White, 0f, text.Size() / 2f, 1f, SpriteEffects.None, 0f);
+            spriteBatch.Draw(text.Value, GetDimensions().Center(), frame, Color.White, 0f, text.Size() / 2f, 1f, SpriteEffects.None, 0f);
 
             base.DrawSelf(spriteBatch);
         }
@@ -109,6 +116,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
     internal class ToggleTabsSetting : SoulTogglerSetting
     {
+        public override string Texture => "Expand_Collapse_Toggle";
+
         private Action toggleFunc;
         internal ToggleTabsSetting(Action func)
         {
@@ -127,6 +136,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
     internal class ToggleMinions : SoulTogglerSetting
     {
+        public override string Texture => "Minion_Toggle";
+
         public override void OnToggle()
         {
             FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();
@@ -142,6 +153,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
     internal class ToggleGalacticMinions : SoulTogglerSetting
     {
+        public override string Texture => "Minion_Toggle";
+
         AccessoryEffect Effect;
 
         public ToggleGalacticMinions(AccessoryEffect effect)
@@ -168,6 +181,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
     internal class ToggleExtraAttacks : SoulTogglerSetting
     {
+        public override string Texture => "Extra_Attack_Toggle";
+
         public override void OnToggle()
         {
             FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();
@@ -183,6 +198,8 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
     internal class ToggleExtraJumps : SoulTogglerSetting
     {
+        public override string Texture => "Extra_Jumps_Toggle";
+
         public override void OnToggle()
         {
             FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();

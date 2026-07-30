@@ -2063,7 +2063,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             {
                                 for (int t = 0; t < 4; t++)
                                 {
-                                    Dust.NewDust(projectile.position + Vector2.UnitX * projectile.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                                    Dust.NewDust(projectile.position + Vector2.UnitY * projectile.height, 0, 0, ModContent.DustType<BounshroomDust>());
                                 }
                             }
                         }

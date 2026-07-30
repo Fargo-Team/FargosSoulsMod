@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
     public class PenetratorSword : ModProjectile
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
-        private bool? runkeymode = false;
+        private bool? runkeymode;
         public bool Runkeymode
         {
             get

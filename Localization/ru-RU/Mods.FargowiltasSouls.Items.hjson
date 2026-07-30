@@ -3948,7 +3948,7 @@ SquirrelHelmet: {
 }
 
 BrambleBattlemageHat: {
-	DisplayName: Шляпа веточного воина-волшебника
+	DisplayName: Шляпа веточного волшебника
 	Tooltip:
 		'''
 		Увеличивает максимальный запас маны на 20
@@ -3957,12 +3957,12 @@ BrambleBattlemageHat: {
 }
 
 BrambleBattlemageLeggings: {
-	DisplayName: Поножи веточного воина-волшебника
+	DisplayName: Поножи веточного волшебника
 	Tooltip: Увеличивает ближний и магический урон на 4%
 }
 
 BrambleBattlemageRobe: {
-	DisplayName: Накидка веточного воина-волшебника
+	DisplayName: Накидка веточного волшебника
 	Tooltip: Увеличивает ближний и магический урон на 4%
 }
 
@@ -4427,22 +4427,22 @@ LivingLeafPlatform: {
 }
 
 MyPrecious: {
-	DisplayName: Моя прелесть
+	DisplayName: «Моя прелесть»
 	Tooltip: «Mal Liam M.»
 }
 
 APlaceOfReLeaf: {
-	DisplayName: Место разветвления
+	DisplayName: «Место разветвления»
 	Tooltip: «Joe O. V.»
 }
 
 TheSonOfSquirrel: {
-	DisplayName: Сын беличий
+	DisplayName: «Сын беличий»
 	Tooltip: «Tru D.»
 }
 
 SiblingCollection: {
-	DisplayName: Семейная коллекция
+	DisplayName: «Семейная коллекция»
 	Tooltip:
 		'''
 		«Я так рада, что мы снова вместе, мои дорогие братья!»

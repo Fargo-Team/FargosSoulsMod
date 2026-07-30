@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (Projectile.ai[1] != 1)
             {
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MeltedSnowPile>(), 0, 0, Main.myPlayer);
+                    Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + Vector2.UnitY * 2, Vector2.Zero, ModContent.ProjectileType<MeltedSnowPile>(), 0, 0, Main.myPlayer);
 
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3], Pitch = 0.5f }, Projectile.Center);

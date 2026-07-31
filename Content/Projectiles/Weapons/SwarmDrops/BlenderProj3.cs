@@ -11,10 +11,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
     public class BlenderProj3 : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
-        public int Counter = 1;
 
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = 4;
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
@@ -23,13 +23,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void SetDefaults()
         {
-            Projectile.extraUpdates = 0;
             Projectile.width = 19;
             Projectile.height = 19;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.DamageType = DamageClass.Melee;
-            Projectile.scale = 0.75f;
             Projectile.timeLeft = 120;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
@@ -42,17 +40,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.Pi;
-            Counter++;
 
-            const int aislotHomingCooldown = 0;
+            if (Projectile.IsFinalExtraUpdate())
+                Projectile.Animate(6);
+
             const int homingDelay = 30;
             const float desiredFlySpeedInPixelsPerFrame = 30;
             const float amountOfFramesToLerpBy = 30; // minimum of 1, please keep in full numbers even though it's a float!
 
-            Projectile.ai[aislotHomingCooldown]++;
-            if (Projectile.ai[aislotHomingCooldown] > homingDelay)
+            if (++Projectile.ai[0] > homingDelay)
             {
-                Projectile.ai[aislotHomingCooldown] = homingDelay; //cap this value 
+                Projectile.ai[0] = homingDelay; //cap this value 
 
                 NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 1000));
                 if (n.Alive())
@@ -94,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int num156 = texture2D13.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;

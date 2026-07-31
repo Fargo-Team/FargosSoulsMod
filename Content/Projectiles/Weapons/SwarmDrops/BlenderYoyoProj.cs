@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void SetDefaults()
         {
-            Projectile.width = Projectile.height = 50;
+            Projectile.width = Projectile.height = 100;
             Projectile.aiStyle = ProjAIStyleID.Yoyo;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
@@ -39,7 +39,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.extraUpdates = 2;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 7;
-            Projectile.scale = 2;
             Projectile.ContinuouslyUpdateDamageStats = true;
         }
 
@@ -52,10 +51,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (p != Projectile && Projectile.whoAmI != p.whoAmI) //earlier index means it cant be from yoyo bag
             {
                 secondaryYoyo = true;
-                if (Projectile.scale == 2)
-                {
-                    Projectile.scale = 1.75f;
-                }
+                if (Projectile.width == 100)
+                    Projectile.Resize(75, 75);
+
                 if (Projectile.ai[0] >= 0 && Projectile.aiStyle != -1)
                 {
                     Projectile.aiStyle = -1;
@@ -102,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 if (Main.rand.NextBool(3))
                 {
-                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.JungleSpore, Alpha: 100, Scale: 0.7f * Projectile.scale);
+                    Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2), DustID.JungleSpore, Alpha: 100, Scale: .014f * Projectile.width);
                     d.noGravity = true;
                 }
 
@@ -203,7 +201,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (Main.player[Projectile.owner].HandPosition != null)
                 playerPos = Main.player[Projectile.owner].HandPosition.Value;
             Rectangle? sourceRectangle = new Rectangle?();
-            float scale = Projectile.scale / 2f;
+            float scale = Projectile.width / 100f;
             Vector2 origin = new(stringTexture.Width * scale * 0.5f, stringTexture.Height * scale * 0.5f);
             float num1 = stringTexture.Width * scale;
             Vector2 vector2_4 = playerPos - position;
@@ -238,7 +236,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            if (secondaryYoyo)
+                texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", Name + "_YoyoBag").Value;
+            int num156 = texture2D13.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
@@ -256,7 +256,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 float num165 = Projectile.oldRot[max0];
                 Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
                 center += Projectile.Size / 2;
-                float scale = Projectile.scale - (0.1f * (i - 1));
+                float scale = Projectile.scale - (0.05f * (i - 1));
                 Main.EntitySpriteDraw(texture2D13, center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 

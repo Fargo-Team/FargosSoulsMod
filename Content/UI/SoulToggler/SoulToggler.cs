@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Assets.Textures;
+﻿/*
+using Fargowiltas.Assets.Textures;
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -319,7 +320,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             }
 
             //old
-            /*
+            ///*
             foreach (Toggle toggle in DisplayToggles)
             {
                 if (ToggleLoader.LoadedHeaders.ContainsKey(toggle.InternalName) && SearchBar.IsEmpty)
@@ -352,15 +353,18 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                 }
                 ToggleList.Add(new UIToggle(toggle.InternalName, toggle.Mod));
             }
-            */
+            ///*
+            
         }
 
-        /*public void SetPositionToPoint(Point point)
+        public void SetPositionToPoint(Point point)
         {
             BackPanel.Left.Set(point.X, 0);
             BackPanel.Top.Set(point.Y, 0);
         }
 
-        public Point GetPositionAsPoint() => new Point((int)BackPanel.Left.Pixels, (int)BackPanel.Top.Pixels);*/
+        public Point GetPositionAsPoint() => new Point((int)BackPanel.Left.Pixels, (int)BackPanel.Top.Pixels);
     }
 }
+*/
+

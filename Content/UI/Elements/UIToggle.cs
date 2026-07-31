@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -61,18 +62,28 @@ namespace FargowiltasSouls.Content.UI.Elements
                     if (Main.netMode == NetmodeID.MultiplayerClient)
                         modPlayer.SyncToggle(Effect);
                 }
-                string disabledText = "";
+
                 if (disabledByPresence)
-                    disabledText = Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByPresence");
-                if (disabledByMinos || disabledByMinionToggle)
-                    disabledText = Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByToggle", Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisableAllMinionEffects"));
-                if (disabledByAttackToggle)
-                    disabledText = Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByToggle", Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisableAllAttackEffects"));
-                if (disabledByJumpToggle)
-                    disabledText = Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByToggle", Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisableAllExtraJumpEffects"));
-                if (disabledText != "")
                 {
-                    UICommon.TooltipMouseText(disabledText);
+                    UICommon.TooltipMouseText(Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByPresence"));
+                }
+                else
+                {
+                    TogglerSettingState hoverState = TogglerSettingState.None;
+                    if (disabledByMinos)
+                        hoverState = TogglerSettingState.GalacticMinions;
+                    if (disabledByMinionToggle)
+                        hoverState = TogglerSettingState.Minions;
+                    if (disabledByAttackToggle)
+                        hoverState = TogglerSettingState.Attacks;
+                    if (disabledByJumpToggle)
+                        hoverState = TogglerSettingState.ExtraJumps;
+                    if (hoverState != TogglerSettingState.None)
+                    {
+                        modPlayer.Toggler_HoveredState = hoverState;
+                        modPlayer.Toggler_HoverBuffer = true;
+                        UICommon.TooltipMouseText(Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByToggle"));
+                    }
                 }
             }
 

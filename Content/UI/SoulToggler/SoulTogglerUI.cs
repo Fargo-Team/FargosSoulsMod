@@ -1,4 +1,6 @@
-﻿using Fargowiltas.Content.UI;
+﻿using Fargowiltas.Assets.Textures;
+using Fargowiltas.Common.Configs;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ModPlayers;
@@ -13,25 +15,38 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
 using Terraria.UI.Chat;
-using UIToggle = FargowiltasSouls.Content.UI.Elements.UIToggle;
 using UISearchBar = Fargowiltas.Content.UI.UISearchBar;
+using UIToggle = FargowiltasSouls.Content.UI.Elements.UIToggle;
 
 namespace FargowiltasSouls.Content.UI.SoulToggler
 {
     public class SoulTogglerUI : FargoUI
     {
+        public override bool MenuToggleSound => true;
+        public override string InterfaceLayerName => "Fargos: Soul Toggler";
+        public override int InterfaceIndex(List<GameInterfaceLayer> layers, int vanillaInventoryIndex) => vanillaInventoryIndex - 1;
+
         UIDragablePanel BackPanel;
         UIFargoPanel InnerPanel;
         UICloseButton CloseButton;
         UIList HeaderList;
         UIScrollbar Scrollbar;
-        public UIText SettingText;
+        SettingsText SettingText;
         UISearchBar SearchBar;
-        UIPanel InnerSettingsPanel;
+        UIElement InnerSettingsPanel;
+
+        UIPanel PresetPanel;
+        public FargoUIPresetButton OffButton;
+        public FargoUIPresetButton OnButton;
+        public FargoUIPresetButton MinimalButton;
+        public FargoUIPresetButton SomeEffectsButton;
+        public FargoUIPresetButton[] CustomButton = new FargoUIPresetButton[3];
+        public FargoUIDisplayAllButton DisplayAllButton;
 
         const int BackWidth = 450;
         const int BackHeight = (int)(1.6f * BackWidth);
@@ -48,43 +63,45 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             RemoveAllChildren();
 
             HeaderList = new UIList();
-            HeaderList.Height.Set(-80f, 1f);
+            HeaderList.Height.Set(-120f, 1f);
             HeaderList.Width.Set(-12f, 1f);
-            HeaderList.Top.Set(86f, 0f);
+            HeaderList.Top.Set(126f, 0f);
             HeaderList.ListPadding = 4;
             HeaderList.HAlign = 0.5f;
 
             Scrollbar = new UIScrollbar();
             Scrollbar.Width.Set(20f, 0);
             Scrollbar.Left.Set(-14f, 1f);
-            Scrollbar.Height.Set(0f, 1f);
+            Scrollbar.Top.Set(124f, 0f);
+            Scrollbar.Height.Set(-124f, 1f);
             HeaderList.SetScrollbar(Scrollbar);
 
             BackPanel = new UIDragablePanel(Scrollbar);
             BackPanel.Width.Set(BackWidth, 0f);
-            BackPanel.Height.Set(BackHeight, 0f);
+            BackPanel.Height.Set(BackHeight + 22, 0f);
             BackPanel.Top.Set(offset.Y, 0f);
             BackPanel.Left.Set(offset.X, 0f);
 
-            SearchBar = new UISearchBar(BackWidth - 34, 26);
-            SearchBar.Left.Set(-6, 0);
-            SearchBar.Top.Set(-6, 0);
+            SearchBar = new UISearchBar(BackWidth - 44, 26);
+            SearchBar.Left.Set(6f, 0f);
+            SearchBar.HAlign = 0.5f;
+            SearchBar.Top.Set(90, 0);
             SearchBar.OnTextChange += SearchBar_OnTextChange;
 
             InnerPanel = new UIFargoPanel();
             InnerPanel.Width.Set(BackWidth - 12, 0f);
             InnerPanel.Height.Set(BackHeight - 42, 0f);
-            InnerPanel.Top.Set(22f, 0f);
+            InnerPanel.Top.Set(14f, 0f);
             InnerPanel.HAlign = 0.5f;
             InnerPanel.PaddingLeft = 0f;
 
-            InnerSettingsPanel = new UIPanel();
-            InnerSettingsPanel.Width.Set(1f, 0f);
+            InnerSettingsPanel = new UIElement();
+            InnerSettingsPanel.Width.Set(0f, 1f);
             InnerSettingsPanel.Height.Set(70f, 0f);
             InnerSettingsPanel.SetPadding(0);
 
-            SettingText = new UIText("", 0.75f);
-            SettingText.Top.Set(56f, 0f);
+            SettingText = new SettingsText("", 0.75f);
+            SettingText.Top.Set(66f, 0f);
             SettingText.Width.Set(0f, 1f);
             SettingText.Height.Set(20f, 0);
             SettingText.TextOriginX = 0.5f;
@@ -95,24 +112,114 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             CloseButton.Top.Set(-8, 0);
             CloseButton.OnLeftClick += CloseButton_OnLeftClick;
 
+            BuildPresetPanel();
+
             InnerPanel.Append(InnerSettingsPanel);
             InnerPanel.Append(Scrollbar);
+            InnerPanel.Append(SearchBar);
             InnerPanel.Append(HeaderList);
             
 
             BackPanel.Append(InnerPanel);
-            BackPanel.Append(SearchBar);
             BackPanel.Append(CloseButton);
             Append(BackPanel);
+        }
+
+        private void BuildPresetPanel()
+        {
+            PresetPanel = new UIPanel();
+            PresetPanel.Left.Set(0, 0);
+            PresetPanel.Top.Set(BackPanel.Height.Pixels - 32 - 16, 0);
+            PresetPanel.Width.Set(BackWidth - 20, 0);
+            PresetPanel.Height.Set(32, 0);
+            PresetPanel.PaddingTop = PresetPanel.PaddingBottom = 0;
+            PresetPanel.PaddingLeft = PresetPanel.PaddingRight = 0;
+            PresetPanel.BackgroundColor = new Color(74, 95, 172);
+
+            OffButton = new FargoUIPresetButton(FargoMutantAssets.UI.Toggler.PresetOff.Value, (toggles) =>
+            {
+                toggles.SetAll(false);
+            }, () => Language.GetTextValue("Mods.FargowiltasSouls.UI.TurnAllTogglesOff"), () => Main.LocalPlayer.FargoSouls().Toggler);
+            OffButton.Top.Set(6, 0);
+            OffButton.Left.Set(8, 0);
+
+            OnButton = new FargoUIPresetButton(FargoMutantAssets.UI.Toggler.PresetOn.Value, (toggles) =>
+            {
+                toggles.SetAll(true);
+            }, () => Language.GetTextValue("Mods.FargowiltasSouls.UI.TurnAllTogglesOn"), () => Main.LocalPlayer.FargoSouls().Toggler);
+            OnButton.Top.Set(6, 0);
+            OnButton.Left.Set(30, 0);
+
+            SomeEffectsButton = new FargoUIPresetButton(FargoMutantAssets.UI.Toggler.PresetMinimal.Value, (toggles) =>
+            {
+                toggles.SomeEffects();
+            }, () => Language.GetTextValue("Mods.FargowiltasSouls.UI.SomeEffectsPreset"), () => Main.LocalPlayer.FargoSouls().Toggler);
+            SomeEffectsButton.Top.Set(6, 0);
+            SomeEffectsButton.Left.Set(52, 0);
+
+            MinimalButton = new FargoUIPresetButton(FargoMutantAssets.UI.Toggler.PresetMinimal.Value, (toggles) =>
+            {
+                toggles.MinimalEffects();
+            }, () => Language.GetTextValue("Mods.FargowiltasSouls.UI.MinimalEffectsPreset"), () => Main.LocalPlayer.FargoSouls().Toggler);
+            MinimalButton.Top.Set(6, 0);
+            MinimalButton.Left.Set(74, 0);
+
+            const int xOffset = 74; //ensure this matches the Left.Set of preceding button
+            for (int i = 0; i < SoulToggleBackend.CustomPresetCount; i++)
+            {
+                int slot = i + 1;
+                CustomButton[i] = new FargoUIPresetButton(FargoMutantAssets.UI.Toggler.PresetCustom.Value,
+                toggles => toggles.LoadCustomPreset(slot),
+                toggles => toggles.SaveCustomPreset(slot),
+                () => Language.GetTextValue("Mods.FargowiltasSouls.UI.CustomPreset", slot), () => Main.LocalPlayer.FargoSouls().Toggler);
+                CustomButton[i].Top.Set(6, 0);
+                CustomButton[i].Left.Set(xOffset + 22 * slot, 0);
+                PresetPanel.Append(CustomButton[i]);
+
+                if (slot == SoulToggleBackend.CustomPresetCount) //after last panel is loaded, load reload button
+                {
+                    DisplayAllButton = new FargoUIDisplayAllButton(FargoMutantAssets.UI.Toggler.DisplayAllButton.Value,
+                        () => Language.GetTextValue("Mods.FargowiltasSouls.UI.DisplayAll"),
+                        () => Language.GetTextValue("Mods.FargowiltasSouls.UI.DisplayEquipped"));
+                    DisplayAllButton.OnLeftClick += DisplayAllButton_OnLeftClick;
+                    DisplayAllButton.Top.Set(6, 0);
+                    DisplayAllButton.Left.Set(xOffset + 22 * (slot + 1), 0);
+                    PresetPanel.Append(DisplayAllButton);
+                }
+
+            }
+
+            PresetPanel.Append(OffButton);
+            PresetPanel.Append(OnButton);
+            PresetPanel.Append(SomeEffectsButton);
+            PresetPanel.Append(MinimalButton);
+
+            BackPanel.Append(PresetPanel);
         }
 
         private void CloseButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
         {
             FargoUIManager.Close<SoulTogglerUI>();
         }
+        private void DisplayAllButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
+        {
+            DisplayAllButton.DisplayAll = !DisplayAllButton.DisplayAll;
+            BuildList = true;
+        }
+
+        public override void OnLoad()
+        {
+            CombinedUI.AddUI<SoulTogglerUI>(Language.GetText("Mods.FargowiltasSouls.UI.SoulToggler"), 3);
+        }
+        public override void UpdateUI()
+        {
+            if (!Main.playerInventory && FargoClientConfig.Instance.HideTogglerWhenInventoryIsClosed)
+                FargoUIManager.Close<SoulTogglerUI>();
+        }
 
         public override void OnOpen()
         {
+            //OnInitialize();
             base.OnOpen();
 
             BuildList = true;
@@ -122,7 +229,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         {
             base.Update(gameTime);
 
-            
+
             if (BuildList && BuildCooldown <= 0)
             {
                 RebuildList();
@@ -137,8 +244,10 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
         public override void OnClose()
         {
-            base.OnClose();
-
+            if (FargoClientConfig.Instance.ToggleSearchReset)
+            {
+                SearchBar.Input = "";
+            }
             BuildList = true;
         }
 
@@ -152,11 +261,13 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         public void RebuildSettings()
         {
             InnerSettingsPanel.RemoveAllChildren();
-            InnerSettingsPanel.Append(SettingText);
 
             Player player = Main.LocalPlayer;
             SoulToggleBackend toggler = player.FargoSouls().Toggler;
             AccessoryEffectPlayer effectPlayer = player.AccessoryEffects();
+
+            player.FargoSouls().Toggler_HoveredState = TogglerSettingState.None;
+            player.FargoSouls().Toggler_HoverBuffer = false;
 
             bool hasMinions = false;
             bool hasExtraAttacks = false;
@@ -198,10 +309,14 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             for (int i = 0; i < count; i++)
             {
                 SoulTogglerSetting setting = settings[i];
+                setting.SetText = SetSettingText;
                 setting.Width.Set(0f, 1f / count);
                 setting.Left.Set(0f, i / count);
                 InnerSettingsPanel.Append(setting);
             }
+
+            SettingText.SetText("");
+            InnerSettingsPanel.Append(SettingText);
         }
 
         public void RebuildList()
@@ -213,7 +328,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             SoulToggleBackend toggler = player.FargoSouls().Toggler;
             AccessoryEffectPlayer effectPlayer = player.AccessoryEffects();
 
-            bool alwaysDisplay = false;
+            bool alwaysDisplay = DisplayAllButton.DisplayAll;
 
             bool SearchMatches(string[] words) => words.Any(s => s.StartsWith(SearchBar.Input, StringComparison.OrdinalIgnoreCase));
 
@@ -221,7 +336,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
 
             var deactivatedMinions = AccessoryEffectLoader.GetEffect<MinionsDeactivatedEffect>();
 
-            Main.NewText($"--REBUILD--");
             List<SoulTogglerHeader> headers = [];
             foreach (Header header in LoadedHeaders.OrderBy(h => h.Priority))
             {
@@ -243,21 +357,15 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                         listHeader.InstantOpen();
                     foreach (Toggle toggle in headerToggles)
                     {
-                        Main.NewText(toggle.GetRawToggleName());
                         listHeader.ToggleList.Add(new UIToggle(toggle.Effect, toggle.Mod));
                     }
                     headers.Add(listHeader);
-                    Main.NewText($"{header.GetRawToggleName()}: {headers.Count}");
                 }
             }
 
-            Main.NewText($"TOTAL: {headers.Count}");
 
             HeaderList.AddRange(headers);
-
-            Main.NewText($"List Count: {HeaderList.Count}");
             InnerPanel.Append(HeaderList);
-            InnerPanel.Append(SettingText);
             InnerPanel.Append(Scrollbar);
 
             BuildList = false;
@@ -267,7 +375,6 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         private void ToggleTabs()
         {
             bool state = Main.LocalPlayer.FargoSouls().Toggler_OpenAllTabs;
-            Main.NewText(state);
             foreach (SoulTogglerHeader header in HeaderList.Cast<SoulTogglerHeader>())
             {
                 if (header.IsOpened == state)
@@ -276,6 +383,54 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
                 }
             }
             Main.LocalPlayer.FargoSouls().Toggler_OpenAllTabs = !state;
+        }
+
+        private void SetSettingText(string text)
+        {
+            SettingText?.ChangeText(text);
+        }
+
+        private class SettingsText : UIText
+        {
+            bool removeBuffer;
+
+            public SettingsText(string text, float textScale = 1f) : base(text, textScale)
+            {
+                removeBuffer = false;
+            }
+
+            public override void Update(GameTime gameTime)
+            {
+                base.Update(gameTime);
+
+                FargoSoulsPlayer modPlayer = Main.LocalPlayer.FargoSouls();
+
+                if (modPlayer.Toggler_HoveredState != TogglerSettingState.None)
+                {
+                    if (modPlayer.Toggler_HoverBuffer)
+                    {
+                        modPlayer.Toggler_HoverBuffer = false;
+                    }
+                    else
+                    {
+                        modPlayer.Toggler_HoveredState = TogglerSettingState.None;
+                    }
+                }
+                else if (removeBuffer)   
+                {
+                    removeBuffer = false;
+                }
+                else
+                {
+                    SetText("");
+                }
+            }
+
+            public void ChangeText(string text)
+            {
+                SetText(text);
+                removeBuffer = true;
+            }
         }
     }
 
@@ -307,6 +462,7 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
             TotalHeight = BaseHeight;
 
             Width.Set(0, 1f);
+            Height.Set(TotalHeight, 0);
             PaddingLeft = 0f;
             MarginLeft = 0f;
 

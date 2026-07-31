@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) / 2;
+            scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
             if (scaling < 0)
                 scaling = 0;
 

@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Assets.Textures;
+﻿/*
+using Fargowiltas.Assets.Textures;
 using Fargowiltas.Common.Configs;
 using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -19,7 +20,7 @@ using Terraria.UI;
 using Header = FargowiltasSouls.Core.Toggler.Header;
 using UISearchBar = Fargowiltas.Content.UI.UISearchBar;
 
-namespace FargowiltasSouls.Content.UI
+namespace FargowiltasSouls.Content.UI.SoulToggler
 {
     public class SoulToggler : FargoUI
     {
@@ -319,7 +320,7 @@ namespace FargowiltasSouls.Content.UI
             }
 
             //old
-            /*
+            ///*
             foreach (Toggle toggle in DisplayToggles)
             {
                 if (ToggleLoader.LoadedHeaders.ContainsKey(toggle.InternalName) && SearchBar.IsEmpty)
@@ -352,15 +353,18 @@ namespace FargowiltasSouls.Content.UI
                 }
                 ToggleList.Add(new UIToggle(toggle.InternalName, toggle.Mod));
             }
-            */
+            ///*
+            
         }
 
-        /*public void SetPositionToPoint(Point point)
+        public void SetPositionToPoint(Point point)
         {
             BackPanel.Left.Set(point.X, 0);
             BackPanel.Top.Set(point.Y, 0);
         }
 
-        public Point GetPositionAsPoint() => new Point((int)BackPanel.Left.Pixels, (int)BackPanel.Top.Pixels);*/
+        public Point GetPositionAsPoint() => new Point((int)BackPanel.Left.Pixels, (int)BackPanel.Top.Pixels);
     }
 }
+*/
+

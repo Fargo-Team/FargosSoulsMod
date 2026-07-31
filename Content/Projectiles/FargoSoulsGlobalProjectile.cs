@@ -731,12 +731,20 @@ namespace FargowiltasSouls.Content.Projectiles
                     case ProjectileID.PurpleCounterweight:
                     case ProjectileID.YellowCounterweight:
                         {
+                            if (!projectile.usesIDStaticNPCImmunity)
+                            {
+                                projectile.usesIDStaticNPCImmunity = true;
+                                projectile.idStaticNPCHitCooldown = 15;
+                                projectile.noEnchantmentVisuals = true;
+                            }
+
                             if (projectile.owner == Main.myPlayer && player.HeldItem.type == ModContent.ItemType<Blender>())
                             {
-                                if (++projectile.localAI[0] > 60)
+                                int proj2 = ModContent.ProjectileType<BlenderProj3>();
+                                projectile.Animate(3, frames: Main.projFrames[proj2]);
+                                if (++projectile.localAI[2] > 60)
                                 {
                                     SoundEngine.PlaySound(SoundID.NPCDeath11 with { Volume = 0.5f }, projectile.Center);
-                                    int proj2 = ModContent.ProjectileType<BlenderProj3>();
                                     Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, projectile.DirectionFrom(player.Center) * 8, proj2, projectile.damage, projectile.knockBack, projectile.owner);
                                     projectile.Kill();
                                 }
@@ -1009,9 +1017,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             Texture2D stringTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderString").Value;
                             Vector2 position = projectile.Center;
-                            Vector2 mountedCenter = Main.player[projectile.owner].MountedCenter + Vector2.UnitY * 6;
-                            Rectangle? sourceRectangle = new Rectangle?();
-                            float scale = projectile.scale * 0.8f;
+                            Vector2 mountedCenter = Main.player[projectile.owner].MountedCenter;
+                            float scale = projectile.scale;
+                            Vector2 drawScale = new(scale * 0.8f, scale);
                             Vector2 origin = new(stringTexture.Width * scale * 0.5f, stringTexture.Height * scale * 0.5f);
                             float num1 = stringTexture.Width * scale;
                             Vector2 vector2_4 = mountedCenter - position;
@@ -1029,15 +1037,12 @@ namespace FargowiltasSouls.Content.Projectiles
                                 }
                                 else
                                 {
-                                    Vector2 vector2_1 = vector2_4;
-                                    vector2_1.Normalize();
-                                    position += vector2_1 * num1;
+                                    position += vector2_4.SafeNormalize(vector2_4) * num1;
                                     vector2_4 = mountedCenter - position;
                                     Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
                                     color2 = projectile.GetAlpha(color2);
-
                                     //todo: compatability with colored string accessories
-                                    Main.EntitySpriteDraw(stringTexture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, scale, SpriteEffects.None, 0);
+                                    Main.EntitySpriteDraw(stringTexture, position - Main.screenPosition, null, color2, rotation, origin, drawScale, SpriteEffects.None, 0);
                                 }
                             }
                             return false;
@@ -1065,13 +1070,16 @@ namespace FargowiltasSouls.Content.Projectiles
                         Player player = Main.player[projectile.owner];
                         if (player.HeldItem.type == ModContent.ItemType<Blender>())
                         {
-                            Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderProj3").Value;
+                            Texture2D t = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderProj3").Value;
+                            int sizeY = t.Height / Main.projFrames[ModContent.ProjectileType<BlenderProj3>()]; //ypos of lower right corner of sprite to draw
+                            int frameY = projectile.frame * sizeY;
+                            Rectangle r = new(0, frameY, t.Width, sizeY);
                             SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
                             Vector2 toPlayer = projectile.Center - player.Center;
                             float drawRotation = toPlayer.ToRotation();
                             if (projectile.spriteDirection > 0)
                                 drawRotation += MathHelper.Pi;
-                            Main.EntitySpriteDraw(texture2D13, projectile.GetDrawPosition(), null, projectile.GetAlpha(lightColor), drawRotation, texture2D13.Size() / 2f, projectile.scale * 0.8f, spriteEffects, 0);
+                            Main.EntitySpriteDraw(t, projectile.GetDrawPosition(), r, projectile.GetAlpha(lightColor), drawRotation, r.Size() / 2f, projectile.scale, spriteEffects, 0);
                             return false;
                         }
                     }

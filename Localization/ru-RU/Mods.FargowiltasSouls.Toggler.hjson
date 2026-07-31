@@ -1,6 +1,11 @@
-﻿DisableAllAttackEffects: Отключить доп. атаки
+// Disable: Disable
+// Enable: Enable
+DisableAllAttackEffects: Отключить доп. атаки
 DisableAllMinionEffects: Отключить миньонов
 DisableAllExtraJumpEffects: Крылья отключают прыжки
+MinionsDeactivatedEffect: Отключить миньонов
+// OpenTabs: Open All Tabs
+// CloseTabs: Close All Tabs
 DisabledByToggle: Выключено переключателем «{0}»
 DisabledByPresence: Выключено «Присутствием Мутанта»
 // TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
@@ -142,7 +147,6 @@ PungentEyeballCursor: Едкий курсор
 IvyVenomEffect: Яд плюща
 LihzahrdBoulders: Валуны и гейзеры топота
 CelestialRuneAttacks: Поддержка небесной руны
-MinionsDeactivatedEffect: Отключить миньонов
 // HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
 PrecisionSealHurtbox: Уменьшенный хёртбокс
 PumpkingsCapeEffect: Парирование плаща

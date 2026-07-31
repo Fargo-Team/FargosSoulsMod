@@ -31,6 +31,7 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -125,11 +126,15 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
+        public bool Toggler_OpenAllTabs = false;
         public bool Toggler_ExtraAttacksDisabled = false;
         public bool Toggler_MinionsDisabled = false;
         public bool Toggler_ExtraJumpsDisabled = false;
         public int ToggleRebuildCooldown = 0;
         public int EmodeToggleCooldown = 0;
+        public TogglerSettingState Toggler_HoveredState = TogglerSettingState.None;
+        public bool Toggler_HoverBuffer = false;
+
         public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
         public bool ImmuneToDamage =>
             BetsyDashing ||

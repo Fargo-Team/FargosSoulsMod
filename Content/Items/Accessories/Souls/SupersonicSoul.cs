@@ -1,10 +1,13 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -17,11 +20,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shoes)]
     public class SupersonicSoul : BaseSoul
     {
+        public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 37));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_ShoesGlow");
+        }
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
         }
         public override void SetDefaults()
         {

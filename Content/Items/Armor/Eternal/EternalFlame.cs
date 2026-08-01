@@ -10,8 +10,10 @@ using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -28,6 +30,24 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ArmorIDs.Head.Sets.DrawHead[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head)] = false;
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Player player = drawInfo.drawPlayer;
+
+            Texture2D texture = TextureAssets.Item[Type].Value;
+
+            Vector2 Position = drawData.position
+                + new Vector2(-1 * player.direction, player.gravDir == 1 ? -6 : 17)
+                + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
+
+            Rectangle frame = Main.itemAnimations[Type].GetFrame(texture);
+
+            drawData = new(texture, Position, frame, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, frame.Size() / 2f, 1, drawInfo.playerEffect)
+            { shader = player.cHead };
+            drawInfo.DrawDataCache.Add(drawData);
+            return false;
         }
 
         public override void SetDefaults()

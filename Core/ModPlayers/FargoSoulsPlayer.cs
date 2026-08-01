@@ -96,9 +96,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int BrambleCooldown;
         public int OldRunDirection;
 
-        public int EternalFrameCounter;
-        public int EternalFrame;
-
         public bool AdeptArmor;
 
         public int LeashHit;

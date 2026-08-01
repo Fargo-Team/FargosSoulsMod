@@ -8,8 +8,11 @@ using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -20,9 +23,21 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     public class StyxCrown : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+
+        public Asset<Texture2D> glowTexture;
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
+        }
+
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Styx", Name + "_HeadGlow");
         }
 
         public override void SetDefaults()

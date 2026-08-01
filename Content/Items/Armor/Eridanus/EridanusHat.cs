@@ -4,8 +4,11 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -17,7 +20,19 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Eridanus", Name);
 
+        public Asset<Texture2D> glowTexture;
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
+        }
 
+        public override void SetStaticDefaults()
+        {
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Eridanus", Name + "_HeadGlow");
+        }
         public override void SetDefaults()
         {
             Item.width = 18;

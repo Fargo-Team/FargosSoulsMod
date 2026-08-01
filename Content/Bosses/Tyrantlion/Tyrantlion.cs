@@ -537,8 +537,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 ArmAnimationTimeOverride = windup + endlag;
                 StartArmAnimation(ArmAnimationID.Scream);
 
-                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
-                p.Spawn();
+                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
+                //p.Spawn();
+
+                new ScreamParticle(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                 SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
             }
@@ -578,8 +580,10 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 ArmAnimationTimeOverride = Duration;
                 StartArmAnimation(ArmAnimationID.Scream);
 
-                var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
-                p.Spawn();
+                //var p = new BossRoarParticle(NPC.Top, ArmAnimationTimeOverride, 0.2f, 0.0095f, new(0, 0.35f), 0.4f, 0.7f);
+                //p.Spawn();
+
+                new ScreamParticle(NPC.Top, ArmAnimationTimeOverride, 5, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f)).Spawn();
 
                 SoundEngine.PlaySound(FargosSoundRegistry.TyrantRoar, NPC.Bottom);
 

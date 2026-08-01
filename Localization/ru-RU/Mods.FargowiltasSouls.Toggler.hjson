@@ -1,11 +1,11 @@
-// Disable: Disable
-// Enable: Enable
-DisableAllAttackEffects: Отключить доп. атаки
-DisableAllMinionEffects: Отключить миньонов
-DisableAllExtraJumpEffects: Крылья отключают прыжки
-MinionsDeactivatedEffect: Отключить миньонов
-// OpenTabs: Open All Tabs
-// CloseTabs: Close All Tabs
+Disable: Отключить
+Enable: Включить
+DisableAllAttackEffects: "{0} доп. атаки"
+DisableAllMinionEffects: "{0} миньонов"
+DisableAllExtraJumpEffects: "{0} прыжки с крыльями"
+MinionsDeactivatedEffect: "{0} миньонов"
+OpenTabs: Открыть все вкладки
+CloseTabs: Закрыть все вкладки
 DisabledByToggle: Выключено переключателем «{0}»
 DisabledByPresence: Выключено «Присутствием Мутанта»
 // TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"

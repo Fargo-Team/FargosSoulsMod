@@ -14,7 +14,7 @@ DeviQuestBoard: {
 
 StatSheet: {
 	AttackSpeed: Скорость атаки: {0}%
-	SummonCritical: Шанс крит. удара призывателя: {0}%
+	SummonCritical: Шанс крит. удара: {0}%
 }
 
 Standard: Обычный режим

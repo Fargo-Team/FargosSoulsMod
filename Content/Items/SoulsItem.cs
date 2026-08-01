@@ -5,7 +5,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
 using System.Collections.Generic;
+using System.Security.Policy;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -85,6 +87,14 @@ namespace FargowiltasSouls.Content.Items
                 Main.EntitySpriteDraw(texture, DrawCenter, frame, Color.White, rotation, origin, scale, SpriteEffects.None, 0);
             }
             SafePostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
+        }
+
+        public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
+        {
+            if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
+                glowMaskDrawData = drawData with { texture = asset.Value, color = Color.White };
+
+            return true;
         }
 
         public sealed override void ModifyTooltips(List<TooltipLine> tooltips)

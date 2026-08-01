@@ -18,6 +18,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -80,36 +85,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
-        }
-
-        public override bool WingUpdate(Player player, bool inUse)
-        {
-            if (inUse)
-            {
-                int frameCount = 8;
-                player.FargoSouls().FlightSoulWingFrameX = 0;
-                if (++player.wingFrameCounter >= 4)
-                {
-                    player.wingFrameCounter = 0;
-                    if (++player.wingFrame >= frameCount)
-                    {
-                        player.wingFrame = 0;
-                    }
-
-                }
-
-            }
-            else
-            {
-                player.FargoSouls().FlightSoulWingFrameX = 1;
-                player.wingFrameCounter = 0;
-                player.wingFrame = 0;
-                if (player.velocity.Y != 0)
-                {
-                    player.wingFrame = 1;
-                }
-            }
-            return true;
         }
     }
     public class FlightMasteryInsignia : AccessoryEffect

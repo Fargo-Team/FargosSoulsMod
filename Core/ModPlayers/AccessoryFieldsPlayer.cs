@@ -192,7 +192,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ZephyrusBootEffects;
         public bool WorldShaperSoul;
         public bool FlightMasterySoul;
-        public int FlightSoulWingFrameX;
+        public int wingFrameX;
         public bool BuilderMode;
         public bool DimensionSoul;
         public bool TrawlerSoul;

@@ -116,9 +116,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             };
 
             bool forceEffect = modPlayer.ForceEffect<FossilEnchant>();
-            Revive(forceEffect ? 200 : 50, 18000);
+            Revive(forceEffect ? 200 : 20, 18000);
             if (player.HasEffect<FossilBones>())
-                XWay(forceEffect ? 20 : 10, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
+                XWay(forceEffect ? 12 : 6, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
         }
     }
     public class FossilBones : AccessoryEffect

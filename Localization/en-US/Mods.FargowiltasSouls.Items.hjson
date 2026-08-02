@@ -220,7 +220,7 @@ FossilEnchant: {
 	Tooltip:
 		'''
 		Upon taking enough damage, bones will drop as collectibles
-		Collecting bones heals 15 health each
+		Collecting bones heals 10 health each
 		Upon reaching zero health, you will revive with 50 health and spawn several bones
 		'Beyond a forgotten age'
 		'''

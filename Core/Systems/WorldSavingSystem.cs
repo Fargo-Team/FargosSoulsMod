@@ -56,6 +56,7 @@ namespace FargowiltasSouls.Core.Systems
         private static bool haveForcedMutantFromKS;
         private static int vagrantSoulCount;
         internal static bool downedTyrantlion;
+        internal static bool downedEscarghost;
         private static bool tavernkeepPortalEvent;
 
         public static bool QueueEnableEternityMode;
@@ -111,6 +112,8 @@ namespace FargowiltasSouls.Core.Systems
         public static int VagrantSoulCount { get => vagrantSoulCount; set => vagrantSoulCount = value; }
 
         public static bool DownedTyrantlion { get => downedTyrantlion; set => downedTyrantlion = value; }
+
+        public static bool DownedEscarghost { get => downedEscarghost; set => downedEscarghost = value; }
 
         public static bool PlacedMutantStatue;
 
@@ -234,6 +237,9 @@ namespace FargowiltasSouls.Core.Systems
             if (DownedTyrantlion)
                 downed.Add("DownedTyrantlion");
 
+            if (DownedEscarghost)
+                downed.Add("DownedEscarghost");
+
             for (int i = 0; i < DownedBoss.Length; i++)
             {
                 if (DownedBoss[i])
@@ -278,6 +284,7 @@ namespace FargowiltasSouls.Core.Systems
             ShiftingSandEvent = downed.Contains("ShiftingSandEvent");
             PlacedMutantStatue = downed.Contains("PlacedMutantStatue");
             DownedTyrantlion = downed.Contains("DownedTyrantlion");
+            DownedEscarghost = downed.Contains("DownedEscarghost");
 
             for (int i = 0; i < DownedBoss.Length; i++)
                 DownedBoss[i] = downed.Contains($"downedBoss{i}") || downed.Contains($"downedChampion{i}");
@@ -310,6 +317,7 @@ namespace FargowiltasSouls.Core.Systems
             SkipMutantP1 = reader.ReadInt32();
             VagrantSoulCount = reader.ReadInt32();
             DownedTyrantlion = reader.ReadBoolean();
+            DownedEscarghost = reader.ReadBoolean();
             DownedEater = reader.ReadBoolean();
             DownedBrain = reader.ReadBoolean();
 
@@ -362,6 +370,7 @@ namespace FargowiltasSouls.Core.Systems
             writer.Write(SkipMutantP1);
             writer.Write(VagrantSoulCount);
             writer.Write(DownedTyrantlion);
+            writer.Write(DownedEscarghost);
             writer.Write(DownedEater);
             writer.Write(DownedBrain);
 

@@ -426,7 +426,18 @@ Tyrantlion: {
 // VagrantSoul.DisplayName: Vagrant Soul
 // ShadowMaster.DisplayName: Shadow Master
 // Harpoyle.DisplayName: Harpoyle
-// Escarghost.DisplayName: Escarghost
+
+Escarghost: {
+	// DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has
+	}
+}
+
 // Flonx.DisplayName: Flonx
 // Flunx.DisplayName: Flunx
 // GoblinFlagAura.DisplayName: Goblin Flag Aura

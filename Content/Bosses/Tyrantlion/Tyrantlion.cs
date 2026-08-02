@@ -152,6 +152,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Sandstorm,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
+
+            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[NPC.type], quickUnlock: true);
         }
         public static int BaseWidth => 88;
         public static int BaseHeight => 128;
@@ -169,6 +171,8 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
             NPC.height = BaseHeight;
 
             NPC.npcSlots = 3;
+
+            NPC.rarity = 2;
 
             //NPC.boss = true;
 

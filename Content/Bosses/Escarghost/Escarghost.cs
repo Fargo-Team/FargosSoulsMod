@@ -97,6 +97,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Events.Blizzard,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
+
+            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[NPC.type], quickUnlock: true);
         }
         public static int BaseWidth => 90;
         public static int BaseHeight => 90;
@@ -115,6 +117,8 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             NPC.height = BaseHeight;
 
             NPC.npcSlots = 3;
+
+            NPC.rarity = 2;
 
             //NPC.boss = true;
 
@@ -650,7 +654,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public override void OnKill()
         {
-            NPC.SetEventFlagCleared(ref WorldSavingSystem.downedTyrantlion, -1);
+            NPC.SetEventFlagCleared(ref WorldSavingSystem.downedEscarghost, -1);
         }
         public override void BossLoot(ref int potionType)
         {

@@ -434,7 +434,7 @@ Escarghost: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
 		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
 		// DespawnMessage: Escarghost vanishes between the mist..
-		// KilledAllMessage: Escarghost has
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
 	}
 }
 

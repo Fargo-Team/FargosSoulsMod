@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             player.ChangeDir(player.DirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).X.NonZeroSign());
             Projectile.direction = Projectile.spriteDirection = player.direction;
 
-            Projectile.rotation = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).ToRotation();
+            Projectile.rotation = player.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)).ToRotation();
 
             if (Projectile.direction == -1)
                 Projectile.rotation -= MathHelper.Pi;
@@ -130,7 +130,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
                     {
                         if (!player.CheckMana(player.HeldItem, pay: true))
                             continue;
-                        Vector2 velocity = Projectile.SafeDirectionTo(Main.MouseWorld) * 13;
+                        Vector2 velocity = player.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * 13;
                         Vector2 newVelocity = velocity.RotatedBy(MathHelper.ToRadians((rotation + Main.rand.NextFloat(12f)) * i));
                         newVelocity *= 1f - Main.rand.NextFloat(0.3f);
                         Vector2 position = Projectile.Center + Projectile.direction * Vector2.UnitX.RotatedBy(Projectile.rotation) * 8;

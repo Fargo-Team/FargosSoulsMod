@@ -317,6 +317,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             // Set this to false, it will be set to true below if needed.
             DrawRuneBorders = false;
 
+            if (State > 0)
+            State = (float)DevianttAttackTypes.HeartBarrages;
             switch ((DevianttAttackTypes)State)
             {
                 case DevianttAttackTypes.Die: //ACTUALLY dead
@@ -661,7 +663,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (--Timer < 0)
                 {
                     NPC.netUpdate = true;
-                    Timer = Phase > 1 ? 100 : WorldSavingSystem.MasochistModeReal ? 65 : 75;
+                    Timer = Phase > 1 ? 120 : WorldSavingSystem.MasochistModeReal ? 65 : 75;
                     if (++SubTimer > 4)
                     {
                         GetNextAttack();
@@ -673,7 +675,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     }
                 }
 
-                if (Phase > 1 && Timer == 60)
+                if (Phase > 1 && Timer == 90)
                 {
                     int side = SubTimer % 2 == 0 ? 1 : -1;
                     side *= -1;

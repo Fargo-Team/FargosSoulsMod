@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -20,28 +19,19 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
         public override void SetDefaults(NPC npc)
         {
-            base.SetDefaults(npc);
-
             npc.lavaImmune = true;
-
-            if (Main.hardMode)
-            {
-                npc.lifeMax *= 4;
-                npc.damage *= 2;
-                npc.defense *= 2;
-            }
         }
 
-        public override void AI(NPC npc)
+        public override bool SafePreAI(NPC npc)
         {
-            base.AI(npc);
-
             if (npc.type == NPCID.Nymph)
             {
                 //EModeGlobalNPC.Aura(npc, 250, ModContent.BuffType<HexedBuff>(), true, DustID.PinkTorch);
 
                 if (--Counter < 0)
                 {
+                    npc.velocity.Y -= 4;
+                    npc.velocity.X -= 1 * npc.direction;
                     Counter = (int)MathHelper.Lerp(100, 240, npc.GetLifePercent());
 
                     SoundEngine.PlaySound(FargosSoundRegistry.DeviHeartCast, npc.Center);
@@ -50,20 +40,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     {
                         Vector2 spawnVel = npc.DirectionTo(Main.player[npc.target].Center) * 14f;
                         float rotDir = Main.rand.NextBool() ? 1 : -1;
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), 20, 0f, Main.myPlayer, ai0: rotDir, ai1: 5, ai2: npc.target);
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 0f, Main.myPlayer, ai0: rotDir, ai1: 5, ai2: npc.target);
                     }
                 }
+
+                if (Counter < 20)
+                {
+                    FargoSoulsUtil.FighterAI(npc, MathHelper.Lerp(0, 2, Counter / 20), 8);
+                    return false;
+                }
             }
+
+            return base.SafePreAI(npc);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-            npc.life += hurtInfo.Damage * 2;
-            if (npc.life > npc.lifeMax)
-                npc.life = npc.lifeMax;
-            CombatText.NewText(npc.Hitbox, CombatText.HealLife, hurtInfo.Damage * 2);
-            npc.netUpdate = true;
+            target.AddBuff(ModContent.BuffType<HexedBuff>(), 300);
+            target.FargoSouls().HexedInflictor = npc.whoAmI;
         }
     }
 }

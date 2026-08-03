@@ -1,7 +1,10 @@
-using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -26,6 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.Opacity = 0.75f;
+            CooldownSlot = ImmunityCooldownID.General;
         }
         public ref float RotDir => ref Projectile.ai[0];
         public ref float Amount => ref Projectile.ai[1];
@@ -38,9 +42,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Lighting.AddLight(Projectile.Center, 0.5f * rand, 0.1f * rand, 0.1f * rand);
 
             Projectile.Opacity = 0.75f;
-
-
             Projectile.rotation = Projectile.velocity.X / 30f;
+
+            if (Projectile.timeLeft % 2 == 0)
+            {
+                Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)) * Projectile.Opacity, Color.Transparent, 0.25f);
+                Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f, 1f, 20, false);
+                p.Rotation = Projectile.rotation;
+                p.Spawn();
+            }
 
             Player target = FargoSoulsUtil.PlayerExists(TargetID);
             if (target != null)
@@ -53,9 +63,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                     if (FargoSoulsUtil.HostCheck)
                     {
                         int hearts = (int)Amount;
+                        float rng = Main.rand.NextFloat(MathHelper.Pi);
                         for (int i = 0; i < hearts; i++)
                         {
-                            Vector2 vel = Vector2.UnitX.RotatedBy(i * MathHelper.TwoPi / hearts) * 17;
+                            Vector2 vel = Vector2.UnitX.RotatedBy(i * MathHelper.TwoPi / hearts).RotatedBy(rng) * 14;
                             Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, vel, ModContent.ProjectileType<FakeHeart2>(), Projectile.damage, Projectile.knockBack, ai0: RotDir);
                         }
                     }
@@ -71,23 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = GetAlpha(Color.HotPink with { A = 50 } * 0.75f).Value;
-                color27 *= 0.4f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
-            }
-
-            return false;
+            return base.PreDraw(ref lightColor);
         }
     }
     public class FakeHeart2 : FakeHeart
@@ -107,6 +102,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
+            CooldownSlot = ImmunityCooldownID.General;
         }
         Vector2 Origin;
         public ref float RotDir => ref Projectile.ai[0];
@@ -129,9 +125,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             }
 
             float totTime = 75;
-            float velMax = 17;
+            float velMax = 12;
             float inVel = MathHelper.SmoothStep(-velMax, velMax, Timer / totTime);
-            Projectile.velocity = inVel * inwards + 8f * inwards.RotatedBy(RotDir * MathHelper.PiOver2);
+            Projectile.velocity = inVel * inwards + 5f * inwards.RotatedBy(RotDir * MathHelper.PiOver2);
 
             if (Timer >= 10 && Projectile.Distance(Origin) <= 14)
             {
@@ -143,28 +139,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.rotation -= (float)Math.PI / 2;
 
             Timer++;
+
+            Color f = Color.Lerp(Color.Lerp(Color.Red, Color.DeepPink, Main.rand.NextFloat(0.1f, 0.9f)), Color.Transparent, 0.25f);
+            Particle p = new HeartParticle(Projectile.Center, Vector2.Zero, f, 0.5f, 15, false);
+            p.Rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver2;
+            p.Spawn();
         }
         public override bool CanHitPlayer(Player target)
         {
-            return Timer >= 30;
+            return Timer >= 15;
+        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            if (WorldSavingSystem.EternityMode)
+            {
+                target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+                if (Projectile.GetSourceNPC() != null)
+                    target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
+            }
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = Color.HotPink with { A = 50 } * 0.75f * Projectile.Opacity;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
-            }
-
             return base.PreDraw(ref lightColor);
         }
     }

@@ -184,7 +184,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                             SoundEngine.PlaySound(SoundID.Item41, Projectile.Center);
                             Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition(Projectile.width)) * player.HeldItem.shootSpeed, (int)Projectile.ai[2], Projectile.damage, 10, player.whoAmI);
-                            p?.GetGlobalProjectile<DesertEagleGlobalProjectile>().EagleShot = true;
+                            if (p != null) // patch tMod build error, ignore propagation in this case
+                                p.GetGlobalProjectile<DesertEagleGlobalProjectile>().EagleShot = true;
 
                             int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, new Vector2(-1 * player.direction, -3).RotatedBy(Projectile.rotation), ModContent.Find<ModGore>(Mod.Name, "DesertEagleCasing").Type);
                             Main.gore[i].timeLeft = 5;

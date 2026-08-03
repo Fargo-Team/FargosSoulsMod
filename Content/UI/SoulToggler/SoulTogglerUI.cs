@@ -482,14 +482,16 @@ namespace FargowiltasSouls.Content.UI.SoulToggler
         {
             IsOpened = true;
             timeSinceOpen = 60 * 30;
-            headerDisplay?.HoverTime = 17;
+            if (headerDisplay != null) // patch tMod build error, ignore propagation in this case
+                headerDisplay.HoverTime = 17;
         }
 
         public void InstantClose()
         {
             IsOpened = false;
             timeSinceOpen = 0;
-            headerDisplay?.HoverTime = 0;
+            if (headerDisplay != null) // patch tMod build error, ignore propagation in this case
+                headerDisplay.HoverTime = 0;
         }
 
         private class HeaderDisplay : UIElement

@@ -647,10 +647,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int damage = (int)(NPC.damage / 3.2); //comes out to 20 raw, fake hearts ignore the usual multipliers
-
                         Vector2 spawnVel = NPC.DirectionTo(Main.player[NPC.target].Center) * 14f;
-
                         int boost = 0;
                         if (WorldSavingSystem.EternityMode)
                             boost += 1;
@@ -658,8 +655,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             boost += 1;
 
                         int hearts = 4 + boost;
-                        
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), damage, 0f, Main.myPlayer, side, hearts, NPC.target);
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), projectileDamage, 0f, Main.myPlayer, side, hearts, NPC.target);
                     }
                 }
                 if (--Timer < 0)

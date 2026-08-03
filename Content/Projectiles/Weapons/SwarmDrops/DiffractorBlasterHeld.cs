@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void SetDefaults()
         {
-            Projectile.width = 116;
-            Projectile.height = 394;
+            Projectile.width = Projectile.height = 116;
             Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;

@@ -401,7 +401,7 @@ ReleasedAbom: {
 	DisplayName: ???
 	Chat: В порядке ли я? Что? А, это была часть моего плана! Который кое из-за кого провалился! Ой, неважно.
 	TalkToHim: Кто ты?
-	Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
 Tyrantlion: {
@@ -432,9 +432,9 @@ Escarghost: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
-		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
-		// DespawnMessage: Escarghost vanishes between the mist..
-		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+		SpawnInfo: Появляется через какое-то время во время [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]метели
+		DespawnMessage: Эскардух пропадает в тумане...
+		KilledAllMessage: Эскардух увёл всех в непроглядный туман.
 	}
 }
 

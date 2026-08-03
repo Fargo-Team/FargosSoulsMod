@@ -41,7 +41,9 @@ namespace FargowiltasSouls.Content.Items
             if (source != null && source.Context == FavorablePrefixContext)
             {
                 List<int> positives = FargoGlobalItem.PositivePrefixes(item);
+                int originalPrefix = item.prefix;
                 positives.RemoveAll(p => !item.Prefix(p));
+                item.ResetPrefix();
                 if (positives.Count > 0)
                 {
                     if (positives.Count == 1)
@@ -53,7 +55,9 @@ namespace FargowiltasSouls.Content.Items
                         int prefix = Main.rand.Next(positives);
                         item.Prefix(prefix);
                     }
+                    return;
                 }
+                item.Prefix(originalPrefix);
             }
         }
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)

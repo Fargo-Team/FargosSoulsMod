@@ -3,7 +3,6 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -16,8 +15,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
 
-        private int syncTimer;
-        private Vector2 mousePos;
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 6;
+        }
+
+        public override void SetDefaults()
+        {
+            Projectile.width = 116;
+            Projectile.height = 394;
+            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
+            Projectile.penetrate = -1;
+            Projectile.tileCollide = false;
+            Projectile.FargoSouls().CanSplit = false;
+            Projectile.DamageType = DamageClass.Magic;
+            Projectile.netImportant = true;
+        }
+
+        public int timer;
+        public override bool? CanDamage() => false;
 
         public override void OnSpawn(IEntitySource source)
         {
@@ -34,52 +50,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             });
 
             base.OnSpawn(source);
-        }
-
-        public override void SetStaticDefaults()
-        {
-            Main.projFrames[Projectile.type] = 6;
-        }
-
-        public override void SetDefaults()
-        {
-            Projectile.width = 116;
-            Projectile.height = 394;
-            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
-            Projectile.alpha = 0;
-            Projectile.penetrate = -1;
-            //Projectile.usesLocalNPCImmunity = true;
-            //Projectile.localNPCHitCooldown = 8;
-            Projectile.tileCollide = false;
-            Projectile.FargoSouls().CanSplit = false;
-            Projectile.DamageType = DamageClass.Magic;
-
-            Projectile.netImportant = true;
-        }
-
-        public int timer;
-        public float lerp = 0.12f;
-
-        public override bool? CanDamage()
-        {
-            return false;
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-            }
         }
 
         public override bool PreAI()
@@ -131,19 +101,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.frameCounter = 0;
             }
 
-            Projectile.velocity = Vector2.Lerp(Vector2.Normalize(Projectile.velocity),
-                Vector2.Normalize(mousePos - player.MountedCenter), lerp); //slowly move towards direction of cursor
+            float lerp = 0.12f;
+            Projectile.velocity = Vector2.Lerp(Vector2.Normalize(Projectile.velocity), Vector2.Normalize(player.FargoSouls().GetLocalMousePosition(Projectile.width) - player.MountedCenter), lerp); //slowly move towards direction of cursor
             Projectile.velocity.Normalize();
 
             if (Projectile.owner == Main.myPlayer)
             {
-                mousePos = Main.MouseWorld;
 
-                if (++syncTimer > 20)
-                {
-                    syncTimer = 0;
-                    Projectile.netUpdate = true;
-                }
             }
             else
             {

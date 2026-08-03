@@ -52,7 +52,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
                 Projectile.knockBack = player.GetWeaponKnockback(player.HeldItem, player.HeldItem.knockBack);
 
-                float rotation = player.itemRotation + (player.direction < 0 ? MathHelper.Pi : 0);
+                // player.oldDirection has to be used due to what i presume is update order bullshit
+                float rotation = player.itemRotation + (player.oldDirection < 0 ? MathHelper.Pi : 0);
                 Projectile.velocity = rotation.ToRotationVector2();
                 Projectile.Center = player.MountedCenter + 65f * Projectile.velocity;
 
@@ -137,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             //target.immune[Projectile.owner] = 6;
-            target.AddBuff(BuffID.OnFire, 600);
+            //target.AddBuff(BuffID.OnFire, 600);
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

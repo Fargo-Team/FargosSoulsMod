@@ -426,7 +426,18 @@ AbomCage.DisplayName: Отвратт в клетке
 VagrantSoul.DisplayName: Странствующая душа
 ShadowMaster.DisplayName: Мастер теней
 Harpoyle.DisplayName: Гарпулья
-Escarghost.DisplayName: Эскардух
+
+Escarghost: {
+	DisplayName: Эскардух
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
 Flonx.DisplayName: Флонкс
 Flunx.DisplayName: Фланкс
 GoblinFlagAura.DisplayName: Аура гоблинского флага

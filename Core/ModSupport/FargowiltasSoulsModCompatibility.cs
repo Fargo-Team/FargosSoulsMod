@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using Fargowiltas.Content.Items.Summons.Abom;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
@@ -11,6 +12,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.Lifelight;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
@@ -22,6 +24,7 @@ using FargowiltasSouls.Content.Items.Pets;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Escarghost;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using FargowiltasSouls.Core.Systems;
@@ -65,6 +68,7 @@ namespace FargowiltasSouls
         {
             // pre hm
             {"TrojanSquirrel", 0.5f},
+            {"Escarghost", 2.09f },
             {"Tyrantlion", 2.1f },
             {"CursedCoffin", 2.7f},
             {"DeviBoss", 7f - 1e-4f},
@@ -384,11 +388,24 @@ namespace FargowiltasSouls
                 false
                 //"Content/NPCs/Challengers/CursedCoffin"
                 );
-                
+
 
                 #endregion challengers
 
                 #region minibosses
+                Add("MiniBoss",
+                    "Escarghost",
+                    [ModContent.NPCType<Escarghost>()],
+                    () => WorldSavingSystem.DownedEscarghost,
+                    () => true,
+                    [
+                        ModContent.ItemType<FrigidGrasp>(),
+                        ModContent.ItemType<OmmatophoreStaff>(),
+                    ],
+                    [ModContent.ItemType<WeatherBalloon>()],
+                    true
+                );
+
                 Add("MiniBoss",
                     "Tyrantlion",
                     [ModContent.NPCType<Tyrantlion>()],
@@ -396,9 +413,10 @@ namespace FargowiltasSouls
                     () => true,
                     [
                         ModContent.ItemType<SandsofTime>(),
+                        ModContent.ItemType<MantisBlade>(),
                         ModContent.ItemType<DesertEagle>(),
                     ],
-                    [ModContent.ItemType<AbominationnVoodooDoll>()],
+                    [ModContent.ItemType<ForbiddenScarab>()],
                     true
                 );
                 #endregion

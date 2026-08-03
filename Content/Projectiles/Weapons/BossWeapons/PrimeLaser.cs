@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }
 
             Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 1.57f;
-            Lighting.AddLight((int)Projectile.Center.X / 16, (int)Projectile.Center.Y / 16, 0.8f, 0f, 0.9f);
+            Lighting.AddLight((int)Projectile.Center.X / 16, (int)Projectile.Center.Y / 16, 1.2f, 0f, 0f);
             float num1 = 100f;
             float num2 = 3f;
             Projectile.localAI[0] += num2;
@@ -76,16 +76,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void OnKill(int timeLeft)
         {
-            int num = Main.rand.Next(6, 8);
-            for (int index1 = 0; index1 < num; ++index1)
+
+            for (int i = 0; i < 10; i++)
             {
-                Vector2 position = Projectile.Center - Projectile.velocity * index1 / 2;
-                int index2 = Dust.NewDust(position, 0, 0, DustID.Firework_Red, 0.0f, 0.0f, 100, new Color(255, 196, 196), 2.1f);
-                Dust dust = Main.dust[index2];
-                dust.fadeIn = 0.2f;
-                dust.scale *= 0.66f;
-                dust.velocity = (Projectile.velocity * 1.25f).RotatedByRandom(MathHelper.Pi / 12);
-                Main.dust[index2].noGravity = true;
+                Vector2 position = Projectile.Center - Projectile.velocity * i / 4;
+                Dust d = Dust.NewDustPerfect(position, DustID.TheDestroyer, Alpha: 100);
+                d.noGravity = true;
+                d.velocity *= 0.5f;
+                d.velocity += Projectile.velocity * Main.rand.NextFloat(0f, 0.8f);
             }
         }
 

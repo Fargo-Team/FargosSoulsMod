@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             float dmg;
             if (!chloro) // jungle
             {
-                dmg = force ? 35f : 6f;
+                dmg = force ? 35f : 10f;
             }
             else // chloro
             {

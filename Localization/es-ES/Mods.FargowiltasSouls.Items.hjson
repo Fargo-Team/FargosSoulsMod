@@ -2015,7 +2015,7 @@ FargoBullet: {
 }
 
 EridanusBattleplate: {
-	// DisplayName: Eridanus Battleplate
+	// DisplayName: Cosmic Battleplate
 	/* Tooltip:
 		'''
 		5% increased damage
@@ -2025,7 +2025,7 @@ EridanusBattleplate: {
 }
 
 EridanusHat: {
-	// DisplayName: Eridanus Hat
+	// DisplayName: Cosmic Hat
 	/* Tooltip:
 		'''
 		10% increased damage
@@ -2037,7 +2037,7 @@ EridanusHat: {
 }
 
 EridanusLegwear: {
-	// DisplayName: Eridanus Legwear
+	// DisplayName: Cosmic Starstompers
 	/* Tooltip:
 		'''
 		5% increased damage
@@ -2278,8 +2278,8 @@ DeviatingEnergy: {
 }
 
 Eridanium: {
-	// DisplayName: Eridanium
-	// Tooltip: A shard of cosmic power
+	// DisplayName: Starstep Crystal
+	// Tooltip: A crystal of cosmic power
 }
 
 EternalEnergy: {

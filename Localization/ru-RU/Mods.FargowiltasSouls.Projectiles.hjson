@@ -29,7 +29,6 @@ BigStinger.DisplayName: Большое жало
 BeeDash.DisplayName: Рывок
 BlenderOrbital.DisplayName: Блендер
 BlenderPetal.DisplayName: Блендер
-BlenderProj3.DisplayName: Блендер
 BlenderSpray.DisplayName: Распыление Блендера
 BlenderYoyoProj.DisplayName: Блендер
 Bonez.DisplayName: Козте
@@ -1000,5 +999,5 @@ SpiritShot.DisplayName: Эктоплазма эскардуха
 BlowKissHeart.DisplayName: Ложное сержце
 OmmatophoreStaffProj.DisplayName: Посох омматофора
 SpiritShotFriendly.DisplayName: Эктоплазма омматофора
-// BlenderCounterweight.DisplayName: Blender Counterweight
-// BlenderCounterweightLoose.DisplayName: Blender Counterweight Loose
+// BlenderCounterweight.DisplayName: The Blender
+// BlenderCounterweightLoose.DisplayName: The Blender

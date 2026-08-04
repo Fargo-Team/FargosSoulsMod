@@ -163,9 +163,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (Projectile.owner == Main.myPlayer)
                 {
                     Player player = Main.player[Projectile.owner];
-                    if (player.ownedProjectileCounts[ProjectileID.BlackCounterweight] < 5 && Projectile.numHits % 2 == 0)
+                    if (player.ownedProjectileCounts[ModContent.ProjectileType<BlenderCounterweight>()] < 5 && Projectile.numHits % 2 == 0)
                     {
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.Center, Main.rand.NextVector2Circular(10, 10), ProjectileID.BlackCounterweight, Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.Center, Main.rand.NextVector2Circular(10, 10), ModContent.ProjectileType<BlenderCounterweight>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     }
                 }
             }

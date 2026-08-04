@@ -465,7 +465,7 @@ PalladiumEnchant: {
 PalmWoodEnchant: {
 	DisplayName: Palm Wood Enchantment
 	Tooltip: "'Alarmingly calm'"
-	WizardEffect: Palm tree attack speed, damage, and size increased
+	WizardEffect: Palm tree attack speed, damage, knockback, and size increased
 }
 
 PearlwoodEnchant: {

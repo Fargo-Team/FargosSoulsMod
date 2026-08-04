@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.width = 24;
             Projectile.height = 24;
-            Projectile.scale = 1f;
+            Projectile.scale = 1.2f;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;

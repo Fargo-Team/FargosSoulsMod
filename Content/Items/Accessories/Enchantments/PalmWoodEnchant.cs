@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<PalmWoodEnchant>() ? 140 : 18;
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (player.HasEffect<TimberEffect>() && player.HasEffect<BorealEffect>())
+            /*if (player.HasEffect<TimberEffect>() && player.HasEffect<BorealEffect>())
             {
                 if (player.Distance(target.Center) > ShadewoodEffect.Range(player, true))
                     return;
@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                     player.FargoSouls().PalmWoodForceCD = 90;
                 }
-            }
+            }*/
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -98,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 {
                     float speed = player.ForceEffect<PalmwoodEffect>() ? 15 : 10;
                     if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item1, player.Center);
-                    Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, speed * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), BaseDamage(player), 3, player.whoAmI, 20);
+                    Projectile.NewProjectile(player.GetSource_EffectItem<PalmwoodEffect>(), player.Center, speed * player.DirectionTo(Main.MouseWorld), ModContent.ProjectileType<PalmwoodAcorn>(), BaseDamage(player), 6, player.whoAmI, 20);
                     player.SetCooldown<PalmwoodEffect>(LumUtils.SecondsToFrames(10));
 
                     CooldownBarManager.Activate("PalmTreeCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "PalmWoodEnchant").Value, new(183, 141, 86),

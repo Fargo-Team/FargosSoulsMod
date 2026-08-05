@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,13 +20,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 52;
-            Projectile.height = 52;
+            Projectile.width = Projectile.height = 104;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
             //AIType = ProjectileID.Bullet;
-            Projectile.scale = 2f;
+            //Projectile.scale = 2f;
         }
 
         public override void AI()
@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     if (num4 < -1.0 * Math.PI)
                         num4 += 2.0 * Math.PI;
                     if (Projectile.velocity != Vector2.Zero)
-                        Projectile.velocity = Projectile.velocity.RotatedBy(num4 * 0.1f * Projectile.velocity.Length() / 7f);
+                        Projectile.velocity = Projectile.velocity.RotatedBy(num4 * 0.05f * Projectile.velocity.Length() / 7f);
                 }
                 else
                 {
@@ -65,21 +65,35 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (++Projectile.localAI[1] > 12f && Projectile.ai[0] != -2)
                 {
                     Projectile.localAI[1] = 0f;
-                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16 * 10 + Projectile.width, true);
+                    Projectile.ai[0] = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16 * 15 + Projectile.width, true);
                     Projectile.netUpdate = true;
                 }
             }
 
-            if (++Projectile.localAI[0] >= 24f)
-                Projectile.localAI[0] = 0f;
+            if (Projectile.localAI[0]++ > 20)
+                Projectile.localAI[0] = 20;
+
+            if (Projectile.localAI[2] == 0)
+            {
+                Projectile.direction = Projectile.spriteDirection = Projectile.HorizontalDirectionTo(Projectile.Center + Projectile.velocity).NonZeroSign();
+                Projectile.localAI[2]++;
+            }
+
+            Vector2 backPos = Projectile.Center + ((Projectile.rotation + MathHelper.PiOver2).ToRotationVector2() * Projectile.width / 2) + Main.rand.NextVector2Circular(10, 10);
+            if (Main.rand.NextBool(4) && Projectile.ai[0] != -2 && Projectile.localAI[0] > 10)
+            {
+                new Bubble(backPos, -(Projectile.rotation + MathHelper.PiOver2).ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, Main.rand.NextFloat(0.8f, 1.2f), 30, rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+            }
+
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2f;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (Projectile.owner == Main.myPlayer && Projectile.width < 400 && Projectile.height < 400 && Projectile.ai[0] != -2f)
+            if (Projectile.owner == Main.myPlayer && Projectile.width < 200 && Projectile.height < 200 && Projectile.ai[0] != -2f)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.NukeFishronExplosion with { Volume = 0.5f, MaxInstances = 1 }, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Splash with { Pitch = -0.5f}, Projectile.Center);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FishNukeExplosion>(), Projectile.damage, Projectile.knockBack * 2f, Projectile.owner, 0, 0, Main.rand.Next(0, 365));
                 Projectile.timeLeft = 20;
                 Projectile.hide = true;
@@ -87,23 +101,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.velocity *= 0;
                 Projectile.knockBack *= 2f;
                 Projectile.Resize(200, 200);
+
+                for (int i = 0; i < 20; i++)
+                {
+                    new Bubble(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+                }
             }
         }
 
-        /*public override bool? CanHitNPC(NPC target)
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            if (!target.noTileCollide && !Collision.CanHitLine(Projectile.Center, 0, 0, target.Center, 0, 0))
-                return false;
-
-            return base.CanHitNPC(target);
-        }
-
-        epublic override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
-        {
-            width /= 2;
-            height /= 2;
+            width /= 6;
+            height /= 6;
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
-        }*/
+        }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -167,9 +178,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            SpriteEffects effects = SpriteEffects.None;
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            float scale = Projectile.scale * (Projectile.localAI[0] / 20f);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, effects, 0);
             return false;
         }
     }

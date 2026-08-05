@@ -2,6 +2,7 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
@@ -35,29 +36,30 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<FishNuke>();
-            Item.shootSpeed = 7f;
+            Item.shootSpeed = 8f;
         }
 
-        /*public override void SafeModifyTooltips(List<TooltipLine> list)
-        {
-            foreach (TooltipLine line2 in list)
-            {
-                if (line2.mod == "Terraria" && line2.Name == "ItemName")
-                {
-                    line2.overrideColor = new Color(Main.DiscoR, 51, 255 - (int)(Main.DiscoR * 0.4));
-                }
-            }
-        }*/
+        public override Vector2? HoldoutOffset() => new Vector2(-34, 0);
 
-        //make them hold it different
-        public override Vector2? HoldoutOffset()
+        public float RecoilTime;
+        public override void UseStyle(Player player, Rectangle heldItemFrame)
         {
-            return new Vector2(-12, 0);
+            if (RecoilTime >= 0)
+                RecoilTime -= 0.18f;
+
+            player.itemLocation -= new Vector2(MathHelper.Lerp(0, 12 * player.direction, RecoilTime), 0).RotatedBy(player.itemRotation);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
+            // client only visuals i dont care!!
+            for (int i = 0; i < 12; i++)
+            {
+                new Bubble(position - velocity + player.velocity, -velocity.RotatedByRandom(MathHelper.Pi / 8f) * Main.rand.NextFloat(0.5f, 1.2f), Main.rand.NextFloat(0.8f, 1.2f), 30, rotation: Main.rand.NextFloat(MathHelper.TwoPi)).Spawn();
+            }
+
             Projectile.NewProjectile(source, position, velocity, Item.shoot, damage, knockback, player.whoAmI, -1f, 0);
+            RecoilTime = 1f;
             return false;
         }
 

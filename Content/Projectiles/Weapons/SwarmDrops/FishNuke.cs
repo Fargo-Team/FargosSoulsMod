@@ -100,7 +100,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.ai[0] = -2f;
                 Projectile.velocity *= 0;
                 Projectile.knockBack *= 2f;
-                Projectile.Resize(200, 200);
+                Projectile.Resize(500, 500);
 
                 for (int i = 0; i < 20; i++)
                 {

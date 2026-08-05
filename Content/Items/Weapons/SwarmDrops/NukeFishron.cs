@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             // client only visuals i dont care!!
             for (int i = 0; i < 12; i++)
             {
-                new Bubble(position - velocity + player.velocity, -velocity.RotatedByRandom(MathHelper.Pi / 8f) * Main.rand.NextFloat(0.5f, 1.2f), Main.rand.NextFloat(0.8f, 1.2f), 30, rotation: Main.rand.NextFloat(MathHelper.TwoPi)).Spawn();
+                new Bubble(position - velocity + player.velocity, -velocity.RotatedByRandom(MathHelper.Pi / 8f) * Main.rand.NextFloat(0.5f, 1.2f), Main.rand.NextFloat(0.8f, 1.2f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathHelper.TwoPi)).Spawn();
             }
 
             Projectile.NewProjectile(source, position, velocity, Item.shoot, damage, knockback, player.whoAmI, -1f, 0);

@@ -3622,11 +3622,7 @@ EgyptianFlail: {
 
 SpiritLongbow: {
 	// DisplayName: Spirit Longbow
-	/* Tooltip:
-		'''
-		Converts arrows to Spirit Arrows that release spirit flames behind them
-		Pierces enemies with low health
-		''' */
+	// Tooltip: Converts arrows to piercing Spirit Arrows that release spirit flames behind them
 }
 
 CursedCoffinBag: {

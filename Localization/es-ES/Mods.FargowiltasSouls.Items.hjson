@@ -1550,7 +1550,7 @@ SandsofTime: {
 		    Grants immunity to Mighty Wind
 		    You respawn twice as fast when no boss is alive
 		    Use for 3 seconds to save your current location
-		    You can teleport to this location by clicking it on the map
+		    You can teleport to this location one time by clicking it on the map
 		'Whatever you do, don't drop it'
 		''' */
 	/* VanityTooltip:
@@ -3556,11 +3556,7 @@ EgyptianFlail: {
 
 SpiritLongbow: {
 	// DisplayName: Spirit Longbow
-	/* Tooltip:
-		'''
-		Converts arrows to Spirit Arrows that release spirit flames behind them
-		Pierces enemies with low health
-		''' */
+	// Tooltip: Converts arrows to piercing Spirit Arrows that release spirit flames behind them
 }
 
 CursedCoffinBag: {

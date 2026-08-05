@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             int num1 = 36;
             for (int index1 = 0; index1 < num1; ++index1)
             {
-                Vector2 vector2_1 = (Projectile.velocity.SafeNormalize(Vector2.UnitY) * new Vector2(50, 50) * 0.75f).RotatedBy((index1 - (num1 / 2 - 1)) * 6.28318548202515 / num1, new Vector2()) + Projectile.Center;
+                Vector2 vector2_1 = (Projectile.velocity.SafeNormalize(Vector2.UnitY) * new Vector2(40, 40) * 0.55f).RotatedBy((index1 - (num1 / 2 - 1)) * 6.28318548202515 / num1, new Vector2()) + Projectile.Center;
                 Vector2 vector2_2 = vector2_1 - Projectile.Center;
                 int index2 = Dust.NewDust(vector2_1 + vector2_2, 0, 0, DustID.DungeonWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
                 Main.dust[index2].noGravity = true;

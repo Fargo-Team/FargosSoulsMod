@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 }
                             }
 
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, Vector2.Zero, ModContent.ProjectileType<MutantNukeBomb>(), 0, 0f, Projectile.owner);
+                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, Vector2.Zero, ModContent.ProjectileType<MutantNukeBomb>(), 0, 0f, Projectile.owner, ai2: Main.rand.Next(0, 365));
                         }
                         for (int i = 0; i < 30; i++)
                         {

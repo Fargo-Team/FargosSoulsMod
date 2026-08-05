@@ -50,15 +50,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Projectile.rotation = Projectile.ai[2];
             vfxinterpolant++;
-            if (Projectile.timeLeft <= 30)
+            if (Projectile.timeLeft <= 20)
             {
-                Projectile.Opacity = MathHelper.Lerp(0f, 1f, Projectile.timeLeft / 30f);
-            }
-
-            if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                Projectile.Opacity = MathHelper.Lerp(0f, 1f, Projectile.timeLeft / 20f);
             }
         }
 
@@ -67,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Texture2D flare2 = FargoAssets.Smoke.Value;
             Texture2D flare = FargoAssets.Scorch.Value;
 
-            float smokesize = MathHelper.Lerp(0, 1f, vfxinterpolant * 0.07f) * Projectile.scale;
+            float smokesize = MathHelper.SmoothStep(0, 1f, vfxinterpolant * 0.07f) * Projectile.scale;
 
             if (Projectile.hostile)
             {

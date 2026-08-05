@@ -1088,7 +1088,7 @@ BionomicCluster: {
 		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
-		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
+		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
@@ -1616,7 +1616,7 @@ SandsofTime: {
 		Grants immunity to Mighty Wind
 		You respawn twice as fast when no boss is alive
 		Use for 3 seconds to save your current location
-		You can teleport to this location by clicking it on the map
+		You can teleport to this location one time by clicking it on the map
 		''' */
 }
 

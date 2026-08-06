@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (modPlayer.BorealCounter >= 4 && player.whoAmI == Main.myPlayer)
                 {
                     modPlayer.BorealCounter = 0;
-                    modPlayer.BorealVolleyTimer = Math.Max((int)player.GetCooldown<BorealEffect>(), player.HeldItem.channel ? 20 : 12) * (int)(player.ForceEffect<BorealEffect>() ? 3f : 2f);
+                    modPlayer.BorealVolleyTimer = Math.Max((int)player.GetCooldown<BorealEffect>(), player.HeldItem.channel ? 20 : 12) * (int)(player.ForceEffect<BorealEffect>() ? 3f : 2f) / 2;
 
                     //bandaid for flails grabbing internal base damage and sucking ass
                     damage *= (int)ItemID.Sets.ToolTipDamageMultiplier[player.HeldItem.type];

@@ -148,7 +148,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 if (mult < 4)
                     return;
 
-                modPlayer.AncientShadowTarget = target;
                 player.SetCooldown<AncientShadowBolt>(600);
 
                 int damage = BaseDamage(player);

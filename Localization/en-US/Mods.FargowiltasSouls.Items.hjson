@@ -44,11 +44,10 @@ AncientShadowEnchant: {
 	Tooltip:
 		'''
 		Your critical strikes unleash a burst of shadowbolts
-		While on cooldown, repeated critical strikes increases the amount of shadowbolts in the next burst
-		10 second cooldown 
+		1/2 second cooldown between bursts
 		'But what if it could get darker than dark?'
 		'''
-	WizardEffect: Increased damage
+	WizardEffect: Increased damage and projectile speed, decreased cooldown to 1/3 second, slight homing
 }
 
 ApprenticeEnchant: {

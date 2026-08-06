@@ -64,7 +64,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool CosmosForce;
         public bool LifeForceActive;
         public float AncientShadowCounter;
-        public NPC AncientShadowTarget;
 
         public int TimeSinceHurt;
 

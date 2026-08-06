@@ -649,8 +649,7 @@ SpiderEnchant: {
 	/* Tooltip:
 		'''
 		8% increased critical strike chance
-		Your summon weapons can critically strike
-		Instead of dealing extra damage, summon weapon crits spawn spiderlings, which can crit
+		Your summon weapons can critically strike, summoning spiderlings instead of dealing extra damage
 		Spiderlings ignore 10 points of enemy defense and their crits also inflict Acid Venom
 		'Arachnophobia is punishable by arachnid induced death'
 		''' */

@@ -89,12 +89,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
             var critDisabled = FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool?;
-            if (Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false
-                && (projectile == null || projectile.type != ModContent.ProjectileType<SpiderEnchantSpiderling>()))
-            {
-                float crit = 0f; // spider enchant crits don't deal extra damage, but summon spiderlings
-                modifiers.CritDamage -= (modifiers.CritDamage.Additive - 1) * (1 - crit);
-            }
 
             // Used for Cosmic Core's supercrits
             void DoSupercrit(ref NPC.HitInfo hitInfo)

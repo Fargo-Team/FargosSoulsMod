@@ -46,7 +46,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void OnConsumeMana(Player player, int manaConsumed)
         {
-            SquirrelWorkshopGenSystem.GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
             //dont consume mana on holdout spawn
             if (player.ownedProjectileCounts[Item.shoot] < 1)
                 player.statMana += manaConsumed;

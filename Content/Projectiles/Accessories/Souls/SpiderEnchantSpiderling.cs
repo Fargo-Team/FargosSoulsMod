@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public static int SpiderDamage(Player player)
         {
             bool wiz = player.ForceEffect<SpiderEffect>();
-            int baseDamage = wiz ? 16 : 9;
+            int baseDamage = wiz ? 25 : 18;
             return (int)(baseDamage * player.ActualClassDamage(DamageClass.Summon));
         }
 
@@ -208,7 +208,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            //modifiers.CritDamage += 0.5f;
+            if (Main.rand.Next(100) < Main.player[Projectile.owner].GetTotalCritChance(DamageClass.Summon))
+                modifiers.SetCrit();
+            modifiers.CritDamage += 1f;
         }
     }
 }

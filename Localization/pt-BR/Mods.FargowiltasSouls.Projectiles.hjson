@@ -29,7 +29,6 @@ BigStinger.DisplayName: Ferroadona
 BeeDash.DisplayName: Corrida
 BlenderOrbital.DisplayName: O Liquidificador
 BlenderPetal.DisplayName: O Liquidificador
-BlenderProj3.DisplayName: O Liquidificador
 BlenderSpray.DisplayName: Disparo do Liquidificador
 BlenderYoyoProj.DisplayName: O Liquidificador
 Bonez.DisplayName: Ossoz
@@ -1000,3 +999,5 @@ PlasmaProj.DisplayName: Raio de Plasma
 // BlowKissHeart.DisplayName: Fake Heart
 // OmmatophoreStaffProj.DisplayName: Ommatophore Staff
 // SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
+// BlenderCounterweight.DisplayName: The Blender
+// BlenderCounterweightLoose.DisplayName: The Blender

@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.Map;
@@ -184,6 +183,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                         SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, teleport);
                         SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, teleport);
                     }
+
+                    if (!player.FargoSouls().SoulofTheMaster)
+                        player.FargoSouls().SandsOfTimePosition = Vector2.Zero; //one-time use
 
                     for (int index = 0; index < 70; ++index)
                     {

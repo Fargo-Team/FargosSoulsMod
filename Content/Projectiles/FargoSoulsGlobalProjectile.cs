@@ -535,6 +535,22 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                     }
                     break;
+
+                case ProjectileID.RedCounterweight:
+                case ProjectileID.BlackCounterweight:
+                case ProjectileID.BlueCounterweight:
+                case ProjectileID.GreenCounterweight:
+                case ProjectileID.PurpleCounterweight:
+                case ProjectileID.YellowCounterweight:
+                    {
+                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
+                        {
+                            projectile.active = false;
+                            Projectile.NewProjectile(projectile.GetSource_FromThis(), player.Center, Main.rand.NextVector2Circular(10, 10), ModContent.ProjectileType<BlenderCounterweight>(), projectile.damage, projectile.knockBack, projectile.owner);
+                        }
+                        break;
+                    }
+
                 default:
                     break;
             }
@@ -720,37 +736,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.Center = projectile.position;
 
                     TungstenScale = 1;
-                }
-
-                switch (projectile.type)
-                {
-                    case ProjectileID.RedCounterweight:
-                    case ProjectileID.BlackCounterweight:
-                    case ProjectileID.BlueCounterweight:
-                    case ProjectileID.GreenCounterweight:
-                    case ProjectileID.PurpleCounterweight:
-                    case ProjectileID.YellowCounterweight:
-                        {
-                            if (!projectile.usesIDStaticNPCImmunity)
-                            {
-                                projectile.usesIDStaticNPCImmunity = true;
-                                projectile.idStaticNPCHitCooldown = 15;
-                                projectile.noEnchantmentVisuals = true;
-                            }
-
-                            if (projectile.owner == Main.myPlayer && player.HeldItem.type == ModContent.ItemType<Blender>())
-                            {
-                                int proj2 = ModContent.ProjectileType<BlenderProj3>();
-                                projectile.Animate(3, frames: Main.projFrames[proj2]);
-                                if (++projectile.localAI[2] > 60)
-                                {
-                                    SoundEngine.PlaySound(SoundID.NPCDeath11 with { Volume = 0.5f }, projectile.Center);
-                                    Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, projectile.DirectionFrom(player.Center) * 8, proj2, projectile.damage, projectile.knockBack, projectile.owner);
-                                    projectile.Kill();
-                                }
-                            }
-                        }
-                        break;
                 }
 
                 //hook ai
@@ -1001,89 +986,11 @@ namespace FargowiltasSouls.Content.Projectiles
             return retVal;
         }
 
-        public override bool PreDrawExtras(Projectile projectile)
-        {
-            switch (projectile.type)
-            {
-                case ProjectileID.RedCounterweight:
-                case ProjectileID.BlackCounterweight:
-                case ProjectileID.BlueCounterweight:
-                case ProjectileID.GreenCounterweight:
-                case ProjectileID.PurpleCounterweight:
-                case ProjectileID.YellowCounterweight:
-                    {
-                        Player player = Main.player[projectile.owner];
-                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
-                        {
-                            Texture2D stringTexture = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderString").Value;
-                            Vector2 position = projectile.Center;
-                            Vector2 mountedCenter = Main.player[projectile.owner].MountedCenter;
-                            float scale = projectile.scale;
-                            Vector2 drawScale = new(scale * 0.8f, scale);
-                            Vector2 origin = new(stringTexture.Width * scale * 0.5f, stringTexture.Height * scale * 0.5f);
-                            float num1 = stringTexture.Width * scale;
-                            Vector2 vector2_4 = mountedCenter - position;
-                            float rotation = (float)Math.Atan2(vector2_4.Y, vector2_4.X) - MathHelper.PiOver2;
-                            bool draw = true;
-                            if (float.IsNaN(position.X) && float.IsNaN(position.Y))
-                                draw = false;
-                            if (float.IsNaN(vector2_4.X) && float.IsNaN(vector2_4.Y))
-                                draw = false;
-                            while (draw)
-                            {
-                                if ((double)vector2_4.Length() < (double)num1 + 1.0)
-                                {
-                                    draw = false;
-                                }
-                                else
-                                {
-                                    position += vector2_4.SafeNormalize(vector2_4) * num1;
-                                    vector2_4 = mountedCenter - position;
-                                    Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
-                                    color2 = projectile.GetAlpha(color2);
-                                    //todo: compatability with colored string accessories
-                                    Main.EntitySpriteDraw(stringTexture, position - Main.screenPosition, null, color2, rotation, origin, drawScale, SpriteEffects.None, 0);
-                                }
-                            }
-                            return false;
-                        }
-                        break;
-                    }
-                default: 
-                    break;
-            }
-            return base.PreDrawExtras(projectile);
-        }
-
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
             AdeptDraw(projectile, ref lightColor);
             switch (projectile.type)
             {
-                case ProjectileID.RedCounterweight:
-                case ProjectileID.BlackCounterweight:
-                case ProjectileID.BlueCounterweight:
-                case ProjectileID.GreenCounterweight:
-                case ProjectileID.PurpleCounterweight:
-                case ProjectileID.YellowCounterweight:
-                    {
-                        Player player = Main.player[projectile.owner];
-                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
-                        {
-                            Texture2D t = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderProj3").Value;
-                            int sizeY = t.Height / Main.projFrames[ModContent.ProjectileType<BlenderProj3>()]; //ypos of lower right corner of sprite to draw
-                            int frameY = projectile.frame * sizeY;
-                            Rectangle r = new(0, frameY, t.Width, sizeY);
-                            SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-                            Vector2 toPlayer = projectile.Center - player.Center;
-                            float drawRotation = toPlayer.ToRotation();
-                            if (projectile.spriteDirection > 0)
-                                drawRotation += MathHelper.Pi;
-                            Main.EntitySpriteDraw(t, projectile.GetDrawPosition(), r, projectile.GetAlpha(lightColor), drawRotation, r.Size() / 2f, projectile.scale, spriteEffects, 0);
-                            return false;
-                        }
-                    }
-                    break;
                 //Fixes to draw properly with Tungsten Enchantment
                 case ProjectileID.Arkhalis:
                 case ProjectileID.Terragrim:

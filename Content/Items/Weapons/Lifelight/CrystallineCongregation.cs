@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         int spread = 35;
                         Vector2 pos = player.FargoSouls().GetLocalMousePosition() + new Vector2(Main.rand.Next(-spread, spread), Main.rand.Next(-spread, spread));
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<CrystallineCongregationProj>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
-                        SoundEngine.PlaySound(SoundID.Item101, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.NPCHit5 with { Pitch = 0.4f}, Projectile.Center);
                         Timer = 0;
                     }
                 }
@@ -223,6 +223,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public int frameX;
         public override void AI()
         {
+            Projectile.Animate(6);
             if (Projectile.ai[0] == 0)
             {
                 Projectile.alpha = 255;
@@ -233,9 +234,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             Lighting.AddLight(Projectile.Center, torchID: TorchID.Pink);
             Projectile.alpha -= 17;
             Projectile.rotation = frameX == 1? 0 : Projectile.velocity.ToRotation();
-            if (Main.rand.NextBool(10))
+            if (Main.rand.NextBool(20))
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.CrystalPulse2, Alpha: 100);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueFairy, Alpha: 255);
                 d.velocity /= 2;
                 d.noGravity = true;
             }
@@ -279,7 +280,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                     Projectile.ResetLocalNPCHitImmunity();
                     vectorToIdlePosition = Main.MouseWorld - Projectile.Center;
                     speed = 18f;
-                    SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact with { Volume = 0.4f, MaxInstances = 10 }, player.Center);
+                    SoundEngine.PlaySound(SoundID.Item9 with { Volume = 0.4f, Pitch = 0.5f, MaxInstances = 10 }, player.Center);
                     Projectile.timeLeft = 60;
                     homingonMouse = true;
                     home = false;
@@ -314,16 +315,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item27, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath7, Projectile.Center);
             for (int i = 0; i < 4; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.CrystalPulse2);
-                d.velocity -= Projectile.velocity / 7;
-                if (!Main.rand.NextBool(3))
-                {
-                    d.noGravity = true;
-                    d.scale *= 1.7f;
-                }
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueFairy, Alpha: 255);
+                d.velocity *= 2;
+                d.velocity -= Projectile.velocity / 12;
+                d.noGravity = true;
             }
         }
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity;

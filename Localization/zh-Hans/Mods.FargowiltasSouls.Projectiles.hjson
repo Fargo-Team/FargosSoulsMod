@@ -29,7 +29,6 @@ BigStinger.DisplayName: 大螯刺
 BeeDash.DisplayName: 冲刺
 BlenderOrbital.DisplayName: 绞肉机
 BlenderPetal.DisplayName: 绞肉机花瓣
-BlenderProj3.DisplayName: 绞肉机
 BlenderSpray.DisplayName: 绞肉机尖刺
 BlenderYoyoProj.DisplayName: 绞肉机
 Bonez.DisplayName: 骸骨
@@ -1000,3 +999,5 @@ EmpressRitual.DisplayName: 女皇结界
 // BlowKissHeart.DisplayName: Fake Heart
 // OmmatophoreStaffProj.DisplayName: Ommatophore Staff
 // SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
+// BlenderCounterweight.DisplayName: The Blender
+// BlenderCounterweightLoose.DisplayName: The Blender

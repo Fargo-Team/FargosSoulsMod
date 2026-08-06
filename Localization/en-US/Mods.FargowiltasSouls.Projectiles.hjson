@@ -29,7 +29,6 @@ BigStinger.DisplayName: Big Stinger
 BeeDash.DisplayName: Dash
 BlenderOrbital.DisplayName: The Blender
 BlenderPetal.DisplayName: The Blender
-BlenderProj3.DisplayName: The Blender
 BlenderSpray.DisplayName: Blender Spray
 BlenderYoyoProj.DisplayName: The Blender
 Bonez.DisplayName: Bonez
@@ -1000,3 +999,5 @@ SpiritShot.DisplayName: Escarghost Ectoplasm
 BlowKissHeart.DisplayName: Fake Heart
 OmmatophoreStaffProj.DisplayName: Ommatophore Staff
 SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
+BlenderCounterweight.DisplayName: The Blender
+BlenderCounterweightLoose.DisplayName: The Blender

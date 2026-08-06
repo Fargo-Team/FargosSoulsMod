@@ -1,20 +1,18 @@
+using System;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
 {
@@ -62,11 +60,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 damage *= 6;
 
             int direction = Math.Sign(velocity.X);
-            Vector2 muzzleOffset = new Vector2(50f, -8 * direction).RotatedBy(velocity.ToRotation());
+            Vector2 muzzleOffset = new Vector2(30f, 0 * direction).RotatedBy(velocity.ToRotation());
             if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0))
                 position += muzzleOffset;
         }
-        public override Vector2? HoldoutOffset() => new Vector2(-12f, -3f);
+        public override Vector2? HoldoutOffset() => new Vector2(-26f, 0f);
 
         public override bool AltFunctionUse(Player player) => player.FargoSouls().LightslingerHitShots >= ReqShots;
         public override bool CanUseItem(Player player)
@@ -149,6 +147,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             if (Projectile.ai[2] == 0) //on spawn
             {
                 Projectile.ai[2]++;
+                Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
 
                 if (Projectile.ai[1] != 0)
                 {
@@ -180,12 +179,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] * 0.1f);
             }
 
-            if (++Projectile.frameCounter >= 5)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(5);
 
             Dust p = Dust.NewDustPerfect(Projectile.Center, DustID.PinkTorch, Vector2.Zero, 200);
             p.noGravity = true;
@@ -220,30 +214,30 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             }
         }
 
+        public override Color? GetAlpha(Color lightColor) => Color.White;
+
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            Texture2D texture2D13 = TextureAssets.Projectile[Type].Value;
+            int num156 = TextureAssets.Projectile[Type].Value.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
 
             SpriteEffects effects = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically : SpriteEffects.FlipHorizontally;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Color color27 = color26 * 0.75f;
+                Color color27 = Color.Pink * Projectile.Opacity * 0.5f;
+                color27.A = 100;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
-                Vector2 value4 = Projectile.oldPos[i];
+                Vector2 value4 = Vector2.Lerp( Projectile.oldPos[i], Projectile.position, 0.5f);
                 float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
+                float scale = Projectile.scale - (0.1f * (i - 1));
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(Color.White), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }
     }

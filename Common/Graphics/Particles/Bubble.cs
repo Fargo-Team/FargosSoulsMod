@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override void Update()
         {
             Opacity = Utils.GetLerpValue(Lifetime, Lifetime - 20, Time, true);
-            Velocity *= 0.99f;
+            Velocity *= 0.96f;
         }
         public override void Draw(SpriteBatch spriteBatch)
         {
@@ -40,8 +40,8 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Frame = new(0, CurrentFrame * height, Texture.Frame.Width, height);
 
             Vector2 screenPos = Position - Main.screenPosition;
-
-            spriteBatch.Draw(Texture, screenPos, Frame, DrawColor * Opacity * BaseOpacity, Rotation, null, Scale, SpriteEffects.None);
+            Color color = Lighting.GetColor(Position.ToTileCoordinates(), DrawColor);
+            spriteBatch.Draw(Texture, screenPos, Frame, color * Opacity * BaseOpacity, Rotation, null, Scale, SpriteEffects.None);
         }
     }
 }

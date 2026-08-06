@@ -20,7 +20,11 @@ VagrantSoul: {
 	// VagrantSoul2: A rumble echoes from the pyramid...
 }
 
-// WorldGen.Pyramid: Burying a sarcophagus
+WorldGen: {
+	// Pyramid: Burying a sarcophagus
+	// SquirrelWorkshop: Constructing a hideout
+}
+
 // Revived: You've been revived!
 // NoMusic1: Fargo's Music Mod not found!
 // NoMusic2: Please install Fargo's Music Mod for the full experience!!

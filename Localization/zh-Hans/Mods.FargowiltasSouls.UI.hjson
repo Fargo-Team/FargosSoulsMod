@@ -98,6 +98,8 @@ NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能�
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+// SquirrelWorkshop: Squirrel Workshop
+// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
 
 EModeAdvisor: {
 	// Summon: Summon Method

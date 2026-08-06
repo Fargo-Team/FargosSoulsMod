@@ -634,8 +634,11 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode, false, 99f);
 
+                Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.SquirrelWorkshop", "Mods.FargowiltasSouls.UI.TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
+                
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
             }

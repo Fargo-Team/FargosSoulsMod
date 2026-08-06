@@ -471,7 +471,7 @@ PalmWoodEnchant: {
 		Toque duas vezes para baixo para invocar uma sentinela de palmeira que lança nozes nos inimigos
 		'Calmo demais'
 		'''
-	// WizardEffect: Palm tree attack speed, damage, and size increased
+	// WizardEffect: Palm tree attack speed, damage, knockback, and size increased
 }
 
 PearlwoodEnchant: {

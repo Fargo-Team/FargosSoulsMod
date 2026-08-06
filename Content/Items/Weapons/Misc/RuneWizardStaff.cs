@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
+using FargowiltasSouls.Core.Systems;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -45,6 +46,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
         public override void OnConsumeMana(Player player, int manaConsumed)
         {
+            SquirrelWorkshopGenSystem.GenerateWorkshop(Main.MouseWorld.ToTileCoordinates().X, Main.MouseWorld.ToTileCoordinates().Y);
             //dont consume mana on holdout spawn
             if (player.ownedProjectileCounts[Item.shoot] < 1)
                 player.statMana += manaConsumed;

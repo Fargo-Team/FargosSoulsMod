@@ -1,4 +1,4 @@
-﻿MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
+MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} тонет в новых силах...!"
 
 WorldUpdatingSystem: {
 	EternityOn: Режим Вечность включён!
@@ -20,7 +20,11 @@ VagrantSoul: {
 	VagrantSoul2: Толчки расходятся из пирамиды...
 }
 
-WorldGen.Pyramid: Закапываем саркофаг
+WorldGen: {
+	Pyramid: Закапываем саркофаг
+	// SquirrelWorkshop: Constructing a hideout
+}
+
 Revived: Вы были возрождены!
 NoMusic1: Мод Fargo's Music не был найден!
 NoMusic2: Пожалуйста, установите и включите мод Fargo's Music для полноценного опыта!!

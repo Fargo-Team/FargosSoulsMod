@@ -101,6 +101,8 @@ TitleLinks: {
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+// SquirrelWorkshop: Squirrel Workshop
+// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
 
 EModeAdvisor: {
 	// Summon: Summon Method

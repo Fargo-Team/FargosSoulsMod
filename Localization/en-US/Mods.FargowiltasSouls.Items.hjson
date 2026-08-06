@@ -203,10 +203,10 @@ EbonwoodEnchant: {
 	Tooltip:
 		'''
 		Siphons corruption from nearby enemies
-		Corruption grants you up to 4% damage reduction and 3 flat extra damage
+		Corruption grants you up to 7% damage reduction and 3 flat extra damage
 		'Untapped potential'
 		'''
-	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 10% respectively
+	WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
 }
 
 ForbiddenEnchant: {

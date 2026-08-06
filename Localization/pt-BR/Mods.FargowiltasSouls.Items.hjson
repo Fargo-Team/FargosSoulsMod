@@ -159,7 +159,7 @@ CrimsonEnchant: {
 	// DisplayName: Crimson Enchantment
 	/* Tooltip:
 		'''
-		Your attacks steal a small amount of life while you don't have Potion Sickness
+		Your attacks have lifesteal while you don't have Potion Sickness
 		25% increased movement speed while you don't have Potion Sickness
 		'The blood of your enemy is your rebirth'
 		''' */
@@ -200,7 +200,7 @@ EbonwoodEnchant: {
 		Qualquer projétil que causaria menos que 10 de dano a você é destruído
 		'Potencial inexplorado'
 		'''
-	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 10% respectively
+	// WizardEffect: Aura size increased, flat damage and damage reduction cap increased to 10 and 14% respectively
 }
 
 ForbiddenEnchant: {

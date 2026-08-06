@@ -110,8 +110,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!hasIncreased)
                 player.IncrementCooldownTowards<EbonwoodEffect>(-decaySpeed, 0);
 
-            float endMult = forceEffect ? 1f : (4f / 5);
-            player.endurance += 0.01f * endMult * player.GetCooldown<EbonwoodEffect>() / 50;
+            float endMax = forceEffect ? 14f : 7f;
+            player.endurance += 0.01f * endMax * player.GetCooldown<EbonwoodEffect>() / chargeCap;
 
 
             CooldownBarManager.Activate("EbonwoodEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "EbonwoodEnchant").Value, EbonwoodEnchant.NameColor,

@@ -166,7 +166,7 @@ CrimsonEnchant: {
 	DisplayName: Crimson Enchantment
 	Tooltip:
 		'''
-		Your attacks steal a small amount of life while you don't have Potion Sickness
+		Your attacks have lifesteal while you don't have Potion Sickness
 		25% increased movement speed while you don't have Potion Sickness
 		'The blood of your enemy is your rebirth'
 		'''
@@ -455,9 +455,9 @@ PalladiumEnchant: {
 	DisplayName: Palladium Enchantment
 	Tooltip:
 		'''
-		Every 4 seconds, your next hit steals 10 life
+		Every 4 seconds, your next hit heals you for 10 life
 		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
-		'You feel your wounds slowly healing'
+		'Not very long ago, health and time were in perfect synergy.'
 		'''
 	WizardEffect: Increased orb damage, increased lifesteal to 15
 }

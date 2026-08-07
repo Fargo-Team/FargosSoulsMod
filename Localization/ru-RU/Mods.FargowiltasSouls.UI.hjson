@@ -100,10 +100,10 @@ GameModeCategory: Режимы игры
 TogglesEternity:
 	'''
 	Переключает режим Вечность, перерабатывающий многие аспекты игры.
-	Если включить вместе с режимом мастера, будет включен режим Мазохиста.
+	Если включить вместе с режимом мастера, будет включён режим Мазохиста.
 	'''
-// SquirrelWorkshop: Squirrel Workshop
-// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+SquirrelWorkshop: Беличья мастерская
+TogglesSquirrelWorkshop: Переключает беличью мастерскую, «подземелье» ранней игры
 
 EModeAdvisor: {
 	Summon: Как призвать

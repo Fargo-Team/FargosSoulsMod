@@ -22,7 +22,7 @@ VagrantSoul: {
 
 WorldGen: {
 	Pyramid: Закапываем саркофаг
-	// SquirrelWorkshop: Constructing a hideout
+	SquirrelWorkshop: Строим убежище
 }
 
 Revived: Вы были возрождены!

@@ -83,6 +83,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            if (modPlayer.PalladiumDisable > 0)
+                return;
+
             int increment = player.statLife - modPlayer.StatLifePrevious;
             if (increment > 0)
             {

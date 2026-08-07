@@ -152,6 +152,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;
+        public int PalladiumDisable;
 
         public bool MoltenAmplified;
 

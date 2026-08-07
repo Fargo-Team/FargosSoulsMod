@@ -304,6 +304,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
+            PalladiumDisable = 5;
         }
         public override void ResetEffects()
         {
@@ -652,6 +653,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Main.netMode == NetmodeID.MultiplayerClient && Main.npc[FargoSoulsGlobalNPC.boss].HasValidTarget && Main.npc[FargoSoulsGlobalNPC.boss].HasPlayerTarget)
                     Player.Center = Main.player[Main.npc[FargoSoulsGlobalNPC.boss].target].Center;
             }*/
+
+            PalladiumDisable = 5;
 
             ReallyAwfulDebuffCooldown = 0;
             WingTimeModifier = 1f;

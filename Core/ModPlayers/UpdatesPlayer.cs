@@ -707,6 +707,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (PalmWoodForceCD > 0)
                 PalmWoodForceCD--;
 
+            if (PalladiumDisable > 0)
+                PalladiumDisable--;
+
             if (ChargeSoundDelay > 0)
                 ChargeSoundDelay--;
 

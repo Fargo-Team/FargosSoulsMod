@@ -1905,7 +1905,7 @@ namespace FargowiltasSouls.Content.Projectiles
             if (MushroomBounceCD > 0 || SoulsProjectileSets.FallingTileProjectile[projectile.type])
                 return base.OnTileCollide(projectile, oldVelocity);
 
-            if (MushroomBounceCap >= 10 && !Main.projPet[projectile.type])
+            if (MushroomBounceCap >= 4 && !Main.projPet[projectile.type])
             {
                return base.OnTileCollide(projectile, oldVelocity);
             }

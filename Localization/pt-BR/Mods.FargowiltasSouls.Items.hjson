@@ -45,7 +45,7 @@ AncientShadowEnchant: {
 		Três Esferas das Sombras orbitarão ao seu redor
 		'Arcaico, mas funcional'
 		'''
-	// WizardEffect: Increased damage
+	// WizardEffect: Increased damage and projectile speed, decreased cooldown to 1/3 second, slight homing
 }
 
 ApprenticeEnchant: {

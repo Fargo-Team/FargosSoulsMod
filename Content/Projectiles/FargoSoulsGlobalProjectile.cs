@@ -1955,6 +1955,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                     Dust.NewDust(projectile.position + Vector2.UnitX * projectile.width, 0, 0, ModContent.DustType<BounshroomDust>());
                                 }
                             }
+                            return false;
                         }
 
                         if (projectile.velocity.Y != oldVelocity.Y && projectile.velocity.Y != 0)
@@ -1981,8 +1982,9 @@ namespace FargowiltasSouls.Content.Projectiles
                                     Dust.NewDust(projectile.position + Vector2.UnitY * projectile.height, 0, 0, ModContent.DustType<BounshroomDust>());
                                 }
                             }
+                            return false;
                         }
-                        return false;
+                        
                     }
                 }
             }

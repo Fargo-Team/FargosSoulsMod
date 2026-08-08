@@ -121,7 +121,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                                 else jumpHeight = 0;
                             }
                         }
-                        FargoSoulsUtil.FighterAI(NPC, 4f, jumpHeight, 0.15f, runAwayDuringDay: true);
+                        FargoSoulsUtil.FighterAI(NPC, 4f, jumpHeight, 0.15f, runAwayDuringDay: false);
                     }
                     return false;
                 case 1:

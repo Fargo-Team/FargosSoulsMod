@@ -831,11 +831,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     int type = ModContent.ProjectileType<ShadowMimicBallofFire>();
                     int damage = FargoSoulsUtil.ScaledProjectileDamage(npc.damage);
                     int p = Projectile.NewProjectile(npc.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
-                    if (p.IsWithinBounds(Main.maxProjectiles))
-                    {
-                        SoundEngine.PlaySound(SoundID.Item20, npc.Center);
-                    }
                 }
+                SoundEngine.PlaySound(SoundID.Item20, npc.Center);
             }
             if (CurrentAttackDuration == 0)
             {

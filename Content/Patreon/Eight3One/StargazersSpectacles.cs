@@ -85,7 +85,7 @@ namespace FargowiltasSouls.Content.Patreon.Eight3One
 
             for (int i = 0; i < totalStars; i++)
             {
-                Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<StargazerEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<OrbitingStar>(), BaseDamage(player), 12, player.whoAmI, ai1: 60, ai2: healLife / 2);
+                Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<StargazerEffect>()), player.Center, Vector2.Zero, ModContent.ProjectileType<OrbitingStar>(), BaseDamage(player), 12, player.whoAmI, ai1: 60, ai2: healLife * 2);
             }
         }
     }

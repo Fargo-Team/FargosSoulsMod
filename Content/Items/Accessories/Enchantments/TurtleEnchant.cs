@@ -98,14 +98,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 if (player.HasEffectEnchant<TurtleEffect>() && player.velocity.X == 0 && player.velocity.Y == 0 && !player.controlUseItem && !player.controlUseTile && player.whoAmI == Main.myPlayer)
                 {
-                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 20))
+                    if (!player.IncrementCooldownTowards<TurtleEffect>(1, 20))
                     {
                         modPlayer.ShellHide = true;
                     }
                 }
                 else if (player.HasEffect<LifeForceEffect>() && player.velocity.X == 0 && player.velocity.Y < 0.0001 && player.velocity.Y > -0.0001 && player.controlJump && player.TryingToHoverDown == true && !player.controlUseItem && player.whoAmI == Main.myPlayer)
                 {
-                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 40))
+                    if (!player.IncrementCooldownTowards<TurtleEffect>(1, 40))
                     {
                         modPlayer.ShellHide = true;
                     }

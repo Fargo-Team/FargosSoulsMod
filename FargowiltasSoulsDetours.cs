@@ -68,6 +68,7 @@ namespace FargowiltasSouls
 
             On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
             On_Main.DrawMenu += DrawMenu;
+            On_Main.DrawWalls += DrawWithWalls;
             //On_Main.HoverOverNPCs += HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
 
@@ -96,8 +97,11 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
 
-            On_ScreenObstruction.Update += BloodthirstyUpdate;
+            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
+            On_Projectile.GetLastPrismHue += GetLastPrismHue;
+
             On_ScreenObstruction.Draw += BloodthirstyDraw;
+            On_ScreenObstruction.Update += BloodthirstyUpdate;
 
             On_UnlockableNPCEntryIcon.Update += CheckPortrait;
 
@@ -111,11 +115,6 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
-
-            On_Projectile.GetLastPrismHue += GetLastPrismHue;
-
-            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
-            On_Main.DrawWalls += DrawWithWalls;
         }
 
         public void UnloadDetours()
@@ -127,6 +126,7 @@ namespace FargowiltasSouls
 
             On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
             On_Main.DrawMenu -= DrawMenu;
+            On_Main.DrawWalls -= DrawWithWalls;
             //On_Main.HoverOverNPCs -= HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
 
@@ -154,8 +154,11 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles -= HermesBootVisuals;
             On_Player.RocketBootVisuals -= RocketBootVisuals;
 
-            On_ScreenObstruction.Update -= BloodthirstyUpdate;
+            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
+
             On_ScreenObstruction.Draw -= BloodthirstyDraw;
+            On_ScreenObstruction.Update -= BloodthirstyUpdate;
 
             On_UnlockableNPCEntryIcon.Update -= CheckPortrait;
 
@@ -169,10 +172,6 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
             On_WorldGen.MakeDungeon -= CheckBricks;
-
-            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
-            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
-            On_Main.DrawWalls -= DrawWithWalls;
         }
 
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)

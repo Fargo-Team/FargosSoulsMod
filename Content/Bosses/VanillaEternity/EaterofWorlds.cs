@@ -25,12 +25,14 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.CameraModifiers;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Content.Bosses.MutantBoss.MutantBoss;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -147,7 +149,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
-
             if (npc.boss)
                 WorldSavingSystem.DownedEater = true;
         }
@@ -178,6 +179,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int SpawnTimer = 0;
 
+        public bool NoDespawn = false;
+
         // attack stuff
         public int Attack;
         public int OldAttack;
@@ -187,6 +190,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public Vector2 TargetPos;
         public bool AdjustSegments;
         public float AdjustSegmentsSpeed;
+        public static int SmallAttack;
+        public static int SmallsInAttack;
+        public bool IsSmall = false;
+        public int GroundTelegraphTime;
 
         public int UTurnTotalSpacingDistance;
         public int UTurnIndividualSpacingPosition;
@@ -199,6 +206,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Wall, //straight up near the edge of the screen, shoot vile spits horizontally
             LongSlam, // straight up from under player, predictive slam down
             ArcingMotion, //arc to ~players level and shoot vile spits
+            SmallWait, //like burrow but for small worms waiting for the next attack
+            OrbTeleport, //become invis, teleport near player, shadow orb visual, break out and charge toward player
+            RandomLeapOut, //choose a random offset from the player and leap straight up out of the ground
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -233,7 +243,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.damage = (int)(npc.damage * 4.0 / 3.0);
         }
-
+        public override void OnKill(NPC npc)
+        {
+            if (IsSmall && Attack != (int)Attacks.SmallWait) SmallsInAttack--;
+            base.OnKill(npc);
+        }
+        public override bool CheckActive(NPC npc)
+        {
+            return !NoDespawn;
+        }
         public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
         {
             if (Main.getGoodWorld)
@@ -243,9 +261,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
+            
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
             FargoSoulsGlobalNPC.boss = npc.whoAmI;
-
+            NoDespawn = false;
+            if (GroundTelegraphTime > 0) GroundTelegraphTime--;
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{
             //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
@@ -275,6 +295,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (firstEater)
             {
+                
                 // synced timer
                 SpecialCountdownTimer++;
                 if (HaveSpawnDR > 0)
@@ -319,7 +340,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 NoSelfDestructTimer--;
             }
-
+            
 
             bool ret = false;
 
@@ -339,8 +360,26 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (!NPC.HasPlayerTarget)
                 return true;
-
-
+            NPC next = Main.npc[(int)NPC.ai[0]];
+            for (int i = 0; i < 15; i++)
+            {
+                
+                
+                if (next.type == NPCID.EaterofWorldsTail)
+                {
+                    
+                    IsSmall = true;
+                    break;
+                }
+                next = Main.npc[(int)next.ai[0]];
+            }
+            if (IsSmall && Attack <= (int)Attacks.ArcingMotion)
+            {
+                AttackTimer = 0;
+                Timer = 0;
+                Attack = (int)Attacks.SmallWait;
+            }
+            //if (Attack == (int)Attacks.LongSlam) Attack = (int)Attacks.Wall;
             switch ((Attacks)Attack)
             {
                 case Attacks.DefaultMovement:
@@ -362,14 +401,30 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         BurrowMovement();
                     return false;
                     break;
+                case Attacks.LongSlam:
+                    LongSlam();
+                    return false;
+                    break;
                 case Attacks.Wall:
                     Wall();
                     return false;
                     break;
-
-
-
-
+                case Attacks.ArcingMotion:
+                    ArcingMotion();
+                    return false;
+                    break;
+                case Attacks.SmallWait:
+                    SmallWait();
+                    return false;
+                    break;
+                case Attacks.OrbTeleport:
+                    OrbTeleport();
+                    return false;
+                    break;
+                case Attacks.RandomLeapOut:
+                    RandomLeapOut();
+                    return false;
+                    break;
                 default:
                     ret = true;
                     break;
@@ -387,27 +442,336 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return ret;
         }
+        public void RandomLeapOut()
+        {
+            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+            AttackTimer++;
+            if (Timer == 0)
+            {
+                TargetPos = Target.Center + new Vector2(Main.rand.Next(-800, 800), 600);
+                Timer = 1;
+            }
+            if (Timer == 1)
+            {
+                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 0.6f, 0.6f);
+                if (AttackTimer >= 200 || NPC.Distance(TargetPos) < 100)
+                {
+                    Timer = 2;
+                    AttackTimer = 0;
+                }
+            }
+            if (Timer == 2)
+            {
+                if (AttackTimer == 1)
+                    NPC.velocity = new Vector2(0, -17);
+                if (AttackTimer > 60)
+                {
+                    if (NPC.velocity.Y < 30)
+                        NPC.velocity.Y += 1;
+                    NPC.velocity.X *= 0.95f;
+                }
+                if (AttackTimer == 70) NPC.velocity.X = 5 * (Main.rand.NextBool() ? 1 : -1);
+                if (AttackTimer > 120 || (CheckTiles() && NPC.velocity.Y > 10))
+                {
+                    if (CheckTiles() && NPC.velocity.Y >= 25)
+                    {
+                        SpikesFromSlam();
+                    }
+                    AttackTimer = 0;
+                    Attack = (int)Attacks.SmallWait;
+                    Timer = 0;
+                    SmallsInAttack--;
+                    if (SmallsInAttack == 0)
+                    {
+                        ChooseNewSmallAttack();
+                    }
+                }
+            }
+        }
+        public void OrbTeleport()
+        {
+            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+            AttackTimer++;
+            if (Timer == 0)
+            {
+                AttackTimer = Main.rand.Next(-60, 0);
+                Timer = 1;
+                //NPC.velocity = Vector2.Zero;
+            }
+            
+            if (Timer == 1)
+            {
+                
+                if (AttackTimer == 0)
+                {
+                    NPC.Opacity = 0;
+                    NPC.Center = Target.Center + new Vector2(Main.rand.Next(-500, 500), Main.rand.Next(-500, -200));
+                    NPC next = Main.npc[(int)NPC.ai[0]];
+                    for (int i = 0; i < 20; i++)
+                    {
+                        if (next != null && next.active && (next.type == NPCID.EaterofWorldsBody || next.type == NPCID.EaterofWorldsTail))
+                        {
+                            next.Center = NPC.Center;
+                            next.Opacity = 0;
+                        }
+                        next = Main.npc[(int)next.ai[0]];
+                    }
+                    NPC.velocity = Vector2.Zero;
+                    SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+                }
+                if (AttackTimer == 100)
+                {
+                    NPC.velocity = NPC.DirectionTo(Target.Center) * 15;
+                    NPC next = Main.npc[(int)NPC.ai[0]];
+                    NPC.Opacity = 1;
+                    for (int i = 0; i < 20; i++)
+                    {
+                        if (next != null && next.active && (next.type == NPCID.EaterofWorldsBody || next.type == NPCID.EaterofWorldsTail))
+                        {
+                            next.Opacity = 1;
+                            next.Center = NPC.Center + new Vector2(0,i).RotatedBy(NPC.velocity.ToRotation());
+                        }
+                        next = Main.npc[(int)next.ai[0]];
+                    }
+                    SoundEngine.PlaySound(SoundID.Shatter, NPC.Center);
+                    for (int i = 0; i < 10; i++)
+                    {
+                        Dust d = Dust.NewDustDirect(NPC.Center, 1, 1, DustID.Corruption, Alpha: 100, Scale: 2);
+                        d.velocity = new Vector2(0, Main.rand.NextFloat(0,5)).RotatedByRandom(MathHelper.TwoPi);
+                        Gore.NewGoreDirect(NPC.GetSource_FromAI(), NPC.Center, new Vector2(0, -5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(GoreID.Balloon_Purple_1, GoreID.Balloon_Purple_3 + 1));
+                    }
+                }
+                if (AttackTimer > 100)
+                {
+                    NPC.velocity.Y += 0.1f;
+                }
+                if (AttackTimer >= 160)
+                {
+                    Attack = (int)Attacks.SmallWait;
+                    SmallsInAttack -= 1;
+                    AttackTimer = 0;
+                    Timer = 0;
+                    if (SmallsInAttack == 0)
+                    {
+                        ChooseNewSmallAttack();
+                    }
+                }
+            }
+        }
+        public void ChooseNewSmallAttack()
+        {
+            SmallAttack = (int)Main.rand.Next([Attacks.RandomLeapOut]);
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                if (Main.npc[i].active && Main.npc[i].type == NPCID.EaterofWorldsHead && Main.npc[i].TryGetGlobalNPC<EaterofWorldsHead>(out EaterofWorldsHead head) && head.IsSmall && head.Attack == (int)Attacks.SmallWait)
+                {
+                    head.Attack = SmallAttack;
+                    head.AttackTimer = 0;
+                    head.Timer = 0;
+                    SmallsInAttack += 1;
+                }
+            }
+            
+        }
+        public void SmallWait()
+        {
+            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+            NoDespawn = true;
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, Target.Center + new Vector2(0, 1200), NPC.velocity, 0.6f, 0.6f);
+            //SmallsInAttack = 0;
+            AttackTimer++;
+            if (SmallsInAttack == 0 || AttackTimer >= 200)
+            {
+                SmallsInAttack = 0;
+                ChooseNewSmallAttack();
+            }
+        }
+        public void ArcingMotion()
+        {
+            AttackTimer++;
+            if (Timer == 0)
+            {
+                if (AttackTimer == 70) GroundTelegraphTime = 120;
+                NoDespawn = true;
+                int side = NPC.Center.X > Target.Center.X ? 1 : -1;
+                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, Target.Center, NPC.velocity, 0.5f, 0.4f);
+                if (NPC.Distance(Target.Center) < 500 || AttackTimer >= 200)
+                {
+                    Timer = 1;
+                    AttackTimer = 0;
+                    
+                }
+            }
+            if (Timer ==1)
+            {
+                if (!CheckTiles())
+                {
+                    NPC.velocity.Y += 0.3f;
+                    if (NPC.velocity.Y > 0 || AttackTimer >= 200)
+                    {
+                        Timer = 2;
+                        AttackTimer = 0;
+                        if (CheckTiles())
+                        {
+                            Timer = 3;
+                        }
+                    }
+                }
+                
+            }
+            if (Timer == 2)
+            {
+                if (NPC.velocity.Y < 30)
+                    NPC.velocity.Y += 1.5f;
+                if (NPC.Distance(Target.Center) > 1000 || CheckTiles() || AttackTimer > 300)
+                {
+                    AttackTimer = 0;
+                    if (CheckTiles())
+                    {
+                        SpikesFromSlam();
+                    }
+                    Timer = 3;
+                }
+            }
+            if (Timer == 3)
+            {
+                if (NPC.velocity.Length() > 0.5f)
+                NPC.velocity *= 0.9f;
+
+                NPC next = Main.npc[(int)NPC.ai[0]];
+                int segToShoot = Main.rand.Next(10, 50);
+                for (int i = 0; i < 200; i++)
+                {
+                    
+                    if (next != null && next.active && next.type == NPCID.EaterofWorldsBody)
+                    {
+                        if (!Collision.SolidCollision(next.Center, 5, 5) && i == segToShoot && Main.rand.NextBool(8))
+                        {
+                            NPC spit = NPC.NewNPCDirect(next.GetSource_FromAI(), next.Center, NPCID.VileSpit, 0, 0);
+                            spit.velocity = next.DirectionTo(Target.Center) * Main.rand.NextFloat(7, 8);
+                            spit.target = 0;
+                        }
+                        //next.Center += new Vector2(10 * (Main.rand.NextBool() ? 1 : -1), 0);
+                        next = Main.npc[(int)next.ai[0]];
+                    }
+                    else if (!(next != null && next.active && next.type == NPCID.EaterofWorldsBody))
+                    {
+                        break;
+                    }
+                }
+                    if (AttackTimer >= 200)
+                {
+                    Attack = (int)Attacks.Burrow;
+                    Timer = 0;
+                    AttackTimer = 0;
+                }
+
+
+            }
+            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+        }
+        public void LongSlam()
+        {
+            
+            AttackTimer++;
+            if (Timer == 0)
+            {
+                if (AttackTimer == 50) GroundTelegraphTime = 120;
+                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, Target.Center + new Vector2(0,800), NPC.velocity, 0.6f, 0.6f);
+                if (AttackTimer >= 300 || NPC.Distance(Target.Center + new Vector2(0, 800)) < 100)
+                {
+                    AttackTimer = 0;
+                    Timer = 1;
+                    
+                }
+                NoDespawn = true;
+            }
+            if (Timer == 1)
+            {
+                
+                if (NPC.velocity.Y > -20)
+                    NPC.velocity.Y -= 1;
+                if (NPC.Distance(Target.Center) > 600)
+                {
+                    if (Target.Center.X > NPC.Center.X)
+                    {
+                        NPC.velocity.X += 0.5f;
+                        if (NPC.velocity.X < 0) NPC.velocity.X += 1;
+                    }
+                    if (Target.Center.X < NPC.Center.X)
+                    {
+                        NPC.velocity.X -= 0.5f;
+                        if (NPC.velocity.X > 0) NPC.velocity.X -= 1;
+                    }
+                }
+                NPC.velocity.X *= 0.95f;
+                if (NPC.Center.Y < Target.Center.Y || AttackTimer > 300)
+                {
+                    AttackTimer = 0;
+                    Timer = 2;
+                }
+            }
+            if (Timer == 2)
+            {
+               
+                if (AttackTimer == 1) NPC.velocity.Y = -30;
+                
+                if (NPC.Distance(Target.Center) > 500 && NPC.velocity.Y > 0)
+                {
+                    NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, Target.Center + Target.velocity*3, NPC.velocity, 0.6f, 0.6f);
+                }
+                else
+                {
+                    if (NPC.velocity.Y <= -5)
+                        NPC.velocity.Y *= 0.98f;
+                    if (NPC.velocity.Y > -5 && NPC.velocity.Y < 30)
+                        NPC.velocity.Y += 2;
+                }
+                 if (((CheckTiles() && NPC.Bottom.Y > Target.Top.Y) || AttackTimer > 200 || NPC.Center.Y > Target.Center.Y + 300) && AttackTimer > 60 && NPC.velocity.Y > 0)
+                {
+                    if (CheckTiles())
+                    {
+                        SpikesFromSlam();
+                    }
+                    AttackTimer = 0;
+                    Timer = 0;
+                    Attack = (int)Attacks.Burrow;
+                }
+            }
+            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+        }
+        public void SpikesFromSlam()
+        {
+            PunchCameraModifier modifier = new PunchCameraModifier(NPC.Center, (((float)MathHelper.PiOver2)).ToRotationVector2(), 10f, 6f, 20, 500f, FullName);
+            Main.instance.CameraModifiers.Add(modifier);
+            SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
+            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Right, Vector2.Zero, ModContent.ProjectileType<EbonstoneSpike>(), 0, 0, -1, MathHelper.ToRadians(10) + NPC.rotation + MathHelper.PiOver2, 1.3f, 1);
+            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Left, Vector2.Zero, ModContent.ProjectileType<EbonstoneSpike>(), 0, 0, -1, MathHelper.ToRadians(-10) + NPC.rotation + MathHelper.PiOver2, 1.3f, -1);
+            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Right, Vector2.Zero, ModContent.ProjectileType<EbonstoneSpike>(), 0, 0, -1, MathHelper.ToRadians(20) + NPC.rotation + MathHelper.PiOver2, 1f, 1);
+            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Left, Vector2.Zero, ModContent.ProjectileType<EbonstoneSpike>(), 0, 0, -1, MathHelper.ToRadians(-20) + NPC.rotation + MathHelper.PiOver2, 1f, -1);
+        }
         public void Wall()
         {
             NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
+
             if (AttackTimer == 0)
             {
                 if (Timer == 0)
-                    TargetPos = new Vector2(NPC.Center.X + 500 * (Main.rand.NextBool() ? 1 : -1), NPC.Center.Y);
+                    TargetPos = new Vector2(Target.Center.X + 500 * (Main.rand.NextBool() ? 1 : -1), NPC.Center.Y);
                 else if (Timer == 1)
                 {
-                    TargetPos = new Vector2(NPC.Center.X, NPC.Center.Y - 500);
+                    TargetPos = new Vector2(NPC.Center.X, Target.Center.Y - 300);
                     NPC.velocity.Y = -10;
-                    AdjustSegments = true;
                 }
                 AttackTimer++;
             }
-            
+            if (Timer < 2) NoDespawn = true;
             if (Timer == 0 && NPC.Distance(TargetPos) < 20)
             {
-                
+                GroundTelegraphTime = 120;
                 Timer = 1;
                 AttackTimer = 0;
+
             }
             else if (Timer == 1 && NPC.Distance(TargetPos) < 20)
             {
@@ -419,7 +783,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     NPC next = Main.npc[(int)NPC.ai[0]];
                     for(int i = 0; i < 200; i++)
                     {
-                        if (next != null && next.active && next.type == NPCID.EaterofWorldsBody)
+                        if (next != null && next.active && next.type == NPCID.EaterofWorldsBody && !Collision.SolidCollision(next.Center, 5, 5))
                         {
                             int dir = Target.Center.X > NPC.Center.X ? 1 : -1;
                             if (!Collision.SolidCollision(next.Center, 5, 5))
@@ -436,80 +800,62 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     NPC.Center += new Vector2(10 * (Main.rand.NextBool() ? 1 : -1), 0);
                 }
-                if (AttackTimer >= 160)
+                if (AttackTimer > 162)
                 {
                     AttackTimer = 0;
                     Timer = 2;
-                    AdjustSegments = false;
                 }
             }else if (Timer == 2)
             {
+                if (AttackTimer == 1)
+                {
+                    NPC.velocity = new Vector2(3 * (NPC.Center.X > Target.Center.X ? -1 : 1), -10);
+                }
+                if (NPC.velocity.Y < 13) NPC.velocity.Y += 0.5f;
+                NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
                 AttackTimer++;
-                Main.NewText(MathHelper.ToDegrees(NPC.rotation));
                 //NPC.rotation -= 0.01f;
-                if (NPC.velocity.Length() < 1) NPC.velocity = (NPC.rotation-MathHelper.PiOver2).ToRotationVector2();
-                if (NPC.velocity.Length() < 7) NPC.velocity *= 1.1f;
-                int dir = Target.Center.X > NPC.Center.X ? 1 : -1;
-                NPC.velocity = NPC.velocity.RotatedBy(dir * 3);
+                //if (NPC.velocity.Length() < 1) NPC.velocity = (NPC.rotation-MathHelper.PiOver2).ToRotationVector2();
+                //if (NPC.velocity.Length() < 7) NPC.velocity *= 1.1f;
+                //int dir = Target.Center.X > NPC.Center.X ? 1 : -1;
+                //NPC.velocity = NPC.velocity.RotatedBy(dir * 3);
                 if (AttackTimer > 70)
                 {
                     AttackTimer = 0;
-                    Timer = 2;
+                    Timer = 0;
                     Attack = (int)Attacks.Burrow;
-                    AdjustSegments = false;
                 }
             }
             if (Timer != 2)
-                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 0.2f, 0.2f);
+            {
+                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 1f, 0.4f);
+            }
         }
         public void BurrowMovement()
         {
-            if (Timer < 20)
-            {
-                TargetPos = FindGround(Target.Center.ToTileCoordinates()).ToWorldCoordinates();
-                if (TargetPos.Y - Target.Center.Y > 500) TargetPos.Y = 500;
-                TargetPos.Y += 100;
-            }
-            Timer++;
-            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 0.2f, 0.2f);
             NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
-            
-            if (NPC.Distance(TargetPos) < 10)
+            Timer++;
+            NoDespawn = true;
+            NPC.velocity.X *= 0.95f;
+            if (NPC.velocity.Y < 20)
             {
-                AdjustSegments = true;
-                NPC.rotation = 0;
+                NPC.velocity.Y += 1;
             }
-            if (Timer > 300)
+            if (Target == null)
             {
-                List<Attacks> GetAttacks()
-                {
-                    var attacks = new List<Attacks>(AvailableAttacks);
-
-                    if (attacks.Count == 0)
-                    {
-                        AvailableAttacks = [Attacks.Wall, Attacks.LongSlam, Attacks.ArcingMotion];
-                        AvailableAttacks.Remove((Attacks)OldAttack);
-                        attacks = GetAttacks();
-                    }
-                    return attacks;
-                }
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    List<Attacks> attacks = GetAttacks();
-                    Attack = (int)Main.rand.NextFromCollection(attacks);
-                    AvailableAttacks.Remove((Attacks)Attack);
-                    OldAttack = Attack;
-                }
-                Main.NewText("yp");
-                Attack = (int)Attacks.Wall;
-                NPC.netUpdate = true;
-                AdjustSegments = false;
-                Timer = 0;
                 return;
             }
+            if ((NPC.Center.Y > Target.Center.Y && NPC.Center.Y - Target.Center.Y > 1500) || Timer > 300)
+            {
+                Attack = (int)Main.rand.Next([Attacks.ArcingMotion, Attacks.Wall, Attacks.LongSlam]);
+                Timer = 0;
+                
+            }
+            
+            return;
+
         }
-        public void DefaultMovement()
+        public void TheMovementPart()
         {
             Vector2 targetPos = FindGround(NPC.Center.ToTileCoordinates()).ToWorldCoordinates();
             targetPos = UnevenGroundFix(targetPos, Target);
@@ -520,10 +866,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             targetPos.Y -= 500;
             Movement(targetPos, 0.5f, 0.2f, 0.2f, 1f);
+        }
+        public void DefaultMovement()
+        {
+            TheMovementPart();
 
             AttackTimer = 0;
 
-            if (firstEater)
+            if (true)
             {
                 int waitTime;
                 int heads = HeadCount;
@@ -549,6 +899,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         
         #region Help Methods
+        public bool CheckTiles()
+        {
+            for (int i = 0; i < NPC.width/16; i++)
+            {
+                for (int j = 0; j < NPC.height/16; j++)
+                {
+                    Point pos = NPC.position.ToTileCoordinates() + new Point(i, j);
+                    if (WorldGen.SolidOrSlopedTile(Main.tile[pos])) return true;
+                }
+            }
+            return false;
+        }
         public void EndAttack()
         {
             Timer = 0;
@@ -663,7 +1025,60 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             SpriteEffects spriteEffects = NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 origin = new(bodytexture.Width / 2, bodytexture.Height / 2 / Main.npcFrameCount[NPC.type]);
 
-            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(bodytexture, drawPos, NPC.frame, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, spriteEffects, 0f);
+
+            Asset<Texture2D> orb = TextureAssets.Projectile[ProjectileID.ShadowOrb];
+            if (Attack == (int)Attacks.OrbTeleport)
+            {
+                if (AttackTimer < 100 && Timer > 0)
+                {
+                    float x = AttackTimer / 100f;
+
+                    spriteBatch.Draw(orb.Value, npc.Center - Main.screenPosition, null, drawColor with { A =  150} * (1 - MathF.Pow(1 - x, 3)), 0, orb.Size() / 2, 1.9f, SpriteEffects.None, 1);
+
+                    float y = AttackTimer / 80f;
+                    if (y > 1) y = 1;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        spriteBatch.Draw(orb.Value, npc.Center - Main.screenPosition + new Vector2(0, -80 * (1 - (MathF.Sin((y * MathF.PI) / 2)))).RotatedBy(MathHelper.PiOver2*i + MathHelper.TwoPi*x), null, drawColor with { A = 150 } * (1 - MathF.Pow(1 - y, 3)) * 0.5f, 0, orb.Size() / 2, 1.8f, SpriteEffects.None, 1);
+                    }
+                    
+                }
+            }
+            if (GroundTelegraphTime > 0)
+            {
+                Asset<Texture2D> tele = FargoAssets.GetTexture2D("Misc", "EoWTelegraph").Asset;
+                float x = GroundTelegraphTime / 120f;
+                Vector2 pos = new Vector2(NPC.position.X, Target.position.Y);
+                bool ground = Collision.SolidTiles(pos, 1, 1, false);
+                for (int i = 0; i < 20; i++)
+                {
+                    if (ground)
+                    {
+                        pos.Y -= 16;
+                    }
+                    else pos.Y += 16;
+                    if (Collision.SolidTiles(pos, 1, 1, false) != ground)
+                    {
+                        break;
+                    }
+                }
+                NPCID.Sets.MustAlwaysDraw[NPC.type] = true;
+                pos.Y = (int)pos.Y / 16 * 16;
+                float opacity = x;
+                if (x < 0.95f)
+                {
+                    float y = Utils.Remap(x, 0, 0.95f, 0, 1f);
+                    opacity = y;
+                }
+                else
+                {
+                    float y = Utils.Remap(x, 0.95f, 1, 0, 1);
+                    opacity = 1 - y;
+                }
+                spriteBatch.Draw(tele.Value, pos - Main.screenPosition + new Vector2(MathF.Sin(x * 100) * 5, -20*(1-x) - 16), null, new Color(136, 148, 75) * opacity*0.5f, -MathHelper.PiOver2, tele.Size() / 2, 2f, SpriteEffects.None, 1);
+                spriteBatch.Draw(tele.Value, pos - Main.screenPosition + new Vector2(MathF.Sin(x*100)*2, -16), null, new Color(136, 148, 75) * opacity, -MathHelper.PiOver2, tele.Size() / 2, 1.5f, SpriteEffects.None, 1);
+            }
 
             return false;
         }

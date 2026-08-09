@@ -263,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
-            FargoSoulsGlobalNPC.boss = npc.whoAmI;
+            //FargoSoulsGlobalNPC.boss = npc.whoAmI;
             NoDespawn = false;
             if (GroundTelegraphTime > 0) GroundTelegraphTime--;
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
@@ -560,7 +560,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public void ChooseNewSmallAttack()
         {
-            SmallAttack = (int)Main.rand.Next([Attacks.RandomLeapOut]);
+            SmallAttack = (int)Main.rand.Next([Attacks.RandomLeapOut, Attacks.OrbTeleport]);
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 if (Main.npc[i].active && Main.npc[i].type == NPCID.EaterofWorldsHead && Main.npc[i].TryGetGlobalNPC<EaterofWorldsHead>(out EaterofWorldsHead head) && head.IsSmall && head.Attack == (int)Attacks.SmallWait)
@@ -1047,7 +1047,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (GroundTelegraphTime > 0)
             {
-                Asset<Texture2D> tele = FargoAssets.GetTexture2D("Misc", "EoWTelegraph").Asset;
+                Asset<Texture2D> tele = FargoAssets.GetTexture2D("Misc", "EoWTelegraph");
                 float x = GroundTelegraphTime / 120f;
                 Vector2 pos = new Vector2(NPC.position.X, Target.position.Y);
                 bool ground = Collision.SolidTiles(pos, 1, 1, false);

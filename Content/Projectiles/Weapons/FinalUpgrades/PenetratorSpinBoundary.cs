@@ -28,14 +28,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void AI()
         {
-            //dust!
-            int dustId = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.MagicMirror, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.MagicMirror, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId3].noGravity = true;
-
             Player player = Main.player[Projectile.owner];
             if (Projectile.owner == Main.myPlayer && (!player.controlUseTile || player.altFunctionUse != 2 || player.controlUp && player.controlDown))
             {

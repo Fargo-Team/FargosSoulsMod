@@ -20,13 +20,10 @@ namespace FargowiltasSouls.Core
         public bool WikiNotification;
 
         [DefaultValue(true)]
-        public bool MusicModNotification;
-
-        [DefaultValue(true)]
         public bool ItemDisabledTooltip;
 
-        [DefaultValue(BalanceTooltipSetting.Reworks)]
-        public BalanceTooltipSetting ItemBalanceTooltip;
+        [DefaultValue(true)]
+        public bool ItemBalanceTooltip;
 
         private const float max4kX = 3840f;
 
@@ -34,6 +31,9 @@ namespace FargowiltasSouls.Core
 
         [DefaultValue(true)]
         public bool CooldownBars;
+
+        [DefaultValue(CooldownInformationStyle.Ticks)]
+        public CooldownInformationStyle CooldownBarInformationStyle;
 
         [Increment(1f)]
         [Range(0f, max4kX)]

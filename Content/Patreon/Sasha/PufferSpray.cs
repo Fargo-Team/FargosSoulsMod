@@ -1,6 +1,6 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -54,11 +54,11 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt with { PitchVariance = 0.5f, MaxInstances = 2}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt with { PitchVariance = 0.5f, MaxInstances = 2 }, Projectile.Center);
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 10; i++)
             {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Scale: 1.3f);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Alpha: 100, Scale: 1.3f);
                 d.noGravity = true;
                 d.velocity *= 3f;
             }

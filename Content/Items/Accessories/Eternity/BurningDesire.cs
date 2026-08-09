@@ -1,19 +1,11 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories;
 using FargowiltasSouls.Content.Rarities;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -29,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 26));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-           
+
         }
 
         public override void SetDefaults()
@@ -37,8 +29,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            ModContent.RarityType<AbominableRarity>();
-            Item.value = Item.sellPrice(0, 10);
+            Item.rare = ModContent.RarityType<AbominableRarity>();
+            Item.value = Item.sellPrice(0, 50);
         }
         public override void AddRecipes()
         {
@@ -61,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             fargoPlayer.DevianttHeartItem = Item;
             fargoPlayer.BurningDesire = true;
-            player.AddEffect<DevianttHearts>(Item);
+            //player.AddEffect<DevianttHearts>(Item);
 
             player.AddEffect<MasoGrazeRing>(Item);
             if (fargoPlayer.Graze && player.whoAmI == Main.myPlayer && player.HasEffect<MasoGrazeRing>() && player.ownedProjectileCounts[ModContent.ProjectileType<GrazeRing>()] < 1)

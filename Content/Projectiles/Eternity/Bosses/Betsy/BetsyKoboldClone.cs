@@ -1,8 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -98,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (MathHelper.PiOver2 * dir);
                         Projectile.spriteDirection = dir;
                     }
-                    
+
                 }
             }
         }
@@ -116,7 +113,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 var diagonalNoise = FargoAssets.WavyNoise;
                 if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                     return false;
- 
+
                 var maxOpacity = 0.9f * Projectile.Opacity * progress;
 
                 Vector4 darkColor = Color.Red.ToVector4();
@@ -146,7 +143,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             }
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.White, 2);
             return false;
         }
 

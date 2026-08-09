@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -31,6 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public ref float Radius => ref Projectile.ai[0];
         public ref float Duration => ref Projectile.ai[1];
+        public ref float Intensity => ref Projectile.ai[2];
 
         public ref float Timer => ref Projectile.localAI[0];
         public override bool PreAI()
@@ -51,19 +51,28 @@ namespace FargowiltasSouls.Content.Projectiles
             var diagonalNoise = FargoAssets.HarshNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
-            var maxOpacity = MathHelper.Lerp(1, 0, MathF.Pow(progress, 2));
+            var maxOpacity = MathHelper.Lerp(1, 1, MathF.Pow(progress, 2)) * Intensity;
 
-            Vector4 darkColor = Color.Lerp(Color.Red, Color.Black, 0.5f).ToVector4();
-            Vector4 midColor = Color.OrangeRed.ToVector4();
-            Vector4 brightColor = Color.Yellow.ToVector4();
-            darkColor.W = 1;
-            midColor.W = 1;
-            brightColor.W = 1;
+            var darkColor = Color.Lerp(Color.Red, Color.Black, 0.5f);
+            var midColor = Color.OrangeRed;
+            var brightColor = Color.Yellow;
+
+            float fadetoblack = 60f;
+            if (Timer > Duration - fadetoblack)
+            {
+                float lerper = (Timer - (Duration - fadetoblack)) / fadetoblack;
+                darkColor = Color.Lerp(darkColor, Color.Black, lerper);
+                midColor = Color.Lerp(midColor, Color.Black, lerper);
+                brightColor = Color.Lerp(brightColor, Color.Black, lerper);
+            }
+            darkColor.A = 255;
+            midColor.A = 255;
+            brightColor.A = 255;
             ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.ExplosionVisualShader");
             borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("darkColor", darkColor);
-            borderShader.TrySetParameter("midColor", midColor);
-            borderShader.TrySetParameter("brightColor", brightColor);
+            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
+            borderShader.TrySetParameter("midColor", midColor.ToVector4());
+            borderShader.TrySetParameter("brightColor", brightColor.ToVector4());
             borderShader.TrySetParameter("anchorPoint", auraPos);
             borderShader.TrySetParameter("screenPosition", Main.screenPosition);
             borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());

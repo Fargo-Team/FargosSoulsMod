@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -6,16 +7,17 @@ using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Creative;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.Localization;
@@ -43,8 +45,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
         public bool IsItemValid(NPC npc, Player player, Item item)
         {
@@ -73,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (Main.getGoodWorld)
             {
-                if (!IsItemValid(npc, player, item)) 
+                if (!IsItemValid(npc, player, item))
                     return false;
             }
             return base.CanBeHitByItem(npc, player, item);
@@ -121,6 +121,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadNPCSprite(recolor, npc.type);
+            LoadProjectile(recolor, ProjectileID.MoonLeech);
         }
     }
 
@@ -198,7 +199,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 CombatText.NewText(player.Hitbox, color, text: Language.GetTextValue(path + "CombatText", classText), dramatic: true);
             }
-    }
+        }
         public override bool SafePreAI(NPC npc)
         {
             bool result = base.SafePreAI(npc);
@@ -220,8 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<PoweroftheCosmosBuff>(), 2);
 
-            if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-                npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
+            npc.position -= npc.velocity * 2f / 3f; //SLOW DOWN
 
             if (npc.dontTakeDamage)
             {
@@ -525,7 +525,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (increment > 2)
                         increment = 2;
                 }
-                    
+
                 VulnerabilityTimer += increment;
                 AttackTimer += increment;
 
@@ -626,7 +626,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             //because 1.4 is fucking stupid and time freeze prevents custom skies from working I HATE 1.4
             /*if (Main.GameModeInfo.IsJourneyMode && CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().Enabled)
                 CreativePowerManager.Instance.GetPower<CreativePowers.FreezeTime>().SetPowerInfo(false);*/
-
+            /*
             if (!Main.dedServ && ++SkyTimer > 30 && NPC.FindFirstNPC(npc.type) == npc.whoAmI)
             {
                 SkyTimer = 0;
@@ -649,6 +649,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     default: break;
                 }
             }
+            */
 
             EModeUtils.DropSummon(npc, ItemID.CelestialSigil, NPC.downedMoonlord, ref DroppedSummon, NPC.downedAncientCultist);
 
@@ -660,12 +661,27 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadBossHeadSprite(recolor, 8);
-            for (int i = 13; i <= 26; i++)
+            for (int i = ExtrasID.MoonLordRibs; i <= ExtrasID.MoonLordHandMouth; i++)
             {
-                if (i == 20) continue;
+                if (i == 20 || i == 22) continue;
                 LoadExtra(recolor, i);
             }
-            LoadExtra(recolor, 29);
+
+            LoadGoreRange(recolor, GoreID.MoonLordHeart1, GoreID.MoonLordHeart4);
+
+            LoadProjectile(recolor, ProjectileID.PhantasmalDeathray);
+            LoadExtra(recolor, ExtrasID.MoonLordEyeMouth);
+        }
+
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            // set screen shader at half opacity, done here because PreDraw runs every frame even if paused.
+            if (!Main.dedServ)
+            {
+                if (Filters.Scene["MoonLord"] != null)
+                    Filters.Scene["MoonLord"].Opacity = 0.5f;
+            }
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 
@@ -752,21 +768,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 NetSync(npc);
             }
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && LastState != npc.ai[0])
-            {
-                LastState = npc.ai[0];
-
-                for (int i = 0; i < Main.maxNPCs; i++) //gradually desync from each other
-                {
-                    if (Main.npc[i].active && Main.npc[i].type == NPCID.MoonLordFreeEye && Main.npc[i].ai[3] == npc.ai[3])
-                    {
-                        if (i == npc.whoAmI)
-                            break;
-
-                        npc.ai[1] += 1;
-                    }
-                }
-            }
             bool slow = false;
             if (core.dontTakeDamage) //behave slower until p2 proper
             {
@@ -1230,7 +1231,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             deathrayDir = eye.ai[2].NonZeroSign();
                         }
-                            
+
 
                         spinningpoint11 = spinningpoint11.RotatedBy((0f - deathrayDir) * ((float)Math.PI * 2f) / 6f);
                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center.X, npc.Center.Y, spinningpoint11.X, spinningpoint11.Y, ProjectileID.PhantasmalDeathray, 50, 0f, Main.myPlayer, deathrayDir * ((float)Math.PI * 2f) / 540f, npc.whoAmI);
@@ -1275,11 +1276,86 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return core == null ? default : core.GetGlobalNPC<MoonLordCore>().VulnerabilityState;
         }
 
-        public override void SetDefaults(NPC npc)
-        {
-            base.SetDefaults(npc);
+        public float solarOpacity;
+        public float vortexOpacity;
+        public float nebulaOpacity;
+        public float stardustOpacity;
 
-           //if (npc.type == NPCID.MoonLordHead || npc.type == NPCID.MoonLordHand) npc.lifeMax = (int)Math.Round(npc.lifeMax * 0.75f);
+        // custom drawing that applies only to the head.
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (npc.type != NPCID.MoonLordHead || !SoulConfig.Instance.BossRecolors)
+                return;
+
+            NPC core = FargoSoulsUtil.NPCExists(npc.ai[3], NPCID.MoonLordCore);
+            if (!core.Alive())
+                return;
+
+            // if dying
+            if (core.ai[0] == 2f)
+                return;
+
+            Texture2D solarTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "SolarTentacles").Value;
+            Texture2D vortexTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "VortexTentacles").Value;
+            Texture2D nebulaTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "NebulaTentacles").Value;
+            Texture2D stardustTentacle = FargoAssets.GetTexture2D("EModeResprites/MoonlordTentacles", "StardustTentacles").Value;
+            ClassState state = core.GetGlobalNPC<MoonLordCore>().VulnerabilityState;
+
+            switch (state)
+            {
+                case ClassState.Melee:
+                    {
+                        solarOpacity += 0.03f;
+                        if (solarOpacity >= 1)
+                            solarOpacity = 1;
+                        if (solarOpacity < 0)
+                            solarOpacity = 0;
+
+                        if (solarOpacity >= 1)
+                            vortexOpacity = nebulaOpacity = stardustOpacity = 1;
+                    }
+                    break;
+                case ClassState.Ranged:
+                    {
+                        solarOpacity -= 0.03f;
+                        if (solarOpacity <= 0)
+                            solarOpacity = 0;
+                    }
+                    break;
+                case ClassState.Magic:
+                    {
+                        vortexOpacity -= 0.03f;
+                        if (vortexOpacity <= 0)
+                            vortexOpacity = 0;
+                    }
+                    break;
+                case ClassState.Summon:
+                    {
+                        nebulaOpacity -= 0.03f;
+                        if (nebulaOpacity <= 0)
+                            nebulaOpacity = 0;
+                    }
+                    break;
+                case ClassState.All:
+                    {
+                        stardustOpacity -= 0.03f;
+                        if (stardustOpacity <= 0)
+                            stardustOpacity = 0;
+                    }
+                    break;
+            }
+
+            float SolarOpacity = MathHelper.Lerp(0, 1, solarOpacity);
+            float VortexOpacity = MathHelper.Lerp(0, 1, vortexOpacity);
+            float NebulaOpacity = MathHelper.Lerp(0, 1, nebulaOpacity);
+            float StardustOpacity = MathHelper.Lerp(0, 1, stardustOpacity);
+
+            Vector2 tentaclePos = npc.Center + new Vector2(0, 138) - screenPos;
+
+            spriteBatch.Draw(stardustTentacle, tentaclePos, npc.frame, Color.White * StardustOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(nebulaTentacle, tentaclePos, npc.frame, Color.White * NebulaOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(vortexTentacle, tentaclePos, npc.frame, Color.White * VortexOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(solarTentacle, tentaclePos, npc.frame, Color.White * SolarOpacity, npc.rotation, npc.frame.Size() * 0.5f, npc.scale, SpriteEffects.None, 0);
         }
     }
 }

@@ -1,15 +1,11 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -56,13 +52,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
         public override void PostUpdateEquips(Player player)
         {
-            if (player.HasBuff(BuffID.PotionSickness))
+            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
                 return;
             player.moveSpeed += player.ForceEffect<CrimsonEffect>() ? 0.4f : 0.25f;
         }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (player.HasBuff(BuffID.PotionSickness))
+            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
                 return;
 
             bool wiz = player.ForceEffect<CrimsonEffect>();
@@ -70,8 +66,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!wiz && !Main.rand.NextBool(4))
                 return;
 
-            int heal = wiz ? 4 : 2; // increase to buff how much health per proc
-            float mult = wiz ? 2 : 3; // increase to nerf by decreasing cap
+            int heal = wiz ? 3 : 2; // increase to buff how much health per proc
+            float mult = wiz ? 2.5f : 3; // increase to nerf by decreasing cap
 
             if (!target.Hostile() || !target.canGhostHeal)
                 return;

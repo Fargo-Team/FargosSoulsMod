@@ -1,6 +1,7 @@
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -48,18 +49,44 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.frame = (Projectile.frame + 1) % 4;
             }
 
-            Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(player.Center), 0.05f);
+            Projectile.localAI[0] += 0.02f; //drawpos hovering
+
+            Projectile.localAI[1] += 0.05f * Projectile.direction;
+            if (Projectile.localAI[1] >= MathHelper.Pi)
+                Projectile.localAI[1] = -MathHelper.Pi;
+            Projectile.Opacity = (Main.mouseTextColor / 127.5f) - 1f;
+
+            Vector2 idlePos = player.MountedCenter - new Vector2(0, 90f);
+            Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, idlePos, Projectile.velocity, 0.5f, 0.5f);
+            if (Projectile.Distance(idlePos) < 2f || Projectile.Distance(idlePos) > 2000f)
+            {
+                Projectile.Center = idlePos;
+                Projectile.position -= Projectile.velocity;
+            }
+
+            /*Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(player.Center), 0.05f);
 
             Projectile.ai[0]++;
             Projectile.alpha = (int)(Math.Cos(Projectile.ai[0] * MathHelper.TwoPi / 180) * 122.5 + 122.5);
             if (Projectile.ai[0] == 180)
             {
-
                 Projectile.Center = player.Center + Main.rand.NextVector2CircularEdge(300, 300);
                 Projectile.velocity = Projectile.SafeDirectionTo(player.Center) * 8;
                 Projectile.netUpdate = true;
                 Projectile.ai[0] = 0;
-            }
+            }*/
+        }
+
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            //want creepers and other minions to draw above this
+            behindProjectiles.Add(index);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center + Vector2.UnitY * ((float)Math.Sin(Projectile.localAI[0]) * 30));
+            return false;
         }
     }
 }

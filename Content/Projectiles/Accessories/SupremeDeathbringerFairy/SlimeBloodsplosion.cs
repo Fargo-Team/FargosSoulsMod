@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -71,7 +70,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
-    }   
+    }
 }
 
 

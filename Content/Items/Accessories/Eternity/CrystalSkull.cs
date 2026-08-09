@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -36,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetDamage(DamageClass.Generic) += 0.15f;
-            player.endurance -= 0.2f;
+            player.endurance -= 0.15f;
             ActiveEffects(player, Item, true);
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
@@ -52,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<LithosphericHeader>();
         public override int ToggleItemType => ModContent.ItemType<CrystalSkull>();
         public override bool MinionEffect => true;
-        public static int BaseDamage (Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, 20);
         public override void PostUpdateEquips(Player player)
         {
             if (!player.HasEffect<LithosphericEffect>() && !player.FargoSouls().SoulofTheMaster)

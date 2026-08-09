@@ -1,10 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -71,6 +66,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 
                 float progress = 1 - Timer / (telegraphTime + aimTime);
                 Projectile.rotation += MathHelper.TwoPi * progress / 15f;
+                if (FromDeerclops)
+                    Projectile.position -= Projectile.velocity;
                 //Projectile.velocity += Projectile.rotation.ToRotationVector2() * MathF.Pow(progress, 0.5f) * 3f;
             }
             else if (Timer <= telegraphTime + aimTime)
@@ -93,7 +90,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                         fading = true;
                 }
 
-                Projectile.rotation = Projectile.rotation.ToRotationVector2().RotateTowards(Projectile.DirectionTo(player.Center).ToRotation(), 0.1f).ToRotation();
+                if (FromDeerclops)
+                    Projectile.rotation = Projectile.rotation.ToRotationVector2().RotateTowards(Projectile.velocity.ToRotation(), 0.1f).ToRotation();
+                else
+                    Projectile.rotation = Projectile.rotation.ToRotationVector2().RotateTowards(Projectile.DirectionTo(player.Center).ToRotation(), 0.1f).ToRotation();
                 Projectile.velocity *= 0.96f;
                 if (Timer == 90)
                 {
@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 float maxSpeed = FromDeerclops ? 16f : 4f;
                 bool shouldAccel = !FromDeerclops || Timer < telegraphTime + aimTime + 5;
                 if (shouldAccel)
-                    Projectile.velocity += Projectile.DirectionTo(player.Center) * accel;
+                    Projectile.velocity += (FromDeerclops ? Projectile.velocity.SafeNormalize(Vector2.Zero) : Projectile.DirectionTo(player.Center)) * accel;
                 Projectile.velocity = Projectile.velocity.ClampLength(0f, maxSpeed);
                 Projectile.rotation = Projectile.velocity.ToRotation();
             }

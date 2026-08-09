@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System.Collections.Generic;
+using FargowiltasSouls.Common.Graphics.Particles;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -15,10 +16,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Styx Sickle");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.TrailCacheLength[Type] = 6;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -85,18 +85,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 4; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0f, 0f, 0, default, 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 4f;
+                Particle p = new SparkParticle(Projectile.Center, Projectile.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.OrangeRed, Main.rand.NextFloat(0.4f, 0.7f), 15, true, Color.White);
+                p.Scale.Y *= 0.5f;
+                p.Spawn();
             }
         }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White;
-        }
+        public override Color? GetAlpha(Color lightColor) => Color.White;
 
         public override bool PreDraw(ref Color lightColor)
         {

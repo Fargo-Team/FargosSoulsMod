@@ -6,10 +6,8 @@ using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Player player = Main.LocalPlayer;
             bool wiz = player.ForceEffect<GladiatorSpears>();
             bool buff = player.HasBuff<GladiatorBuff>();
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Ranged)) / (buff ? 4 : 6);
+            scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) / (buff ? 4 : 6);
             if (scaling < 0)
                 scaling = 0;
             if (wiz)
@@ -76,7 +74,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             scaling = (int)Math.Round((decimal)scaling, MidpointRounding.AwayFromZero);
 
             int divisor = (buff ? 4 : 6) / (player.ForceEffect<GladiatorSpears>() ? 2 : 1);
-            damageClass = DamageClass.Ranged;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             return 100 / divisor;
         }
@@ -129,7 +127,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     player.SetCooldown<GladiatorBanner>(LumUtils.SecondsToFrames(15));
 
                     if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("GladiatorStandardCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "GladiatorEnchant").Value, new(156, 146, 78), 
+                        CooldownBarManager.Activate("GladiatorStandardCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "GladiatorEnchant").Value, new(156, 146, 78),
                             () => 1f - (float)Main.LocalPlayer.GetCooldown<GladiatorBanner>() / LumUtils.SecondsToFrames(15), activeFunction: () => player.HasEffect<GladiatorBanner>());
                 }
             }

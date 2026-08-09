@@ -1,14 +1,12 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -56,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
             return HallowEffect.BaseDamage(Main.LocalPlayer);
@@ -85,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player)
         {
             int dmg = player.ForceEffect<HallowEffect>() ? 45 : 30;
-            return (int)(dmg * player.ActualClassDamage(DamageClass.Magic));
+            return FargoSoulsUtil.HighestDamageTypeScaling(player, dmg);
         }
         public override void PostUpdateEquips(Player player)
         {

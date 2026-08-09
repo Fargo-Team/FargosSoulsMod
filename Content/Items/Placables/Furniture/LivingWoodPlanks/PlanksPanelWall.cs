@@ -1,0 +1,37 @@
+﻿using FargowiltasSouls.Assets.Textures;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
+{
+    public class PlanksPanelWallItem : SoulsItem
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override void SetDefaults()
+        {
+            Item.DefaultToPlaceableWall(ModContent.WallType<PlanksPanelWall>());
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe(4)
+                .AddIngredient<PlanksPanel>()
+                .AddTile(TileID.WorkBenches)
+                .Register();
+        }
+    }
+
+    public class PlanksPanelWall : ModWall
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Items/Placables/Furniture/LivingWoodPlanks", Name);
+        public override void SetStaticDefaults()
+        {
+            Main.wallHouse[Type] = true;
+
+            DustType = DustID.WoodFurniture;
+
+            AddMapEntry(new Microsoft.Xna.Framework.Color(63, 46, 33));
+        }
+    }
+}

@@ -1,19 +1,13 @@
-﻿using FargowiltasSouls.Assets.Particles;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent.Drawing;
-using Terraria.GameContent.UI.Chat;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -104,14 +98,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Player player = Main.player[(int)Projectile.ai[2]];
                     if (player.Alive())
                     {
-                        
+
                         Vector2 LV = Projectile.velocity;
                         Vector2 PV = Projectile.SafeDirectionTo(player.Center);
                         float anglediff = FargoSoulsUtil.RotationDifference(LV, PV);
                         //change rotation towards target
                         Projectile.velocity = Projectile.velocity.RotatedBy(Math.Sign(anglediff) * Math.Min(Math.Abs(anglediff), MathHelper.Pi / redirectTime));
                         Projectile.rotation = Projectile.velocity.ToRotation();
-                        
+
                         /*
                         float angledif = FargoSoulsUtil.RotationDifference(Projectile.rotation.ToRotationVector2(), Projectile.SafeDirectionTo(player.Center));
                         float amt = MathHelper.Min(Math.Abs(angledif), MathHelper.Pi / redirectTime);
@@ -154,12 +148,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             VanillaAIStyleCrystalLeafShot();
         }
 
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (target.hurtCooldowns[1] == 0)
-            {
-                target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
-            }
+            target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 240);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -175,7 +166,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
 
-            float rotation = Projectile.rotation - MathHelper.PiOver2 + (Projectile.ai[1] > 0 || hasRedirect == true? 0 : ((float)Math.Sin(15 * Main.GlobalTimeWrappedHourly) * 0.15f));
+            float rotation = Projectile.rotation - MathHelper.PiOver2 + (Projectile.ai[1] > 0 || hasRedirect == true ? 0 : ((float)Math.Sin(15 * Main.GlobalTimeWrappedHourly) * 0.15f));
             if (hasRedirect)
             {
                 float extrarotation = Projectile.ai[2] * MathHelper.Lerp(0.1f, 0.34f, ++rotLerp * 0.03f);
@@ -184,7 +175,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     extrarotation = Projectile.ai[2] * 0.34f;
                 }
                 rotation += extrarotation;
-                
+
             }
             SpriteEffects spriteEffects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 

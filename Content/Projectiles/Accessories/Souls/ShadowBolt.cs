@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Type] = 12;
+            ProjectileID.Sets.TrailCacheLength[Type] = 9;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
         }
@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.tileCollide = false;
             AIType = ProjectileID.Bullet;
         }
-
+        public ref float Force => ref Projectile.ai[0];
         public ref float Side => ref Projectile.ai[1];
         public ref float Timer => ref Projectile.ai[2];
         public Vector2 BaseVelocity = Vector2.Zero;
@@ -50,19 +50,22 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             if (BaseVelocity == Vector2.Zero)
+            {
                 BaseVelocity = Projectile.velocity;
+            }
+                
 
             int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
             Main.dust[d].noGravity = true;
             Main.dust[d].velocity = -Projectile.velocity / 2;
             Main.dust[d].fadeIn = 0.5f;
 
-            Projectile.velocity = BaseVelocity + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.TwoPi * Timer / 30) * 0.4f;
-            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 16 * 5, true, true);
-            if (target != -1 && Timer >= 30)
+            Projectile.velocity = BaseVelocity * (1f + Force * 0.7f) + BaseVelocity.RotatedBy(MathHelper.PiOver2 * Side) * MathF.Cos(MathHelper.TwoPi * Timer / 30) * 0.4f;
+            int target = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 800, true, true);
+            if (target != -1 && Force > 0 && Timer < 60)
             {
                 NPC n = Main.npc[target];
-                Projectile.velocity += Projectile.SafeDirectionTo(n.Center + n.velocity) * 10;
+                BaseVelocity = BaseVelocity.RotateTowards(Projectile.SafeDirectionTo(n.Center + n.velocity).ToRotation(), 0.05f);
             }
             if (Timer >= 30)
                 Projectile.tileCollide = true;
@@ -82,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame, 240);
+            target.AddBuff(BuffID.ShadowFlame, 30);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -92,7 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public float WidthFunction(float completionRatio)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float baseWidth = Projectile.scale * Projectile.width * 1.2f;
             return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
         }
 

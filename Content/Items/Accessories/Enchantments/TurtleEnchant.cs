@@ -1,15 +1,12 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -101,14 +98,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 if (player.HasEffectEnchant<TurtleEffect>() && player.velocity.X == 0 && player.velocity.Y == 0 && !player.controlUseItem && !player.controlUseTile && player.whoAmI == Main.myPlayer)
                 {
-                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 20))
+                    if (!player.IncrementCooldownTowards<TurtleEffect>(1, 20))
                     {
                         modPlayer.ShellHide = true;
                     }
                 }
                 else if (player.HasEffect<LifeForceEffect>() && player.velocity.X == 0 && player.velocity.Y < 0.0001 && player.velocity.Y > -0.0001 && player.controlJump && player.TryingToHoverDown == true && !player.controlUseItem && player.whoAmI == Main.myPlayer)
                 {
-                    if (player.IncrementCooldownTowards<TurtleEffect>(1, 40))
+                    if (!player.IncrementCooldownTowards<TurtleEffect>(1, 40))
                     {
                         modPlayer.ShellHide = true;
                     }
@@ -155,7 +152,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.TurtleShellBroken = false;
                 modPlayer.TurtleShellHP = TurtleShellMaxHP;
             }
-               
+
 
             if (modPlayer.ShellHide == true)
             {
@@ -241,7 +238,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
         }
-        
+
         public static float TurtleDR(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();

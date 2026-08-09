@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
@@ -7,10 +5,13 @@ using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Items.Weapons.Tyrantlion.MantisBlade;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -154,12 +155,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             ProjAIStyleID.SleepyOctopod,
             ProjAIStyleID.NightsEdge
         ];
-        public static List<int> TungstenNerfedProjType = 
+        public static List<int> TungstenNerfedProjType =
         [
             ProjectileID.PiercingStarlight,
             ModContent.ProjectileType<SlimeKingSlasherProj>(),
             ModContent.ProjectileType<SlimeSlingingSlasherProj>(),
-            ModContent.ProjectileType<PrismaRegaliaProj>()
+            ModContent.ProjectileType<PrismaRegaliaProj>(),
+            ModContent.ProjectileType<MantisBladeProj>()
         ];
         public static bool TungstenAlwaysAffectProj(Projectile projectile)
         {
@@ -171,7 +173,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         [
 
         ];
-        public static List<int> TungstenNeverAffectProjStyle = 
+        public static List<int> TungstenNeverAffectProjStyle =
         [
             ProjAIStyleID.Yoyo
         ];

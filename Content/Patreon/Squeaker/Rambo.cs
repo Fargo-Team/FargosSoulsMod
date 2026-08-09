@@ -1,9 +1,9 @@
 using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
-using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,26 +18,25 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
         int sitTimer = 0;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 25;
-            Main.projPet[Projectile.type] = true;
+            Main.projFrames[Type] = 7;
+            Main.projPet[Type] = true;
+            //crying bc character preview physically cannot process the idea of custom drawing or sheet 
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 1).WithOffset(new(-18, 0)).WithSpriteDirection(-1);
         }
 
         public override void SetDefaults()
         {
-            AIType = ProjectileID.Puppy;
             Projectile.netImportant = true;
             Projectile.width = 50;
-            Projectile.height = 60;
+            Projectile.height = 40;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft *= 5;
             Projectile.aiStyle = ProjAIStyleID.Pet;
+            AIType = ProjectileID.Puppy;
         }
-        public override void OnSpawn(IEntitySource source)
-        {
-            Projectile.position.Y -= 16;
-        }
+
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
@@ -53,8 +52,11 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                 Projectile.timeLeft = 2;
             }
             HandleAnimation();
-            return true;
+
+            player.puppy = false;
+            return base.PreAI();
         }
+
         private void HandleAnimation()
         {
             switch (Projectile.ai[0])
@@ -77,6 +79,18 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                     break;
                 default: //not flying to player
                     {
+                        Projectile.ai[2] = 0;
+
+                        foreach (Projectile p in Main.projectile.Where(p => p.active && p.aiStyle == Projectile.aiStyle && p.whoAmI != Projectile.whoAmI))
+                        {
+                            if (p.Center.Distance(Projectile.Center) < 20 && Math.Abs(p.Center.X - Main.player[Projectile.owner].Center.X) <= 75)
+                            {
+                                if (Projectile.position.X < p.position.X)
+                                    Projectile.position.X -= 1f;
+                                else Projectile.position.X += 1f;
+                            }
+                        }
+
                         if (Projectile.velocity.Y != 0 && column == 6) //falling
                         {
                             goto case 1;
@@ -170,29 +184,37 @@ namespace FargowiltasSouls.Content.Patreon.Squeaker
                     }
                     break;
             }
-            /*if (++Projectile.frameCounter >= 10)
-            {
-                Projectile.frameCounter = 0;
-                // Or more compactly Projectile.frame = ++Projectile.frame % Main.projFrames[Type];
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }*/
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / (7); //ypos of lower right corner of sprite to draw
-            int xpos = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Width / (7);
-            int y3 = num156 * (row); //ypos of upper left corner of sprite to draw
+            Texture2D dog = TextureAssets.Projectile[Type].Value;
+            int num156 = dog.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+            int xpos = dog.Width / 7;
+            int y3 = num156 * row; //ypos of upper left corner of sprite to draw
             int x3 = xpos * column;
             Rectangle rectangle = new(x3, y3, xpos, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 drawOffset = Vector2.UnitY * 2 * Projectile.scale;
+            Vector2 drawOffset = Vector2.UnitY * -8 * Projectile.scale;
 
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(dog, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+
+            if (Projectile.ai[2] == 1)
+            {
+                dog = TextureAssets.Projectile[ModContent.ProjectileType<Dingo>()].Value;
+                num156 = dog.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+                xpos = dog.Width / 7;
+                y3 = num156 * row; //ypos of upper left corner of sprite to draw
+                x3 = xpos * column;
+                rectangle = new(x3, y3, xpos, num156);
+                origin2 = rectangle.Size() / 2f;
+
+                drawOffset = new Vector2(-6 * Projectile.spriteDirection, 36).RotatedBy(Projectile.rotation);
+
+                Main.EntitySpriteDraw(dog, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            }
+
             return false;
         }
     }

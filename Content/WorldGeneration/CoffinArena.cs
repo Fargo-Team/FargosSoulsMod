@@ -1,7 +1,6 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using StructureHelper;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -32,7 +31,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         {
             for (int xOff = -PaddedWidth / 2; xOff < PaddedWidth / 2; xOff++)
             {
-                for (int yOff = 0; yOff < StructureSize.Y; yOff++)
+                for (int yOff = -3; yOff < StructureSize.Y; yOff++)
                 {
                     Tile tile = Main.tile[x + xOff, y + yOff];
                     if (tile.WallType == WallID.SandstoneBrick && !tile.HasTile) // invalid position if hallway
@@ -45,7 +44,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
         public static void Generate(Point pyramidTop)
         {
             string arenaPath = "Content/WorldGeneration/CoffinArena";
-            Mod mod = ModLoader.GetMod("FargowiltasSouls");
+            Mod mod = FargowiltasSouls.Instance;
             if (StructureSize == Point16.Zero)
                 StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
 
@@ -59,7 +58,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 for (int curXSearch = -xSearchWidth; curXSearch <= xSearchWidth; curXSearch++)
                 {
                     bool validSpot = CheckSpot(pyramidTop.X + curXSearch, pyramidTop.Y + curYSearch);
-                    if (!validSpot) 
+                    if (!validSpot)
                         continue;
                     Point arenaTopCenter = new(pyramidTop.X + curXSearch, pyramidTop.Y + curYSearch);
                     ExtendPyramid(pyramidTop, arenaTopCenter.Y + StructureSize.Y + 4);
@@ -89,11 +88,11 @@ namespace FargowiltasSouls.Content.WorldGeneration
                 }
             }
         }
-        public static int RandomSandstoneBrick() => (WorldGen.generatingWorld ? WorldGen.genRand.NextFloat() : Main.rand.NextFloat()) > 0.7f ? ModContent.TileType<CrackedSandstoneBricks>() : TileID.SandstoneBrick;
+        public static int RandomSandstoneBrick() => (WorldGen.generatingWorld ? WorldGen.genRand.NextFloat() : Main.rand.NextFloat()) > 0.7f ? ModContent.TileType<CrackedSandstoneBricksTile>() : TileID.SandstoneBrick;
         public static void Place(Point arenaTopCenter)
         {
             string arenaPath = "Content/WorldGeneration/CoffinArena";
-            Mod mod = ModLoader.GetMod("FargowiltasSouls");
+            Mod mod = FargowiltasSouls.Instance;
             if (StructureSize == Point16.Zero)
                 StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
             Point16 arenaTopLeft = new(arenaTopCenter.X - (StructureSize.X / 2) + 1, arenaTopCenter.Y);
@@ -118,7 +117,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
             // Search for passage, horizontally
             for (int xOff = 1; xOff < 150; xOff++) // Start at 2 because otherwise it detects the wall inside the arena and breaks
             {
-                Tile left = Main.tile[arenaLeft - xOff,  arenaBottom];
+                Tile left = Main.tile[arenaLeft - xOff, arenaBottom];
                 Tile right = Main.tile[arenaRight + xOff, arenaBottom];
 
                 if (!left.HasTile && left.WallType == WallID.SandstoneBrick) // Search left for passage
@@ -179,7 +178,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                     Point point = new(arenaTopCenter.X + dir * ((Width / 2) + pX + extraX), arenaBottom - pY);
                     Tile tile = Main.tile[point.X, point.Y];
                     WorldGen.KillTile(point.X, point.Y);
-      
+
                 }
             }
         }

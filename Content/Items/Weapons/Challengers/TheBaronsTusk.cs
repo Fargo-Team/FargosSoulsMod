@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useAnimation = 30;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 4, 0);
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.shootsEveryUse = true;
             Item.UseSound = SoundID.Item1;
@@ -53,10 +53,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 int p = Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.itemLocation, vel, type, damage / 3, knockback, player.whoAmI);
             }
             return false;
-        } 
+        }
         public override void HoldItem(Player player) //fancy momentum swing, this should be generalized and applied to other swords imo
         {
-            
+
             //if (Timer > 2 * player.itemAnimationMax / 3)
             //{
             //    player.itemAnimation = player.itemAnimationMax;

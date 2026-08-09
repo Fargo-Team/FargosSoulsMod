@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
@@ -18,7 +19,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 11;
+            Main.projFrames[Type] = 11;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()

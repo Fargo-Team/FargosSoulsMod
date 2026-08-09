@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -46,13 +45,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.tileCollide = false;
             Projectile.FargoSouls().CanSplit = false;
         }
-      
+
 
         public override void AI()
         {
             if (Main.player[Projectile.owner].Alive())
             {
-                if (Main.projectile.Where(p => p.TypeAlive(Type) && p.owner == Projectile.owner).Count() > 3) 
+                if (Main.projectile.Where(p => p.TypeAlive(Type) && p.owner == Projectile.owner).Count() > 3)
                 {
                     Projectile.Kill();
                 }
@@ -104,7 +103,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                                 Main.projectile[p].DamageType = DamageClass.Melee;
                                 Main.projectile[p].tileCollide = false;
                                 ProjectileID.Sets.CultistIsResistantTo[p] = true;
-                                
+
                             }
 
                             Projectile.velocity -= Vector2.Normalize(n.Center - Projectile.Center);
@@ -118,7 +117,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             counter += 1;
                         }
                         Projectile.ai[1] = 0;
-                        
+
 
                     }
 
@@ -141,7 +140,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             }
             if (Projectile.ai[0] != 2)
-            Projectile.rotation += 0.22f;
+                Projectile.rotation += 0.22f;
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

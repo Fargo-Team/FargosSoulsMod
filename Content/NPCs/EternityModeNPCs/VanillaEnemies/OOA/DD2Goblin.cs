@@ -1,18 +1,12 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
-using System.Threading.Channels;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.WorldBuilding;
 using static FargowiltasSouls.FargowiltasSouls;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
@@ -108,10 +102,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
             if (State == 1)
             {
-                
+
                 float rollTime = 30;
                 npc.dontTakeDamage = true;
-                npc.rotation = Timer * npc.spriteDirection * (2f/rollTime) * MathHelper.TwoPi;
+                npc.rotation = Timer * npc.spriteDirection * (2f / rollTime) * MathHelper.TwoPi;
                 Dust d = Dust.NewDustDirect(npc.Bottom, 1, 1, DustID.Smoke, Scale: 2f);
                 d.noGravity = true;
                 d.velocity *= 0.7f;

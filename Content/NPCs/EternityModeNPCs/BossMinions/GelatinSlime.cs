@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,7 +16,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Crystal Slime");
             Main.npcFrameCount[NPC.type] = 2;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -27,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -53,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void AI()
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
             {
                 //if (Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().RainTimer > -90)
                 //    Main.npc[EModeGlobalNPC.queenSlimeBoss].GetGlobalNPC<QueenSlime>().RainTimer = -90;
@@ -86,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     if (FargoSoulsUtil.HostCheck)
                     {
                         float maxSpeed =
-                            FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
+                            Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
                             && Main.npc[EModeGlobalNPC.queenSlimeBoss].life < Main.npc[EModeGlobalNPC.queenSlimeBoss].lifeMax / 2
                             ? 12 : 8;
 

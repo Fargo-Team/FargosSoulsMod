@@ -13,8 +13,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corrupti
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.BrokenArmor, 600);
-            target.AddBuff(BuffID.Weak, 600);
+            //target.AddBuff(BuffID.BrokenArmor, 600);
+            //target.AddBuff(BuffID.Weak, 600);
         }
     }
 }

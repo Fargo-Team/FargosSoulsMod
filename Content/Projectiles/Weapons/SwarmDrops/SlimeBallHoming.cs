@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             for (int i = 0; i < 10; i++)
             {
-                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.TintableDust, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 200, Color.Blue, 1f);
+                int num469 = Dust.NewDust(Projectile.Center, Projectile.width, Projectile.height, DustID.TintableDust, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 200, new(0, 80, 255, 100), 1f);
                 Main.dust[num469].noGravity = true;
                 Main.dust[num469].velocity *= 2f;
             }

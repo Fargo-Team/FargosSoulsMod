@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fish Stick");
             Main.projFrames[Type] = Main.projFrames[ProjectileID.Tempest];
         }
 

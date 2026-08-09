@@ -1,12 +1,9 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+﻿using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -17,7 +14,7 @@ using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
-    public class AdvisorArrowPanel : UIPanel
+    public class AdvisorArrowPanel : UIFargoPanel
     {
         public Action<int, bool> OnClick;
         int index;
@@ -34,7 +31,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             prevEntry = AdvisorEntryManager.GetNextLowestEntry(currEntry, true);
             nextEntry = AdvisorEntryManager.GetNextHighestEntry(currEntry, true);
 
-            int parentWidth = 300 + 6 + 120 + 200;
+            int parentWidth = 300 + 26 + 120 + 200;
 
             if (prevEntry != null)
             {
@@ -48,7 +45,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 this.Append(prevButton);
 
                 var text = new UIText(prevEntry.GetEntryNameText());
-                text.Left.Set(42, 0);
+                text.Left.Set(36, 0);
                 text.Top.Set(6, 0);
                 text.Width.Set(parentWidth, 0);
                 text.Height.Set(30, 0);
@@ -66,7 +63,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 var nextButton = new ArrowIcon(index + 1, true, wait);
                 nextButton.Width.Set(40, 0);
                 nextButton.Height.Set(40, 0);
-                nextButton.Left.Set(parentWidth - 42 - 12, 0);
+                nextButton.Left.Set(parentWidth - 40, 0);
                 nextButton.Top.Set(0, 0);
                 nextButton.ChangePage = OnClick;
                 this.Append(nextButton);
@@ -74,7 +71,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 var text2 = new UIText(nextEntry.GetEntryNameText());
                 text2.Left.Set(42, 0);
                 text2.Top.Set(6, 0);
-                text2.Width.Set(parentWidth - 42 - 18 - 42, 0);
+                text2.Width.Set(parentWidth - 42 - 36, 0);
                 text2.Height.Set(30, 0);
                 text2.TextOriginX = 1.0f;
                 text2.VAlign = 0.5f;

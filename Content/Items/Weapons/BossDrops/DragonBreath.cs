@@ -25,8 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.knockBack = 1.5f;
             Item.UseSound = SoundID.DD2_BetsyFlameBreath;
             Item.useAmmo = AmmoID.Gel;
-            //Item.staff[Item.type] = true;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
             Item.autoReuse = false;
             Item.shoot = ModContent.ProjectileType<DragonBreathProj>();

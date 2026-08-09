@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -24,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()

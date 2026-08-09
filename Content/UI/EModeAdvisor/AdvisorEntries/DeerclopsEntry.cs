@@ -1,7 +1,5 @@
-﻿using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {
@@ -9,7 +7,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
     {
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override int NPCType => NPCID.Deerclops;

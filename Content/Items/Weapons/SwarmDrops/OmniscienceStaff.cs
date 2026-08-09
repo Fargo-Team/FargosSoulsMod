@@ -1,6 +1,7 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -12,15 +13,14 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
-    [LegacyName("OpticStaffEX")]   
-    
+    [LegacyName("OpticStaffEX")]
+
     public class OmniscienceStaff : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 2;
-            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<GeminiGlaives>();
         }
 
         public override void SetDefaults()
@@ -36,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.noMelee = true;
             Item.knockBack = 3f;
             Item.UseSound = SoundID.Item82;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.buffType = ModContent.BuffType<OmniscienceBuff>();
             Item.shoot = ModContent.ProjectileType<OpticRetinazer>();
@@ -48,23 +48,25 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             player.AddBuff(Item.buffType, 2);
             velocity = velocity.RotatedBy(Math.PI / 2);
 
-            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticRetinazer>(), Item.damage, knockback, default, velocity);
-            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticSpazmatism>(), Item.damage, knockback, default, -velocity);
+            StatModifier statModifier = new(1f, 1f);
+            CombinedHooks.ModifyWeaponDamage(player, Item, ref statModifier);
+            int finalDamage = (int)statModifier.ApplyTo(Item.damage);
+
+            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticRetinazer>(), finalDamage, knockback, default, velocity);
+            player.SpawnMinionOnCursor(source, player.whoAmI, ModContent.ProjectileType<OpticSpazmatism>(), finalDamage, knockback, default, -velocity);
             return false;
         }
 
-        /*
+
         public override void AddRecipes()
         {
             CreateRecipe()
             .AddIngredient(ItemID.OpticStaff)
-            .AddIngredient(null, "TwinRangs")
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerTwins"))
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-
+            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient(ItemID.LunarBar, 15)
+            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
             .Register();
         }
-        */
+
     }
 }

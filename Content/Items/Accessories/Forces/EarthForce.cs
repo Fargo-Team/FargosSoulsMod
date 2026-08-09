@@ -3,16 +3,10 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
-using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
@@ -85,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer farg = player.FargoSouls();
-            bool attacking =  farg.WeaponUseTimer > 0;
+            bool attacking = farg.WeaponUseTimer > 0;
             int adamTime = 300;
             float adamSpeed = 0.3f;
 
@@ -108,12 +102,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             if (!attacking || farg.EarthTimer == 0)
                 farg.EarthAdamantiteCharge = 0;
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("EarthForceCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Forces", "EarthForce").Value, MythrilEnchant.NameColor, 
+                CooldownBarManager.Activate("EarthForceCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Forces", "EarthForce").Value, MythrilEnchant.NameColor,
                     () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, true, activeFunction: () => player.HasEffect<EarthForceEffect>());
 
             float lerper = GetEarthForceLerpValue(player);
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);
-            
+
             if (player.HasEffect<MythrilEffect>())
                 farg.AttackSpeed *= MathHelper.Lerp(1, 2.25f, lerper);
 
@@ -129,7 +123,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             //Main.NewText(player.GetAttackSpeed(DamageClass.Generic));
 
             //one below or two below because it increments by 2 so it could skip this if it was just one number
-            if (farg.EarthTimer >= EarthMaxCharge -2 && farg.EarthTimer < EarthMaxCharge && !player.controlUseItem && Main.myPlayer == player.whoAmI)
+            if (farg.EarthTimer >= EarthMaxCharge - 2 && farg.EarthTimer < EarthMaxCharge && !player.controlUseItem && Main.myPlayer == player.whoAmI)
             {
                 if (farg.MythrilSoundCooldown <= 0)
                 {
@@ -166,6 +160,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             target.FargoSouls().EarthDoTValue = (int)MathHelper.Lerp(target.FargoSouls().EarthDoTValue, debuffDamage / 2.3f, 0.5f);
             target.AddBuff(ModContent.BuffType<EarthPoison>(), 400);
         }
-       
+
     }
 }

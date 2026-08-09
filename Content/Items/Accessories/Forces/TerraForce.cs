@@ -1,17 +1,14 @@
-﻿using System.Collections.Generic;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
@@ -41,12 +38,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
         public override void UpdateInventory(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
         }
         public override void UpdateVanity(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -137,7 +132,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 Vector2 ai = target.Center - player.Center;
                 Vector2 velocity = Vector2.Normalize(ai) * 20;
 
-                FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<TerraLightningEffect>(), player.Center, velocity, ModContent.ProjectileType<TerraLightning>(), (int)(BaseDamage(player) * damageMultiplier), 0f, modPlayer.Player.whoAmI, ai.ToRotation());
+                FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_EffectItem<TerraLightningEffect>(), player.Center, velocity, ModContent.ProjectileType<TerraLightning>(), (int)(BaseDamage(player) * damageMultiplier), 0f, modPlayer.Player.whoAmI, ai.ToRotation(), ai2: 8);
                 float modifier = 1f;
                 /*if (player.HasEffect<TinEffect>() && !modPlayer.Eternity)
                 {

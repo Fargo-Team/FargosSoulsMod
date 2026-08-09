@@ -1,6 +1,7 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Statues;
 using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Generation;
@@ -63,7 +64,7 @@ namespace FargowiltasSouls.Core.Systems
                 Tile tile = Main.tile[baseCheckX, baseCheckY + 4]; tile.Slope = 0;
                 tile = Main.tile[baseCheckX + 1, baseCheckY + 4]; tile.Slope = 0;
                 tile = Main.tile[baseCheckX + 2, baseCheckY + 4]; tile.Slope = 0;
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGift>(), false, true);
+                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGiftTile>(), false, true);
 
                 return true;
             }
@@ -80,7 +81,7 @@ namespace FargowiltasSouls.Core.Systems
                 if (successes >= urnAmount)
                     return true;
                 int i = WorldGen.genRand.Next(GenVars.UndergroundDesertLocation.Left, GenVars.UndergroundDesertLocation.Right);
-                
+
                 int j = WorldGen.genRand.Next((int)(Main.worldSurface), (int)(GenVars.UndergroundDesertLocation.Bottom));
                 Point point = new(i, j);
 
@@ -126,7 +127,7 @@ namespace FargowiltasSouls.Core.Systems
                         Tile tileToUnslope = Main.tile[point.X + xOffset, point.Y];
                         tileToUnslope.Slope = 0;
                     }
-                        
+
                     for (int yOffset = 1; yOffset <= 3; yOffset++)
                     {
                         good &= CheckAirTile(point.X + xOffset, point.Y - yOffset);
@@ -145,7 +146,7 @@ namespace FargowiltasSouls.Core.Systems
                     if (checkTile.TileType == ModContent.TileType<CursedUrnTile>()) // succeeded!
                         successes++;
                 }
-                
+
 
 
             } while (tries <= 20000);
@@ -192,8 +193,179 @@ namespace FargowiltasSouls.Core.Systems
             int mushroomIndex = getStepIndex(tasks, "Mushroom Patches");
             tasks.Insert(mushroomIndex + 1, new PassLegacy("Bouncy Mushroom", addBouncyMushrooms));
 
-
-            base.ModifyWorldGenTasks(tasks, ref totalWeight);
+            if (SquirrelWorkshopGenSystem.ShouldGenerate)
+                tasks[getStepIndex(tasks, "Living Trees")] = new PassLegacy("Living Trees", delegate
+                {
+                    {
+                        #region Yucky Vanilla Copypaste 1
+                        int num = 200;
+                        double num2 = Main.maxTilesX / 4200.0;
+                        int num3 = WorldGen.genRand.Next(0, (int)(2.0 * num2) + 1);
+                        if (num3 == 0 && WorldGen.genRand.Next(2) == 0)
+                        {
+                            num3++;
+                        }
+                        if (WorldGen.drunkWorldGen)
+                        {
+                            num3 += (int)(2.0 * num2);
+                        }
+                        else if (Main.tenthAnniversaryWorld)
+                        {
+                            num3 += (int)(3.0 * num2);
+                        }
+                        else if (WorldGen.remixWorldGen)
+                        {
+                            num3 += (int)(2.0 * num2);
+                        }
+                        #endregion Yucky Vanilla Copypaste 1
+                        #region Living Wood Tree Pity
+                        if (num3 == 0)
+                        {
+                            num3 = 1;
+                        }
+                        #endregion Living Wood Tree Pity
+                        #region Yucky Vanilla Copypaste 2
+                        for (int i = 0; i < num3; i++)
+                        {
+                            bool flag = false;
+                            int num4 = 0;
+                            while (!flag)
+                            {
+                                num4++;
+                                if (num4 > Main.maxTilesX / 2)
+                                {
+                                    flag = true;
+                                }
+                                int num5 = WorldGen.genRand.Next(WorldGen.beachDistance, Main.maxTilesX - WorldGen.beachDistance);
+                                if (WorldGen.tenthAnniversaryWorldGen && !WorldGen.remixWorldGen)
+                                {
+                                    num5 = WorldGen.genRand.Next((int)(Main.maxTilesX * 0.15), (int)(Main.maxTilesX * 0.85f));
+                                }
+                                if (num5 <= Main.maxTilesX / 2 - num || num5 >= Main.maxTilesX / 2 + num)
+                                {
+                                    int j;
+                                    for (j = 0; !Main.tile[num5, j].HasTile && j < Main.worldSurface; j++)
+                                    {
+                                    }
+                                    if (Main.tile[num5, j].TileType == TileID.Dirt)
+                                    {
+                                        j--;
+                                        if (j > 150)
+                                        {
+                                            bool flag2 = true;
+                                            for (int k = num5 - 50; k < num5 + 50; k++)
+                                            {
+                                                for (int l = j - 50; l < j + 50; l++)
+                                                {
+                                                    if (Main.tile[k, l].HasTile)
+                                                    {
+                                                        switch (Main.tile[k, l].TileType)
+                                                        {
+                                                            case TileID.BlueDungeonBrick:
+                                                            case TileID.GreenDungeonBrick:
+                                                            case TileID.PinkDungeonBrick:
+                                                            case TileID.Cloud:
+                                                            case TileID.RainCloud:
+                                                            case TileID.SnowCloud:
+                                                            case TileID.CrackedBlueDungeonBrick:
+                                                            case TileID.CrackedGreenDungeonBrick:
+                                                            case TileID.CrackedPinkDungeonBrick:
+                                                                flag2 = false;
+                                                                break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            for (int m = 0; m < GenVars.numMCaves; m++)
+                                            {
+                                                if (num5 > GenVars.mCaveX[m] - 50 && num5 < GenVars.mCaveX[m] + 50)
+                                                {
+                                                    flag2 = false;
+                                                    break;
+                                                }
+                                            }
+                                            if (flag2)
+                                            {
+                                                flag = WorldGen.GrowLivingTree(num5, j);
+                                                if (flag)
+                                                {
+                                                    for (int n = -1; n <= 1; n++)
+                                                    {
+                                                        if (n != 0)
+                                                        {
+                                                            int num6 = num5;
+                                                            int num7 = WorldGen.genRand.Next(4);
+                                                            if (WorldGen.drunkWorldGen || Main.tenthAnniversaryWorld)
+                                                            {
+                                                                num7 += WorldGen.genRand.Next(2, 5);
+                                                            }
+                                                            else if (WorldGen.remixWorldGen)
+                                                            {
+                                                                num7 += WorldGen.genRand.Next(1, 6);
+                                                            }
+                                                            for (int num8 = 0; num8 < num7; num8++)
+                                                            {
+                                                                num6 += WorldGen.genRand.Next(13, 31) * n;
+                                                                if (num6 <= Main.maxTilesX / 2 - num || num6 >= Main.maxTilesX / 2 + num)
+                                                                {
+                                                                    int num9 = j;
+                                                                    if (Main.tile[num6, num9].HasTile)
+                                                                    {
+                                                                        while (Main.tile[num6, num9].HasTile)
+                                                                        {
+                                                                            num9--;
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        for (; !Main.tile[num6, num9].HasTile; num9++)
+                                                                        {
+                                                                        }
+                                                                        num9--;
+                                                                    }
+                                                                    flag2 = true;
+                                                                    for (int num10 = num5 - 50; num10 < num5 + 50; num10++)
+                                                                    {
+                                                                        for (int num11 = j - 50; num11 < j + 50; num11++)
+                                                                        {
+                                                                            if (Main.tile[num10, num11].HasTile)
+                                                                            {
+                                                                                switch (Main.tile[num10, num11].TileType)
+                                                                                {
+                                                                                    case TileID.BlueDungeonBrick:
+                                                                                    case TileID.GreenDungeonBrick:
+                                                                                    case TileID.PinkDungeonBrick:
+                                                                                    case TileID.Cloud:
+                                                                                    case TileID.RainCloud:
+                                                                                    case TileID.SnowCloud:
+                                                                                    case TileID.CrackedBlueDungeonBrick:
+                                                                                    case TileID.CrackedGreenDungeonBrick:
+                                                                                    case TileID.CrackedPinkDungeonBrick:
+                                                                                        flag2 = false;
+                                                                                        break;
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (flag2)
+                                                                    {
+                                                                        WorldGen.GrowLivingTree(num6, num9, patch: true);
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        Main.tileSolid[192] = false;
+                        #endregion Yucky Vanilla Copypaste 2
+                    };
+                });
         }
 
         private int getStepIndex(List<GenPass> tasks, string name)
@@ -248,7 +420,7 @@ namespace FargowiltasSouls.Core.Systems
                         int strength = WorldGen.genRand.Next(5, 15);
                         int steps = WorldGen.genRand.Next(5, 15);
 
-                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BouncyMushroomTile>());
+                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BounshroomTile>());
                     }
                     else
                     {
@@ -257,15 +429,15 @@ namespace FargowiltasSouls.Core.Systems
 
                         createMarioMushroom(x, y, height, width);
                     }
-                        
+
                 }
 
-                
 
-                
+
+
             }
 
-            
+
         }
 
         private void createMarioMushroom(int x, int y, int height, int width)
@@ -280,13 +452,13 @@ namespace FargowiltasSouls.Core.Systems
             //surface
             for (int i = x - width / 2; i <= x + width / 2; i++)
             {
-                addBlock(i, y, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
             }
 
             //stalk
             for (int i = y; i < y + height; i++)
             {
-                addBlock(x, i, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(x, i, ModContent.TileType<BounshroomTile>());
             }
         }
 

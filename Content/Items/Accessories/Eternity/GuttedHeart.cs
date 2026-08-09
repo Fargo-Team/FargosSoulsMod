@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -55,7 +52,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (!modPlayer.SoulofTheMaster)
             {
                 Vector2 pos = player.Center + Main.rand.NextVector2Circular(16 * 18, 16 * 18);
-                Point tilePos = LumUtils.FindGroundVertical(pos.ToTileCoordinates());
+                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
                 if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
                 {
                     pos = tilePos.ToWorldCoordinates();

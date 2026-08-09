@@ -3,9 +3,7 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
@@ -57,6 +55,8 @@ namespace FargowiltasSouls.Core.Systems
         private static bool shiftingSandEvent;
         private static bool haveForcedMutantFromKS;
         private static int vagrantSoulCount;
+        internal static bool downedTyrantlion;
+        internal static bool downedEscarghost;
         private static bool tavernkeepPortalEvent;
 
         public static bool QueueEnableEternityMode;
@@ -106,10 +106,14 @@ namespace FargowiltasSouls.Core.Systems
         public static bool DownedEater { get => downedEater; set => downedEater = value; }
 
         public static bool SwarmActive { get => swarmActive; set => swarmActive = value; }
-        
-        public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value;}
+
+        public static bool HaveForcedMutantFromKS { get => haveForcedMutantFromKS; set => haveForcedMutantFromKS = value; }
 
         public static int VagrantSoulCount { get => vagrantSoulCount; set => vagrantSoulCount = value; }
+
+        public static bool DownedTyrantlion { get => downedTyrantlion; set => downedTyrantlion = value; }
+
+        public static bool DownedEscarghost { get => downedEscarghost; set => downedEscarghost = value; }
 
         public static bool PlacedMutantStatue;
 
@@ -157,9 +161,11 @@ namespace FargowiltasSouls.Core.Systems
             PlacedMutantStatue = false;
         }
 
-        public override void OnWorldLoad() => ResetFlags();
+        //public override void OnWorldLoad() => ResetFlags();
 
-        public override void OnWorldUnload() => ResetFlags();
+        //public override void OnWorldUnload() => ResetFlags();
+
+        public override void ClearWorld() => ResetFlags();
 
         public override void SaveWorldData(TagCompound tag)
         {
@@ -228,6 +234,12 @@ namespace FargowiltasSouls.Core.Systems
             if (PlacedMutantStatue)
                 downed.Add("PlacedMutantStatue");
 
+            if (DownedTyrantlion)
+                downed.Add("DownedTyrantlion");
+
+            if (DownedEscarghost)
+                downed.Add("DownedEscarghost");
+
             for (int i = 0; i < DownedBoss.Length; i++)
             {
                 if (DownedBoss[i])
@@ -238,6 +250,7 @@ namespace FargowiltasSouls.Core.Systems
             tag.Add("downed", downed);
             tag.Add("mutantP1", SkipMutantP1);
             tag.Add("VagrantSoulCount", VagrantSoulCount);
+
             tag.Add("CoffinArenaCenterX", CoffinArenaCenter.X);
             tag.Add("CoffinArenaCenterY", CoffinArenaCenter.Y);
             tag.Add("IceGolemTimer", WorldUpdatingSystem.IceGolemTimer);
@@ -270,6 +283,8 @@ namespace FargowiltasSouls.Core.Systems
             WOFDroppedDeviGift2 = downed.Contains("WOFDroppedDeviGift2");
             ShiftingSandEvent = downed.Contains("ShiftingSandEvent");
             PlacedMutantStatue = downed.Contains("PlacedMutantStatue");
+            DownedTyrantlion = downed.Contains("DownedTyrantlion");
+            DownedEscarghost = downed.Contains("DownedEscarghost");
 
             for (int i = 0; i < DownedBoss.Length; i++)
                 DownedBoss[i] = downed.Contains($"downedBoss{i}") || downed.Contains($"downedChampion{i}");
@@ -301,6 +316,10 @@ namespace FargowiltasSouls.Core.Systems
         {
             SkipMutantP1 = reader.ReadInt32();
             VagrantSoulCount = reader.ReadInt32();
+            DownedTyrantlion = reader.ReadBoolean();
+            DownedEscarghost = reader.ReadBoolean();
+            DownedEater = reader.ReadBoolean();
+            DownedBrain = reader.ReadBoolean();
 
             BitsByte flags = reader.ReadByte();
             DownedBetsy = flags[0];
@@ -311,7 +330,7 @@ namespace FargowiltasSouls.Core.Systems
             DownedMutant = flags[5];
             AngryMutant = flags[6];
             HaveForcedAbomFromGoblins = flags[7];
-            
+
 
             flags = reader.ReadByte();
             ReceivedTerraStorage = flags[0];
@@ -350,6 +369,10 @@ namespace FargowiltasSouls.Core.Systems
         {
             writer.Write(SkipMutantP1);
             writer.Write(VagrantSoulCount);
+            writer.Write(DownedTyrantlion);
+            writer.Write(DownedEscarghost);
+            writer.Write(DownedEater);
+            writer.Write(DownedBrain);
 
             writer.Write(new BitsByte
             {
@@ -411,7 +434,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             NPC.SetEventFlagCleared(ref downedAbom, -1);
         }
-        
+
         public static void SetMutantDowned()
         {
             NPC.SetEventFlagCleared(ref downedMutant, -1);

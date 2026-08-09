@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.UI
 
         //public override Asset<Texture2D> MoonTexture => ModContent.Request<Texture2D>($"");
 
-        public override int Music => ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
+        public override int Music => FargowiltasSouls.MusicMod is Mod musicMod
                 ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Nein") : MusicID.MenuMusic;
 
         public override ModSurfaceBackgroundStyle MenuBackgroundStyle => ModContent.GetInstance<MainMenuBackgroundStyle>();
@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.UI
         public override void PostDrawLogo(SpriteBatch spriteBatch, Vector2 logoDrawCenter, float logoRotation, float logoScale, Color drawColor)
         {
             base.PostDrawLogo(spriteBatch, logoDrawCenter, logoRotation, logoScale, drawColor);
-            
+
             spriteBatch.Draw(LogoGlow.Value, logoDrawCenter, null, Color.White, logoRotation, LogoGlow.Value.Size() / 2, logoScale, SpriteEffects.None, 0f);
         }
     }

@@ -1,11 +1,5 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Hooking;
-using Microsoft.Xna.Framework;
-using Mono.Cecil.Cil;
-using MonoMod.Cil;
-using MonoMod.RuntimeDetour;
-using System.Reflection;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -1,8 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
+using System;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories
 {
@@ -47,6 +47,14 @@ namespace FargowiltasSouls.Content.Items.Accessories
 
         public override void UpdateInventory(Player player) => PassiveEffect(player);
         public override void UpdateVanity(Player player) => PassiveEffect(player);
-        public override void UpdateAccessory(Player player, bool hideVisual) => PassiveEffect(player);
+        public override void UpdateAccessory(Player player, bool hideVisual)
+        {
+            PassiveEffect(player);
+            if (player.statLifeMax2 < 400)
+            {
+                int increase = Math.Min(40, 400 - player.statLifeMax2);
+                player.statLifeMax2 += increase;
+            }
+        }
     }
 }

@@ -1,17 +1,19 @@
-﻿using Fargowiltas.Common.Systems.Collections;
+﻿using Fargowiltas;
+using Fargowiltas.Common.Systems;
+using Fargowiltas.Common.Systems.Collections;
+using Fargowiltas.Content.Buffs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -23,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override void SetStaticDefaults()
-        {        
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
@@ -71,7 +73,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
-            
+
         }
         public override bool CanShoot(Player player)
         {
@@ -121,14 +123,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         ];
         public override void SetStaticDefaults()
         {
-            if (ModContent.TryFind("Fargowiltas", "Omnistation", out ModBuff omnibuff))
-                ChaliceBuffs.Add(omnibuff.Type);
+            ChaliceBuffs.Add(ModContent.BuffType<Omnistation>());
         }
         public override void PostUpdateEquips(Player player)
         {
-
+            Dictionary<int, PotionToggle> toggles = player.TryGetModPlayer(out FargoPlayer fPlayer) ? fPlayer.PotionToggler.Toggles : null!;
             foreach (int buff in ChaliceBuffs)
             {
+                if (toggles != null && toggles.Values.FirstOrDefault(v => v.BuffID == buff) is PotionToggle toggle)
+                {
+                    fPlayer.ActivePotions.Add(buff);
+                    if (!toggle.ToggleBool)
+                        continue;
+                }
                 int duration = buff == BuffID.Lucky ? 60 * 60 * 15 : 2;
                 player.AddBuff(buff, duration);
             }

@@ -6,6 +6,7 @@ namespace FargowiltasSouls.Content.Items.Mounts
 {
     public class AcornConstruct : SoulsItem
     {
+        public override bool IsLoadingEnabled(Mod mod) => false;
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Mounts", Name);
         public override void SetDefaults()
         {

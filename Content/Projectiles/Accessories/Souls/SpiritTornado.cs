@@ -7,7 +7,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -269,7 +268,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 NPC npc = Main.npc[(int)Target];
                 if (npc != null && npc.Alive())
                 {
-                    
+
                     Vector2 idlePosition = npc.Center;
                     Vector2 toIdlePosition = idlePosition - Projectile.Center;
                     float distance = toIdlePosition.Length();

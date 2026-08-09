@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries

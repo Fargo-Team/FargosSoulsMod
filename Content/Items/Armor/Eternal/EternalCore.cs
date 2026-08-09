@@ -5,10 +5,7 @@ using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Armor.Eternal
@@ -46,11 +43,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NekomiHoodie>())
-            .AddIngredient(ModContent.ItemType<GaiaPlate>())
-            .AddIngredient(ModContent.ItemType<StyxChestplate>())
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 16)
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddIngredient<NekomiHoodie>()
+            .AddIngredient<GaiaPlate>()
+            .AddIngredient<StyxChestplate>()
+            .AddIngredient<EternalEnergy>(16)
+            .AddTile<CrucibleCosmosSheet>()
             .Register();
         }
     }

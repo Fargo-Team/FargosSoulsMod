@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .Register();
         }
 
-        
+
         /*public static MethodInfo ApprenticeShootMethod
         {
             get;
@@ -62,14 +62,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override void Load()
         {
-            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", LumUtils.UniversalBindingFlags);
+            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
         }
         public static void ApprenticeShoot(Player player, int playerWhoAmI, Item item, int weaponDamage)
         {
             object[] args = new object[] { playerWhoAmI, item, weaponDamage };
             ApprenticeShootMethod.Invoke(player, args);
         }*/
-        
+
     }
     public class ApprenticeSupport : AccessoryEffect
     {
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static MethodInfo shootMethod;
         public override void Load()
         {
-            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot",  BindingFlags.NonPublic | BindingFlags.Instance);
+            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
             base.Load();
         }
         public override void PostUpdateEquips(Player player)
@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             weaponsUsed++;
                             if (weaponsUsed > 1)
                                 break;
-                            else if (item2.mana > 0 ? !player.CheckMana(item2.mana / 2) : false)
+                            else if (player.GetManaCost(item) is int mana && mana > 0 && !player.CheckMana(item2, mana / 2, false, true))
                                 continue;
 
                             //Vector2 pos = new(player.Center.X + Main.rand.Next(-50, 50), player.Center.Y + Main.rand.Next(-50, 50));
@@ -169,9 +169,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
                             player.SetCooldown<ApprenticeSupport>(item2.useAnimation * divisor);
 
-                            if (item2.mana > 0)
+                            if (player.GetManaCost(item2) is int mana2 && mana2 > 0)
                             {
-                                if (player.CheckMana(item2.mana / 2, true, false))
+                                if (player.CheckMana(item2, mana2 / 2, true, false))
                                 {
                                     player.manaRegenDelay = 300;
                                 }

@@ -1,5 +1,5 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             byte color = Projectile.ai[0] == 1 ? (byte)(Main.rgbToHsl(value3 with { G = 60 }).X * 255f) : (byte)(Main.rgbToHsl(value3 with { R = 0 }).X * 255f);
             if (Projectile.frameCounter++ >= 1)
             {
-                Projectile.frameCounter = 0; 
+                Projectile.frameCounter = 0;
                 ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
                 {
                     PositionInWorld = Projectile.Center,

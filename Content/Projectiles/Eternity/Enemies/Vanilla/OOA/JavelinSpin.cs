@@ -1,22 +1,13 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 {
@@ -95,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             if (Projectile.ai[1] > 30)
             {
 
-                Projectile.rotation += MathHelper.Lerp(0f, 1.03f, Projectile.ai[1]-60);
+                Projectile.rotation += MathHelper.Lerp(0f, 1.03f, Projectile.ai[1] - 60);
                 if (Projectile.ai[1] >= 90)
                     new SparkParticle(Projectile.Center, 5 * Vector2.UnitX.RotatedBy(Main.rand.NextFloat(0, MathHelper.TwoPi)), Color.Brown, 0.3f, 7).Spawn();
             }
@@ -142,7 +133,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             Projectile.hostile = true;
             Projectile.width = 10;
             Projectile.height = 10;
-            
+
         }
 
         public override void AI()

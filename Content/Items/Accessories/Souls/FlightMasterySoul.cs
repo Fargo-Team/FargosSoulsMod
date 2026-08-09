@@ -1,10 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -22,6 +18,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -32,11 +33,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             modPlayer.FlightMasterySoul = true;
-            player.wingTime = player.wingTimeMax;
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
+                player.wingTime = player.wingTimeMax;
             player.ignoreWater = true;
 
             player.AddEffect<FlightMasteryInsignia>(item);
-            player.AddEffect<FlightMasteryGravity>(item);
+            if (!Fargowiltas.Fargowiltas.SwarmActive)
+                player.AddEffect<FlightMasteryGravity>(item);
 
             //hover
             if (player.wingTime > 0 && player.controlDown && player.controlJump && !player.mount.Active)
@@ -83,42 +86,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
-
-        public override bool WingUpdate(Player player, bool inUse)
-        {   
-            if (inUse)
-            {
-                int frameCount = 8;
-                player.FargoSouls().FlightSoulWingFrameX = 0;
-                if (++player.wingFrameCounter >= 4)
-                {
-                    player.wingFrameCounter = 0;
-                    if (++player.wingFrame >= frameCount)
-                    {
-                        player.wingFrame = 0;
-                    }
-                    
-                }
-                
-            }
-            else
-            {
-                player.FargoSouls().FlightSoulWingFrameX = 1;
-                player.wingFrameCounter = 0;
-                player.wingFrame = 0;
-                if (player.velocity.Y != 0)
-                {
-                    player.wingFrame = 1;
-                }
-            }
-            return true;
-        }
     }
     public class FlightMasteryInsignia : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<FlightMasteryHeader>();
         public override int ToggleItemType => ItemID.EmpressFlightBooster;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.empressBrooch = true;
@@ -128,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override Header ToggleHeader => Header.GetHeader<FlightMasteryHeader>();
         public override int ToggleItemType => ModContent.ItemType<FlightMasterySoul>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.gravity = Player.defaultGravity * 1.5f;

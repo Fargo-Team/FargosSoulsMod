@@ -51,11 +51,36 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: Guard Parry
+	CombinedDisplayName: Guard-Counter Parry
 	Tooltip:
 		'''
 		Hold to guard, increasing defense by 20
 		Guard shortly before being hit to parry, nullifying damage taken
-		Parry cooldown is increased the more damage is negated
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		'''
+	PumpkingCape:
+		'''
+		Hold to guard, increasing defense by 20 and massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		'''
+	SilverDread:
+		'''
+		Hold to guard
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		'''
+	// silver + pumpking is just pumpking
+	DreadPumpking:
+		'''
+		Hold to guard, massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		'''
 }
@@ -64,8 +89,9 @@ DreadShellEffect: {
 	DisplayName: Counter Parry
 	Tooltip:
 		'''
-		Hold to guard, defense and damage reduction are decreased while and shortly after guarding
-		Guard shortly before being hit to cause a massive counterattack, nullifying damage taken
+		Hold to prepare the shield, decreasing defense by 20
+		Prepare before being hit to cause a massive counterattack, nullifying damage taken
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		'''
 }
@@ -90,9 +116,23 @@ CosmosMoonEffect: {
 		'''
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: Debuff Install
-	Tooltip: Install yourself with debuffs, granting different effects depending on accessory
+AgitatingLensInstall: {
+	DisplayName: Go Berserk
+	Tooltip:
+		'''
+		Berserks yourself, increasing attack speed by 35% and increasing movement speed
+		While berserked, greatly reduced defenses and you cannot stop attacking or moving
+		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		'''
+}
+
+FusedLensInstall: {
+	DisplayName: Infuse
+	Tooltip:
+		'''
+		Inflicts yourself with Cursed Inferno and Ichor
+		Use again to cleanse Cursed Inferno and Ichor
+		'''
 }
 
 RemoteLightningEffect: {
@@ -133,7 +173,7 @@ BulbKeyEffect: {
 	DisplayName: Magical Cleanse
 	Tooltip:
 		'''
-		Instantly cures yourself of all debuffs
+		Instantly cure yourself of all debuffs
 		Curses enemies, causing them to take 500% more damage from debuffs for 5 seconds
 		40 second cooldown, depletes faster while not attacking
 		'''

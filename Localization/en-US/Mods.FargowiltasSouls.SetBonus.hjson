@@ -3,6 +3,13 @@ Squirrel:
 	Hold UP while grounded to charge up your jump
 	Increased speed after running in the same direction for 3 seconds
 	'''
+BrambleBattlemage:
+	'''
+	Gain mana when you hit enemies with a melee weapon swing
+	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage, once per second
+	Your other mana regeneration is reduced, but increases the closer you are to enemies
+	Halved mana potion effect
+	'''
 Nekomi:
 	'''
 	7% increased damage and critical strike chance for your current weapon class
@@ -54,4 +61,10 @@ Mutant:
 	Your attacks inflict God Eater
 	You erupt into a massive deathray whenever revived
 	20% increased weapon use speed
+	'''
+Adept:
+	'''
+	10% increased summon damage
+	Being close to your sentries allows your summon weapons to critically strike
+	Your sentries grant increased defense and critical strike chance to nearby allies
 	'''

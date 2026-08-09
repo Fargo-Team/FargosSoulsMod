@@ -1,12 +1,12 @@
-using System;
-using System.IO;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Patreon.BallisticBanana;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -64,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             realFrame = reader.ReadInt32();
-            realFrameCounter = reader.Read();
+            realFrameCounter = reader.ReadSingle();
             Latched = reader.ReadBoolean();
             FrameX = reader.ReadInt32();
             ExplosionTimer = reader.Read();
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.tileCollide = false;
                 if (Main.npc[npc].Alive() && Main.npc[npc].CanBeChasedBy(Projectile))
                 {
-                    Projectile.Center = Main.npc[npc].Center - Projectile.velocity * LatchOffset;
+                    Projectile.Center = Main.npc[npc].Center - Projectile.velocity - new Vector2(LatchOffset, 0).RotatedBy(Projectile.velocity.ToRotation());
                     Projectile.gfxOffY = Main.npc[npc].gfxOffY;
                     Projectile.rotation = Projectile.rotation.AngleTowards(Projectile.velocity.ToRotation() + (-Projectile.direction > 0 ? -MathHelper.Pi : MathHelper.TwoPi), 0.1f);
                     Vector2 trueCenter = Projectile.Center + Projectile.velocity;
@@ -95,13 +95,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     int minioncount = Main.projectile.Where(p => p.active && p.type == Projectile.type && p.ai[1] == StuckNPC && p.owner == player.whoAmI).Count();
                     int attackCD = 10 + (4 * minioncount);
 
-                    if (AttackTimer++ > attackCD && FargoSoulsUtil.HostCheck)
+                    if (AttackTimer++ > attackCD)
                     {
                         AttackTimer = Main.rand.Next(-2, 3) * minioncount;
                         Vector2 pos = trueCenter + ((Main.npc[npc].Center - trueCenter) / 2);
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
+                        FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromThis(), Main.npc[npc].Center, Vector2.Zero, ModContent.ProjectileType<SquirrelScratch>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai1: npc);
 
                         Vector2 pawpos = -Projectile.direction > 0 ? (trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation - MathHelper.Pi)) : trueCenter + (Vector2.One * 12).RotatedBy(Projectile.rotation + MathHelper.Pi + MathHelper.PiOver2);
+                        SoundEngine.PlaySound(SoundID.Item169 with { Pitch = 0.6f }, pawpos);
                         for (int i = 0; i < 10; i++)
                         {
                             Dust d = Dust.NewDustPerfect(pawpos + Projectile.velocity / 10, DustID.Smoke);
@@ -207,7 +208,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (!player.Alive()) player.FargoSouls().SquirrelMinion = false;
             if (player.FargoSouls().SquirrelMinion) Projectile.timeLeft = 2;
 
-
+            //jump if grounded and very close to enemies (grounded velocity is always +0.4f from vanilla gravity)
             if (Projectile.velocity.Y == 0.4f && !Latched)
             {
                 NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 16 * 3, true));
@@ -232,12 +233,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             if (Projectile.velocity.X == 0 && Projectile.velocity.Y == 0.4f && !Latched) //grounded
             {
-                if (Projectile.velocity.X == 0) 
+                if (Projectile.velocity.X == 0)
                     realFrame = 0;
             }
             else if (!Latched) //running
             {
-                realFrameCounter += System.Math.Abs(Projectile.velocity.X);
+                realFrameCounter += Math.Abs(Projectile.velocity.X);
                 if (realFrameCounter > 6)
                 {
                     realFrameCounter = 0;
@@ -265,21 +266,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Player player = Main.player[Projectile.owner];
-            if (!Latched && Projectile.ai[0] != 1 && target.CanBeChasedBy(Projectile) && (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC))
+            if (!Latched && Projectile.ai[0] != 1 && target.CanBeChasedBy(Projectile))
             {
-                Latched = true;
-                AttackTimer = 0;
-                StuckNPC = target.whoAmI;
-                LatchOffset = Main.rand.NextFloat(1.4f, 1.8f);
-                Projectile.velocity = Main.npc[target.whoAmI].Center - Projectile.Center;
-                Projectile.netUpdate = true;
+                if (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)
+                {
+                    Latched = true;
+                    AttackTimer = 0;
+                    StuckNPC = target.whoAmI;
+                    LatchOffset = ((target.width + target.height) / 2) * Main.rand.NextFloat(0.3f, 0.7f);
+                    Projectile.velocity = Main.npc[target.whoAmI].Center - Projectile.Center;
+                    Projectile.netUpdate = true;
+                }
+                else
+                {
+                    Projectile.velocity.Y -= 6f;
+                }
             }
         }
 
         public override bool? CanHitNPC(NPC target)
         {
-            Player player = Main.player[Projectile.owner];
-            return (target.CanBeChasedBy(Projectile) && (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)) || CanExplode ? base.CanHitNPC(target) : false;
+            return (target.CanBeChasedBy(Projectile) /*&& (target.whoAmI == player.MinionAttackTargetNPC || !player.HasMinionAttackTargetNPC)*/) || CanExplode ? base.CanHitNPC(target) : false;
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -345,7 +352,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle rectangle = texture.Frame(2, Main.projFrames[Type], FrameX, Projectile.frame);
             Vector2 origin = rectangle.Size() / 2f;
-            Vector2 drawpos = Projectile.Center - Vector2.UnitY * 1;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Color c = lightColor;
@@ -355,7 +361,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 c = Color.Lerp(Color.White, Color.Orange, (ExplosionTimer - 480) / 120) * lightLevel;
                 c.A = 255;
             }
-            Main.EntitySpriteDraw(texture, drawpos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(c), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+            Main.EntitySpriteDraw(texture, Projectile.GetDrawPosition(), rectangle, Projectile.GetAlpha(c), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
             return false;
         }
     }

@@ -27,7 +27,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Projectile.CloneDefaults(ProjectileID.HornetStinger);
             AIType = ProjectileID.Bullet;
-            Projectile.minion = false;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
             Projectile.timeLeft = 240;
@@ -47,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
-                
+
 
 
             //stuck in enemy
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             else
             {
                 Projectile.position += Projectile.velocity * 0.5f;
-
+                Projectile.spriteDirection = Projectile.velocity.X.NonZeroSign();
                 //dust from stinger
                 if (Main.rand.NextBool())
                 {
@@ -201,7 +200,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool PreDraw(ref Color lightColor)
         {
-            SpriteEffects spriteEffects = SpriteEffects.None;
+            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Color color25 = Lighting.GetColor((int)(Projectile.position.X + Projectile.width * 0.5) / 16, (int)((Projectile.position.Y + Projectile.height * 0.5) / 16.0));
             Texture2D texture2D3 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type];

@@ -22,8 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = Projectile.height = 28;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
@@ -31,15 +30,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
             Projectile.timeLeft = 60 * 6;
-            Projectile.width = Projectile.height = 28;
         }
         public ref float ObjectType => ref Projectile.ai[0];
         public ref float StartHeight => ref Projectile.ai[1];
-        public static float Gravity(float objectType) => 
+        public static float Gravity(float objectType) =>
             objectType switch
             {
                 5 or 6 or 7 => 0.15f, // vase
-                >=8 => 0.17f, // bone
+                >= 8 => 0.17f, // bone
                 _ => 0.2f // gem
             };
         public override void OnSpawn(IEntitySource source)
@@ -87,7 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         }
                     }
                     break;
-                case >=8:
+                case >= 8:
                     if (!Main.dedServ)
                     {
                         SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
@@ -137,7 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             for (int j = 0; j < 12; j++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() *  Projectile.scale;
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * Projectile.scale;
                 Color glowColor = CoffinDarkSouls.GlowColor;
 
 

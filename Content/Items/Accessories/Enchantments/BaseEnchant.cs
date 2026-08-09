@@ -1,4 +1,3 @@
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -18,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public abstract Color nameColor { get; }
         public bool IsAccessory = false;
         public string wizardEffect()
-        { 
+        {
             string key = $"Mods.{Mod.Name}.Items.{Name}.WizardEffect";
             if (!Language.Exists(key)) // if there's no localization entry
                 return Language.GetTextValue($"Mods.FargowiltasSouls.Items.NoUpgrade");
@@ -32,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemNoGravity[Type] = true;        
+            ItemID.Sets.ItemNoGravity[Type] = true;
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)

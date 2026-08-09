@@ -66,8 +66,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                         LightningElderHu(npc, target);
                         break;
                     //case (int)Attacks.VortexShield:
-                        //VortexShield(npc, target);
-                        //break;
+                    //VortexShield(npc, target);
+                    //break;
                     case (int)Attacks.Idle:
                         Idle(npc, target);
                         break;

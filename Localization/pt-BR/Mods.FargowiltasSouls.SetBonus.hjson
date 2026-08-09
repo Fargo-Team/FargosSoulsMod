@@ -3,6 +3,13 @@
 	Hold UP while grounded to charge up your jump
 	Increased speed after running in the same direction for 3 seconds
 	''' */
+/* BrambleBattlemage:
+	'''
+	Gain mana when you hit enemies with a melee weapon swing
+	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage, once per second
+	Your other mana regeneration is reduced, but increases the closer you are to enemies
+	Halved mana potion effect
+	''' */
 Nekomi:
 	'''
 	7% de aumento nos danos e na chance de acerto crítico da sua classe de armas atual
@@ -58,3 +65,9 @@ Mutant:
 	Você irrompe em um gigantesco raio da morte quando revivido
 	20% de aumento na velocidade de uso das armas
 	'''
+/* Adept:
+	'''
+	10% increased summon damage
+	Being close to your sentries allows your summon weapons to critically strike
+	Your sentries grant increased defense and critical strike chance to nearby allies
+	''' */

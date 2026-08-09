@@ -1,12 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
 
         public override void SetStaticDefaults()
-        {            
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
@@ -71,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         //public override bool CanRightClick() => true;
         //public override void RightClick(Player player)
         //{
-            //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
+        //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
         //}
     }
     /*

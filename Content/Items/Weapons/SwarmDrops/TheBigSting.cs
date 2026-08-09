@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.2f;
-            Item.value = 500000;
+            Item.value = Item.sellPrice(0, 20);
             Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BigStinger>();
@@ -51,13 +51,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override Vector2? HoldoutOffset() => new Vector2(-30, 0);
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool(3);
-
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<TheSmallSting>())
-            .AddIngredient(ModContent.ItemType<EnergizerBee>())
+            .AddIngredient<TheSmallSting>()
+            .AddIngredient<EnergizerBee>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

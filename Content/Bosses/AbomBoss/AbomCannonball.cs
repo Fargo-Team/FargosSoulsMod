@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -11,7 +10,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
@@ -43,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override bool? CanDamage()
         {
             //basically, it cant hurt you when destroyed by abom's p2 transition or death anim
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
                 && Main.npc[EModeGlobalNPC.abomBoss].dontTakeDamage)
                 return false;
 
@@ -108,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.FargoSouls().GrazeCD = 0;
 
                 Projectile.timeLeft = 0;
-                
+
                 const int ExplosionDiameter = 400;
 
                 Projectile.scale = 1f;

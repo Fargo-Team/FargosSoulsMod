@@ -1,12 +1,9 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
-using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -101,7 +98,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 }
             }
             else if (gun != null)
-                gun.ai[2] = -1; //tells it no ammo exists
+                gun.As<AcornCannonHeld>().CanShoot = false; //tells it no ammo exists
         }
         public override void RightClick(Player player) => LoadChunk(player);
         public override bool CanUseItem(Player player) => (Charge > 0 || player.FindAmmo([ItemID.Acorn]).type > ItemID.None) && base.CanUseItem(player);

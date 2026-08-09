@@ -1,18 +1,11 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
+﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -36,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.height = 16;
             Projectile.tileCollide = true;
             Projectile.aiStyle = -1;
-            Projectile.timeLeft = 300;
+            Projectile.timeLeft = 60 * 10;
             Projectile.scale = 1;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
@@ -45,23 +38,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            
+
             if (Projectile.ai[0] == 1)
             {
-                float brightness = (lightColor.R + lightColor.G + lightColor.B) / 3 /255f;
-                Color color = (Color.IndianRed * brightness) with { A = 255 }; 
+                float brightness = (lightColor.R + lightColor.G + lightColor.B) / 3 / 255f;
+                Color color = (Color.IndianRed * brightness) with { A = 255 };
                 for (int i = 0; i < 5; i++)
                 {
-                    Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size/2 - Main.screenPosition, null, color * (1 - i/5f), Projectile.oldRot[i], t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+                    Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, null, Projectile.GetAlpha(color * (1 - i / 5f)), Projectile.oldRot[i], t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
                 }
             }
-            
-            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, t.Size()/2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
+
+            Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor), Projectile.rotation, t.Size() / 2, 1, Projectile.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally);
             return false;
         }
         public override void OnSpawn(IEntitySource source)
         {
-            
+
             base.OnSpawn(source);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -82,23 +75,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 Projectile.ai[0] = 0;
                 Projectile.ai[1] = 1;
             }
-            return false ;
+            return false;
         }
         public override bool CanHitPlayer(Player target)
         {
-            return Projectile.ai[1] != 0;
+            return Projectile.ai[1] == 0;
         }
         public override void AI()
         {
+            if (Projectile.ai[1] != 1)
+                Projectile.timeLeft = 60 * 10;
 
-
+            if (Projectile.timeLeft < 60)
+                Projectile.Opacity = MathHelper.Lerp(0, 1, Projectile.timeLeft / 60f);
+            else
+                Projectile.Opacity = 1;
 
             if (Projectile.ai[2] >= Goblins.ThiefSwordDurability && Projectile.ai[1] == 1)
             {
-                
+
                 Projectile.Kill();
             }
-            Projectile.timeLeft = 2;
 
 
             Projectile.rotation += MathHelper.ToRadians(Projectile.velocity.Length() * 3);

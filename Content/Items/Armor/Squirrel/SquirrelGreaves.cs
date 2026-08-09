@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Nekomi
+namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 {
     [AutoloadEquip(EquipType.Legs)]
     public class SquirrelGreaves : SoulsItem
@@ -15,21 +15,20 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
             Item.defense = 5;
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance(DamageClass.Generic) += 7;
-            player.moveSpeed += 0.10f;
+
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<LivingWoodPlanks>(25)
+            .AddIngredient<Planks>(25)
             .AddRecipeGroup(RecipeGroupID.IronBar, 12)
             .AddTile(TileID.Anvils)
 

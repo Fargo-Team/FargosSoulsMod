@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void AI() //vanilla code echprimebegone
         {
             if (++Projectile.localAI[1] < 45 * 3
-                && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
+                && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
                 && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
             {
                 float rotation = Projectile.velocity.ToRotation();

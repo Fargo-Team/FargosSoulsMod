@@ -2,13 +2,7 @@
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -56,10 +50,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Vector2 vel = 10 * Vector2.UnitX.RotatedBy((target.Center - npc.Center).ToRotation());
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ModContent.ProjectileType<VikingHook>(), 1, 0f, ai0: npc.whoAmI, ai1: -30 , ai2: -1);
+                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ModContent.ProjectileType<VikingHook>(), 1, 0f, ai0: npc.whoAmI, ai1: -30, ai2: -1);
                 }
-                SoundEngine.PlaySound(SoundID.Unlock with { Volume = 0.5f}, npc.Center);
+                SoundEngine.PlaySound(SoundID.Unlock with { Volume = 0.5f }, npc.Center);
             }
+            if (AttackTimer >= 150)
+                npc.velocity *= 0.92f;
             // end
             if (AttackTimer == 180)
             {

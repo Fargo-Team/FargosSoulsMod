@@ -39,7 +39,7 @@ FirstEternityBossAchievement: {
 }
 
 PenetratorAchievement: {
-	// FriendlyName: New Boss In Town
+	// FriendlyName: New Boss in Town
 	// Description: Obtain the Penetrator, a weapon forged of creation and destruction.
 }
 
@@ -54,7 +54,7 @@ StyxGazerAchievement: {
 }
 
 SwarmWeaponAchievement: {
-	// FriendlyName: Test Your Might...
+	// FriendlyName: Test Your Might
 	// Description: Using one of the potent energizers, craft yourself a most powerful weapon to add to your arsenal.
 }
 
@@ -91,4 +91,24 @@ EternityCompletionAchievement: {
 TrojanSquirrelAchievement: {
 	// FriendlyName: Smarter Than They Look
 	// Description: Defeat the Trojan Squirrel, an imposing contraption composed of timbers from all over the land.
+}
+
+ReviveAchievement: {
+	// FriendlyName: Down But Not Out
+	// Description: Win a boss fight after having your life saved by a revive.
+}
+
+AbominationnAchievement: {
+	// FriendlyName: Out of Season
+	// Description: Defeat the Abominationn, the middle and scariest of the three siblings.
+}
+
+DevianttAchievement: {
+	// FriendlyName: Curtain Fall
+	// Description: Defeat the Deviantt, the youngest and most energetic of the three siblings.
+}
+
+MutantAchievement: {
+	// FriendlyName: Monstrosity
+	// Description: Defeat the Mutant, the eldest and strongest of the three siblings.
 }

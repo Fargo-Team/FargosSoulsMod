@@ -1,9 +1,6 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -24,7 +21,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<DreadShellEffect>()];
         public override bool Eternity => true;
 
-        public override int NumFrames => 5;
 
         public override void SetStaticDefaults()
         {
@@ -128,7 +124,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Lime;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 6);
         }
 

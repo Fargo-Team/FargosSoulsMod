@@ -1,4 +1,8 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -24,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2;
-            Item.value = Item.sellPrice(0, 25);
+            Item.value = Item.sellPrice(0, 50);
             Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.mana = 24;
             Item.UseSound = SoundID.Item69;
@@ -41,10 +45,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "RockSlide")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerGolem"))
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<RockSlide>()
+            .AddIngredient<EnergizerGolem>()
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

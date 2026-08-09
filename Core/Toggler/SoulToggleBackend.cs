@@ -13,7 +13,6 @@ using System.Linq;
 using Terraria;
 using Terraria.IO;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Toggler
 {
@@ -170,7 +169,7 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<SpectreEffect>(false);
             player.SetToggleValue<MeteorEffect>(false);
             player.SetToggleValue<ZephyrJump>(false);
-            player.SetToggleValue<DevianttHearts>(false);
+            //player.SetToggleValue<DevianttHearts>(false);
             player.SetToggleValue<MasoAeolusFlower>(false);
             player.SetToggleValue<SlimyShieldEffect>(false);
             player.SetToggleValue<SkeleMinionEffect>(false);

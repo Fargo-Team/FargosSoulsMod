@@ -1,13 +1,10 @@
-﻿using System.Reflection;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
-using Microsoft.CodeAnalysis;
+﻿using FargowiltasSouls.Content.Buffs.Souls;
 using Microsoft.Xna.Framework;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Misc
@@ -49,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override void Load()
         {
-            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", LumUtils.UniversalBindingFlags);
+            PullItem_PickupMethod = typeof(Player).GetMethod("PullItem_Pickup", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override bool GrabStyle(Player player)
         {
@@ -111,7 +108,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             for (int i = 0; i < 6; i++)
             {
                 int d = Dust.NewDust(Item.Center, 0, 0, DustID.Enchanted_Pink, Scale: 2f);
-                Main.dust[d].noGravity = true; 
+                Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = 5 * Vector2.UnitY.RotatedBy((MathHelper.TwoPi / 6 * i) + MathHelper.Pi / 6);
             }
             boosterPlayer.NebulaTimer = LunarDuration;

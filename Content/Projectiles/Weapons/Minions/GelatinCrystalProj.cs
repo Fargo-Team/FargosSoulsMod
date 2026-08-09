@@ -6,7 +6,6 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Daybreak.Common.Features.Hooks.GlobalNPCHooks;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 {
@@ -17,6 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionShot[Type] = true;
             ProjectileID.Sets.TrailCacheLength[Type] = 3;
             ProjectileID.Sets.TrailingMode[Type] = 2;
         }
@@ -25,14 +25,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         {
             Projectile.DamageType = DamageClass.Summon;
             Projectile.friendly = true;
-            Projectile.width = 20;
-            Projectile.height = 30;
+            Projectile.width = Projectile.height = 18;
+            Projectile.tileCollide = false;
         }
 
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
-            base.AI();
+            if (!Projectile.tileCollide && !Collision.SolidTiles(Projectile.position, Projectile.width, Projectile.height))
+            {
+                if (Projectile.ai[0]++ > 10)
+                    Projectile.tileCollide = true;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -57,7 +61,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             int dustId = 70 - (int)Projectile.ai[2];
             for (int i = 0; i < 5; i++)
             {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, dustId);
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, dustId);
+                d.velocity += Projectile.velocity / 5;
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
             }
             base.OnKill(timeLeft);
         }

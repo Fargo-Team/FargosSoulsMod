@@ -1,12 +1,6 @@
-﻿using Microsoft.CodeAnalysis;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -41,7 +35,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Rectangle source = new(18, 200, 46, 44);
 
             float x = 1 - (Projectile.timeLeft / 20f);
-            Color color = Color.Lerp(Color.MediumPurple, Color.MediumPurple * 0, x*x*x*x);
+            Color color = Color.Lerp(Color.MediumPurple, Color.MediumPurple * 0, x * x * x * x);
 
             //Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, source, color, Projectile.rotation, source.Size() / 2, Projectile.scale, SpriteEffects.None);
             FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, color, color, 4);
@@ -49,8 +43,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             {
                 float s = i / (float)Projectile.oldPos.Length;
                 float scale = MathHelper.Lerp(Projectile.scale * 0.9f, Projectile.scale * 0.6f, s);
-                color *= MathHelper.Lerp(1, 0, s*s);
-                Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size/2 - Main.screenPosition, source, color, Projectile.oldRot[i], source.Size() / 2, scale, SpriteEffects.None);
+                color *= MathHelper.Lerp(1, 0, s * s);
+                Main.EntitySpriteDraw(t.Value, Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition, source, color, Projectile.oldRot[i], source.Size() / 2, scale, SpriteEffects.None);
             }
 
             return false;

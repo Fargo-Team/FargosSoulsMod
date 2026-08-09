@@ -14,7 +14,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
 {
     public class MoonLordSunBlast : EarthChainBlast
     {
@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
             {
                 target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
                 if (WorldSavingSystem.EternityMode)
@@ -155,7 +155,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.OnFire3, 600);
-        } 
+        }
 
         public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 100) * Projectile.Opacity;
     }

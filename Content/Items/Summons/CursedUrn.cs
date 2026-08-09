@@ -1,9 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Tiles;
-using FargowiltasSouls.Content.WorldGeneration;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Terraria;
-using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.Cyan;
+            Item.rare = ItemRarityID.Blue;
             Item.maxStack = Item.CommonMaxStack;
             Item.useTurn = true;
             Item.autoReuse = true;
@@ -38,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             CreateRecipe()
             .AddIngredient(ItemID.ClayBlock, 100)
-            .AddIngredient(ItemID.DesertFossil, 80)
+            .AddIngredient(ItemID.FossilOre, 25)
             .AddIngredient(ItemID.Topaz, 10)
             .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 10)
             .AddTile(TileID.DemonAltar)

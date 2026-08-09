@@ -10,7 +10,7 @@ AbomReticle.DisplayName: Abominationn Reticle
 AbomRitual.DisplayName: Abominationn Seal
 AbomRitual2.DisplayName: Abominationn Seal
 AbomRitualMaso.DisplayName: Abominationn Seal
-AbomRocket.DisplayName: Rocket
+AbomRocket.DisplayName: Styx Rocket
 AbomScytheFlaming.DisplayName: Abominationn Scythe
 AbomScytheSpin.DisplayName: Abominationn Scythe
 AbomScytheSplit.DisplayName: Abominationn Scythe
@@ -29,16 +29,15 @@ BigStinger.DisplayName: Big Stinger
 BeeDash.DisplayName: Dash
 BlenderOrbital.DisplayName: The Blender
 BlenderPetal.DisplayName: The Blender
-BlenderProj3.DisplayName: The Blender
 BlenderSpray.DisplayName: Blender Spray
 BlenderYoyoProj.DisplayName: The Blender
 Bonez.DisplayName: Bonez
 MechElectricOrbFriendly.DisplayName: Electric Orb
 Dash.DisplayName: Dash
 Dash2.DisplayName: Dash2
-DicerMine.DisplayName: Dicer Mine
+DicerPetal.DisplayName: The Dicer
 DicerSpray.DisplayName: Dicer Spray
-DicerYoyo.DisplayName: Dicer Yoyo
+DicerYoyo.DisplayName: The Dicer
 DragonBreathProj.DisplayName: Dragon's Breath
 DragonFireball.DisplayName: Fireball
 DragonFireballBoom.DisplayName: Fireball
@@ -210,7 +209,7 @@ DeviBigDeathray.DisplayName: Love Ray
 DeviDeathray.DisplayName: Love Ray
 DeviDeathraySmall.DisplayName: Love Ray
 DeviLightBeam.DisplayName: Light Ray
-GolemBeam.DisplayName: Blazing Deathray
+GolemBeam.DisplayName: Metal Crusher
 PhantasmalDeathrayML.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Divine Deathray
@@ -283,7 +282,7 @@ MechElectricOrbSpaz.DisplayName: Electric Orb
 DeathSkull.DisplayName: Death Skull
 DeerclopsHand.DisplayName: Shadow Hand
 DestroyerLaser.DisplayName: Death Laser
-DicerPlantera.DisplayName: Dicer Plantera
+DicerPlantera.DisplayName: Rafflesia
 DrakanianDaybreak.DisplayName: Daybreak
 ElfArcherArrow.DisplayName: Frostburn Arrow
 ElfCopterBullet.DisplayName: Explosive Bullet
@@ -307,7 +306,7 @@ GoblinSpikyBall.DisplayName: Spiky Ball
 GoldenShowerHoming.DisplayName: Golden Shower
 GoldenShowerWOF.DisplayName: Golden Shower
 GolemBoulder.DisplayName: Boulder
-GolemDeathraySmall.DisplayName: Blazing Deathray
+GolemDeathraySmall.DisplayName: Metal Crusher
 GolemFireball.DisplayName: Fireball
 GolemGeyser.DisplayName: Geyser
 GolemGeyser2.DisplayName: Geyser
@@ -330,7 +329,7 @@ MoonLordNebulaBlaze2.DisplayName: Nebula Blaze
 MoonLordSun.DisplayName: Sun
 MoonLordSunBlast.DisplayName: Sun Blast
 MoonLordVortex.DisplayName: Vortex
-MothDust.DisplayName: Moth Dust
+MothWave.DisplayName: Moth Wave
 MothronZenith.DisplayName: Zenith
 PhantasmalBolt2.DisplayName: Phantasmal Bolt
 PhantasmalSphereDeathray.DisplayName: Phantasmal Deathray
@@ -386,7 +385,7 @@ EridanusMinion.DisplayName: Eridanus
 EridanusRitual.DisplayName: Lunar Ritual
 FlameburstMinion.DisplayName: Flameburst Minion
 FriendRay.DisplayName: Love Ray
-HallowSword.DisplayName: HallowSword
+HallowSword.DisplayName: Hallow Sword
 LunarCultist.DisplayName: Lunar Cultist
 LunarCultistFireball.DisplayName: Fireball
 LunarCultistIceMist.DisplayName: Ice Mist
@@ -510,7 +509,7 @@ PumpkinFlame.DisplayName: Flame
 RainCloud.DisplayName: Rain Cloud
 ShadowBall.DisplayName: Shadow Ball
 ShadowEnchantOrb.DisplayName: Shadow Orb
-ShroomiteShroom.DisplayName: Shroom
+ShroomiteShroom.DisplayName: Mushroom Cloud
 Snowstorm.DisplayName: Snowstorm
 SpookyScythe.DisplayName: Scythe
 StardustKnife.DisplayName: Stardust Knife
@@ -601,25 +600,15 @@ ShadowOrbProjectile.DisplayName: Shadow Orb
 WillDeathrayBig.DisplayName: Will Deathray
 DeviBossProjectile.DisplayName: Deviantt
 LifelightLifeblade.DisplayName: Enchanted Lightblade
-LifeBlaster.DisplayName: Life Blaster
-LifeBomb.DisplayName: Life Mine
-LifeTransitionBomb.DisplayName: Life Mine
-LifeBombExplosion.DisplayName: Life Bomb
-LifeCageExplosion.DisplayName: Cage Explosion
-LifeCageProjectile.DisplayName: Life Cage
-LifeCageTelegraph.DisplayName: Cage Telegraph
-LifelightBlasterDeathray.DisplayName: Holy Deathray
+PixieBomb.DisplayName: Life Mine
+PixieBombExplosion.DisplayName: Life Bomb
 LifelightDeathray.DisplayName: Holy Deathray
-LifeCrosshair.DisplayName: Crosshair
-LifeHomingProj.DisplayName: Lesser Fairy
-LifeNeggravProj.DisplayName: Cross
-LifeNuke.DisplayName: Life Bomb
-LifeProjLarge.DisplayName: Cross
-LifeProjSmall.DisplayName: Lifeshot
+HomingPixie.DisplayName: Homing Pixie
+NegativeGravityPixie.DisplayName: Cross
+PixieNuke.DisplayName: Life Bomb
+SmallPixie.DisplayName: Lifeshot
 LifeRuneHitbox.DisplayName: Life Rune
-LifeScar.DisplayName: Life Mine
 LifeSlurp.DisplayName: Gem
-LifeSplittingProjSmall.DisplayName: Life Shot
 LifeTpTelegraph.DisplayName: Teleport Telegraph
 LifeWave.DisplayName: Life Wave
 MutantBossProjectile.DisplayName: Mutant
@@ -630,9 +619,9 @@ PrismaRegaliaProj.DisplayName: Prisma Regalia
 PrismaRegaliaStar.DisplayName: Star
 CrystallineCongregationProj.DisplayName: Crystal Ball
 EnchantedLifebladeProjectile.DisplayName: Enchanted Lifeblade
-LightslingerBomb.DisplayName: Light Bomb
+LightslingerBomb.DisplayName: Pixiebomb
 ExpixiveShot.DisplayName: Light Wave
-LightslingerShot.DisplayName: Light Shot
+LightslingerShot.DisplayName: Small Pixie
 SpiritArrow.DisplayName: Spirit Arrow
 SpiritArrowFlame.DisplayName: Spirit Flame
 RetinazerDeathray.DisplayName: Blazing Deathray
@@ -691,7 +680,7 @@ PlanteraTrapper.DisplayName: Plantera Trapper
 PlanteraMushroomThing.DisplayName: Plantera Mushroom Thing
 RainExplosion.DisplayName: Rain Explosion
 CoffinSlamShockwave.DisplayName: Slam Shockwave
-CoffinWaveShot.DisplayName: Shadowflame Waveshot
+CoffinWaveShot.DisplayName: Shadowflame Snake
 CoffinDarkSouls.DisplayName: Dark Soul
 CoffinHand.DisplayName: Cursed Coffin's Hand
 CoffinRandomStuff.DisplayName: Cursed Artillery
@@ -699,11 +688,11 @@ FishStickWhirlpool.DisplayName: Fish Stick Whirlpool
 BetsyHomingFireball.DisplayName: Betsy Homing Fireball
 HellGuardian.DisplayName: Hell Guardian
 RazorBlade.DisplayName: Razor Blade
-MutantShadowHand.DisplayName: Mutant Shadow Hand
+MutantShadowHand.DisplayName: Shadow Hand
 TwentyTwo.DisplayName: Twenty Two
-MutantSlimeSpike.DisplayName: Mutant Slime Spike
-MutantSansBeam.DisplayName: Mutant Sans Beam
-MutantSansHead.DisplayName: Mutant Sans Head
+MutantSlimeSpike.DisplayName: Slime Spike
+MutantGolemBeam.DisplayName: Golem Crusher
+MutantGolemHead.DisplayName: Golem Head
 MoonBowHeld.DisplayName: Moon Bow Held
 MoonBowPortal.DisplayName: Moon Bow Portal
 FlightBall.DisplayName: Flight Feather
@@ -720,7 +709,7 @@ RoyalSubjectProjectile.DisplayName: Royal Subject
 SandstoneBoulder.DisplayName: Sandstone Boulder
 SandstoneShrapnel.DisplayName: Sandstone Shrapnel
 EgyptianFlailProjectile.DisplayName: Nekhakha
-SpiritBow.DisplayName: Spirit Bow
+SpiritLongbowHoldout.DisplayName: Spirit Bow
 TimberBranch.DisplayName: Timber Branch
 CosmosForceMoon.DisplayName: Cosmos Force Moon
 GladiatorSpirit.DisplayName: Gladiator Spirit
@@ -728,7 +717,7 @@ ShadowDash.DisplayName: Shadow Dash
 SpiritTornado.DisplayName: Spirit Tornado
 TerrariaSoulMoon.DisplayName: Moon of Terraria
 DeviDevilScythe.DisplayName: Devil Scythe
-LifeHomingProjSmall.DisplayName: Lifeshot
+HomingSmallPixie.DisplayName: Homing Small Pixie
 LifeRuneExplosion.DisplayName: Life Rune Explosion
 LifeRunespearHitbox.DisplayName: Life Runespear
 LifeRunespearExplosion.DisplayName: Life Runespear Explosion
@@ -740,7 +729,7 @@ EffectVisual.DisplayName: Effect Visual
 SpectreGhostProj.DisplayName: Spectre Ghost
 SpectreSpirit.DisplayName: Spectre Spirit
 VortexLaser.DisplayName: Vortex Laser
-DicerPlanteraSeed.DisplayName: Dicer Bomb Seed
+DicerPlanteraSeed.DisplayName: Rafflesia Spore
 MoltenAuraProj.DisplayName: Molten Aura
 LifelightEnvironmentStar.DisplayName: Star of Light
 NebulaShot.DisplayName: Nebula Shot
@@ -930,7 +919,7 @@ MiniTrojanSquirrel.DisplayName: Mini Trojan Squirrel
 BabyEarth.DisplayName: Baby Earth
 ProbeLaserHostile.DisplayName: Death Laser
 Rambo.DisplayName: Rambo
-TreeChainsawProj.DisplayName: Tree Chainsaw
+TreeChainsawProj.DisplayName: Splintering Chainsaw
 TreeChainsawSplinter.DisplayName: Wooden Splinter
 FleshHandHeld.DisplayName: Flesh Hand
 FleshHandLaser.DisplayName: Hand Laser
@@ -958,11 +947,59 @@ BorealSnowball.DisplayName: Boreal Snowball
 SquirrelScratch.DisplayName: Dynamite Squirrel
 DynamiteSquirrel.DisplayName: Dynamite Squirrel
 QueenSlimeFlash.DisplayName: Queen Slime Flash
-CrystallineCongregationHeld.DisplayName: Crystalline Congregation Held
+CrystallineCongregationHeld.DisplayName: Crystalline Congregation
 BloodyGore.DisplayName: Bloody Gore
 SwordHitbox.DisplayName: Sword
 HazardCircle.DisplayName: Hazard Circle
 SlimeBloodsplosion.DisplayName: Slime Explosion
 ShadowflameSlash.DisplayName: Shadowflame Slash
 ShadowflameStab.DisplayName: Shadowflame Stab
+BrambleLeaf.DisplayName: Magical Leaf
+GolemDeathrayBig.DisplayName: Metal Crusher
+BloodyTeeth.DisplayName: Bloody Teeth
+RuneWizardStaffHeld.DisplayName: Runeflame Staff
+RuneWizardAura.DisplayName: Rune Ritual
+RuneWizardStaffHostile.DisplayName: Runeflame Staff
+RuneWizardStaffShot.DisplayName: Rune
+RuneWizardStaffHostileShot.DisplayName: Rune
+DemonFireballDash.DisplayName: Demon Dash
+DeviMedusaTelegraph.DisplayName: Medusa Telegraph
+SilverSkewerProj.DisplayName: Silver Skewer
+TungstenSkewerProj.DisplayName: Tungsten Skewer
+BaronShockwave.DisplayName: Water Shockwave
+UndeadMinerBomb.DisplayName: Undead Miner Bomb
+SoulpiercerProj.DisplayName: Soulpiercer
+TerrorclawProj.DisplayName: Terrorclaw
+WiffleBatProj.DisplayName: Wiffle Bat Proj
+WiffleBall.DisplayName: Wiffle Ball
+TyrantlionSpike.DisplayName: Tyrantlion Spike
+TyrantlionSpikeDiagonal.DisplayName: Tyrantlion Spike
+TyrantlionAntlion.DisplayName: Antlion
+DesertEagleHoldout.DisplayName: Desert Eagle
+SandstoneRocks.DisplayName: Sandstone Rocks
+DerplingTongue.DisplayName: Bloodsucking Tongue
+RefractorBlasterHoldout.DisplayName: Refractor Blaster Holdout
+AcornPileProjectile.DisplayName: Acorn Pile
+LooseSpikeBall.DisplayName: Loose Spike Ball
+ShadowMimicBallofFire.DisplayName: Ball of Fire
+EscarghostSlam.DisplayName: Escarghost Slam
+DestroyerWhipLaser.DisplayName: Death Laser
+SandWave.DisplayName: Sand Wave
+BoneRain.DisplayName: Bone Rain
+GoblinFlagAura.DisplayName: Goblin Flag Aura
+HallowReflectStar.DisplayName: Hallowed Missile
+OrbitingStar.DisplayName: Orbiting Star
+SoulMinion.DisplayName: Drifted Spirit
+BrainBomb.DisplayName: Brain Bomb
+NekomiToken.DisplayName: Nekomi Token
+StyxToken.DisplayName: Styx Token
+CongregatingPixie.DisplayName: Congregating Pixie
+MantisBladeProj.DisplayName: Mantis Blade
+SpiritShot.DisplayName: Escarghost Ectoplasm
+BlowKissHeart.DisplayName: Fake Heart
+OmmatophoreStaffProj.DisplayName: Ommatophore Staff
+SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
+BlenderCounterweight.DisplayName: The Blender
+BlenderCounterweightLoose.DisplayName: The Blender
+ChipmunkAcorn.DisplayName: Chipmunk Acorn
 EbonstoneSpike.DisplayName: Ebonstone Spike

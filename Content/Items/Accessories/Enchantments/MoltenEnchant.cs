@@ -3,13 +3,11 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -67,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.FargoSouls().ForceEffect<MoltenEnchant>())
                 return 200 * 1.2f;
             return 200;
-             
+
         }
         public static int BaseDamage(Player player)
         {

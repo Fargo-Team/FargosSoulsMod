@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 
@@ -17,10 +15,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoo
             base.OnHitPlayer(npc, target, hurtInfo);
 
             LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.Nutcracker");
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && target.Male)
-            {
-                target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
-            }
+            //if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && target.Male)
+            //target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
         }
     }
 }

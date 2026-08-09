@@ -1,13 +1,10 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -21,9 +18,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 5;
             ProjectileID.Sets.TrailingMode[Type] = 3;
@@ -71,8 +68,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             writer.Write(State);
         }
 
+        public override bool PreAI()
+        {
+            Player player = Main.player[Projectile.owner];
+            if (player.Alive())
+            {
+                player.FargoSouls().GelatinMinions.Add(Projectile.whoAmI);
+            }
+            return base.PreAI();
+        }
+
         public override void AI()
         {
+            Player player = Main.player[Projectile.owner];
+            if (!player.Alive() || !player.HasBuff(ModContent.BuffType<GelatinMinionBuff>()))
+            {
+                player.FargoSouls().GelatinMinion = false;
+                Projectile.Kill();
+            }
+            else
+                Projectile.timeLeft = 2;
+
             ref float wingTime = ref Projectile.ai[1];
             if (wingTime++ > 4)
             {
@@ -122,18 +138,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 }
             }
 
-            Player player = Main.player[Projectile.owner];
-            if (!player.Alive() || !player.HasBuff(ModContent.BuffType<GelatinMinionBuff>()))
-            {
-                Projectile.Kill();
-            }
-            else
-                Projectile.timeLeft = 2;
-
             if (player.Distance(Projectile.Center) > 2500)
                 Projectile.Center = player.Center;
 
-            Vector2 cursorPos = Main.MouseWorld;
+            Vector2 cursorPos = player.FargoSouls().GetLocalMousePosition();
             float rotToCursor = Projectile.Center.AngleTo(cursorPos);
             float cursorDist = Projectile.Distance(cursorPos);
 
@@ -149,10 +157,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.rotation = 0;
 
                 // Prevent slimes from stacking on top of each other
-                IEnumerable<Projectile> projs = Main.projectile.Where(p => p.active && p.type == Projectile.type && p.whoAmI != Projectile.whoAmI);
-                foreach (Projectile p in projs)
+                foreach (int i in player.FargoSouls().GelatinMinions)
                 {
-                    if (p.Center.Distance(Projectile.Center) < 20)
+                    Projectile p = Main.projectile[i];
+                    if (p.active && p.whoAmI != Projectile.whoAmI && p.Center.DistanceSQ(Projectile.Center) < 400)
                     {
                         p.velocity -= 0.1f * p.SafeDirectionTo(Projectile.Center);
                     }
@@ -171,27 +179,27 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 Projectile.frame = 0;
             }
 
-            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, false);
+            int target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, cursorPos, ignoreSightForWallHackers: true);
+            if (target == -1)
+                target = FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 2500, true, ignoreSightForWallHackers: true);
             if (target >= 0 && Timer >= 60)
             {
-
                 NPC npc = Main.npc[target];
                 if (!npc.Alive())
                     return;
 
                 if (npc.Distance(cursorPos) > 200)
                 {
-                    if (Collision.CanHitLine(Projectile.Center, 1, 1, npc.Center, 1, 1))
-                    {
-                        FargoSoulsUtil.DustRing(Projectile.Center, 10, DustID.Grubby, 2f, scale: 1.5f);
-                        SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
-                        Projectile.frame = 4;
-                        Projectile.frameCounter = 0;
-                        if (Main.myPlayer == Projectile.owner)
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)), ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
-                        Timer = 0;
-                        State = (int)States.Shooting;
-                    }
+                    FargoSoulsUtil.DustRing(Projectile.Center, 10, DustID.Grubby, 2f, scale: 1.5f);
+                    SoundEngine.PlaySound(SoundID.Item17, Projectile.Center);
+                    Projectile.frame = 4;
+                    Projectile.frameCounter = 0;
+                    float shootSpeed = 20f * Vector2.UnitX.RotatedBy(Projectile.Center.AngleTo(npc.Center)).Length();
+                    Vector2 velocity = FargoSoulsUtil.PredictiveAim(Projectile.Center, npc.Center, npc.velocity, shootSpeed);
+                    if (Main.myPlayer == Projectile.owner)
+                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, velocity, ModContent.ProjectileType<GelatinCrystalProj>(), Projectile.damage, 0f, Projectile.owner, ai2: Main.rand.Next(0, 3));
+                    Timer = 0;
+                    State = (int)States.Shooting;
                 }
                 else
                 {
@@ -235,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             float lerpVal = 0.5f + 0.4f * MathF.Sin(MathHelper.TwoPi * (Projectile.ai[1] / 240f));
-            Color color = Color.Lerp(Color.Purple, new(255,0,125,255), lerpVal).MultiplyRGB(lightColor * 2f);
+            Color color = Color.Lerp(Color.Purple, new(255, 0, 125, 255), lerpVal).MultiplyRGB(lightColor * 2f);
             Vector2 wingOffset = new Vector2(10 * Projectile.spriteDirection, -6).RotatedBy(Projectile.rotation);
 
             if (State == (int)States.Dashing)

@@ -14,6 +14,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     public class GranitePebble : ModProjectile
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", Name);
+
+        public static Asset<Texture2D> glowMask;
+        public override void SetStaticDefaults()
+        {
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", Name + "_glow");
+        }
         public override void SetDefaults()
         {
             Projectile.width = 16;
@@ -56,7 +63,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             if (State == 0)
             {
                 Rotation += 0.1f;
-                Projectile.Center = npc.Center -  45 * Vector2.UnitY.RotatedBy(Rotation);
+                Projectile.Center = npc.Center - 45 * Vector2.UnitY.RotatedBy(Rotation);
                 Projectile.rotation += 0.1f;
 
                 Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.BlueTorch, Projectile.velocity * 0.3f, Scale: 0.75f * Projectile.scale);
@@ -128,6 +135,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Texture2D texture = ModContent.Request<Texture2D>(Texture, AssetRequestMode.ImmediateLoad).Value;
             Rectangle frame = new(0, 0, texture.Width, texture.Height);
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, lightColor, Rotation + Projectile.rotation, texture.Size() / 2, Projectile.scale, SpriteEffects.None);
+            Main.EntitySpriteDraw(glowMask.Value, Projectile.Center - Main.screenPosition, frame, Projectile.GetAlpha(Color.White), Rotation + Projectile.rotation, texture.Size() / 2, Projectile.scale, SpriteEffects.None);
             return false;
         }
     }

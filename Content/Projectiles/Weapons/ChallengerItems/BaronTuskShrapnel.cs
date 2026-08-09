@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     {
                         Projectile.tileCollide = false;
                         Projectile.noEnchantmentVisuals = true;
-                        if (EmbeddedNPC.active)
+                        if (EmbeddedNPC != null && EmbeddedNPC.Alive())
                         {
                             Projectile.Center = EmbeddedNPC.Center + embedOffset;
                             Projectile.rotation = embedOffset.ToRotation();

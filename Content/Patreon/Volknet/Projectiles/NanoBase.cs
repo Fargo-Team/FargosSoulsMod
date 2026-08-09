@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                     if (owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1)            //bow
                     {
-                        if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().AttackSpeed;
+                        if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
                         if (AllSet(owner))
                         {
                             if (AtkTimer <= 0)
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             if (AllSet(owner))
                             {
 
-                                if (!owner.CheckMana(2, true))
+                                if (!owner.CheckMana(owner.HeldItem, 2, true))
                                 {
                                     owner.channel = false;
                                     AtkTimer = 180;
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                                 }
 
-                                if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().AttackSpeed;
+                                if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
                                 if (AtkTimer <= 0)
                                 {
                                     AtkTimer = 180;
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (owner.channel)
                         {
-                            if (!owner.CheckMana(2, true))
+                            if (!owner.CheckMana(owner.HeldItem, 2, true))
                             {
                                 owner.channel = false;
                                 AtkTimer = 0;
@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             }
                             owner.manaRegenDelay = 10;
 
-                            AtkTimer += owner.FargoSouls().AttackSpeed;
+                            AtkTimer += owner.FargoSouls().CachedAttackSpeed;
                             if (AtkTimer > 5)
                             {
                                 AtkTimer = 0;

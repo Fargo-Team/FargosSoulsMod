@@ -1,4 +1,5 @@
 ﻿
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
@@ -18,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -36,12 +37,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = FargosSoundRegistry.DeviSwing;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.SparklingLove>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             Item.noMelee = true; //no melee hitbox
             Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true;
-            
+
         }
 
         public override bool AltFunctionUse(Player player)
@@ -110,13 +111,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             CreateRecipe()
 
             //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerMoon"));
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<BrokenBlade>())
-            .AddIngredient(ModContent.ItemType<BurningDesire>())
+            .AddIngredient<EternalEnergy>(30)
+            .AddIngredient<AbomEnergy>(30)
+            .AddIngredient<DeviatingEnergy>(30)
+            .AddIngredient<BrokenBlade>()
+            .AddIngredient<BurningDesire>()
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

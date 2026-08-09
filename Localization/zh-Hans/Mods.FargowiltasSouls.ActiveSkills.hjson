@@ -50,20 +50,46 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: 盾牌格挡
+	// CombinedDisplayName: Guard-Counter Parry
 	Tooltip:
 		'''
 		按住以格挡
 		在受击前短时间内格挡来招架这次攻击
 		如果未绑定键位，默认为右键
 		'''
+	/* PumpkingCape:
+		'''
+		Hold to guard, increasing defense by 20 and massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	/* SilverDread:
+		'''
+		Hold to guard
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
+	// silver + pumpking is just pumpking
+	/* DreadPumpking:
+		'''
+		Hold to guard, massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		Defaults to Right Click if no key is bound to skill slot
+		''' */
 }
 
 DreadShellEffect: {
 	// DisplayName: Counter Parry
 	/* Tooltip:
 		'''
-		Hold to guard, defense and damage reduction are decreased while and shortly after guarding
-		Guard shortly before being hit to cause a massive counterattack, nullifying damage taken
+		Hold to prepare the shield, decreasing defense by 20
+		Prepare before being hit to cause a massive counterattack, nullifying damage taken
+		Cooldown is increased the more damage is negated
 		Defaults to Right Click if no key is bound to skill slot
 		''' */
 }
@@ -87,9 +113,23 @@ CosmosMoonEffect: {
 		''' */
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: 减益负载
-	Tooltip: 为自身附加减益，根据饰品的不同，获得不同效果
+AgitatingLensInstall: {
+	// DisplayName: Go Berserk
+	/* Tooltip:
+		'''
+		Berserks yourself, increasing attack speed by 35% and increasing movement speed
+		While berserked, greatly reduced defenses and you cannot stop attacking or moving
+		Berserk state lasts for 8 seconds and you are stunned for 2 seconds afterwards
+		''' */
+}
+
+FusedLensInstall: {
+	// DisplayName: Infuse
+	/* Tooltip:
+		'''
+		Inflicts yourself with Cursed Inferno and Ichor
+		Use again to cleanse Cursed Inferno and Ichor
+		''' */
 }
 
 RemoteLightningEffect: {

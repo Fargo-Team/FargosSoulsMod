@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 
         public override void Update(Player player, ref int buffIndex)
         {
-            //crazy spawn rate
+            //higher spawn rate
             player.FargoSouls().Bloodthirsty = true;
         }
     }

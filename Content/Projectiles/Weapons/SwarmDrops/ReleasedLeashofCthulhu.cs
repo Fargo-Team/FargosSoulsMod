@@ -1,22 +1,15 @@
-﻿using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using XPT.Core.Audio.MP3Sharp.Decoding.Decoders.LayerIII;
-using Terraria.DataStructures;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
-using FargowiltasSouls.Assets.Sounds;
-using System.Threading;
-using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 {
@@ -25,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/SwarmWeapons", Name);
         private float speed;
         private int DashTimer = 0;
-        private int DashAmount = 0;      
+        private int DashAmount = 0;
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
@@ -88,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Gore.NewGore(Projectile.GetSource_Death(), Projectile.Left, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore1").Type, Projectile.scale);
                         Gore.NewGore(Projectile.GetSource_Death(), Projectile.Right, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "ReleasedMechFlailGore2").Type, Projectile.scale);
                     }
-                    
+
                     Projectile.Kill();
                 }
 
@@ -145,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     p3.Spawn();*/
                     Projectile.Kill();
                 }
-            }     
+            }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

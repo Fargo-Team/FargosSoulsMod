@@ -1,8 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Patreon.Volknet.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -157,12 +155,12 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 .AddIngredient(ItemID.FairyQueenRangedItem)
                 .AddIngredient(ItemID.ChargedBlasterCannon)
                 .AddIngredient(ItemID.XenoStaff)
-                .AddIngredient(ModContent.ItemType<Eridanium>(), 99)
-                .AddIngredient(ModContent.ItemType<AbomEnergy>(), 99)
+                .AddIngredient<Eridanium>(99)
+                .AddIngredient<AbomEnergy>(99)
                 .AddIngredient(ItemID.MartianSaucerTrophy, 1)
                 .AddIngredient(ItemID.LunarBar, 99)
                 .AddIngredient(ItemID.Nanites, 999)
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                .AddTile<CrucibleCosmosSheet>()
                 .Register();
             }
         }

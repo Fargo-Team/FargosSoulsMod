@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
+﻿using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Achievements;
+using FargowiltasSouls.Content.Achievements.Boss;
+using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
@@ -16,11 +14,11 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
@@ -44,7 +42,6 @@ namespace FargowiltasSouls.Core.Globals
         public int LacCloudTimer;
 
         public bool PaladinsShield;
-        public bool isWaterEnemy;
         public bool BeingSuckedByDread;
 
         //public List<int> auraDebuffs = new List<int>();
@@ -55,26 +52,28 @@ namespace FargowiltasSouls.Core.Globals
         public static int brainBoss = -1;
         public static int mageBoss = -1;
         public static int beeBoss = -1;
-        public static int skeleBoss = -1;
         public static int deerBoss = -1;
+        public static int skeleBoss = -1;
+        public static int deviBoss = -1;
         public static int wallBoss = -1;
+        public static int queenSlimeBoss = -1;
+        public static int baronBoss = -1;
         public static int retiBoss = -1;
         public static int spazBoss = -1;
         public static int destroyBoss = -1;
         public static int primeBoss = -1;
-        public static int queenSlimeBoss = -1;
         public static int empressBoss = -1;
         public static int betsyBoss = -1;
         public static int fishBoss = -1;
         public static int cultBoss = -1;
         public static int moonBoss = -1;
+        public static int championBoss = -1;
+        public static int abomBoss = -1;
+        public static int mutantBoss = -1;
+
         public static int guardBoss = -1;
         public static int fishBossEX = -1;
         public static bool spawnFishronEX;
-        public static int deviBoss = -1;
-        public static int abomBoss = -1;
-        public static int mutantBoss = -1;
-        public static int championBoss = -1;
 
         public static int eaterTimer;
         //public static int eaterResist;
@@ -164,7 +163,7 @@ namespace FargowiltasSouls.Core.Globals
                     }
                     if (npc.aiStyle == NPCAIStyleID.Fighter)
                     {
-                        if (Math.Abs(npc.velocity.X) < 2 && Math.Abs(npc.velocity.X) > 0.1f && npc.ai[1] == 0) 
+                        if (Math.Abs(npc.velocity.X) < 2 && Math.Abs(npc.velocity.X) > 0.1f && npc.ai[1] == 0)
                             npc.velocity.X += 0.5f * npc.direction; //flat speed increase
                     }
                 }
@@ -234,7 +233,7 @@ namespace FargowiltasSouls.Core.Globals
                     Particle p = new RectangleParticle(pos, vel, Color.DarkCyan, scale / 4, Main.rand.Next(20, 30), Main.rand.NextBool());
                     p.Spawn();
                 }
-                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with {Pitch = 0.8f, MaxInstances = 1}, npc.Center);
+                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item27 with { Pitch = 0.8f, MaxInstances = 1 }, npc.Center);
             }
         }
         public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
@@ -250,11 +249,20 @@ namespace FargowiltasSouls.Core.Globals
             OnHitEither(npc, player, damageDone);
         }
 
-        public static bool DemonCondition(Player player) =>  !Main.remixWorld || MathF.Abs(player.Center.X / 16f - Main.spawnTileX) > Main.maxTilesX / 3;
+        public static bool DemonCondition(Player player) => !Main.remixWorld || MathF.Abs(player.Center.X / 16f - Main.spawnTileX) > Main.maxTilesX / 3;
         public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
         {
             if (WorldSavingSystem.EternityMode)
             {
+                if ((player.ZoneTowerSolar && NPC.ShieldStrengthTowerSolar == 0)
+                    || (player.ZoneTowerVortex && NPC.ShieldStrengthTowerVortex == 0)
+                    || (player.ZoneTowerNebula && NPC.ShieldStrengthTowerNebula == 0)
+                    || (player.ZoneTowerStardust && NPC.ShieldStrengthTowerStardust == 0))
+                {
+                    maxSpawns = 0;
+                    return;
+                }
+
                 spawnRate = (int)(spawnRate * 0.9);
                 maxSpawns = (int)(maxSpawns * 1.2f);
 
@@ -266,14 +274,6 @@ namespace FargowiltasSouls.Core.Globals
                         maxSpawns *= 2;
                     }
                 }
-
-                if ((player.ZoneTowerSolar && NPC.ShieldStrengthTowerSolar == 0)
-                    || (player.ZoneTowerVortex && NPC.ShieldStrengthTowerVortex == 0)
-                    || (player.ZoneTowerNebula && NPC.ShieldStrengthTowerNebula == 0)
-                    || (player.ZoneTowerStardust && NPC.ShieldStrengthTowerStardust == 0))
-                {
-                    maxSpawns = 0;
-                }
             }
         }
 
@@ -282,9 +282,9 @@ namespace FargowiltasSouls.Core.Globals
             //layers
             int x = spawnInfo.SpawnTileX;
             int y = spawnInfo.SpawnTileY;
-            bool cavern = y >= Main.maxTilesY * 0.4f && y <= Main.maxTilesY * 0.8f;
-            bool underground = y > Main.worldSurface && y <= Main.maxTilesY * 0.4f;
-            bool surface = y < Main.worldSurface && !spawnInfo.Sky;
+            bool cavern = spawnInfo.Player.ZoneRockLayerHeight;
+            bool underground = spawnInfo.Player.ZoneDirtLayerHeight;
+            bool surface = !spawnInfo.Sky && !spawnInfo.Player.ZoneDirtLayerHeight && !spawnInfo.Player.ZoneRockLayerHeight && !spawnInfo.Player.ZoneUnderworldHeight;
             bool wideUnderground = cavern || underground;
             bool underworld = spawnInfo.Player.ZoneUnderworldHeight;
             bool sky = spawnInfo.Sky;
@@ -319,16 +319,16 @@ namespace FargowiltasSouls.Core.Globals
             bool pumpkinMoon = surface && night && Main.pumpkinMoon;
             bool solarEclipse = surface && day && Main.eclipse;
             bool lunarEvents = NPC.LunarApocalypseIsUp && (nebulaTower || vortexTower || stardustTower || solarTower);
-            bool noEvent = Main.invasionType == 0 && !oldOnesArmy && !frostMoon && !pumpkinMoon && !solarEclipse && !lunarEvents;
+            bool noInvasion = !spawnInfo.Invasion;
+            bool noEvent = noInvasion && !oldOnesArmy && !frostMoon && !pumpkinMoon && !solarEclipse && !lunarEvents;
             bool thunderstorm = Main.IsItStorming && surface && !snow && !spawnInfo.Player.ZoneSandstorm && noEvent;
 
-            bool noInvasion = !spawnInfo.Invasion;//FargowiltasSouls.NoInvasion(spawnInfo);
             bool worldEvil = WorldGen.crimson;
             bool normalSpawn = !spawnInfo.PlayerInTown && noInvasion && !oldOnesArmy;
             bool wallHackerSpawn = !spawnInfo.PlayerSafe;
 
 
-            //MASOCHIST MODE
+            //ETERNITY MODE
             if (WorldSavingSystem.EternityMode)
             {
                 //all the pre hardmode
@@ -369,8 +369,6 @@ namespace FargowiltasSouls.Core.Globals
                                 pool[NPCID.AngryNimbus] = .1f;
                         }
 
-                        if (day && NPC.downedGolemBoss && (noBiome || dungeon) && normalSpawn)
-                            pool[NPCID.CultistArcherWhite] = .01f;
                         float scoutRate = 0.07f;
                         int xFromSpawn = Math.Abs(x - Main.spawnTileX);
                         bool goblinCondition = (xFromSpawn > Main.maxTilesX / 3 || Main.remixWorld) && noBiome && normalSpawn;
@@ -378,8 +376,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.GoblinScout] = scoutRate;
                         }
-                            
-
                     }
                     else if (wideUnderground)
                     {
@@ -408,11 +404,6 @@ namespace FargowiltasSouls.Core.Globals
                     }
 
                     //height-independent biomes
-                    if (jungle)
-                    {
-                        if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && normalSpawn)
-                            pool[NPCID.Parrot] = .01f;
-                    }
 
                     if (mushroom && normalSpawn)
                     {
@@ -431,13 +422,6 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             pool[NPCID.AnglerFish] = .1f;
                         }
-
-                        if (Main.bloodMoon && spawnInfo.Water)
-                        {
-                            pool[NPCID.EyeballFlyingFish] = .02f;
-                            if (wallHackerSpawn) //technically yeah he does
-                                pool[NPCID.ZombieMerman] = .02f;
-                        }
                     }
 
                     if (normalSpawn && (!surface || Main.tile[x, y].WallType == WallID.DirtUnsafe))
@@ -450,21 +434,8 @@ namespace FargowiltasSouls.Core.Globals
                     //mutually exclusive world layers
                     if (surface && !lunarEvents)
                     {
-                        if (day)
+                        if (night)
                         {
-                            if (normalSpawn)
-                            {
-                                if (NPC.downedGolemBoss && (noBiome || dungeon))
-                                    pool[NPCID.CultistArcherWhite] = .01f;
-                            }
-                        }
-                        else //night
-                        {
-                            if (Main.bloodMoon && normalSpawn && wallHackerSpawn && NPC.CountNPCS(NPCID.BloodSquid) < 1)
-                            {
-                                pool[NPCID.BloodSquid] = .03f;
-                            }
-                                
                             if (normalSpawn)
                             {
                                 if (noBiome)
@@ -497,26 +468,13 @@ namespace FargowiltasSouls.Core.Globals
                             }
                         }
 
-                        if (ocean && normalSpawn)
-                        {
-                            if (night)
-                            {
-                                pool[NPCID.CreatureFromTheDeep] = .02f;
-                            }
-                            if (Main.bloodMoon && spawnInfo.Water && wallHackerSpawn)
-                            {
-                                pool[NPCID.BloodEelHead] = .02f;
-                                pool[NPCID.GoblinShark] = .02f;
-                            }
-                        }
-                        else if (desert && normalSpawn)
+                        if (desert && !ocean && normalSpawn)
                         {
                             pool[NPCID.DesertBeast] = .1f;
                         }
                     }
                     else if (wideUnderground)
                     {
-
                         if (!NPC.savedWizard && !NPC.AnyNPCs(NPCID.BoundWizard))
                             pool[NPCID.BoundWizard] = .5f;
                     }
@@ -569,17 +527,17 @@ namespace FargowiltasSouls.Core.Globals
 
         public static List<int> CrimsonEnemies =
         [
-            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.BloodCrawler, NPCID.BloodCrawlerWall, NPCID.CrimsonGoldfish, NPCID.CrimsonBunny, NPCID.CrimsonPenguin,
-            NPCID.Herpling, NPCID.Crimslime, NPCID.BigCrimslime, NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.DesertLamiaDark, NPCID.DesertGhoulCrimson, 
-            NPCID.DesertDjinn, NPCID.SandsharkCrimson, NPCID.IchorSticker, NPCID.FloatyGross, NPCID.CrimsonAxe, NPCID.PigronCrimson, NPCID.BigMimicCrimson
+            NPCID.FaceMonster, NPCID.Crimera, NPCID.BigCrimera, NPCID.LittleCrimera, NPCID.Crimslime, NPCID.BigCrimslime,
+            NPCID.LittleCrimslime, NPCID.BloodJelly, NPCID.BloodFeeder, NPCID.BloodMummy, NPCID.FloatyGross
         ];
+
 
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()))
+            if (npc.type == NPCID.Painter && WorldSavingSystem.DownedMutant && mutantBoss != -1)
                 Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<ScremPainting>());
 
             if (BeetleTimer > 0 && BeetleUtilAura)
@@ -589,16 +547,16 @@ namespace FargowiltasSouls.Core.Globals
             }
 
             int closestP = Player.FindClosest(npc.Center, 1, 1);
-            if (CrimsonEnemies.Contains(npc.type) && !FargoSoulsUtil.AnyBossAlive() && closestP >= 0 && Main.player[closestP].ZoneCrimson && (Main.player[closestP].ZoneOverworldHeight || Main.player[closestP].ZoneDirtLayerHeight))
+            if (CrimsonEnemies.Contains(npc.type) && !FargoUtils.AnyBossAlive() && closestP >= 0)
             {
-                for (int i = 0; i < Main.rand.Next(1, 4); i++)
+                for (int i = 0; i < Main.rand.Next(2, 5); i++)
                 {
                     Projectile.NewProjectileDirect(npc.GetSource_Death(), npc.Center, new Vector2(0, Main.rand.NextFloat(-14, -4)).RotatedByRandom(MathHelper.ToRadians(35)), ModContent.ProjectileType<BloodDroplet>(), 0, 0);
                 }
-            }         
+            }
         }
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
-        {          
+        {
             if (npc.boss && npc.life <= 0 && WorldSavingSystem.EternityMode)
             {
                 if (npc.ModNPC == null || npc.ModNPC.Mod == Mod)
@@ -606,13 +564,28 @@ namespace FargowiltasSouls.Core.Globals
                     for (int i = 0; i < Main.maxPlayers; i++)
                     {
                         if (Main.myPlayer == Main.player[i].whoAmI)
-                            ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();                        
+                        {
+                            ModContent.GetInstance<FirstEternityBossAchievement>().Condition.Complete();
+                        }
+                    }
+                }
+            }
+
+            if (npc.boss && npc.life <= 0)
+            {
+                for (int i = 0; i < Main.maxPlayers; i++)
+                {
+                    if (Main.myPlayer == Main.player[i].whoAmI)
+                    {
+                        Main.player[i].TryGetModPlayer<ReviveAchievementPlayer>(out ReviveAchievementPlayer result);
+                        if (result != null && result.hasRevived)
+                            ModContent.GetInstance<ReviveAchievement>().Condition.Complete();
                     }
                 }
             }
             base.HitEffect(npc, hit);
         }
-        
+
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             #region tim's concoction drops
@@ -624,7 +597,7 @@ namespace FargowiltasSouls.Core.Globals
                 conditionalRule.OnSuccess(rule);
                 npcLoot.Add(conditionalRule);
             }
-            
+
             switch (npc.type)
             {
                 case NPCID.BlueSlime:
@@ -668,13 +641,13 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Demon:
                 case NPCID.VoodooDemon:
-                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 1, 2));
+                    TimsConcoctionDrop(ItemDropRule.Common(ItemID.WrathPotion, 1, 2, 3));
                     break;
 
                 case NPCID.Hellbat:
                 case NPCID.Lavabat:
                 case NPCID.LavaSlime:
-                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 2));
+                    TimsConcoctionDrop(new CommonDrop(ItemID.RagePotion, 3, chanceNumerator: 4));
                     break;
 
                 case NPCID.SnowFlinx:
@@ -1076,7 +1049,7 @@ namespace FargowiltasSouls.Core.Globals
                 if (PaladinsShield)
                     modifiers.FinalDamage *= 0.5f;
 
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && ((npc.boss || LumUtils.AnyBosses()) && FargoSoulsGlobalNPC.boss.IsWithinBounds(Main.maxNPCs) && npc.Distance(Main.npc[FargoSoulsGlobalNPC.boss].Center) < 3000))
+                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoUtils.AnyBossAlive() && npc.DistanceSQ(Main.npc[FargoGlobalNPC.Boss].Center) < 9000000f)
                     modifiers.FinalDamage *= 0.9f;
             }
 
@@ -1237,61 +1210,8 @@ namespace FargowiltasSouls.Core.Globals
                 }
             }
         }*/
-        public override void SetBestiary(NPC npc, BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            switch (npc.type)
-            {
-                case NPCID.EaterofWorldsHead:
-                case NPCID.WallofFlesh:
-                case NPCID.SkeletronPrime:
-                case NPCID.TheDestroyer:
-                case NPCID.Golem:
-                case NPCID.MoonLordCore:
-                    NPCID.Sets.NPCBestiaryDrawOffset[npc.type] = NPCID.Sets.NPCBestiaryDrawOffset[npc.type] with { CustomTexturePath = null };
-                    break;
-            }
-        }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.IsABestiaryIconDummy && npc.type is NPCID.EaterofWorldsHead or NPCID.WallofFlesh or NPCID.SkeletronPrime or NPCID.TheDestroyer or NPCID.Golem or NPCID.MoonLordCore)
-            {
-                bool emode = WorldSavingSystem.EternityMode;
-                Vector2 position = new Vector2(0);
-                float scale = 1;
-                switch (npc.type)
-                {
-                    case NPCID.EaterofWorldsHead:
-                        position = new(40, 22);
-                        break;
-                    case NPCID.WallofFlesh:
-                        {
-                            position = emode ? new(20f, -98f) : new(85, 52);
-                            scale = emode ? 0.60f : 1.03f;
-                        }
-                        break;
-                    case NPCID.SkeletronPrime:
-                        position = new(92, 50);
-                        break;
-                    case NPCID.TheDestroyer:
-                        position = new(80, 20);
-                        break;
-                    case NPCID.Golem:
-                        position = emode ? new(67, 48) : new(67, 52);
-                        break;
-                    case NPCID.MoonLordCore:
-                        {
-                            position = new(110, 55f);
-                            scale = 0.8f;
-                        }
-                        break;
-
-                }
-
-                Texture2D texture = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/EModeResprites/BestiaryPortraits/NPC_{npc.type}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-                Texture2D vanillaTexture = Main.Assets.Request<Texture2D>($"Images/UI/Bestiary/NPCs/NPC_{npc.type}", AssetRequestMode.ImmediateLoad).Value;
-                spriteBatch.Draw(emode ? texture : vanillaTexture, npc.Center - position, null, Color.White, 0, Vector2.Zero, scale, SpriteEffects.None, 0);
-                return false;
-            }
             if (!WorldSavingSystem.EternityMode)
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
 
@@ -1304,7 +1224,7 @@ namespace FargowiltasSouls.Core.Globals
                 ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(type);
                 shader.Apply(npc, new Terraria.DataStructures.DrawData?());
             }
-            
+
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
 
@@ -1376,6 +1296,6 @@ namespace FargowiltasSouls.Core.Globals
                 }
             });
         }
-        
+
     }
 }

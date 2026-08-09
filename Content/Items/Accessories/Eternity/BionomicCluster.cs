@@ -1,14 +1,11 @@
 ﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,11 +15,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
-        public override List<AccessoryEffect> ActiveSkillTooltips => 
+        public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(), AccessoryEffectLoader.GetEffect<TimsInspectEffect>()];
 
         public override void SetStaticDefaults()
-        {        
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
             FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
         }
@@ -49,7 +46,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             //FrigidGrasp.PassiveEffects(player, item);
             SandsofTime.PassiveEffects(player);
             //SqueakyToy.PassiveEffects(player, item);
-            NymphsPerfume.PassiveEffects(player, item);
+            //NymphsPerfume.PassiveEffects(player, item);
             //TimsConcoction.PassiveEffects(player, item);
         }
         public static void ActiveEffect(Player player, Item item)

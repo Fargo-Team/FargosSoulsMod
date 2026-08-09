@@ -27,15 +27,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.localNPCHitCooldown = 10;
         }
 
-      /*public override void OnSpawn(IEntitySource source)
-        {
-            if (source is EntitySource_Parent parent && parent.Entity is Projectile sourceProj && sourceProj.type == ModContent.ProjectileType<RefractorBlaster2Held>())
-            {
-                Projectile.penetrate = 1;
-                hasIframes = false;
-            }
-        }*/
-
         public override void AI()
         {
             Projectile.rotation = Projectile.rotation + (Math.Abs(Projectile.velocity.X) + Math.Abs(Projectile.velocity.Y)) * 0.01f * Projectile.direction;
@@ -48,43 +39,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.velocity *= 1.02f;
         }
 
-      /*public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            if (hasIframes)
-                target.immune[Projectile.owner] = 6;
-        }*/
-
         public override bool PreKill(int timeleft)
         {
-            int num1 = 10;
-            int num2 = 3;
-
-            int dustID = ColorType switch
-            {
-                Blue => DustID.BlueTorch,
-                Green => DustID.GreenTorch,
-                Yellow => DustID.YellowTorch,
-                _ => DustID.RedTorch
-            };
-
-            for (int index = 0; index < num1; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, dustID, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, new Color(), 1.2f);
-            for (int index = 0; index < num2; ++index)
-            {
-                int Type = Main.rand.Next(16, 18);
-                if (Projectile.type == ProjectileID.StarWrath)
-                    Type = 16;
-                //if (!Main.dedServ)
-                //Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Type, 1f);
-            }
-
-            for (int index = 0; index < 10; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, dustID, Projectile.velocity.X * 0.1f, Projectile.velocity.Y * 0.1f, 150, new Color(), 1.2f);
-            //for (int index = 0; index < 3; ++index)
-            //if (!Main.dedServ)
-            //Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new Vector2(Projectile.velocity.X * 0.05f, Projectile.velocity.Y * 0.05f), Main.rand.Next(16, 18), 1f);
-
-            return false;
+            return base.PreKill(timeleft);
         }
     }
 }

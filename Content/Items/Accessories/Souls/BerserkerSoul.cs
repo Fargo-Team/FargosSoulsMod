@@ -3,6 +3,8 @@ using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -20,10 +22,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
-        public override void SetDefaults()
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
-            base.SetDefaults();
-            //Item.defense = 4;
+            Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = Color.White });
+            return false;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -87,7 +91,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.YoyoBag)
             .AddRecipeGroup("FargowiltasSouls:ScourgeoftheCorruptorOrVampireKnives")
             .AddIngredient(ItemID.Flairon)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

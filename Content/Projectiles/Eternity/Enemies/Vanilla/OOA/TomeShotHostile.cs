@@ -1,10 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -33,7 +28,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public override void AI()
         {
-            Projectile.velocity *= 1.015f;
+            if (Projectile.velocity.Length() < 20)
+                Projectile.velocity *= 1.015f;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             Projectile.Animate(5);
         }
@@ -65,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                 drawColor = Projectile.GetAlpha(Color.White);
             Main.EntitySpriteDraw(texture2D13, drawPosition, rectangle, drawColor, Projectile.rotation, origin2, Projectile.scale, spriteEffects, 0);
-            
+
             return false;
         }
     }

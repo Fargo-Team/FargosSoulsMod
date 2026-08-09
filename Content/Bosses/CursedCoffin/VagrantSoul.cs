@@ -1,21 +1,19 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
-using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Tiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.WorldGeneration;
-using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.Graphics.Shaders;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -25,7 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     public class VagrantSoul : ModNPC
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", "CoffinDarkSouls");
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables
 
@@ -64,10 +61,23 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
+                BuffID.Confused
             ]);
+
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
+            {
+                Position = new Vector2(0, 30),
+            });
+        }
+
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
+            {
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
+                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Type}"),
+            });
+            base.SetBestiary(database, bestiaryEntry);
         }
         public override void SetDefaults()
         {
@@ -84,6 +94,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.noTileCollide = true;
             NPC.HitSound = SoundID.NPCHit54 with { Volume = 1.5f };
             NPC.DeathSound = SoundID.NPCDeath52;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<VagrantSoulBanner>();
 
             NPC.value = Item.buyPrice(0, 0);
             NPC.Opacity = 0;
@@ -111,11 +123,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
-            
+
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            
+
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
@@ -151,15 +163,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = (int)States.GoToCoffin;
                 NPC.netUpdate = true;
 
-                if (WorldSavingSystem.VagrantSoulCount < 4)
+                if (WorldSavingSystem.VagrantSoulCount < 3)
                     WorldSavingSystem.VagrantSoulCount += 1;
 
-                string txt = WorldSavingSystem.VagrantSoulCount switch 
-                { 
+                string txt = WorldSavingSystem.VagrantSoulCount switch
+                {
                     1 => "1",
                     2 => "2",
-                    3 => "3",
-                    _ => "" 
+                    _ => ""
                 };
 
                 if (txt != "")
@@ -172,6 +183,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
             return false;
+        }
+        // Never runs since the guy never dies. Only exists for drop display.
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            foreach (var item in CursedUrnTile.Items)
+            {
+                npcLoot.Add(ItemDropRule.Common(item));
+            }
         }
         #region AI
         public override void OnSpawn(IEntitySource source)
@@ -186,7 +205,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public override void AI()
         {
-            FargoSoulsGlobalNPC.vagrantSoul = NPC.whoAmI;
+            WorldUpdatingSystem.VagrantSoul = NPC.whoAmI;
 
             if (SpawnGrace > 0)
                 SpawnGrace--;
@@ -246,7 +265,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     break;
                 case States.GoToCoffin:
                     Vector2 desiredPos;
-                    if (WorldSavingSystem.VagrantSoulCount >= 4)
+                    if (WorldSavingSystem.VagrantSoulCount >= 3)
                         desiredPos = new Vector2(NPC.Center.X, 0);
                     else
                         desiredPos = CoffinArena.FightCenter;
@@ -254,6 +273,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     NPC.velocity += NPC.DirectionTo(desiredPos) * 0.1f;
                     if (NPC.Distance(Target.Center) > 1500 || NPC.Distance(desiredPos) < CoffinArena.VectorHeight / 3)
                     {
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            Main.BestiaryTracker.Kills.RegisterKill(NPC);
+                        }
                         NPC.active = false;
                         return;
                     }
@@ -286,7 +309,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     AttackMemory[1] = (int)State;
 
                 }
-                    
+
                 Timer = 0;
                 NPC.netUpdate = true;
             }
@@ -403,7 +426,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 drawOffset = NPC.rotation.ToRotationVector2() * (texture2D13.Width - NPC.width) / 2;
             SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            
+            if (NPC.IsABestiaryIconDummy)
+            {
+                NPC.Opacity = 1;
+                return true;
+            }
+
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 
             for (int j = 0; j < 12; j++)
@@ -416,7 +444,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
             Main.spriteBatch.ResetToDefault();
-            
+
 
             Main.EntitySpriteDraw(texture2D13, NPC.Center + drawOffset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, NPC.GetAlpha(Color.White), NPC.rotation, origin2, NPC.scale, effects, 0);
             return false;

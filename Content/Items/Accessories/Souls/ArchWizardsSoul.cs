@@ -1,6 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -8,16 +11,28 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Face)]   
-    
+    [AutoloadEquip(EquipType.Face)]
+
     public class ArchWizardsSoul : BaseSoul
     {
+        public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 48));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ArmorIDs.Face.Sets.DrawInFaceFlowerLayer[Item.faceSlot] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_FaceGlow");
+
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -79,7 +94,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnyManaFlower")
             .AddIngredient(ItemID.RainbowGun)
             .AddIngredient(ItemID.FairyQueenMagicItem) // Nightglow
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

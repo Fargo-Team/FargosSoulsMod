@@ -8,12 +8,12 @@ ClientConfig: {
 
 	ItemDisabledTooltip: {
 		Label: Описание о выключенном эффекте
-		Tooltip: Если включена, у предметов с любыми выключенными эффектами в описании будет строчка об этом.
+		Tooltip: У предметов с любыми эффектами, выключенными в переключателе, в описании будет строчка об этом.
 	}
 
 	ItemBalanceTooltip: {
 		Label: Изменения хар-тик в описаниях предметов
-		Tooltip: Определяет, какие строки об изменениях оставить в описаниях предметов.
+		Tooltip: У предметов с изменениями от режима Вечность в описании будет строчка, описывающая их.
 	}
 
 	RainbowHealThreshold: {
@@ -68,12 +68,12 @@ ClientConfig: {
 
 	WikiNotification: {
 		Label: Сообщение о вики
-		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о вики
+		Tooltip: При заходе в мир в чате будет появляться сообщение о вики.
 	}
 
-	MusicModNotification: {
-		Label: Сообщение о моде с музыкой
-		Tooltip: Если включена, при заходе в мир в чате будет появляться сообщение о модификации с музыкой для Fargo's Souls
+	CooldownBarInformationStyle: {
+		Label: Информация на шкалах перезарядки
+		Tooltip: Определяет, какую доп. информацию показывать на шкалах перезарядки.
 	}
 }
 
@@ -201,13 +201,43 @@ SoulConfig: {
 	}
 
 	PatreonDragon: {
-		// Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
-		// Tooltip: ""
+		Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
+		Tooltip: ""
 	}
 
 	PatreonDogs: {
-		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
-		// Tooltip: ""
+		Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		Tooltip: ""
+	}
+
+	PatreonMadoka: {
+		Label: "[i:FargowiltasSouls/FortissimoHairpin] [c/ffffff:Комплект лазурного рыцаря]"
+		Tooltip: ""
+	}
+
+	PatreonRazor: {
+		Label: "[i:FargowiltasSouls/RazorContainer] [c/ffffff:{$Mods.FargowiltasSouls.Items.RazorContainer.DisplayName}]"
+		Tooltip: ""
+	}
+
+	PatreonVest: {
+		Label: "[i:FargowiltasSouls/EulogistsDoomsdayScenario] [c/ffffff:{$Mods.FargowiltasSouls.Items.EulogistsDoomsdayScenario.DisplayName}]"
+		Tooltip: ""
+	}
+
+	PatreonTopHat: {
+		Label: "[i:FargowiltasSouls/VermillionTopHat] [c/ffffff:{$Mods.FargowiltasSouls.Items.VermillionTopHat.DisplayName}]"
+		Tooltip: ""
+	}
+
+	PatreonRailgun: {
+		Label: "[i:FargowiltasSouls/ScientificRailgun] [c/ffffff:{$Mods.FargowiltasSouls.Items.ScientificRailgun.DisplayName}]"
+		Tooltip: ""
+	}
+
+	PatreonGlasses: {
+		Label: "[i:FargowiltasSouls/StargazersSpectacles] [c/ffffff:{$Mods.FargowiltasSouls.Items.StargazersSpectacles.DisplayName}]"
+		Tooltip: ""
 	}
 }
 
@@ -216,17 +246,17 @@ RespawnPreventionSetting: {
 
 	Eternity: {
 		Label: Вечность
-		// Tooltip: ""
+		Tooltip: ""
 	}
 
 	Masochist: {
 		Label: Мазохист
-		// Tooltip: ""
+		Tooltip: ""
 	}
 
 	Disabled: {
-		Label: выключено
-		// Tooltip: ""
+		Label: выкл.
+		Tooltip: ""
 	}
 }
 
@@ -235,16 +265,40 @@ BalanceTooltipSetting: {
 
 	All: {
 		Label: все
-		// Tooltip: ""
+		Tooltip: ""
 	}
 
 	Reworks: {
 		Label: переработки
-		// Tooltip: ""
+		Tooltip: ""
 	}
 
 	None: {
-		Label: ничего
-		// Tooltip: ""
+		Label: выкл.
+		Tooltip: ""
+	}
+}
+
+CooldownInformationStyle: {
+	Tooltip: ""
+
+	Percentage: {
+		Label: проценты
+		Tooltip: ""
+	}
+
+	Ticks: {
+		Label: отметки
+		Tooltip: ""
+	}
+
+	Both: {
+		Label: оба
+		Tooltip: ""
+	}
+
+	None: {
+		Label: выкл.
+		Tooltip: ""
 	}
 }

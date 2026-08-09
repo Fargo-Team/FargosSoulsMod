@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public override void AI()
         {
-            Projectile.rotation += 0.4f * (Projectile.velocity.X/Math.Abs(Projectile.velocity.X));
+            Projectile.rotation += 0.4f * (Projectile.velocity.X / Math.Abs(Projectile.velocity.X));
             Projectile.velocity.Y += 0.2f;
             Projectile.ai[0]++;
             for (int i = 0; i < 3; i++)

@@ -1,5 +1,4 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
             return ShadowBalls.BaseDamage(Main.LocalPlayer);
@@ -63,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static int BaseDamage(Player player)
         {
             int dmg = 25;
-            return (int)(dmg * player.ActualClassDamage(DamageClass.Magic));
+            return FargoSoulsUtil.HighestDamageTypeScaling(player, dmg);
         }
         public override void PostUpdateEquips(Player player)
         {

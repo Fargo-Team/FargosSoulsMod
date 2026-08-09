@@ -57,12 +57,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
 
             if (Timer < chargeTime)
             {
-
                 Projectile.position = Projectile.Center;
                 Projectile.scale = 1f + (maxScale - 1) * Timer / chargeTime;
                 Projectile.width = Projectile.height = (int)(baseWidth * Projectile.scale);
                 Projectile.Center = Projectile.position;
                 Projectile.velocity = Vector2.Zero;
+
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) * 2;
+                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale / 4);
+                d.velocity = d.position.SafeDirectionTo(Projectile.Center) * 3;
+                d.fadeIn = Projectile.scale / 2;
+                d.noGravity = true;
             }
             else if (Timer == chargeTime)
             {
@@ -88,10 +93,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
                         Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(player.Center).ToRotation(), 0.01f);
                     }
                 }
-                
+
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
+                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale);
+                d.velocity -= Projectile.velocity / 2;
+                d.noGravity = true;
             }
-            for (int i = 0; i < 4; i++)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
@@ -100,6 +107,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.OnFire, 120);
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            SoundEngine.PlaySound(SoundID.NPCDeath3 with { Pitch = -0.5f }, Projectile.Center);
+            for (int i = 0; i < 20; i++)
+            {
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
+                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale);
+                d.velocity = Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 4;
+                d.noGravity = true;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)

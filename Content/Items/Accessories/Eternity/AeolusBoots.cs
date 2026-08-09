@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             //terraspark
-            player.accRunSpeed = 6.75f;
+            player.accRunSpeed = 7.5f;
             player.rocketBoots = player.vanityRocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
             player.moveSpeed += 0.08f;
             player.iceSkate = true;
@@ -54,19 +54,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             player.jumpBoost = true;
             player.noFallDmg = true;
+
+            player.FargoSouls().AeolusBootEffects = true; //custom rocket/hermes visuals
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.ItemType<ZephyrBoots>())
+                .AddIngredient<ZephyrBoots>()
                 .AddIngredient(ItemID.AmphibianBoots)
                 .AddIngredient(ItemID.FairyBoots)
                 .AddIngredient(ItemID.SandBoots)
                 .AddIngredient(ItemID.SoulofFright, 5)
                 .AddIngredient(ItemID.SoulofMight, 5)
                 .AddIngredient(ItemID.SoulofSight, 5)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+                .AddIngredient<DeviatingEnergy>(10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }
@@ -85,7 +87,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<AeolusBoots>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             if (!player.flowerBoots)

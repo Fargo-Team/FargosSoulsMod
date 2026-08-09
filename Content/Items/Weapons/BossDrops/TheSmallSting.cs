@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,7 +11,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<HiveStaff>();
         }
 
@@ -27,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 1.5f;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 2);
             Item.rare = ItemRarityID.Orange;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<SmallStinger>();

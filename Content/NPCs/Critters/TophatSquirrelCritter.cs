@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Terraria;
-using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,21 +10,10 @@ namespace FargowiltasSouls.Content.NPCs.Critters
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Top Hat Squirrel");
             Main.npcFrameCount[NPC.type] = 6;
-            NPCID.Sets.TownCritter[NPC.type] = true;
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "高顶礼帽松鼠");
-            this.ExcludeFromBestiary();
-        }
 
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            /*
-            bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
-            ]);
-            */
+            NPCID.Sets.TownCritter[NPC.type] = true;
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()

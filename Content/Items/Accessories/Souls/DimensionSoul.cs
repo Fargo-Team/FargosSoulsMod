@@ -19,7 +19,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 30));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 30;
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
+        }
 
         public override void SetDefaults()
         {
@@ -29,7 +34,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.defense = 12;
             Item.value = 5000000;
             Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.expert = true;
 
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.UseSound = SoundID.Item6;
@@ -75,7 +79,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             TrawlerSoul.AddEffects(player, Item, hideVisual);
             WorldShaperSoul.AddEffects(player, Item, hideVisual);
         }
-
         public override void AddRecipes()
         {
             CreateRecipe()

@@ -7,14 +7,13 @@ using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -41,7 +40,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (proj.hostile)
                 return;
 
-            if (MinionCrits && proj.DamageType.CountsAsClass(DamageClass.Summon))
+            if (Player.CanSummonsCrit() && proj.DamageType.CountsAsClass(DamageClass.Summon))
             {
                 if (Main.rand.Next(100) < Player.ActualClassCrit(DamageClass.Summon))
                     modifiers.SetCrit();
@@ -61,18 +60,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Hexed && HexedInflictor == target.whoAmI)
             {
-                Dust dust7 = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
-                dust7.velocity.X /= 2f;
-                dust7.noGravity = true;
-                dust7.position.Y += 4f;
-                if (FargoSoulsUtil.CanDeleteProjectile(proj))
-                {
-                    proj.timeLeft = 0;
-                    proj.penetrate = 0;
-                }
+                Dust d = Dust.NewDustPerfect(proj.Center, DustID.HealingPlus, new(0, -3), 0, Color.Red, 2f);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
             }
 
-            ModifyHitNPCBoth(target, ref modifiers, proj.DamageType);
+            ModifyHitNPCBoth(target, ref modifiers, proj.DamageType, proj);
         }
 
         public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
@@ -89,24 +83,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
             }
 
-            ModifyHitNPCBoth(target, ref modifiers, item.DamageType);
+            ModifyHitNPCBoth(target, ref modifiers, item.DamageType, item: item);
         }
 
-        public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass)
+        public void ModifyHitNPCBoth(NPC target, ref NPC.HitModifiers modifiers, DamageClass damageClass, Projectile projectile = null, Item item = null)
         {
-            var critDisabled = typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags)?.GetValue(modifiers) as bool?;
-            if (MinionCrits && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
-            {
-                float crit = 0f; // spider enchant crits don't deal extra damage, but summon spiderlings
-                /*if (EridanusSet || Player.HasEffect<LifeForceEffect>())
-                {
-                    crit = 0.25f; // crits deal 1.25x damage
-                    if (!Player.ProcessDamageTypeFromHeldItem().CountsAsClass(DamageClass.Summon))
-                        crit = 0.15f; // crits reduced to 1.15x
-                }*/
-
-                modifiers.CritDamage -= (modifiers.CritDamage.Additive - 1) * (1 - crit);
-            }
+            var critDisabled = FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool?;
 
             // Used for Cosmic Core's supercrits
             void DoSupercrit(ref NPC.HitInfo hitInfo)
@@ -119,7 +101,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (target.active && target.life > 0 && !hitInfo.HideCombatText && !hitInfo.InstantKill && target.lifeMax > 1 && !target.HideStrikeDamage)
                 {
                     hitInfo.HideCombatText = true;
-                    CombatText.NewText(new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height), SuperCritColor, $"{hitInfo.Damage}!");
+                    CombatText.NewText(new Rectangle((int)target.position.X, (int)target.position.Y, target.width, target.height), SuperCritColor, $"{hitInfo.Damage}!", true);
                 }
             }
 
@@ -127,17 +109,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 if (hitInfo.Crit)
                 {
-                    if (MinionCrits && Player.HasEffectEnchant<SpiderEffect>() && damageClass.CountsAsClass(DamageClass.Summon))
-                    {
-                        // summon spiderlings
-                        if (Player.whoAmI == Main.myPlayer && Player.GetCooldown<SpiderEffect>() <= 0)
-                        {
-                            Player.SetCooldown<SpiderEffect>(30);
-                            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                            Vector2 vel = spawnPos.DirectionTo(target.Center) * 5f;
-                            Projectile.NewProjectile(Player.GetSource_EffectItem<SpiderEffect>(), spawnPos, vel, ModContent.ProjectileType<SpiderEnchantSpiderling>(), SpiderEnchantSpiderling.SpiderDamage(Player), 0.5f, Main.myPlayer, ai2: target.whoAmI);
-                        }
-                    }
                     if (UniverseCore && !damageClass.CountsAsClass(DamageClass.Summon)) // cosmic core
                     {
                         float crit = Player.ActualClassCrit(damageClass) / 2;
@@ -146,8 +117,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                             DoSupercrit(ref hitInfo);
                         }
                     }
-
-
                 }
 
                 if (UniverseCore && damageClass.CountsAsClass(DamageClass.Summon) && critDisabled != false)
@@ -156,6 +125,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     if (Main.rand.NextFloat(100) < crit) // "supercrit"
                     {
                         DoSupercrit(ref hitInfo);
+                        hitInfo.Crit = true; //unlike modifiers.setcrit, does not multiply damage but allows crit effects.
                     }
                 }
 
@@ -231,20 +201,18 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return baseDamage;
             }
 
-            if (StyxCharge)
-            {
-                StyxMeter += (int)(hitInfo.Damage * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DealDamage));
-                if (StyxTimer <= 0 && target.Hostile())
-                    StyxTimer = 60;
-            }
-
 
             if (Player.HasEffect<TitaniumEffect>() && (projectile == null || projectile.type != ProjectileID.TitaniumStormShard))
             {
                 TitaniumEffect.TitaniumShards(this, Player);
             }
 
-            if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
+            if (BrambleArmor)
+            {
+                BrambleBattlemageHat.BrambleOnHit(Player, item, projectile, damageClass);
+            }
+
+            /*if (DevianttHeartItem != null && Player.GetCooldown<DevianttHearts>() <= 0 && Player.HasEffect<DevianttHearts>()
                 && (projectile == null || (projectile.type != ModContent.ProjectileType<FriendRay>() && projectile.type != ModContent.ProjectileType<FriendHeart>())))
             {
                 Player.SetCooldown<DevianttHearts>(600);
@@ -270,7 +238,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                         FargoSoulsUtil.HeartDust(spawnPos, speed.ToRotation());
                     }
                 }
-            }
+            }*/
 
             if (GodEaterImbue)
             {
@@ -312,7 +280,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         private void ApplyDR(Player player, float dr, ref Player.HurtModifiers modifiers)
         {
             player.endurance += dr;
-            if (WorldSavingSystem.EternityMode && FargowiltasSouls.CalamityMod == null)
+            if (WorldSavingSystem.EternityMode && Fargowiltas.Fargowiltas.CalamityMod == null)
             {
                 //Formula that emulates multiplicative DR scaling
                 //This formula essentially assumes each DR source is 15 %, and scales your DR so each additional 15 % reduces your damage taken by 15 % compared to the previous value
@@ -481,13 +449,13 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()) && EModeGlobalNPC.deviBoss.IsWithinBounds(Main.maxNPCs))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()) && EModeGlobalNPC.deviBoss.IsWithinBounds(Main.maxNPCs))
                 ((DeviBoss)Main.npc[EModeGlobalNPC.deviBoss].ModNPC).playerInvulTriggered = true;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && EModeGlobalNPC.abomBoss.IsWithinBounds(Main.maxNPCs))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && EModeGlobalNPC.abomBoss.IsWithinBounds(Main.maxNPCs))
                 ((AbomBoss)Main.npc[EModeGlobalNPC.abomBoss].ModNPC).playerInvulTriggered = true;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 ((MutantBoss)Main.npc[EModeGlobalNPC.mutantBoss].ModNPC).playerInvulTriggered = true;
 
             if (DeathMarked)
@@ -508,43 +476,16 @@ namespace FargowiltasSouls.Core.ModPlayers
                 }
             }
 
-            modifiers.ModifyHurtInfo += TryParryAttack;
-
             if (Player.FargoSouls().ShellHide && !Player.HasBuff(ModContent.BuffType<ShellSmashBuff>()))
             {
                 modifiers.DisableSound();
                 SoundEngine.PlaySound(SoundID.Item148 with { Volume = 2f }, Player.Center);
             }
-
-            if (StyxCharge && !ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxArmorScythe>()] > 0)
-            {
-                modifiers.ModifyHurtInfo += (ref Player.HurtInfo hurtInfo) =>
-                {
-                    if (hurtInfo.Damage <= 1) return;
-
-                    int scythesSacrificed = 0;
-                    const int maxSacrifice = 4;
-                    const double maxDR = 0.20;
-                    int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                    for (int i = 0; i < Main.maxProjectiles; i++)
-                    {
-                        if (Main.projectile[i].active && Main.projectile[i].type == scytheType && Main.projectile[i].owner == Player.whoAmI)
-                        {
-                            if (Player.whoAmI == Main.myPlayer)
-                                Main.projectile[i].Kill();
-                            if (++scythesSacrificed >= maxSacrifice)
-                                break;
-                        }
-                    }
-
-                    // should not go below 1 due to math so no hacking here
-                    if (AnabasisCellItem != null)
-                        hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * scythesSacrificed));
-                };
-            }
         }
         public override bool FreeDodge(Player.HurtInfo info)
         {
+            if (TryParryAttack(ref info))
+                return true;
             if (SupersonicDodge && !noDodge)
             {
                 if (Player.brainOfConfusionItem != null)
@@ -589,8 +530,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             TimeSinceHurt = 0;
 
-            if (Player.HasBuff(ModContent.BuffType<TitaniumDRBuff>())
-                && !Player.HasBuff(ModContent.BuffType<TitaniumCDBuff>()))
+            if (TitaniumDR && !TitaniumCD)
             {
                 Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
             }
@@ -598,24 +538,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (DeerSinewNerf && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))
             {
                 FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Slow, (int)(60 * 2.5f));
-            }
-
-            if (NekomiSet && NekomiHitCD <= 0 && info.Damage > 10)
-            {
-                NekomiHitCD = 60;
-
-                const int heartsLost = 1;
-                int meterPerHeart = NekomiHood.MAX_METER / NekomiHood.MAX_HEARTS;
-                int meterLost = meterPerHeart * heartsLost;
-
-                int heartsToConsume = NekomiMeter / meterPerHeart;
-                if (heartsToConsume > heartsLost)
-                    heartsToConsume = heartsLost;
-                Player.AddBuff(BuffID.RapidHealing, LumUtils.SecondsToFrames(heartsToConsume) * 4 / heartsLost);
-
-                NekomiMeter -= meterLost;
-                if (NekomiMeter < 0)
-                    NekomiMeter = 0;
             }
 
             if (Defenseless)
@@ -651,7 +573,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Main.myPlayer == Player.whoAmI)
             {
-                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
+                if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
                 {
                     if (!Player.HasBuff(ModContent.BuffType<TimeFrozenBuff>()))
                     {

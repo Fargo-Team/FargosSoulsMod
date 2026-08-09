@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.localAI[1] = Projectile.ai[1] - Projectile.ai[0]; //store difference for animated spin startup
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
                 {
                     float speed = Projectile.velocity.Length();
                     StartPosition = Projectile.Center;
@@ -87,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (!target.Alive())
                     return;
                 Projectile.velocity = Projectile.SafeDirectionTo(target.Center);
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
                 {
                     Projectile.velocity *= 7f;
                 }
@@ -111,13 +111,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnKill(int timeLeft)
         {
-            
+
             int dustMax = 4;
             float speed = 3;
             for (int i = 0; i < dustMax; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, Scale: 1f);
-                Main.dust[d].velocity *= speed;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Scale: 1f);
+                Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                 Main.dust[d].noGravity = true;
             }
             for (int i = 0; i < dustMax; i++)
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.dust[d].velocity *= speed;
                 Main.dust[d].noGravity = true;
             }
-            
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)

@@ -1,4 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -7,7 +6,6 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.IO;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -64,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
                     Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
                     Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
-                   
+
                 }
                 if (Counter > 75)
                 {
@@ -81,7 +79,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     Vector2 offset = new Vector2(npc.spriteDirection == 1 ? -10 : 10, -4);
 
                     if (counter < 5)
-                    Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                        Main.EntitySpriteDraw(hammer.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, new Vector2(npc.spriteDirection == 1 ? 34 : 14, 30), npc.scale, effects == SpriteEffects.None ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
                     Main.EntitySpriteDraw(arm.Value, npc.Center - Main.screenPosition + offset, null, drawColor, rotation, npc.spriteDirection == 1 ? new Vector2(12, 25) : new Vector2(6, 25), npc.scale, effects);
                 }
 
@@ -128,7 +126,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 Counter = 0;
             }
 
-                return base.SafePreAI(npc);
+            return base.SafePreAI(npc);
         }
         public override void AI(NPC npc)
         {

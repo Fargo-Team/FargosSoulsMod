@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -38,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void AI()
         {
             Projectile.velocity *= 0.985f;
-            Projectile.rotation += Projectile.velocity.X / 30f;
+            Projectile.rotation = Projectile.rotation.AngleLerp(Projectile.velocity.X, 0.2f);
             Projectile.frame = (int)Projectile.ai[0];
             if (Main.rand.NextBool(15))
             {
@@ -49,11 +50,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     2 => 229,
                     _ => 135,
                 };
-                Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0f, 0f, 0, new Color(), 1f)];
-                dust.velocity *= 4f;
-                dust.fadeIn = 1f;
-                dust.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                dust.noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height / 2, type);
+                d.velocity = new Vector2(0, -Math.Abs(d.velocity.Y + Projectile.velocity.Y - 4f)).RotatedBy(Projectile.rotation) / 2;
+                d.noGravity = true;
+                d.fadeIn = 1f;
+                d.scale = 1f + Main.rand.NextFloat();
             }
 
             if (ritualID == -1) //identify the ritual CLIENT SIDE
@@ -71,13 +72,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
 
             Projectile ritual = FargoSoulsUtil.ProjectileExists(ritualID, ModContent.ProjectileType<MutantRitual>());
-            if (ritual != null && Projectile.Distance(ritual.Center) > 1200f) //despawn faster
-                Projectile.timeLeft = 0;
+            if (ritual != null && Projectile.Distance(ritual.Center) > 1200f && Projectile.timeLeft > 20) //despawn faster
+                Projectile.timeLeft = 20;
+
+            if (Projectile.timeLeft <= 20)
+                Projectile.scale = MathHelper.Lerp(0f, 1.25f, Projectile.timeLeft / 20f);
         }
 
         public override void OnKill(int timeLeft)
         {
-            var type = (int)Projectile.ai[0] switch
+            /*var type = (int)Projectile.ai[0] switch
             {
                 0 => 242,
                 1 => 127,
@@ -91,7 +95,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 dust.fadeIn = 1f;
                 dust.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
                 dust.noGravity = true;
-            }
+            }*/
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -119,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int j = 0; j < 12; j++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 3f;
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f;
                 Color glowColor = Color.White;
 
                 Main.EntitySpriteDraw(texture, drawPosition + afterimageOffset, rectangle, glowColor, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0f);

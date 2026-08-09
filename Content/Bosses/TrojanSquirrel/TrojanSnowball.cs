@@ -1,6 +1,4 @@
-using FargowiltasSouls.Assets.Sounds;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -27,10 +25,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         }
 
         public override void AI()
-        {   
+        {
             if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft)
                 Projectile.frame = Main.rand.Next(2);
-            
+
             Projectile.velocity.Y += Projectile.ai[0];
             Projectile.rotation += 0.22f;
         }
@@ -39,11 +37,16 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<TrojanSnowPile>(), 0, 0, Main.myPlayer);
             SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3] }, Projectile.Center);
-            for (int index1 = 0; index1 < 5; ++index1)
+            for (int i = 0; i < 5; i++)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SnowBlock);
-                Dust dust = Main.dust[index2];
-                dust.velocity *= 0.6f;
+                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.Snow, Main.rand.NextVector2CircularEdge(1, 1) - (Vector2.UnitY * Main.rand.NextFloat(1, 3)), 0, Scale: 1.3f);
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else
+                {
+                    d.type = DustID.GolfPaticle;
+                    d.scale *= 0.6f;
+                }
             }
         }
 
@@ -81,7 +84,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (Projectile.timeLeft == ContentSamples.ProjectilesByType[Type].timeLeft)
                 Projectile.frame = Main.rand.Next(2);
-            
+
             if (!Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
             {
                 Projectile.velocity.Y += 0.32f;

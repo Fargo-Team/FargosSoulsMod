@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
-using System.Linq;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using Microsoft.Xna.Framework;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -59,7 +52,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             type = FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 3000, true);
             if (type > 0)
             {
-                if (Main.npc[(int)type].active) {
+                if (Main.npc[(int)type].active)
+                {
                     NPC npc = Main.npc[(int)type];
                     Vector2 vectorToIdlePosition = npc.Center - Projectile.Center;
                     vectorToIdlePosition.Normalize();

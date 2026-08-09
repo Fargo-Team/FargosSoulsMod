@@ -1,26 +1,28 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
+using Fargowiltas.Common.Configs;
+using Fargowiltas.Content.Projectiles;
+using Fargowiltas.Content.Projectiles.Explosives;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -28,6 +30,9 @@ using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -59,8 +64,17 @@ namespace FargowiltasSouls.Content.Projectiles
         public float TungstenScale = 1;
         public int TikiTagged;
         public int TikiTimer;
+
+        public int MushroomBounceCap;
+        public int MushroomBounceCD;
+
+        public Vector2 BounceVelocityMult;
         public int spookyCD;
         public bool FrostFreeze;
+
+        public float AdeptTimer = 0;
+        public float AdeptRadius = -1;
+
         //        public bool SuperBee;
         public bool ChilledProj;
         public int ChilledTimer;
@@ -521,6 +535,22 @@ namespace FargowiltasSouls.Content.Projectiles
                         }
                     }
                     break;
+
+                case ProjectileID.RedCounterweight:
+                case ProjectileID.BlackCounterweight:
+                case ProjectileID.BlueCounterweight:
+                case ProjectileID.GreenCounterweight:
+                case ProjectileID.PurpleCounterweight:
+                case ProjectileID.YellowCounterweight:
+                    {
+                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
+                        {
+                            projectile.active = false;
+                            Projectile.NewProjectile(projectile.GetSource_FromThis(), player.Center, Main.rand.NextVector2Circular(10, 10), ModContent.ProjectileType<BlenderCounterweight>(), projectile.damage, projectile.knockBack, projectile.owner);
+                        }
+                        break;
+                    }
+
                 default:
                     break;
             }
@@ -541,7 +571,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 HuntressProj = 1;
             }
-            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player) 
+            if (player.HasEffect<NinjaEffect>() && (player.GetCooldown<NinjaEffect>() >= 1 || player.HasEffect<ShadowForceEffect>() && (NinjaEffect.PlayerCanHaveBuff(player)
                 || player.FargoSouls().IsDashingTimer > 0))
                 && ItemSource
                 && projectile.damage > 0 && projectile.friendly && !projectile.hostile && !projectile.trap
@@ -618,6 +648,17 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             counter++;
 
+            if (BounceVelocityMult.X != 0)
+            {
+                projectile.velocity.X *= BounceVelocityMult.X;
+                BounceVelocityMult.X = 0;
+            }
+            if (BounceVelocityMult.Y != 0)
+            {
+                projectile.velocity.Y *= BounceVelocityMult.Y;
+                BounceVelocityMult.Y = 0;
+            }
+
             if (IsAHeldProj)
             {
                 //doing it this janky way so that it takes the relative item stat difference, and applies it to itself
@@ -637,6 +678,8 @@ namespace FargowiltasSouls.Content.Projectiles
                 HeldProjMemorizedDamage = weaponDamage;
                 HeldProjMemorizedCrit = weaponCrit;
             }
+
+            AdeptEffect(projectile);
 
             if (spookyCD > 0)
             {
@@ -693,29 +736,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     projectile.Center = projectile.position;
 
                     TungstenScale = 1;
-                }
-
-                switch (projectile.type)
-                {
-                    case ProjectileID.RedCounterweight:
-                    case ProjectileID.BlackCounterweight:
-                    case ProjectileID.BlueCounterweight:
-                    case ProjectileID.GreenCounterweight:
-                    case ProjectileID.PurpleCounterweight:
-                    case ProjectileID.YellowCounterweight:
-                        {
-                            if (projectile.owner == Main.myPlayer && player.HeldItem.type == ModContent.ItemType<Blender>())
-                            {
-                                if (++projectile.localAI[0] > 60)
-                                {
-                                    SoundEngine.PlaySound(SoundID.NPCDeath11 with { Volume = 0.5f }, projectile.Center);
-                                    int proj2 = ModContent.ProjectileType<BlenderProj3>();
-                                    Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, projectile.DirectionFrom(player.Center) * 8, proj2, projectile.damage, projectile.knockBack, projectile.owner);
-                                    projectile.Kill();
-                                }
-                            }
-                        }
-                        break;
                 }
 
                 //hook ai
@@ -966,37 +986,11 @@ namespace FargowiltasSouls.Content.Projectiles
             return retVal;
         }
 
-
         public override bool PreDraw(Projectile projectile, ref Color lightColor)
         {
+            AdeptDraw(projectile, ref lightColor);
             switch (projectile.type)
             {
-                case ProjectileID.RedCounterweight:
-                case ProjectileID.BlackCounterweight:
-                case ProjectileID.BlueCounterweight:
-                case ProjectileID.GreenCounterweight:
-                case ProjectileID.PurpleCounterweight:
-                case ProjectileID.YellowCounterweight:
-                    {
-                        Player player = Main.player[projectile.owner];
-                        if (player.HeldItem.type == ModContent.ItemType<Blender>())
-                        {
-                            Texture2D texture2D13 = FargoAssets.GetTexture2D("Content/Projectiles/Weapons/SwarmWeapons", "BlenderProj3").Value;
-                            Rectangle rectangle = new(0, 0, texture2D13.Width, texture2D13.Height);
-                            Vector2 origin2 = rectangle.Size() / 2f;
-
-                            SpriteEffects spriteEffects = projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-                            Vector2 toPlayer = projectile.Center - player.Center;
-                            float drawRotation = toPlayer.ToRotation() + MathHelper.Pi;
-                            if (projectile.spriteDirection < 0)
-                                drawRotation += (float)Math.PI;
-                            Main.EntitySpriteDraw(texture2D13, projectile.Center - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), projectile.GetAlpha(lightColor),
-                                drawRotation, origin2, projectile.scale * 0.8f, spriteEffects, 0);
-                            return false;
-                        }
-                    }
-                    break;
                 //Fixes to draw properly with Tungsten Enchantment
                 case ProjectileID.Arkhalis:
                 case ProjectileID.Terragrim:
@@ -1119,9 +1113,98 @@ namespace FargowiltasSouls.Content.Projectiles
             return base.PreDraw(projectile, ref lightColor);
         }
 
+        public static void AdeptDraw(Projectile projectile, ref Color lightColor)
+        {
+            if (!projectile.Alive() || !projectile.sentry)
+                return;
+
+            float timer = projectile.FargoSouls().AdeptTimer;
+            float radius = projectile.FargoSouls().AdeptRadius;
+            if (radius <= 0 || timer == 0)
+                return;
+
+            Color darkColor = Color.DarkViolet;
+            Color mediumColor = Color.Purple;
+            Color lightColor2 = Color.Magenta;
+
+            Vector2 auraPos = projectile.Center;
+            var target = Main.LocalPlayer;
+            var blackTile = TextureAssets.MagicPixel;
+            var diagonalNoise = FargoAssets.WavyNoise;
+
+            float dist = target.Distance(auraPos);
+            float progress = 1f;
+            if (dist >= radius)
+            {
+                progress -= (dist - radius) / 400f;
+            }
+            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                return;
+            var maxOpacity = 0.6f * progress * (timer / 60f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+
+            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GenericInnerAura");
+            borderShader.TrySetParameter("colorMult", 7.35f);
+            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+            borderShader.TrySetParameter("radius", radius);
+            borderShader.TrySetParameter("anchorPoint", auraPos);
+            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
+            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            borderShader.TrySetParameter("playerPosition", target.Center);
+            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            borderShader.TrySetParameter("darkColor", darkColor.ToVector4());
+            borderShader.TrySetParameter("midColor", mediumColor.ToVector4());
+            borderShader.TrySetParameter("lightColor", lightColor2.ToVector4());
+            borderShader.TrySetParameter("opacityAmp", 3f);
+
+            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+
+        }
+
+        public static void AdeptEffect(Projectile projectile)
+        {
+            FargoSoulsGlobalProjectile globalProj = projectile.FargoSouls();
+            if (!projectile.Alive() || !projectile.sentry)
+                return;
+
+            // radius logic
+            Player owner = Main.player[projectile.owner];
+            if (!owner.active || !owner.FargoSouls().AdeptArmor)
+                globalProj.AdeptTimer--;
+            else
+                globalProj.AdeptTimer++;
+            globalProj.AdeptTimer = MathHelper.Clamp(globalProj.AdeptTimer, 0, 60);
+
+
+            if (globalProj.AdeptTimer < 0)
+                return;
+
+            float maxScale = 8;
+            globalProj.AdeptRadius = 45 * (maxScale - (float)Math.Pow(((globalProj.AdeptTimer - 60) / 21.4f), 2));
+
+            if (globalProj.AdeptTimer < 60)
+                return;
+
+            // add buff
+            foreach (var p in Main.ActivePlayers)
+            {
+                if (p.Distance(projectile.Center) <= globalProj.AdeptRadius)
+                {
+                    p.AddBuff(ModContent.BuffType<AdeptBuff>(), 2);
+                }
+            }
+        }
+
         public static List<Projectile> SplitProj(Projectile projectile, int number, float maxSpread, float damageRatio, bool allowMoreSplit = false)
         {
-            if (ModContent.TryFind("Fargowiltas", "SpawnProj", out ModProjectile spawnProj) && projectile.type == spawnProj.Type)
+            if (projectile.type == ModContent.ProjectileType<SpawnProj>())
             {
                 return null;
             }
@@ -1295,8 +1378,9 @@ namespace FargowiltasSouls.Content.Projectiles
                     break;
             }
 
-            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile 
-                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default)
+            if (projectile.owner == Main.myPlayer && !projectile.noEnchantments && !projectile.noEnchantmentVisuals && projectile.friendly && !projectile.hostile
+                && !projectile.npcProj && projectile.damage > 0 && projectile.DamageType != DamageClass.Default && !projectile.minion && !projectile.sentry
+                && ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.MinionContactDamage(projectile) != false)
             {
                 FlaskLikeVisuals(player, projectile.position, projectile.width, projectile.height, projectile.velocity);
             }
@@ -1324,6 +1408,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     && ((p.friendly && p.owner == player.whoAmI) || FargoSoulsUtil.IsSummonDamage(p, true, false))
                     && !p.hostile && !p.npcProj && !p.trap
                     && p.owner.IsWithinBounds(Main.maxPlayers)
+                    && (p.damage > 0 || ProjectileLoader.CanDamage(p) != false)
                     && Main.player[p.owner] is Player player2
                     && player2.active && !player2.dead && !player2.ghost
                     && !ProjectileID.Sets.IsAWhip[p.type]
@@ -1331,10 +1416,10 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (p.FargoSouls().TikiTagged == 0 && projectile.owner == Main.myPlayer)
                     {
-                        SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
+                        /*SoundEngine.PlaySound(SoundID.Item147 with { Pitch = 1, Volume = 0.35f, MaxInstances = 1 }, p.Center);
                         for (int i = 0; i < 8; i++)
                         {
-                            int dust = Dust.NewDust(new Vector2(projectile.position.X - 2f, projectile.position.Y - 2f), projectile.width + 4, projectile.height + 4, DustID.JungleSpore, projectile.velocity.X * 0.4f, projectile.velocity.Y * 0.4f, 100, Color.LimeGreen, .8f);
+                            int dust = Dust.NewDust(new Vector2(p.position.X - 2f, p.position.Y - 2f), p.width + 4, p.height + 4, DustID.JungleSpore, p.velocity.X * 0.4f, p.velocity.Y * 0.4f, 100, Color.LimeGreen, .8f);
                             Main.dust[dust].noGravity = true;
                             Main.dust[dust].velocity *= 1.8f;
                             Dust expr_1CCF_cp_0 = Main.dust[dust];
@@ -1344,7 +1429,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                 Main.dust[dust].noGravity = false;
                                 Main.dust[dust].scale *= 0.5f;
                             }
-                        }
+                        }*/
                     }
                     p.FargoSouls().TikiTagged = player.ForceEffect<TikiEffect>() ? 2 : 1;
                     p.FargoSouls().TikiTimer = 180;
@@ -1363,6 +1448,11 @@ namespace FargowiltasSouls.Content.Projectiles
                     Dust expr_1CCF_cp_0 = Main.dust[dust];
                     expr_1CCF_cp_0.velocity.Y -= 0.5f;
                 }
+            }
+
+            if (MushroomBounceCD > 0)
+            {
+                MushroomBounceCD--;
             }
 
             if (projectile.friendly && projectile.aiStyle == ProjAIStyleID.Yoyo && player.HasEffect<NinjaEffect>() && NinjaEffect.PlayerCanHaveBuff(player))
@@ -1438,9 +1528,9 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.CanHitPlayer(projectile, Main.LocalPlayer) && GrazeCheck(projectile))
                         {
                             GrazeCD = 30 * projectile.MaxUpdates;
-
-                            if (fargoPlayer.NekomiSet)
-                                NekomiHood.OnGraze(fargoPlayer, projectile.damage * 4);
+                       
+                            if (player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet)
+                                NekomiHood.OnGraze(player);//, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
                                 SparklingAdoration.OnGraze(player, fargoPlayer, projectile.damage * 4);
                         }
@@ -1509,7 +1599,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             return base.Colliding(projectile, projHitbox, targetHitbox);
         }
-
+       
         public override bool TileCollideStyle(Projectile projectile, ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             if (projectile.type == ProjectileID.SmokeBomb)
@@ -1553,7 +1643,7 @@ namespace FargowiltasSouls.Content.Projectiles
             ProjectileID.StickyDynamite,
             ProjectileID.WetBomb,
             ProjectileID.Explosives,
-            ModContent.Find<ModProjectile>("Fargowiltas", "ShurikenProj").Type
+            ModContent.ProjectileType<ShurikenProj>()
         ];
 
         public override bool CanHitPlayer(Projectile projectile, Player target)
@@ -1573,7 +1663,7 @@ namespace FargowiltasSouls.Content.Projectiles
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             //if (TungstenScale != 1 && projectile.type == ProjectileID.PiercingStarlight)
-                //modifiers.SourceDamage *= 0.75f;
+            //modifiers.SourceDamage *= 0.75f;
 
             if (TikiTagged != 0)
             {
@@ -1585,7 +1675,7 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 if (Main.player[projectile.owner].Eternity().MythrilHalberdTimer >= 120)
                 {
-                    modifiers.SourceDamage *= 8 * modPlayer.AttackSpeed;
+                    modifiers.SourceDamage *= 8 * modPlayer.CachedAttackSpeed;
                 }
             }
             /*
@@ -1670,29 +1760,6 @@ namespace FargowiltasSouls.Content.Projectiles
             if (projectile.type == ProjectileID.DeerclopsIceSpike && !projectile.usesLocalNPCImmunity && projectile.usesIDStaticNPCImmunity && projectile.idStaticNPCHitCooldown == 10 && noInteractionWithNPCImmunityFrames)
             {
                 target.AddBuff(BuffID.Frostburn, 150);
-            }
-
-            if (FrostFreeze)
-            {
-                target.AddBuff(BuffID.Frostburn2, 360);
-
-                FargoSoulsGlobalNPC globalNPC = target.FargoSouls();
-
-                int debuff = ModContent.BuffType<FrozenBuff>();
-                int duration = target.HasBuff(debuff) ? 5 : 15;
-
-                NPC head = FargoSoulsUtil.NPCExists(target.realLife);
-                if (head != null)
-                {
-                    head.AddBuff(debuff, duration);
-
-                    foreach (NPC n in Main.npc.Where(n => n.active && n.realLife == head.whoAmI && n.whoAmI != head.whoAmI))
-                        n.AddBuff(debuff, duration);
-                }
-                else
-                {
-                    target.AddBuff(debuff, duration);
-                }
             }
 
             if (projectile.type == ProjectileID.IceBlock && Main.player[projectile.owner].HasEffect<FrigidGraspKeyEffect>())
@@ -1830,32 +1897,99 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
         {
+            #region bounshrooms
             Point p = (projectile.Center + oldVelocity).ToTileCoordinates();
             if (!(p.X - 10).IsWithinBounds(Main.maxTilesX - 20) || !(p.Y - 10).IsWithinBounds(Main.maxTilesY - 20))
                 return base.OnTileCollide(projectile, oldVelocity);
 
-            Tile tile = Main.tile[p.X, p.Y];
+            if (MushroomBounceCD > 0 || SoulsProjectileSets.FallingTileProjectile[projectile.type])
+                return base.OnTileCollide(projectile, oldVelocity);
 
-            if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BouncyMushroomTile>())
+            if (MushroomBounceCap >= 4 && !Main.projPet[projectile.type])
             {
-                //bouncy
-                SoundEngine.PlaySound(SoundID.Item10, projectile.position);
-                //projectile.penetrate--;
-                if (projectile.velocity.X != oldVelocity.X)
-                {
-                    projectile.velocity.X = 0f - oldVelocity.X;
-                }
-                if (projectile.velocity.Y != oldVelocity.Y)
-                {
-                    projectile.velocity.Y = 0f - oldVelocity.Y;
-                }
-
-                return false;
-
+               return base.OnTileCollide(projectile, oldVelocity);
             }
 
+            Rectangle futureHitbox = projectile.Hitbox;
+            futureHitbox.Offset(oldVelocity.ToPoint());
+            futureHitbox.Inflate(1, 1); // rare edge cases without this
 
+            int startX = futureHitbox.Left / 16;
+            int endX = futureHitbox.Right / 16;
+            int startY = futureHitbox.Top / 16;
+            int endY = futureHitbox.Bottom / 16;
+
+
+            for (int x = startX; x <= endX; x++)
+            {
+                for (int y = startY; y <= endY; y++)
+                {
+                    if (!x.IsWithinBounds(Main.maxTilesX) || !y.IsWithinBounds(Main.maxTilesY))
+                        continue;
+
+                    Tile tile = Main.tile[x, y];
+
+                    if (tile != null && tile.HasTile && tile.TileType == ModContent.TileType<BounshroomTile>())
+                    {
+                        if (projectile.velocity.X != oldVelocity.X && projectile.velocity.X != 0)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+
+                            projectile.velocity.X = -oldVelocity.X;
+                            if (Main.projPet[projectile.type])
+                                MushroomBounceCD += 50;
+                            else
+                                MushroomBounceCap += 1;
+
+                            if (projectile.velocity.X > 0)
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            else
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position + Vector2.UnitX * projectile.width, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            return false;
+                        }
+
+                        if (projectile.velocity.Y != oldVelocity.Y && projectile.velocity.Y != 0)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item56, projectile.position);
+
+                            projectile.velocity.Y = -oldVelocity.Y;
+                            if (Main.projPet[projectile.type])
+                                MushroomBounceCD += 50;
+                            else
+                                MushroomBounceCap += 1;
+
+                            if (projectile.velocity.Y > 0)
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            else
+                            {
+                                for (int t = 0; t < 4; t++)
+                                {
+                                    Dust.NewDust(projectile.position + Vector2.UnitY * projectile.height, 0, 0, ModContent.DustType<BounshroomDust>());
+                                }
+                            }
+                            return false;
+                        }
+                        
+                    }
+                }
+            }
             return base.OnTileCollide(projectile, oldVelocity);
+            #endregion
         }
     }
 }

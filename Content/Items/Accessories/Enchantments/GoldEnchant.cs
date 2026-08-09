@@ -51,10 +51,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     }
     public class GoldEffect : AccessoryEffect
     {
-
         public override Header ToggleHeader => Header.GetHeader<WillHeader>();
         public override int ToggleItemType => ModContent.ItemType<GoldEnchant>();
-        
+
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             target.AddBuff(BuffID.Midas, 120, true);
@@ -68,6 +67,42 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
             player.FargoSouls().GoldKey(stunned);
+        }
+
+        public override void PostUpdateEquips(Player player)
+        {
+            if (player.GetCooldown<GoldKeyEffect>() > 10 || player.FargoSouls().GoldShell)
+                GoldShellUpdate(player);
+        }
+
+        public static void GoldShellUpdate(Player player)
+        {
+            player.controlJump = false;
+            player.controlDown = false;
+            player.controlLeft = false;
+            player.controlRight = false;
+            player.controlUp = false;
+            player.controlUseItem = false;
+            player.controlUseTile = false;
+            player.controlThrow = false;
+            player.controlMount = false;
+            player.gravDir = 1;
+            player.pulley = false;
+            if (player.grapCount > 0)
+                player.RemoveAllGrapplingHooks();
+
+            if (player.mount.Active)
+                player.mount.Dismount(player);
+
+            player.maxFallSpeed *= 1.5f;
+            player.slowFall = false;
+            player.SetCooldown<PlatformFallthroughEffect>(8);
+            player.aggro -= 800;
+
+            Lighting.AddLight(player.Center + player.velocity, TorchID.Yellow);
+
+            if (player.GetCooldown<GoldKeyEffect>() > 30)
+                player.velocity.X *= 0.9f;
         }
     }
 }

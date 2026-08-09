@@ -1,7 +1,12 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
+﻿using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
+using FargowiltasSouls.Content.Items.Armor.Styx;
+using FargowiltasSouls.Content.Quests;
+using FargowiltasSouls.Content.Quests.DeviQuestTasks;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -207,7 +212,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>());
         }
     }
     internal sealed class MutantAliveCall : ModCall
@@ -219,7 +224,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>());
         }
     }
     internal sealed class DeviAliveCall : ModCall
@@ -234,7 +239,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
+            return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
         }
     }
     internal sealed class MutantPactCall : ModCall
@@ -275,7 +280,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return Main.LocalPlayer.FargoSouls().NekomiSet;
+            return Main.LocalPlayer.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet;
         }
     }
     internal sealed class EridanusArmorCall : ModCall
@@ -301,7 +306,7 @@ namespace FargowiltasSouls
         public override IEnumerable<Type> GetInputTypes() => null;
         protected override object SafeProcess(params object[] argsWithoutCommand)
         {
-            return Main.LocalPlayer.FargoSouls().StyxSet;
+            return Main.LocalPlayer.TryGetModPlayer<StyxPlayer>(out StyxPlayer sp) && sp.StyxSet;
         }
     }
     internal sealed class MutantArmorCall : ModCall
@@ -494,6 +499,204 @@ namespace FargowiltasSouls
             CoffinArena.Place((Point)argsWithoutCommand[0]);
 
             return ModCallManager.DefaultObject;
+        }
+    }
+
+    // Devi Quests
+    internal sealed class AddDeviQuestCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "DeviQuest";
+            yield return "AddQuest";
+            yield return "AddDeviQuest";
+            yield return "CreateQuest";
+            yield return "CreateDeviQuest";
+            yield return "MakeQuest";
+            yield return "MakeDeviQuest";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            yield return typeof(string);
+            yield return typeof(string);
+            yield return typeof(string);
+            yield return typeof(List<object>);
+            yield return typeof(List<object>);
+            yield return typeof(Func<bool>);
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            if (FargowiltasSouls.questTracker.QuestsFinalized)
+                throw new Exception($"Call Error: Quests must be added before AddRecipes");
+
+            var modName = argsWithoutCommand[0] as string;
+            var localPath = argsWithoutCommand[1] as string;
+            var questName = argsWithoutCommand[2] as string;
+            var func = argsWithoutCommand[5] as Func<bool>;
+
+            var rawTasks = argsWithoutCommand[3] as List<object>;
+            var rawRewards = argsWithoutCommand[4] as List<object>;
+
+            // Try to cast each task
+            var tasks = new List<DeviQuestBaseTask>();
+            foreach (var taskObj in rawTasks)
+            {
+                if (taskObj is DeviQuestBaseTask task)
+                    tasks.Add(task);
+                else
+                    throw new Exception($"Call Error (AddDeviQuest): Invalid task list contains object of type '{taskObj?.GetType()}'");
+            }
+
+            // Try to cast each reward
+            var rewards = new List<DeviQuestReward>();
+            foreach (var rewardObj in rawRewards)
+            {
+                if (rewardObj is DeviQuestReward reward)
+                    rewards.Add(reward);
+                else
+                    throw new Exception($"Call Error (AddDeviQuest): Invalid reward list contains object of type '{rewardObj?.GetType()}'");
+            }
+
+            FargowiltasSouls.questTracker.AddQuest(modName, localPath, questName, tasks, rewards, func);
+
+            return ModCallManager.DefaultObject;
+        }
+    }
+
+    internal sealed class HuntTaskCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "HuntTask";
+            yield return "CreateHuntTask";
+            yield return "CreateDeviHuntTask";
+            yield return "CreateDeviQuestHuntTask";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            return new List<Type> { typeof(int), typeof(int) };
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            var arg0 = (int)argsWithoutCommand[0];
+            var arg1 = (int)argsWithoutCommand[1];
+
+            return new DeviQuestHuntTask((int)arg0, (int)arg1);
+        }
+    }
+
+    internal sealed class CraftTaskCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "CraftTask";
+            yield return "CreateCraftTask";
+            yield return "CreateDeviCraftTask";
+            yield return "CreateDeviQuestCraftTask";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            return new List<Type> { typeof(int) };
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+            => new DeviQuestCraftTask((int)argsWithoutCommand[0]);
+    }
+
+    internal sealed class CollectTaskCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "CollectTask";
+            yield return "CreateCollectTask";
+            yield return "CreateDeviCollectTask";
+            yield return "CreateDeviQuestCollectTask";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            return new List<Type> { typeof(int), typeof(int) };
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+            => new DeviQuestCollectTask((int)argsWithoutCommand[0], (int)argsWithoutCommand[1]);
+    }
+
+    internal sealed class CustomTaskCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "CollectTask";
+            yield return "CreateCollectTask";
+            yield return "CreateDeviCollectTask";
+            yield return "CreateDeviQuestCollectTask";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            return new List<Type> { typeof(Func<bool>), typeof(Func<string>) };
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+            => new DeviQuestCustomTask(argsWithoutCommand[0] as Func<bool>, argsWithoutCommand[1] as Func<string>);
+    }
+
+    internal sealed class CreateQuestRewardCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "DeviReward";
+            yield return "CreateReward";
+            yield return "CreateDeviReward";
+            yield return "CreateDeviQuestReward";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            yield return typeof(int);
+            yield return typeof(int);
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            var id = (int)argsWithoutCommand[0];
+            var stack = (int)argsWithoutCommand[1];
+
+            return new DeviQuestReward(id, stack);
+        }
+    }
+
+    internal sealed class RegisterPassiveItemCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "AddPassiveItem";
+            yield return "RegisterPassiveItem";
+            yield return "AddPassiveInventoryItem";
+            yield return "RegisterPassiveInventoryItem";
+            yield return "AddInventoryItem";
+            yield return "RegisterInventoryItem";
+        }
+
+        public override IEnumerable<Type> GetInputTypes()
+        {
+            yield return typeof(int); // type
+        }
+
+        protected override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            var id = (int)argsWithoutCommand[0];
+            if (id.IsWithinBounds(ContentSamples.ItemsByType.Count))
+            {
+                SoulsItemSets.HasPassiveInventoryEffects[id] = true;
+                return true;
+            }
+            return false;
         }
     }
 }

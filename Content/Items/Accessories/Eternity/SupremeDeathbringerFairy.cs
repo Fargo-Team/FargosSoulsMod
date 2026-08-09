@@ -55,9 +55,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
-            //player.GetDamage(DamageClass.Generic) += 0.1f;
-            player.AddEffect<AgitatingLensInstall>(Item);
-            //player.AddEffect<DebuffInstallKeyEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
+            //player.AddEffect<AgitatingLensInstall>(Item);
 
             //queen stinger
             player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
@@ -72,12 +71,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             fargoPlayer.QueenStingerItem = Item;
             player.AddEffect<SupremeDashEffect>(Item);
             //if (player.honey)
-                //player.GetArmorPenetration(DamageClass.Generic) += 5;
+            //player.GetArmorPenetration(DamageClass.Generic) += 5;
 
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<LensDashBoost>(Item);
             player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps
@@ -91,13 +89,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SlimyShield>())
-            .AddIngredient(ModContent.ItemType<AgitatingLens>())
-            .AddIngredient(ModContent.ItemType<QueenStinger>())
-            .AddIngredient(ModContent.ItemType<Deerclawps>())
-            .AddIngredient(ModContent.ItemType<NecromanticBrew>())
+            .AddIngredient<SlimyShield>()
+            .AddIngredient<AgitatingLens>()
+            .AddIngredient<QueenStinger>()
+            .AddIngredient<Deerclawps>()
+            .AddIngredient<NecromanticBrew>()
             .AddIngredient(ItemID.HellstoneBar, 10)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
 
             .AddTile(TileID.DemonAltar)
 

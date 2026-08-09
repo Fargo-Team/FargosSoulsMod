@@ -1,10 +1,8 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
@@ -68,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override Header ToggleHeader => null;
         public static void SpectreRevive(Player player)
-        {   
+        {
             if (!Main.dedServ)
                 SoundEngine.PlaySound(FargosSoundRegistry.SpectreRevive, player.Center);
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -128,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 Revive(player.statLifeMax2 / 2 > 300 ? player.statLifeMax2 / 2 : 300, 10800);
                 //if (player.HasEffect<SpectreOnHitEffect>())
-                 //   XWay(30, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, spiritDamage, 0, player.whoAmI);
+                //   XWay(30, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, spiritDamage, 0, player.whoAmI);
             }
             else if (modPlayer.TerrariaSoul)
             {

@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = npc.life < npc.lifeMax / 3 ? Color.Red : Color.LightSkyBlue;
                         Projectile.Center = npc.direction < 0 ? npc.TopLeft : npc.TopRight;
                     }
-                        
+
                     break;
 
                 default:
@@ -375,7 +375,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.Transform);
                 GameShaders.Misc["HallowBoss"].Apply(new Terraria.DataStructures.DrawData?());
 
-                
+
                 int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
                 Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

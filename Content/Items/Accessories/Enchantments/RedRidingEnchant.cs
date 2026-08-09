@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.HuntressAltHead)
                 .AddIngredient(ItemID.HuntressAltShirt)
                 .AddIngredient(ItemID.HuntressAltPants)
-                .AddIngredient(null, "HuntressEnchant")
+                .AddIngredient<HuntressEnchant>()
                 .AddIngredient(ItemID.DD2ExplosiveTrapT3Popper)
                 .AddIngredient(ItemID.DD2BetsyBow)
 

@@ -1,31 +1,42 @@
-﻿using System;
-using System.Linq;
-using System.Reflection;
-using FargowiltasSouls.Common.Collections;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
-using FargowiltasSouls.Content.Tiles;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using ReLogic.Graphics;
+using System;
+using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Achievements;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Drawing;
+using Terraria.GameContent.Events;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ObjectData;
 using Terraria.UI;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
@@ -34,11 +45,11 @@ namespace FargowiltasSouls
 {
     public partial class FargowiltasSouls : ICustomDetourProvider
     {
-        private static readonly MethodInfo? CombinedHooks_ModifyHitNPCWithProj_Method = typeof(CombinedHooks).GetMethod("ModifyHitNPCWithProj", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo? CombinedHooks_ModifyHitNPCWithProj_Method = typeof(CombinedHooks).GetMethod("ModifyHitNPCWithProj", FargoSoulsUtil.UniversalBindingFlags);
 
         private static readonly MethodInfo? On_Player_PickAmmo_Method = typeof(Player).GetMethod("PickAmmo", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        private static readonly MethodInfo? On_TileLoader_PickPowerCheck_Method = typeof(TileLoader).GetMethod("PickPowerCheck", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo? On_TileLoader_PickPowerCheck_Method = typeof(TileLoader).GetMethod("PickPowerCheck", FargoSoulsUtil.UniversalBindingFlags);
 
         public delegate void Orig_CombinedHooks_ModifyHitNPCWithProj(Projectile projectile, NPC nPC, ref NPC.HitModifiers modifiers);
 
@@ -51,17 +62,20 @@ namespace FargowiltasSouls
         public void LoadDetours()
         {
             On_Item.AffixName += AffixName;
+            On_Item.CanFillEmptyAmmoSlot += SpecialAmmosDontDropIntoAmmoSlot;
 
             On_ItemSlot.PickItemMovementAction += AllowSouls;
 
             On_Main.DrawInterface_35_YouDied += DrawInterface_35_YouDied;
             On_Main.DrawMenu += DrawMenu;
-            On_Main.HoverOverNPCs += HoverOverNPCs;
+            On_Main.DrawWalls += DrawWithWalls;
+            //On_Main.HoverOverNPCs += HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo += MouseText_DrawItemTooltip_GetLinesInfo;
 
-            On_NPC.AI_123_Deerclops += AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY += AI_123_Deerclops_TryMakingSpike_FindBestY;
+            On_NPC.SpawnPassiveShadowHands += SpawnPassiveShadowHands;
             On_NPC.SpawnOnPlayer += SetSpawnPlayer;
+            On_NPC.ApplyTileCollision += TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy += TargetClosestBetsy;
 
@@ -83,6 +97,14 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles += HermesBootVisuals;
             On_Player.RocketBootVisuals += RocketBootVisuals;
 
+            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
+            On_Projectile.GetLastPrismHue += GetLastPrismHue;
+
+            On_ScreenObstruction.Draw += BloodthirstyDraw;
+            On_ScreenObstruction.Update += BloodthirstyUpdate;
+
+            On_UnlockableNPCEntryIcon.Update += CheckPortrait;
+
             On_Projectile.AI_019_Spears_GetExtensionHitbox += AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget += AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage += PhantasmArrowRainFix;
@@ -93,26 +115,24 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
-
-            On_Projectile.GetLastPrismHue += GetLastPrismHue;
-
-            On_Projectile.GetFairyQueenWeaponsColor += On_Projectile_GetFairyQueenWeaponsColor;
         }
 
         public void UnloadDetours()
         {
             On_Item.AffixName -= AffixName;
+            On_Item.CanFillEmptyAmmoSlot -= SpecialAmmosDontDropIntoAmmoSlot;
 
             On_ItemSlot.PickItemMovementAction -= AllowSouls;
 
             On_Main.DrawInterface_35_YouDied -= DrawInterface_35_YouDied;
             On_Main.DrawMenu -= DrawMenu;
-            On_Main.HoverOverNPCs -= HoverOverNPCs;
+            On_Main.DrawWalls -= DrawWithWalls;
+            //On_Main.HoverOverNPCs -= HoverOverNPCs;
             On_Main.MouseText_DrawItemTooltip_GetLinesInfo -= MouseText_DrawItemTooltip_GetLinesInfo;
 
-            On_NPC.AI_123_Deerclops -= AI_123_Deerclops;
             On_NPC.AI_123_Deerclops_TryMakingSpike_FindBestY -= AI_123_Deerclops_TryMakingSpike_FindBestY;
             On_NPC.SpawnOnPlayer -= SetSpawnPlayer;
+            On_NPC.ApplyTileCollision -= TileCollisionNPC;
 
             On_NPCUtils.TargetClosestBetsy -= TargetClosestBetsy;
 
@@ -134,6 +154,14 @@ namespace FargowiltasSouls
             On_Player.SpawnFastRunParticles -= HermesBootVisuals;
             On_Player.RocketBootVisuals -= RocketBootVisuals;
 
+            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
+
+            On_ScreenObstruction.Draw -= BloodthirstyDraw;
+            On_ScreenObstruction.Update -= BloodthirstyUpdate;
+
+            On_UnlockableNPCEntryIcon.Update -= CheckPortrait;
+
             On_Projectile.AI_019_Spears_GetExtensionHitbox -= AI_019_Spears_GetExtensionHitbox;
             On_Projectile.AI_130_FlameBurstTower_FindTarget -= AI_130_FlameBurstTower_FindTarget;
             //On_Projectile.Damage -= PhantasmArrowRainFix;
@@ -144,9 +172,36 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops -= JungleHerbDrop;
             On_WorldGen.MakeDungeon -= CheckBricks;
+        }
 
-            On_Projectile.GetLastPrismHue -= GetLastPrismHue;
-            On_Projectile.GetFairyQueenWeaponsColor -= On_Projectile_GetFairyQueenWeaponsColor;
+        private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
+        {
+            int offScreenRange = Main.offScreenRange;
+            Vector2 screenPosition = Main.screenPosition;
+            int screenWidth = Main.screenWidth;
+            int screenHeight = Main.screenHeight;
+            Vector2 vector = new Vector2(offScreenRange, offScreenRange);
+            int num5 = (int)((screenPosition.X - vector.X) / 16f - 1f);
+            int num6 = (int)((screenPosition.X + (float)screenWidth + vector.X) / 16f) + 2;
+            int num7 = (int)((screenPosition.Y - vector.Y) / 16f - 1f);
+            int num8 = (int)((screenPosition.Y + (float)screenHeight + vector.Y) / 16f) + 5;
+            int num9 = offScreenRange / 16;
+            int num10 = offScreenRange / 16;
+            Point screenOverdrawOffset = Main.GetScreenOverdrawOffset();
+
+            for (int i = num7 - num10 + screenOverdrawOffset.Y; i < num8 + num10 - screenOverdrawOffset.Y; i++)
+            {
+                for (int j = num5 - num9 + screenOverdrawOffset.X; j < num6 + num9 - screenOverdrawOffset.X; j++)
+                {
+                    Tile tile = Framing.GetTileSafely(j, i);
+
+                    if (tile.HasTile && tile.TileType == ModContent.TileType<TentTile>())
+                        if (TileObjectData.IsTopLeft(tile))
+                            TentTile.DrawBack(j, i);
+                }
+            }
+
+            orig(self);
         }
 
         private Color On_Projectile_GetFairyQueenWeaponsColor(On_Projectile.orig_GetFairyQueenWeaponsColor orig, Projectile self, float alphaChannelMultiplier, float lerpToWhite, float? rawHueOverride)
@@ -198,6 +253,28 @@ namespace FargowiltasSouls
         {
             orig(plr, Type);
 
+        }
+
+        private void TileCollisionNPC(On_NPC.orig_ApplyTileCollision orig, NPC self, bool fall, Vector2 cPosition, int cWidth, int cHeight)
+        {
+            bool disableVanillaCollision = false;
+            if (WorldSavingSystem.EternityMode)
+            {
+                switch (self.type)
+                {
+                    case NPCID.GiantTortoise:
+                    case NPCID.IceTortoise:
+                        disableVanillaCollision = !GiantTortoise.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+
+                    case NPCID.GiantShelly:
+                    case NPCID.GiantShelly2:
+                        disableVanillaCollision = !GiantShelly.ApplyTileCollisionDetour(self, fall, cPosition, cWidth, cHeight);
+                        break;
+                }
+            }
+            if (!disableVanillaCollision)
+                orig(self, fall, cPosition, cWidth, cHeight);
         }
 
         private int AllowSouls(On_ItemSlot.orig_PickItemMovementAction orig, Item[] inv, int context, int slot, Item checkItem)
@@ -271,7 +348,7 @@ namespace FargowiltasSouls
 
             //Main.NewText($"{x} {y}");
 
-            int revitalizerType = ModContent.TileType<LifeRevitalizerPlaced>();
+            int revitalizerType = ModContent.TileType<LifeRevitalizerTile>();
             for (int i = -1; i <= 1; i++)
             {
                 for (int j = -3; j <= -1; j++)
@@ -295,17 +372,14 @@ namespace FargowiltasSouls
             Terraria.On_Player.orig_AddBuff orig,
             Player self, int type, int timeToAdd, bool quiet, bool foodHack)
         {
-            if (WorldSavingSystem.EternityMode && DeerclopsAICurrentlyRunning is NPC deer && deer.ai[0] == 3 && type == BuffID.Slow && timeToAdd == 720)
-                return; // Remove stupid Slow debuff from deer
             FargoSoulsPlayer modPlayer = self.FargoSouls();
             if (Main.debuff[type]
                 && timeToAdd > 3 //dont affect auras
                 && !Main.buffNoTimeDisplay[type] //dont affect hidden time debuffs
                 && !BuffID.Sets.NurseCannotRemoveDebuff[type] //only affect debuffs that nurse can cleanse
-                && (modPlayer.ParryDebuffImmuneTime > 0
-                    || modPlayer.ImmuneToDamage
+                && (modPlayer.ImmuneToDamage
                     || modPlayer.MonkDashing > 0
-                    || modPlayer.TitaniumDRBuff)
+                    || modPlayer.TitaniumDR)
                 && modPlayer.TurtleShellHP > 0
                 && SoulsBuffSets.Debuffs[type])
             {
@@ -358,6 +432,15 @@ namespace FargowiltasSouls
                 return false;
             else return orig(self);
         }*/
+
+        public bool SpecialAmmosDontDropIntoAmmoSlot(On_Item.orig_CanFillEmptyAmmoSlot orig, Item self)
+        {
+            if (self.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed
+                or ItemID.RottenChunk or ItemID.Bone)
+                return false;
+
+            return orig(self);
+        }
 
         public static string AffixName(On_Item.orig_AffixName orig, Item self)
         {
@@ -588,6 +671,13 @@ namespace FargowiltasSouls
             return num;
         }
 
+        private static void SpawnPassiveShadowHands(On_NPC.orig_SpawnPassiveShadowHands orig, NPC self, float lifePercent, int shadowHandDamage)
+        {
+            if (self.TryGetGlobalNPC(out Deerclops clops) && clops.RunEmodeAI)
+                return;
+            orig(self, lifePercent, shadowHandDamage);
+        }
+
         private static void PreventGillsDrowning(On_Player.orig_CheckDrowning orig, Player player)
         {
             bool hadGills = false;
@@ -649,21 +739,23 @@ namespace FargowiltasSouls
                 }
             }
         }
+
         private void ApplyTouchDamage(On_Player.orig_ApplyTouchDamage orig, Player self, int tileId, int x, int y)
         {
-            if (((tileId == TileID.Cactus && Main.dontStarveWorld) || tileId == TileID.RollingCactus) && self.HasEffect<CactusPassiveEffect>())
-                return;
             if (self.FargoSouls().PureHeart && (tileId == TileID.CorruptThorns || tileId == TileID.CrimsonThorns || tileId == TileID.JungleThorns)) //leave out plantera thorns
                 return;
             orig(self, tileId, x, y);
         }
+
         public void RemoveAnnoyingNPCDebuffs(On_Player.orig_StatusFromNPC orig, Player self, NPC npc)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
             {
-                if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand or NPCID.Creeper or NPCID.BrainofCthulhu)
+                if (npc.type is NPCID.SkeletronHead or NPCID.SkeletronHand)
                     return;
-                if (npc.type is NPCID.QueenBee or NPCID.Bee && NPC.AnyNPCs(NPCID.QueenBee))
+                if (npc.type is NPCID.Creeper or NPCID.BrainofCthulhu)
+                    return;
+                if (npc.type == NPCID.QueenBee || (npc.type is NPCID.Bee or NPCID.BeeSmall && EModeGlobalNPC.beeBoss != -1))
                     return;
             }
             orig(self, npc);
@@ -671,61 +763,156 @@ namespace FargowiltasSouls
 
         private void HermesBootVisuals(On_Player.orig_SpawnFastRunParticles orig, Player self)
         {
-            if (self.HasEffect<RunSpeed>())
+            //normally these only display when accessory visibility is on but that is lame and cringe imo
+            int num = self.gravDir == -1f ? -self.height : 0;
+            Vector2 dustPos = new(self.position.X - 4f, self.position.Y + (float)self.height + (float)num);
+
+            if (self.HasEffect<RunSpeed>()) //supersonic soul
             {
-                int num = self.gravDir == -1f ? -self.height : 0;
-
-                if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
-                {
-                    SoundEngine.PlaySound(self.hermesStepSound.Style, self.position);
-                    self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
-                }
-
-                Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
+                /*Dust e = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y), self.width + 8, self.height, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 4f);
                 e.noGravity = true;
                 e.velocity.X = e.velocity.X * 0.2f;
                 e.velocity.Y = e.velocity.Y * 0.2f;
                 e.scale += Main.rand.Next(-5, 3) * 0.1f;
                 e.color = SupersonicSoul.ItemColor;
-                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+                e.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);*/
 
-                Dust d = Dust.NewDustDirect(new Vector2(self.position.X - 4f, self.position.Y + (float)self.height + (float)num), self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
-                d.velocity.X = d.velocity.X * 0.2f;
-                d.velocity.Y = -1.5f - Main.rand.NextFloat() * 0.5f;
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, DustID.SparksMech, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, Scale: 3f);
+                d.velocity.X *= 0.2f;
+                d.velocity.Y = -1f - Main.rand.NextFloat() * 0.5f;
                 d.fadeIn = 3.5f;
                 d.noGravity = true;
                 d.color = SupersonicSoul.ItemColor;
                 d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
+            }
+            else if (self.FargoSouls().AeolusBootEffects)
+            {
+                Vector2 positionInWorld = new Vector2(self.position.X, self.position.Y + (float)self.height - 2f) + new Vector2(self.width * Main.rand.NextFloat(), 6f * Main.rand.NextFloat());
+                Vector2 movementVector = Main.rand.NextVector2Circular(0.8f, 0.8f);
+                if (movementVector.Y > 0f)
+                    movementVector.Y *= -1f;
 
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, DustID.FireworksRGB, (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, 100, Color.Lerp(Color.Plum, Color.LimeGreen, Main.rand.NextFloat() * 0.3f), 0.66f);
+                d.noGravity = true;
+                d.velocity *= 0.25f;
+                d.velocity.Y -= 0.5f;
+                d.velocity -= self.velocity * 0.5f;
+                d.position += d.velocity * 4f;
+                d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                if (Main.rand.NextBool(5))
+                    d.fadeIn = 0.8f;
+
+                if (self.miscCounter % 2 == 0)
+                {
+                    ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.ShimmerBlock, new ParticleOrchestraSettings
+                    {
+                        PositionInWorld = positionInWorld,
+                        MovementVector = movementVector
+                    }, self.whoAmI);
+                }
+            }
+            else if (self.FargoSouls().ZephyrusBootEffects)
+            {
+                Dust d = Dust.NewDustDirect(dustPos, self.width + 8, 4, ModContent.DustType<ZephyrusDust>(), (0f - self.velocity.X) * 0.5f, self.velocity.Y * 0.5f, 50, Scale: 1.5f);
+                d.velocity *= 0.2f;
+                d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+            }
+            else
+            {
+                orig(self);
                 return;
             }
-            orig(self);
+
+            if (self.runSoundDelay == 0 && self.velocity.Y == 0f)
+            {
+                SoundEngine.PlaySound(self.hermesStepSound.Style, self.position);
+                self.runSoundDelay = self.hermesStepSound.IntendedCooldown;
+            }
         }
 
         private void RocketBootVisuals(On_Player.orig_RocketBootVisuals orig, Player self)
         {
-            if (self.HasEffect<SupersonicRocketBoots>())
+            int offsetY = self.gravDir == -1f ? 4 : self.height;
+            for (int i = 0; i < 2; i++)
             {
-                int offsetY = self.gravDir == -1f ? 4 : self.height;
-                for (int i = 0; i < 2; i++)
-                {
-                    int num2 = (i == 0) ? 2 : (-2);
-                    Vector2 vector = new Vector2((float)(-num2) - self.velocity.X * 0.3f, 2f * self.gravDir - self.velocity.Y * 0.3f);
-                    Rectangle r = (i != 0) ? new Rectangle((int)self.position.X + self.width - 4, (int)self.position.Y + offsetY - 10, 8, 8) : new Rectangle((int)self.position.X - 4, (int)self.position.Y + offsetY - 10, 8, 8);
-                    if (self.direction == -1)
-                        r.X -= 4;
+                int num2 = (i == 0) ? 2 : (-2);
+                Vector2 vector = new((float)(-num2) - self.velocity.X * 0.3f, 2f * self.gravDir - self.velocity.Y * 0.3f);
+                Rectangle r = (i != 0) ? new Rectangle((int)self.position.X + self.width - 4, (int)self.position.Y + offsetY - 10, 8, 8) : new Rectangle((int)self.position.X - 4, (int)self.position.Y + offsetY - 10, 8, 8);
+                if (self.direction == -1)
+                    r.X -= 4;
 
+                if (self.HasEffect<SupersonicRocketBoots>())
+                {
                     Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, DustID.SparksMech, Scale: 3f);
                     d.color = SupersonicSoul.ItemColor;
                     d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.ColorOnlyDye);
                     d.velocity += vector;
                     d.fadeIn = 3.5f;
                 }
-
-                return;
+                else if (self.FargoSouls().AeolusBootEffects)
+                {
+                    r.Y += 2 * (int)self.gravDir;
+                    Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, DustID.FireworksRGB, 0f, 0f, 100, Color.Lerp(Color.Plum, Color.LimeGreen, Main.rand.NextFloat() * 0.3f), 0.66f);
+                    d.noGravity = true;
+                    d.velocity *= 0.25f;
+                    d.velocity -= self.velocity * 0.5f;
+                    d.velocity += vector * 0.5f;
+                    d.position += d.velocity * 4f;
+                    d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                    if (Main.rand.NextBool(5))
+                        d.fadeIn = 0.8f;
+                }
+                else if (self.FargoSouls().ZephyrusBootEffects)
+                {
+                    Dust d = Dust.NewDustDirect(r.TopLeft(), r.Width, r.Height, ModContent.DustType<ZephyrusDust>(), 0f, 0f, 20, default(Color), 1.5f);
+                    d.shader = GameShaders.Armor.GetSecondaryShader(self.cShoe, self);
+                    d.velocity += vector;
+                    d.velocity *= 0.1f;
+                }
+                else if (i == 0) orig(self);
             }
+        }
 
-            orig(self);
+        public static void BloodthirstyUpdate(On_ScreenObstruction.orig_Update orig)
+        {
+            orig();
+
+            if (!Main.gameMenu)
+            {
+                float targetvalue = 0f;
+                float amount = 0.1f;
+                if (Main.LocalPlayer.FargoSouls().Bloodthirsty)
+                {
+                    targetvalue = 0.5f;
+                    amount = 0.2f;
+                }
+                Main.LocalPlayer.FargoSouls().BloodthirstyObstruction = MathHelper.Lerp(Main.LocalPlayer.FargoSouls().BloodthirstyObstruction, targetvalue, amount);
+            }
+        }
+
+        public static void BloodthirstyDraw(On_ScreenObstruction.orig_Draw orig, SpriteBatch spriteBatch)
+        {
+            orig(spriteBatch);
+
+            if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
+            {
+                Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                int num = orb.Width;
+                int num2 = 10;
+                Rectangle rect = Main.LocalPlayer.getRect();
+                rect.Inflate((num - rect.Width) / 2, (num - rect.Height) / 2 + num2 / 2);
+                rect.Offset(-(int)Main.screenPosition.X, -(int)Main.screenPosition.Y + (int)Main.LocalPlayer.gfxOffY - num2);
+                Rectangle destinationRectangle = Rectangle.Union(new Rectangle(0, 0, 1, 1), new Rectangle(rect.Right - 1, rect.Top - 1, 1, 1));
+                Rectangle destinationRectangle2 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, 0, 1, 1), new Rectangle(rect.Right, rect.Bottom - 1, 1, 1));
+                Rectangle destinationRectangle3 = Rectangle.Union(new Rectangle(Main.screenWidth - 1, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left, rect.Bottom, 1, 1));
+                Rectangle destinationRectangle4 = Rectangle.Union(new Rectangle(0, Main.screenHeight - 1, 1, 1), new Rectangle(rect.Left - 1, rect.Top, 1, 1));
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle2, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle3, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, destinationRectangle4, new Rectangle(0, 0, 1, 1), color);
+                spriteBatch.Draw(orb, rect, color);
+            }
         }
 
         public double IgnorePlayerImmunityCooldowns(On_Player.orig_Hurt_PlayerDeathReason_int_int_refHurtInfo_bool_bool_int_bool_float_float_float orig, Player self, PlayerDeathReason damageSource, int Damage, int hitDirection, out Player.HurtInfo info, bool pvp, bool quiet, int cooldownCounter, bool dodgeable, float armorPenetration, float scalingArmorPenetration, float knockback)
@@ -767,7 +954,7 @@ namespace FargowiltasSouls
             {
                 int tile = (int)EModeGlobalTile.CaptureTileTypeBeingMined;
                 if (Main.tileAxe[tile] || (sItem.pick == 0 && Main.tileHammer[tile]))
-                { //Miner Enchantment
+                {// Miner Enchantment
                     float speedMult = self.FargoSouls().ForceEffect<MinerEnchant>() ? 0.25f : 0.5f; // This affects useTime
                     orig(self, sItem, multiplier * speedMult, callUseItem);
                     return;
@@ -778,7 +965,7 @@ namespace FargowiltasSouls
         private void MinerEnchWallHammerSpeed(On_Player.orig_ItemCheck_UseMiningTools_TryHittingWall orig, Player self, Item sItem, int wX, int wY)
         {
             if (self.FargoSouls().MiningImmunity)
-            { //Miner Enchantment
+            {// Miner Enchantment
                 float speedMult = self.FargoSouls().ForceEffect<MinerEnchant>() ? 0.25f : 0.5f;
                 int time = sItem.useTime;
                 sItem.useTime = (int)Math.Max(1, sItem.useTime * speedMult);
@@ -795,15 +982,9 @@ namespace FargowiltasSouls
             }
             orig(target, pickPower, ref damage);
         }
-        private void AI_123_Deerclops(On_NPC.orig_AI_123_Deerclops orig, NPC self)
-        {
-            DeerclopsAICurrentlyRunning = self;
-            orig(self); // Capture whether Deerclops is the one currently inflicting a debuff or the sorts.
-            DeerclopsAICurrentlyRunning = null;
-        }
         private void StatusPlayer(On_Projectile.orig_StatusPlayer orig, Projectile self, int playerIndex)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (WorldSavingSystem.EternityMode && WorldSavingSystem.EternityVanillaBehaviour)
             {
                 if (self.type == ProjectileID.DeerclopsIceSpike && self.GetSourceNPC()?.type == NPCID.Deerclops)
                     return; // Remove annoying Frozen debuff from EMode+ Deer spikes
@@ -814,28 +995,19 @@ namespace FargowiltasSouls
             }
             orig(self, playerIndex);
         }
-        private void HoverOverNPCs(On_Main.orig_HoverOverNPCs orig, Main self, Rectangle mouseRectangle)
-        {
-            orig(self, mouseRectangle);
-            if (WorldSavingSystem.EternityMode && WallofFleshEye.realLife > -1 && WallofFleshEye.realImmune != null)
-            {
-                Main.npc[WallofFleshEye.realLife].dontTakeDamage = (bool)WallofFleshEye.realImmune;
-                WallofFleshEye.realLife = -1;
-                WallofFleshEye.realImmune = null;
-            }
-        }
+        private static readonly FieldInfo? Mount_active_FieldInfo = typeof(Mount).GetField("_active", FargoSoulsUtil.UniversalBindingFlags);
         public void DontDismountOnGrappleShoot(On_Player.orig_QuickGrapple orig, Player self)
         {
             bool check = false;
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, false);
+                Mount_active_FieldInfo?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, true);
+                Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
         public void DontDismountOnGrappleLand(On_Player.orig_GrappleMovement orig, Player self)
@@ -844,20 +1016,33 @@ namespace FargowiltasSouls
             if (self.FargoSouls().SquireEnchantItem != null && self.mount.Active)
             {
                 check = true;
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, false);
+                Mount_active_FieldInfo?.SetValue(self.mount, false);
             }
             orig(self);
             if (check)
             {
-                typeof(Mount).GetField("_active", LumUtils.UniversalBindingFlags)?.SetValue(self.mount, true);
+                Mount_active_FieldInfo?.SetValue(self.mount, true);
             }
         }
+
+        public void CheckPortrait(On_UnlockableNPCEntryIcon.orig_Update orig, UnlockableNPCEntryIcon self, BestiaryUICollectionInfo providedInfo, Rectangle hitbox, EntryIconDrawSettings settings)
+        {
+            // Red PLEASE make any of your variables public for the love of all that is good in the world
+            NPC? npc = (NPC?)typeof(UnlockableNPCEntryIcon).GetField("_npcCache", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(self);
+            if (npc != null)
+            {
+                npc.FargoSouls().BestiaryHovered = settings.IsHovered;
+                npc.FargoSouls().IsABestiaryPreview = !settings.IsPortrait;
+            }
+            orig(self, providedInfo, hitbox, settings);
+        }
+
         private int AI_130_FlameBurstTower_FindTarget(On_Projectile.orig_AI_130_FlameBurstTower_FindTarget orig, Projectile self, float sentryRadius, float angleRatioMax, Vector2 sentryPosition, bool canChangeDirection)
         {
             int value = orig(self, sentryRadius, angleRatioMax, sentryPosition, canChangeDirection);
             if (!EmodeItemBalance.HasEmodeChange(Main.player[self.owner], self.FargoSouls().SourceItemType).Contains("FlameburstSentry"))
             {
-                
+
             }
             else
             {

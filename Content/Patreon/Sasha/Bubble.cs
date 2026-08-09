@@ -1,7 +1,7 @@
-using System;
-using System.IO;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,17 +14,22 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
         private float ShootSpeed;
         public override void SetDefaults()
         {
-            Projectile.CloneDefaults(ProjectileID.Bubble);
+            Projectile.width = Projectile.height = 14;
+            Projectile.friendly = true;
+            Projectile.aiStyle = ProjAIStyleID.Bubble;
             AIType = ProjectileID.Bubble;
+            Projectile.timeLeft = 100;
+            Projectile.ignoreWater = true;
+
             Projectile.DamageType = DamageClass.Magic;
             Projectile.penetrate = -1;
             Projectile.extraUpdates = 1;
-
+            Projectile.alpha = 100;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 7;
         }
 
-        public override Color? GetAlpha(Color lightColor) => Color.White;
+        public override Color? GetAlpha(Color lightColor) => base.GetAlpha(lightColor);
 
         public override void OnSpawn(IEntitySource source)
         {
@@ -35,15 +40,28 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 Projectile.DamageType = DamageClass.Ranged;
                 Projectile.usesIDStaticNPCImmunity = false;
                 Projectile.idStaticNPCHitCooldown = -1;
-                Projectile.timeLeft /= 2;
+                Projectile.timeLeft = Main.rand.Next(45, 56);
             }
         }
 
-        public override bool? CanDamage()
+        public override void AI()
         {
-            if (Ranged)
-                return false;
-            return base.CanDamage();
+            if (!Main.dedServ)
+                Lighting.AddLight(Projectile.Center, TorchID.Pink);
+
+            Projectile.alpha = 100;
+            Projectile.scale = 1;
+        }
+
+        public override bool? CanDamage() => Ranged ? false : base.CanDamage();
+
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.velocity.X != oldVelocity.X)
+                Projectile.velocity.X = -oldVelocity.X;
+            if (Projectile.velocity.Y != oldVelocity.Y)
+                Projectile.velocity.Y = -oldVelocity.Y;
+            return false;
         }
 
         public override void OnKill(int timeLeft)
@@ -53,6 +71,7 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 int Type = (int)Projectile.ai[2];
                 if (!Ranged)
                 {
+                    SoundEngine.PlaySound(SoundID.Item85, Projectile.Center);
                     Vector2 speed = 5f * Vector2.UnitX.RotatedByRandom(2 * Math.PI);
                     for (int i = 0; i < 4; i++)
                     {
@@ -69,9 +88,24 @@ namespace FargowiltasSouls.Content.Patreon.Sasha
                 }
                 else if (Type > 0 && Type <= ProjectileLoader.ProjectileCount)
                 {
+                    SoundEngine.PlaySound(SoundID.Item96, Projectile.Center);
+                    int num347 = Main.rand.Next(5, 9);
+                    for (int num348 = 0; num348 < num347; num348++)
+                    {
+                        Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.BubbleBurst_Pink, Alpha: 100, Scale: 1.4f);
+                        d.velocity *= 2f;
+                        d.position = Vector2.Lerp(d.position, Projectile.Center, 0.5f);
+                        d.noGravity = true;
+                    }
+
                     Vector2 velocity = Vector2.Normalize(Main.MouseWorld - Projectile.Center);
                     velocity *= ShootSpeed;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, Type, Projectile.damage, Projectile.knockBack);
+                    int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, Type, Projectile.damage, Projectile.knockBack);
+                    if (p.IsWithinBounds(Main.maxProjectiles))
+                    {
+                        //fix incorrect rotation on first frame of spawn
+                        Main.projectile[p].rotation = velocity.ToRotation() + MathHelper.PiOver2;
+                    }
                 }
             }
         }

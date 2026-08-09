@@ -1,12 +1,8 @@
-﻿using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.BossBars
@@ -15,14 +11,15 @@ namespace FargowiltasSouls.Content.BossBars
     {
         private int bossHeadIndex = -1;
         public override Asset<Texture2D> GetIconTexture(ref Microsoft.Xna.Framework.Rectangle? iconFrame)
-        {   
-           if (bossHeadIndex != -1)
-           {
-              return TextureAssets.NpcHeadBoss[bossHeadIndex];
-           }
-           return null;
+        {
+            if (bossHeadIndex != -1)
+            {
+                return TextureAssets.NpcHeadBoss[bossHeadIndex];
+            }
+            return null;
         }
 
+        /*
         public Asset<Texture2D> Frame;
 
         public Asset<Texture2D> Bars;
@@ -114,7 +111,7 @@ namespace FargowiltasSouls.Content.BossBars
                     BigProgressBarHelper.DrawHealthText(spriteBatch, barPosition, textOffset, life, lifeMax);
             }
             return false;
-        }
+        }*/
 
         public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
         {
@@ -124,7 +121,7 @@ namespace FargowiltasSouls.Content.BossBars
 
             life = npc.life;
             lifeMax = npc.lifeMax;
-                    
+
 
             bossHeadIndex = npc.GetBossHeadTextureIndex();
             return true;

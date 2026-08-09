@@ -5,11 +5,9 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
@@ -26,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
              AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<DiveEffect>(),
-             AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>(),
+             AccessoryEffectLoader.GetEffect<FusedLensInstall>(),
              AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>(),
              AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
              AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
@@ -105,12 +103,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.AddEffect<PlatformFallthroughEffect>(Item);
 
             //if (player.AddEffect<SlimyShieldEffect>(Item))
-                //player.FargoSouls().SlimyShieldItem = Item;
+            //player.FargoSouls().SlimyShieldItem = Item;
 
             //agitating lens
             //player.AddEffect<AgitatingLensEffect>(Item);
             //player.AddEffect<AgitatingLensInstall>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
 
             //queen stinger
             //player.honey = true;
@@ -127,7 +125,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //necromantic brew
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<LensDashBoost>(Item);
 
             //deerclawps
             player.buffImmune[BuffID.Slow] = true;
@@ -194,7 +191,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             fargoPlayer.DubiousCircuitry = true;
             player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
             player.AddEffect<RemoteControlDR>(Item);
             //player.AddEffect<ProbeMinionEffect>(Item);
             player.AddEffect<RemoteLightningEffect>(Item);
@@ -294,16 +290,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SinisterIcon>())
-            .AddIngredient(ModContent.ItemType<SupremeDeathbringerFairy>())
-            .AddIngredient(ModContent.ItemType<BionomicCluster>())
-            .AddIngredient(ModContent.ItemType<DubiousCircuitry>())
-            .AddIngredient(ModContent.ItemType<PureHeart>())
+            .AddIngredient<SinisterIcon>()
+            .AddIngredient<SupremeDeathbringerFairy>()
+            .AddIngredient<BionomicCluster>()
+            .AddIngredient<DubiousCircuitry>()
+            .AddIngredient<PureHeart>()
             .AddRecipeGroup("FargowiltasSouls:AnyLithosphericLantern")
-            .AddIngredient(ModContent.ItemType<VerdantDoomsayerMask>())
-            .AddIngredient(ModContent.ItemType<HeartoftheMasochist>())
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 15)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 15)
+            .AddIngredient<VerdantDoomsayerMask>()
+            .AddIngredient<MarkoftheMaster>()
+            .AddIngredient<DeviatingEnergy>(15)
+            .AddIngredient<AbomEnergy>(15)
 
             .AddTile<CrucibleCosmosSheet>()
 

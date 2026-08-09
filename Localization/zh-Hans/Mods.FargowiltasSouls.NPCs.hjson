@@ -148,6 +148,7 @@ MutantBoss_April.DisplayName: 弑神者，亚利姆
 
 MutantBoss: {
 	DisplayName: 突变体
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
@@ -358,6 +359,8 @@ BanishedBaron: {
 	}
 
 	Slurp: 吸溜
+	// Weather: Hurricane
+	// FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {
@@ -440,6 +443,17 @@ ReleasedAbom: {
 	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
+Tyrantlion: {
+	// DisplayName: Tyrantlion
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm
+		// DespawnMessage: Tyrantlion burrows back into the sand...
+		// KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
 // BloodPuddle.DisplayName: Blood Puddle
 // SoulVortex.DisplayName: Soul Vortex
 // CactusMimic.DisplayName: Cactus Mimic
@@ -449,3 +463,23 @@ ReleasedAbom: {
 // GoblinBarrel.DisplayName: Goblin Barrel
 // AbomCage.DisplayName: Caged Abominationn
 // VagrantSoul.DisplayName: Vagrant Soul
+// ShadowMaster.DisplayName: Shadow Master
+// Harpoyle.DisplayName: Harpoyle
+
+Escarghost: {
+	// DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
+// Flonx.DisplayName: Flonx
+// Flunx.DisplayName: Flunx
+// GoblinFlagAura.DisplayName: Goblin Flag Aura
+// SnowElemental.DisplayName: Snow Elemental
+// Wendidog.DisplayName: Wendidog
+// Chipmunk.DisplayName: Chipmunk

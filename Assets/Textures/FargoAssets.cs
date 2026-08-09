@@ -19,14 +19,14 @@ namespace FargowiltasSouls.Assets.Textures
         public static string GetAssetString(string path, string name) => Filepath + path + "/" + name;
 
         /// <summary>
-        /// Shorthand for for grabbing a <see cref="Texture2D"></see>, utilizing Luminance's <see cref="LazyAsset{AssetType}"></see> loading system.
+        /// Shorthand for for grabbing a <see cref="Texture2D"></see>
         /// When attempting to grab an <see cref="Asset{T}"></see>, use .Asset instead of .Value
         /// </summary>
         /// <param name="path"></param>
         /// <param name="name"></param>
         /// <param name="mode"></param>
         /// <returns></returns>
-        public static LazyAsset<Texture2D> GetTexture2D(string path, string name, AssetRequestMode mode = AssetRequestMode.AsyncLoad) => LazyAsset<Texture2D>.Request(GetAssetString(path, name), mode);
+        public static Asset<Texture2D> GetTexture2D(string path, string name, AssetRequestMode mode = AssetRequestMode.AsyncLoad) => ModContent.Request<Texture2D>(GetAssetString(path, name), mode);
 
         //TODO: Change these to use Luminance's LazyAsset loading system.
 
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Assets.Textures
         public static Asset<Texture2D> BloomTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/Bloom");
         public static Asset<Texture2D> BloomParticleTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/BloomParticle");
         public static Asset<Texture2D> BloomFlareTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/BloomFlare");
-		public static Asset<Texture2D> DeviBorderTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/DeviBorder");
+        public static Asset<Texture2D> DeviBorderTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/DeviBorder");
         public static Asset<Texture2D> HardEdgeRing => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/HardEdgeRing");
         public static Asset<Texture2D> SoftEdgeRing => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/SoftEdgeRing");
         public static Asset<Texture2D> Scorch => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/Scorch");
@@ -84,6 +84,8 @@ namespace FargowiltasSouls.Assets.Textures
         public static Asset<Texture2D> MutantStreak => ModContent.Request<Texture2D>(Filepath + "Trails/MutantStreak");
         public static Asset<Texture2D> WillStreak => ModContent.Request<Texture2D>(Filepath + "Trails/WillStreak");
         #endregion
+
+        public static Asset<Texture2D> TentTileBack => ModContent.Request<Texture2D>(Filepath + "Content/Items/Placables/Furniture/" + "TentTile");
 
         /*public class Tiles
         {
@@ -147,12 +149,12 @@ namespace FargowiltasSouls.Assets.Textures
             }
 
         }*/
-        
-        //TODO: Change this to use Luminance's LazyAsset loading system.
+
         public class UI
-        {   
+        {
             public static Asset<Texture2D> CooldownBarTexture => ModContent.Request<Texture2D>(Filepath + "UI/CooldownBar", AssetRequestMode.ImmediateLoad);
             public static Asset<Texture2D> CooldownBarFillTexture => ModContent.Request<Texture2D>(Filepath + "UI/CooldownBarFill", AssetRequestMode.ImmediateLoad);
+            public static Asset<Texture2D> CooldownBarTicksTexture => ModContent.Request<Texture2D>(Filepath + "UI/CooldownBarTicks", AssetRequestMode.ImmediateLoad);
             public static Asset<Texture2D> InactiveDifficulty => ModContent.Request<Texture2D>(Filepath + "UI/InactiveDifficulty", AssetRequestMode.ImmediateLoad);
             public static Asset<Texture2D> InactiveDifficulty_Hover => ModContent.Request<Texture2D>(Filepath + "UI/InactiveDifficulty_Hover", AssetRequestMode.ImmediateLoad);
             public static Asset<Texture2D> EternityModeIcon => ModContent.Request<Texture2D>(Filepath + "UI/EternityModeIcon", AssetRequestMode.ImmediateLoad);

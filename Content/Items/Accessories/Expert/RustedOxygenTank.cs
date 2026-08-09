@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -18,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Item.height = 20;
             Item.rare = ItemRarityID.Expert;
             Item.value = Item.sellPrice(0, 4);
-            
+
             Item.expert = true;
         }
 
@@ -111,7 +110,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Item.height = 20;
             Item.rare = ItemRarityID.Expert;
             Item.value = Item.sellPrice(0, 4);
-            
+
             Item.expert = true;
         }
 

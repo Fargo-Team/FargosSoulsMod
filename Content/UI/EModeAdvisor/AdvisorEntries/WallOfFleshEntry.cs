@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
@@ -12,7 +7,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
     {
         public override void SetStaticDefaults()
         {
-            
+
         }
 
         public override int NPCType => NPCID.WallofFlesh;

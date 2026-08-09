@@ -68,24 +68,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Projectile.velocity.X, Projectile.velocity.Y);
                 Main.dust[d].noGravity = true;
-
-
-                //int d2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, Projectile.velocity.X, Projectile.velocity.Y);
-                //Main.dust[d2].noGravity = true;
             }
 
             if (Main.rand.NextBool(6))
             {
-                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 50, 0.3f, 0.05f, Main.rand.NextFloat(MathF.Tau));
+                float rot = Main.rand.NextFloat(MathF.Tau);
+                Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.Gray, 50, 0.3f, 0.05f, rot);
+                p.Position -= new Vector2(-28, -28).RotatedBy(p.Rotation + rot);
                 p.Spawn();
-                /*
-                float scaleFactor9 = 0.4f;
-                int i = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position + Main.rand.NextVector2FromRectangle(new(0, 0, Projectile.width, Projectile.height)) * 0.75f, default, Main.rand.Next(61, 64));
-                Gore gore = Main.gore[i];
-                gore.position -= Projectile.velocity * 4;
-                gore.velocity *= scaleFactor9;
-                gore.velocity = -Projectile.velocity * Main.rand.NextFloat(0.5f, 0.9f);
-                */
             }
         }
 

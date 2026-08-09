@@ -1,8 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
@@ -49,11 +48,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         ];
 
         public const int auraDistance = 1400;
+        public bool spawnJumped = false;
+        public bool didDeathrays = false;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Nature");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "自然英灵");
             Main.npcFrameCount[NPC.type] = 14;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
@@ -63,9 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.OnFire,
-                BuffID.Suffocation,
+                BuffID.OnFire
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -93,7 +90,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.height = 120;
             NPC.damage = 105;
             NPC.defense = 100;
-            NPC.lifeMax = 440000;
+            NPC.lifeMax = 200000;
             NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             //NPC.noGravity = true;
@@ -104,9 +101,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.value = Item.buyPrice(5);
             NPC.boss = true;
 
-            /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Champions") : MusicID.OtherworldlyBoss1;
-            SceneEffectPriority = SceneEffectPriority.BossLow;*/
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -315,7 +309,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     NPC.noTileCollide = false;
                     NPC.noGravity = false;
 
-                    if (++NPC.ai[1] > 45)
+                    if (++NPC.ai[1] > 60)
                     {
                         NPC.TargetClosest();
                         NPC.ai[0]++;
@@ -359,6 +353,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                     Main.gore[gore].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
                                 }
                             }
+                        }
+
+                        if (spawnJumped && NPC.ai[3] != 1) // cancel repeat jumps that aren't enrage
+                        {
+                            NPC.TargetClosest();
+                            NPC.ai[0]++;
+                            NPC.ai[1] = NPC.ai[3] == 1 ? 40 : 0;
+                            NPC.ai[2] = 0;
+                            NPC.ai[3] = 0;
+                            NPC.netUpdate = true;
+                            break;
                         }
 
                         int jumpTime = 60;
@@ -423,6 +428,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                 NPC.ai[2] = 0;
                                 NPC.ai[3] = 0;
                                 NPC.netUpdate = true;
+                                spawnJumped = true;
                             }
                         }
                         else if (NPC.ai[1] > jumpTime) //falling
@@ -453,7 +459,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     goto case 0;
 
                 case 3: //decide an attack
-                    if (NPC.ai[2] == 0)
+                    int idleTime = 30;
+                    if (NPC.ai[1] >= idleTime && NPC.ai[2] == 0)
                     {
                         void ActivateHead(int targetHead)
                         {
@@ -506,7 +513,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         }
                     }
 
-                    if (++NPC.ai[1] > 300) //wait
+                    if (++NPC.ai[1] > 300 + idleTime) //wait
                     {
                         NPC.TargetClosest();
                         NPC.ai[0]++;
@@ -539,6 +546,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     goto case 2;
 
                 case 11: //deathrays
+                    if (NPC.GetLifePercent() > 0.5f || didDeathrays)
+                    {
+                        NPC.TargetClosest();
+                        NPC.ai[0]++;
+                        NPC.ai[1] = 0;
+                        NPC.ai[2] = 0;
+                        NPC.ai[3] = 0;
+                        NPC.netUpdate = true;
+                        break;
+                    }
                     if (NPC.ai[2] == 0 && WorldSavingSystem.EternityMode)
                     {
                         NPC.ai[2] = 1;
@@ -576,6 +593,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         NPC.ai[2] = 0;
                         NPC.ai[3] = 0;
                         NPC.netUpdate = true;
+                        didDeathrays = true;
                     }
                     goto case -1;
 

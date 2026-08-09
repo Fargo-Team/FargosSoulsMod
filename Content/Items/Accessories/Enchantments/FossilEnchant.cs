@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -117,9 +116,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             };
 
             bool forceEffect = modPlayer.ForceEffect<FossilEnchant>();
-            Revive(forceEffect ? 200 : 50, 18000);
+            Revive(forceEffect ? 200 : 20, 18000);
             if (player.HasEffect<FossilBones>())
-                XWay(forceEffect ? 20 : 10, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
+                XWay(forceEffect ? 12 : 6, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
         }
     }
     public class FossilBones : AccessoryEffect
@@ -138,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 if (damageCopy < 40)
                     break;
-                damageCopy -= 40 + (10*i);
+                damageCopy -= 40 + (10 * i);
                 float velX = Main.rand.Next(-5, 6) * 3f;
                 float velY = Main.rand.Next(-5, 6) * 3f;
                 Projectile.NewProjectile(GetSource_EffectItem(player), player.position.X + velX, player.position.Y + velY, velX, velY, ModContent.ProjectileType<FossilBone>(), 0, 0f, player.whoAmI);

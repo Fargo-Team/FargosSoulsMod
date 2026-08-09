@@ -1,6 +1,8 @@
+using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
@@ -15,8 +17,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {            
-            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1;           
+        {
+            ItemID.Sets.StaffMinionSlotsRequired[Type] = 1;
         }
 
         public override void SetDefaults()
@@ -37,7 +39,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             //Item.buffType = ModContent.BuffType<BigBrainMinion>();
             //Item.buffTime = 3600;
             Item.autoReuse = true;
-            Item.value = Item.sellPrice(0, 10);
+            Item.value = Item.sellPrice(0, 20);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -53,8 +55,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "BrainStaff")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerBrain"))
+            .AddIngredient<BrainStaff>()
+            .AddIngredient<EnergizerBrain>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

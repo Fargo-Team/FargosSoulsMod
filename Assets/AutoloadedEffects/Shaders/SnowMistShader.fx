@@ -10,6 +10,10 @@ float2 screenSize;
 float2 anchorPoint;
 float2 playerPosition;
 
+float4 darkColor;
+float4 midColor;
+float4 lightColor;
+
 float InverseLerp(float a, float b, float t)
 {
     return saturate((t - a) / (b - a));
@@ -51,10 +55,6 @@ float4 PixelShaderFunction(float4 sampleColor : COLOR0, float2 uv : TEXCOORD0) :
 
     if (opacity <= 0.01)
         return sampleColor;
-
-    float4 darkColor = float4(0.73, 0.94, 0.93, 1);; //blue
-    float4 midColor = float4(0.86, 0.96, 1, 1); //light blue
-    float4 lightColor = float4(1, 1, 1, 1); //white
 
     float colorLerp = fogFalloff;
     float4 color;

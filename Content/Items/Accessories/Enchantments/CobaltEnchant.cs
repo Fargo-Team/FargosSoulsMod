@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddRecipeGroup("FargowiltasSouls:AnyCobaltHead")
                 .AddIngredient(ItemID.CobaltBreastplate)
                 .AddIngredient(ItemID.CobaltLeggings)
-                .AddIngredient(null, "AncientCobaltEnchant")
+                .AddIngredient<AncientCobaltEnchant>()
                 .AddIngredient(ItemID.ScarabBomb, 10)
                 .AddIngredient(ItemID.ExplosivePowder, 50)
 
@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             var modPlayer = player.FargoSouls();
             if (modPlayer.CanCobaltJump || modPlayer.JustCobaltJumped && !player.ExtraJumps.ToArray().Any(j => j.Active))
             {
-                
+
             }
             else
                 player.jumpSpeedBoost += !player.controlDown ? 3.75f : 1f; //+75% / +20% when holding down

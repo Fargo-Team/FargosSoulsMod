@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.UI;
+﻿using Fargowiltas;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -78,7 +79,15 @@ namespace FargowiltasSouls.Content.Items
         }
         public static bool CanToggleEternity() // exists for DLC compat
         {
-            return !LumUtils.AnyBosses();
+            return !FargoUtils.AnyBossAlive();
+        }
+
+        public override void AddRecipes()
+        {
+            Recipe.Create(ModContent.TryFind("FargowiltasMusic", "MainMenuMusicBox", out ModItem box) ? box.Type : ItemID.MusicBox)
+            .AddIngredient(this)
+            .AddIngredient(ItemID.MusicBox)
+            .Register();
         }
     }
 }

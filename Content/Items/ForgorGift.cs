@@ -105,6 +105,9 @@ i forgor"); */
                     WorldSavingSystem.DownedBoss[i] = false;
                 WorldSavingSystem.DownedEater = false;
                 WorldSavingSystem.DownedBrain = false;
+
+                WorldSavingSystem.downedTyrantlion = false;
+                WorldSavingSystem.downedEscarghost = false;
             }
 
             FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.ForgorGift.Message", Color.White);

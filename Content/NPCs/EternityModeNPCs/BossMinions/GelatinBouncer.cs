@@ -1,4 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -24,11 +23,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPCID.Sets.SpecificDebuffImmunity[Type] = NPCID.Sets.SpecificDebuffImmunity[NPCID.QueenSlimeBoss];
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
+                BuffID.Confused
             ]);
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
         public override void SetDefaults()
         {

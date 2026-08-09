@@ -5,7 +5,6 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.NetModules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -20,7 +19,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA
             base.SetStaticDefaults();
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
             NPCID.Sets.BelongsToInvasionOldOnesArmy[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
         public override void SetDefaults()
         {

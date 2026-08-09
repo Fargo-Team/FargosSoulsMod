@@ -1,11 +1,8 @@
-﻿using Terraria.ModLoader;
-using Terraria.ID;
-using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Assets.Textures;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
@@ -20,12 +17,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         {
             Item.DefaultToWhip(ModContent.ProjectileType<ElectricWhipProj>(), 69, 2, 10, 35);
             Item.rare = ItemRarityID.Pink;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
         }
 
-        public override bool MeleePrefix()
-        {
-            return true;
-        }
+        public override bool MeleePrefix() => true;
     }
 }

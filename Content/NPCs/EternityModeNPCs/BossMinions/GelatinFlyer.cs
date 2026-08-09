@@ -1,8 +1,6 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -24,12 +22,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
+                BuffID.Confused
             ]);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()

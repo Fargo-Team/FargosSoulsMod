@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
-    public class MutantEye : SoulsItem
+    public class MutantEye : SoulsItem, IFloatingLootItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
@@ -20,8 +20,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<BombKeyEffect>()];
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 18));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 26));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void SetDefaults()

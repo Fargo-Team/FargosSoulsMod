@@ -1,4 +1,5 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using Fargowiltas.Content.Items.Tiles;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
@@ -7,10 +8,11 @@ using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.Items.Placables.Relics;
-using FargowiltasSouls.Content.Items.Placables.Trophies;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core.Globals;
@@ -29,7 +31,6 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
@@ -52,9 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
                 BuffID.Lovestruck,
                 ModContent.BuffType<LightningRodBuff>()
             ]);
@@ -103,9 +102,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             NPC.value = Item.buyPrice(10);
             NPC.boss = true;
 
-            /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(Mod, "Assets/Sounds/Silent") : MusicID.OtherworldlyLunarBoss;
-            SceneEffectPriority = SceneEffectPriority.BossLow;*/
 
             NPC.scale *= 1.5f;
 
@@ -207,19 +203,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<CosmosVortex>(), 0, 0f, Main.myPlayer);
                 }
-                /*if (NPC.ai[1] == 117) // 1 frame before so can music fade up next frame
-                {
-                    if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
-                    {
-                        Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/PlatinumStar");
-                    }
-                    else
-                    {
-                        Music = MusicID.OtherworldlyLunarBoss;
-                    }
-                }
-                if (NPC.ai[1] > 117)
-                    Main.musicFade[Main.curMusic] += 0.2f;*/
                 if (++NPC.ai[1] > 120)
                 {
                     NPC.netUpdate = true;
@@ -1004,7 +987,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                                         {
                                             Vector2 offset = NPC.height / 2 * baseDirection.RotatedBy(Math.PI * 2 / max * i);
                                             float ai1 = i <= 1 || i == max - 1 ? 32 : 8;
-                                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Main.rand.NextVector2Circular(NPC.width / 2, NPC.height / 2), Vector2.Zero, ModContent.ProjectileType<Projectiles.Eternity.MoonLordSunBlast>(),
+                                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Main.rand.NextVector2Circular(NPC.width / 2, NPC.height / 2), Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(),
                                                 FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, MathHelper.WrapAngle(offset.ToRotation()), ai1);
                                         }
                                     }
@@ -1879,9 +1862,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     }
                     break;
 
-                        default:
+                default:
                     break;
-                }
+            }
 
             if (Main.projectile.Any(p => p.TypeAlive<GlowRing>() && p.ai[0] == NPC.whoAmI && (p.ai[1] == -23 || p.ai[1] == -20)))
             {
@@ -1933,7 +1916,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     int type = ModContent.ProjectileType<MutantBomb>();
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), spawnPos, Vector2.Zero, type, 0, 0f, Main.myPlayer);
                 }
-                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.Eternity.MoonLordMoonBlast>(), 0, 0f, Main.myPlayer, -Vector2.UnitY.ToRotation(), 32);
+                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordMoonBlast>(), 0, 0f, Main.myPlayer, -Vector2.UnitY.ToRotation(), 32);
             }
         }
 
@@ -1948,7 +1931,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<CosmoForce>()));
 
             npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<Eridanium>(), 1, 5, 10));
-            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.Find<ModItem>("Fargowiltas", "CrucibleCosmos").Type));
+            npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<CrucibleCosmos>()));
 
             npcLoot.Add(ItemDropRule.BossBag(ModContent.ItemType<CosmosBag>()));
 
@@ -2084,7 +2067,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 float strength = LumUtils.InverseLerp(end, start, timer);
                 float easeoutTime = end - start;
-                    
+
                 EridanusSky.ScrollVector += strength * NPC.velocity * 0.035f / 30;
             }
         }

@@ -1,17 +1,10 @@
 ﻿using Daybreak.Common.Features.Rarities;
-using FargowiltasSouls.Assets.Textures;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
-using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.Rarities
 {
@@ -35,7 +28,7 @@ namespace FargowiltasSouls.Content.Rarities
 
             InsideColor = Color.Lerp(electricblue, Color.Turquoise, sin);
             BorderColor = Color.Lerp(Color.Cyan, Color.CornflowerBlue, sin);
-           
+
             Utils.DrawBorderStringFourWay(sb, font, text, position.X + xOffset, position.Y + yOffset, BorderColor, BorderColor, origin, scale.X);
             Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, InsideColor, Color.Black, origin, scale.X);
         }

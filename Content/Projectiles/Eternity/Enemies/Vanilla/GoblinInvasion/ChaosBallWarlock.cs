@@ -1,21 +1,16 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework.Graphics;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.Graphics;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent;
-using Terraria.DataStructures;
-using ReLogic.Content;
-using Terraria.Graphics.Shaders;
-using Terraria.Graphics;
-using System;
-using Terraria.Audio;
-using System.IO;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion
 {
@@ -37,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             Projectile.timeLeft = 300;
             Projectile.scale = 1;
             Projectile.hostile = true;
-            
+
             base.SetDefaults();
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -56,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             shader.Apply(null);
             shader.SetShaderTexture(TextureAssets.Extra[ExtrasID.FlameLashTrailShape]);
             shader.SetShaderTexture2(TextureAssets.Extra[ExtrasID.FlameLashTrailErosion]);
-            _strip.PrepareStrip(Projectile.oldPos, Projectile.oldRot, ColorFunction, WidthFunction, -Main.screenPosition + Projectile.Size/2.1f, null, true);
+            _strip.PrepareStrip(Projectile.oldPos, Projectile.oldRot, ColorFunction, WidthFunction, -Main.screenPosition + Projectile.Size / 2.1f, null, true);
             _strip.DrawTrail();
             Main.pixelShader.CurrentTechnique.Passes[0].Apply();
 
@@ -65,7 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
             //recolor the fireball to purple from orange with dye shader
             ArmorShaderData shader2 = GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
             shader2.Apply(Projectile, new Terraria.DataStructures.DrawData?());
-            
+
             Rectangle source = new Rectangle(0, t.Height() / Main.projFrames[ProjectileID.Flamelash] * Projectile.frame, t.Width(), t.Height() / Main.projFrames[ProjectileID.Flamelash]);
 
             Main.spriteBatch.Draw(t.Value, Projectile.Center - Main.screenPosition, source, lightColor, Projectile.rotation - MathHelper.PiOver2, new Vector2(source.Width / 2, source.Height * 0.6f), Projectile.scale, SpriteEffects.None, 1);
@@ -118,11 +113,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                         if (Projectile.Distance(owner.Center) > target.Distance(owner.Center))
                         {
                             Projectile.localAI[0] = 1;
-                            
+
                         }
                     }
                 }
-                
+
             }
             if (ai == AIType.Shotgun)
             {
@@ -143,7 +138,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 {
                     for (int i = 0; i < 30; i++)
                     {
-                        Dust.NewDustDirect(Projectile.Center , 1, 1, DustID.Shadowflame, Main.rand.NextFloat(-5, 5), Main.rand.NextFloat(-5, 5));
+                        Dust.NewDustDirect(Projectile.Center, 1, 1, DustID.Shadowflame, Main.rand.NextFloat(-5, 5), Main.rand.NextFloat(-5, 5));
                     }
                     SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
                     SoundEngine.PlaySound(SoundID.Item110, Projectile.Center);
@@ -174,11 +169,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                 if (Projectile.localAI[1] > 200)
                 {
                     speed = MathHelper.Lerp(2, 0, (Projectile.localAI[1] - 200) / 60);
-                }if (Projectile.localAI[1] > 260) speed = 0;
+                }
+                if (Projectile.localAI[1] > 260) speed = 0;
                 if (Projectile.localAI[1] < 260)
                 {
                     Projectile.localAI[0] += MathHelper.ToRadians(1 * speed);
-                    Vector2 pos = owner.Center + new Vector2(0,-40) + new Vector2(dist, 0).RotatedBy(Projectile.localAI[0]);
+                    Vector2 pos = owner.Center + new Vector2(0, -40) + new Vector2(dist, 0).RotatedBy(Projectile.localAI[0]);
                     //Projectile.velocity = Projectile.Center - pos;
                     Projectile.rotation = (pos - Projectile.Center).ToRotation();
                     Projectile.Center = pos;
@@ -195,7 +191,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinIn
                     }
                     Projectile.netUpdate = true;
                 }
-                
+
             }
             Projectile.frameCounter++;
             if (Projectile.frameCounter >= 5)

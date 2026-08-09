@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 7;
 
         public override void SetDefaults()
         {
@@ -79,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             recipe.Register();
         }
     }
-    
+
     public class UniverseSpeedEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<UniverseHeader>();
@@ -90,5 +89,5 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.FargoSouls().AttackSpeed += speed;
         }
     }
-    
+
 }

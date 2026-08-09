@@ -1,14 +1,13 @@
-﻿using System;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -79,7 +78,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                         float x = (1 - AttackTimer / (float)TelegraphTime);
                         armRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(170), MathHelper.PiOver2 + MathHelper.ToRadians(140), MathF.Pow(1 - x, 3));
                     }
-                    else if (AttackTimer == TelegraphTime + 3)
+                    else if (AttackTimer == TelegraphTime + 30)
                     {
                         SoundEngine.PlaySound(SoundID.Item1, npc.Center);
                     }
@@ -98,7 +97,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                         if (!HitGround)
                         {
                             Point tile = (npc.Bottom + new Vector2(0, 1)).ToTileCoordinates() + new Point(3 * npc.spriteDirection, 0);
-                            if (Collision.SolidCollision(tile.ToWorldCoordinates(), 1, 1, true))
+                            if (WorldGen.SolidTile2(tile.X, tile.Y))
                             {
                                 Vector2 pos = tile.ToWorldCoordinates() - Vector2.UnitY * 16;
                                 npc.velocity.Y -= 10;
@@ -112,7 +111,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                                 {
                                     for (int i = 0; i < 3; i++)
                                     {
-                                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos - Vector2.UnitY * 8, Main.rand.NextVector2Circular(8, 8) + Vector2.UnitX * 12 * npc.direction, ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 1, -1);
+                                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), pos - Vector2.UnitY * 8, Main.rand.NextVector2Circular(8, 8) + Vector2.UnitX * 12 * npc.direction, ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1);
                                         if (p != null)
                                         {
                                             p.hostile = true;
@@ -150,12 +149,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
                 return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
             }
 
-            Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Mushroom", "Spore_Skeleton_Armless").Asset;
-            Rectangle source = new(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
-            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, source.Height * npc.scale / 2 - 4), source, drawColor, npc.rotation, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
+            Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Mushroom", "Spore_Skeleton_Armless");
+            int frameNumber = npc.frame.Y / npc.frame.Height;
+            Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
 
             float x = ((AttackTimer - TelegraphTime) / (float)AttackTime) * 0.8f;
-            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, Color.Lerp(drawColor, Color.White, 0.33f), Color.Blue);
+            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime + AttackTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 10 && frameNumber <= 12)), swordColor: drawColor, telegraphColor: Color.Blue * 0.5f);
 
             return false;
         }

@@ -8,7 +8,6 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
@@ -55,8 +54,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            if (Main.getGoodWorld) //lmao the entire sprite is a hitbox
-                return base.Colliding(projHitbox, targetHitbox);
 
             Vector2 center = projHitbox.Center.ToVector2();
             Rectangle shipBack = GetRectangleFromCenterPoint(center + GetOffsetFromCenterToSpriteCoords(106, 413), 210, 240);

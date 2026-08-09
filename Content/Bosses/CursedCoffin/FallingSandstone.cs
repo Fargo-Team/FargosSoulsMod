@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             opacityLerp = reader.ReadInt32();
         }
         public override void OnSpawn(IEntitySource source)
-        {   
+        {
             // run a 1/4 chance to reroll brick variant if its a golden brick on spawn\
             // to make it rarer.
             if ((int)Frame == 7 && Main.rand.NextBool(4))
@@ -94,10 +94,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             {
                 if (TimeUntilFall % 4 == 0)
                     Projectile.rotation = Main.rand.NextFloat(-MathF.PI / 3, MathF.PI / 3);
-                
+
                 if (TimeUntilFall % 7 == 0)
                 {
-                    Dust.NewDust(Projectile.position, Projectile.width / 2, Projectile.height, DustID.SandstormInABottle, 0, Main.rand.NextFloat(2, 7), Scale: Main.rand.NextFloat(1f, 2f));
+                    Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width / 2, Projectile.height, DustID.SandstormInABottle, 0, Main.rand.NextFloat(4, 9), Scale: Main.rand.NextFloat(1f, 2f));
+                    d.noGravity = true;
                 }
             }
             else if (TimeUntilFall == 0)
@@ -110,7 +111,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.velocity.Y += 0.3f;
             }
             if (TimeUntilFall < -30)
-            {              
+            {
                 Projectile.tileCollide = true;
 
                 // gradually decrement opacity until 0 and kill the projectile if it is a golden brick 
@@ -127,7 +128,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             if (Projectile.frame == 7)
-            {   
+            {
                 if (!hasBounced)
                 {
                     SoundEngine.PlaySound(SoundID.Item52, Projectile.Center);
@@ -136,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 }
                 return false;
             }
-            SoundEngine.PlaySound(SoundID.Item50, Projectile.Center);                                           
+            SoundEngine.PlaySound(SoundID.Item50, Projectile.Center);
             return true;
         }
         // shatter immediately when landing on player's heads

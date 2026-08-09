@@ -3,15 +3,9 @@ using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -72,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             timer++;
 
             Projectile.velocity -= accel * Vector2.UnitX.RotatedBy(Projectile.rotation);
-            if (timer > (initVel/accel) + 3)
+            if (timer > (initVel / accel) + 3)
             {
                 Vector2 pos = Projectile.Center + 20 * Vector2.UnitX.RotatedBy(Projectile.rotation) + Main.rand.Next(-4, 5) * Vector2.UnitY.RotatedBy(Projectile.rotation);
                 new SmallSparkle(pos, Vector2.Zero, Color.Purple, 1f, 7).Spawn();
@@ -95,7 +89,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
             Rectangle frame = new Rectangle(0, Projectile.frame * (t.Height / frames), t.Width, t.Height / frames);
             SpriteEffects flip = Projectile.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             Color color = lightColor * 0.5f;
-            Main.EntitySpriteDraw(t, Projectile.position - Main.screenPosition + frame.Size()/4, frame, color, Projectile.rotation, frame.Size()/2, Projectile.scale, flip);
+            Main.EntitySpriteDraw(t, Projectile.position - Main.screenPosition + frame.Size() / 4, frame, color, Projectile.rotation, frame.Size() / 2, Projectile.scale, flip);
             return false;
         }
     }

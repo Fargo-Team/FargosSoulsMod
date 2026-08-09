@@ -1,9 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -62,7 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                             if (n.life > n.lifeMax)
                                 n.life = n.lifeMax;
                             if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.DD2_DarkMageHealImpact with {MaxInstances = 5}, Projectile.Center);
+                                SoundEngine.PlaySound(SoundID.DD2_DarkMageHealImpact with { MaxInstances = 5 }, Projectile.Center);
 
                             for (int i = 0; i < 3; i++)
                             {

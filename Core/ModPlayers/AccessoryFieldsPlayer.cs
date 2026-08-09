@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
-using System.Security.Cryptography.Pkcs;
 using Terraria;
 using static FargowiltasSouls.Core.Systems.DashManager;
 
@@ -19,28 +18,20 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int EridanusTimer;
         public bool GaiaSet;
         public bool GaiaOffense;
-        public bool StyxCharge;
-        public bool StyxSet;
-        public int StyxMeter;
-        public int StyxTimer;
-        public int StyxAttackReadyTimer;
-        public bool NekomiSet;
-        public int NekomiMeter;
-        public int NekomiTimer;
-        public int NekomiHitCD;
-        public int NekomiAttackReadyTimer;
-        public const int SuperAttackMaxWindow = 30;
         #endregion
 
         #region minions
         public bool SquirrelMinion;
+        public bool SoulMinion;
         public bool BrainMinion;
         public bool EaterMinion;
         public bool PixieMinion;
         public bool BigBrainMinion;
         public bool DukeFishron;
         public bool GelatinMinion;
+        public HashSet<int> GelatinMinions = new(0);
         public bool OmniscienceMinion;
+        public bool JungleKeyMinion;
         #endregion
 
         #region mount
@@ -73,7 +64,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool CosmosForce;
         public bool LifeForceActive;
         public float AncientShadowCounter;
-        public NPC AncientShadowTarget;
 
         public int TimeSinceHurt;
 
@@ -82,7 +72,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WoodEnchantDiscount;
         //force of terra
         public bool GuardRaised;
-        public int ParryDebuffImmuneTime;
         public int ShieldCooldownMax;
         public bool LavaWet;
         public float TinCritMax = 25;
@@ -95,7 +84,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ShinobiEnchantActive = false;
         public bool CanShinobiTeleport;
 
-        public bool TitaniumDRBuff;
+        public bool TitaniumDR;
         public bool TitaniumCD;
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
@@ -160,11 +149,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DashCD;
 
-        public bool SnowVisual;
-        public bool MinionCrits;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;
+        public int PalladiumDisable;
 
         public bool MoltenAmplified;
 
@@ -200,9 +188,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ColossusSoul;
         public bool SupersonicSoul;
         public bool SupersonicDodge;
+        public bool AeolusBootEffects;
+        public bool ZephyrusBootEffects;
         public bool WorldShaperSoul;
         public bool FlightMasterySoul;
-        public int FlightSoulWingFrameX;
+        public int wingFrameX;
         public bool BuilderMode;
         public bool DimensionSoul;
         public bool TrawlerSoul;
@@ -221,7 +211,8 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         // supreme deathbringer fairy
         public Item SlimyShieldItem;
-        public bool SlimyShieldFalling;
+        public bool OnGround;
+        public bool Falling;
         public bool BerserkedFromAgitation = false;
         public Item QueenStingerItem;
         public Item NecromanticBrewItem;
@@ -269,8 +260,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public Item ChaliceofTheMoonItem;
         public bool TrueEyes;
         public bool HeartofTheMaster;
-        public bool CirnoGraze;        
-        public bool MiniSaucer;        
+        public bool MiniSaucer;
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
 
@@ -333,6 +323,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool noDodge;
         public bool NoMomentum;
         public bool Bloodthirsty;
+        public float BloodthirstyObstruction;
         public bool Unlucky;
         public bool DisruptedFocus;
         public bool BaronsBurden;
@@ -377,6 +368,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool LowGround;
         public int FallthroughTimer;
         public bool Illuminated;
+        public bool WendidogSkull;
         public bool Mash;
         public bool GrabDamage;
         public bool[] MashPressed = new bool[4];

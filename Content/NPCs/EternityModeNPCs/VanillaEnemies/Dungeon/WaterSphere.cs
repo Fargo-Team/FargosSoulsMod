@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using System.ComponentModel;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -44,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 if (Bounces == 0) npc.StrikeInstantKill();
             }
-                base.AI(npc);
+            base.AI(npc);
         }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {

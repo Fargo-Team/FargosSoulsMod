@@ -1,0 +1,96 @@
+using FargowiltasSouls.Assets.Textures;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+{
+    public class BrambleLeaf : ModProjectile, IPixelatedPrimitiveRenderer
+    {
+        public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Accessories/Souls", "TimberLeafStorm");
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Projectile.type] = 22;
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+        }
+        public override void SetDefaults()
+        {
+            AIType = ProjectileID.Bullet;
+            Projectile.width = 12;
+            Projectile.height = 12;
+            Projectile.friendly = true;
+            Projectile.hostile = false;
+            Projectile.DamageType = DamageClass.Magic;
+            Projectile.penetrate = 1;
+            Projectile.ignoreWater = false;
+            Projectile.tileCollide = true;
+            Projectile.alpha = 100;
+        }
+        public override void AI()
+        {
+            if (Projectile.ai[1] == 0)
+            {
+                Projectile.frame = Main.rand.Next(Main.projFrames[Projectile.type]);
+                Projectile.ai[1] = 1;
+            }
+
+            Projectile.velocity *= 0.97f;
+
+            Projectile.rotation = Projectile.velocity.ToRotation();
+            if (++Projectile.frameCounter >= 2)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = ++Projectile.frame % Main.projFrames[Projectile.type];
+            }
+            if (Main.rand.NextBool(3))
+            {
+                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
+                l.noGravity = true;
+                l.velocity = Projectile.velocity * 0.5f;
+            }
+
+            if (++Projectile.ai[2] > 20)
+            {
+                Projectile.Opacity -= 1f / 8;
+                if (Projectile.Opacity < 0.2f)
+                    Projectile.Kill();
+            }
+        }
+        public override void OnKill(int timeLeft)
+        {
+            //SoundEngine.PlaySound(SoundID.Grass, Projectile.position);
+            for (int d = 0; d < 7; d++)
+            {
+                Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GrassBlades, Alpha: 100, Scale: 0.8f);
+                l.noGravity = true;
+                l.velocity += Projectile.velocity * 0.5f;
+            }
+        }
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+        }
+
+        public static Color ColorFunction(float completionRatio)
+        {
+            return Color.Lerp(Color.DarkGreen, Color.Transparent, completionRatio) * 0.3f;
+        }
+        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        {
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+            FargoAssets.FadedStreak.Value.SetTexture1();
+            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
+        }
+    }
+}

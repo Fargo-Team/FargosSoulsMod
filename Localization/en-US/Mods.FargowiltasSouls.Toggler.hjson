@@ -1,7 +1,12 @@
-DisableAllAttackEffects: Disable All Extra Attack Effects
-DisableAllMinionEffects: Disable All Minion Effects
-DisableAllExtraJumpEffects: Wings Disable All Extra Jumps
-DisabledByToggle: Disabled by '{0}' toggle
+Disable: Disable
+Enable: Enable
+DisableAllAttackEffects: "{0} All Extra Attack Effects"
+DisableAllMinionEffects: "{0} All Minion Effects"
+DisableAllExtraJumpEffects: Wings {0} All Extra Jumps
+MinionsDeactivatedEffect: "{0} All Minion Effects for Damage"
+OpenTabs: Open All Tabs
+CloseTabs: Close All Tabs
+DisabledByToggle: Disabled by toggle settings
 DisabledByPresence: Disabled by Mutant's Presence
 TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: Wood Completion Speedup
@@ -49,7 +54,6 @@ LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: Bee Flowers
 BeetleEffect: Beetles
 CactusEffect: Cactus Needles
-CactusPassiveEffect: Passive Cactuses
 PumpkinEffect: Grow Pumpkins
 SpiderEffect: Spider Crits
 TurtleEffect: Turtle Shell
@@ -102,7 +106,7 @@ DeviEnergyHeader: Eternity Mode Items
 MasoCarrotEffect: Carrot Zoom
 RainbowHealEffect: Auto-Use Healing Potions
 DeerSinewEffect: Deer Sinew Dash
-ZephyrJump: Fart Jump
+ZephyrJump: Zephyrus Jump
 MasoAeolusFlower: Flower Boots
 MasoAeolusFrog: Frog Jump
 SinisterIconEffect: Sinister Icon Spawn Rates
@@ -143,8 +147,7 @@ VerdantHeader: "{$Mods.FargowiltasSouls.Items.VerdantDoomsayerMask.DisplayName}"
 IvyVenomEffect: Ivy Venom
 LihzahrdBoulders: Ground Pound Spray
 CelestialRuneAttacks: Celestial Rune Support
-MinionsDeactivatedEffect: Disabled Minion Effects for Damage
-HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
+HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
 PrecisionSealHurtbox: Reduced Hurtbox Size
 PumpkingsCapeEffect: Pumpking's Cape Parry
 UfoMinionEffect: Saucer Minion

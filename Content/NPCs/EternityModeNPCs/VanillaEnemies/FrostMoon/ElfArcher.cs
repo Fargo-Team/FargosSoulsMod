@@ -45,7 +45,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoo
                         if (!flag4)
                             vector2_5 -= spinningpoint;
                         int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + vector2_5, speed, ModContent.ProjectileType<ElfArcherArrow>(), damage, 0f, Main.myPlayer);
-                        Main.projectile[p].noDropItem = true;
                     }
                 }
                 SoundEngine.PlaySound(SoundID.Item5, npc.Center);

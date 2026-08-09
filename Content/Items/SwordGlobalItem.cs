@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
-using FargowiltasSouls.Content.PlayerDrawLayers;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -9,9 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -64,7 +60,7 @@ namespace FargowiltasSouls.Content.Items
         {
             if (Main.myPlayer == player.whoAmI && BroadswordRework(item))
             {
-                
+
             }
             return base.UseItem(item, player);
         }
@@ -80,20 +76,19 @@ namespace FargowiltasSouls.Content.Items
                 }
 
                 mplayer.useDirection = -1;
-                if (Main.MouseWorld.X >= player.Center.X)
+                if (player.FargoSouls().GetLocalMousePosition().X >= player.Center.X)
                 {
                     mplayer.useDirection = 1;
 
                 }
                 player.direction = mplayer.useDirection;
-                mplayer.useRotation = player.Center.AngleTo(Main.MouseWorld);
-                
+                mplayer.useRotation = player.Center.AngleTo(player.FargoSouls().GetLocalMousePosition());
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
                     //netcode
                 }
 
-                float x = 1-  (float)player.itemAnimation / player.itemAnimationMax;
+                float x = 1 - (float)player.itemAnimation / player.itemAnimationMax;
                 //ease in out quint
                 float lerp = x < 0.5f ? 4 * x * x * x : 1 - (float)Math.Pow(-2 * x + 2, 3) / 2;
 
@@ -105,7 +100,7 @@ namespace FargowiltasSouls.Content.Items
                 arcMult = MathHelper.Clamp(arcMult, 1f, 1.3f);
                 float arcStart = -110 * arcMult;
                 float arcEnd = 90 * arcMult;
-                player.itemRotation = mplayer.useRotation + MathHelper.ToRadians(mplayer.useDirection == 1 ? 45 : 135) + MathHelper.ToRadians(MathHelper.Lerp(arcStart, arcEnd, mplayer.swingDirection == 1 ? lerp : 1 - lerp)* mplayer.useDirection);
+                player.itemRotation = mplayer.useRotation + MathHelper.ToRadians(mplayer.useDirection == 1 ? 45 : 135) + MathHelper.ToRadians(MathHelper.Lerp(arcStart, arcEnd, mplayer.swingDirection == 1 ? lerp : 1 - lerp) * mplayer.useDirection);
                 if (player.gravDir == -1f)
                 {
                     player.itemRotation = -player.itemRotation;
@@ -118,20 +113,20 @@ namespace FargowiltasSouls.Content.Items
                 {
                     mplayer.shouldShoot = false;
                     VanillaShoot = true;
-                    MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", LumUtils.UniversalBindingFlags);
+                    MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
                     PlayerItemCheck_Shoot.Invoke(player, [player.whoAmI, item, player.GetWeaponDamage(item)]);
                     VanillaShoot = false;
 
                 }
-                
-                
-                
+
+
+
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
                 player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
             }
             base.UseStyle(item, player, heldItemFrame);
         }
-        
+
         public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox)
         {
             if (BroadswordRework(item))
@@ -140,8 +135,8 @@ namespace FargowiltasSouls.Content.Items
                 int itemWidth = (int)(TextureAssets.Item[item.type].Width() * (player.GetAdjustedItemScale(item)));
                 hitbox = new Rectangle(0, 0, itemWidth, itemWidth);
                 hitbox.Inflate(itemWidth / 8, itemWidth / 8);
-                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(player.itemRotation - MathHelper.ToRadians(mplayer.useDirection == 1 ? 40 : 140)) - hitbox.Size()/2).ToPoint();
-                
+                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(player.itemRotation - MathHelper.ToRadians(mplayer.useDirection == 1 ? 40 : 140)) - hitbox.Size() / 2).ToPoint();
+
             }
             base.UseItemHitbox(item, player, ref hitbox, ref noHitbox);
         }

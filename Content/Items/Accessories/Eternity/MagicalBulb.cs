@@ -1,7 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -51,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             //if (!player.HasBuff<SouloftheMasochistBuff>())
-                //player.AddBuff(ModContent.BuffType<PlanterasChildBuff>(), 2);
+            //player.AddBuff(ModContent.BuffType<PlanterasChildBuff>(), 2);
         }
     }
     public class BulbRegenEffect : AccessoryEffect

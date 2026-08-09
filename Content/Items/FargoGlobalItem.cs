@@ -1,34 +1,31 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
+using FargowiltasSouls.Content.Patreon;
+using FargowiltasSouls.Content.Patreon.Eight3One;
 using FargowiltasSouls.Content.Projectiles.Accessories.PureHeart;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 //using FargowiltasSouls.Content.Buffs.Souls;
 //using FargowiltasSouls.Content.Projectiles.Critters;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items
@@ -37,17 +34,25 @@ namespace FargowiltasSouls.Content.Items
     {
         public override void SetDefaults(Item item)
         {
+            //detoured to not drop into ammo slots by default 
             if (item.type is ItemID.Acorn or ItemID.GemTreeAmberSeed or ItemID.GemTreeAmethystSeed or ItemID.GemTreeDiamondSeed or ItemID.GemTreeEmeraldSeed or ItemID.GemTreeRubySeed or ItemID.GemTreeSapphireSeed or ItemID.GemTreeTopazSeed)
-            {
                 item.ammo = ItemID.Acorn;
-                item.notAmmo = true;
-            }
 
             if (item.type == ItemID.Bone)
-            {
                 item.ammo = ItemID.Bone;
-                item.notAmmo = true;
+
+            if (item.type == ItemID.RottenChunk)
+                item.ammo = ItemID.RottenChunk;
+        }
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if ((item.type == ItemID.Feather || item.type == ItemID.GiantHarpyFeather) && source is EntitySource_Loot loot && loot.Entity is NPC npc && npc.type == ModContent.NPCType<Harpoyle>())
+            {
+                item.color = Color.Lime;
+                if (Main.netMode != NetmodeID.SinglePlayer)
+                    NetMessage.SendData(MessageID.ItemTweaker, number: item.whoAmI);
             }
+            base.OnSpawn(item, source);
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
@@ -75,7 +80,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.whoAmI == Main.myPlayer && player.HasEffect<GoldToPiggy>())
                 modPlayer.GoldEnchMoveCoins = true;
-            
+
             if (ItemID.Sets.IsAPickup[item.type] || item.type == ItemID.ManaCloakStar) //only vanilla pickup that doesnt set IsAPickup
             {
                 OnRetrievePickup(player);
@@ -99,7 +104,7 @@ namespace FargowiltasSouls.Content.Items
                     damage.Flat += 1;
                     break;
                 case ItemID.GemTreeTopazSeed:
-                    damage.Flat += 2; 
+                    damage.Flat += 2;
                     break;
                 case ItemID.GemTreeSapphireSeed:
                     damage.Flat += 3;
@@ -117,27 +122,6 @@ namespace FargowiltasSouls.Content.Items
                     damage.Flat += 7;
                     break;
             }
-
-            //coin gun is broken as fucking shit codingwise so i'm fixing it
-            if (weapon.type == ItemID.CoinGun)
-            {
-                if (ammo.type == ItemID.CopperCoin || ammo.type == ModContent.Find<ModItem>("Fargowiltas", "CopperCoinBag").Type)
-                {
-                    type = ProjectileID.CopperCoin;
-                }
-                if (ammo.type == ItemID.SilverCoin || ammo.type == ModContent.Find<ModItem>("Fargowiltas", "SilverCoinBag").Type)
-                {
-                    type = ProjectileID.SilverCoin;
-                }
-                if (ammo.type == ItemID.GoldCoin || ammo.type == ModContent.Find<ModItem>("Fargowiltas", "GoldCoinBag").Type)
-                {
-                    type = ProjectileID.GoldCoin;
-                }
-                if (ammo.type == ItemID.PlatinumCoin || ammo.type == ModContent.Find<ModItem>("Fargowiltas", "PlatinumCoinBag").Type)
-                {
-                    type = ProjectileID.PlatinumCoin;
-                }
-            }
         }
 
         public override void OnConsumeItem(Item item, Player player)
@@ -146,6 +130,13 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.healLife > 0 && item.potion && player.HasBuff(BuffID.PotionSickness))
             {
+                PatreonPlayer.Lumina_ConsumePotion(player);
+                if (player.HasEffect<StargazerEffect>())
+                {
+                    int heal = (int)(item.healLife * (!player.HasEffect<HallowEffect>() ? 1f : player.ForceEffect<HallowEffect>() ? 1.7f : 1.4f));
+                    StargazerEffect.StargazerSpawnStars(player, heal);
+                }
+
                 if (player.HasEffect<ShroomiteHealEffect>())
                 {
                     if (item.type == ItemID.Mushroom)
@@ -168,6 +159,7 @@ namespace FargowiltasSouls.Content.Items
                     player.AccessoryEffects().ActiveEffects[hallowIndex] = true;
                     HallowEffect.HealRepel(player);
                 }
+
                 modPlayer.StatLifePrevious += modPlayer.GetHealMultiplier(item.healLife);
             }
         }
@@ -210,7 +202,7 @@ namespace FargowiltasSouls.Content.Items
             ModContent.ItemType<LithosphericCluster>(),
             ModContent.ItemType<LithosphericClusterInactive>(),
             ModContent.ItemType<VerdantDoomsayerMask>(),
-            ModContent.ItemType<HeartoftheMasochist>()
+            ModContent.ItemType<MarkoftheMaster>()
         ];
 
         public override void ModifyItemScale(Item item, Player player, ref float scale)
@@ -320,11 +312,19 @@ namespace FargowiltasSouls.Content.Items
             }
 
             if (item.IsWeapon() && player.HasAmmo(item) && !(item.mana > 0 && player.statMana < item.mana) //non weapons and weapons with no ammo begone
-                && item.shoot == ProjectileID.None && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
+                 && !item.noMelee && item.useTime > 0 && item.createTile == -1 && item.createWall == -1)
             {
-                int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
-                modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
-                player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                if (item.shoot == ProjectileID.None)
+                {
+                    int dmg = (int)(item.damage * player.ActualClassDamage(item.DamageType));
+                    modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
+                    player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
+                }
+
+                if (modPlayer.BrambleArmor)
+                {
+                    BrambleBattlemageHat.BrambleSwordSwing(player, item);
+                }
             }
 
             if (item.type == ItemID.RodofDiscord && player.chaosState)
@@ -332,7 +332,7 @@ namespace FargowiltasSouls.Content.Items
                 player.FargoSouls().WasHurtBySomething = true; //with abom rebirth, die to chaos state
             }
             /*
-            if (item.type == ItemID.PotionOfReturn && LumUtils.AnyBosses() && WorldSavingSystem.EternityMode)
+            if (item.type == ItemID.PotionOfReturn && FargoUtils.AnyBossAlive() && WorldSavingSystem.EternityMode)
             {
                 return false;
             }
@@ -345,12 +345,17 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool? UseItem(Item item, Player player)
         {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (item.type == ItemID.RodofDiscord)
             {
                 player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
 
-               // if (player.FargoSouls().CrystalEnchantActive)
-               //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
+                // if (player.FargoSouls().CrystalEnchantActive)
+                //     player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
+            }
+            if (modPlayer.BrambleArmor)
+            {
+                BrambleBattlemageHat.BrambleUseItem(player, item);
             }
             return base.UseItem(item, player);
         }
@@ -449,8 +454,9 @@ namespace FargowiltasSouls.Content.Items
                 velocityMult += 0.5f;
             if (modPlayer.RangedSoul && item.CountsAsClass(DamageClass.Ranged))
                 velocityMult += 0.2f;
-            velocity *= velocityMult;
 
+            if (!ProjectileID.Sets.IsAWhip[item.shoot] && !ProjectileID.Sets.NoMeleeSpeedVelocityScaling[item.shoot])
+                velocity *= velocityMult;
         }
 
         public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)
@@ -502,7 +508,7 @@ namespace FargowiltasSouls.Content.Items
             if (player.HasEffect<BeeEffect>() && !player.FargoSouls().TerrariaSoul && inUse)
             {
                 bool lifeForce = modPlayer.LifeForceActive;
-                if (player.IncrementCooldownTowards<BeeEffect>(-1, 0))
+                if (!player.IncrementCooldownTowards<BeeEffect>(-1, 0))
                 {
                     int force = lifeForce ? 1 : 0;
                     int damage = lifeForce ? 222 : player.ForceEffect<BeeEffect>() ? 44 : 10;
@@ -513,7 +519,7 @@ namespace FargowiltasSouls.Content.Items
 
             if (player.HasEffect<GelicWingSpikes>() && inUse)
             {
-                if (player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
+                if (!player.IncrementCooldownTowards<GelicWingSpikes>(-1, 0))
                 {
                     int angle = (int)player.velocity.Y * -10;
                     if (angle > 80)
@@ -576,7 +582,25 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            int craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type];
+            if (Main.LocalPlayer.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            {
+                //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
+                //probably not the best way to do this but it works
+                if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
+                {
+                    int crit = (int)(Main.LocalPlayer.GetTotalCritChance(item.DamageType) + 5E-06f);
+                    if (crit > 0)
+                        tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
+                }
+            }
+            int craftsInto = 0;
+            if (SoulsItemSets.MaterialOfImportantItem[item.type] != null)
+            {
+                int timer = (int)(Main.GlobalTimeWrappedHourly * 60);
+                int index = timer / 60;
+                index %= SoulsItemSets.MaterialOfImportantItem[item.type].Count;
+                craftsInto = SoulsItemSets.MaterialOfImportantItem[item.type][index];
+            }
             if (craftsInto > 0)
             {
                 if (tooltips.TryFindTooltipLine("Material", out var materialLine))
@@ -656,15 +680,20 @@ namespace FargowiltasSouls.Content.Items
         {
             Reforging = true;
         }
+        internal static List<int> PositivePrefixes(Item item)
+        {
+            List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
+            if (item.accessory)
+                allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
+            if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
+                allowed.Add(PrefixID.Light);
+            return allowed;
+        }
         public override bool AllowPrefix(Item item, int pre)
         {
             if (!Main.gameMenu && Main.LocalPlayer.active && Main.LocalPlayer.HasEffect<IronPassiveEffect>() && Reforging)
             {
-                List<int> allowed = [PrefixID.Legendary, PrefixID.Legendary2, PrefixID.Mythical, PrefixID.Unreal, PrefixID.Godly, PrefixID.Demonic, PrefixID.Ruthless];
-                if (item.accessory)
-                    allowed.AddRange([PrefixID.Violent, PrefixID.Quick, PrefixID.Menacing, PrefixID.Warding, PrefixID.Lucky, PrefixID.Arcane]);
-                if (item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.type == ItemID.GravediggerShovel)
-                    allowed.Add(PrefixID.Light);
+                List<int> allowed = PositivePrefixes(item);
                 allowed.Remove(item.prefix);
                 if (pre < 85 && !allowed.Contains(pre))
                 {

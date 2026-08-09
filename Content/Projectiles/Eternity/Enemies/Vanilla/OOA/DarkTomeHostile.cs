@@ -1,22 +1,18 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Bosses.Magmaw.Magmaw;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 {
     public class DarkTomeHostile : ModProjectile
     {
-        
+
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/BossWeapons", "Tome");
 
         public override void SetStaticDefaults()

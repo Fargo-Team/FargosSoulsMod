@@ -38,14 +38,31 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
         public override void SendExtraAI(BinaryWriter writer)
         {
+            base.SendExtraAI(writer);
+            writer.Write(ArmsAnimationType);
+            writer.Write(ArmsAnimationAngle);
+            writer.Write(AltArmAnimationType);
             writer.Write(looptimer);
             writer.Write(hasPlayedLoop);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
+            base.ReceiveExtraAI(reader);
+            ArmsAnimationType = reader.ReadInt32();
+            ArmsAnimationAngle = reader.ReadInt32();
+            AltArmAnimationType = reader.ReadInt32();
             looptimer = reader.ReadInt32();
-            hasPlayedLoop = reader.ReadBoolean();
+            hasPlayedLoop = reader.ReadBoolean();        
+        }
+
+        public ref float State => ref NPC.ai[0];
+
+        public enum StateEnum
+        {
+            Idle,
+            Hookshots,
+            Snowballs
         }
 
         public override void AI()
@@ -56,7 +73,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (body == null)
                 return;
 
-            if (!hasPlayedLoop && looptimer > 0 && NPC.ai[0] != 1)
+            if (!hasPlayedLoop && looptimer > 0 && State != (int)StateEnum.Hookshots)
                 looptimer = 0;
 
             NPC.velocity = Vector2.Zero;
@@ -68,9 +85,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             ArmsAnimationAngle = (int)MathHelper.Clamp(ArmsAnimationAngle, -2, 2);
 
-            switch ((int)NPC.ai[0])
+            switch ((int)State)
             {
-                case 0:
+                case (int)StateEnum.Idle:
                     if (body.ai[0] == 0 && body.localAI[0] <= 0)
                     {
                         ArmsAnimationType = 0;
@@ -102,7 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
                             else
                             {
-                                NPC.ai[0] = 1 + NPC.ai[2];
+                                State = 1 + NPC.ai[2];
                                 NPC.ai[1] = 0;
                                 if (Main.expertMode)
                                     NPC.ai[2] = NPC.ai[2] == 0 ? 1 : 0;
@@ -115,22 +132,22 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 1: //chains
+                case (int)StateEnum.Hookshots: //chains
                     {
                         ++looptimer;
                         if (looptimer >= 90 && !hasPlayedLoop)
                         {
                             hasPlayedLoop = true;
-                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.2f, IsLooped = true}, NPC.Center, delegate (ActiveSound s)
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.6f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
                             {
                                 s.Position = NPC.Center;
-                                s.Volume = Main.gamePaused ? 0 : 0.2f;
-                                if (Main.gameMenu || !NPC.active || NPC.ai[0] != 1)
+                                s.Volume = Main.gamePaused ? 0 : 0.6f;
+                                if (Main.gameMenu || !NPC.active || State != (int)StateEnum.Hookshots)
                                 {
                                     hasPlayedLoop = false;
                                     return false;
                                 }
-                                    
+
                                 return true;
                             });
 
@@ -154,7 +171,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                                 // start shot prep animation
                             }
-                                
+
                         }
 
                         NPC.ai[1]++;
@@ -215,7 +232,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, angle.ToRotationVector2() * 8f, ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: NPC.localAI[0] == 1 ? 1 : -1);
                             }
-                                
+
                         }
 
 
@@ -223,7 +240,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         {
                             ArmsAnimationType = 0;
                             ArmsAnimationAngle = 1;
-                            NPC.ai[0] = 0;
+                            State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
                             NPC.netUpdate = true;
 
@@ -233,7 +250,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 2: //snowballs
+                case (int)StateEnum.Snowballs: //snowballs
                     {
                         NPC.ai[1]++;
 
@@ -287,7 +304,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         {
                             ArmsAnimationAngle = (int)MathHelper.Lerp(1, -2.9f, NPC.ai[1] / start);
                             SnowDust();
-                            
+
                         }
 
 
@@ -300,7 +317,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 Vector2 pos = GetShootPos();
 
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball with { Volume = 0.5f}, pos);
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball with { Volume = 0.5f }, pos);
 
                                 float ratio = (NPC.ai[1] - start) / (end - start);
 
@@ -328,7 +345,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (NPC.ai[1] > end)
                         {
                             ArmsAnimationAngle = 1;
-                            NPC.ai[0] = 0;
+                            State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
                             NPC.netUpdate = true;
 
@@ -374,7 +391,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             return angle switch
             {
-                
+
                 1 => 0, // 1 down, default
                 2 => 4, // 2 down
                 0 => 1, // forward
@@ -386,16 +403,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
-            Rectangle rectangle = new Rectangle(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 3, NPC.frame.Height);
+            Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 3, NPC.frame.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
-            //NPC.direction = 1;
-
 
             Color color26 = drawColor;
             color26 = NPC.GetAlpha(color26);
 
             SpriteEffects effects = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
             if (body != null)
             {
                 var trojan = body.As<TrojanSquirrel>();
@@ -454,7 +468,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     pos.X -= (NPC.direction == -1 ? (altArm ? 34 : 82) : (altArm ? 16 : 58)) * NPC.direction * NPC.scale;
                     break;
             }
-               
+
 
             return pos;
         }

@@ -1,8 +1,9 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.Buffs.Eternity;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,7 +15,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
     {
         public StyxGazer() : base(120) { }
         public int counter;
-        public bool spawnedHandle;
 
         public override void SetStaticDefaults()
         {
@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Magic;
             Projectile.extraUpdates = 1;
+            Projectile.alpha = 0;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
@@ -140,25 +141,38 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 }
             }
 
-            if (!spawnedHandle)
+            if (Projectile.localAI[0] % 2 == 0)
             {
-                spawnedHandle = true;
-                if (Projectile.owner == Main.myPlayer)
+                // spark visuals
+                const float sparks = 60;
+                for (int i = 2; i < sparks; i++)
                 {
-                    /*
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<StyxGazerHandle>(),
-                        Projectile.damage, Projectile.knockBack, Projectile.owner, (float)Math.PI / 2, Projectile.identity);
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<StyxGazerHandle>(),
-                        Projectile.damage, Projectile.knockBack, Projectile.owner, -(float)Math.PI / 2, Projectile.identity);
-                    */
+                    if (Main.rand.NextBool(6))
+                    {
+                        float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
+                        Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * 3000f / sparks;
+                        Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
+                        vel *= Main.rand.NextFloat(6, 12f);
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
+                        Particle p = new RectangleParticle(spawnPos, vel, Color.OrangeRed, Main.rand.NextFloat(0.2f, 0.4f), Main.rand.Next(20, 40), true, true, Color.Yellow);
+                        p.Spawn();
+                    }
                 }
-            }
+                const float smoke = 20;
+                for (int i = 2; i < smoke; i++)
+                {
+                    if (Main.rand.NextBool(10))
+                    {
+                        float lerper = i + Main.rand.NextFloat(-0.7f, 0.7f);
+                        Vector2 spawnPos = Projectile.Center + lerper * Projectile.velocity * 3000f / smoke;
+                        Vector2 vel = Projectile.velocity.RotatedBy(Math.PI / 2 * -Math.Sign(Projectile.ai[0]));
+                        vel *= Main.rand.NextFloat(2f, 4f);
+                        vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
 
-            for (int i = 0; i < 10; i++)
-            {
-                int d = Dust.NewDust(Projectile.position + Projectile.velocity * Main.rand.NextFloat(1500), Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 4f;
+                        Particle p = new SmokeCloudParticle(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), Vector2.One / 2f, 1f);
+                        p.Spawn();
+                    }
+                }
             }
 
             int direction = Projectile.velocity.X < 0 ? -1 : 1;
@@ -172,7 +186,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override bool? CanDamage()
         {
             Projectile.maxPenetrate = 1;
-            return true;
+            return base.CanDamage();
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -196,6 +210,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
 
         public static Color ColorFunction(float _) => new(253, 254, 32, 100);
+
+        public override Color? GetAlpha(Color lightColor) => null;
 
         public override bool PreDraw(ref Color lightColor)
         {

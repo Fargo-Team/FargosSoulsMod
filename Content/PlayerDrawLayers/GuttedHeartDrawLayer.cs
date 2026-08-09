@@ -1,6 +1,4 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
+﻿using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -64,7 +62,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 float angleOffsetMax = 0.2f;
                 float magicDepthNumber = 0.3f;
 
-                float yOffset = MathF.Cos(i  * 7.32f + MathF.Tau * player.miscCounter / 300f); // random bullshit
+                float yOffset = MathF.Cos(i * 7.32f + MathF.Tau * player.miscCounter / 300f); // random bullshit
                 yOffset *= yOffsetMax;
                 float angleOffset = MathF.Sin(i * 4.63f + MathF.Tau * player.miscCounter / 300f); // random bullshit
                 angleOffset *= angleOffsetMax;
@@ -84,7 +82,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
                 if (center.Z >= 0 && after || center.Z < 0 && !after)
                 {
-                    Vector2 drawCenter = new(center.X, center.Y);
+                    Vector2 drawCenter = new(center.X, center.Y + player.gfxOffY);
                     drawCenter -= Main.screenPosition;
                     DrawData data = new(texture, drawCenter, rectangle, color, 0f, origin2, drawScale, SpriteEffects.None, 0);
                     drawInfo.DrawDataCache.Add(data);

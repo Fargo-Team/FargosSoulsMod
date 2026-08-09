@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useStyle = ItemUseStyleID.Swing;
             Item.noMelee = true;
             Item.UseSound = SoundID.Item78;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 2);
             Item.rare = ItemRarityID.Orange;
             Item.shoot = ModContent.ProjectileType<HiveSentry>();
             Item.shootSpeed = 20f;

@@ -1,5 +1,3 @@
-using Fargowiltas;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -21,14 +19,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public int ContactDamageTimer = 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Gelatin Subject");
             Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.QueenSlimeMinionPurple];
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type] = NPCID.Sets.SpecificDebuffImmunity[NPCID.QueenSlimeBoss];
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -59,7 +56,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public ref float Height => ref NPC.ai[3];
         public override void AI()
         {
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss)
                 && !NPC.AnyNPCs(NPCID.QueenSlimeBoss))
             {
                 NPC.active = false;
@@ -119,8 +116,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                                 Height = MathHelper.Lerp(Height, player.Center.Y - Math.Min(500, minDistance), 0.1f);
 
                             float x = parent.Center.X;
-                            float interval = WorldSavingSystem.MasochistModeReal ? 220 : 300;
-                            float divisor = WorldSavingSystem.MasochistModeReal ? 130 : 150;
+                            float interval = WorldSavingSystem.MasochistModeReal ? 235 : 300;
+                            float divisor = WorldSavingSystem.MasochistModeReal ? 135 : 150;
                             x += Index * 300;
                             x += MathF.Sin(MathF.Tau * Timer / divisor) * 200;
                             float y = Height;

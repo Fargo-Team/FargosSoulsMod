@@ -21,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.height = 28;
             Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Magic;
+            Projectile.DamageType = DamageClass.Summon;
             Projectile.penetrate = 1;
             Projectile.timeLeft = 300;
             AIType = ProjectileID.Bullet;

@@ -3,7 +3,6 @@ using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -28,15 +27,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 
             float x = 0;
             float size = 0;
-            if (DashTimer < -telegraphGap && DashTimer > -telegraphTime-telegraphGap) x = 1 - (-DashTimer / (float)telegraphTime);
-            else if (DashTimer > telegraphGap && DashTimer < telegraphGap+telegraphTime) x = 1 - (DashTimer / (float)telegraphTime);
+            if (DashTimer < -telegraphGap && DashTimer > -telegraphTime - telegraphGap) x = 1 - (-DashTimer / (float)telegraphTime);
+            else if (DashTimer > telegraphGap && DashTimer < telegraphGap + telegraphTime) x = 1 - (DashTimer / (float)telegraphTime);
             float xremapenter = (1 / 0.7f) * x;
             float xremapexit = (x - 0.7f) * (1 / 0.3f);
-            if (x < 0.7f) size = MathHelper.Lerp(0, 0.8f, xremapenter*xremapenter);
+            if (x < 0.7f) size = MathHelper.Lerp(0, 0.8f, xremapenter * xremapenter);
             if (x > 0.7f) size = MathHelper.Lerp(0.8f, 0, xremapexit * xremapexit);
             if (x != 0)
             {
-                spriteBatch.Draw(shine.Value, npc.Top + new Vector2(4 * npc.spriteDirection, 8) - Main.screenPosition, null, Color.Red * 0.8f, MathHelper.ToRadians(25), shine.Size() / 2, new Vector2(size*0.5f, size), SpriteEffects.None, 1);
+                spriteBatch.Draw(shine.Value, npc.Top + new Vector2(4 * npc.spriteDirection, 8) - Main.screenPosition, null, Color.Red * 0.8f, MathHelper.ToRadians(25), shine.Size() / 2, new Vector2(size * 0.5f, size), SpriteEffects.None, 1);
             }
         }
         public override bool SafePreAI(NPC npc)
@@ -53,14 +52,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     //vanilla tabi dash dust vomit
                     for (int i = 0; i < 20; i++)
                     {
-                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Smoke, Alpha:100, Scale: 2f);
+                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.Smoke, Alpha: 100, Scale: 2f);
                         Dust dust = Main.dust[d];
-                        dust.position.X +=  Main.rand.Next(-5, 6);
-                        dust.position.Y +=  Main.rand.Next(-5, 6);
+                        dust.position.X += Main.rand.Next(-5, 6);
+                        dust.position.Y += Main.rand.Next(-5, 6);
                         dust.velocity *= 0.2f;
                         dust.scale *= 1f + Main.rand.Next(20) * 0.01f;
                     }
-                    npc.velocity = npc.DirectionTo(target.Center)*18;
+                    npc.velocity = npc.DirectionTo(target.Center) * 18;
                     DashTimer = 300;
                 }
                 if (DashTimer == 30 || DashTimer == -30)
@@ -80,13 +79,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 if (DashTimer > 200)
                 {
-                    
+
                     npc.rotation += MathHelper.ToRadians(npc.velocity.X);
                     if (npc.collideX)
                     {
                         //for some fuckass reason the dash is too fast and he can get stuck in the wall, this helps against that. he still gets stuck in the wall rarely though. fuck my stupid chud life
                         int attempts = 20;
-                        while (Collision.SolidCollision(npc.position, npc.width/2, npc.height) && attempts > 0)
+                        while (Collision.SolidCollision(npc.position, npc.width / 2, npc.height) && attempts > 0)
                         {
                             attempts--;
                             npc.position.X += 1;
@@ -114,15 +113,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                         DashTimer = -60;
                         npc.rotation = 0;
                     }
-                    else {
+                    else
+                    {
                         npc.noGravity = true;
                         npc.velocity = new Vector2(0, 0.001f);
                     }
-                        npc.rotation = 0;
-                    
+                    npc.rotation = 0;
+
                     npc.spriteDirection = target.Center.X > npc.Center.X ? 1 : -1;
                     npc.direction = npc.spriteDirection;
-                    
+
                     return false;
                 }
             }

@@ -1,6 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -89,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             target.AddBuff(BuffID.Frostburn, 180);
             //if (WorldSavingSystem.EternityMode)
-                //target.AddBuff(BuffID.Chilled, 180);
+            //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override void OnKill(int timeLeft)

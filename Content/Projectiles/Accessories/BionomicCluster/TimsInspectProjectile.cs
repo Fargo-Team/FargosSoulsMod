@@ -1,25 +1,17 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using rail;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.ID;
 using Terraria.ModLoader;
-using XPT.Core.Audio.MP3Sharp.Decoding.Decoders.LayerIII;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
 {
@@ -156,12 +148,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
                 Rectangle rect = potText.Frame();
                 Vector2 pos = dist > radius ? Projectile.Center + (0.97f * radius * Vector2.UnitX.RotatedBy((n.Center - Projectile.Center).ToRotation()) - rect.Size()) + rect.Size() / 2 : n.Center - rect.Size() / 2;
 
-                
-                float distOpac = MathHelper.Min(1, 1 - MathHelper.Lerp(0f, 0.9f, (dist - radius)/(radius * 0.9f)));
+
+                float distOpac = MathHelper.Min(1, 1 - MathHelper.Lerp(0f, 0.9f, (dist - radius) / (radius * 0.9f)));
                 float actualOpac = 0.8f * Projectile.Opacity * oScale * distOpac;
                 Main.EntitySpriteDraw(potText, pos - Main.screenPosition + potText.Size() / 2, rect, Color.White * actualOpac, 0, rect.Size() / 2, distOpac * oScale, SpriteEffects.None);
             }
-            
+
             return false;
         }
     }

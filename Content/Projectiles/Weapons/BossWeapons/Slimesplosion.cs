@@ -1,9 +1,9 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Textures;
+using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria;
-using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 {
@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
-    }   
+    }
 }
 
 

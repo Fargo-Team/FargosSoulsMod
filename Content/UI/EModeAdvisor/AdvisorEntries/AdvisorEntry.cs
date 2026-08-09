@@ -1,12 +1,7 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries.AdvisorEntry;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
 {
@@ -83,7 +78,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// The entry will also be unlocked whenever this is true.
         /// </summary>
         public abstract bool IsDowned();
-        
+
         /// <summary>
         /// Indicates when this entry should normally unlock.
         /// </summary>
@@ -188,5 +183,5 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         #endregion
     }
 
-    
+
 }

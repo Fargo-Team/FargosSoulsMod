@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -11,13 +9,9 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,7 +29,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public override void SetStaticDefaults()
         {
-            
+
             base.SetStaticDefaults();
         }
 
@@ -43,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.SetDefaults(entity);
             int tier = entity.type == NPCID.DD2OgreT2 ? 2 : 3;
-            float mult = tier == 2 ? 2 : 1.2f;
+            float mult = tier == 2 ? 1.5f : 1f;
             entity.lifeMax = (int)(entity.lifeMax * mult);
             entity.damage = (int)(entity.damage * 0.7f);
             //entity.scale *= 2;
@@ -136,14 +130,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             switch ((AttackStates)State)
             {
                 case AttackStates.Spawning:
-                {
-                    AnimState = (int)AnimationStates.Idle;
-                    if (Timer < 60 || npc.velocity.Y != 0)
-                        return base.SafePreAI(npc);
-                    State = (int)AttackStates.Bowling;
-                    Timer = -1;
-                    break;
-                }
+                    {
+                        AnimState = (int)AnimationStates.Idle;
+                        if (Timer < 60 || npc.velocity.Y != 0)
+                            return base.SafePreAI(npc);
+                        State = (int)AttackStates.Bowling;
+                        Timer = -1;
+                        break;
+                    }
                 case AttackStates.Idle:
                     AnimState = (int)AnimationStates.None;
                     if (HasAttackTarget(npc))
@@ -240,7 +234,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 Vector2 pos = npc.Center + ((npc.direction * npc.width / 2) - 15) * Vector2.UnitX - 4 * Vector2.UnitY;
                 FargoSoulsUtil.DustRing(pos, 30, DustID.JungleTorch, 4);
                 if (FargoSoulsUtil.HostCheck)
-                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), pos, ModContent.NPCType<BowlingSpit>(), velocity: new (npc.direction * 3.5f, -8));
+                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromThis(), pos, ModContent.NPCType<BowlingSpit>(), velocity: new(npc.direction * 3.5f, -8));
             }
 
             if (Timer > 75)
@@ -315,9 +309,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     if (FargoSoulsUtil.HostCheck)
                     {
                         float speed = 9f;
-                        for (int i = 0; i < 12; i++)
+                        for (int i = 0; i < 6; i++)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, speed * Vector2.UnitX.RotatedBy(3 * MathHelper.PiOver2 + Main.rand.NextFloat(MathHelper.PiOver4 / 2, 1.5f * MathHelper.PiOver4)), ModContent.ProjectileType<SnotBaseballSplit>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.85f), 2f);
-                        for (int i = 0; i < 12; i++)
+                        for (int i = 0; i < 6; i++)
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, speed * Vector2.UnitX.RotatedBy(3 * MathHelper.PiOver2 - Main.rand.NextFloat(MathHelper.PiOver4 / 2, 1.5f * MathHelper.PiOver4)), ModContent.ProjectileType<SnotBaseballSplit>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.85f), 2f);
                     }
                     if (!Main.dedServ)
@@ -332,11 +326,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             }
             else
             {
-               if (Timer >= 15)
-               {
+                if (Timer >= 15)
+                {
                     ResetAnimation(npc);
                     ResetToIdle(npc);
-               }
+                }
             }
         }
 
@@ -345,6 +339,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             Player p = Main.player[npc.target];
             if (State == (int)AttackStates.JumpSlash)
             {
+
                 npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
                 if (Timer < 10)
                     npc.velocity *= 0.8f;
@@ -370,7 +365,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                         AnimState = (int)AnimationStates.Hold;
                         AnimStartTime = 13;
                         State = (int)AttackStates.JumpSlash2;
-                        Timer = 0;
+                        Timer = -30;
                         npc.velocity.Y = 0.001f;
                         npc.noGravity = true;
                         BeginAnimation(npc, (int)AnimationStates.Swing);
@@ -400,16 +395,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             }
             else
             {
+                if (Timer < 0)
+                {
+                    BeginAnimation(npc, (int)AnimationStates.Swing);
+                    npc.velocity *= 0;
+                    npc.noGravity = true;
+                }
                 if (Timer == 1)
                 {
                     npc.direction = (int)npc.HorizontalDirectionTo(p.Center);
                     SoundEngine.PlaySound(SoundID.Item69, npc.Center);
                 }
-                if (Timer < 15)
+                if (Timer >= 0 && Timer < 15)
                 {
                     npc.velocity.X = 20 * npc.direction;
                     for (int i = 0; i < 2; i++)
-                        new SparkParticle(npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Main.rand.NextFloat(1,3) * Vector2.UnitX, Color.White, 0.7f, 13).Spawn();
+                        new SparkParticle(npc.Top - npc.direction * npc.width / 2 * Vector2.UnitX + Main.rand.NextFloat(0, npc.height) * Vector2.UnitY, -npc.direction * Main.rand.NextFloat(1, 3) * Vector2.UnitX, Color.White, 0.7f, 13).Spawn();
                 }
                 if (Timer > 15)
                 {
@@ -602,8 +603,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public void Animate_Jump(NPC npc)
         {
             npc.frame.X = 2;
-            float yVel = - npc.velocity.Y;
-            
+            float yVel = -npc.velocity.Y;
+
             if (yVel > 7)
                 npc.frame.Y = 44;
             else if (yVel > -2)
@@ -626,7 +627,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 ResetAnimation(npc);
         }
 
-        private int Find_Frame(int startFrame, int timePerFrame) 
+        private int Find_Frame(int startFrame, int timePerFrame)
             => startFrame + (int)Math.Floor((decimal)(Timer - AnimStartTime) / timePerFrame);
         #endregion
 
@@ -641,7 +642,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+            //target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             //target.AddBuff(BuffID.BrokenArmor, 300);
         }
@@ -653,6 +654,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             {
                 NPC.waveKills = 220;
                 DD2Event.CheckProgress(npc.type);
+            }
+
+            for (int i = 0; i < 8; i++)
+            {
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, new Item(ItemID.Heart));
             }
 
             base.OnKill(npc);

@@ -1,12 +1,12 @@
-﻿using System;
-using System.IO;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 for (int i = 0; i < 300; i++) // 300 attempts to find 3 valid spots
                 {
                     Vector2 pos = player.Center + Main.rand.NextVector2Circular(16 * 20, 16 * 15);
-                    if (Collision.CanHitLine(npc.Center, 0, 0, pos, 0, 0) && pos.Distance(player.Center + player.velocity) > 16*5)
+                    if (Collision.CanHitLine(npc.Center, 0, 0, pos, 0, 0) && pos.Distance(player.Center + player.velocity) > 16 * 5)
                     {
                         if (Pos1 == Vector2.Zero)
                             Pos1 = pos;
@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                 {
                     npc.velocity = Vector2.Zero;
                     npc.spriteDirection = npc.direction = Math.Sign(npc.HorizontalDirectionTo(Pos1));
-                    npc.rotation = FargoSoulsUtil.NPCRotateTowards(npc, Pos1, 10, npc.rotation) * npc.spriteDirection;
+                    npc.rotation = npc.SafeDirectionTo(Pos1).ToRotation() + (npc.spriteDirection == -1 ? MathHelper.Pi : 0);
                 }
                 if (TeleDashTimer >= 390)
                 {
@@ -101,10 +101,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     npc.rotation = npc.velocity.ToRotation() * npc.spriteDirection;
                     for (int i = 0; i < 2; ++i)
                     {
-                        int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.FireworksRGB, npc.velocity.X, npc.velocity.Y, 100, newColor: Color.DarkRed, Scale: 1.2f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity /= 4f;
-                        Main.dust[d].velocity -= npc.velocity;
+                        Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.FireworksRGB, npc.velocity.X, npc.velocity.Y, 100, newColor: Color.DarkRed, Scale: 1.2f);
+                        d.noGravity = true;
+                        d.velocity /= 4f;
+                        d.velocity -= npc.velocity;
                     }
                 }
                 if (TeleDashTimer >= 1200 || DashCount == 3) // reset everything
@@ -175,7 +175,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             {
                 for (int i = 0; i < 2; i++)
                 {
-                    Main.spriteBatch.Draw(shine, Pos3 - Main.screenPosition, null, Color.DarkRed with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, (float)Math.Abs(TeleDashTimer - 420) / 60 + 0.05f, 0, 0f);                
+                    Main.spriteBatch.Draw(shine, Pos3 - Main.screenPosition, null, Color.DarkRed with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, (float)Math.Abs(TeleDashTimer - 420) / 60 + 0.05f, 0, 0f);
                 }
                 Main.spriteBatch.End();
                 Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);

@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -10,8 +11,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Waist)]   
-    
+    [AutoloadEquip(EquipType.Waist)]
+
     public class TrawlerSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -114,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "AnglerEnchant")
+            .AddIngredient<AnglerEnchant>()
             .AddIngredient(ItemID.CelestialShell)
             .AddIngredient(ItemID.ArcticDivingGear)
             .AddIngredient(ItemID.GreedyRing)
@@ -176,8 +177,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 {
                     Vector2 spawnPos = npc.Center + npc.DirectionTo(player.Center) * 120;
                     spawnPos += Main.rand.NextVector2Circular(160, 160);
-
-                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1);
+                    float ai2 = player.FargoSouls().DimensionSoul ? 1 : 0;
+                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1, ai2: ai2);
                 }
             }
         }

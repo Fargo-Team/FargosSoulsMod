@@ -3,10 +3,9 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using System;
-using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -170,7 +169,7 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => ItemXOrY(ItemID.BallOHurt, ItemID.TheRottedFork), ItemID.BallOHurt, ItemID.TheRottedFork);
             RecipeGroup.RegisterGroup("FargowiltasSouls:BallOHurtOrTheRottedFork", group);
             //phaseblades
-            group = new RecipeGroup(() => AnyItem("Phaseblade"), 
+            group = new RecipeGroup(() => AnyItem("Phaseblade"),
                 ItemID.RedPhasesaber, ItemID.BluePhaseblade, ItemID.GreenPhaseblade, ItemID.PurplePhaseblade, ItemID.WhitePhaseblade, ItemID.YellowPhaseblade);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyPhaseblade", group);
             //dungeon biomechest melee
@@ -190,7 +189,7 @@ namespace FargowiltasSouls.Core.Systems
                 ItemID.GemSquirrelSapphire,
                 ItemID.GemSquirrelTopaz,*/
                 ModContent.ItemType<TopHatSquirrelCaught>()
-                //ModContent.Find<ModItem>("Fargowiltas", "Squirrel").Type
+            //ModContent.Find<ModItem>("Fargowiltas", "Squirrel").Type
             );
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnySquirrel", group);
 
@@ -235,6 +234,10 @@ namespace FargowiltasSouls.Core.Systems
             //vanilla rotten chunk/vertebrae
             group = new RecipeGroup(() => ItemXOrY(ItemID.RottenChunk, ItemID.Vertebrae), ItemID.RottenChunk, ItemID.Vertebrae);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyRottenChunk", group);
+
+            //vanilla copper and tin bar
+            group = new RecipeGroup(() => ItemXOrY(ItemID.CopperBar, ItemID.TinBar), ItemID.CopperBar, ItemID.TinBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCopperBar", group);
 
             //vanilla gold and plat ore
             group = new RecipeGroup(() => ItemXOrY(ItemID.GoldOre, ItemID.PlatinumOre), ItemID.GoldOre, ItemID.PlatinumOre);
@@ -296,13 +299,27 @@ namespace FargowiltasSouls.Core.Systems
             group = new RecipeGroup(() => AnyItem("SentryAccessory"), ItemID.MonkBelt, ItemID.SquireShield, ItemID.HuntressBuckler, ItemID.ApprenticeScarf);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnySentryAccessory", group);
 
-            group = new RecipeGroup(() => AnyItem("GemStaves"), 
-                ItemID.AmethystStaff, ItemID.TopazStaff, ItemID.SapphireStaff, ItemID.EmeraldStaff, 
+            group = new RecipeGroup(() => AnyItem("GemStaves"),
+                ItemID.AmethystStaff, ItemID.TopazStaff, ItemID.SapphireStaff, ItemID.EmeraldStaff,
                 ItemID.RubyStaff, ItemID.DiamondStaff, ItemID.AmberStaff);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyGemStaff", group);
 
             group = new RecipeGroup(() => ItemXOrY(ItemID.FrogGear, ItemID.FrogWebbing), ItemID.FrogGear, ItemID.FrogWebbing);
             RecipeGroup.RegisterGroup("FargowiltasSouls:FrogGearOrWebbing", group);
+
+            if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
+            {
+                group = RecipeGroup.recipeGroups[index];
+                group.ValidItems.Add(ModContent.ItemType<Planks>());
+            }
+        }
+
+        public override void AddRecipes()
+        {
+            Recipe recipe = Recipe.Create(ItemID.Acorn, 3);
+            recipe.AddIngredient(ModContent.ItemType<AcornPile>());
+            recipe.Register();
+
         }
         public override void PostAddRecipes()
         {
@@ -313,12 +330,23 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     recipe.DisableDecraft();
                     foreach (var item in recipe.requiredItem)
-                        SoulsItemSets.MaterialOfImportantItem[item.type] = recipe.createItem.type;
+                    {
+                        if (SoulsItemSets.MaterialOfImportantItem[item.type] == null)
+                            SoulsItemSets.MaterialOfImportantItem[item.type] = [];
+                        SoulsItemSets.MaterialOfImportantItem[item.type].Add(recipe.createItem.type);
+                    }
+                        
                     foreach (var i in recipe.acceptedGroups)
+                    {
                         foreach (var itemType in RecipeGroup.recipeGroups[i].ValidItems)
-                            SoulsItemSets.MaterialOfImportantItem[itemType] = recipe.createItem.type;
+                        {
+                            if (SoulsItemSets.MaterialOfImportantItem[itemType] == null)
+                                SoulsItemSets.MaterialOfImportantItem[itemType] = [];
+                            SoulsItemSets.MaterialOfImportantItem[itemType].Add(recipe.createItem.type);
+                        }
+                    }
                 }
-                    
+
 
 
                 // disable pre-evil meteorite recipes

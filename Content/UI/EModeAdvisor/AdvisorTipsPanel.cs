@@ -1,11 +1,12 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
@@ -20,7 +21,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
         bool unlocked;
         string orig_text;
         string tipText;
-        UIText text;
+        UITextScroll text;
         int timerMax;
         float timer;
 
@@ -30,13 +31,13 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             timerMax = orig_text.Length;
             pokeTimer = -1;
             timer = 0;
-            text.SetText(tipText.Substring(0, 1));
+            text.SetText("");
         }
 
         public AdvisorTipsPanel(string tipText, bool unlocked)
         {
             this.unlocked = unlocked;
-            string totalString = "    ";
+            string totalString = "";
 
             if (!unlocked)
                 totalString += Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.NotUnlockedDevi_{Main.rand.Next(0, 4)}");
@@ -52,17 +53,29 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             pokeTimer = -1;
 
             OverrideSamplerState = SamplerState.PointWrap;
-            SetPadding(6);
+            SetPadding(8);
+            GenerateGems();
 
-            text = new UIText(this.tipText.Substring(0, 1))
+            text = new UITextScroll(FontAssets.MouseText.Value, "", 0.75f)
             {
-                TextColor = Color.Pink,
-                IsWrapped = true,
-                Width = new StyleDimension(0, 1f),
-                Height = new StyleDimension(0, 1f),
-                TextOriginX = 0.0f
+                Left = new StyleDimension(20, 0f),
+                Width = new StyleDimension(-10, 1f),
+                Height = new StyleDimension(0, 1f)
             };
             Append(text);
+        }
+
+        private void GenerateGems()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                AdvisorGem gem = new AdvisorGem(i);
+                Width.Set(20, 0f);
+                Height.Set(20, 0f);
+                gem.Top = i >= 2 ? new StyleDimension(-6, 0) : new StyleDimension(6, 1);
+                gem.Left = i == 1 || i == 2 ? new StyleDimension(6, 1) : new StyleDimension(-6, 0);
+                Append(gem);
+            }
         }
 
         public override void Update(GameTime gameTime)
@@ -76,17 +89,31 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             {
                 if (timer % 5 == 0)
                     SoundEngine.PlaySound(SoundID.MenuTick);
-                text.SetText(tipText.Substring(0, (int)timer));
+                int len = Math.Min((int)(timer), tipText.Length);
+                text.SetText(tipText.Substring(0, len));
+                text.SetProgress(1f);
             }
+            if (timer == timerMax && pokeTimer < 0)
+                SoundEngine.PlaySound(SoundID.MenuClose);
             timer++;
 
             base.Update(gameTime);
         }
 
-        Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
+        private static Asset<Texture2D> PanelTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorTipsPanel"));
+        private static Asset<Texture2D> DeviHead = ModContent.Request<Texture2D>("Fargowiltas/Content/NPCs/Deviantt_Head");
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            base.DrawSelf(spriteBatch);
+
+        }
+
+        protected override void DrawChildren(SpriteBatch spriteBatch)
+        {
+
+            Rectangle panelFrame = PanelTexture.Frame();
+            spriteBatch.Draw(PanelTexture.Value, GetDimensions().Position(), panelFrame, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+
+            base.DrawChildren(spriteBatch);
 
             float rot = 0f;
             Rectangle frame = DeviHead.Frame();
@@ -97,7 +124,6 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
             if (pokeTimer >= 110)
                 scale *= MathHelper.Lerp(0.75f, 1f, (120f - pokeTimer) / 10f);
             spriteBatch.Draw(DeviHead.Value, pos, frame, Color.White, rot, frame.Size() / 2, scale, SpriteEffects.FlipHorizontally, 0f);
-
         }
 
         public override void LeftClick(UIMouseEvent evt)
@@ -110,9 +136,9 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 pokeTimer = 120;
                 timer = 0;
                 SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = 0.5f });
-                tipText = "    " + Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.DeviPoke_{Main.rand.Next(0, 4)}");
+                tipText = Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.DeviPoke_{Main.rand.Next(0, 4)}");
                 timerMax = tipText.Length;
-                text.SetText(tipText.Substring(0, 1));
+                text.SetText("");
                 return;
             }
 
@@ -128,8 +154,29 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                 timer = 0;
                 tipText = orig_text;
                 timerMax = tipText.Length;
-                text.SetText(tipText.Substring(0, 1));
+                text.SetText("");
                 return;
+            }
+        }
+
+        private class AdvisorGem : UIElement
+        {
+            private static Asset<Texture2D> gemTexture = ModContent.Request<Texture2D>(FargoAssets.GetAssetString("UI/Advisor", "AdvisorGems"));
+
+            int type;
+            int pos;
+            internal AdvisorGem(int pos)
+            {
+                this.pos = pos;
+                this.type = Main.rand.Next(0, 3);
+                OverrideSamplerState = SamplerState.PointWrap;
+            }
+
+            protected override void DrawSelf(SpriteBatch spriteBatch)
+            {
+                Rectangle frame = gemTexture.Frame(1, 3, 0, type);
+                float rot = type == 2 ? -(pos + 2) * MathHelper.PiOver2 : 0f;
+                spriteBatch.Draw(gemTexture.Value, GetDimensions().Center().Floor(), frame, Color.White, rot, frame.Size() / 2f, 1f, SpriteEffects.None, 0f);
             }
         }
     }

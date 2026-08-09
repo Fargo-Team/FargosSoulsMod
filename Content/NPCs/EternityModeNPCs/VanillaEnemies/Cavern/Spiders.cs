@@ -1,12 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 {
@@ -109,7 +107,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             {
                 target.ClearBuff(BuffID.Webbed);
                 target.AddBuff(BuffID.Venom, 180);
-                SoundEngine.PlaySound(SoundID.NPCDeath22 with {Pitch = 0.5f}, npc.Center);
+                SoundEngine.PlaySound(SoundID.NPCDeath22 with { Pitch = 0.5f }, npc.Center);
                 target.longInvince = true;
             }
         }

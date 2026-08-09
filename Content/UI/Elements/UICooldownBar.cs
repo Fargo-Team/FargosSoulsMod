@@ -1,8 +1,12 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
+using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.UI.Elements
 {
@@ -13,6 +17,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         public string NameKey;
         public Texture2D BarTexture;
         public Texture2D FillTexture;
+        public Texture2D TicksTexture;
         public Texture2D ItemTexture;
         public Color FillColor;
         public Func<float> FillRatio;
@@ -25,12 +30,13 @@ namespace FargowiltasSouls.Content.UI.Elements
         public int FadeTimer = 0;
         private int AnimationTimer;
 
-        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
+        public UICooldownBar(string nameKey, Texture2D barTexture, Texture2D fillTexture, Texture2D ticksTexture, Texture2D itemTexture, Color fillColor, Func<float> fillRatio, bool displayAtFull, int fadeDelay, Func<bool> activeFunction, int animationFrames)
         {
             Active = true;
             NameKey = nameKey;
             BarTexture = barTexture;
             FillTexture = fillTexture;
+            TicksTexture = ticksTexture;
             ItemTexture = itemTexture;
             FillColor = fillColor;
             FillRatio = fillRatio;
@@ -49,7 +55,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             if (!Active || fillRatio <= 0 || (!DisplayAtFull && fillRatio >= 1) || !ActiveFunction.Invoke())
             {
                 if (++FadeTimer > FadeDelay || !ActiveFunction.Invoke())
-                    Opacity -= 0.1f;
+                    Opacity -= 0.02f;
                 if (FadeTimer > FadeDelay)
                     FadeTimer = FadeDelay;
             }
@@ -73,14 +79,36 @@ namespace FargowiltasSouls.Content.UI.Elements
             // Drawing
             Vector2 position = style.Position();
             // bar
-            spriteBatch.Draw(BarTexture, position, BarTexture.Bounds, Color.White * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+            spriteBatch.Draw(BarTexture, position - new Vector2(32, 14), BarTexture.Bounds, Color.White * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
 
             // fill
-            Rectangle fillRectangle = BarTexture.Bounds;
-            float rectangleMin = (8f / 84f);
-            float rectangleFill = rectangleMin + fillRatio * (1 - 2 * rectangleMin);
-            fillRectangle.Width = (int)(fillRectangle.Width * rectangleFill);
-            spriteBatch.Draw(FillTexture, position, fillRectangle, FillColor * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+            Rectangle fillRectangle = new(0, 0, FillTexture.Width, FillTexture.Height);
+            fillRectangle.Width = (int)(fillRectangle.Width * fillRatio);
+
+            spriteBatch.Draw(FillTexture, position - new Vector2(-18, -8), fillRectangle, FillColor * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+
+            if (ClientConfig.Instance.CooldownBarInformationStyle is CooldownInformationStyle.Ticks or CooldownInformationStyle.Both)
+                spriteBatch.Draw(TicksTexture, position - new Vector2(-18, -8), null, Color.White * opacity, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0);
+
+            if (ClientConfig.Instance.CooldownBarInformationStyle is CooldownInformationStyle.Percentage or CooldownInformationStyle.Both)
+            {
+                float percentRatio = (FillRatio.Invoke() / 1f) * 100f;
+                percentRatio = Math.Clamp(percentRatio, 0, 100);
+                string text = (int)percentRatio + "%";
+
+                Vector2 textPos = position +
+                    new Vector2(42, ClientConfig.Instance.CooldownBarInformationStyle == CooldownInformationStyle.Both ? -12 : 4);
+
+                ChatManager.DrawColorCodedStringWithShadow(
+                    Main.spriteBatch,
+                    FontAssets.ItemStack.Value,
+                    text.ToString(),
+                    textPos,
+                    (fillRatio >= 1 || (!DisplayAtFull && fillRatio <= 0) ? Color.Lime : Color.White) * opacity,
+                    0f,
+                    Vector2.Zero,
+                    Vector2.One);
+            }
 
             // item
             float itemScale = MathHelper.Lerp(1f, 34f / ItemTexture.Width, 0.75f);
@@ -93,7 +121,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 int frameHeight = (ItemTexture.Height / AnimationFrames);
                 itemFrame = new(0, frame * frameHeight, ItemTexture.Width, frameHeight);
             }
-            spriteBatch.Draw(ItemTexture, position - Vector2.UnitX * style.Width / 4 - Vector2.UnitY * style.Height / 2, itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
+            spriteBatch.Draw(ItemTexture, position + new Vector2(-24.5f, -6), itemFrame, Color.White * opacity, 0f, Vector2.Zero, itemScale, SpriteEffects.None, 0);
         }
     }
 }

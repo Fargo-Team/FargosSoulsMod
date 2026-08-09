@@ -1,21 +1,13 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.GameContent.Events;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Terraria.Utilities.Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 {
@@ -123,7 +115,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                     Vector2 pos2 = pos.RotatedBy(MathHelper.Pi * i, npc.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), npc.Center, 8 * Vector2.UnitY + Vector2.UnitX * npc.direction, ProjectileID.BallofFire, npc.damage / 6, 2);
+                        Projectile proj = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), npc.Center, 8 * Vector2.UnitY + Vector2.UnitX * npc.direction, ProjectileID.BallofFire, npc.defDamage / 6, 2);
                         proj.friendly = false;
                         proj.hostile = true;
                         proj.timeLeft = 30;

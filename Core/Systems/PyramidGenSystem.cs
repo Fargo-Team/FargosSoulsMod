@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
 using System;
@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.GameContent.Biomes;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class PyramidGenSystem : ModSystem
     {
-        public static bool ShouldGenerateArena => !ModLoader.HasMod("Remnants");
+        public static bool ShouldGenerateArena => FargowiltasSouls.RemnantsMod == null;
 
         public static List<string> PassesToWaitFor { get; } = ["SOTS: Pyramid"];
 
@@ -163,7 +164,7 @@ namespace FargowiltasSouls.Core.Systems
                     success = true;
                     break;
                 }
-                   
+
             }
             //if (!success)
             //    throw new Exception("Fargo's Souls: Pyramid position could not be correctly designated. Post a bug report in Fargo's Mods Discord and provide this world's seed and your modlist.");
@@ -216,7 +217,7 @@ namespace FargowiltasSouls.Core.Systems
         public static bool ValidatePosition(int x, int y, int index)
         {
             // Checks built into Pyramids pass.
-            
+
             if (
                 x <= 300
              || x >= Main.maxTilesX - 300
@@ -257,14 +258,14 @@ namespace FargowiltasSouls.Core.Systems
             }
 
             y--;
-            
+
             // Checks built into WorldGen::Pyramid
 
             if (Main.tile[x, y].TileType == TileID.SandstoneBrick || Main.tile[x, y].WallType == WallID.PalmWood)
             {
                 return false;
             }
-            
+
             return true;
         }
         public bool SaveDrunkWorldGen;
@@ -274,7 +275,7 @@ namespace FargowiltasSouls.Core.Systems
                 return;
 
             ShouldWaitForPasses = tasks.Any(x => PassesToWaitFor.Contains(x.Name));
-            
+
             // Find index of Dunes pass
             int dunesIndex = tasks.FindIndex(g => g.Name == "Dunes");
             // After Dunes pass, generate a Dunes biome and designate a Pyramid spot if no pyramid spot was designated
@@ -286,12 +287,12 @@ namespace FargowiltasSouls.Core.Systems
                     // Don't force a pyramid normally if we have to wait.
                     return;
                 }
-                
+
                 if (GenVars.numPyr <= 0)
                     GenerateDunesWithPyramid();
             }));
             // Find index of Pyramid pass
-            
+
             // Find latest pass after pyramid generation.
             int pyramidIndex = tasks.FindIndex(p => p.Name.Equals("Pyramids"));
             // Before Pyramid pass, if there's STILL no valid pyramid spot, keep designating Pyramid spots until one works.
@@ -328,13 +329,13 @@ namespace FargowiltasSouls.Core.Systems
             // Generate Cursed Coffin arena right after Pyramid pass
             tasks.Insert(pyramidIndex + 1, new PassLegacy("CursedCoffinArena", (progress, config) =>
             {
-                progress.Message = "Burying a sarcophagus";
+                progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.Message.WorldGen.Pyramid");
                 ShouldWaitForPasses = false;
                 if (PyramidLocation == Point.Zero)
                 {
                     // In the event that there were no valid pyramids generated,
                     // attempt to force one.
-                    
+
                     // Generate at entrace.
                     Rectangle undergroundDesertLocation = GenVars.UndergroundDesertLocation;
                     int x = undergroundDesertLocation.Center.X;

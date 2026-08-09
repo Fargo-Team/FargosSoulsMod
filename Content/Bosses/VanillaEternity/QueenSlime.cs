@@ -1,17 +1,12 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.QueenSlime;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Luminance.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -19,15 +14,12 @@ using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static tModPorter.ProgressUpdate;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -97,7 +89,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             binaryWriter.Write(AI0);
             binaryWriter.Write(AI1);
             binaryWriter.Write(PreviousState);
-    }
+        }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
@@ -121,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             AI0 = binaryReader.ReadSingle();
             AI1 = binaryReader.ReadSingle();
             PreviousState = binaryReader.ReadSingle();
-    }
+        }
 
         public override void SetDefaults(NPC npc)
         {
@@ -183,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 desiredScale *= 1 - subjectScale;
             }
-                
+
             NPC.dontTakeDamage = subjects > 0;
 
             float oldScale = NPC.scale;
@@ -261,7 +253,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (!Collision.CanHitLine(NPC.Center, 1, 1, Target.Center, 1, 1))
                     NPC.position += NPC.DirectionTo(Target.Center) * 20f;
             }
-                
+
             if (Timer < startup)
             {
                 Timer++;
@@ -271,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             int hopTimer = (int)Timer - startup;
             HopMovement(hopTimer, hops, ChooseAttackP1);
-                
+
 
         }
         private void HopMovement(int hopTimer, int hops, Action endAction)
@@ -290,7 +282,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         bonus = Math.Min(bonus, 22);
                         y -= bonus;
                     }
-                        
+
                     NPC.velocity.Y = y;
                     Timer++;
                 }
@@ -327,7 +319,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // go straight above player, then slam straight down 
             int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 10 : 20;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -365,7 +357,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         for (int j = -1; j <= 1; j += 2)
                         {
-                            int start = WorldSavingSystem.MasochistModeReal ? -3 : -1;
+                            int start = WorldSavingSystem.MasochistModeReal ? -2 : -1;
                             for (int i = start; i < 5; i++)
                             {
                                 float angle = (i + 5) / 14f;
@@ -377,10 +369,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center + Vector2.Normalize(dir) * 24, dir, ProjectileID.QueenSlimeGelAttack, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, Main.myPlayer);
                             }
                         }
-                        
+
                     }
                 }
-                    
+
             }
             else if (Timer == slamPrepTime) // slamming
             {
@@ -396,7 +388,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     NPC.noGravity = false;
                     NPC.position.Y -= 16;
                 }
-                    
+
                 if (NPC.velocity.Y == 0) // hit ground
                 {
                     Timer = slamPrepTime + 1;
@@ -422,7 +414,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // go straight above player, then slam straight down 
             int slamPrepTime = WorldSavingSystem.MasochistModeReal ? 18 : 25;
-            int endTime = WorldSavingSystem.MasochistModeReal ? 10 : 20;
+            int endTime = WorldSavingSystem.MasochistModeReal ? 20 : 20;
             int abovePlayer = 250;
             if (Timer == 0) // moving to slam
             {
@@ -472,7 +464,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     NPC.noGravity = false;
                     NPC.position.Y -= 16;
                 }
-                    
+
                 if (NPC.velocity.Y == 0) // hit ground
                 {
                     Timer = slamPrepTime + 1;
@@ -554,7 +546,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         y = -18;
                     NPC.velocity.Y = y;
                     //if (Math.Abs(Target.Center.X - NPC.Center.X) < 240)
-                        //NPC.velocity.X *= -0.7f;
+                    //NPC.velocity.X *= -0.7f;
                     Timer++;
 
                     if (!WorldSavingSystem.MasochistModeReal)
@@ -598,7 +590,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                     shotTimer++;
                 }
-                
+
                 NPC.velocity.Y += 0.4f;
                 float horDir = NPC.HorizontalDirectionTo(Target.Center);
                 if (NPC.velocity.X.NonZeroSign() != horDir)
@@ -725,8 +717,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int smashDamage = WorldSavingSystem.MasochistModeReal && Main.getGoodWorld
-                                ? FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage) : 0;
+                            int smashDamage = 0;
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ProjectileID.QueenSlimeSmash, smashDamage, 0f, Main.myPlayer);
 
                             for (int j = -1; j <= 1; j += 2) //spray spikes
@@ -792,7 +783,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Vector2 toTarget = NPC.DirectionTo(Target.Center);
                 if (Timer == startupTime + backdashTime)
                 {
-                    SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f}, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Item155 with { Pitch = -0.5f }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + QueenSlimeFlash.Offset(NPC), Vector2.Zero, ModContent.ProjectileType<QueenSlimeFlash>(), 0, 0, Main.myPlayer, NPC.whoAmI);
@@ -831,7 +822,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (!NPC.AnyNPCs(ModContent.NPCType<GelatinSubject>()))
                 {
                     shouldReposition = true;
-                    if (Timer > startupTime + backdashTime + minionMinTime  + endTime)
+                    if (Timer > startupTime + backdashTime + minionMinTime + endTime)
                     {
                         ResetToNeutral();
                     }
@@ -843,7 +834,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Timer--;
                         //shouldReposition = true;
                     }
-                        
+
                 }
                 Vector2 desiredPos = new(lockonX, lockonY);
                 if (shouldReposition)
@@ -937,7 +928,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         QSDust(NPC.Center - size / 2, (int)size.X, (int)size.Y, NPC.velocity.X / 4, NPC.velocity.Y / 4);
                     }
                 }
-                
+
             }
             else if (cycleTimer == windup)
             {
@@ -999,7 +990,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredX = Target.Center.X;
             float desiredY = Target.Center.Y - 280 + 120 * MathF.Sin(Timer / (cycleTime * 0.3f));
-            float xAccel = 0.4f;
+            float xAccel = WorldSavingSystem.MasochistModeReal ? 0.58f : 0.4f;
             int xMax = 18;
             NPC.velocity.X += Math.Sign(desiredX - NPC.Center.X) * xAccel;
             NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -xMax, xMax);
@@ -1137,7 +1128,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 EnrageTimer = 0;
                 NPC.netUpdate = true;
             }
-                
+
             if (StompTimer >= 0)
             {
                 State = (int)States.TripleSuperslam;
@@ -1196,7 +1187,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (npc.life < npc.lifeMax / 2)
                 {
                     npc.lifeRegen = (int)Math.Round(npc.lifeRegen * 0.8f);
-                    damage = (int)(Math.Round(damage *0.8f));
+                    damage = (int)(Math.Round(damage * 0.8f));
                 }
             }
         }
@@ -1486,7 +1477,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            
+
         }
 
         public override void FindFrame(NPC npc, int frameHeight)
@@ -1676,7 +1667,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (WorldSavingSystem.MasochistModeReal)
             {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
                 {
                     Vector2 target = Main.player[Main.npc[EModeGlobalNPC.queenSlimeBoss].target].Top;
                     if (TimeToFly)
@@ -1757,5 +1748,5 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadGore(recolor, 1260);
         }
     }
-   
+
 }

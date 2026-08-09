@@ -1,10 +1,6 @@
 ﻿using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using ReLogic.Reflection;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,44 +17,48 @@ namespace FargowiltasSouls.Common.Collections
         /// </summary>
         public static bool[] HasPassiveInventoryEffects = ItemFactory.CreateBoolSet(false, [
             ItemID.CopperWatch,
-                ItemID.TinWatch,
-                ItemID.SilverWatch,
-                ItemID.TungstenWatch,
-                ItemID.GoldWatch,
-                ItemID.PlatinumWatch,
-                ItemID.Compass,
-                ItemID.DepthMeter,
-                ItemID.GPS,
-                ItemID.PDA,
-                ItemID.CellPhone,
-                5358,
-                5359,
-                5360,
-                5361,
-                ItemID.GoblinTech,
-                ItemID.DPSMeter,
-                ItemID.MetalDetector,
-                ItemID.Stopwatch,
-                ItemID.LifeformAnalyzer,
-                ItemID.FishermansGuide,
-                ItemID.WeatherRadio,
-                ItemID.Sextant,
-                ItemID.Radar,
-                ItemID.TallyCounter,
-                ItemID.FishFinder,
-                ItemID.REK,
-                ItemID.MechanicalLens,
-                ItemID.WireKite,
-                ItemID.LaserRuler,
-                ItemID.PaintSprayer,
-                ItemID.ArchitectGizmoPack,
-                ItemID.HandOfCreation,
-                ItemID.ActuationAccessory,
-                ItemID.EncumberingStone,
-                ItemID.DontHurtCrittersBook,
-                ItemID.DontHurtComboBook,
-                ItemID.DontHurtNatureBook,
-                ItemID.LucyTheAxe
+            ItemID.TinWatch,
+            ItemID.SilverWatch,
+            ItemID.TungstenWatch,
+            ItemID.GoldWatch,
+            ItemID.PlatinumWatch,
+            ItemID.Compass,
+            ItemID.DepthMeter,
+            ItemID.GPS,
+            ItemID.PDA,
+            ItemID.CellPhone,
+            5358,
+            5359,
+            5360,
+            5361,
+            ItemID.GoblinTech,
+            ItemID.DPSMeter,
+            ItemID.MetalDetector,
+            ItemID.Stopwatch,
+            ItemID.LifeformAnalyzer,
+            ItemID.FishermansGuide,
+            ItemID.WeatherRadio,
+            ItemID.Sextant,
+            ItemID.Radar,
+            ItemID.TallyCounter,
+            ItemID.FishFinder,
+            ItemID.REK,
+            ItemID.MechanicalLens,
+            ItemID.WireKite,
+            ItemID.LaserRuler,
+            ItemID.PaintSprayer,
+            ItemID.ArchitectGizmoPack,
+            ItemID.HandOfCreation,
+            ItemID.ActuationAccessory,
+            ItemID.EncumberingStone,
+            ItemID.UncumberingStone, // encumbering stone inactive
+            ItemID.DontHurtCrittersBook,
+            ItemID.DontHurtCrittersBookInactive,
+            ItemID.DontHurtComboBook,
+            ItemID.DontHurtComboBookInactive,
+            ItemID.DontHurtNatureBook,
+            ItemID.DontHurtNatureBookInactive,
+            ItemID.LucyTheAxe
         ]);
 
         public static bool[] AllowedSoulItemExceptions = ItemFactory.CreateBoolSet(false, [
@@ -77,6 +77,6 @@ namespace FargowiltasSouls.Common.Collections
                 ItemID.SoulBottleNight,
                 ItemID.SoulBottleSight
         ]);
-        public static int[] MaterialOfImportantItem = ItemFactory.CreateIntSet(0);
+        public static List<int>[] MaterialOfImportantItem = ItemFactory.CreateCustomSet<List<int>>(null);
     }
 }

@@ -1,15 +1,9 @@
-﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Core.Globals;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System.Drawing;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.BossBars
@@ -18,13 +12,13 @@ namespace FargowiltasSouls.Content.BossBars
     {
         private int bossHeadIndex = -1;
         public override Asset<Texture2D> GetIconTexture(ref Microsoft.Xna.Framework.Rectangle? iconFrame)
-        {   
-           if (bossHeadIndex != -1)
-           {
-              return TextureAssets.NpcHeadBoss[bossHeadIndex];
-           }
-           return null;
-        } 
+        {
+            if (bossHeadIndex != -1)
+            {
+                return TextureAssets.NpcHeadBoss[bossHeadIndex];
+            }
+            return null;
+        }
         public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
         {
             //shake for desp and dying.
@@ -43,7 +37,7 @@ namespace FargowiltasSouls.Content.BossBars
 
             life = npc.life;
             lifeMax = npc.lifeMax;
-                    
+
 
             bossHeadIndex = npc.GetBossHeadTextureIndex();
             return true;

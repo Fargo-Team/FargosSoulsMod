@@ -1,11 +1,8 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.IO;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -59,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
 
             if (Projectile.timeLeft % Projectile.MaxUpdates == 0) //only run once per tick
             {
-                Projectile.alpha -= 2;
+                Projectile.alpha -= 20;
                 if (Projectile.alpha < 0)
                     Projectile.alpha = 0;
 
@@ -71,7 +68,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu
                     }
 
                     if (Projectile.localAI[1] < 120
-                        && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu)
+                        && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu)
                         && Main.npc[EModeGlobalNPC.eyeBoss].HasValidTarget) //home
                     {
                         float rotation = Projectile.velocity.ToRotation();

@@ -1,24 +1,9 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -81,7 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
             }
             else
             {
-                
+
                 NPC owner = Main.npc[(int)Projectile.ai[0]];
                 ArmedFighter fighter = null;
                 for (int i = 0; i < owner.EntityGlobals.Length; i++)
@@ -90,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
                     {
                         fighter = fighter2;
                     }
-                    
+
                 }
                 if (fighter == null)
                 {
@@ -107,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies
                 Vector2 handPos = armPos + armrot.RotatedBy(owner.spriteDirection == -1 ? MathF.PI : 0) * armSource.Width * 0.6f * owner.scale;
 
                 Projectile.Center = handPos;
-                Projectile.rotation = owner.rotation + armrot.ToRotation() + MathHelper.ToRadians(owner.spriteDirection == 1 ? 225 : 225+90) + (fighter.swordRotation + Projectile.localAI[0]) * owner.spriteDirection;
+                Projectile.rotation = owner.rotation + armrot.ToRotation() + MathHelper.ToRadians(owner.spriteDirection == 1 ? 225 : 225 + 90) + (fighter.swordRotation + Projectile.localAI[0]) * owner.spriteDirection;
 
                 if (Projectile.localAI[1] == 1)
                 {

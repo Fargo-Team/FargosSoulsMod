@@ -3,11 +3,8 @@ using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Patreon.ParadoxWolf;
 using FargowiltasSouls.Core.Systems;
-using System.Linq;
 using Terraria;
-using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -16,9 +13,9 @@ namespace FargowiltasSouls.Common
     public class EModeAccessorySlot : ModAccessorySlot
     {
 
-        public override bool HasEquipmentLoadoutSupport => true;      
+        public override bool HasEquipmentLoadoutSupport => true;
 
-        
+
 
         public override bool CanAcceptItem(Item checkItem, AccessorySlotType context)
         {
@@ -33,7 +30,7 @@ namespace FargowiltasSouls.Common
             }
             return base.CanAcceptItem(checkItem, context);
         }
-        
+
         public override bool IsVisibleWhenNotEnabled() => false;
         public override bool IsEnabled()
         {

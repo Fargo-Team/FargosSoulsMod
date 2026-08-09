@@ -6,7 +6,7 @@ using Terraria;
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
     public class AlphaSparkParticle : Particle
-	{
+    {
         public override string AtlasTextureName => "FargowiltasSouls.SparkParticle";
         public Color BloomColor;
         public readonly bool UseBloom;

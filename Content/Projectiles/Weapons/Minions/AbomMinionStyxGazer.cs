@@ -1,7 +1,4 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -30,7 +27,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.width = 60;
             Projectile.height = 60;
             Projectile.scale = 1f;
-            Projectile.hostile = true;
+            Projectile.friendly = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 60 * 60;
@@ -40,8 +37,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.extraUpdates = 2;
             Projectile.hide = true;
-
-            CooldownSlot = ImmunityCooldownID.Bosses;
         }
         public ref float TelegraphTimer => ref Projectile.ai[2];
         public ref float RotationTimer => ref Projectile.localAI[2];
@@ -103,7 +98,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override Color? GetAlpha(Color lightColor)
         {
             Color color = Color.White * Projectile.Opacity * 0.75f;
-            color.A = (byte)(255 * Projectile.Opacity);
             return color;
         }
 

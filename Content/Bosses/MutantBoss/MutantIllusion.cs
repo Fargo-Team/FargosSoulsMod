@@ -1,8 +1,10 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -15,18 +17,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mutant");
-            // TODO: localization
-            // DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "突变体");
             Main.npcFrameCount[NPC.type] = 4;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
                 ModContent.BuffType<OceanicMaulBuff>(),
                 ModContent.BuffType<LightningRodBuff>(),
                 ModContent.BuffType<SadismBuff>(),
@@ -34,7 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 ModContent.BuffType<TimeFrozenBuff>()
             ]);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -73,19 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 NPC.HitEffect();
                 NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
                 NPC.active = false;
-                for (int i = 0; i < 40; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Blood);
-                    Main.dust[d].velocity *= 2.5f;
-                    Main.dust[d].scale += 0.5f;
-                }
-                for (int i = 0; i < 20; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Vortex, 0f, 0f, 0, default, 2f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].noLight = true;
-                    Main.dust[d].velocity *= 9f;
-                }
+                MutantDust.ExplosionDust(10, NPC.position, NPC.width, NPC.height, velocityMult: 5);
                 return;
             }
 
@@ -153,6 +138,30 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void BossHeadSpriteEffects(ref SpriteEffects spriteEffects)
         {
             //spriteEffects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Texture2D mutant = Terraria.GameContent.TextureAssets.Npc[Type].Value;
+            Rectangle mutantRectangle = new(34 * (NPC.spriteDirection < 0 ? 0 : 1), 0, 34, 46);
+            Vector2 mutantOrigin = mutantRectangle.Size() / 2f;
+
+            // 26 = ID of the fishron wings texture.
+
+            Vector2 scale = new(1);
+
+            Texture2D wings = TextureAssets.Wings[26].Value;
+            Vector2 position = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
+            Rectangle wingsRectangle = new(0, 62 * (NPC.frame.Y / 62), 86, 62);
+            //Main.NewText((NPC.frame.Y / 62));
+            Vector2 wingsOrigin = wingsRectangle.Size() / 2f;
+            Vector2 wingOffset = new(NPC.spriteDirection < 0 ? 12 : -12, 0);
+
+            SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+            spriteBatch.Draw(wings, position + wingOffset, wingsRectangle, NPC.GetAlpha(drawColor), NPC.rotation, wingsOrigin, scale, effects, 0);
+            spriteBatch.Draw(mutant, position, mutantRectangle, NPC.GetAlpha(drawColor), NPC.rotation, mutantOrigin, scale, SpriteEffects.None, 0);
+            return false;
         }
     }
 }

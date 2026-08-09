@@ -1,18 +1,12 @@
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -27,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
              AccessoryEffectLoader.GetEffect<StardustEffect>(),
              AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
 
-        public static List<int> Forces = 
+        public static List<int> Forces =
             [
             ModContent.ItemType<TimberForce>(),
             ModContent.ItemType<TerraForce>(),
@@ -87,25 +81,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             ModContent.GetInstance<WillForce>().UpdateAccessory(player, hideVisual);
             //COSMOS
             ModContent.GetInstance<CosmoForce>().UpdateAccessory(player, hideVisual);
-            
+
         }
 
         public override void UpdateVanity(Player player)
         {
             player.FargoSouls().WoodEnchantDiscount = true;
             player.AddEffect<LightningImmunity>(Item);
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
         }
 
         public override void UpdateInventory(Player player)
         {
             player.FargoSouls().WoodEnchantDiscount = true;
             player.AddEffect<LightningImmunity>(Item);
-            AshWoodEnchant.PassiveEffect(player);
             IronEnchant.PassiveEffects(player, Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
         }
 
         public override void AddRecipes()

@@ -1,14 +1,14 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.Lifelight;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.IO;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
-using FargowiltasSouls.Content.Bosses.Lifelight;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 {

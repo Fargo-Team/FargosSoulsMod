@@ -13,7 +13,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -159,7 +158,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override Header ToggleHeader => Header.GetHeader<DubiousHeader>();
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         public override bool ActiveSkill => Main.LocalPlayer.HasEffect<RemoteLightningEffect>();
-        public static int BaseDamage (Player player) => (int)(800 * player.ActualClassDamage(DamageClass.Ranged));
+        public static int BaseDamage(Player player) => (int)(800 * player.ActualClassDamage(DamageClass.Ranged));
         public override void PostUpdateEquips(Player player)
         {
             player.IncrementCooldownTowards<RemoteLightningEffect>(-1, 0);

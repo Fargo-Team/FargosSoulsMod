@@ -1,7 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Eternity;
-using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +9,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.Map;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
@@ -101,14 +98,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 NPC n = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(Projectile.Center, 2400, false, true));
                 if (n.Alive())
-                {   
+                {
                     if (hitSomething == false)
                     {
                         Projectile.timeLeft = 60;
                     }
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(n.Center) * 60, 0.2f);
                 }
-                else 
+                else
                 {
                     Projectile.extraUpdates = 0;
                     Projectile.timeLeft = 2;
@@ -123,7 +120,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (Projectile.timeLeft <= 10)
                 {
                     empowered = false;
-                    
+
                 }
 
             }
@@ -190,7 +187,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             SoundEngine.PlaySound(SoundID.Item22, Projectile.Center);
             //return;
-    
+
             if (Projectile.timeLeft >= 10)
                 Projectile.ai[0] = 2;
 
@@ -305,7 +302,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
             }
-            
+
         }
     }
 }

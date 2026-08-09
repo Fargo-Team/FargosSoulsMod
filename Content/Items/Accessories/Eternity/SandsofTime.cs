@@ -1,17 +1,13 @@
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Collections;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Rarities;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Luminance.Assets;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Linq;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Rarities;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.Map;
@@ -26,8 +22,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
-        {           
+        {
             SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 11));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
 
         public override void SetDefaults()
@@ -62,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.GetDamage(DamageClass.Generic) += 0.04f;
             ActiveEffects(player);
         }
-        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.SoulofTheMaster ? 60 : 60 * 5;
+        public static float MaxTime(FargoSoulsPlayer modPlayer) => modPlayer.SoulofTheMaster ? 60 : 60 * 3;
         public static void Use(Player player)
         {
             var modPlayer = player.FargoSouls();
@@ -73,17 +71,19 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             int dustAmt = (int)(10 * progress);
             if (modPlayer.SandsOfTimeChannel >= maxTime)
             {
-                player.FargoSouls().SandsOfTimePosition = player.position;
-                SoundEngine.PlaySound(SoundID.Item4, player.Center);
+                Vector2 pos = player.position;
+                if (DungeonWalls.Contains(Framing.GetTileSafely(pos).WallType) && !NPC.downedBoss3)
+                    pos = new Vector2(Main.dungeonX * 16 + 8, Main.dungeonY * 16 - 16 * 3); //dungeon entrance
+                player.FargoSouls().SandsOfTimePosition = pos;
+                SoundEngine.PlaySound(SoundID.Item60, player.Center);
                 modPlayer.SandsOfTimeChannel = -120;
                 vel = 8f;
                 dustAmt = 70;
-
             }
 
             for (int index = 0; index < dustAmt; ++index)
             {
-                int d = Dust.NewDust(player.position, player.width, player.height, DustID.GemTopaz, 0.0f, 0.0f, 150, new Color(), 1.5f);
+                int d = Dust.NewDust(player.position, player.width, player.height, DustID.SandstormInABottle, 0.0f, 0.0f, 150, new Color(), 1.5f);
                 Main.dust[d].velocity *= vel;
                 Main.dust[d].noGravity = true;
             }
@@ -116,44 +116,49 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
         public override void Draw(ref MapOverlayDrawContext context, ref string text)
         {
-            if (!Main.mapFullscreen)
-                return;
             var player = Main.LocalPlayer;
             var modPlayer = player.FargoSouls();
             if (modPlayer.SandsOfTimePosition == Vector2.Zero)
                 return;
 
             float scaleIfNotSelected = 1f;
-            float scaleIfSelected = 1.15f;
+            float scaleIfSelected = Main.mapFullscreen ? 1.15f : 1f;
+            if (player.miscCounter % 6 == 0)
+            {
+                modPlayer.SandsOfTimeMapFrame++;
+                if (modPlayer.SandsOfTimeMapFrame >= 10)
+                    modPlayer.SandsOfTimeMapFrame = 0;
+            }
 
             var icon = FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SandsofTimeMapIcon").Value;
-            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger()? Color.Gray : Color.White, new(1, 1, 0, 0), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
+            int frame = modPlayer.SandsOfTimeMapFrame;
+            if (context.Draw(icon, modPlayer.SandsOfTimePosition / 16, NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true) ? Color.Gray : Color.White, new(1, 11, 0, (byte)frame), scaleIfNotSelected, scaleIfSelected, Alignment.Center).IsMouseOver)
             {
+                if (!Main.mapFullscreen)
+                    return;
                 if (!MouseOver)
                 {
                     SoundEngine.PlaySound(SoundID.MenuTick);
                     MouseOver = true;
                 }
 
-                text = NPC.AnyDanger() ? Language.GetTextValue("Mods.FargowiltasSouls.UI.ThreatTeleportDeny") : Language.GetTextValue("Game.TeleportTo", ContentSamples.ItemsByType[ModContent.ItemType<SandsofTime>()].Name);
+                text = NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true) ? Language.GetTextValue("Mods.FargowiltasSouls.UI.ThreatTeleportDeny") : Language.GetTextValue("Game.TeleportTo", ContentSamples.ItemsByType[ModContent.ItemType<SandsofTime>()].Name);
                 if (Main.mouseLeft && Main.mouseLeftRelease)
                 {
                     Main.mouseLeftRelease = false;
                     Main.mapFullscreen = false;
 
-                    if (NPC.AnyDanger())
+                    if (NPC.AnyDanger(ignorePillarsAndMoonlordCountdown: true))
                     {
                         SoundEngine.PlaySound(SoundID.MenuTick);
                         return;
                     }
 
-                    Vector2 tpPos = player.FargoSouls().SandsOfTimePosition;
-
                     player.immune = true;
                     player.immuneTime = 20;
                     for (int index = 0; index < 70; ++index)
                     {
-                        int d = Dust.NewDust(player.position, player.width, player.height, DustID.GemTopaz, player.velocity.X * 0.5f, player.velocity.Y * 0.5f, 150, new Color(), 1.5f);
+                        int d = Dust.NewDust(player.position, player.width, player.height, DustID.SandstormInABottle, player.velocity.X * 0.5f, player.velocity.Y * 0.5f, 150, new Color(), 1.5f);
                         Main.dust[d].velocity *= 4f;
                         Main.dust[d].noGravity = true;
                     }
@@ -168,19 +173,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
                     if (player.whoAmI == Main.myPlayer)
                     {
-                        Vector2 teleport = tpPos;
-                        if (SandsofTime.DungeonWalls.Contains(Framing.GetTileSafely(tpPos).WallType) && !NPC.downedBoss3)
-                            teleport = new Vector2(Main.dungeonX * 16 + 8, Main.dungeonY * 16 - 16 * 3); //dungeon entrance
+                        Vector2 teleport = player.FargoSouls().SandsOfTimePosition;
 
-                        player.Teleport(teleport, 1);
+                        player.Teleport(teleport, TeleportationStyleID.DebugTeleport);
                         player.velocity = Vector2.Zero;
                         if (Main.netMode == NetmodeID.MultiplayerClient)
-                            NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, player.whoAmI, tpPos.X, tpPos.Y, 1);
+                            NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, player.whoAmI, teleport.X, teleport.Y, 1);
+
+                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, teleport);
+                        SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, teleport);
                     }
+
+                    if (!player.FargoSouls().SoulofTheMaster)
+                        player.FargoSouls().SandsOfTimePosition = Vector2.Zero; //one-time use
 
                     for (int index = 0; index < 70; ++index)
                     {
-                        int d = Dust.NewDust(player.position, player.width, player.height, DustID.GemTopaz, 0.0f, 0.0f, 150, new Color(), 1.5f);
+                        int d = Dust.NewDust(player.position, player.width, player.height, DustID.SandstormInABottle, 0.0f, 0.0f, 150, new Color(), 1.5f);
                         Main.dust[d].velocity *= 4f;
                         Main.dust[d].noGravity = true;
                     }

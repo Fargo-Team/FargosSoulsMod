@@ -1,11 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -26,14 +21,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Projectile.timeLeft = 60;
             Projectile.tileCollide = true;
             Main.projFrames[Type] = 6;
-            
+
             Projectile.scale = 0.5f;
             base.SetDefaults();
         }
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            
+
             Main.EntitySpriteDraw(t.Value, Projectile.Center - Main.screenPosition, new Rectangle(0, Projectile.frame * t.Height() / 6, t.Width(), t.Height() / 6), Color.White * Projectile.Opacity, Projectile.rotation, new Vector2(t.Width(), t.Height() / 6) / 2, Projectile.scale, SpriteEffects.None);
             return false;
         }
@@ -53,7 +48,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             if (Projectile.timeLeft > 50 && Projectile.Opacity < 0.5f)
             {
                 Projectile.Opacity += 0.05f;
-            }else if (Projectile.timeLeft < 10)
+            }
+            else if (Projectile.timeLeft < 10)
             {
                 Projectile.Opacity -= 0.05f;
             }
@@ -62,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             {
                 Projectile.velocity.Y -= 0.2f;
             }
-                base.AI();
+            base.AI();
         }
     }
 }

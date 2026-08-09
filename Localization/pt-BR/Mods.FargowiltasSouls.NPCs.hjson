@@ -148,6 +148,7 @@ RoyalSubject.DisplayName: Sujeito Real
 
 MutantBoss: {
 	// DisplayName: Mutant
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
@@ -319,6 +320,8 @@ BanishedBaron: {
 	}
 
 	// Slurp: slurp
+	// Weather: Hurricane
+	// FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {
@@ -326,7 +329,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		// SpawnInfo: Defeat 3 Vagrant Souls and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
+		// SpawnInfo: Defeat 2 Vagrant Souls, spawned from urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		// DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
@@ -401,6 +404,17 @@ ReleasedAbom: {
 	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
+Tyrantlion: {
+	// DisplayName: Tyrantlion
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm
+		// DespawnMessage: Tyrantlion burrows back into the sand...
+		// KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
 // BloodPuddle.DisplayName: Blood Puddle
 // SoulVortex.DisplayName: Soul Vortex
 // CactusMimic.DisplayName: Cactus Mimic
@@ -410,3 +424,23 @@ ReleasedAbom: {
 // GoblinBarrel.DisplayName: Goblin Barrel
 // AbomCage.DisplayName: Caged Abominationn
 // VagrantSoul.DisplayName: Vagrant Soul
+// ShadowMaster.DisplayName: Shadow Master
+// Harpoyle.DisplayName: Harpoyle
+
+Escarghost: {
+	// DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
+// Flonx.DisplayName: Flonx
+// Flunx.DisplayName: Flunx
+// GoblinFlagAura.DisplayName: Goblin Flag Aura
+// SnowElemental.DisplayName: Snow Elemental
+// Wendidog.DisplayName: Wendidog
+// Chipmunk.DisplayName: Chipmunk

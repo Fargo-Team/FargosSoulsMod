@@ -34,24 +34,26 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
                 return;
             }
 
-            if (fargoPlayer.CirnoGraze)
-                color = Color.Cyan;
+            if (fargoPlayer.BurningDesire)
+            {
+                Projectile.Opacity = 0.8f;
+                color = Color.Lerp(Color.HotPink, Color.Orange, (Main.mouseTextColor - 190) / 65f);
+            }
             else if (fargoPlayer.DeviGraze)
+            {
                 color = Color.HotPink;
+                Projectile.Opacity = Main.mouseTextColor / 255f;
+                Projectile.Opacity *= Projectile.Opacity;
+            }
 
             float radius = Player.defaultHeight + fargoPlayer.GrazeRadius;
 
             Projectile.timeLeft = 2;
-            Projectile.Center = player.Center;
-
-            Projectile.Opacity = Main.mouseTextColor / 255f;
-            Projectile.Opacity *= Projectile.Opacity;
-
+            Projectile.Center = player.Center + new Vector2(0, player.gfxOffY);
             Projectile.scale = radius * 2f / 1000f;
-
             Projectile.position = Projectile.Center;
             Projectile.width = Projectile.height = (int)(1000 * Projectile.scale);
-            Projectile.Center = Projectile.position;
+            Projectile.Center = Projectile.position.Floor();
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -69,6 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories
     {
         public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<SparklingAdoration>();
-        
+
     }
 }

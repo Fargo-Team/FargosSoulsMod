@@ -1,12 +1,10 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -111,7 +109,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.MythrilTimer = mythrilEndTime;
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MythrilEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MythrilEnchant").Value, MythrilEnchant.NameColor, 
+                CooldownBarManager.Activate("MythrilEnchantCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "MythrilEnchant").Value, MythrilEnchant.NameColor,
                     () => (float)Main.LocalPlayer.FargoSouls().MythrilTimer / Main.LocalPlayer.FargoSouls().MythrilMaxTime, true, 60 * 10, activeFunction: () => player.HasEffect<MythrilEffect>() && player.HasEffectEnchant<MythrilEffect>());
         }
     }

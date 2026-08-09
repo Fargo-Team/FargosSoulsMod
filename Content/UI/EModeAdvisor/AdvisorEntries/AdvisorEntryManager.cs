@@ -1,7 +1,4 @@
-﻿using FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
-using System.Collections.Generic;
-using System.Linq;
-using Terraria;
+﻿using System.Collections.Generic;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
@@ -79,7 +76,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
         /// Returns a list of all entries of equivalent priority, or an empty list if none are found.
         /// </summary>
         public static List<AdvisorEntry> GetEquivalentEntries(AdvisorEntry entry) => advisorEntries.FindAll(p => p != entry && p.Priority == entry.Priority);
-    
+
         /// <summary>
         /// Returns the next lowest entry of the given entry, or null if none is found. <para/>
         /// Entries of the same priority are ignored unless <paramref name="includeEqualPriority"/> is set to true.

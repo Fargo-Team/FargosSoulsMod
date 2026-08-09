@@ -494,7 +494,7 @@ PlatinumEnchant: {
 		20% chance for enemies to drop loot 4 more times
 		“无价之宝”
 		'''
-	// WizardEffect: Bonus replaced with 33% chance for non-boss enemies to drop loot 4 more times
+	// WizardEffect: Base chance increased to 33% and doubled luck increase
 }
 
 PumpkinEnchant: {
@@ -818,10 +818,11 @@ SquirrelCharm: {
 	// DisplayName: Squirrel Charm
 	/* Tooltip:
 		'''
-		Works from inventory or vanity slots
-		Stand still to expose nearby treasure and enemies
-		Enemies emit light at night
-		Grants autofire to non-weapon items
+		Increases max life by 40, but cannot exceed 400
+		Following effects also work passively from inventory or vanity slots:
+		    Stand still to expose nearby treasure and enemies
+		    Enemies emit light at night
+		    Grants autofire to non-weapon items
 		''' */
 	/* VanityTooltip:
 		'''
@@ -841,7 +842,7 @@ BoxofGizmos: {
 		使非武器物品获得自动使用的效果
 		'''
 	// Contains: "[c/00FFFF:Contains:]"
-	// Storable: "[i:FargowiltasSouls/BoxofGizmos] [c/AAAAAA:Can be stored in Box of Gizmos]"
+	// Storable: "[c/AAAAAA:Can be stored in Box of Gizmos]"
 }
 
 UniverseCore: {
@@ -917,10 +918,8 @@ LifeForce: {
 		[i:FargowiltasSouls/BeetleEnchant] The Ambrosia buff provides +20% damage, +8% damage reduction, and 5 life regeneration
 		[i:FargowiltasSouls/TurtleEnchant] Hover in place with the wings to enter a shell and resist damage for one hit
 		[i:FargowiltasSouls/BeeEnchant] Effects of Hive Pack
-		[i:FargowiltasSouls/CactusEnchant] Passive cactuses become harmless (works from inventory or vanity slots)
 		'Do not shake!!'
 		''' */
-	// VanityTooltip: Passive cactuses become harmless
 }
 
 NatureForce: {
@@ -1104,7 +1103,7 @@ BionomicCluster: {
 		Grants immunity to [i:FargowiltasSouls/SandsofTime] Mighty Wind (works from inventory or vanity slots), [i:FargowiltasSouls/FrigidGrasp] Chilled, Frostburn, [i:FargowiltasSouls/NymphsPerfume] Hexed, and [i:FargowiltasSouls/SqueakyToy] Squeaky Toy
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
-		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map
+		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
 		[i:FargowiltasSouls/TimsConcoction] Certain enemies will drop potions when defeated
 		[i:FargowiltasSouls/SandsofTime] Respawn faster when no boss is alive (works from inventory or vanity slots)
 		'A glimpse of Terraria's beauty'
@@ -1377,33 +1376,20 @@ GuttedHeart: {
 		'''
 }
 
-HeartoftheMasochist: {
-	DisplayName: 大师之心
-	Tooltip:
+MarkoftheMaster: {
+	// DisplayName: Mark of the Master
+	/* Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/PumpkingsCape]人形废土、[i:FargowiltasSouls/SaucerControlConsole]带电、冰冻、扭曲、[i:FargowiltasSouls/BetsysHeart]分泌物、枯萎武器、枯萎盔甲减益
-		免疫[i:FargowiltasSouls/IceQueensShield]恐寒症、[i:FargowiltasSouls/GalacticGlobe]无效诅咒、翻转、灯火通明、不稳定、月之诅咒减益
-		免疫[i:FargowiltasSouls/PrecisionSeal]惩戒、[i:FargowiltasSouls/MutantAntibodies]潮湿、野性咬噬、突变啃啄、海洋重击和由水造成的减益
-		[i:FargowiltasSouls/PumpkingsCape][i:FargowiltasSouls/MutantAntibodies][i:FargowiltasSouls/IceQueensShield]伤害和暴击率增加10%，伤害减免增加5%
-		[i:FargowiltasSouls/PumpkingsCape]格挡会抵消最多200点伤害，完美格挡会根据被格挡的伤害治疗你
-		[i:FargowiltasSouls/PumpkingsCape]格挡时你周边会生成一个腐败区域
-		[i:FargowiltasSouls/IceQueensShield]擦弹可以积攒一颗能冻住几乎所有敌怪和射弹的炸弹
-		[i:FargowiltasSouls/BetsysHeart]火球冲刺会造成双足翼龙诅咒
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药（这个效果放在背包和时装栏中也可生效）
-		[i:FargowiltasSouls/MutantAntibodies]骑乘猪龙鱼坐骑时获得潮湿状态效果
-		[i:FargowiltasSouls/MutantAntibodies]浸在液体中重置飞行时间，增加最大飞行时间并增强移动力
-		[i:FargowiltasSouls/PrecisionSeal]即使未显示碰撞箱也会缩小你对于敌对弹幕的碰撞判定
-		[i:FargowiltasSouls/GalacticGlobe]增加飞行时间按下“精确模式”键禁用冲刺和二段跳
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果（这个效果放在背包和时装栏中也可生效）
-		[c/BC5252:将所有附属仆从效果和空仆从槽转换为 +1% 伤害（可切换）]
-		否则，召唤[i:FargowiltasSouls/GalacticGlobe]迷你克苏鲁真眼和[i:FargowiltasSouls/SaucerControlConsole]一个迷你飞碟，减慢被击中的敌人的速度
-		“它还在跳动，很暖和，但没人想要”
-		'''
-	VanityTooltip:
-		'''
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果
-		'''
+		Grants immunity to various debuffs (hold [c/FF3399:{0}] to view all)
+		Increases [i:FargowiltasSouls/MutantAntibodies] damage and [i:FargowiltasSouls/PumpkingsCape] critical strike chance by 8% and [i:FargowiltasSouls/IceQueensShield] damage reduction by 4%
+		[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs (works from inventory or vanity slots)
+		[i:FargowiltasSouls/PrecisionSeal] Reduces your hurtbox size for projectiles, hold the Precision Seal key to disable dashes and double jumps
+		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
+		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
+		'Warm, beating, and no body needed'
+		''' */
+	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
 		'''
 		Grants immunity to [i:FargowiltasSouls/IceQueensShield] Frozen, [i:FargowiltasSouls/SaucerControlConsole] Distorted, Unstable, [i:FargowiltasSouls/BetsysHeart] Oozed, Withered Weapon, Withered Armor,
@@ -1539,7 +1525,6 @@ NymphsPerfume: {
 		你的攻击偶尔会生成心
 		“气味有点太浓了”
 		'''
-	VanityTooltip: 你会以满生命值重生
 }
 
 PrecisionSeal: {
@@ -1700,7 +1685,7 @@ CrystalSkull: {
 	/* Tooltip:
 		'''
 		Grants immunity to Dazed and Webbed
-		Increases damage dealt by 15% and damage taken by 20%
+		Increases damage dealt by 15%, but increases damage taken by 15%
 		Enemies are less likely to target you
 		Summons a crystal skull that charges energy as you attack, releasing a barrage once energy is fully charged
 		'Part of a collective consciousness'
@@ -1762,7 +1747,7 @@ SupremeDeathbringerFairy: {
 		'''
 		Grants immunity to [i:FargowiltasSouls/SlimyShield] Slimed, [i:FargowiltasSouls/AgitatingLens] Berserked, [i:FargowiltasSouls/QueenStinger] Swarming, [i:FargowiltasSouls/Deerclawps] Slow, Frozen, and [i:FargowiltasSouls/NecromanticBrew] Bone Fracture
 		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
-		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to whack enemies, causing slime explosions on hit
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'
 		''' */
@@ -1966,16 +1951,16 @@ MasochistSoul: {
 		[i:FargowiltasSouls/SinisterIcon] Enemies and bosses drop twice as much loot, increases spawn rate
 		[i:FargowiltasSouls/SupremeDeathbringerFairy] Greatly increases dashing and falling speed, reduces damage taken while dashing
 		[i:FargowiltasSouls/BionomicCluster] Attacks occasionally produce lifestealing hearts, enemy attacks have a chance to squeak and enemies drop potions
-		[i:FargowiltasSouls/BionomicCluster]  Use to save your position, granting the ability to teleport to it from the map, you respawn faster and with more life
+		[i:FargowiltasSouls/BionomicCluster] Use to save your position, granting the ability to teleport to it from the map, you respawn faster
 		[i:FargowiltasSouls/DubiousCircuitry] While debuffed, increases attack speed, critical strike chance, defense, and damage reduction
 		[i:FargowiltasSouls/PureHeart] Enemies near your cursor have reduced defense and take damage over time, increases flight time by 50% and movement speed and max life by 10%
 		[i:FargowiltasSouls/GuttedHeart] Every 60 seconds you gain a creeper shield that blocks a projectile
 		[i:FargowiltasSouls/LithosphericCluster] Stabilizes gravity, reduces reforge cost, increases mana regeneration, automatically sends money to piggy bank and uses mana potions when needed
 		[i:FargowiltasSouls/VerdantDoomsayerMask] Increases life regeneration based on how much light you receive, immunity to knockback
-		[i:FargowiltasSouls/HeartoftheMasochist] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
-		[i:FargowiltasSouls/HeartoftheMasochist] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
-		[i:FargowiltasSouls/HeartoftheMasochist] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
-		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/HeartoftheMasochist] an ammo-shooting saucer and the True Eyes of Cthulhu
+		[i:FargowiltasSouls/MarkoftheMaster] Increases damage and critical strike chance for your current weapon class by 12% and damage reduction by 5%
+		[i:FargowiltasSouls/MarkoftheMaster] Reduces hurtbox size for projectiles, grants most standard potion and station buffs, touching water greatly improves mobility
+		[i:FargowiltasSouls/MarkoftheMaster] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
+		Otherwise, summons a [i:FargowiltasSouls/LithosphericCluster] Glooming Lantern that empowers itself on parries, [i:FargowiltasSouls/SupremeDeathbringerFairy] skeletron hands, [i:FargowiltasSouls/MarkoftheMaster] an ammo-shooting saucer and the True Eyes of Cthulhu
 		'Embrace mastery, embrace eternity'
 		''' */
 	VanityTooltip: "[i:FargowiltasSouls/GalacticGlobe]获得大部分一般药水和增益站效果"
@@ -2675,31 +2660,6 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: 憎恶纪念章
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: 戴薇安纪念章
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: 宇宙英灵纪念章
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: 突变体纪念章
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: 特洛伊松鼠纪念章
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: 突变体雕像
 	Tooltip: ""
@@ -2740,11 +2700,6 @@ AbominationnVoodooDoll: {
 AbomsCurse: {
 	DisplayName: 憎恶诅咒
 	Tooltip: 必须在地表使用
-}
-
-ChampionySigil: {
-	DisplayName: 英灵证章
-	Tooltip: 召唤英灵
 }
 
 DevisCurse: {
@@ -2859,7 +2814,7 @@ Eyeleash: {
 	/* Tooltip:
 		'''
 		Servants gather around you whilst spun, flying towards your cursor when released
-		'The mutilated carcass of a defeated foe...'
+		'I can see in the dark, you know!'
 		''' */
 }
 
@@ -3094,7 +3049,7 @@ Regurgitator: {
 		'''
 		Grows two laser-shooting appendages that target your cursor
 		Generates up to 6 various Hungry inside of itself, swarming enemies upon release
-		'The enslaved chambers of a defeated foe...'
+		'I am your muse...'
 		''' */
 }
 
@@ -3144,7 +3099,7 @@ LeashofCthulhu: {
 		Spawns homing servants whilst spun
 		Every 3rd direct hit with the leash causes the eye to break free and dash at enemies
 		Only one eye can be loose at a time
-		'The reward for a mighty rematch...'
+		'The question is... can you?'
 		''' */
 }
 
@@ -3407,38 +3362,8 @@ LifeRevitalizer: {
 		'''
 }
 
-ChampionMusicBox: {
-	DisplayName: 音乐盒（英灵）
-	Tooltip: 削除 - 《Ordeal》
-}
-
-DeviMusicBox: {
-	DisplayName: 音乐盒（戴薇安）
-	Tooltip: Yuri O 'Sparkly Strawberry Sunrise'
-}
-
-MutantMusicBox: {
-	DisplayName: 音乐盒（突变体）
-	Tooltip: 削除 - 《Steel Red》
-}
-
-RePrologueMusicBox: {
-	DisplayName: 音乐盒（？？？）
-	Tooltip: 削除 - 《rePrologue》
-}
-
-StoriaMusicBox: {
-	DisplayName: 音乐盒（？？？）
-	Tooltip: 削除/xi - 《STORIA》
-}
-
 LifelightRelic: {
 	DisplayName: 飘渺游光圣物
-	Tooltip: ""
-}
-
-LifelightTrophy: {
-	DisplayName: 飘渺游光纪念章
 	Tooltip: ""
 }
 
@@ -3474,11 +3399,6 @@ Lightslinger: {
 		射击40次后可以按右键发射一颗光之炸弹
 		25%的几率不消耗弹药
 		'''
-}
-
-WiresPainting: {
-	DisplayName: Wires猫绘画
-	Tooltip: “向内看……”
 }
 
 PrismaRegalia: {
@@ -3557,11 +3477,6 @@ RoseTintedVisor: {
 		'''
 }
 
-BaronTrophy: {
-	DisplayName: 放逐遗爵纪念章
-	Tooltip: ""
-}
-
 BaronRelic: {
 	Tooltip: ""
 	DisplayName: 放逐遗爵圣物
@@ -3603,12 +3518,11 @@ Blastbiter: {
 	// DisplayName: The Blastbiter
 	/* Tooltip:
 		'''
-		<right> in inventory to load a Rotten Chunk for ammunition
+		<right> in inventory to load a Rotten Chunk for ammunition, providing 100 shots each
 		Attempting to fire also loads a Rotten Chunk if necessary
-		Each Rotten Chunk provides 100 rounds, up to 1000
-		Fires a chunk of rotted flesh
-		Increased damage to enemies outside the given radius
-		'The rotting remains of a defeated foe...'
+		Fires chunks that ignite while midair
+		Ignited chunks deal more damage and inflict Rotting
+		'Try to piece THAT back together!'
 		''' */
 }
 
@@ -3645,7 +3559,7 @@ Extra: {
 	ViolentPrefix: +{0}% 攻击速度
 	EternityItem: 永恒
 	DisabledEffects: 有效果被饰品效果配置禁用
-	PatreonItem: >> 捐赠者物品 <<
+	PatreonItem: "[i:Diamond]捐赠者物品[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: 你有东西被偷了！
 	// Scaling: scaling
@@ -3665,8 +3579,8 @@ CursedArtifact: {
 	// DisplayName: Cursed Artifact
 	/* Tooltip:
 		'''
-		Left click to resummon a dormant Cursed Coffin
-		Right click to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
+		Use to resummon a dormant Cursed Coffin
+		<right> to create a Cursed Coffin chamber on your cursor, overriding existing chambers (consumes item)
 		''' */
 }
 
@@ -3717,7 +3631,11 @@ VortexBooster: {
 
 CursedUrn: {
 	// DisplayName: Cursed Urn
-	// Tooltip: Spawns a Vagrant Soul when hit
+	/* Tooltip:
+		'''
+		Spawns a Vagrant Soul when hit
+		Generates naturally in the underground Desert
+		''' */
 }
 
 GildedSceptre: {
@@ -3775,11 +3693,6 @@ CursedCoffinRelic: {
 	Tooltip: ""
 }
 
-CursedCoffinTrophy: {
-	DisplayName: 咒缚灵棺纪念章
-	Tooltip: ""
-}
-
 UmbraRegalia: {
 	DisplayName: 至影君槊
 	Tooltip:
@@ -3834,51 +3747,6 @@ DarkTome: {
 TouhouStaff: {
 	DisplayName: 自然少女挽歌
 	Tooltip: 召唤至多5个妖怪或妖精为你而战
-}
-
-BaronP1MusicBox: {
-	DisplayName: 音乐盒（放逐遗爵 一阶段）
-	Tooltip: zentaque & Azathoth - 《Will of the Waves》
-}
-
-BaronP2MusicBox: {
-	DisplayName: 音乐盒（放逐遗爵 二阶段）
-	Tooltip: zentaque & Azathoth - 《Will of the Waves》
-}
-
-TrojanMusicBox: {
-	DisplayName: 音乐盒（特洛伊松鼠）
-	Tooltip: ProduceVGM - 《Nuts And Bolts》
-}
-
-AbominationnP1MusicBox: {
-	DisplayName: 音乐盒（憎恶 一阶段）
-	Tooltip: Yuri O - 《Laevateinn》
-}
-
-AbominationnP2MusicBox: {
-	DisplayName: 音乐盒（憎恶 二阶段）
-	Tooltip: Yuri O - 《Laevateinn》
-}
-
-CoffinMusicBox: {
-	DisplayName: 音乐盒（咒缚灵棺）
-	Tooltip: zentaque & Azathoth - 《Shifting Sands》
-}
-
-EridanusMusicBox: {
-	DisplayName: 音乐盒（厄里达诺斯，宇宙英灵）
-	Tooltip: Yuri O - 《Platinum Star》
-}
-
-LifelightMusicBox: {
-	DisplayName: 音乐盒（飘渺游光）
-	Tooltip: ProduceVGM - 《Illustrious Illuminescence》
-}
-
-MainMenuMusicBox: {
-	DisplayName: 音乐盒（主菜单）
-	Tooltip: Sakuzyo - 《Nein》
 }
 
 BaronMask: {
@@ -3957,7 +3825,8 @@ Devilshield: {
 		'''
 		Grants immunity to knockback
 		Reduces damage taken by 20% when at full life, or below 50% life
-		Absorbs 25% of damage done to players on your team when above 25% life, and enemies are more likely to target you
+		Absorbs 25% of damage done to players on your team when above 25% life
+		Enemies are more likely to target you
 		''' */
 }
 
@@ -3973,7 +3842,7 @@ MainframePainting: {
 
 CactusMimicBanner: {
 	// DisplayName: Cactus Mimic Banner
-	// Tooltip: ""
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Cactus Mimic"
 }
 
 CactusStaff: {
@@ -4063,11 +3932,15 @@ DragonSupportStaff: {
 
 TigerFood: {
 	// DisplayName: Tiger Food
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Summons two dogs
+		'Allo Ghambo'
+		''' */
 }
 
 TreeChainsaw: {
-	// DisplayName: Tree Chainsaw
+	// DisplayName: Splintering Chainsaw
 	// Tooltip: Lodges itself inside struck enemies and releases wooden splinters
 }
 
@@ -4114,7 +3987,7 @@ TrojanPet: {
 	/* Tooltip:
 		'''
 		Summons miniature Trojan Squirrel
-		'It fits more squirrels that it appears'
+		'Can still fit more squirrels than it appears, somehow...'
 		''' */
 }
 
@@ -4123,7 +3996,7 @@ EarthRock: {
 	/* Tooltip:
 		'''
 		Summons Baby Earth
-		'The keepsake from the core itself!'
+		'A keepsake from the core itself!'
 		''' */
 }
 
@@ -4142,7 +4015,7 @@ BiteSizeBait: {
 	/* Tooltip:
 		'''
 		Summons Baronet, The Banished One
-		'The great warrior from the great Willbur's bloodline!'
+		'A great warrior descendant from Willbur's bloodline!'
 		''' */
 }
 
@@ -4152,7 +4025,7 @@ DevianttStarterBag: {
 		'''
 		Contains useful starter gear
 		{$CommonItemTooltip.RightClickToOpen}
-		'How'd I get these things? Magic.'
+		'How'd I get these things? Magic'
 		''' */
 }
 
@@ -4165,7 +4038,6 @@ BurningDesire: {
 		Enemies and enemy projectiles that touch the graze ring increase your damage dealt by .02x, up to 1.3x
 		Grazing also grants Styx Energy when Anabasis Cell or Styx Armor is equipped
 		Bonus decreases over time and is fully lost on hit
-		Your attacks periodically summon life-draining hearts
 		''' */
 }
 
@@ -4184,7 +4056,515 @@ SquirrelHelmet: {
 	// Tooltip: ""
 }
 
-LivingWoodPlanks: {
+BrambleBattlemageHat: {
+	// DisplayName: Bramblemage Hat
+	/* Tooltip:
+		'''
+		Increases maximum mana by 20
+		6% increased magic damage
+		''' */
+}
+
+BrambleBattlemageLeggings: {
+	// DisplayName: Bramblemage Leggings
+	// Tooltip: 4% increased melee and magic damage
+}
+
+BrambleBattlemageRobe: {
+	// DisplayName: Bramblemage Robe
+	// Tooltip: 4% increased melee and magic damage
+}
+
+RuneWizardStaff: {
+	// DisplayName: Runeflame Staff
+	/* Tooltip:
+		'''
+		Staff swings fire a spread of rune blasts
+		The spread is tighter the more mana you have
+		''' */
+}
+
+Bounshroom: {
+	// DisplayName: Bounshroom
+	// Tooltip: ""
+}
+
+BigBounshroom: {
+	// DisplayName: Big Bounshroom
+	// Tooltip: "'Bouncy Bouncy!'"
+}
+
+VagrantCurse: {
+	// DisplayName: Vagrant Curse
+	/* Tooltip:
+		'''
+		5% increased magic damage
+		Grants the Mana Regeneration potion buff
+		''' */
+}
+
+SilverSkewer: {
+	// DisplayName: Silver Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Use again to pull yourself to it
+		<right> to cancel
+		'You're not getting away this time'
+		''' */
+}
+
+TungstenSkewer: {
+	// DisplayName: Tungsten Skewer
+	/* Tooltip:
+		'''
+		Charge and throw the skewer
+		Skewer sticks to enemies and tiles
+		Use again to pull yourself to it
+		<right> to cancel
+		'You're not getting away this time'
+		''' */
+}
+
+PlanksPlatform: {
+	// DisplayName: Living Wood Planks Platform
+	// Tooltip: ""
+}
+
+Soulpiercer: {
+	// DisplayName: Soulpiercer
+	// Tooltip: Explodes after hitting tiles
+}
+
+Squirrelisa: {
+	// DisplayName: Furalisa
+	// Tooltip: "'Chara Z. Dra'"
+}
+
+Terrorclaw: {
+	// DisplayName: Terrorclaw
+	/* Tooltip:
+		'''
+		Slash enemies at medium range
+		'The sinister appendage of a defeated foe...'
+		''' */
+}
+
+WiffleBat: {
+	// DisplayName: Wiffle Bat
+	/* Tooltip:
+		'''
+		Inflicts heavy chain knockback
+		Knock enemies into other enemies to deal extra damage
+		<right> to throw a ball into the air which can be hit by the bat
+		'The blood is gushing bright'
+		''' */
+}
+
+DesertEagle: {
+	// DisplayName: Desert Eagle
+	/* Tooltip:
+		'''
+		Deals more damage when hitting the dead center of foes
+		Reloads every 8 shots
+		<right> to manually reload
+		''' */
+}
+
+// CycleStyle: Press Up/Down to cycle through styles
+
+PlanksTable: {
+	// DisplayName: Living Wood Planks Table
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	// DisplayName: Living Wood Planks Bookcase
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	// DisplayName: Living Wood Planks Chair
+	// Tooltip: ""
+}
+
+PlanksDresser: {
+	// DisplayName: Living Wood Planks Dresser
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	// DisplayName: Living Wood Planks Piano
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	// DisplayName: Living Wood Planks Sink
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	// DisplayName: Living Wood Planks Sofa
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	// DisplayName: Living Wood Planks Workbench
+	// Tooltip: ""
+}
+
+PlanksLamp: {
+	// DisplayName: Living Wood Planks Lamp
+	// Tooltip: ""
+}
+
+PlanksLantern: {
+	// DisplayName: Living Wood Planks Lantern
+	// Tooltip: ""
+}
+
+PlanksBathtub: {
+	// DisplayName: Living Wood Planks Bathtub
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksCandelabra: {
+	// DisplayName: Living Wood Planks Candelabra
+	// Tooltip: ""
+}
+
+PlanksCandle: {
+	// DisplayName: Living Wood Planks Candle
+	// Tooltip: ""
+}
+
+PlanksChest: {
+	// DisplayName: Living Wood Planks Chest
+	// Tooltip: ""
+}
+
+PlanksClock: {
+	// DisplayName: Living Wood Planks Clock
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksDoor: {
+	// DisplayName: Living Wood Planks Door
+	// Tooltip: ""
+}
+
+PlanksToilet: {
+	// DisplayName: Living Wood Planks Toilet
+	// Tooltip: ""
+}
+
+PlanksBed: {
+	// DisplayName: Living Wood Planks Bed
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChandelier: {
+	// DisplayName: Living Wood Planks Ceiling Fan
+	// Tooltip: ""
+}
+
+InteractReset: {
+	// DisplayName: Interact Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all quest interations
+		''' */
+}
+
+SubmitReset: {
+	// DisplayName: Submit Reset
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Resets all claimed quests
+		''' */
+}
+
+BlockWorldSave: {
+	// DisplayName: Block World Save
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggle quests ability to save
+		Set to false and then rebuild to reset all quest progress
+		''' */
+}
+
+DeviQuestToggle: {
+	// DisplayName: Devi Quest Toggle
+	/* Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		Toggles the Deviantt Quest Board UI
+		''' */
+}
+
+PlanksPanel: {
+	// DisplayName: Living Wood Planks Panel
+	// Tooltip: ""
+}
+
+AdeptGlasses: {
+	// DisplayName: Adept Glasses
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptLeggings: {
+	// DisplayName: Adept Leggings
+	// Tooltip: 7% increased summon damage
+}
+
+AdeptRobe: {
+	// DisplayName: Adept Robe
+	/* Tooltip:
+		'''
+		Increases your max number of sentries by 1
+		5% increased summon damage
+		''' */
+}
+
+MysteriousMonolith: {
+	// DisplayName: Mysterious Monolith
+	// Tooltip: "'Wield a small amount of power from the fanatical Cultist'"
+}
+
+HandsomeLumberJack: {
+	// DisplayName: Handsome LumberJack
+	// Tooltip: "'Joe O. V.'"
+}
+
+SquirrelBlueprint: {
+	// DisplayName: Trojan Squirrel Blueprint
+	// Tooltip: "'Donald Mor.'"
+}
+
+TapedAcorn: {
+	// DisplayName: Taped Acorn
+	// Tooltip: "'Perry E.'"
+}
+
+MonolithofTheCosmos: {
+	// DisplayName: Monolith of The Cosmos
+	// Tooltip: "'Harness the power of the cosmos'"
+}
+
+EternalMonolith: {
+	// DisplayName: Eternal Monolith
+	// Tooltip: "'Sustain the power of Eternity'"
+}
+
+PlanksPanelWallItem: {
+	// DisplayName: Living Wood Planks Panel Wall
+	// Tooltip: ""
+}
+
+Planks: {
 	// DisplayName: Living Wood Planks
 	// Tooltip: "'Mass-produced for machine use'"
+}
+
+TyrantlionRelic: {
+	// DisplayName: Tyrantlion Relic
+	// Tooltip: ""
+}
+
+TyrantlionMask: {
+	// DisplayName: Tyrantlion Mask
+	// Tooltip: ""
+}
+
+AcornPile: {
+	// DisplayName: Acorn Pile
+	// Tooltip: ""
+}
+
+PlanksWall: {
+	// DisplayName: Living Wood Planks Wall
+	// Tooltip: ""
+}
+
+AbomTrophy: {
+	DisplayName: 憎恶纪念章
+	Tooltip: ""
+}
+
+BaronTrophy: {
+	DisplayName: 放逐遗爵纪念章
+	Tooltip: ""
+}
+
+CursedCoffinTrophy: {
+	DisplayName: 咒缚灵棺纪念章
+	Tooltip: ""
+}
+
+DeviTrophy: {
+	DisplayName: 戴薇安纪念章
+	Tooltip: ""
+}
+
+EridanusTrophy: {
+	DisplayName: 宇宙英灵纪念章
+	Tooltip: ""
+}
+
+LifelightTrophy: {
+	DisplayName: 飘渺游光纪念章
+	Tooltip: ""
+}
+
+MutantTrophy: {
+	DisplayName: 突变体纪念章
+	Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
+	DisplayName: 特洛伊松鼠纪念章
+	Tooltip: ""
+}
+
+PlanksFence: {
+	// DisplayName: Living Wood Planks Fence
+	// Tooltip: ""
+}
+
+FlonxMountItem: {
+	// DisplayName: Flonx Mount Item
+	// Tooltip: ""
+}
+
+PlanksPanelFence: {
+	// DisplayName: Living Wood Planks Panel Fence
+	// Tooltip: ""
+}
+
+PlanksBeam: {
+	// DisplayName: Living Wood Planks Beam
+	// Tooltip: ""
+}
+
+Tent: {
+	// DisplayName: Tent
+	// Tooltip: Needs solid tiles on both sides to be placed
+}
+
+SquirrelSkinCap: {
+	// DisplayName: Squirrel Skin Cap
+	// Tooltip: Increases whip range by 10%
+}
+
+Chimes: {
+	// DisplayName: Wind Chimes
+	// Tooltip: ""
+}
+
+StargazersSpectacles: {
+	// DisplayName: Stargazer's Spectacles
+	/* Tooltip:
+		'''
+		Drinking healing potions generates up to 10 reflective stars
+		10% increased damage and 5% increased critical strike chance while any stars are active
+		Critical strikes deal 10% more damage for each star that exists
+		Stars can endure twice of the used healing potion's health in damage before shattering
+		''' */
+}
+
+SoulLight: {
+	// DisplayName: Ghastlight
+	// Tooltip: Summons a drifted spirit to fight for you
+}
+
+BoxLantern: {
+	// DisplayName: Box Lantern
+	// Tooltip: "{$CycleStyle}"
+}
+
+FlonxBanner: {
+	// DisplayName: Flonx Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Flonx"
+}
+
+HarpoyleBanner: {
+	// DisplayName: Harpoyle Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Harpoyle"
+}
+
+VagrantSoulBanner: {
+	// DisplayName: Vagrant Soul Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Vagrant Soul"
+}
+
+PlanksSwitch: {
+	// DisplayName: Living Wood Planks Switch
+	// Tooltip: <right> when placed to signal
+}
+
+SnowElementalBanner: {
+	// DisplayName: Snow Elemental Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Snow Elemental"
+}
+
+WendidogBanner: {
+	// DisplayName: Wendidog Banner
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}Wendidog"
+}
+
+WendidogSkull: {
+	// DisplayName: Wendidog Skull
+	// Tooltip: Doubles enemy spawn rate
+}
+
+MantisBlade: {
+	// DisplayName: Mantis Blade
+	/* Tooltip:
+		'''
+		Hold to charge, increasing damage and range
+		Reduced size benefit from Tungsten Enchantment
+		''' */
+}
+
+LivingLeafPlatform: {
+	// DisplayName: Living Leaf Platform
+	// Tooltip: ""
+}
+
+MyPrecious: {
+	// DisplayName: My Precious
+	// Tooltip: "'Mal Liam M.'"
+}
+
+APlaceOfReLeaf: {
+	// DisplayName: A Place of Re-Leaf
+	// Tooltip: "'Joe O. V.'"
+}
+
+TheSonOfSquirrel: {
+	// DisplayName: The Son of Squirrel
+	// Tooltip: "'Tru D.'"
+}
+
+SiblingCollection: {
+	// DisplayName: Sibling Collection
+	/* Tooltip:
+		'''
+		"I'm glad we're all together again, my dear siblings!"
+		'Joe O. V.'
+		''' */
+}
+
+BaronMonolith: {
+	// DisplayName: Weather Radar
+	// Tooltip: "'Sustains the winds of a hurricane'"
+}
+
+OmmatophoreStaff: {
+	// DisplayName: Ommatophore Staff
+	// Tooltip: Unleashes controllable beams from its stalk
 }

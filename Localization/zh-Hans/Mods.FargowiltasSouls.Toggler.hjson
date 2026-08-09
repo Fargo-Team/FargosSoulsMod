@@ -1,7 +1,12 @@
+// Disable: Disable
+// Enable: Enable
 DisableAllAttackEffects: 禁用所有额外攻击效果
 DisableAllMinionEffects: 禁用所有召唤物效果
-// DisableAllExtraJumpEffects: Wings Disable All Extra Jumps
-// DisabledByToggle: Disabled by '{0}' toggle
+// DisableAllExtraJumpEffects: Wings {0} All Extra Jumps
+MinionsDeactivatedEffect: 禁用仆从效果来提高伤害
+// OpenTabs: Open All Tabs
+// CloseTabs: Close All Tabs
+// DisabledByToggle: Disabled by toggle settings
 // DisabledByPresence: Disabled by Mutant's Presence
 TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: 木 图鉴解锁加快
@@ -49,7 +54,6 @@ LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: 蜜蜂 花朵
 BeetleEffect: 甲虫 相关效果
 CactusEffect: 仙人掌 针刺
-// CactusPassiveEffect: Passive Cactuses
 PumpkinEffect: 南瓜 种植南瓜
 SpiderEffect: 蜘蛛 召唤物暴击
 TurtleEffect: 乌龟 缩壳减伤
@@ -143,7 +147,6 @@ PungentEyeballCursor: 易伤区域光标
 IvyVenomEffect: 世纪之花召唤物
 LihzahrdBoulders: 下落坠地火焰
 CelestialRuneAttacks: 天界符文额外攻击
-MinionsDeactivatedEffect: 禁用仆从效果来提高伤害
 HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
 PrecisionSealHurtbox: 缩小碰撞箱
 PumpkingsCapeEffect: 南瓜王披肩格挡

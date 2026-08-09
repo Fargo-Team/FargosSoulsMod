@@ -1,5 +1,4 @@
-﻿using Fargowiltas.Assets.Textures;
-using Fargowiltas.Common.Systems.Collections;
+﻿using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
@@ -27,6 +26,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
         public override void Update(Player player, ref int buffIndex)
         {
             player.Incapacitate();
+            player.SetCCed();
             player.FargoSouls().Stunned = true;
 
             player.velocity = Vector2.Normalize(player.velocity) * 30;

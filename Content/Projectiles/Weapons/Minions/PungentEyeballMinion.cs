@@ -1,10 +1,10 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -17,7 +17,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 10;
+            Main.projFrames[Type] = 10;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()
@@ -95,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         Projectile.netUpdate = true;
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -1, Projectile.whoAmI);
-                        SoundEngine.PlaySound(SoundID.DD2_WitherBeastHurt with {Pitch = 0.5f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.DD2_WitherBeastHurt with { Pitch = 0.5f }, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item131, Projectile.Center);
                     }
                 }

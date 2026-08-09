@@ -1,13 +1,9 @@
-using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -48,29 +44,27 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2f;
             if (Projectile.velocity.Y > 0 && Projectile.Center.Y > StartingY)
                 Projectile.tileCollide = true;
-            // dust
-            /*
-            if (Main.rand.NextBool(3))
-            {
-                int num686 = Utils.SelectRandom(Main.rand, 226, 229);
-                Vector2 center10 = Projectile.Center;
-                Vector2 vector57 = new Vector2(-16f, 16f);
-                vector57 = vector57;
-                float num687 = 0.6f;
-                vector57 += new Vector2(-16f, 16f);
-                vector57 = vector57.RotatedBy(Projectile.rotation);
-                int num688 = 4;
-                int num689 = Dust.NewDust(center10 + vector57 + Vector2.One * -num688, num688 * 2, num688 * 2, num686, 0f, 0f, 100, default, num687);
-                Dust dust2 = Main.dust[num689];
-                dust2.velocity *= 0.1f;
-                Main.dust[num689].noGravity = true;
-            }
-            */
+
+            Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
+            Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale);
+            d.velocity -= Projectile.velocity / 2;
+            d.noGravity = true;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.OnFire, 120);
+        }
+
+        public override void OnKill(int timeLeft)
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
+                Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Scale: Projectile.scale);
+                d.velocity = Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 4;
+                d.noGravity = true;
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)

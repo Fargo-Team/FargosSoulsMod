@@ -1,6 +1,10 @@
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -31,6 +35,57 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 ascentWhenRising *= 4f;
                 constantAscend *= 4f;
             }
+        }
+
+        public override bool WingUpdate(Player player, bool inUse)
+        {
+            if (inUse)
+            {
+                int frameCount = 8;
+                player.FargoSouls().wingFrameX = 0;
+                if (++player.wingFrameCounter >= 4)
+                {
+                    player.wingFrameCounter = 0;
+                    if (++player.wingFrame >= frameCount)
+                    {
+                        player.wingFrame = 0;
+                    }
+
+                }
+
+            }
+            else
+            {
+                player.FargoSouls().wingFrameX = 1;
+                player.wingFrameCounter = 0;
+                player.wingFrame = 0;
+                if (player.velocity.Y != 0)
+                {
+                    player.wingFrame = 1;
+                }
+            }
+            return true;
+        }
+
+        public static void DrawWings(ref PlayerDrawSet drawInfo, ref DrawData drawData)
+        {
+            Texture2D wingTexture = drawData.texture;
+
+            int frameCount = 8;
+
+            Player player = drawInfo.drawPlayer;
+
+            Vector2 drawPosition = drawData.position + new Vector2(0, -7) * player.Directions;
+
+            if (Main.gameMenu || player.mount.Active)
+                player.FargoSouls().wingFrameX = 1;
+
+            Rectangle frame = new((wingTexture.Width / 2) * player.FargoSouls().wingFrameX, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width / 2, wingTexture.Height / frameCount);
+            DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
+            {
+                shader = drawInfo.cWings
+            };
+            drawInfo.DrawDataCache.Add(data);
         }
 
         public override void HorizontalWingSpeeds(Player player, ref float speed, ref float acceleration)

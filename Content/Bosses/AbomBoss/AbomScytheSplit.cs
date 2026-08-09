@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 SoundEngine.PlaySound(SoundID.Item71, Projectile.Center);
             }*/
 
-            Projectile.rotation += 1f;
+            Projectile.rotation += Projectile.ai[1] >= 0 ? 1f : 0.4f;
 
             if (--Projectile.ai[0] <= 0)
                 Projectile.Kill();
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 255, 255, 0) * Projectile.Opacity;
+            return Color.White;
         }
     }
 }

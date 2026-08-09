@@ -1,11 +1,11 @@
-using System;
-using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             Vector2 target = TargetX * Vector2.UnitX + TargetY * Vector2.UnitY;
             Projectile.rotation = (-Projectile.SafeDirectionTo(target)).ToRotation();
-            
+
             if (Projectile.timeLeft <= 3)
             {
                 Projectile.width = ExplosionDiameter;
@@ -125,7 +125,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 vel = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 15f;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6 * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6f * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
                     new SparkParticle(p.Center, p.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.Brown, Main.rand.NextFloat(0.6f, 1f), 50, false).Spawn();
                 }
                 p.Kill();

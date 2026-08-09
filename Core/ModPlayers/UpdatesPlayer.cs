@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using Fargowiltas;
 using Fargowiltas.Content.Items.Explosives;
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
@@ -16,6 +15,8 @@ using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Coffin;
+using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -24,10 +25,13 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -217,7 +221,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
         public override void PostUpdateEquips()
         {
-            if (LumUtils.AnyBosses())
+            if (FargoUtils.AnyBossAlive())
             {
                 if (!BossAliveLastFrame)
                 {
@@ -226,7 +230,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.SetCooldown<EbonwoodEffect>(0);
                     Player.SetCooldown<ShadewoodEffect>(0);
                     HuntressStage = 0;
-                    NekomiMeter = 0;
 
                     Beetles = 0;
                     BeetleCharge = 0;
@@ -235,10 +238,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else
                 BossAliveLastFrame = false;
-            if (Graze && NekomiSet)
-            {
-                GrazeRadius *= DeviGraze || CirnoGraze ? 1.5f : 0.75f;
-            }
 
             if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
@@ -305,53 +304,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
             }
 
-
-            if (StyxCharge)
-            {
-                Player.accDreamCatcher = true; //dps counter is on
-
-                //even if you attack weaker enemies or with less dps, you'll eventually get a charge
-                if (StyxTimer > 0 && --StyxTimer == 1) //yes, 1, to avoid a possible edge case of frame perfect attacks blocking this
-                {
-                    int dps = Player.getDPS();
-                    if (dps != 0)
-                    {
-                        int diff = StyxCrown.MINIMUM_DPS - dps;
-                        if (diff > 0)
-                            StyxMeter += (int)(diff * StyxCrown.StyxChargeMultiplier(Player, StyxCrown.ChargeContext.DPS) / 2f); //from testing: compared to 1.4.3, this was giving twice as much meter. thus we're halving it
-                    }
-
-                    //if (Player.getDPS() == 0) Main.NewText("bug! styx timer ran with 0 dps, show this to terry");
-                }
-
-                int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                if (StyxMeter > StyxCrown.METER_THRESHOLD)
-                {
-                    StyxMeter -= StyxCrown.METER_THRESHOLD;
-                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] < StyxCrown.MAX_SCYTHES)
-                    {
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, scytheType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[scytheType], -1f);
-                        if (++Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
-                        {
-                            if (!Main.dedServ && StyxSet) // only play max charge sfx with armor
-                                SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, Player.Center);
-                        }
-                    }
-                }
-
-                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.MAX_SCYTHES)
-                {
-                    StyxMeter = 0;
-                    StyxTimer = 0;
-                    StyxAttackReadyTimer = SuperAttackMaxWindow;
-                }
-            }
-            else
-            {
-                StyxMeter = 0;
-                StyxTimer = 0;
-            }
-
             if (!GaiaSet)
                 GaiaOffense = false;
 
@@ -364,10 +316,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (AnabasisCellItem != null)
                 AbomWandUpdate();
 
-            if (DevianttHeartItem != null)
+            /*if (DevianttHeartItem != null)
             {
                 Player.IncrementCooldownTowards<DevianttHearts>(-1, 0);
-            }
+            }*/
 
             if (Player.HasBuff<TwinsInstallBuff>() && !Player.HasEffect<FusedLensInstall>())
                 Player.ClearBuff(ModContent.BuffType<TwinsInstallBuff>());
@@ -464,13 +416,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (Player.miscCounter % 2 == 0)
                 {
-                    Vector2 pos = Player.Center + new Vector2(16 * Player.direction, Main.rand.NextFloat(-3, 3)) + Player.velocity;
-                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * 1.5f * Main.rand.NextFloatDirection() * Main.rand.NextFloat(0.5f, 1));
+                    Vector2 pos = Player.Center + new Vector2(16 * Player.velocity.Y.NonZeroSign(), Main.rand.NextFloat(-3, 3)) + Player.velocity;
+                    Vector2 vel = new(-Player.velocity.X * Main.rand.NextFloat(0.8f, 1.2f), Player.velocity.X * Main.rand.NextFloatDirection() / 2);
                     Color lightColor = Lighting.GetColor(pos.ToTileCoordinates());
                     float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
                     Color c = Color.Lerp(Color.DarkRed, Color.White, 0.25f) * lightLevel;
                     Particle p = new SparkParticle(pos + vel, vel, c, 0.4f, Main.rand.Next(30, 61), false);
-                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.direction;
+                    p.RotationSpeed = 10 * -p.Velocity.Y.NonZeroSign() * Player.velocity.X.NonZeroSign();
                     p.Spawn();
                 }
             }
@@ -508,10 +460,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
 
             if (Shadowflame)
-                DamageOverTime(16);
+                DamageOverTime(16, fireDebuff: true);
 
             if (Daybroken)
-                DamageOverTime(30);
+                DamageOverTime(30, fireDebuff: true);
 
             if (GodEater)
             {
@@ -530,7 +482,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 DamageOverTime(100, true);
 
             if (FlamesoftheCosmos)
-                DamageOverTime(50, true);
+                DamageOverTime(50, true, true);
 
             if (IvyVenom && !Player.venom)
                 DamageOverTime(16, true);
@@ -639,6 +591,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (RainDRTimer > 0)
                 RainDRTimer--;
 
+            if (MushroomBounceCD > 0)
+                MushroomBounceCD--;
+
             if (!Player.HasEffect<WretchedPouchEffect>())
                 Player.SetCooldown<WretchedPouchEffect>(0);
 
@@ -652,6 +607,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                 MythrilTimer--;
             if (MythrilSoundCooldown > 0)
                 MythrilSoundCooldown--;
+
+            if (BrambleCooldown > -60)
+                BrambleCooldown--;
 
             if (!Player.HasEffect<PearlwoodEffect>())
                 Player.SetCooldown<PearlwoodEffect>(0);
@@ -749,6 +707,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (PalmWoodForceCD > 0)
                 PalmWoodForceCD--;
 
+            if (PalladiumDisable > 0)
+                PalladiumDisable--;
+
             if (ChargeSoundDelay > 0)
                 ChargeSoundDelay--;
 
@@ -771,11 +732,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                             float val = Main.rand.NextFloat(2, 12);
                             float randRot = Main.rand.NextFloat(0, MathHelper.TwoPi);
                             Vector2 pos = Player.HandPosition.Value + val * 10 * Vector2.UnitX.RotatedBy(randRot);
-                            Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 2.5f);
+                            Dust d = Dust.NewDustPerfect(pos, DustID.GemAmethyst, Alpha: 254, Scale: 1.8f);
                             d.velocity = -val * Vector2.UnitX.RotatedBy(randRot);
                             d.noGravity = true;
                             d.customData = Player;
                             d.fadeIn = 1;
+                            d.shader = GameShaders.Armor.GetShaderFromItemId(ItemID.PurpleDye);
                         }
                     }
                 }
@@ -783,12 +745,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (SKSCancelTimer > 0)
                 SKSCancelTimer--;
 
-            if (ParryDebuffImmuneTime > 0)
-            {
-                ParryDebuffImmuneTime--;
-                Player.SetCooldown<DreadShellEffect>(0);
-            }
-            else if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
+            if (Player.IncrementCooldownTowards<DreadShellEffect>(-1, 0))
             {
                 Player.statDefense -= 15;
                 Player.endurance -= 0.15f;
@@ -827,7 +784,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (ReallyAwfulDebuffCooldown > 0)
                 ReallyAwfulDebuffCooldown--;
 
-            if (OceanicMaul && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
+            if (OceanicMaul && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
             {
                 Player.statLifeMax2 /= 5;
                 if (Player.statLifeMax2 < 100)
@@ -836,8 +793,9 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (Graze) //decrease graze bonus over time
             {
-                if (Player.IncrementCooldownTowards<MasoGraze>(1, 60))
+                if (!Player.IncrementCooldownTowards<MasoGraze>(1, 60))
                 {
+                    Player.SetCooldown<MasoGraze>(0);
                     if (DeviGrazeBonus > 0f)
                         DeviGrazeBonus -= 0.01;
                 }

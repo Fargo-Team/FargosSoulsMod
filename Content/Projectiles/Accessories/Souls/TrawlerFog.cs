@@ -1,16 +1,9 @@
 ﻿using Fargowiltas.Common.Configs;
-using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,6 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public ref float Target => ref Projectile.ai[1];
         public ref float Timer => ref Projectile.ai[0];
+        public ref float FromDimensionSoul => ref Projectile.ai[2];
         public override bool? CanDamage() => Projectile.Opacity > 0.2f ? null : false;
         public override bool? CanCutTiles() => false;
         public override bool? CanHitNPC(NPC target)
@@ -87,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (!movement)
                 Projectile.velocity *= 0.94f;
 
-            if (Main.rand.NextBool(6))
+            if (Main.rand.NextBool(FromDimensionSoul == 1 ? 12 : 6))
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PoisonStaff, Scale: 0.8f);
                 Main.dust[dust].noGravity = true;
@@ -105,7 +99,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
-
+            if (FromDimensionSoul == 1)
+                maxOpacity /= 2;
 
             ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.TrawlerFogShader");
             borderShader.TrySetParameter("colorMult", 7.35f);

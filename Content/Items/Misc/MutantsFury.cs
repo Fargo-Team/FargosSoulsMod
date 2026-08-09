@@ -11,6 +11,7 @@ namespace FargowiltasSouls.Content.Items.Misc
     public class MutantsFury : SoulsItem
     {
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
+        public override bool IsLoadingEnabled(Mod mod) => false;
 
         public override void SetDefaults()
         {

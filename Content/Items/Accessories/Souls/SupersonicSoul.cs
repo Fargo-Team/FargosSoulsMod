@@ -1,15 +1,13 @@
-﻿using System;
-using System.Diagnostics.Metrics;
-using Fargowiltas.Content.Items.Tiles;
-using Fargowiltas.Content.UI;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -22,11 +20,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shoes)]
     public class SupersonicSoul : BaseSoul
     {
+        public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 37));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_ShoesGlow");
+        }
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
         }
         public override void SetDefaults()
         {
@@ -37,9 +45,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            AddEffects(player, Item, hideVisual);
+            AddEffects(player, Item, hideVisual, 0.5f);
         }
-        public static void AddEffects(Player player, Item item, bool hideVisual)
+        public static void AddEffects(Player player, Item item, bool hideVisual, float moveSpeed = 0.125f)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
@@ -49,18 +57,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             modPlayer.SupersonicSoul = true;
 
-            //calculated to match flight mastery soul, 6.75 same as frostspark
-            player.accRunSpeed = player.AddEffect<RunSpeed>(item) ? 15.6f : 6.75f;
+            //calculated to match flight mastery soul, 7.5 same as aeolus
+            player.accRunSpeed = player.AddEffect<RunSpeed>(item) ? 15.6f : 7.5f;
 
             if (player.AddEffect<NoMomentum>(item))
                 modPlayer.NoMomentum = true;
 
-            player.moveSpeed += 0.5f;
+            player.moveSpeed += moveSpeed;
 
             if (player.AddEffect<SupersonicRocketBoots>(item))
             {
                 player.rocketBoots = ArmorIDs.RocketBoots.TerrasparkBoots;
-                player.vanityRocketBoots = ArmorIDs.RocketBoots.SimpleRocketBoots; 
+                player.vanityRocketBoots = ArmorIDs.RocketBoots.SimpleRocketBoots;
                 player.rocketTimeMax = 14;
             }
 
@@ -140,20 +148,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class RunSpeed : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
-        
+
         public override int ToggleItemType => ModContent.ItemType<SupersonicSoul>();
     }
     public class NoMomentum : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ModContent.ItemType<SupersonicSoul>();
-        
+
     }
     public class SupersonicRocketBoots : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ItemID.RocketBoots;
-        
+
     }
     public class SupersonicJumps : AccessoryEffect
     {
@@ -165,7 +173,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
         public override Header ToggleHeader => Header.GetHeader<SupersonicHeader>();
         public override int ToggleItemType => ItemID.FlyingCarpet;
-        
+
     }
     public class SupersonicDashEffect : AccessoryEffect
     {

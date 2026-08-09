@@ -1,7 +1,7 @@
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -95,6 +95,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 }
 
                 Projectile.scale /= 2;
+                Projectile.netUpdate = true;
             }
         }
 
@@ -121,7 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             if (Projectile.ai[1] != 1)
             {
                 if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MeltedSnowPile>(), 0, 0, Main.myPlayer);
+                    Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + Vector2.UnitY * 2, Vector2.Zero, ModContent.ProjectileType<MeltedSnowPile>(), 0, 0, Main.myPlayer);
 
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/SnowballSplat") with { Variants = [1, 2, 3], Pitch = 0.5f }, Projectile.Center);
@@ -192,7 +193,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             Projectile.velocity.X *= 0.5f;
 
-            foreach (NPC n in Main.npc.Where(n => n.active && n.Hostile() && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail))
+            foreach (NPC n in Main.npc.Where(n => n.active && n.Hostile() && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail && n.knockBackResist > 0))
             {
                 if (FargoSoulsUtil.Distance(Projectile.Hitbox, n.Hitbox, false) == 0 && n.FargoSouls().SnowChilledTimer < 59)
                 {

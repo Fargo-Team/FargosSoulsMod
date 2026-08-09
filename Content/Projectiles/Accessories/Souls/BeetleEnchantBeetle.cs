@@ -1,11 +1,7 @@
-﻿using System.Threading;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using rail;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -146,7 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath47 with {MaxInstances = 1, Volume = 0.25f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath47 with { MaxInstances = 1, Volume = 0.25f }, Projectile.Center);
             for (int k = 0; k < 20; k++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Ambient_DarkBrown, 0, -1f);

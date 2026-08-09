@@ -2,7 +2,6 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -42,7 +41,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = LumUtils.SecondsToFrames(60);
         }
 
@@ -64,6 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         private int NextBeep = 1;
         private int beep = 1;
         private int RingFlash;
+        private float hazardVisualRotation;
         private const int RingFlashDuration = 20;
         ref float Duration => ref Projectile.ai[0];
         ref float Timer => ref Projectile.localAI[0];
@@ -71,6 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool CanHitPlayer(Player target) => Timer > 60;
         public override void AI()
         {
+            Projectile.light = Rocket ? 0 : 1;
             if (Duration < 190) //make sure it doesn't bug out and explode early
             {
                 Duration = 190;
@@ -117,10 +117,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.tileCollide = true;
             }
             Timer++;
-            if (Timer >= Duration)
+            if (Timer >= Duration - 1)
             {
                 Projectile.tileCollide = false;
-                Projectile.alpha = 0;
+                Projectile.alpha = 255;
                 Projectile.position = Projectile.Center;
                 Projectile.width = ExplosionDiameter;
                 Projectile.height = ExplosionDiameter;
@@ -131,7 +131,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Timer > Duration)
             {
                 Projectile.Kill();
-                
+
             }
             if (Timer < Duration)
             {
@@ -161,11 +161,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Projectile.soundDelay == 0)
-            {
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            }
-            Projectile.soundDelay = 10;
             if (Projectile.velocity.X != oldVelocity.X && Math.Abs(oldVelocity.X) > 1f)
             {
                 Projectile.velocity.X = oldVelocity.X * -0.9f;
@@ -195,6 +190,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
+
+            new ShockwaveParticle(Projectile.Center, 50, 30).Spawn();
             /*
             for (int i = 0; i < 200; i++)
             {
@@ -213,7 +210,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), scaleFactor9);
             }
             */
-            
+
 
             if (WorldSavingSystem.MasochistModeReal)
             {
@@ -221,7 +218,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Vector2 pos = new Vector2(0, Main.rand.NextFloat(5, 7)).RotatedBy(i * MathHelper.TwoPi / 24);
+                        Vector2 pos = new Vector2(0, Main.rand.NextFloat(7, 10)).RotatedBy(i * MathHelper.TwoPi / 24);
                         Vector2 vel = pos.RotatedBy(Main.rand.NextFloat(-MathHelper.TwoPi / 64, MathHelper.TwoPi / 64));
                         int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center + pos, vel, ModContent.ProjectileType<BaronShrapnel>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, 0, 0);
                         if (p != Main.maxProjectiles)
@@ -234,12 +231,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
         }
 
-        public static void ExplosionVisual(Vector2 center, float radius, IEntitySource source)
+        public static void ExplosionVisual(Vector2 center, float radius, IEntitySource source, float intensity = 1f)
         {
             // fire
             if (FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectile(source, center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40);
+                Projectile.NewProjectile(source, center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40, ai2: intensity);
             }
             //Particle p = new ExpandingBloomParticle(center, Vector2.Zero, Color.OrangeRed, Vector2.One * radius / 18, Vector2.One * radius / 8, 40, true, Color.Red);
             //p.Spawn();
@@ -247,7 +244,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             // sparks
             int sparkDuration = 20;
             float sparkVel = radius / sparkDuration;
-            for (int i = 0; i < 100; i++)
+            int sparkAmt = (int)(100f * intensity);
+            for (int i = 0; i < sparkAmt; i++)
             {
                 Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
                 vel *= 2f;
@@ -261,7 +259,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             // smoke
             int smokeDuration = 50;
             float smokeVel = radius / smokeDuration;
-            for (int i = 0; i < 50; i++)
+            int smokeAmt = (int)(50f * intensity);
+            for (int i = 0; i < smokeAmt; i++)
             {
                 Vector2 vel = Main.rand.NextVector2Circular(smokeVel, smokeVel);
                 vel *= 4f;
@@ -276,21 +275,34 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
         }*/
         //(public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
+        private float ringScale;
         public override bool PreDraw(ref Color lightColor)
         {
             if (Timer >= Duration) //if exploding
             {
                 return false;
             }
+
             //draw glow ring
             float modifier = (float)RingFlash / RingFlashDuration;
-            Color RingColor = Color.Lerp(Color.Orange, Color.Red, modifier);
-            Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRing").Value;
-            float RingScale = Projectile.scale * 2 * ExplosionDiameter / ringTexture.Height;
+            Color RingColor = Color.DeepPink;
+            Texture2D ringTexture = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Value;
+            float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Height;
             Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
             Vector2 ringorigin = ringrect.Size() / 2f;
             RingColor *= modifier;
-            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
+            if (!Main.gamePaused)
+                ringScale += 0.02f * modifier;
+            if (ringScale >= 1)
+                ringScale = 1;
+
+            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, MathHelper.Lerp(0, RingScale, ringScale), SpriteEffects.None, 0);
+
+            if (!Main.gamePaused)
+                hazardVisualRotation += 0.22f * modifier;
+            Texture2D hazardCircle = FargoAssets.GetTexture2D("Content/Projectiles", "HazardCircle").Value;
+            float hazardScale = Projectile.scale * ExplosionDiameter / hazardCircle.Height;
+            Main.EntitySpriteDraw(hazardCircle, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, hazardVisualRotation, ringorigin, MathHelper.Lerp(0, hazardScale, ringScale), SpriteEffects.None, 0);
 
             //draw projectile
             Texture2D texture2D13 = Rocket ? ModContent.Request<Texture2D>(Texture + "Rocket", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value : Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -317,6 +329,12 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Main.spriteBatch.ResetToDefault();
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+
+            if (Rocket)
+            {
+                Texture2D glow = ModContent.Request<Texture2D>(Texture + "Rocket_glow").Value;
+                Main.EntitySpriteDraw(glow, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            }
 
 
             return false;

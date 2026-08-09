@@ -33,7 +33,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = 60 * 6;
 
             Projectile.Opacity = 0.2f;
@@ -60,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             TargetPlayer = reader.ReadInt32();
             FrameX = reader.ReadInt32();
         }
-        
+
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             if (target.HasBuff<GrabbedBuff>())
@@ -109,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = 1;
                 Projectile.netUpdate = true;
             }
-                
+
             if (State != 1 && State != 10)
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
@@ -159,7 +158,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         if (!coffin.StateMachine.StateStack.Any() || coffin.StateMachine.CurrentState.Identifier != CursedCoffin.BehaviorStates.GrabbyHands)
                             Projectile.Kill();
                     }
-                    break;  
+                    break;
                 case 10:
                     {
                         float divisor = WorldSavingSystem.MasochistModeReal ? 2f : 3f;
@@ -194,10 +193,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             Projectile.velocity.X = -0.15f;
                             Projectile.velocity.Y = -0.05f;
                         }
-                        
+
                     }
                     break;
-                
+
                 case 66: // pull back into arena
                 case 100: //grabbed player, toss
                     {
@@ -261,7 +260,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                                     NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                             }
                         }
-                        
+
                         Timer++;
                     }
                     break;
@@ -277,6 +276,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
         }
         private static readonly Color GlowColor = Color.Purple with { A = 0 }; //new(224, 196, 252, 0);
+        public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)
         {
             //draw projectile

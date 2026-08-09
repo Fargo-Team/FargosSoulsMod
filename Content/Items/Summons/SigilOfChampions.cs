@@ -24,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;          
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
 
         public override void SetDefaults()
@@ -171,10 +171,10 @@ namespace FargowiltasSouls.Content.Items.Summons
             .AddIngredient(ItemID.Acorn, 5)
             .AddRecipeGroup("IronBar", 5)
             .AddIngredient(ItemID.HellstoneBar, 5)
-            .AddIngredient(ItemID.FrostCore, 5)
+            .AddIngredient(ItemID.FrostCore, 2)
             .AddIngredient(ItemID.SoulofLight, 5)
             .AddIngredient(ItemID.SoulofNight, 5)
-            .AddIngredient(ItemID.AncientBattleArmorMaterial, 5)
+            .AddIngredient(ItemID.AncientBattleArmorMaterial, 2)
             .AddIngredient(ItemID.Coral, 5)
             .AddIngredient(ItemID.LunarBar, 5)
             .DisableDecraft()

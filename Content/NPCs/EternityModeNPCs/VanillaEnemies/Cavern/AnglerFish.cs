@@ -16,7 +16,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.SetDefaults(npc);
 
-            npc.Opacity /= 5;
+            if (!npc.IsABestiaryIconDummy)
+                npc.Opacity /= 5;
         }
 
         public override void AI(NPC npc)

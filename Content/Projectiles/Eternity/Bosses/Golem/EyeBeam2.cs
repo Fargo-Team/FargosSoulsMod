@@ -37,10 +37,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
                 }
             }
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
             {
                 target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             }
+        }
+
+        public override bool PreAI()
+        {
+            if (Projectile.localAI[1] == 0)
+                Projectile.velocity = Vector2.Normalize(Projectile.velocity);
+            Projectile.localAI[1] = 1;
+            if (Projectile.velocity.LengthSquared() < 8 * 8)
+                Projectile.velocity *= 1.028f;
+            else
+                Projectile.velocity.ClampLength(0, 8);
+            return base.PreAI();
         }
 
         public override Color? GetAlpha(Color lightColor)

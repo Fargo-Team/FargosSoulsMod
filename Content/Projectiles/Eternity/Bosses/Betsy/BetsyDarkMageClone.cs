@@ -1,15 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -37,7 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             ref float timer = ref Projectile.ai[1];
             timer++;
-            
+
             if (!Main.projectile.Any(x => x.Alive() && x.type == ModContent.ProjectileType<BetsyLightningAura>()))
             {
                 Projectile.Kill();
@@ -81,7 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                     float r = Main.rand.NextFloat(0f, MathHelper.TwoPi);
                     new ElectricSpark(chargeCenter + 50 * scale * Vector2.UnitX.RotatedBy(r), -5 * scale * Vector2.UnitX.RotatedBy(r), Color.RoyalBlue, 0.5f * scale, 10).Spawn();
                 }
-                
+
             }
         }
 

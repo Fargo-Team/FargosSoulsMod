@@ -1,5 +1,4 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -38,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.FrostHelmet)
                 .AddIngredient(ItemID.FrostBreastplate)
                 .AddIngredient(ItemID.FrostLeggings)
-                .AddIngredient(ModContent.ItemType<SnowEnchant>())
+                .AddIngredient<SnowEnchant>()
                 .AddIngredient(ItemID.IceSickle)
                 .AddIngredient(ItemID.IceBow)
                 //frost staff
@@ -55,7 +54,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             damageClass = DamageClass.Generic;
             tooltipColor = null;
             scaling = null;
-            return SnowEffect.DamageFormula(Main.LocalPlayer);
+
+            //tooltip gives the maxxed charge dmg always
+            int damage = SnowEffect.BaseDamage(Main.LocalPlayer, true);
+            damage += (int)(damage * SnowEffect.MULT_CAP(Main.LocalPlayer)) / 2;
+            return damage;
         }
     }
     public class FrostEffect : AccessoryEffect

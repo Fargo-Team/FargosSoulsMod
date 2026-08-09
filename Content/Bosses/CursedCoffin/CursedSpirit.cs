@@ -1,11 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         //TODO: re-enable boss checklist compat, localizationhelper addSpawnInfo
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         #region Variables
 
@@ -48,6 +47,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         Vector2 LockVector1 = new();
 
+        public static Asset<Texture2D> glowMask; 
+
         #endregion
         #region Standard
         public override void SetStaticDefaults()
@@ -58,13 +59,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPCID.Sets.MPAllowedEnemies[Type] = true;
 
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
-            this.ExcludeFromBestiary();
-            NPC.AddDebuffImmunities(
-            [
-                BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
-            ]);
+            NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+
+            if (!Main.dedServ)
+                glowMask = FargoAssets.GetTexture2D("Content/Bosses/CursedCoffin", Name + "_glow");
         }
         public override void SetDefaults()
         {
@@ -226,6 +226,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC owner = FargoSoulsUtil.NPCExists(Owner, ModContent.NPCType<CursedCoffin>());
             if (!owner.TypeAlive<CursedCoffin>())
             {
+                NPC.realLife = -1;
                 if (FargoSoulsUtil.HostCheck)
                     NPC.StrikeInstantKill();
                 return;
@@ -357,15 +358,15 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     SlamSupport(owner);
                     break;
-                    /*
-                case CursedCoffin.StateEnum.GrabbyHands:
-                    {
-                        Timer = 0;
-                        AI3 = 0;
-                    }
-                    GrabbyHands(owner);
-                    break;
-                    */
+                /*
+            case CursedCoffin.StateEnum.GrabbyHands:
+                {
+                    Timer = 0;
+                    AI3 = 0;
+                }
+                GrabbyHands(owner);
+                break;
+                */
                 case var _ when SlowChargeStates.Contains((float)coffin.StateMachine.CurrentState.Identifier):
                     if (!SlowChargeStates.Contains(State))
                     {
@@ -454,8 +455,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         void SlowCharges(NPC owner, CursedCoffin.BehaviorStates state)
         {
-            
-            
+
+
 
             if (Timer < 80)
             {
@@ -467,7 +468,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 LerpScale(1f, 0.4f);
                 LerpOpacity(1f, 0.4f);
             }
-                
+
 
             Player player = Main.player[owner.target];
             if (Timer <= 1)
@@ -488,7 +489,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 //Vector2 dir = Vector2.Lerp(player.DirectionTo(NPC.Center), owner.DirectionTo(player.Center), Timer / 140);
                 //Vector2 desiredPos = CursedCoffin.ClampWithinArena(player.Center + dir * 300, NPC);
                 Movement(LockVector1, 0.2f, 20, 10, 0.1f, 20);
-                
+
                 NPC.rotation = MathHelper.Lerp(NPC.rotation, NPC.DirectionTo(player.Center).ToRotation() + MathHelper.PiOver2, 0.1f);
                 RotateToVelocity = false;
             }
@@ -624,7 +625,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             if (NPC.scale < 0.5f)
                 trailLength /= 2;
 
-             
+
             for (int i = 0; i < trailLength; i++)
             {
                 Vector2 oldPos = NPC.oldPos[i];
@@ -634,8 +635,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 GameShaders.Misc["LCWingShader"].Apply(oldGlow);
                 oldGlow.Draw(spriteBatch);
             }
-            
-            
+
+
             for (int j = 0; j < 12; j++)
             {
                 float spinOffset = (Main.GameUpdateCount * 0.001f * j) % 12;
@@ -644,7 +645,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                 spriteBatch.Draw(bodytexture, drawPos + afterimageOffset, NPC.frame, NPC.GetAlpha(glowColor * NPC.Opacity), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             }
-            
+
             /*
             for (int j = 0; j < 12; j++)
             {
@@ -656,6 +657,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             */
             spriteBatch.Draw(bodytexture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
+            spriteBatch.Draw(glowMask.Value, drawPos, NPC.frame, NPC.GetAlpha(Color.White), NPC.rotation, NPC.Size / 2, NPC.scale, spriteEffects, 0f);
             return false;
         }
         public override void DrawBehind(int index)

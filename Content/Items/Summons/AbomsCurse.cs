@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Items.Summons
 
             Item.ResearchUnlockCount = 3;
         }
-        public override int NumFrames => 10;
         public override void SetDefaults()
         {
             Item.width = 42;

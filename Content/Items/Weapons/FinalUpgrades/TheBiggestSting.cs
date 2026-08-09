@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.2f;
-            Item.value = 500000;
+            Item.value = Item.sellPrice(1);
             Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BigStinger>();
@@ -69,10 +69,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<TheBigSting>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<TheBigSting>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

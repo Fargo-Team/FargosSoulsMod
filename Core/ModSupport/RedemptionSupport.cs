@@ -1,16 +1,10 @@
 ﻿using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModSupport
@@ -174,7 +168,7 @@ namespace FargowiltasSouls.Core.ModSupport
         //// ------------------------------------------------------------------------------------------------------
         //// These are dynamic, so they can go in SetDefaults or wherever you want to update them
         //// Keep in mind they don't get reset, so not required to put in an Update method that happens every frame
-        
+
 
         //public static bool Decapitation(NPC target, ref int damageDone, ref bool crit, int chance = 200)
         //{
@@ -227,8 +221,8 @@ namespace FargowiltasSouls.Core.ModSupport
         //}
 
         //// ------------------------------------------------------------------------------------------------------
-       
-        
+
+
 
     }
 }

@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 }
                 else //swinging down
                 {
-                    
+
                     if (Projectile.timeLeft == 15) //confirm facing the right direction with right offset
                         Projectile.rotation = (float)Math.PI / 4 * devi.spriteDirection - (float)Math.PI / 4;
 
@@ -149,7 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         {
             if (!Main.dedServ && Main.LocalPlayer.active)
                 ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 60);
-            
+
 
             MakeDust();
 

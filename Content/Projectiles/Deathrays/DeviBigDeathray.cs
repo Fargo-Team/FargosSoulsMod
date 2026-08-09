@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
@@ -12,11 +12,10 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities.Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-	public class DeviBigDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class DeviBigDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "DeviDeathray");
 

@@ -4,7 +4,6 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,8 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.ignoreWater = true;
 
             Projectile.scale = 1f;
-
-            Projectile.light = 1;
 
             Projectile.timeLeft = 60 * 6;
         }

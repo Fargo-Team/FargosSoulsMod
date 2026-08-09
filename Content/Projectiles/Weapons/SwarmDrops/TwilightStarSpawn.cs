@@ -1,10 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Data;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics;
@@ -96,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             for (int i = 0; i < count; i++)
             {
                 float opac = (i + 1) / count;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition, rectangle, 
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition, rectangle,
                     origColor * opac, Projectile.rotation, origin2, opac * Projectile.scale, spriteEffects, 0);
             }
             return false;

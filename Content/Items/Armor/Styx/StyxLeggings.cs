@@ -1,10 +1,12 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,6 +16,20 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     public class StyxLeggings : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+
+        public Asset<Texture2D> glowTexture;
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
+        }
+
+        public override void SetStaticDefaults()
+        {
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Styx", Name + "_LeggingsGlow");
+        }
 
         public override void SetDefaults()
         {
@@ -35,8 +51,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             CreateRecipe()
             .AddIngredient(ItemID.SoulofFright, 15)
             .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

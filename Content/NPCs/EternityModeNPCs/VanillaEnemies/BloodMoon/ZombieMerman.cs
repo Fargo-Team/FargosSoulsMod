@@ -22,7 +22,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public int ShortHopAerialTimer;
         public bool Jumped;
         public bool AnchorSlam;
-        public bool ShortHopping;
         public bool Wet;
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -64,26 +63,28 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override bool SafePreAI(NPC npc)
         {
-            bool result = base.SafePreAI(npc);
-
             const float gravity = 0.4f;
             DelegateMethods.v3_1 = new Vector3(0.8f, 0f, 0);
             Utils.PlotTileLine(npc.Center, npc.Center + npc.velocity, 10, DelegateMethods.CastLight);
-            //Main.NewText($"{npc.ai[0]}, {npc.ai[1]}, {npc.ai[2]}, {npc.ai[3]}, ");
 
             if (npc.wet) // water ai
             {
                 npc.ai[0] = 3;
-                Jumped = AnchorSlam = ShortHopping = false;
+                Jumped = AnchorSlam = false;
                 JumpTimer = AnchorSlamStartup = ShortHopAerialTimer = 0;
                 Wet = true;
+                if (npc.HasPlayerTarget)
+                {
+                    npc.rotation = npc.AngleTo(npc.Center + npc.velocity) + MathHelper.PiOver2;
+                }
             }
             else // regular ai
             {
-                if (Wet)
+                if (Wet) //jumping out of the water
                 {
                     float spd = Math.Clamp(3, -npc.velocity.Y, 10);
                     npc.velocity = new(0, -spd);
+                    npc.ai[0] = 2;
                     Wet = false;
                     return base.SafePreAI(npc);
                 }
@@ -123,10 +124,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         for (int i = 0; i < 2; ++i)
                         {
                             Vector2 vector2_2 = ((float)(Main.rand.NextDouble() * Math.PI) - (float)Math.PI / 2).ToRotationVector2() * Main.rand.Next(3, 8);
-                            int d = Dust.NewDust(npc.position, npc.width, npc.height, DustID.BloodWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, Scale: 1.4f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity /= 4f;
-                            Main.dust[d].velocity -= npc.velocity;
+                            Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.BloodWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, Scale: 1.4f);
+                            d.noGravity = true;
+                            d.velocity /= 4f;
+                            d.velocity -= npc.velocity;
                         }
                     }
 
@@ -161,29 +162,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                                 else
                                     npc.velocity.Y = 20;
                                 npc.noGravity = true;
-                                npc.MaxFallSpeedMultiplier *= 1f;
                                 npc.ai[1]++;
                             }
-                                
+
                         }
                     }
                     JumpTimer = 0;
-                    if (!Main.dayTime)
-                        JumpTimer++;
                     return false;
                 }
                 else
                 {
-                    if (ShortHopAerialTimer > 0)
+                    if (ShortHopAerialTimer >= 30)
                     {
-                        if (ShortHopAerialTimer >= 30)
-                        {
-                            npc.velocity.Y += -6;
-                            npc.velocity.X += 6 * npc.spriteDirection * (npc.FargoSouls().BloodDrinker ? (int)1.5f : 1);
-                            ShortHopping = true;
-                            ShortHopAerialTimer = 0;
-                            npc.ai[0] = 2;
-                        }
+                        npc.velocity.Y -= 8;
+                        npc.velocity.X += 6 * npc.spriteDirection * (npc.FargoSouls().BloodDrinker ? (int)1.5f : 1);
+                        ShortHopAerialTimer = 0;
+                        npc.ai[0] = 2;
                     }
                     if (npc.noTileCollide)
                     {
@@ -194,18 +188,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
                 }
 
-                if (npc.HasValidTarget && npc.velocity.Y == 0 && !Main.dayTime)
+                if (npc.ai[0] == 2 && npc.velocity.Y != 0)
+                {
+                    npc.rotation = npc.rotation = npc.AngleTo(npc.Center + npc.velocity) + MathHelper.PiOver2;
+                }
+                else npc.rotation = 0;
+
+                if (npc.HasValidTarget && Math.Abs(npc.Center.X - Main.player[npc.target].Center.X) < 700 && npc.velocity.Y == 0 && !Main.dayTime)
                 {
                     JumpTimer++;
                     int t = npc.HasPlayerTarget ? npc.target : npc.FindClosestPlayer();
-                    if ((npc.Distance(Main.player[t].Center) <= 16 * 12 && npc.Distance(Main.player[t].Center) > 16 * 3))
+                    if (npc.Distance(Main.player[t].Center) <= 16 * 12 && npc.Distance(Main.player[t].Center) > 16 * 3)
                         ShortHopAerialTimer++;
                     else ShortHopAerialTimer = 0;
                 }
 
                 if (npc.velocity.Y == 0f)
                 {
-                    ShortHopping = false;
                     if (Jumped)
                     {
                         if (AnchorSlam && FargoSoulsUtil.HostCheck)
@@ -229,7 +228,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     npc.MaxFallSpeedMultiplier *= 1;
                 }
             }
-            return result;
+            return base.SafePreAI(npc);
         }
         public override bool? CanFallThroughPlatforms(NPC npc)
         {

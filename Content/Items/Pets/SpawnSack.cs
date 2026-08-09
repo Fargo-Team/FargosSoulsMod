@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Pets
 {
-    public class SpawnSack : PetItem
+    public class SpawnSack : PetItem, IFloatingLootItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Pets", Name);
 

@@ -27,19 +27,21 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             Texture2D shell;
             Rectangle rect;
             int frame;
-            /*if (shelled && animTimer < 40) //forming anim
+            if (shelled && animTimer < 40) //forming anim
             {
                 frame = (int)MathHelper.Lerp(0, 10, animTimer / 40f);
                 shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellForming", AssetRequestMode.ImmediateLoad).Value;
-                rect = shell.Frame(verticalFrames: 10, frameY: frame, sizeOffsetX: -2, sizeOffsetY: 2 * frame + 2);
+                rect = shell.Frame(verticalFrames: 10, frameY: frame);
+
+                pos += new Vector2(1, -1); //why are you offset
             }
             else if (!shelled && animTimer > 0) //disappearing anim
             {
                 frame = (int)MathHelper.Lerp(9, 0, animTimer / 40f);
                 shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellVanish", AssetRequestMode.ImmediateLoad).Value;
-                rect = shell.Frame(verticalFrames: 9, frameY: frame, sizeOffsetY: 2 * frame + 2);
+                rect = shell.Frame(verticalFrames: 9, frameY: frame);
             }
-            else*/
+            else
             {
                 shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShell", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Bounds;

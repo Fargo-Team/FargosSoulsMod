@@ -1,6 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -8,16 +11,27 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Face)]   
-    
+    [AutoloadEquip(EquipType.Face)]
+
     public class ConjuristsSoul : BaseSoul
     {
 
+        public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 17));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_FaceGlow");
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -48,7 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.ImpStaff)
             //hm weps
             .AddIngredient(ItemID.CoolWhip)
-            .AddIngredient(ItemID.OpticStaff)
+            .AddIngredient(ItemID.SanguineStaff)
             //.AddIngredient(ItemID.DeadlySphereStaff)
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
             //.AddIngredient(ItemID.MaceWhip) // Morningstar
@@ -65,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //.AddIngredient(ItemID.XenoStaff)
             //.AddIngredient(ItemID.EmpressBlade) //terraprisma
 
-            .AddTile(ModContent.TileType<LuminiteOmniforgeTile>())
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
 
             //alt recipe with abom energy instead of weapons
@@ -75,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnySentryAccessory")
             .AddIngredient(ItemID.StormTigerStaff) // Desert Tiger
             .AddIngredient(ItemID.EmpressBlade) // Terraprisma
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

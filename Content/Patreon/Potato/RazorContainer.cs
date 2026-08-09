@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,12 +44,15 @@ namespace FargowiltasSouls.Content.Patreon.Potato
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddRecipeGroup(RecipeGroupID.Wood, 10)
-                .AddRecipeGroup(RecipeGroupID.IronBar, 15)
-                .AddIngredient(ItemID.Chain, 6)
-                .AddTile(TileID.Anvils)
-                .Register();
+            if (SoulConfig.Instance.PatreonRazor)
+            {
+                CreateRecipe()
+                    .AddRecipeGroup(RecipeGroupID.Wood, 10)
+                    .AddRecipeGroup(RecipeGroupID.IronBar, 15)
+                    .AddIngredient(ItemID.Chain, 6)
+                    .AddTile(TileID.Anvils)
+                    .Register();
+            }
         }
     }
 }

@@ -1,15 +1,13 @@
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
-using static Terraria.ModLoader.ModContent;
-using Terraria.Audio;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Items.Consumables;
-using FargowiltasSouls.Assets.Textures;
+using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
-using FargowiltasSouls.Content.Tiles;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static Terraria.ModLoader.ModContent;
 
 namespace FargowiltasSouls.Content.Items.Summons
 {
@@ -19,13 +17,11 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 14));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 16));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 
             Item.ResearchUnlockCount = 1;
         }
-
-        public override bool IsLoadingEnabled(Mod mod) => CursedCoffin.Enabled;
 
         public override void SetDefaults()
         {
@@ -74,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Summons
                 CoffinArena.PlaceOpening(topCenter);
                 return true;
             }
-            if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>())) 
+            if (!NPC.AnyNPCs(NPCType<CursedCoffinInactive>()))
             {
                 Vector2 coffinArenaCenter = CoffinArena.FightCenter;
                 SoundEngine.PlaySound(CursedCoffin.ShotSFX with { Pitch = -0.75f }, coffinArenaCenter);

@@ -1,21 +1,16 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using System;
 using System.Linq;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -69,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             var modProj = projectile.FargoSouls();
             var modPlayer = player.FargoSouls();
-            return 
+            return
                 projectile.owner == Main.myPlayer && FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                 && modProj.CanSplit && Array.IndexOf(FargoSoulsGlobalProjectile.NoSplit, projectile.type) <= -1
                 && projectile.aiStyle != ProjAIStyleID.Spear
@@ -118,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.AdamantiteItem = player.HeldItem;
             }
 
-            int adaCap = (int)SpreadCap; 
+            int adaCap = (int)SpreadCap;
 
             const float incSeconds = 10;
             const float decSeconds = 1.5f;

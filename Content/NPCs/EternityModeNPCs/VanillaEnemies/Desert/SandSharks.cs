@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Content.Dusts;
+using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 {
@@ -15,30 +17,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
             NPCID.SandsharkHallow
         );
 
-        public bool selfdestruct;
-        public int deathTimer;
-
-        public override void OnSpawn(NPC npc, IEntitySource source)
-        {
-            base.OnSpawn(npc, source);
-
-            if (source is EntitySource_Parent parent && parent.Entity is Projectile projectile && projectile.type == ProjectileID.SandnadoHostile)
-            {
-                selfdestruct = true;
-            }
-        }
-
         public override void AI(NPC npc)
         {
-            base.AI(npc);
-
-            if (selfdestruct && ++deathTimer > 4 * 60)
+            if (npc.ai[1] != 0)
             {
-                npc.life = 0;
-                npc.HitEffect();
-                npc.active = false;
-                if (Main.netMode == NetmodeID.Server)
-                    NetMessage.SendData(MessageID.SyncNPC, number: npc.whoAmI);
+                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, ModContent.DustType<DuneDiggerDust>(), Scale: 1f);
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
+                d.velocity -= 2 * Vector2.UnitX.RotatedBy(-npc.rotation) * npc.direction;
             }
         }
     }

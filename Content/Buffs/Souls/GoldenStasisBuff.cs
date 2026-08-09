@@ -15,17 +15,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().GoldShell = true;
-            player.controlJump = false;
-            player.controlDown = false;
-            player.controlLeft = false;
-            player.controlRight = false;
-            player.controlUp = false;
-            player.controlUseItem = false;
-            player.controlUseTile = false;
-            player.controlThrow = false;
-            player.controlMount = false;
-
-            player.velocity *= 0.96f;
+            player.SetCCed();
         }
     }
 }

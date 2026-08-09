@@ -1,12 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -59,7 +53,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Mushroom
         {
             FargoSoulsUtil.ProjectileWithTrailDraw(Projectile, Color.Blue, additiveTrail: true);
             FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.Blue, 2);
-            
+
             return false;
         }
     }

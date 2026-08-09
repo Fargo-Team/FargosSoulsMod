@@ -3,12 +3,8 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -20,7 +16,6 @@ namespace FargowiltasSouls.Content.Items.Misc
         public override void SetStaticDefaults()
         {
             Item.ResearchUnlockCount = 0;
-            ItemID.Sets.OpenableBag[Type] = true;
         }
 
         public override void SetDefaults()
@@ -30,81 +25,105 @@ namespace FargowiltasSouls.Content.Items.Misc
             Item.rare = ItemRarityID.Blue;
             Item.maxStack = 1;
         }
+        public override bool CanRightClick() => true;
 
+        // todo: move to ModifyItemLoot? seems like a better solution here
         public override void RightClick(Player player)
-        {
-            Item.NewItem(null, player.Center, ItemID.SilverPickaxe);
-            Item.NewItem(null, player.Center, ItemID.SilverAxe);
-            Item.NewItem(null, player.Center, ItemID.SilverHammer);
-            Item.NewItem(null, player.Center, ItemID.WaterCandle);
-
-            Item.NewItem(null, player.Center, ItemID.Torch, 200);
-            Item.NewItem(null, player.Center, ItemID.LesserHealingPotion, 15);
-            Item.NewItem(null, player.Center, ItemID.RecallPotion, 15);
-            if (Main.netMode != NetmodeID.SinglePlayer)
-                Item.NewItem(null, player.Center, ItemID.WormholePotion, 15);
-
-            //Item.NewItem(null, player.Center, ModContent.ItemType<DevianttsSundial>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<EternityAdvisor>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<EnchantedTree>());
-
-            void GiveItem(string modName, string itemName, int amount = 1)
+        {   
+            if (WorldGen.SavedOreTiers.Silver == TileID.Silver)
             {
-                if (ModContent.TryFind(modName, itemName, out ModItem modItem))
-                    Item.NewItem(null, player.Center, modItem.Type, amount);
+                player.QuickSpawnItem(null, ItemID.SilverPickaxe);
+                player.QuickSpawnItem(null, ItemID.SilverAxe);
+                player.QuickSpawnItem(null, ItemID.SilverHammer);
+            }
+            else
+            {
+                player.QuickSpawnItem(null, ItemID.TungstenPickaxe);
+                player.QuickSpawnItem(null, ItemID.TungstenAxe);
+                player.QuickSpawnItem(null, ItemID.TungstenHammer);
             }
 
-            Item.NewItem(null, player.Center, ModContent.ItemType<EurusSock>());
-            Item.NewItem(null, player.Center, ModContent.ItemType<PuffInABottle>());
-            Item.NewItem(null, player.Center, ItemID.BugNet);
-            Item.NewItem(null, player.Center, ItemID.Squirrel);
+            player.QuickSpawnItem(null, ItemID.WaterCandle);
+
+            player.QuickSpawnItem(null, ItemID.Torch, 200);
+            player.QuickSpawnItem(null, ItemID.LesserHealingPotion, 15);
+            player.QuickSpawnItem(null, ItemID.RecallPotion, 15);
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                player.QuickSpawnItem(null, ItemID.WormholePotion, 15);
+
+            player.QuickSpawnItem(null, ModContent.ItemType<EternityAdvisor>());
+            player.QuickSpawnItem(null, ModContent.ItemType<EnchantedTree>());
+
+            void GiveItem(Mod mod, string itemName, int amount = 1)
+            {
+                if (mod.TryFind(itemName, out ModItem modItem))
+                    player.QuickSpawnItem(null, modItem.Type, amount);
+            }
+
+            player.QuickSpawnItem(null, ModContent.ItemType<EurusSock>());
+            player.QuickSpawnItem(null, ModContent.ItemType<PuffInABottle>());
+            player.QuickSpawnItem(null, ItemID.BugNet);
+            player.QuickSpawnItem(null, ItemID.Squirrel);
 
             if (Main.zenithWorld || Main.remixWorld)
             {
-                Item.NewItem(null, player.Center, ItemID.ObsidianSkinPotion, 5);
+                player.QuickSpawnItem(null, ItemID.ObsidianSkinPotion, 5);
             }
 
             bool isTerry = player.name.ToLower().Contains("terry");
+            bool isLumina = player.Patreon().Lumina;
 
             if (isTerry)
             {
-                Item.NewItem(null, player.Center, ModContent.ItemType<HalfInstavator>());
-                Item.NewItem(null, player.Center, ModContent.ItemType<RegalStatue>());
-                Item.NewItem(null, player.Center, ItemID.PlatinumCoin);
-                Item.NewItem(null, player.Center, ItemID.GrapplingHook);
-                Item.NewItem(null, player.Center, ItemID.LifeCrystal, 4);
-                Item.NewItem(null, player.Center, ItemID.ManaCrystal, 2);
-                Item.NewItem(null, player.Center, ModContent.ItemType<SandsofTime>());
+                player.QuickSpawnItem(null, ModContent.ItemType<HalfInstavator>());
+                player.QuickSpawnItem(null, ModContent.ItemType<RegalStatue>());
+                player.QuickSpawnItem(null, ItemID.PlatinumCoin);
+                player.QuickSpawnItem(null, ItemID.GrapplingHook);
+                player.QuickSpawnItem(null, ItemID.LifeCrystal, 4);
+                player.QuickSpawnItem(null, ItemID.ManaCrystal, 2);
+                player.QuickSpawnItem(null, ModContent.ItemType<SandsofTime>());
+            }
+
+            if (isLumina)
+            {
+                player.QuickSpawnItem(null, ItemID.CatEars);
+                player.QuickSpawnItem(null, ItemID.ArkhalisShirt);
+                player.QuickSpawnItem(null, ItemID.Yoraiz0rPants);
+                player.QuickSpawnItem(null, ItemID.PanicNecklace);
+                player.QuickSpawnItem(null, ItemID.WingsNebula);
+                player.QuickSpawnItem(null, ItemID.TerrasparkBoots);
+                player.QuickSpawnItem(null, ItemID.RainbowCursor);
+                player.QuickSpawnItem(null, ItemID.PurpleDye);
+                player.QuickSpawnItem(null, ItemID.BrightPurpleDye);
+                player.QuickSpawnItem(null, ItemID.NebulaDye);
             }
 
             //only give once per world
             if (!WorldSavingSystem.ReceivedTerraStorage)
             {
-                if (ModLoader.TryGetMod("MagicStorage", out Mod _))
+                if (Fargowiltas.Fargowiltas.MagicStorageMod is Mod mStorage)
                 {
-                    GiveItem("MagicStorage", "StorageHeart");
+                    GiveItem(mStorage, "StorageHeart");
                     if (isTerry)
                     {
-                        GiveItem("MagicStorage", "CraftingAccess");
-                        GiveItem("MagicStorage", "StorageUnit", 16);
+                        GiveItem(mStorage, "CraftingAccess");
+                        GiveItem(mStorage, "StorageUnit", 16);
                     }
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
+                    NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
-                else if (ModLoader.TryGetMod("MagicStorageExtra", out Mod _))
+                else if (FargowiltasSouls.MagicStorageExtra is Mod mExtra)
                 {
-                    GiveItem("MagicStorageExtra", "StorageHeart");
+                    GiveItem(mExtra, "StorageHeart");
                     if (isTerry)
                     {
-                        GiveItem("MagicStorageExtra", "CraftingAccess");
-                        GiveItem("MagicStorageExtra", "StorageUnit", 16);
+                        GiveItem(mExtra, "CraftingAccess");
+                        GiveItem(mExtra, "StorageUnit", 16);
                     }
 
                     WorldSavingSystem.ReceivedTerraStorage = true;
-                    if (Main.netMode != NetmodeID.SinglePlayer)
-                        NetMessage.SendData(MessageID.WorldData); //sync world in mp
+                    NetMessage.SendData(MessageID.WorldData); //sync world in mp
                 }
             }
         }

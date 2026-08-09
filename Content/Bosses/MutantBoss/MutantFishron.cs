@@ -1,3 +1,5 @@
+using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
@@ -8,7 +10,6 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -66,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreAI()
         {
-            if (Projectile.localAI[0] > 85) //dust during dash
+            if (Projectile.localAI[0] > 85 && Projectile.localAI[0] % 3 == 0) //dust during dash
             {
                 int num22 = 5;
                 for (int index1 = 0; index1 < num22; ++index1)
@@ -74,12 +75,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Vector2 vector2_1 = (Vector2.Normalize(Projectile.velocity) * new Vector2((Projectile.width + 50) / 2f, Projectile.height) * 0.75f).RotatedBy((index1 - (num22 / 2 - 1)) * Math.PI / num22, new Vector2()) + Projectile.Center;
                     Vector2 vector2_2 = ((float)(Main.rand.NextDouble() * 3.14159274101257) - (float)Math.PI / 2).ToRotationVector2() * Main.rand.Next(3, 8);
                     Vector2 vector2_3 = vector2_2;
-                    int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.Granite, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
+                    int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.DungeonWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].noLight = true;
                     //Main.dust[index2].shader = GameShaders.Armor.GetSecondaryShader(41, Main.LocalPlayer);
                     Main.dust[index2].velocity /= 4f;
-                    Main.dust[index2].velocity -= Projectile.velocity;
+                    Main.dust[index2].velocity -= Projectile.velocity / 2;
                 }
             }
             return true;
@@ -91,7 +92,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.localAI[1] = 1;
                 SoundEngine.PlaySound(SoundID.Zombie20, Projectile.Center);
-                p = LumUtils.AnyBosses() ? Main.npc[FargoSoulsGlobalNPC.boss].target : Player.FindClosest(Projectile.Center, 0, 0);
+                p = FargoUtils.AnyBossAlive() ? Main.npc[FargoGlobalNPC.Boss].target : Player.FindClosest(Projectile.Center, 0, 0);
                 Projectile.netUpdate = true;
             }
 

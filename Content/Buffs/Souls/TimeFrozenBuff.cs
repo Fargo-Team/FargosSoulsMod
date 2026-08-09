@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         public override void Update(Player player, ref int buffIndex)
         {
             player.Incapacitate();
+            player.SetCCed();
             player.velocity = player.oldVelocity;
             player.position = player.oldPosition;
 
@@ -36,13 +37,13 @@ namespace FargowiltasSouls.Content.Buffs.Souls
             if (!Main.dedServ && player.whoAmI == Main.myPlayer)
             {
                 ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
                         && Main.npc[EModeGlobalNPC.championBoss].ai[0] == 15)
                 {
                     filter.SetFocusPosition(Main.npc[EModeGlobalNPC.championBoss].Center);
                 }
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                     && WorldSavingSystem.MasochistModeReal && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] == -5)
                 {
                     filter.SetFocusPosition(Main.npc[EModeGlobalNPC.mutantBoss].Center);

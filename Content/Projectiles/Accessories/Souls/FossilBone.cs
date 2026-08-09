@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                             if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox))
                             {
-                                player.FargoSouls().HealPlayer(15);
+                                player.FargoSouls().HealPlayer(10);
                                 Projectile.Kill();
                                 FargoGlobalItem.OnRetrievePickup(player);
                                 return;
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         }
                     }
                 }
-               
+
             }
 
             if (slowdown)

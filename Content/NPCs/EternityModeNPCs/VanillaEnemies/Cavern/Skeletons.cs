@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -9,9 +8,6 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
-using Terraria.GameContent.Bestiary;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -21,16 +17,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
     public class Skeletons : ArmedFighter
     {
         public static int[] MeleeSkeletons = [
-        NPCID.Skeleton,
+            NPCID.Skeleton,
             NPCID.HeadacheSkeleton,
             NPCID.MisassembledSkeleton,
             NPCID.PantlessSkeleton,
             NPCID.SkeletonTopHat,
             NPCID.SkeletonAstonaut,
             NPCID.SkeletonAlien,
+            NPCID.ArmoredSkeleton
             ];
         public static int[] RangedSkeletons = [
-                        NPCID.BoneThrowingSkeleton,
+            NPCID.BoneThrowingSkeleton,
             NPCID.BoneThrowingSkeleton2,
             NPCID.BoneThrowingSkeleton3,
             NPCID.BoneThrowingSkeleton
@@ -48,114 +45,101 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         }
         public override void SetDefaults(NPC npc)
         {
-            bool skeletong = false;
-            int index = 0;
-            for (int i = 0; i < MeleeSkeletons.Length; i++)
+            if (MeleeSkeletons.AsSpan().Contains(npc.type))
             {
-                if (MeleeSkeletons[i] == npc.type)
+                if (npc.type != NPCID.ArmoredSkeleton)
                 {
-                    skeletong = true;
-                    index = i;
-                    break;
+                    npc.lifeMax = (int)(npc.lifeMax * 1.5f);
+                    npc.damage = (int)(npc.damage * 1.5f);
                 }
-            }
-
-            if (skeletong)
-            {
-                npc.lifeMax = (int)(npc.lifeMax * 1.5f);
-                npc.damage = (int)(npc.damage * 1.5f);
                 npc.knockBackResist *= 0.6f;
                 swordRotation = MathHelper.ToRadians(200);
                 armRotation = MathHelper.PiOver2 + MathHelper.ToRadians(10);
                 armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms");
                 swordTexture = "Terraria/Images/Item_" + ItemID.BoneSword;
-                armSource = new Rectangle(0, 10 * index, 16, 8);
+                armSource = new Rectangle(0, 10 * MeleeSkeletons.AsSpan().IndexOf(npc.type), 16, 8);
                 ShoulderOffset = new Vector2(9, 2);
 
                 if (npc.type == NPCID.SkeletonAstonaut)
                 {
-                    swordTexture = "Terraria/Images/Item_" + ItemID.GreenPhaseblade;
+                    swordTexture = FargoSoulsUtil.VanillaTextureItem(ItemID.GreenPhaseblade);
                     ShoulderOffset = new Vector2(6, 2);
                 }
                 if (npc.type == NPCID.SkeletonAlien)
                 {
-                    swordTexture = "Terraria/Images/Item_" + ItemID.RedPhaseblade;
+                    swordTexture = FargoSoulsUtil.VanillaTextureItem(ItemID.RedPhaseblade);
+                }
+                if (npc.type == NPCID.ArmoredSkeleton)
+                {
+                    swordTexture = FargoSoulsUtil.VanillaTextureItem(ItemID.BeamSword);
+                    armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Armored_Skeleton_Arm");
+                    armSource = null;
                 }
             }
+        }
 
-        }
-        
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            return false;
-        }
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => false;
 
         public static int TelegraphTime => 40;
         public static int AttackTime => 38;
         public static int EndlagTime => 20;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (!MeleeSkeletons.Contains(npc.type) || npc.IsABestiaryIconDummy)
+            if (!MeleeSkeletons.AsSpan().Contains(npc.type) || npc.IsABestiaryIconDummy)
             {
                 return true;
             }
             string name = "Skeleton_Armless";
-            Rectangle armSource = new Rectangle(0,0,16,8);
             switch (npc.type)
             {
                 case NPCID.HeadacheSkeleton:
                     name = "Skeleton_Headache_Armless";
-                    armSource.Y = 10;
                     break;
                 case NPCID.MisassembledSkeleton:
                     name = "Skeleton_Misassembled_Armless";
-                    armSource.Y = 20;
                     break;
                 case NPCID.PantlessSkeleton:
                     name = "Skeleton_Pantless_Armless";
-                    armSource.Y = 30;
                     break;
                 case NPCID.SkeletonTopHat:
                     name = "Skeleton_Tophat_Armless";
-                    armSource.Y = 40;
                     break;
                 case NPCID.SkeletonAstonaut:
                     name = "Skeleton_Astronaut_Armless";
-                    armSource.Y = 50;
                     break;
                 case NPCID.SkeletonAlien:
                     name = "Skeleton_Alien_Armless";
-                    armSource.Y = 60;
+                    break;
+                case NPCID.ArmoredSkeleton:
+                    name = "Armored_Skeleton_Armless";
                     break;
             }
-            Asset<Texture2D> skele =  FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", name).Asset;
-            Asset<Texture2D> arm = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "Skeleton_Arms").Asset;
-            Asset<Texture2D> sword = TextureAssets.Item[ItemID.BoneSword];
-            if (npc.type == NPCID.SkeletonAstonaut) sword = TextureAssets.Item[ItemID.GreenPhaseblade];
-            if (npc.type == NPCID.SkeletonAlien) sword = TextureAssets.Item[ItemID.RedPhaseblade];
-            //if (npc.type == NPCID.SkeletonTopHat) sword = TextureAssets.Item[ItemID.TaxCollectorsStickOfDoom]; //too small
-            Rectangle source = new Rectangle(0, npc.frame.Y, npc.frame.Width, npc.frame.Height);
-            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, source.Height * npc.scale / 2 - 4), source, drawColor, npc.rotation, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 1);
+
+            Asset<Texture2D> skele = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", name);
+            int frameNumber = npc.frame.Y / npc.frame.Height;
+            Rectangle frame = new(0, skele.Height() / Main.npcFrameCount[npc.type] * frameNumber, skele.Width(), skele.Height() / Main.npcFrameCount[npc.type]);
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            spriteBatch.Draw(skele.Value, npc.Bottom - Main.screenPosition - new Vector2(0, frame.Height * npc.scale / 2 - 4), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
 
             float x = (1 - AttackTimer / (float)TelegraphTime) * 0.8f;
-            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime && AttackTimer > 0 ? x : 0);
-            
+            DrawSwordArm(npc, spriteBatch, drawColor, AttackTimer < TelegraphTime && AttackTimer > 0 ? x : 0, upShoulder: ((frameNumber >= 2 && frameNumber <= 4) || (frameNumber >= 9 && frameNumber <= 11)));
+
             return false;
         }
         public override bool SafePreAI(NPC npc)
         {
-            if (!MeleeSkeletons.Contains(npc.type))
+            if (!MeleeSkeletons.AsSpan().Contains(npc.type))
             {
                 return base.SafePreAI(npc);
             }
-            
+            bool armored = npc.type == NPCID.ArmoredSkeleton;
             npc.knockBackResist = npc.FargoSouls().defKnockBackResist;
             if (AttackTimer < 0) // cd
                 AttackTimer++;
             if (AttackTimer == 0 && npc.HasPlayerTarget && Main.player[npc.target] is Player targetable && targetable.Alive())
             {
                 Vector2 dif = targetable.Center - npc.Center;
-                if (Math.Abs(dif.Y) < npc.height * 1.75f && Math.Sign(dif.X) == npc.direction && Math.Abs(dif.X) < 200) // target
+                if (Math.Abs(dif.Y) < npc.height * (armored ? 3f : 1.75f) && Math.Sign(dif.X) == npc.direction && Math.Abs(dif.X) < (armored ? 800 : 200)) // target
                 {
                     AttackTimer = 1;
                     npc.netUpdate = true;
@@ -164,14 +148,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             if (AttackTimer > 0)
             {
-                
                 if (!npc.HasPlayerTarget)
                 {
                     AttackTimer = 0;
                     npc.netUpdate = true;
                     NetSync(npc);
                 }
-                
+
                 else if (Main.player[npc.target] is Player player && player.Alive())
                 {
                     npc.knockBackResist = 0f;
@@ -191,11 +174,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     else if (AttackTimer < TelegraphTime + AttackTime) // attacking
                     {
                         float x = (AttackTimer - TelegraphTime) / (float)AttackTime;
-                        //Main.NewText(x);
                         armRotation = Utils.AngleLerp(MathHelper.PiOver2 + MathHelper.ToRadians(10), MathHelper.ToRadians(-460), 1 - MathF.Pow(1 - x, 3));
                         swordRotation = Utils.AngleLerp(MathHelper.ToRadians(200), MathHelper.ToRadians(100), 1 - MathF.Pow(1 - x, 3));
                         if (AttackTimer == TelegraphTime)
                             SpawnHitbox(npc, 60, AttackTime);
+
+                        if (armored && AttackTimer - TelegraphTime - EndlagTime / 3 == 0 && FargoSoulsUtil.HostCheck)
+                        {
+                            Vector2 vel = new Vector2(8 * npc.direction, 0).RotateTowards(npc.DirectionTo(player.Center).ToRotation(), 0.6f);
+                            Projectile beam = FargoSoulsUtil.NewProjectileDirectSafe(npc.GetSource_FromAI(), npc.Center + vel * 3, vel, ProjectileID.SwordBeam, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
+                            beam.friendly = false;
+                            beam.hostile = true;
+                            beam.DamageType = DamageClass.Default;
+                            beam.netUpdate = true;
+                        }
                     }
                     else if (AttackTimer < TelegraphTime + AttackTime + EndlagTime) // endlag
                     {
@@ -219,16 +211,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             }
             else
             {
-                Point tile = (npc.BottomLeft + new Vector2(0,1)).ToTileCoordinates() + new Point(-4 * npc.spriteDirection, 0);
-                if (Collision.SolidCollision(tile.ToWorldCoordinates(), 1, 1, true))
+                Point tile = (npc.BottomLeft + new Vector2(0, 1)).ToTileCoordinates() + new Point(-4 * npc.spriteDirection, 0);
+                if (npc.velocity.Y == 0 && Collision.SolidTiles(tile.ToWorldCoordinates(), 1, 1, true) && !Collision.SolidTiles((tile - new Point(0, 1)).ToWorldCoordinates(), 1, 1, true))
                 {
-                    Dust d = Dust.NewDustDirect(tile.ToWorldCoordinates() - new Vector2(0, 10), 16, 1, DustID.Bone);
+                    int type = npc.type == NPCID.SkeletonAstonaut ? DustID.GemEmerald : npc.type == NPCID.SkeletonAlien ? DustID.GemRuby : armored ? DustID.AmberBolt : DustID.Bone;
+                    Dust d = Dust.NewDustDirect(tile.ToWorldCoordinates() - new Vector2(0, 10), 16, 1, type);
+                    d.noLightEmittence = true;
                     d.velocity *= 0;
                     d.noGravity = true;
                 }
-                
             }
-                return base.SafePreAI(npc);
+            return base.SafePreAI(npc);
         }
     }
 }

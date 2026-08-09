@@ -1,25 +1,15 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
 {
@@ -40,6 +30,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             armTexture = FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "GoblinArm");
             flipSword = true;
             swordHandleIndent = 4;
+            entity.npcSlots = 0.3f;
             base.SetDefaults(entity);
         }
         public override void OnSpawn(NPC npc, IEntitySource source)
@@ -74,15 +65,20 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (npc.IsABestiaryIconDummy || spinning) return true;
-            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Peon_Armless").Asset;
+            Asset<Texture2D> body = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", "Peon_Armless");
             int frameNumber = (npc.frame.Y / npc.frame.Height);
             Rectangle frame = new Rectangle(0, body.Height() / Main.npcFrameCount[npc.type] * frameNumber, body.Width(), body.Height() / Main.npcFrameCount[npc.type]);
             SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             spriteBatch.Draw(body.Value, npc.Center - Main.screenPosition - new Vector2(0, 6), frame, drawColor, npc.rotation, frame.Size() / 2, npc.scale, effects, 1);
 
-         
+            bool upShoulder = ((frameNumber >= 3 && frameNumber <= 5) || (frameNumber >= 11 && frameNumber <= 12));
+            int time = npc.GetGlobalNPC<Goblins>().BuffedTime;
+            if (time > 0)
+            {
+                DrawSwordGlow(npc, spriteBatch, Color.Lerp(new(0, 0, 0, 0), new Color(50, 0, 100), time / 60f), upShoulder);
+            }
 
-            DrawSwordArm(npc, spriteBatch, drawColor);
+            DrawSwordArm(npc, spriteBatch, drawColor, upShoulder: upShoulder);
             return false;
         }
         public override bool SafePreAI(NPC npc)
@@ -91,7 +87,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 npc.rotation += MathHelper.ToRadians(5 * npc.direction);
                 npc.spriteDirection = npc.direction;
-            }else if (npc.collideY && spinning)
+            }
+            else if (npc.collideY && spinning)
             {
                 npc.rotation = 0;
                 spinning = false;
@@ -106,9 +103,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             if (!spinning)
             {
                 if (npc.localAI[0] > 0) npc.localAI[0]--;
-                
+
                 float walkSpeed = Goblins.PeonSpeed;
-                
+
                 if (npc.HasValidTarget)
                 {
                     Player target = Main.player[npc.target];
@@ -128,7 +125,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                             float x = (Timer - cooldown) / (float)windup;
                             armRotation = Utils.AngleLerp(MathHelper.ToRadians(10), MathHelper.ToRadians(80), x);
                         }
-                        else if (Timer < cooldown+windup+ punchUp)
+                        else if (Timer < cooldown + windup + punchUp)
                         {
                             float x = (Timer - cooldown - windup) / (float)punchUp;
                             armRotation = Utils.AngleLerp(MathHelper.ToRadians(80), MathHelper.ToRadians(-50), 1 - MathF.Pow(1 - x, 3));

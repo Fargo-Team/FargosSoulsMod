@@ -1,5 +1,8 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,11 +12,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
-using Fargowiltas.Content.NPCs.AbominationnNPC;
 
 namespace FargowiltasSouls.Content.NPCs
 {
@@ -29,7 +27,7 @@ namespace FargowiltasSouls.Content.NPCs
         {
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.NoTownNPCHappiness[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
@@ -79,13 +77,13 @@ namespace FargowiltasSouls.Content.NPCs
                     NPC.Transform(ModContent.NPCType<Abominationn>());
                     WorldSavingSystem.HaveForcedAbomFromGoblins = true;
                 }
-                    
+
                 int mutant = NPC.FindFirstNPC(ModContent.NPCType<Abominationn>());
                 if (mutant != -1)
                 {
                     Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.ReleasedAbom.Introduction");
                 }
-                
+
             }
         }
 
@@ -99,13 +97,13 @@ namespace FargowiltasSouls.Content.NPCs
             if (NPC.Center.X < Main.LocalPlayer.Center.X)
             {
                 NPC.spriteDirection = 1;
-                
+
                 number = 3;
             }
             else
             {
                 NPC.spriteDirection = -1;
-                
+
                 number = -3;
             }
             NPC.velocity = new Vector2(0, -10);
@@ -117,7 +115,7 @@ namespace FargowiltasSouls.Content.NPCs
         public override void AI()
         {
             DrawOffsetY = -2;
-            
+
 
             if (NPC.ai[0] == 0)
             {
@@ -126,8 +124,8 @@ namespace FargowiltasSouls.Content.NPCs
                 NPC.ai[2]++;
                 if (NPC.ai[2] == 30)
                 {
-                     Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 1500), Vector2.Zero, ModContent.ProjectileType<AbomFlamePillar>(), 0, 0, ai2:100);
-                    
+                    Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Center + new Vector2(0, 1500), Vector2.Zero, ModContent.ProjectileType<AbomFlamePillar>(), 0, 0, ai2: 100);
+
                 }
                 if (NPC.ai[2] == 80)
                 {
@@ -137,10 +135,10 @@ namespace FargowiltasSouls.Content.NPCs
                     for (int i = 0; i < Main.maxNPCs; i++)
                     {
                         NPC n = Main.npc[i];
-                        int[] types = [ModContent.NPCType<GoblinBarrel>(), ModContent.NPCType<GoblinFlag>(), ..Goblins.GoblinTypes];
-                        if (n != null && n.active && types.Contains(n.type))
+                        int[] types = [ModContent.NPCType<GoblinBarrel>(), ModContent.NPCType<GoblinFlag>(), .. Goblins.GoblinTypes];
+                        if (n != null && n.active && types.AsSpan().Contains(n.type))
                         {
-                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), n.Center + new Vector2(0, 1500), Vector2.Zero, ModContent.ProjectileType<AbomFlamePillar>(), 0, 0, ai2:Main.rand.Next(30,40));
+                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), n.Center + new Vector2(0, 1500), Vector2.Zero, ModContent.ProjectileType<AbomFlamePillar>(), 0, 0, ai2: Main.rand.Next(30, 40));
                             n.StrikeInstantKill();
                             Main.invasionProgress = 121;
                             Main.invasionSize = 0;
@@ -167,7 +165,7 @@ namespace FargowiltasSouls.Content.NPCs
                 }
             }
             if (NPC.ai[0] == 3)
-            {   
+            {
                 if (NPC.ai[1] >= 30)
                 {
                     if (NPC.Center.X < Main.LocalPlayer.Center.X)
@@ -188,7 +186,7 @@ namespace FargowiltasSouls.Content.NPCs
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                 }
-                
+
             }
 
             if (NPC.velocity.Y == 0 && landsound == false)
@@ -215,7 +213,7 @@ namespace FargowiltasSouls.Content.NPCs
 
             if (NPC.ai[0] == 3 && ++NPC.ai[1] >= 15)
             {
-                NPC.frame.Y = 2 * frameHeight;               
+                NPC.frame.Y = 2 * frameHeight;
             }
         }
 
@@ -240,9 +238,9 @@ namespace FargowiltasSouls.Content.NPCs
                 }
 
                 Vector2 origin2 = rectangle.Size() / 2f;
-                    spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(5 * NPC.spriteDirection, -45), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
+                spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(5 * NPC.spriteDirection, -45), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
             }
-            
+
             base.PostDraw(spriteBatch, screenPos, drawColor);
         }
 

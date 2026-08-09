@@ -1,37 +1,21 @@
-using Fargowiltas;
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corruption;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EaterOfWorlds;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Humanizer;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Content.Bosses.MutantBoss.MutantBoss;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -43,7 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         static Dictionary<int, int> oldType = []; // indexed by whoami, since the npc loses this instance when it becomes head
         static Dictionary<int, Vector2> oldVelocity = [];
         Vector2 oldPos = Vector2.Zero;
-        
 
         public override void OnFirstTick(NPC npc)
         {
@@ -58,10 +41,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 oldType = [];
                 oldVelocity = [];
-                //EaterofWorldsHead.Attack = 0;
-                //EaterofWorldsHead.OldAttack = 0;
-                //EaterofWorldsHead.Timer = 0;
-                //EaterofWorldsHead.AvailableAttacks = [];
+                EaterofWorldsHead.Attack = 0;
+                EaterofWorldsHead.OldAttack = 0;
+                EaterofWorldsHead.Timer = 0;
+                EaterofWorldsHead.AvailableAttacks = [];
             }
         }
 
@@ -180,14 +163,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public int SpawnTimer = 0;
 
         // attack stuff
-        public int Attack;
-        public int OldAttack;
-        public int Timer;
-        public List<Attacks> AvailableAttacks = [];
+        public static int Attack;
+        public static int OldAttack;
+        public static int Timer;
+        public static List<Attacks> AvailableAttacks = [];
         public int AttackTimer;
-        public Vector2 TargetPos;
-        public bool AdjustSegments;
-        public float AdjustSegmentsSpeed;
 
         public int UTurnTotalSpacingDistance;
         public int UTurnIndividualSpacingPosition;
@@ -195,11 +175,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public enum Attacks
         {
-            DefaultMovement, //gonna try not to use
-            Burrow, //hide underground (or off screen whichever closest) and bring segments with
-            Wall, //straight up near the edge of the screen, shoot vile spits horizontally
-            LongSlam, // straight up from under player, predictive slam down
-            ArcingMotion, //arc to ~players level and shoot vile spits
+            DefaultMovement,
+            Spit,
+            JumpCrash,
+            Sailing,
+            Fireballs
         }
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -235,17 +215,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.damage = (int)(npc.damage * 4.0 / 3.0);
         }
 
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            if (Main.getGoodWorld)
-                cooldownSlot = ImmunityCooldownID.Bosses;
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
-        }
 
         public override bool SafePreAI(NPC npc)
         {
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
-            //FargoSoulsGlobalNPC.boss = npc.whoAmI;
 
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{
@@ -353,30 +326,28 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else
                         DefaultMovement();
                     break;
-                case Attacks.Burrow:
-                    if (SpawnTimer < 30)
-                    {
-                        ret = true;
-                        SpawnTimer++;
-                    }
-                    else
-                        BurrowMovement();
-                    return false;
-                    break;
-                case Attacks.Wall:
-                    Wall();
-                    return false;
+
+                case Attacks.Spit:
+                    Spit();
                     break;
 
+                case Attacks.JumpCrash:
+                    JumpCrash();
+                    break;
 
+                case Attacks.Sailing:
+                    Sailing();
+                    break;
+
+                case Attacks.Fireballs:
+                    Fireballs();
+                    break;
 
 
                 default:
                     ret = true;
                     break;
             }
-            if (AdjustSegments && AdjustSegmentsSpeed < 0.2f) AdjustSegmentsSpeed += 0.01f;
-            else if (!AdjustSegments) AdjustSegmentsSpeed = 0;
 
             EModeUtils.DropSummon(npc, ItemID.WormFood, NPC.downedBoss2, ref DroppedSummon);
 
@@ -388,128 +359,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return ret;
         }
-        public void Wall()
-        {
-            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
-            if (AttackTimer == 0)
-            {
-                if (Timer == 0)
-                    TargetPos = new Vector2(NPC.Center.X + 500 * (Main.rand.NextBool() ? 1 : -1), NPC.Center.Y);
-                else if (Timer == 1)
-                {
-                    TargetPos = new Vector2(NPC.Center.X, NPC.Center.Y - 500);
-                    NPC.velocity.Y = -10;
-                    AdjustSegments = true;
-                }
-                AttackTimer++;
-            }
-            
-            if (Timer == 0 && NPC.Distance(TargetPos) < 20)
-            {
-                
-                Timer = 1;
-                AttackTimer = 0;
-            }
-            else if (Timer == 1 && NPC.Distance(TargetPos) < 20)
-            {
-                NPC.rotation = 0;
-                AttackTimer++;
-                if ((AttackTimer-2) % 80 == 0)
-                {
-                    
-                    NPC next = Main.npc[(int)NPC.ai[0]];
-                    for(int i = 0; i < 200; i++)
-                    {
-                        if (next != null && next.active && next.type == NPCID.EaterofWorldsBody)
-                        {
-                            int dir = Target.Center.X > NPC.Center.X ? 1 : -1;
-                            if (!Collision.SolidCollision(next.Center, 5, 5))
-                            {
-                                NPC spit = NPC.NewNPCDirect(next.GetSource_FromAI(), next.Center, NPCID.VileSpit, 0, 0);
-                                spit.velocity = new Vector2(Main.rand.NextFloat(7,8) * dir, Main.rand.NextFloat(-0.2f,0.2f));
-                                spit.target = 0;
-                            }
-                            next.Center += new Vector2(10 * (Main.rand.NextBool() ? 1 : -1), 0);
-                            next = Main.npc[(int)next.ai[0]];
-                        }
-                        else
-                            break;
-                    }
-                    NPC.Center += new Vector2(10 * (Main.rand.NextBool() ? 1 : -1), 0);
-                }
-                if (AttackTimer >= 160)
-                {
-                    AttackTimer = 0;
-                    Timer = 2;
-                    AdjustSegments = false;
-                }
-            }else if (Timer == 2)
-            {
-                AttackTimer++;
-                Main.NewText(MathHelper.ToDegrees(NPC.rotation));
-                //NPC.rotation -= 0.01f;
-                if (NPC.velocity.Length() < 1) NPC.velocity = (NPC.rotation-MathHelper.PiOver2).ToRotationVector2();
-                if (NPC.velocity.Length() < 7) NPC.velocity *= 1.1f;
-                int dir = Target.Center.X > NPC.Center.X ? 1 : -1;
-                NPC.velocity = NPC.velocity.RotatedBy(dir * 3);
-                if (AttackTimer > 70)
-                {
-                    AttackTimer = 0;
-                    Timer = 2;
-                    Attack = (int)Attacks.Burrow;
-                    AdjustSegments = false;
-                }
-            }
-            if (Timer != 2)
-                NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 0.2f, 0.2f);
-        }
-        public void BurrowMovement()
-        {
-            if (Timer < 20)
-            {
-                TargetPos = FindGround(Target.Center.ToTileCoordinates()).ToWorldCoordinates();
-                if (TargetPos.Y - Target.Center.Y > 500) TargetPos.Y = 500;
-                TargetPos.Y += 100;
-            }
-            Timer++;
-            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, TargetPos, NPC.velocity, 0.2f, 0.2f);
-            NPC.rotation = NPC.velocity.ToRotation() + MathHelper.PiOver2;
-            
-            if (NPC.Distance(TargetPos) < 10)
-            {
-                AdjustSegments = true;
-                NPC.rotation = 0;
-            }
-            if (Timer > 300)
-            {
-                List<Attacks> GetAttacks()
-                {
-                    var attacks = new List<Attacks>(AvailableAttacks);
-
-                    if (attacks.Count == 0)
-                    {
-                        AvailableAttacks = [Attacks.Wall, Attacks.LongSlam, Attacks.ArcingMotion];
-                        AvailableAttacks.Remove((Attacks)OldAttack);
-                        attacks = GetAttacks();
-                    }
-                    return attacks;
-                }
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    List<Attacks> attacks = GetAttacks();
-                    Attack = (int)Main.rand.NextFromCollection(attacks);
-                    AvailableAttacks.Remove((Attacks)Attack);
-                    OldAttack = Attack;
-                }
-                Main.NewText("yp");
-                Attack = (int)Attacks.Wall;
-                NPC.netUpdate = true;
-                AdjustSegments = false;
-                Timer = 0;
-                return;
-            }
-        }
         public void DefaultMovement()
         {
             Vector2 targetPos = FindGround(NPC.Center.ToTileCoordinates()).ToWorldCoordinates();
@@ -518,8 +367,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             targetPos.X = MathHelper.Clamp(targetPos.X, Target.Center.X - maxDistX, Target.Center.X + maxDistX);
             targetPos.X += Math.Abs(Target.Center.X - NPC.Center.X) * 0.4f; // inch slightly towards player
             targetPos.Y += UndergroundLength;
-
-            targetPos.Y -= 500;
             Movement(targetPos, 0.5f, 0.2f, 0.2f, 1f);
 
             AttackTimer = 0;
@@ -530,25 +377,530 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 int heads = HeadCount;
                 if (WorldSavingSystem.MasochistModeReal)
                 {
-                    waitTime = 200;
+                    waitTime = 25;
                 }
                 else
                 {
-                    waitTime = 200;
+                    waitTime = 25;
                 }
 
                 Timer++;
                 if (Timer > waitTime)
                 {
-                    
-                    Attack = (int)Attacks.Burrow;
+                    List<Attacks> GetAttacks()
+                    {
+                        var attacks = new List<Attacks>(AvailableAttacks);
+                        // remove bad combos
+                        if (HeadCount < 4)
+                            attacks.Remove(Attacks.Sailing);
+
+                        if (attacks.Count == 0)
+                        {
+                            AvailableAttacks = [Attacks.Spit, Attacks.JumpCrash, Attacks.Sailing, Attacks.Fireballs];
+                            AvailableAttacks.Remove((Attacks)OldAttack);
+                            attacks = GetAttacks();
+                        }
+                        return attacks;
+                    }
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        List<Attacks> attacks = GetAttacks();
+                        Attack = (int)Main.rand.NextFromCollection(attacks);
+                        AvailableAttacks.Remove((Attacks)Attack);
+                        OldAttack = Attack;
+                    }
+
                     NPC.netUpdate = true;
                     Timer = 0;
                     return;
                 }
             }
         }
-        
+        public void Spit()
+        {
+            float prepTime = 85;
+            float upTime = 36;
+            float leanTime = 15;
+            float endlag = 60;
+            if (Timer < prepTime)
+            {
+                if (Timer > prepTime - 10)
+                    NPC.velocity *= 0.8f;
+                else
+                {
+                    int side = MyIndex % 2 == 0 ? 1 : -1;
+                    NPC mainEater = Main.npc[NPC.FindFirstNPC(NPCID.EaterofWorldsHead)];
+                    side *= Target.HorizontalDirectionTo(mainEater.Center).NonZeroSign();
+                    Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * side * 800;
+                    if (NPC.Distance(desiredPos) > 120)
+                        Movement(desiredPos, 3f, 3f, 3f, 5f);
+                    else
+                        NPC.velocity *= 0.9f;
+                }
+            }
+            else if (Timer < prepTime + upTime)
+            {
+                if (NPC.velocity.Y > -12 && NPC.Center.Y > Target.Bottom.Y)
+                    NPC.velocity.Y -= 1f;
+
+                if (Timer > prepTime + upTime - leanTime)
+                {
+                    NPC.velocity.X += NPC.HorizontalDirectionTo(Target.Center) * 0.4f;
+                }
+                else
+                {
+                    NPC.velocity.X *= 0.8f;
+                    if (Math.Abs(NPC.Center.X - Target.Center.X) < 700)
+                        NPC.position.X += Target.HorizontalDirectionTo(NPC.Center) * 12f;
+                }
+
+
+            }
+            else if (Timer == prepTime + upTime)
+            {
+                int projCount = WorldSavingSystem.MasochistModeReal ? 16 : 12;
+                projCount /= HeadCount;
+                if (projCount < 1)
+                    projCount = 1;
+                SoundEngine.PlaySound(SoundID.NPCDeath13, NPC.Center);
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    for (float i = 0; i < projCount; i++)
+                    {
+                        float offset = (i - (projCount / 2)) / (projCount / 2); // from -1 to 1
+                        Vector2 angle = NPC.velocity.RotatedByRandom(MathHelper.PiOver2 * 0.25f).SafeNormalize(-Vector2.UnitY);
+
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, angle * Main.rand.NextFloat(16, 25),
+                            ModContent.ProjectileType<CorruptionSludge>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                    }
+                }
+            }
+            else
+            {
+                Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.HorizontalDirectionTo(NPC.Center) * 350;
+                Movement(desiredPos);
+            }
+
+            if (firstEater)
+            {
+                Timer++;
+                if (Timer > prepTime + upTime + endlag)
+                {
+                    EndAttack();
+                    return;
+                }
+            }
+        }
+        public void JumpCrash()
+        {
+            float prepTime = 80;
+            float upTime = 30;
+            float endlag = 100 + HeadCount * 50;
+            float offsetTimer = Timer - MyIndex * 50;
+            if (offsetTimer < prepTime)
+            {
+
+                if (offsetTimer > prepTime - 10)
+                    NPC.velocity *= 0.9f;
+                else
+                {
+                    int side = MyIndex % 2 == 0 ? 1 : -1;
+                    Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * side * 1000;
+                    Movement(desiredPos, 1.5f, 1.5f, 1.5f, 1.5f);
+                }
+
+                if (AttackTimer != -1)
+                {
+                    AttackTimer = -1;
+                    NPC.netUpdate = true;
+                }
+            }
+            else if (offsetTimer < prepTime + upTime)
+            {
+                if (NPC.velocity.Y > -15)
+                    NPC.velocity.Y -= 1f;
+                if (Math.Abs(NPC.Center.X - Target.Center.X) < 500)
+                    NPC.velocity.X -= NPC.HorizontalDirectionTo(Target.Center) * 1f;
+            }
+            else if (AttackTimer < 0)
+            {
+                Vector2 desiredPos = Target.Center - Vector2.UnitY * 400;
+                Movement(desiredPos, 1.5f, 1.5f, 1.5f, 1.5f);
+
+                if (Math.Abs(NPC.Center.X - Target.Center.X) < 150 && NPC.Center.Y < Target.Top.Y)
+                {
+                    AttackTimer = 1;
+                    NPC.netUpdate = true;
+                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                }
+
+            }
+            else
+            {
+                if (AttackTimer == 1)
+                {
+                    if (NPC.Center.Y > Target.Bottom.Y && Collision.SolidCollision(NPC.position, NPC.width, NPC.height, true))
+                    {
+                        AttackTimer = 0;
+                        NPC.netUpdate = true;
+                        SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            int amt = WorldSavingSystem.MasochistModeReal ? 2 : 1;
+                            if (HeadCount < 4)
+                                amt += 4 - HeadCount;
+                            for (int i = -amt; i <= amt; i++)
+                            {
+                                Vector2 vel = -Vector2.UnitY.RotatedBy(MathHelper.PiOver2 * i * 0.08f).RotatedByRandom(MathHelper.PiOver2 * 0.04f);
+                                vel *= Main.rand.NextFloat(12f, 17f);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel,
+                                    ModContent.ProjectileType<CorruptionSludge>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                            }
+                        }
+                    }
+                }
+                if (NPC.Center.Y < Target.Bottom.Y)
+                {
+                    NPC.velocity.Y += 1f;
+                    NPC.velocity.X *= 0.95f;
+                }
+                else
+                {
+                    Vector2 desiredPos = Target.Center + Vector2.UnitY * UndergroundLength + Vector2.UnitX * Target.HorizontalDirectionTo(NPC.Center) * 350;
+                    Movement(desiredPos);
+                }
+            }
+
+            if (firstEater)
+            {
+                Timer++;
+                if (Timer > prepTime + upTime + endlag)
+                {
+                    EndAttack();
+                    return;
+                }
+            }
+        }
+        public void Sailing()
+        {
+            if (firstEater)
+            {
+                if (Timer == 0)
+                {
+                    //SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
+                    UTurnTotalSpacingDistance = HeadCount / 2;
+                    if (WorldSavingSystem.MasochistModeReal)
+                        UTurnTotalSpacingDistance /= 2;
+
+                    int headCounter = 0; //determine position of this head in the group
+                    bool actuallyDoTheThing = true;
+                    for (int i = 0; i < Main.maxNPCs; i++) //synchronize
+                    {
+                        if (Main.npc[i].active && Main.npc[i].type == NPC.type)
+                        {
+                            EaterofWorldsHead gNPC = Main.npc[i].GetGlobalNPC<EaterofWorldsHead>();
+                            gNPC.AttackTimer = 0;
+                            if (WorldSavingSystem.MasochistModeReal)
+                                gNPC.AttackTimer += 60;
+                            gNPC.UTurnTotalSpacingDistance = UTurnTotalSpacingDistance;
+                            gNPC.UTurnIndividualSpacingPosition = headCounter;
+
+                            Main.npc[i].netUpdate = true;
+                            NetSync(Main.npc[i]);
+
+                            headCounter *= -1; //alternate 0, 1, -1, 2, -2, 3, -3, etc.
+                            if (headCounter >= 0)
+                                headCounter++;
+                        }
+                    }
+                }
+                Timer++;
+            }
+            if (++AttackTimer < 120)
+            {
+                Vector2 target = Target.Center;
+                if (UTurnTotalSpacingDistance != 0)
+                    target.X += 900 / UTurnTotalSpacingDistance * UTurnIndividualSpacingPosition; //space out
+                target.Y += 600f;
+
+                float speedModifier = 0.6f;
+                float speedCap = 24;
+                if (NPC.Top.Y > Target.Bottom.Y + NPC.height)
+                {
+                    speedModifier *= 1.5f;
+                    speedCap *= 1.5f;
+                    NPC.position += (Target.position - Target.oldPosition) / 2;
+                }
+
+                if (NPC.Center.X < target.X)
+                {
+                    NPC.velocity.X += speedModifier;
+                    if (NPC.velocity.X < 0)
+                        NPC.velocity.X += speedModifier * 2;
+                }
+                else
+                {
+                    NPC.velocity.X -= speedModifier;
+                    if (NPC.velocity.X > 0)
+                        NPC.velocity.X -= speedModifier * 2;
+                }
+                if (NPC.Center.Y < target.Y)
+                {
+                    NPC.velocity.Y += speedModifier;
+                    if (NPC.velocity.Y < 0)
+                        NPC.velocity.Y += speedModifier * 2;
+                }
+                else
+                {
+                    NPC.velocity.Y -= speedModifier;
+                    if (NPC.velocity.Y > 0)
+                        NPC.velocity.Y -= speedModifier * 2;
+                }
+
+                if (Math.Abs(NPC.velocity.X) > speedCap)
+                    NPC.velocity.X = speedCap * Math.Sign(NPC.velocity.X);
+                if (Math.Abs(NPC.velocity.Y) > speedCap)
+                    NPC.velocity.Y = speedCap * Math.Sign(NPC.velocity.Y);
+
+                NPC.localAI[0] = 1f;
+
+                if (Main.netMode == NetmodeID.Server && --NPC.netSpam < 0) //manual mp sync control
+                {
+                    NPC.netSpam = 5;
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, NPC.whoAmI);
+                }
+            }
+            else if (AttackTimer == 120) //fly up
+            {
+                if (firstEater)
+                    SoundEngine.PlaySound(SoundID.Roar, Target.Center);
+                NPC.velocity = Vector2.UnitY * -15f;
+                UTurnStoredTargetX = (int)Target.Center.X; //store their initial location
+
+                NPC.netUpdate = true;
+            }
+            else if (AttackTimer < 240) //cancel early and turn once we fly past player
+            {
+                if (NPC.Center.Y < Target.Center.Y - (WorldSavingSystem.MasochistModeReal ? 200 : 450))
+                    AttackTimer = 239;
+            }
+            else if (AttackTimer == 240) //recalculate velocity to u-turn and dive back down in the same spacing over player
+            {
+                Vector2 target;
+                target.X = Target.Center.X;
+                if (UTurnTotalSpacingDistance != 0)
+                    target.X += 900f / UTurnTotalSpacingDistance * UTurnIndividualSpacingPosition; //space out
+                target.Y = NPC.Center.Y;
+
+                float radius = Math.Abs(target.X - NPC.Center.X) / 2;
+                float speed = MathHelper.Pi * radius / 30;
+                if (speed < 8f)
+                    speed = 8f;
+                NPC.velocity = Vector2.Normalize(NPC.velocity) * speed;
+
+                UTurnStoredTargetX = Math.Sign(Target.Center.X - UTurnStoredTargetX); //which side player moved to from original pos
+
+                NPC.netUpdate = true;
+            }
+            else if (AttackTimer < 270) //u-turn
+            {
+                NPC.velocity = NPC.velocity.RotatedBy(MathHelper.ToRadians(6f) * UTurnStoredTargetX);
+            }
+            else if (AttackTimer == 270)
+            {
+                NPC.velocity = Vector2.Normalize(NPC.velocity) * 15f;
+                NPC.netUpdate = true;
+            }
+            else if (AttackTimer > 300)
+            {
+                if (firstEater)
+                {
+                    EndAttack();
+                    return;
+                }
+                /*
+                SpecialAITimer = 0;
+                SpecialCountdownTimer = 0;
+                UTurnTotalSpacingDistance = 0;
+                UTurnIndividualSpacingPosition = 0;
+                Attack = (int)Attacks.Normal;
+                */
+                //for (int i = 0; i < Main.maxNPCs; i++)
+                //{
+                //    if (Main.npc[i].active)
+                //    {
+                //        if (Main.npc[i].type == npc.type)
+                //        {
+                //            Main.npc[i].GetGlobalNPC<EaterofWorldsHead>().UTurnTotalSpacingDistance = 0;
+                //            Main.npc[i].GetGlobalNPC<EaterofWorldsHead>().UTurnIndividualSpacingPosition = 0;
+                //            Main.npc[i].GetGlobalNPC<EaterofWorldsHead>().UTurn = false;
+                //            Main.npc[i].netUpdate = true;
+                //            if (Main.netMode == NetmodeID.Server)
+                //                NetSync(npc);
+                //        }
+                //        else if (Main.npc[i].type == NPCID.EaterofWorldsBody || Main.npc[i].type == NPCID.EaterofWorldsTail)
+                //        {
+                //            Main.npc[i].netUpdate = true;
+                //        }
+                //    }
+                //}
+
+                NPC.netUpdate = true;
+            }
+
+            //NPC.rotation = (float)Math.Atan2(NPC.velocity.Y, NPC.velocity.X) + 1.57f;
+
+            if (NPC.netUpdate)
+            {
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, NPC.whoAmI);
+                    NetSync(NPC);
+                }
+                NPC.netUpdate = false;
+            }
+        }
+        /*
+        {
+            int dashCount = 4;
+
+            float dashPrep = 75;
+            float dashTime = 60;
+            float cycleTime = dashPrep + dashTime;
+            float cycleTimer = Timer % cycleTime;
+            NPC mainHead = Main.npc[NPC.FindFirstNPC(NPCID.EaterofWorldsHead)];
+            if (cycleTimer < dashPrep || AttackTimer == 0)
+            {
+                if (cycleTimer <= 1)
+                    AttackTimer = 1; // newly created heads go to prep mode until prompted
+                Vector2 target = Target.Center;
+                Vector2 dir = mainHead.DirectionTo(Target.Center);
+                float offset = 700 - 480 * (cycleTimer / dashPrep);
+                target -= dir * offset;
+                float targetOffset = MyIndex * (WorldSavingSystem.MasochistModeReal ? 150 : 180);
+                targetOffset *= MyIndex % 2 == 0 ? 1 : -1;
+                targetOffset *= (int)(Timer / cycleTime) % 2 == 0 ? 1 : -1;
+                target += dir.RotatedBy(MathHelper.PiOver2) * targetOffset;
+
+                NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.Lerp(NPC.Center, target, 0.06f) - NPC.Center, 0.06f);
+            }
+            else
+            {
+                if (cycleTimer == dashPrep + 1 && firstEater)
+                {
+                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                }
+                if (cycleTimer < dashPrep + 20)
+                {
+                    NPC.velocity *= 0.9f;
+                    NPC.velocity += NPC.velocity.SafeNormalize(Vector2.UnitX) * 2.8f;
+                }
+                else if (cycleTimer < dashPrep + 40)
+                {
+                    
+                }
+                else
+                {
+                    NPC.velocity *= 0.94f;
+                }
+            }
+
+            if (firstEater)
+            {
+                Timer++;
+                if (Timer >= cycleTime * dashCount - 2)
+                {
+                    EndAttack();
+                    return;
+                }
+            }
+        }
+        */
+        public void Fireballs()
+        {
+            float attackDuration = 60 * 9;
+
+
+
+            if (Timer > attackDuration - 60)
+            {
+                NPC.velocity.X -= NPC.HorizontalDirectionTo(Target.Center) * 0.4f;
+                NPC.velocity.Y += 0.12f;
+
+            }
+            else
+            {
+                float dashStart = attackDuration / 2 + 40;
+                float dashWindup = dashStart - 30;
+                float dashEnd = dashStart + 30;
+                float dashEndlag = dashEnd + 20;
+                if (Timer >= dashWindup && Timer < dashStart)
+                {
+                    if (Timer == dashWindup && firstEater)
+                        SoundEngine.PlaySound(SoundID.ForceRoar, NPC.Center);
+                    NPC.velocity *= 0.94f;
+                }
+                else if (Timer >= dashStart && Timer < dashEnd)
+                {
+                    NPC.velocity += NPC.DirectionTo(Target.Center) * 0.8f;
+                }
+                else if (Timer >= dashEnd && Timer < dashEndlag)
+                {
+                    NPC.velocity *= 0.97f;
+                }
+                else
+                {
+                    Vector2 target = Target.Center;
+                    Vector2 dir = NPC.DirectionTo(Target.Center);
+                    float targetOffset = MyIndex - (HeadCount / 2f);
+                    float sineTime = Timer + targetOffset * 30;
+                    targetOffset = 160 * MathF.Sin(sineTime * MathF.Tau / 150f);
+                    target += dir.RotatedBy(MathHelper.PiOver2) * targetOffset;
+                    float speed = 0.5f + (0.02f * (MyIndex - (HeadCount / 2f)));
+                    float turn = Timer >= dashEndlag ? 1.2f : 0.53f;
+                    if (NPC.Distance(target) > 250)
+                        Movement(target, speed, 0.4f, 1f, turn);
+
+                    //AttackTimer++;
+                    int x = WorldSavingSystem.MasochistModeReal ? 10 : 14;
+                    if (Timer >= dashEndlag)
+                        x -= 4;
+                    int freq = x + HeadCount * x;
+                    int offset = MyIndex * freq / HeadCount;
+                    float telegraph = 25;
+                    dir = NPC.velocity.SafeNormalize(dir);
+                    float shotSpeed = 12;
+                    if (WorldSavingSystem.MasochistModeReal)
+                        shotSpeed = 15;
+                    if (Timer % freq < offset && Timer % freq > ((offset - telegraph) % freq))
+                    {
+                        int d = Dust.NewDust(NPC.Center, 1, 1, DustID.CursedTorch);
+                        Main.dust[d].velocity = dir.RotatedByRandom(MathHelper.PiOver2 * 0.1f) * Main.rand.NextFloat(shotSpeed - 2, shotSpeed + 2);
+                    }
+                    if (Timer % freq == offset && !Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                    {
+                        if (FargoSoulsUtil.HostCheck)
+                        {
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * shotSpeed,
+                                ProjectileID.CursedFlameHostile, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                        }
+                    }
+                }
+            }
+
+
+
+            if (firstEater)
+            {
+                Timer++;
+                if (Timer > attackDuration)
+                {
+                    EndAttack();
+                    return;
+                }
+            }
+        }
         #region Help Methods
         public void EndAttack()
         {
@@ -617,13 +969,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public static Point FindGround(Point p)
         {
-            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
-            {
-                Point result = LumUtils.FindGroundVertical(p);
-                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
-                    return result;
-            }
-            return p;
+            return FargoSoulsUtil.FindGround(p);
         }
         public static Vector2 UnevenGroundFix(Vector2 p, Player target)
         {
@@ -636,16 +982,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return p;
         }
         #endregion
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.EOW");
-            if (Main.getGoodWorld)
-            {
-                target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
-            }
-        }
 
         public override void LoadSprites(NPC npc, bool recolor)
         {
@@ -684,7 +1020,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             //FargoSoulsUtil.PrintAI(npc);
             NPC head = null;
             int headID = (int)npc.ai[1];
-            int headDist = 1;
             for (int i = 0; i < 200; i++)
             {
                 if (headID.IsWithinBounds(Main.maxNPCs) && Main.npc[headID] is NPC ahead)
@@ -694,7 +1029,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         break;
                     }
                     headID = (int)ahead.ai[1];
-                    headDist++;
                 }
                 else
                     break; // how
@@ -704,24 +1038,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (head != null && head.Alive())
             {
                 npc.timeLeft = 60 * 60;
-                EaterofWorldsHead ehead = head.GetGlobalNPC<EaterofWorldsHead>();
-                if (ehead.AdjustSegments)
+                /*
+                if (headEternity.Coiling && head.HasPlayerTarget)
                 {
-
-                    NPC prev = Main.npc[(int)npc.ai[1]];
-                    float dist = npc.Distance(prev.Center);
-                    //float angle = Utils.AngleLerp(npc.AngleTo(prev.Center), 0, 0.03f);
-
-                    //npc.Center = prev.Center + new Vector2(dist, 0).RotatedBy(angle);
-                    if (prev.whoAmI == head.whoAmI)
+                    Player player = Main.player[head.target];
+                    if (player.Distance(npc.Center) < EaterofWorldsHead.CoilRadius)
                     {
-                        npc.Center = Vector2.Lerp(npc.Center, prev.Center + new Vector2(0, npc.height), ehead.AdjustSegmentsSpeed);
+                        npc.Center = Vector2.Lerp(npc.Center, headEternity.CoilCenter + headEternity.CoilCenter.DirectionTo(npc.Center) * EaterofWorldsHead.CoilRadius, 0.75f);
                     }
-                    else npc.Center = Vector2.Lerp(npc.Center, prev.Center + new Vector2(0, npc.height), ehead.AdjustSegmentsSpeed / (headDist / 5f));
-
-                    //return false;
-
                 }
+                */
             }
             return base.SafePreAI(npc);
         }

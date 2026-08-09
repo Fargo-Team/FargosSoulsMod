@@ -10,6 +10,7 @@ using MonoMod.Cil;
 using System;
 using System.Linq;
 using Terraria;
+using Terraria.GameContent.Generation;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -155,6 +156,15 @@ namespace FargowiltasSouls
             if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour)
                 return false;
             return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
+        }
+        public static int GuaranteeLivingWoodTrees(int _, int treeCount)
+        {// Discarded parameter is important to fool the previous label in the IL
+            if (treeCount == 0 && SquirrelWorkshopGenSystem.ShouldGenerate)
+            {
+                treeCount = 1;
+                FargowiltasSouls.Instance.Logger.Info("Successfully clamped minimum Living Tree structure amount to 1");
+            }
+            return treeCount;
         }
     }
     internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
@@ -580,6 +590,37 @@ namespace FargowiltasSouls
                     }
                 });
             }
+        }
+    }
+    // Custom name since there's not a realistic default name for this edit
+    internal sealed class WorldGen_ModifyPass_LivingTrees_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => WorldGen.ModifyPass(WorldGen.VanillaGenPasses["Living Trees"] as PassLegacy, LivingTreePity);
+        public static void LivingTreePity(ILContext context)
+        {
+            ILCursor cursor = new(context);
+
+            for (int i = 0; i < 5; i++)
+            {
+                if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc2()))
+                {
+                    FargowiltasSouls.Instance.Logger.Warn("Living Tree structure pity ILEdit failure on MatchStloc2()");
+                    MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                    return;
+                }
+            }
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcI4(0))) // Important to fool the previous label
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Living Tree structure pity ILEdit failure on MatchLdcI4(0)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            
+            cursor.Emit(OpCodes.Ldloc_2);
+            cursor.EmitDelegate(GuaranteeLivingWoodTrees);
+            cursor.Emit(OpCodes.Stloc_2);
+
+            cursor.Emit(OpCodes.Ldc_I4_0); // Important to fool the previous label
         }
     }
 }

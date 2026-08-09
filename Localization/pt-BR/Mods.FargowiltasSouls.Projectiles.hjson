@@ -954,7 +954,6 @@ PlasmaProj.DisplayName: Raio de Plasma
 // SlimeBloodsplosion.DisplayName: Slime Explosion
 // ShadowflameSlash.DisplayName: Shadowflame Slash
 // ShadowflameStab.DisplayName: Shadowflame Stab
-// EbonstoneSpike.DisplayName: Ebonstone Spike
 // BrambleLeaf.DisplayName: Magical Leaf
 // GolemDeathrayBig.DisplayName: Metal Crusher
 // BloodyTeeth.DisplayName: Bloody Teeth
@@ -1003,3 +1002,4 @@ PlasmaProj.DisplayName: Raio de Plasma
 // BlenderCounterweight.DisplayName: The Blender
 // BlenderCounterweightLoose.DisplayName: The Blender
 // ChipmunkAcorn.DisplayName: Chipmunk Acorn
+// EbonstoneSpike.DisplayName: Ebonstone Spike

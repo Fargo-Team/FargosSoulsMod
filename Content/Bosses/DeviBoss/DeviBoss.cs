@@ -317,8 +317,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             // Set this to false, it will be set to true below if needed.
             DrawRuneBorders = false;
 
-            if (State > 0)
-            State = (float)DevianttAttackTypes.HeartBarrages;
+            //if (State > 0)
+            //State = (float)DevianttAttackTypes.HeartBarrages;
             switch ((DevianttAttackTypes)State)
             {
                 case DevianttAttackTypes.Die: //ACTUALLY dead

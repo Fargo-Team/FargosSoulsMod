@@ -3114,23 +3114,6 @@ ForgorGift: {
 	// Message: Flags reset successfully
 }
 
-Masochist: {
-	DisplayName: Presente do Mutante
-	Tooltip:
-		'''
-		O mundo deve estar no Modo Perito
-		Alterna o Modo Eternidade
-		Deviantt fornece um pacote de iniciante e conselhos baseados na progressão
-		Aumenta as estatísticas base
-		Efeitos negativos acabam mais rápido quando você não está atacando 
-		Não pode ser usado enquanto um chefe está vivo
-		[i:1612][c/00ff00:É recomendado o uso da Exibição de Efeitos Negativos do Fargo's Mutant Mod (nas configurações)]
-		[c/ff0000:NÃO FOI FEITO PARA SER USADO COM OUTROS MODS DE CONTEÚDO OU DIFICULDADES DE OUTROS MODS]
-		'''
-	WrongDifficulty: O mundo deve ser de dificuldade Perito ou mais difícil!
-	ExtraTooltip: "[i:FargowiltasSouls/MutantsPact] Ativa o Modo Masoquista quando usado no Modo Mestre"
-}
-
 MasochistReal: {
 	DisplayName: Presente Esquecido
 	Tooltip:

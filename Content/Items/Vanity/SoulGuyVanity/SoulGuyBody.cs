@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.SoulGuyVanity
 
         public override void AddRecipes()
         {
-            CreateRecipe().AddIngredient<Masochist>(5).AddTile(TileID.WorkBenches).Register();
+            
         }
     }
 }

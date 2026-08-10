@@ -34,14 +34,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 
         public override void AddRecipes()
         {
-            if (ModContent.TryFind("Fargowiltas/Mutant", out ModItem mutant))
-            {
-                CreateRecipe()
-                  .AddIngredient(ItemID.StoneBlock, 50)
-                  .AddIngredient(mutant)
-                  .AddTile(TileID.HeavyWorkBench)
-                  .Register();
-            }
+            
         }
     }
     [LegacyName("MutantStatue")]

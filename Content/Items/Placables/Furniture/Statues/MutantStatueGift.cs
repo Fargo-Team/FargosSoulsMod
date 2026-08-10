@@ -23,10 +23,15 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddIngredient<MutantStatue>()
-                .AddIngredient<Masochist>()
-                .Register();
+            if (ModContent.TryFind("Fargowiltas/Mutant", out ModItem mutant))
+            {
+                CreateRecipe()
+                  .AddIngredient(ItemID.StoneBlock, 50)
+                  .AddIngredient(mutant)
+                  .AddIngredient(ItemID.FallenStar)
+                  .AddTile(TileID.HeavyWorkBench)
+                  .Register();
+            }
         }
     }
 
@@ -58,42 +63,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             AddMapEntry(new Color(144, 144, 144), name);
 
         }
-        public override void MouseOver(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-            player.noThrow = 2;
-            player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<Masochist>();
-        }
-        public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
-        {
-            return true;
-        }
-        public override bool RightClick(int i, int j)
-        {
-
-            Tile tile = Framing.GetTileSafely(i, j);
-            //account for possibly clicking on any part of the multi-tile, negate it to have coords of top left corner
-            j -= tile.TileFrameY / 18;
-            //add offset to get middle bottom tile
-            j += 2;
-            int x = (i - (tile.TileFrameX / 18)) + (tile.TileFrameX >= 54 ? 5 : 2);
-
-
-            WorldGen.KillTile(x, j, noItem: true);
-
-            if (Main.netMode != NetmodeID.SinglePlayer)
-            {
-                ModPacket packet = Mod.GetPacket();
-
-                packet.Write((byte)FargowiltasSouls.PacketID.DropMutantGift);
-                packet.Write(x);
-                packet.Write(j);
-                packet.Send();
-            }
-
-            return true;
-        }
         public override void KillMultiTile(int i, int j, int frameX, int frameY)
         {
             Tile tile = Framing.GetTileSafely(i, j);
@@ -103,17 +72,6 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
             //add offset to get middle bottom tile
             i += 1;
             j += 2;
-
-
-            WorldGen.PlaceTile(i, j, ModContent.TileType<MutantStatueTile>(), false, false, -1, 0);
-        }
-        public override IEnumerable<Item> GetItemDrops(int i, int j)
-        {
-            yield return new Item(ModContent.ItemType<Masochist>());
-        }
-        public override void NumDust(int i, int j, bool fail, ref int num)
-        {
-            num = 0;
         }
         //public override bool CanDrop(int i, int j) => false;
 

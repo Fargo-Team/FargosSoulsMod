@@ -1,6 +1,4 @@
-﻿MasochistModeUnlocked: "{$Mods.FargowiltasSouls.Items.Masochist.DisplayName} surges with new power...!"
-
-WorldUpdatingSystem: {
+﻿WorldUpdatingSystem: {
 	EternityOn: Eternity Mode activated!
 	EternityOff: Eternity Mode deactivated.
 	EternityWrongDifficulty: Difficulty too low, Eternity Mode deactivated...

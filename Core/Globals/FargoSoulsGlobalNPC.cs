@@ -1206,7 +1206,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Nymph:
                     if (FargowiltasSouls.LoadWIP)
-                        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 4));
+                        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<WiffleBat>(), 20));
                     break;
 
                 default:

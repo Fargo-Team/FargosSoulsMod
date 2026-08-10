@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Recipes;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -53,6 +55,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
 
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ItemID.FallenStar, 5)
+                .AddRecipeGroup(RecipeGroups.AnyEvilBar, 15)
+                .AddIngredient(ModContent.ItemType<Planks>(), 20)
+                .AddTile(TileID.DemonAltar)
+                .Register();
         }
     }
 }

@@ -726,5 +726,17 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
             return true;
         }
+
+        public override void AddRecipes()
+        {
+            if (ModContent.TryFind("FargowiltasMusic", "MainMenuMusicBox", out ModItem box))
+            {
+                Recipe.Create(box.Type)
+                .AddIngredient(this)
+                .AddIngredient(ItemID.MusicBox)
+                .Register();
+            }
+            
+        }
     }
 }

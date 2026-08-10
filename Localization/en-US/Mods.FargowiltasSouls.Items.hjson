@@ -2526,9 +2526,10 @@ MutantStatue: {
 }
 
 MutantStatueGift: {
-	DisplayName: Mutant Statue (Gift)
-	Tooltip: ""
+	DisplayName: Mutated Statue
+	Tooltip: "'A relic of the past'"
 }
+
 
 ScremPainting: {
 	DisplayName: Screm Painting
@@ -3017,24 +3018,6 @@ ForgorGift: {
 		<right> on the item in inventory to reset Mutant phase 1 skip
 		'''
 	Message: Flags reset successfully
-}
-
-Masochist: {
-	DisplayName: Mutant's Gift
-	Tooltip:
-		'''
-		[c/00FFFF:Enables Eternity Mode: A new mode above Expert for Terraria veterans. The intended Fargo experience.]
-		World must be in Expert Mode
-		Enables Masochist Mode if world is in Master Mode or above
-		{$Mods.FargowiltasSouls.UI.ExpandedFeatures}
-		{$Mods.FargowiltasSouls.UI.MasochistMultiplayer}
-
-		Cannot be used while a boss is alive
-		[i:1612][c/00ff00:Recommended to use Fargo's Mutant Mod Debuff Display (in config)]
-		[c/ff0000:NOT INTENDED FOR USE WITH OTHER CONTENT MODS OR MODDED DIFFICULTIES]
-		'''
-	WrongDifficulty: World must be Expert difficulty or harder!
-	ExtraTooltip: "[i:FargowiltasSouls/MutantsPact] Enables Masochist Mode when used in Master Mode"
 }
 
 MasochistReal: {
@@ -4009,7 +3992,7 @@ Terrorclaw: {
 }
 
 WiffleBat: {
-	DisplayName: Wiffle Bat
+	DisplayName: Cracked Baseball Bat
 	Tooltip:
 		'''
 		Inflicts heavy chain knockback

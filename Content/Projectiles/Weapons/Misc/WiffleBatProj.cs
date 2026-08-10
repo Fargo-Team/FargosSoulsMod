@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Newtonsoft.Json.Linq;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -67,6 +69,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
 
         }
+        float SmootherStep(float edge0, float edge1, float x)
+        {
+            x = MathHelper.Clamp(x, 0, 1);
+
+            return MathHelper.Lerp(edge0, edge1, x * x * x * (x * (6.0f * x - 15.0f) + 10.0f));
+        }
         public override bool PreAI()
         {
             Player player = Main.player[Projectile.owner];
@@ -127,7 +135,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         }
                     }
                 }
-                SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
+                
+                SwingRotation = SmootherStep(-maxAngle, maxAngle, swingProgress);
             }
             else if (progress < pauseEnd)
             {
@@ -156,7 +165,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         }
                     }
                 }
-                SwingRotation = MathHelper.SmoothStep(maxAngle, -maxAngle * 0.8f, swingProgress);
+                SwingRotation = SmootherStep(maxAngle, -maxAngle * 0.8f, swingProgress);
                 flip = true;
                 FirstSwing = false;
             }
@@ -206,6 +215,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         SoundEngine.PlaySound(SoundID.Item126, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item45, Projectile.Center);
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, p.whoAmI);
+
+                        FreezeTime = 4;
+                        ScreenShakeSystem.StartShake(1, shakeStrengthDissipationIncrement: 0.09f);
                     }
                 }
             }

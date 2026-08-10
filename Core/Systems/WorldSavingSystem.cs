@@ -115,8 +115,6 @@ namespace FargowiltasSouls.Core.Systems
 
         public static bool DownedEscarghost { get => downedEscarghost; set => downedEscarghost = value; }
 
-        public static bool PlacedMutantStatue;
-
         public static string DungeonBrickType = "B";
 
         public static Point CoffinArenaCenter { get; set; }
@@ -157,8 +155,6 @@ namespace FargowiltasSouls.Core.Systems
             DownedAnyBoss = false;
             WOFDroppedDeviGift2 = false;
             ShiftingSandEvent = false;
-
-            PlacedMutantStatue = false;
         }
 
         //public override void OnWorldLoad() => ResetFlags();
@@ -231,9 +227,6 @@ namespace FargowiltasSouls.Core.Systems
             if (ShiftingSandEvent)
                 downed.Add("ShiftingSandEvent");
 
-            if (PlacedMutantStatue)
-                downed.Add("PlacedMutantStatue");
-
             if (DownedTyrantlion)
                 downed.Add("DownedTyrantlion");
 
@@ -282,7 +275,6 @@ namespace FargowiltasSouls.Core.Systems
             DownedAnyBoss = downed.Contains("downedAnyBoss");
             WOFDroppedDeviGift2 = downed.Contains("WOFDroppedDeviGift2");
             ShiftingSandEvent = downed.Contains("ShiftingSandEvent");
-            PlacedMutantStatue = downed.Contains("PlacedMutantStatue");
             DownedTyrantlion = downed.Contains("DownedTyrantlion");
             DownedEscarghost = downed.Contains("DownedEscarghost");
 
@@ -340,7 +332,6 @@ namespace FargowiltasSouls.Core.Systems
             ShouldBeEternityMode = flags[4];
             DownedAnyBoss = flags[5];
             WOFDroppedDeviGift2 = flags[6];
-            PlacedMutantStatue = flags[7];
 
             for (int i = 0; i < DownedBoss.Length; i++)
             {
@@ -395,7 +386,6 @@ namespace FargowiltasSouls.Core.Systems
                 [4] = ShouldBeEternityMode,
                 [5] = DownedAnyBoss,
                 [6] = WOFDroppedDeviGift2,
-                [7] = PlacedMutantStatue
             });
 
             BitsByte bitsByte = new();

@@ -81,6 +81,13 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             RegisterItemDrop(ModContent.ItemType<PlanksSwitch>());
             AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Switch"));
         }
+        public override void MouseOver(int i, int j)
+        {
+            Player player = Main.LocalPlayer;
+            player.noThrow = 2;
+            player.cursorItemIconEnabled = true;
+            player.cursorItemIconID = ModContent.ItemType<PlanksSwitch>();
+        }
         public override bool RightClick(int i, int j)
         {
             Wiring.HitSwitchAndSync(i, j);

@@ -635,7 +635,7 @@ SpectreEnchant: {
 	Tooltip:
 		'''
 		Upon taking enough damage, spirits will drop as collectibles
-		Collecting spirits heals 15 health each and sends them to attack the nearest enemy
+		Collecting spirits heals 10 health each and sends them to attack the nearest enemy
 		Upon reaching zero health, you will revive as a ghost with 100 health and spawn several spirits
 		As a ghost you are immune, faster, have infinite flight time and can't attack, lasting for 5 seconds
 		'Their lifeforce will be their undoing'

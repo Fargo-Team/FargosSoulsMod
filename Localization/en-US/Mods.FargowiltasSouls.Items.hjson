@@ -2530,7 +2530,6 @@ MutantStatueGift: {
 	Tooltip: "'A relic of the past'"
 }
 
-
 ScremPainting: {
 	DisplayName: Screm Painting
 	Tooltip: "'Merry N. Tuse'"

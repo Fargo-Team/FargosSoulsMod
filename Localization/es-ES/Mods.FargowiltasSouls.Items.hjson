@@ -2548,8 +2548,8 @@ MutantStatue: {
 }
 
 MutantStatueGift: {
-	// DisplayName: Mutant Statue (Gift)
-	// Tooltip: ""
+	// DisplayName: Mutated Statue
+	// Tooltip: "'A relic of the past'"
 }
 
 ScremPainting: {

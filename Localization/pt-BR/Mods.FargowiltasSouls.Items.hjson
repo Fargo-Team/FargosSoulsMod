@@ -2654,7 +2654,7 @@ MutantStatue: {
 
 MutantStatueGift: {
 	DisplayName: Estátua do Mutant (Presente)
-	// Tooltip: ""
+	// Tooltip: "'A relic of the past'"
 }
 
 ScremPainting: {

@@ -19,6 +19,8 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class SquirrelWorkshopGenSystem : ModSystem
     {
+        public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
+
         public static bool ShouldGenerate = true;
         public static bool GeneratedWorkshop = false;
         public override void Load()

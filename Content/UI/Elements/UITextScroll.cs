@@ -66,12 +66,12 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
 
                     timer = 0;
-                    progress += scrollSpeed * (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
+                    progress -= scrollSpeed * (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
                     progress = MathHelper.Clamp(progress, 0, 1);
 
                     scrollCD = scrollDelay / 2;
 
-                    scrollDown = PlayerInput.ScrollWheelDeltaForUI > 0;
+                    scrollDown = PlayerInput.ScrollWheelDeltaForUI < 0;
                 }
 
             }

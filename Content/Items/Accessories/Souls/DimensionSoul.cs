@@ -1,5 +1,6 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -18,7 +19,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 30));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 30;
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
+        }
 
         public override void SetDefaults()
         {
@@ -27,8 +33,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.accessory = true;
             Item.defense = 12;
             Item.value = 5000000;
-            Item.rare = -12;
-            Item.expert = true;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
 
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.UseSound = SoundID.Item6;
@@ -74,7 +79,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             TrawlerSoul.AddEffects(player, Item, hideVisual);
             WorldShaperSoul.AddEffects(player, Item, hideVisual);
         }
-
         public override void AddRecipes()
         {
             CreateRecipe()

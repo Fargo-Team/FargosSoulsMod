@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -44,7 +45,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()

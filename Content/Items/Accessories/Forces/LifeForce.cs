@@ -1,7 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,10 +25,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             ];
             ArmorIDs.Wing.Sets.Stats[Item.wingSlot] = new Terraria.DataStructures.WingStats(1200, 14.5f);
 
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 4, 7));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override void UpdateInventory(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
-        public override void UpdateVanity(Player player) => player.AddEffect<CactusPassiveEffect>(Item);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -37,7 +37,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             modPlayer.LifeForceActive = true;
             // Cactus Enchant
             player.AddEffect<CactusEffect>(Item);
-            player.AddEffect<CactusPassiveEffect>(Item);
             // Pumpkin Enchant
             if (!player.HasEffect<LifeForceEffect>())
                 player.AddEffect<PumpkinEffect>(Item);

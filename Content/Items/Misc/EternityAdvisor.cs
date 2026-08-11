@@ -1,28 +1,37 @@
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
-using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Eternal;
+using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Summons;
+using FargowiltasSouls.Content.UI.EModeAdvisor;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Items.Misc
 {
     public class EternityAdvisor : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Misc", Name);
+
+        public override void SetStaticDefaults()
+        {
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 10));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
+        }
 
         public override void SetDefaults()
         {
@@ -132,7 +141,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             }
             else if (!WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin])
             {
-                summonType = ModContent.ItemType<CoffinSummon>();
+                summonType = ModContent.ItemType<CursedArtifact>();
                 build += GetBuildText(
                     Main.rand.Next(new int[] { ItemID.SpectreBoots, ItemID.LightningBoots, ItemID.FrostsparkBoots }),
                     Main.rand.Next(new int[] { ItemID.EoCShield, ModContent.ItemType<JungleEnchant>() })
@@ -391,7 +400,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             {
                 summonType = ModContent.TryFind("Fargowiltas", "PlanterasFruit", out ModItem modItem) ? modItem.Type : ItemID.PlanteraMask;
                 build += GetBuildText(
-                    Main.rand.Next(new int[] { ModContent.ItemType<AeolusBoots>(), ModContent.ItemType<MeteorEnchant>() }),  
+                    Main.rand.Next(new int[] { ModContent.ItemType<AeolusBoots>(), ModContent.ItemType<MeteorEnchant>() }),
                     Main.rand.Next(new int[] { ItemID.FlameWings, ItemID.FrozenWings, ItemID.BeeWings, ModContent.ItemType<GelicWings>() })
                 ) + GetBuildTextRandom(
                     3,
@@ -557,7 +566,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     ModContent.ItemType<DeathForce>(),
                     ModContent.ItemType<NatureForce>(),
                     ModContent.ItemType<WillForce>(),
-                    ModContent.ItemType<HeartoftheMasochist>()
+                    ModContent.ItemType<MarkoftheMaster>()
                 );
                 meleeSpecific = [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<TimberForce>(), ModContent.ItemType<SolarEnchant>()];
                 rangerSpecific = [ModContent.ItemType<SnipersSoul>(), ModContent.ItemType<VortexEnchant>()];
@@ -578,7 +587,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     ModContent.ItemType<DeathForce>(),
                     ModContent.ItemType<NatureForce>(),
                     ModContent.ItemType<WillForce>(),
-                    ModContent.ItemType<HeartoftheMasochist>()
+                    ModContent.ItemType<MarkoftheMaster>()
                 );
                 meleeSpecific = [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<TimberForce>()];
                 rangerSpecific = [ModContent.ItemType<SnipersSoul>()];
@@ -704,15 +713,30 @@ namespace FargowiltasSouls.Content.Items.Misc
         }
         public override bool? UseItem(Player player)
         {
-            if (player.ItemTimeIsZero)
+            if (player.ItemTimeIsZero && Main.myPlayer == player.whoAmI)
             {
-                GetBossHelp(out string dialogue, player);
-                if (player.whoAmI == Main.myPlayer)
-                    Main.NewText(dialogue);
+                FargoUIManager.Toggle<EModeAdvisorUI>();
 
-                SoundEngine.PlaySound(SoundID.Meowmere, player.Center);
+                //GetBossHelp(out string dialogue, player);
+                //if (player.whoAmI == Main.myPlayer)
+                //    Main.NewText(dialogue);
+
+                if (FargoUIManager.IsOpen<EModeAdvisorUI>())
+                    SoundEngine.PlaySound(SoundID.Meowmere, player.Center);
             }
             return true;
+        }
+
+        public override void AddRecipes()
+        {
+            if (ModContent.TryFind("FargowiltasMusic", "MainMenuMusicBox", out ModItem box))
+            {
+                Recipe.Create(box.Type)
+                .AddIngredient(this)
+                .AddIngredient(ItemID.MusicBox)
+                .Register();
+            }
+            
         }
     }
 }

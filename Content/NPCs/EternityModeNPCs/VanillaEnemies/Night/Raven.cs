@@ -1,13 +1,12 @@
-using System;
-using System.IO;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
@@ -21,7 +20,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         {
             base.OnFirstTick(npc);
             //if (Main.rand.NextBool(5) && npc.FargoSouls().CanHordeSplit)
-                //EModeGlobalNPC.Horde(npc, 3);
+            //EModeGlobalNPC.Horde(npc, 3);
         }
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -85,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     if (SwoopTimer == startupEnd + 1)
                     {
                         FargoSoulsUtil.DustRing(npc.Center, 32, DustID.InfernoFork, 10f);
-                        SoundEngine.PlaySound(SoundID.Macaw with {Pitch = -0.25f, Volume = 1.5f, MaxInstances = 2}, npc.Center);
+                        SoundEngine.PlaySound(SoundID.Macaw with { Pitch = -0.25f, Volume = 1.5f, MaxInstances = 2 }, npc.Center);
                     }
                     npc.velocity *= 0.85f;
                     npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
@@ -110,6 +109,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     dir = dir.RotatedBy(angleDown - 2 * angleDown * progress);
                     dir *= 11f;
                     npc.velocity = Vector2.Lerp(npc.velocity, dir, 0.08f);
+
+                    if (Main.rand.NextBool(8))
+                    {
+                        new FeatherParticle(npc.position + new Vector2(Main.rand.Next(0, npc.width), Main.rand.Next(0, npc.height)), npc.velocity.RotatedByRandom(MathHelper.ToRadians(20)) * 0.2f, new(50, 0, 100), 0.6f, 60).Spawn();
+                    }
 
                     SwoopTimer++;
                 }
@@ -148,7 +152,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Darkness, 60*10);
+            FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Darkness, 60 * 10);
         }
     }
 }

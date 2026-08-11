@@ -1,7 +1,6 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,8 +46,8 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
             d.noGravity = true;
             d.velocity *= 2 * Projectile.scale;
 
-            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.minionSlots > 0 || p.sentry || 
-            (p.type >= 833 && p.type <= 835) || p.type == 963) && p.type != ModContent.ProjectileType<DragonSupportMinion>() && p.aiStyle != ProjAIStyleID.DesertTigerBall))
+            foreach (Projectile p in Main.projectile.Where(p => p.active && (p.friendly || p.ModProjectile == null) && (p.minionSlots > 0 || p.sentry ||
+            (p.type >= ProjectileID.StormTigerTier1 && p.type <= ProjectileID.StormTigerTier3) || p.type == ProjectileID.AbigailMinion) && p.type != ModContent.ProjectileType<DragonSupportMinion>() && p.aiStyle != ProjAIStyleID.DesertTigerBall))
             {
                 if (p.Hitbox.Intersects(Projectile.Hitbox) && !PassedMinions.Contains(p.whoAmI))
                 {
@@ -56,7 +55,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                     if (PassedMinions.Count > 3)
                         Projectile.Kill();
                     if (!Main.dedServ)
-                        SoundEngine.PlaySound(SoundID.Item42 with {PitchVariance = 0.5f, MaxInstances = 5}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item42 with { PitchVariance = 0.5f, MaxInstances = 5 }, Projectile.Center);
                     Projectile.scale -= 0.1f;
                     FargoSoulsUtil.DustRing(Projectile.Center + ((p.Center - Projectile.Center) / 2), 8, DustID.Torch, 4, scale: 2.5f);
                     p.GetGlobalProjectile<DragonMinionGlobalProjectile>().DragonBuffTime = 360;

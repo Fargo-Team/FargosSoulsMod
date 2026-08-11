@@ -1,22 +1,15 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Security.Policy;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.Localization;
-using Terraria.Map;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Content.Items
 {
@@ -66,7 +59,7 @@ namespace FargowiltasSouls.Content.Items
         /// <summary>
         /// The amount of frames in the item's animation. <br />
         /// </summary>
-        public virtual int NumFrames => 1;
+        public int FrameCount => Main.itemAnimations[Type] != null ? Main.itemAnimations[Type].FrameCount : 1;
 
         /// <summary>
         /// Whether this item currently has togglable effects that are disabled. Used for tooltip. <br />
@@ -78,16 +71,16 @@ namespace FargowiltasSouls.Content.Items
         /// Allows you to draw things in front of this item. This method is called even if PreDrawInWorld returns false. <br />
         /// Runs directly after the code for PostDrawInWorld in SoulsItem.
         /// </summary>
-        public virtual void SafePostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI) 
-        { 
+        public virtual void SafePostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
+        {
         }
 
         public sealed override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
-        {   
+        {
             if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
             {
                 Texture2D texture = asset.Value;
-                Rectangle frame = NumFrames > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
+                Rectangle frame = FrameCount > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
                 Vector2 origin = frame.Size() / 2f;
                 Vector2 DrawCenter = Item.Bottom - Main.screenPosition - new Vector2(0, origin.Y);
 
@@ -96,6 +89,13 @@ namespace FargowiltasSouls.Content.Items
             SafePostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
         }
 
+        public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
+        {
+            if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
+                glowMaskDrawData = drawData with { texture = asset.Value, color = Color.White };
+
+            return true;
+        }
 
         public sealed override void ModifyTooltips(List<TooltipLine> tooltips)
         {

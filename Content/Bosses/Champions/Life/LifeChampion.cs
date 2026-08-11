@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
@@ -27,8 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         public bool ContactDamageActiveFuckYou;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Life");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "生命英灵");
             Main.npcFrameCount[NPC.type] = 8;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
@@ -37,9 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
             NPC.AddDebuffImmunities(
             [
-                BuffID.Chilled,
-                    BuffID.Suffocation,
-                    ModContent.BuffType<HellFireMarkedBuff>(),
+                    ModContent.BuffType<HellFireMarkedBuff>()
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -74,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             NPC.height = 130;
             NPC.damage = 142;
             NPC.defense = 0;
-            NPC.lifeMax = 55000;
+            NPC.lifeMax = 210000;
             NPC.HitSound = SoundID.NPCHit5;
             NPC.DeathSound = SoundID.NPCDeath7;
             NPC.noGravity = true;
@@ -85,8 +81,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             NPC.value = Item.buyPrice(5, 50);
             NPC.boss = true;
 
-            /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Champions") : MusicID.OtherworldlyBoss1;*/
 
             NPC.dontTakeDamage = true;
             NPC.alpha = 255;
@@ -231,13 +225,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 case -2: //final phase transition
                     NPC.velocity *= 0.97f;
 
-                    if (NPC.ai[1] > 180)
+                    if (NPC.ai[1] > 100)
                     {
                         NPC.localAI[0] = 0;
-                        NPC.localAI[2] = 2;
+                        NPC.localAI[2] = 1;
                     }
 
-                    if (++NPC.ai[1] == 180) //heal up
+                    if (++NPC.ai[1] == 100) //heal up
                     {
                         SoundEngine.PlaySound(SoundID.ScaryScream, NPC.Center); //arte scream
 
@@ -251,42 +245,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -4);
                     }
-                    else if (NPC.ai[1] > 240)
+                    else if (NPC.ai[1] > 160)
                     {
                         NPC.ai[0] = -3;
                         NPC.ai[1] = NPC.SafeDirectionTo(player.Center).ToRotation();
                         NPC.ai[2] = 0;
                         NPC.ai[3] = NPC.SafeDirectionTo(player.Center).ToRotation();
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case -1: //heal
-                    NPC.velocity *= 0.97f;
-
-                    if (NPC.ai[1] > 180)
-                        NPC.localAI[2] = 1;
-
-                    if (++NPC.ai[1] == 180) //heal up
-                    {
-                        SoundEngine.PlaySound(SoundID.ScaryScream, NPC.Center); //arte scream
-
-                        if (WorldSavingSystem.MasochistModeReal)
-                        {
-                            int heal = NPC.lifeMax - NPC.life;
-                            NPC.life += heal;
-                            CombatText.NewText(NPC.Hitbox, CombatText.HealLife, heal);
-                        }
-
-                        if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, NPC.whoAmI, -4);
-                    }
-                    else if (NPC.ai[1] > 240)
-                    {
-                        NPC.ai[0] = NPC.ai[3];
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
                         NPC.netUpdate = true;
                     }
                     break;
@@ -309,7 +273,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     targetPos.Y -= 300;
                     Movement(targetPos, 0.18f, 24f, true);
 
-                    int idleTime = WorldSavingSystem.MasochistModeReal ? 70 : 150;
+                    int idleTime = WorldSavingSystem.MasochistModeReal ? 70 : 120;
 
                     if (++NPC.ai[1] > idleTime)
                     {
@@ -321,17 +285,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         NPC.netUpdate = true;
                     }
 
-                    if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax * .66)
-                    {
-                        float buffer = NPC.ai[0];
-                        NPC.ai[0] = -1;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = buffer;
-                        NPC.netUpdate = true;
-                    }
-
-                    if (NPC.localAI[2] == 1 && NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode)
+                    if (NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode)
                     {
                         NPC.ai[0] = -2;
                         NPC.ai[1] = 0;
@@ -344,7 +298,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 case 1: //boundary
                     float speedMult = WorldSavingSystem.MasochistModeReal ? 1.5f : 1f;
                     NPC.velocity *= 0.95f;
-                    if (++NPC.ai[1] > (NPC.localAI[2] == 1 ? 2 : 3))
+                    if (++NPC.ai[1] > 2)
                     {
                         SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
                         NPC.ai[1] = 0;
@@ -353,7 +307,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             NPC.ai[2] += (float)Math.PI * 2;
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            int max = NPC.localAI[2] == 1 ? 4 : 3;
+                            int max = 4;
                             if (WorldSavingSystem.MasochistModeReal)
                                 max *= 2;
                             float speed = 6f * speedMult;
@@ -412,7 +366,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             }
                             Movement(targetPos, speedMod, maxSpeed, contactDamage: true);
 
-                            int telegraph = (NPC.localAI[2] == 1 ? 30 : 60);
+                            int telegraph = 30;
                             if (WorldSavingSystem.MasochistModeReal)
                                 telegraph = (int)(telegraph / 1.5f);
                             if (Math.Abs(player.Center.X - NPC.Center.X) < NPC.width / 2
@@ -481,7 +435,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                     if (NPC.ai[3] == 0)
                         NPC.ai[3] = NPC.Center.X < player.Center.X ? -1 : 1;
 
-                    if (++NPC.ai[2] > (NPC.localAI[2] == 1 ? 40 : 60))
+                    if (++NPC.ai[2] > 40)
                     {
                         NPC.ai[2] = 0;
                         SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
@@ -496,26 +450,26 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             Vector2 projTarget = NPC.Center;
                             projTarget.X += 1200 * NPC.ai[3];
                             projTarget.Y += 1200 * -NPC.localAI[0];
-                            int max = NPC.localAI[2] == 1 ? 30 : 20;
-                            int increment = NPC.localAI[2] == 1 ? 180 : 250;
+                            int max = 30;
+                            int increment = 180;
                             projTarget.Y += Main.rand.NextFloat(increment);
                             if (WorldSavingSystem.MasochistModeReal)
                             {
-                                max = (int)(max * 1.5f);
-                                increment = (int)(increment / 1.5f);
+                                max = (int)(max * 1.25f);
+                                increment = (int)(increment / 1.25f);
                             }
                             for (int i = 0; i < max; i++)
                             {
                                 projTarget.Y += increment * NPC.localAI[0];
                                 Vector2 speed = (projTarget - NPC.Center) / 40;
-                                float ai0 = (NPC.localAI[2] == 1 ? 8 : 6) * -NPC.ai[3]; //x speed of beetles
+                                float ai0 = 8 * -NPC.ai[3]; //x speed of beetles
                                 float ai1 = 6 * -NPC.localAI[0]; //y speed of beetles
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<ChampionBeetle>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0, ai1);
                             }
                         }
                     }
 
-                    if (++NPC.ai[1] > 440)
+                    if (++NPC.ai[1] > 360)
                     {
                         NPC.localAI[0] = 0;
 
@@ -534,9 +488,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 case 6:
                     NPC.velocity *= 0.98f;
 
-                    if (++NPC.ai[2] > (NPC.localAI[2] == 1 ? 45 : 60))
+                    if (++NPC.ai[2] > 45)
                     {
-                        if (++NPC.ai[3] > (NPC.localAI[2] == 1 ? 4 : 7)) //spray fireballs that home down
+                        if (++NPC.ai[3] > 4) //spray fireballs that home down
                         {
                             NPC.ai[3] = 0;
                             if (FargoSoulsUtil.HostCheck)
@@ -550,7 +504,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                             }
                         }
 
-                        if (NPC.ai[2] > (NPC.localAI[2] == 1 ? 120 : 100))
+                        if (NPC.ai[2] > 120)
                         {
                             NPC.netUpdate = true;
                             NPC.ai[2] = 0;
@@ -568,7 +522,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         }
                     }
 
-                    if (++NPC.ai[1] > 480)
+                    if (++NPC.ai[1] > 390)
                     {
                         NPC.TargetClosest();
                         NPC.ai[0]++;
@@ -588,7 +542,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 case 9: //deathray spin
                     NPC.velocity *= 0.95f;
 
-                    NPC.ai[3] += (float)Math.PI * 2 / (NPC.localAI[2] == 1 ? -300 : 360);
+                    NPC.ai[3] += (float)Math.PI * 2 / -300;
 
                     if (--NPC.ai[2] < 0)
                     {
@@ -599,7 +553,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         if (NPC.ai[1] < 420 && FargoSoulsUtil.HostCheck)
                         {
                             int type = NPC.localAI[1] == 0 ? ModContent.ProjectileType<LifeDeathraySmall>() : ModContent.ProjectileType<LifeDeathray>();
-                            int max = NPC.localAI[2] == 1 ? 6 : 4;
+                            int max = 6;
                             for (int i = 0; i < max; i++)
                             {
                                 float offset = (float)Math.PI * 2 / max * i;
@@ -617,102 +571,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                         NPC.ai[2] = 0;
                         NPC.ai[3] = 0;
                         NPC.localAI[1] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case 10:
-                    goto case 0;
-
-                case 11: //cactus mines
-                    NPC.velocity *= 0.98f;
-
-                    float startTime = WorldSavingSystem.MasochistModeReal ? 40 : 60;
-
-                    float aoeTime = 60;
-                    float firingTime = (NPC.localAI[2] == 1 ? 75 : 100);
-                    float firingWithEndlagTime = 130;
-
-                    if (NPC.ai[1] < startTime)
-                    {
-                        targetPos = player.Center;
-                        targetPos.Y -= 300;
-                        Movement(targetPos, 0.25f, 32f, true);
-                    }
-                    else if (NPC.ai[1] < startTime + aoeTime)
-                    {
-                        if (NPC.ai[1] == startTime + 10)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
-                            int max = 6;
-                            for (int j = 0; j < 6; j++)
-                            {
-                                float progress = (float)j / max;
-                                if (FargoSoulsUtil.HostCheck)
-                                {
-                                    for (int i = -1; i <= 1; i += 2)
-                                    {
-                                        Vector2 target = Vector2.UnitY.RotatedBy(i * MathHelper.Pi * progress) * 120;
-                                        target.X += Main.rand.Next(-25, 25);
-                                        target.Y += Main.rand.Next(-25, 25);
-
-                                        Vector2 speed = 2 * target / 90;
-                                        float acceleration = -speed.Length() / 90;
-
-                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<CactusMine>(),
-                                            FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, acceleration);
-                                    }
-
-                                }
-                            }
-
-                            if (WorldSavingSystem.MasochistModeReal) // skip!
-                            {
-                                NPC.TargetClosest();
-                                NPC.ai[0]++;
-                                NPC.ai[1] = 0;
-                                NPC.ai[2] = 0;
-                                NPC.ai[3] = 0;
-                                NPC.netUpdate = true;
-                            }
-                        }
-                    }
-                    else if (++NPC.ai[2] > firingTime)
-                    {
-                        if (++NPC.ai[3] > 5) //spray mines that home down
-                        {
-                            NPC.ai[3] = 0;
-
-                            SoundEngine.PlaySound(SoundID.Item12, NPC.Center);
-
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                Vector2 target = player.Center - NPC.Center;
-                                target.X += Main.rand.Next(-75, 76);
-                                target.Y += Main.rand.Next(-75, 76);
-
-                                Vector2 speed = 2 * target / 90;
-                                float acceleration = -speed.Length() / 90;
-
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<CactusMine>(),
-                                    FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, acceleration);
-                            }
-                        }
-
-                        if (NPC.ai[2] > firingWithEndlagTime)
-                        {
-                            NPC.netUpdate = true;
-                            NPC.ai[2] = 0;
-                        }
-                    }
-
-                    if (++NPC.ai[1] > aoeTime + firingWithEndlagTime + firingTime - 10)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
                         NPC.netUpdate = true;
                     }
                     break;
@@ -795,9 +653,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            modifiers.FinalDamage /= 10;
-            if ((NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax * .66)
-                || (NPC.localAI[2] == 1 && NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode))
+            if (NPC.localAI[2] == 0 && NPC.life < NPC.lifeMax * .33 && WorldSavingSystem.EternityMode)
             {
                 modifiers.SetMaxDamage(1);
                 modifiers.DisableCrit();

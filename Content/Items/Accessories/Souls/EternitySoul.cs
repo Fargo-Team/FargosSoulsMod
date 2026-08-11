@@ -1,6 +1,5 @@
 ﻿
 using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
@@ -17,7 +16,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
@@ -26,7 +24,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     {
 
         public override bool Eternity => true;
-        public override int NumFrames => 10;
 
         public override void SetStaticDefaults()
         {
@@ -34,6 +31,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        }
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
@@ -112,7 +114,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             BionomicCluster.PassiveEffect(player, Item);
             LithosphericCluster.PassiveEffect(player, Item);
-            AshWoodEnchant.PassiveEffect(player);
 
             player.AddEffect<AmmoCycleEffect>(Item);
 
@@ -227,14 +228,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                     }
                 }
             }
-            
+
         }
     }
     public class EternityTin : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
         public override int ToggleItemType => ModContent.ItemType<EternitySoul>();
-        
+
     }
 
 }

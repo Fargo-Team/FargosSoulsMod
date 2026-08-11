@@ -1,18 +1,12 @@
-﻿using Fargowiltas.Content.NPCs;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.Metrics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -30,11 +24,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             //ProjectileID.Sets.TrailingMode[Type] = 2;
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 10000;
         }
-        const int SpriteLength = 13;
+        const int SpriteLength = 14;
         public override void SetDefaults()
         {
-            Projectile.width = 13;
-            Projectile.height = 13;
+            Projectile.width = 14;
+            Projectile.height = 14;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
@@ -302,7 +296,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     else
                         break;
                 }
-               
+
                 int frame = i % 4;
                 height = texture.Height / 4;
                 rectangle = new(0, height * frame, texture.Width, height);

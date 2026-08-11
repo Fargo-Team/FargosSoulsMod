@@ -1,5 +1,5 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,7 +43,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         {
             for (int num627 = 0; num627 < 5; num627++)
             {
-                int num628 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 27, 0f, 0f, 80, default(Color), 1.5f);
+                int num628 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0f, 0f, 80, default(Color), 1.5f);
                 Main.dust[num628].noGravity = true;
             }
         }

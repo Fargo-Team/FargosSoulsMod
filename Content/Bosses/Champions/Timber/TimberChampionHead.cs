@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Globals;
@@ -24,20 +23,16 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Timber");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "木英灵");
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.TrailCacheLength[NPC.type] = 8;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
-                    BuffID.OnFire,
-                    BuffID.Suffocation,
+                    BuffID.OnFire
             ]);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -57,9 +52,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.value = Item.buyPrice(1);
             NPC.boss = true;
 
-            /*Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Champions") : MusicID.OtherworldlyBoss1;
-            SceneEffectPriority = SceneEffectPriority.BossLow;*/
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -687,7 +679,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TimberMask>(), 7));
-            
+
             npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<TimberForce>()));
 
             npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TimberChampionRelic>()));

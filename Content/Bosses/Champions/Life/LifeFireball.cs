@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 Projectile.localAI[0] = 1f;
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
             }
-            
+
             if (Main.rand.NextBool(3))
             {
                 int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch,
@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
                 Main.dust[index2].velocity.X *= 0.5f;
                 Main.dust[index2].velocity.Y *= 0.5f;
             }
-            
+
             Projectile.frameCounter++;
             if (Projectile.frameCounter > 4)
             {

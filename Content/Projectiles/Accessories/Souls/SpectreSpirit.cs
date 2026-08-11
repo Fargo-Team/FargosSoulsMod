@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
                         if (Projectile.Colliding(Projectile.Hitbox, player.Hitbox))
                         {
-                            player.FargoSouls().HealPlayer(16);
+                            player.FargoSouls().HealPlayer(10);
                             TargetNPC = Projectile.FindTargetWithLineOfSight(2000);
                             if (TargetNPC.IsWithinBounds(Main.maxNPCs) && Main.npc[TargetNPC].Alive())
                                 Projectile.velocity = Projectile.DirectionTo(Main.npc[TargetNPC].Center);

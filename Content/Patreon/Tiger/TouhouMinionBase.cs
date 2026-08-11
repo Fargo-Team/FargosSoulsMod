@@ -1,10 +1,7 @@
 ﻿using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,8 +10,8 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
 {
     public abstract class TouhouMinionBase : ModProjectile
     {
-        public abstract int frameCount { get;}
-        public abstract int attackSpeed { get;}
+        public abstract int frameCount { get; }
+        public abstract int attackSpeed { get; }
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;

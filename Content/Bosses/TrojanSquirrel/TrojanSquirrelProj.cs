@@ -1,5 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -28,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         }
 
         public override void AI()
-        {   
+        {
 
             if (ContentSamples.ProjectilesByType[Projectile.type].timeLeft == Projectile.timeLeft)
             {
@@ -48,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     Projectile.tileCollide = true;
             }
 
-            
+
 
             if (Projectile.localAI[0] == 0)
                 Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;

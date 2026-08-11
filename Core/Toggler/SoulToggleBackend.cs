@@ -13,7 +13,6 @@ using System.Linq;
 using Terraria;
 using Terraria.IO;
 using Terraria.Localization;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Toggler
 {
@@ -170,10 +169,9 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<SpectreEffect>(false);
             player.SetToggleValue<MeteorEffect>(false);
             player.SetToggleValue<ZephyrJump>(false);
-            player.SetToggleValue<DevianttHearts>(false);
+            //player.SetToggleValue<DevianttHearts>(false);
             player.SetToggleValue<MasoAeolusFlower>(false);
             player.SetToggleValue<SlimyShieldEffect>(false);
-            player.SetToggleValue<AgitatingLensEffect>(false);
             player.SetToggleValue<SkeleMinionEffect>(false);
             player.SetToggleValue<MasoCarrotEffect>(false);
             player.SetToggleValue<NymphPerfumeEffect>(false);
@@ -215,13 +213,13 @@ namespace FargowiltasSouls.Core.Toggler
             player.SetToggleValue<MythrilEffect>(true);
             player.SetToggleValue<PalladiumEffect>(true);
             player.SetToggleValue<IronEffect>(true);
-            player.SetToggleValue<CthulhuShield>(true);
+            //player.SetToggleValue<CthulhuShield>(true);
             //player.SetToggleValue<Tin>(true);
             player.SetToggleValue<BeetleEffect>(true);
             player.SetToggleValue<SpiderEffect>(true);
             player.SetToggleValue<GoldToPiggy>(true);
             player.SetToggleValue<JungleDashEffect>(true);
-            player.SetToggleValue<SupersonicTabi>(true);
+            player.SetToggleValue<SupersonicDashEffect>(true);
             player.SetToggleValue<ValhallaDashEffect>(true);
             player.SetToggleValue<SquireMountJump>(true);
             player.SetToggleValue<SquireMountSpeed>(true);

@@ -1,11 +1,10 @@
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
 using System.IO;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -17,6 +16,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.UndeadMiner);
 
         public int Counter;
+        public override void SetDefaults(NPC npc)
+        {
+            npc.lifeMax *= 2;
+        }
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
@@ -36,43 +39,34 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             base.AI(npc);
 
-            if (Counter == 180)
-            {
-                if (npc.DeathSound != null)
-                    SoundEngine.PlaySound(npc.DeathSound.Value, npc.Center);
-                FargoSoulsUtil.DustRing(npc.Center, 32, DustID.Teleporter, 5f, default, 2f);
-            }
-
             if (++Counter > 240)
             {
                 Counter = 0;
                 NetSync(npc);
 
-                if (FargoSoulsUtil.HostCheck && npc.HasValidTarget && npc.Distance(Main.player[npc.target].Center) < 800)
+                if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && npc.Distance(Main.player[npc.target].Center) < 800 && Collision.CanHitLine(npc.Center, 1, 1, Main.player[npc.target].Center, 1, 1))
                 {
                     Vector2 speed = Main.player[npc.target].Center - npc.Center;
-                    speed.Y -= Math.Abs(speed.X) * 0.25f; //account for gravity
-                    speed.X += Main.rand.Next(-20, 21);
-                    speed.Y += Main.rand.Next(-20, 21);
                     speed.Normalize();
                     speed *= 12f;
-                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ProjectileID.BombSkeletronPrime, FargoSoulsUtil.ScaledProjectileDamage(npc.damage, 1.25f), 0f, Main.myPlayer);
-                    if (p.IsWithinBounds(Main.maxProjectiles))
-                    {
-                        //Main.projectile[p].damage = 1;
-                    }
-                        
+                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<UndeadMinerBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage, 1.25f), 0f, Main.myPlayer);
+
+                }
+                else
+                {
+                    Counter = 120;
                 }
             }
         }
-
+        public override void OnKill(NPC npc)
+        {
+            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(1, 1), ModContent.ProjectileType<UndeadMinerBomb>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage, 1.25f), 0f, Main.myPlayer);
+        }
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 600);
-            target.AddBuff(BuffID.Blackout, 300);
-            target.AddBuff(BuffID.NoBuilding, 300);
         }
     }
 }

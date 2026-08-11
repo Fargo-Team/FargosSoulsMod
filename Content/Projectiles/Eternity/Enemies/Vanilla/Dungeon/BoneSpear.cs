@@ -1,7 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -9,15 +7,11 @@ using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static tModPorter.ProgressUpdate;
 
 namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
 {
@@ -45,7 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 Projectile.ai[0] = -1;
             }
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            Asset<Texture2D> head = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", "BoneSpearHead").Asset;
+            Asset<Texture2D> head = FargoAssets.GetTexture2D("Content/Projectiles/Eternity/Enemies/Vanilla/Dungeon", "BoneSpearHead");
             Vector2 origin = t.Size() - new Vector2(16, 16);
             lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
             float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -23,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
 
@@ -57,7 +58,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 }
 
                 int visualProj = ModContent.ProjectileType<PungentAuraProj>();
-                if (player.ownedProjectileCounts[visualProj] <= 0 && !player.FargoSouls().MasochistSoul)
+                if (player.ownedProjectileCounts[visualProj] <= 0 && !player.FargoSouls().SoulofTheMaster)
                 {
                     Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
                 }

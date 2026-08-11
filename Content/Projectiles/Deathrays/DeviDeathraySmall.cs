@@ -113,8 +113,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             for (int i = 0; i < baseDrawPoints.Length; i++)
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
-			// Set shader parameters.
-			shader.TrySetParameter("mainColor", new Color(240, 220, 240, 100));
+            // Set shader parameters.
+            shader.TrySetParameter("mainColor", new Color(240, 220, 240, 100));
             FargoSoulsUtil.SetTexture1(FargoAssets.MutantStreak.Value);
             shader.TrySetParameter("stretchAmount", 3);
             shader.TrySetParameter("scrollSpeed", 1f);

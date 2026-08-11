@@ -1,15 +1,13 @@
 using Fargowiltas;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -19,7 +17,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -51,13 +48,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public const int P2_ATTACK_SPACING = 480;
         public const int P2_COIL_BEGIN_TIME = P2_ATTACK_SPACING * 4;
-
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            if (Main.getGoodWorld)
-                cooldownSlot = ImmunityCooldownID.Bosses;
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
-        }
 
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -94,8 +84,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-            npc.buffImmune[BuffID.Chilled] = false;
             npc.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = false;
         }
         public override void ModifyHitPlayer(NPC npc, Player target, ref Player.HurtModifiers modifiers)
@@ -374,10 +362,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (LightshowSlowTimer > 0)
             {
                 if (maxSpeed > 4)
-                maxSpeed = 4;
+                    maxSpeed = 4;
                 LightshowSlowTimer--;
             }
-                
+
 
             MovementAI(npc, target, num15, num16, maxSpeed);
 
@@ -897,8 +885,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-            npc.buffImmune[BuffID.Chilled] = false;
             npc.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = false;
         }
 
@@ -930,7 +916,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             //if (npc.whoAmI == NPC.FindFirstNPC(npc.type))
-                //Main.NewText($"{IntangibleTimer} {npc.alpha}");
+            //Main.NewText($"{IntangibleTimer} {npc.alpha}");
 
             NPC destroyer = FargoSoulsUtil.NPCExists(npc.realLife, NPCID.TheDestroyer);
 
@@ -1009,9 +995,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Normalize(distance) * modifier, type, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, Main.myPlayer, npc.target, -delay, ai2: MechElectricOrb.Blue);
                 }
             }
-
-            if (npc.buffType[0] != 0 && npc.buffType[0] != BuffID.Chilled && npc.buffType[0] != ModContent.BuffType<TimeFrozenBuff>())
-                npc.DelBuff(0);
 
             return result;
         }
@@ -1102,7 +1085,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public static void PierceResistance(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
             if (!FargoSoulsUtil.IsSummonDamage(projectile)
-            && !FargoSoulsSets.Projectiles.PierceResistImmune[projectile.type]
+            && !SoulsProjectileSets.PierceResistImmune[projectile.type]
             && !EModeGlobalProjectile.PierceResistImmuneAiStyles.Contains(projectile.aiStyle)
             && !projectile.FargoSouls().IsAHeldProj)
             {
@@ -1110,7 +1093,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     modifiers.FinalDamage *= 1f / MathF.Pow(1.75f, projectile.numHits);
             }
             else if (projectile.maxPenetrate >= 20 || projectile.maxPenetrate <= -1)
-            { 
+            {
                 //generic damage decrease so projectiles that needed to be exempted dont overpower
                 //only affects projs of the type that are effectively infinite pierce
                 modifiers.FinalDamage *= 0.7f;
@@ -1133,7 +1116,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void FindFrame(NPC npc, int frameHeight)
         {
-            if (npc.type == NPCID.TheDestroyerBody ||npc.type == NPCID.TheDestroyerTail) // segments always active
+            if (npc.type == NPCID.TheDestroyerBody || npc.type == NPCID.TheDestroyerTail) // segments always active
             {
                 if (DisabledTime > 0)
                 {
@@ -1195,23 +1178,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 npc.lifeMax = (int)(npc.lifeMax * 1.5);
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
         {
-            return !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer)
-                || (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld);
+            return !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer);
         }
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-
-            if (Main.rand.NextBool(4) && !LumUtils.AnyBosses() && npc.FargoSouls().CanHordeSplit)
+            if (Main.rand.NextBool(4) && !FargoUtils.AnyBossAlive() && npc.FargoSouls().CanHordeSplit)
                 EModeGlobalNPC.Horde(npc, 8);
         }
 
@@ -1232,9 +1212,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.HitEffect();
                     npc.checkDead();
                 }
-                    
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 {
                     List<NPC> segments = Main.npc.Where(n => n.type is NPCID.TheDestroyer or NPCID.TheDestroyerBody or NPCID.TheDestroyerTail).ToList();
                     segments = segments.OrderBy(n => n.DistanceSQ(npc.Center)).ToList();
@@ -1251,22 +1231,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return false;
             }
 
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
                 return result;
 
             //bool isCoiling = Main.npc[EModeGlobalNPC.destroyBoss].GetGlobalNPC<Destroyer>().IsCoiling;
 
-            if (!(WorldSavingSystem.MasochistModeReal && Main.getGoodWorld))
-            {
-                if (npc.localAI[0] > 30) //disable vanilla lasers unless maso ftw
-                    npc.localAI[0] = -30;
-            }
+            if (npc.localAI[0] > 30) //disable vanilla lasers unless maso ftw
+                npc.localAI[0] = -30;
 
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld) //use vanilla movement unless shooting laser
-            {
-                if (!ShootLaser)
-                    return result;
-            }
+            if (!ShootLaser)
+                return result;
 
             if (++OrbitChangeTimer > 120) //choose a direction to orbit in
             {
@@ -1290,7 +1264,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (AttackTimer == 0)
                     {
                         TargetOrbitRotation = Main.player[npc.target].SafeDirectionTo(npc.Center).ToRotation(); //when shooting laser, stop orbiting
-                        
+
                         npc.netUpdate = true;
                         NetSync(npc);
 
@@ -1301,9 +1275,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (p != Main.maxProjectiles)
                                 Main.projectile[p].timeLeft = attackTime;
                         }
-                            
+
                     }
-                       
+
 
                     /*
                     int dustID = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors ? DustID.GemSapphire : DustID.GemRuby;
@@ -1391,7 +1365,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.active = true;
                 return false;
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
             {
                 npc.active = false;
                 if (npc.DeathSound != null)
@@ -1412,6 +1386,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+                return true;
+
             float opacity = 1;
             if (FallingState > 0)
                 opacity = MathHelper.Lerp(1, 0, ++GlowmaskFadeTimer * 0.04f);

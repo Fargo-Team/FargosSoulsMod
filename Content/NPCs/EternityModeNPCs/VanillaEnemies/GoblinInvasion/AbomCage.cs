@@ -1,13 +1,11 @@
-﻿using Fargowiltas.Content.NPCs;
+﻿using Fargowiltas.Content.NPCs.AbominationnNPC;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -18,12 +16,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
 {
     public class AbomCage : ModNPC
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/VanillaEnemies/Goblins", Name);
         public override void SetDefaults()
         {
             NPC.damage = 0;
             NPC.lifeMax = 1000;
-            NPC.width = 92;
-            NPC.height = 92;
+            NPC.width = 100;
+            NPC.height = 80;
             NPC.noTileCollide = false;
             NPC.noGravity = false;
             NPC.knockBackResist = 0;
@@ -36,7 +35,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void SetStaticDefaults()
         {
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
             base.SetStaticDefaults();
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -74,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), MathHelper.PiOver2.ToRotationVector2()),
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), MathHelper.Pi.ToRotationVector2()),
                         FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), -MathHelper.PiOver2.ToRotationVector2())];
-                    int index = anglediff.IndexOf(anglediff.Min());
+                    int index = anglediff.AsSpan().IndexOf(anglediff.Min());
                     if (index == -1 || index == 0)
                     {
                         NPC.rotation = 0;
@@ -104,10 +103,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     {
                         for (int i = 0; i < 10; i++)
                         {
-                            Vector2 vel = new Vector2(1, 0).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-10,10)));
+                            Vector2 vel = new Vector2(1, 0).RotatedBy(MathHelper.ToRadians(Main.rand.NextFloat(-10, 10)));
                             vel.X *= Main.rand.Next([1, -1]);
                             vel *= Main.rand.NextFloat(0.2f, 0.5f);
-                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(20), 1,ai0:1);
+                            Projectile.NewProjectileDirect(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<AbomPhoenix>(), FargoSoulsUtil.ScaledProjectileDamage(20), 1, ai0: 1);
                         }
                     }
                     if (attack == 2)
@@ -120,7 +119,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     }
 
                 }
-                    NPC.velocity.X *= 0.8f;
+                NPC.velocity.X *= 0.8f;
 
             }
             if (NPC.velocity.Y != 0 && !NPC.collideY)
@@ -130,7 +129,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             Vector2 abomPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
             Vector2 abomVel = new Vector2(NPC.localAI[2], NPC.localAI[3]);
             int padding = 20;
-            Rectangle abomBounds = new Rectangle((int)NPC.TopLeft.X + padding, (int)NPC.TopLeft.Y + padding, NPC.width-padding*2, NPC.height-padding*2);
+            Rectangle abomBounds = new Rectangle((int)NPC.TopLeft.X + padding, (int)NPC.TopLeft.Y + padding, NPC.width - padding * 2, NPC.height - padding * 2);
             if (abomVel.Y < 10) abomVel.Y += 0.1f;
             abomPos += abomVel;
             if (abomPos.Y < abomBounds.Y)
@@ -138,12 +137,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 //Main.NewText(abomBounds.Y - abomPos.Y);
                 abomVel.Y = (abomBounds.Y - abomPos.Y) * 0.8f;
                 abomPos.Y = abomBounds.Y;
-                
+
             }
-            if (abomPos.Y > abomBounds.Y+abomBounds.Height)
+            if (abomPos.Y > abomBounds.Y + abomBounds.Height)
             {
                 abomVel.Y = (abomBounds.Y + abomBounds.Height - abomPos.Y) * 0.8f;
-                abomPos.Y = abomBounds.Y+abomBounds.Height;
+                abomPos.Y = abomBounds.Y + abomBounds.Height;
             }
             if (abomPos.X < abomBounds.X)
             {
@@ -186,6 +185,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 if (NPC.ai[0] >= time)
                 {
                     NPC.StrikeInstantKill();
+                    if (!Main.dedServ)
+                    {
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.TopLeft, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore1").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.TopRight, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore2").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore3").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.Bottom, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore4").Type, NPC.scale);
+                        Gore.NewGore(NPC.GetSource_Death(), NPC.BottomRight, NPC.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, "AbomCageGore5").Type, NPC.scale);
+                    }
                     NPC.NewNPCDirect(NPC.GetSource_Death(), NPC.Center, ModContent.NPCType<ReleasedAbom>());
                 }
             }
@@ -197,7 +204,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                 NPC.life = 1;
                 NPC.dontTakeDamage = true;
                 NPC.ai[0]++;
-                
+
             }
             base.HitEffect(hit);
         }

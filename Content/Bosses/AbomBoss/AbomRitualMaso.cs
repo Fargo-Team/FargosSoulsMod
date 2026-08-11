@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Systems;
@@ -16,12 +17,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     {
         private const float realRotation = -MathHelper.Pi / 180f;
 
-        public AbomRitualMaso() : base(realRotation, 1100f, ModContent.NPCType<AbomBoss>(), 87) { }
+        public AbomRitualMaso() : base(realRotation, 1100f, ModContent.NPCType<AbomBoss>(), -1) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Abominationn Seal");
         }
         public override void SetDefaults()
         {
@@ -48,7 +48,19 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Timer++;
                 threshold = MathHelper.Lerp(2000f, 1100f, (float)Timer / StartTime);
             }
-                
+
+            Player player = Main.LocalPlayer;
+            if (player.active && !player.dead && !player.ghost)
+            {
+                float distance = player.Distance(Projectile.Center);
+                if (distance > threshold && distance < threshold * 1.4f)
+                {
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(player.Hitbox) + (player.position - player.oldPosition);
+                    Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
+                    new ElectricSpark(pos, -pos.DirectionTo(player.Center) * Main.rand.NextFloat(5, 10) + (player.position - player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
+                    new SparkParticle(pos, Vector2.UnitY * Main.rand.NextFloat(-2, 2), c, 1f, 30, true, c).Spawn();
+                }
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)

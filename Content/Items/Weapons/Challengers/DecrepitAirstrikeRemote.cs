@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles;
@@ -14,9 +15,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/Challengers", Name);
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
+        }
         public override void SetDefaults()
         {
-            Item.damage = 375;
+            Item.damage = 250;
             Item.DamageType = DamageClass.Summon;
             Item.mana = 50;
             Item.width = 82;
@@ -35,15 +43,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.noMelee = true;
         }
 
-        public override Vector2? HoldoutOffset()
-        {
-            return new Vector2(-0, -0);
-        }
+        public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
-        public override bool CanUseItem(Player player)
-        {
-            return player.ownedProjectileCounts[Item.shoot] < 1;
-        }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             Vector2 mouse = Main.MouseWorld;
@@ -61,15 +62,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             {
                 Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, type, damage, knockback, player.whoAmI, i == 0 ? 0 : 1, ai2: player.maxTurrets); //ai0 sets first turret as the real one
             }
-            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<GlowRingHollow>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 30);
+            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<HazardCircle>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 60);
             player.UpdateMaxTurrets();
             return false;
         }
-        public override bool? UseItem(Player player)
-        {
 
-            return base.UseItem(player);
-        }
         public override void AddRecipes()
         {
             CreateRecipe().AddIngredient<BanishedBaronBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();

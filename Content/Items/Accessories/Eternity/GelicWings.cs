@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 32;
             Item.height = 28;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
 

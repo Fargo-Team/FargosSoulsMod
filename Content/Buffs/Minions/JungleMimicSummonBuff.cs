@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<JungleMimicSummon>()] > 0)
             {
+                player.FargoSouls().JungleKeyMinion = true;
                 player.buffTime[buffIndex] = 2;
             }
         }

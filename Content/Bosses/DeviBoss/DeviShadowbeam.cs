@@ -1,8 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 

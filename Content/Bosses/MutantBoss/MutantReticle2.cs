@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 && !Main.npc[EModeGlobalNPC.mutantBoss].dontTakeDamage)
             {
                 int modifier = 60 - Projectile.timeLeft;

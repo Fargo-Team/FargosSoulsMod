@@ -1,4 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Explosives;
+using Fargowiltas.Content.Items.Summons.Mutant;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.Lifelight;
@@ -6,24 +8,20 @@ using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Items.Pets;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateInvasion;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSnowmanEvent;
+using FargowiltasSouls.Content.Items.Weapons.Misc;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using FargowiltasSouls.Core.Systems;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Reflection;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.UI;
 
 namespace FargowiltasSouls.Core.Globals
 {
@@ -82,7 +80,6 @@ namespace FargowiltasSouls.Core.Globals
             NPCID.ZombieMushroom,
             NPCID.ZombieMushroomHat,
             NPCID.IceGolem,
-            NPCID.SandElemental,
             NPCID.RedDevil
         ];
         static List<int> Hornets =
@@ -188,6 +185,10 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.DungeonGuardian:
                     {
                         emodeRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<SinisterIcon>()));
+                        Condition downedSkele = Condition.DownedSkeletron;
+                        LeadingConditionRule dgRule = new(new SimpleItemDropRuleCondition(Language.GetText("Mods.FargowiltasSouls.Conditions.NotDownedSkeletron"), downedSkele.Predicate, ShowItemDropInUI.Always));
+                        emodeRule.OnSuccess(dgRule);
+                        dgRule.OnFailedConditions(ItemDropRule.Common(ModContent.ItemType<CultistSummon>()));
                     }
                     break;
                 case NPCID.EaterofWorldsBody or NPCID.EaterofWorldsHead or NPCID.EaterofWorldsTail: //just to be sure
@@ -299,7 +300,7 @@ namespace FargowiltasSouls.Core.Globals
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<DreadShell>()));
                     break;
                 case var _ when EvilCritters.Contains(npc.type):
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SqueakyToy>(), 10));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SqueakyToy>(), 5));
                     break;
                 case NPCID.EyeballFlyingFish or NPCID.ZombieMerman:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.FrogLeg, 10));
@@ -308,36 +309,25 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.GiantWormHead or NPCID.DiggerHead:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.WormTooth, 1, 3, 9));
                     break;
-                case var _ when Mimics.Contains(npc.type):
-                    switch (npc.type)
-                    {
-                        case NPCID.BigMimicCorruption:
-                            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.CorruptFishingCrateHard));
-                            break;
-                        case NPCID.BigMimicCrimson:
-                            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.CrimsonFishingCrateHard));
-                            break;
-                        case NPCID.BigMimicHallow:
-                            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.HallowedFishingCrateHard));
-                            break;
-                        case NPCID.BigMimicJungle:
-                            FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.JungleFishingCrateHard));
-                            int[] items = [ItemID.AngelStatue, ItemID.FartinaJar, ItemID.StinkPotion, ItemID.Coal, ItemID.RedPotion, ItemID.GoldenShower, ItemID.MasterBait, ItemID.WaterGun, ItemID.PoopBlock, ItemID.GelBalloon];
-                            npcLoot.RemoveWhere(rule => rule is CommonDrop drop && items.Contains(drop.itemId) && FargoSoulsUtil.LockJungleMimicDrops(npcLoot, rule));
-                            break;
-                    }
+                case NPCID.UndeadMiner:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.OneFromOptions(4, ItemID.MiningPants, ItemID.MiningShirt));
+                    break;
+                case NPCID.MeteorHead:
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Meteorite, 2, 1, 2));
+                    break;
+                case NPCID.BigMimicJungle:
+                    int[] items = [ItemID.AngelStatue, ItemID.FartinaJar, ItemID.StinkPotion, ItemID.Coal, ItemID.RedPotion, ItemID.GoldenShower, ItemID.MasterBait, ItemID.WaterGun, ItemID.PoopBlock, ItemID.GelBalloon];
+                    npcLoot.RemoveWhere(rule => rule is CommonDrop drop && items.Contains(drop.itemId) && FargoSoulsUtil.LockJungleMimicDrops(npcLoot, rule));
                     break;
                 case NPCID.LostGirl or NPCID.Nymph:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<NymphsPerfume>(), 3));
                     break;
                 case NPCID.RuneWizard:
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RuneWizardStaff>(), 4));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<RunicCandle>(), 3));
                     break;
                 case NPCID.Tim:
                     npcLoot.Add(ItemDropRule.ByCondition(new EModeDropCondition(), ModContent.ItemType<TimsConcoction>(), 3));
-                    break;
-                case NPCID.WalkingAntlion:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new DownedEvilBossDropCondition(), ItemID.FastClock, 50));
                     break;
                 #endregion
                 case NPCID.Everscream:
@@ -352,9 +342,6 @@ namespace FargowiltasSouls.Core.Globals
                     break;
                 case NPCID.LavaSlime:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.LavaCharm, 100));
-                    break;
-                case NPCID.Derpling:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.TrifoldMap, 50));
                     break;
                 case NPCID.DoctorBones:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<CrystalSkull>(), 2));
@@ -372,17 +359,14 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.BrainScrambler:
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.BrainScrambler, 100));
                     break;
-                case NPCID.CultistArcherWhite:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.Find<ModItem>("Fargowiltas", "CultistSummon").Type, 100));
-                    break;
                 case var _ when MushroomEnemies.Contains(npc.type):
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.GlowingMushroom, 1, 1, 5));
                     break;
                 case NPCID.PirateShipCannon:
-                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<SecurityWallet>(), 4));
                     break;
                 case NPCID.PirateCaptain:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.Find<ModItem>("Fargowiltas", "GoldenDippingVat").Type, 15));
+                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<GoldenDippingVat>(), 15));
                     break;
                 case NPCID.MourningWood:
                     {
@@ -393,6 +377,7 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.GraniteFlyer:
                     {
                         FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.Geode, 10, 1, 3));
+                        FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.Common(ItemID.NightVisionHelmet, 20));
                     }
                     break;
                 case NPCID.Raven:
@@ -502,7 +487,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             MonoModHooks.Add(ModifyNPCLoot_Method, ModifyNPCLoot_Detour);
         }
-        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", LumUtils.UniversalBindingFlags);
+        private static readonly MethodInfo ModifyNPCLoot_Method = typeof(NPCLoader).GetMethod("ModifyNPCLoot", FargoSoulsUtil.UniversalBindingFlags);
         public delegate void Orig_ModifyNPCLoot(NPC npc, NPCLoot npcLoot);
         internal static void ModifyNPCLoot_Detour(Orig_ModifyNPCLoot orig, NPC npc, NPCLoot npcLoot)
         {
@@ -524,17 +509,12 @@ namespace FargowiltasSouls.Core.Globals
             switch (npc.type)
             {
                 case NPCID.WyvernHead:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.FloatingIslandFishingCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.FloatingIslandFishingCrateHard));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<WyvernFeather>(), 3));
                     FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<WyvernFeather>()));
                     break;
 
                 case NPCID.Mimic:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.GoldenCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.GoldenCrateHard));
-
-                    FargoSoulsUtil.EModeDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
                         ItemID.BandofRegeneration,
                         ItemID.MagicMirror,
                         ItemID.CloudinaBottle,
@@ -545,10 +525,8 @@ namespace FargowiltasSouls.Core.Globals
                     break;
 
                 case NPCID.IceMimic:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.GoldenCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.GoldenCrateHard));
 
-                    FargoSoulsUtil.EModeDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
+                    FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, new LeadingConditionRule(new Conditions.IsPreHardmode()).OnSuccess(ItemDropRule.OneFromOptions(1,
                         ItemID.IceBoomerang,
                         ItemID.IceBlade,
                         ItemID.IceSkates,
@@ -559,24 +537,18 @@ namespace FargowiltasSouls.Core.Globals
                     break;
 
                 case NPCID.IceGolem:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.FrozenCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.FrozenCrateHard));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<FrigidGrasp>(), 3));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.SnowGlobe));
                     FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
                     break;
 
                 case NPCID.SandElemental:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.OasisCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.OasisCrateHard));
                     FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<SandsofTime>(), 3));
 
                     FargoSoulsUtil.AddEarlyBirdDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ModContent.ItemType<SandsofTime>()));
                     break;
 
                 case NPCID.RedDevil:
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsPreHardmode(), ItemID.LavaCrate));
-                    FargoSoulsUtil.EModeDrop(npcLoot, ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemID.LavaCrateHard));
                     break;
             }
 
@@ -596,20 +568,19 @@ namespace FargowiltasSouls.Core.Globals
             if (npc.type == ModContent.NPCType<TrojanSquirrel>())
             {
                 rules.Add(FirstKillDrop(2, ItemID.LifeCrystal));
-                rules.Add(FirstKillDrop(5, ItemID.WoodenCrate));
                 rules.Add(FirstKillDrop(5, ItemID.HerbBag));
             }
             else if (npc.type == ModContent.NPCType<CursedCoffin>())
             {
-                rules.Add(FirstKillDrop(5, ItemID.OasisCrate)); 
+
             }
             else if (npc.type == ModContent.NPCType<BanishedBaron>())
             {
-                rules.Add(FirstKillDrop(5, ItemID.OceanCrateHard));
+
             }
             else if (npc.type == ModContent.NPCType<Lifelight>())
             {
-                rules.Add(FirstKillDrop(5, ItemID.HallowedFishingCrateHard));
+
             }
 
             switch (npc.type)
@@ -617,117 +588,111 @@ namespace FargowiltasSouls.Core.Globals
                 case NPCID.KingSlime:
                     {
                         rules.Add(FirstKillDrop(2, ItemID.LifeCrystal));
-                        rules.Add(FirstKillDrop(5, ItemID.WoodenCrate));
                     }
                     break;
 
                 case NPCID.EyeofCthulhu:
                     {
                         rules.Add(FirstKillDrop(3, ItemID.LifeCrystal));
-                        rules.Add(FirstKillDrop(5, ItemID.IronCrate));
                     }
                     break;
 
                 case NPCID.BrainofCthulhu:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.CrimsonFishingCrate));
+
                     }
                     break;
 
                 case NPCID.EaterofWorldsBody or NPCID.EaterofWorldsHead or NPCID.EaterofWorldsTail: //just to be sure
                     {
-                        LeadingConditionRule lastEater = new(new Conditions.LegacyHack_IsABoss());
-                        lastEater.OnSuccess(FirstKillDrop(5, ItemID.CorruptFishingCrate));
-                        rules.Add(lastEater);
+                        //LeadingConditionRule lastEater = new(new Conditions.LegacyHack_IsABoss());
+                        //rules.Add(lastEater);
                     }
                     break;
 
                 case NPCID.QueenBee:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.JungleFishingCrate));
+
                     }
                     break;
 
                 case NPCID.Deerclops:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.FrozenCrate));
+
                     }
                     break;
 
                 case NPCID.SkeletronHead:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.DungeonFishingCrate));
+
                     }
                     break;
 
                 case NPCID.WallofFlesh:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.HallowedFishingCrateHard));
-                        rules.Add(FirstKillDrop(5, ItemID.LavaCrateHard));
+
                     }
                     break;
 
                 case NPCID.QueenSlimeBoss:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.HallowedFishingCrateHard));
+
                     }
                     break;
 
 
                 case NPCID.TheDestroyer:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.IronCrateHard));
+
                     }
                     break;
 
                 case NPCID.SkeletronPrime:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.IronCrateHard));
+
                     }
                     break;
 
                 case NPCID.Retinazer or NPCID.Spazmatism:
                     {
-                        LeadingConditionRule noTwin = new(new Conditions.MissingTwin());
-                        noTwin.OnSuccess(FirstKillDrop(5, ItemID.IronCrateHard));
-                        rules.Add(noTwin);
+                        //LeadingConditionRule noTwin = new(new Conditions.MissingTwin());
+                        //rules.Add(noTwin);
                     }
                     break;
 
                 case NPCID.Plantera:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.JungleFishingCrateHard));
                         rules.Add(FirstKillDrop(1, ModContent.ItemType<LihzahrdInstactuationBomb>()));
                     }
                     break;
 
                 case NPCID.DD2Betsy:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.GoldenCrateHard));
+
                     }
                     break;
 
                 case NPCID.Golem:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.GoldenCrateHard));
+
                     }
                     break;
 
                 case NPCID.DukeFishron:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.OceanCrateHard));
+
                     }
                     break;
 
                 case NPCID.HallowBoss:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.HallowedFishingCrateHard));
+
                     }
                     break;
 
                 case NPCID.CultistBoss:
                     {
-                        rules.Add(FirstKillDrop(5, ItemID.DungeonFishingCrateHard));
+
                     }
                     break;
 
@@ -774,7 +739,7 @@ namespace FargowiltasSouls.Core.Globals
                 NPCID.HallowBoss => !NPC.downedEmpressOfLight,
                 NPCID.CultistBoss => !NPC.downedAncientCultist,
                 _ => ModdedCanDrop(info.npc.type)
-                    
+
             };
 
         public bool ModdedCanDrop(int type)

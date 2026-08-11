@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.scale = 2f;
             Projectile.timeLeft = 120;
             Projectile.extraUpdates = 1;
-            
+
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 8;
             Projectile.GetGlobalProjectile<AttackSpeedScalingGlobalProjectile>().UseAttackSpeedToDoubleHit = true;
@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-          //target.immune[Projectile.owner] = 8;
+            //target.immune[Projectile.owner] = 8;
             target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
         }
 

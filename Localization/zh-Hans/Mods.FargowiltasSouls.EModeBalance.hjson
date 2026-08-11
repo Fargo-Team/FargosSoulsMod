@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:永恒模式：]"
-Buff: "[c/00ff00:永恒模式：]"
-Neutral: "[c/ffff00:永恒模式：]"
 Damage: 伤害降低{0}%
 DamagePositive: 伤害提升{0}%
 Speed: 攻击速度降低{0}%
@@ -11,9 +8,6 @@ RodofDiscord: 混乱状态会降低你40%的伤害、防御和伤害减免
 ChaosState: 伤害、防御和伤害减免降低40%
 RodOfHarmony: 在打败突变体后才能获取
 Split: 降低分裂频率
-WaterBolt: 在骷髅王被击败前无法使用
-SpaceGun: 在任意邪恶Boss被击败前无法使用
-DemonScythe: 任意邪恶Boss被击败前伤害和攻速会降低40%
 // EarlyPotions: Reduced effect until an evil boss is defeated
 // HolyDodge: Dodge cooldown increased to 45 seconds
 ZenithNone: 无削弱
@@ -21,12 +15,11 @@ ZenithHitRate: 造成伤害的频率大幅降低，通过击败下列Boss可提�
 VampireKnives: 生命值高于33%时削弱吸血能力
 Zapinator: 无法堆叠弹幕伤害
 CoinGun: 铂金币和金币的伤害大幅降低，银币的伤害略微降低，铜币的伤害增加
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 OOASet: 当你使用其他职业的武器攻击时，抵消部分召唤伤害降低惩罚
 MiningHelmet: 提高不死矿工的刷新率
 MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
-WhipSpeed: 不接受近战攻速加成
 WhipStack: 标记伤害堆叠时效果降低
 DefensePrefix: 词缀效果调整：+5 最大生命值，但困难模式前从词缀获得的防御-1
 DefensePrefix_HM: 词缀效果调整：+5 最大生命值
@@ -35,7 +28,6 @@ ManaPots: 魔力疾病期间无法使用，但是恢复速度提升50%
 MinionStack: 同时召唤超过3个相同召唤物时，它们的伤害会降低（超过12个后不再降低）
 SummonMulticlass: 当你使用其他职业的武器攻击时，召唤伤害降低（在撒旦军队中除外）
 // ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
-IceBarrier: 永恒模式：你造成的伤害减少10%
 SwordRework: 重做阔剑挥舞动画
 SpearRework: 重做长矛挥舞动画
 PalladiumPikeRework: 增加大小，击中敌人后大幅增加生命恢复速度并恢复1点生命值（0.5秒冷却）
@@ -69,7 +61,7 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // AmberStaff: Bolts boomerang back
 // RubyStaff: Bolts split in half after a duration
 // MeleeDamageBugFix: Fixed projectiles not dealing melee damage
-// VortexSet: Stealth lasts up to 10 seconds before going on cooldown
+// VortexSet: Stealth lasts up to 7 seconds before going on cooldown
 // NebulaSet: Increased buff booster spawn cooldown
 // PossessedHatchet: Bounces off and between enemies
 // BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
@@ -79,3 +71,7 @@ MedusaHead: 击中的敌怪越少伤害越高，至多增加1.25倍伤害
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
+// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
+// ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegenPotion: Part of effect is now granted by default

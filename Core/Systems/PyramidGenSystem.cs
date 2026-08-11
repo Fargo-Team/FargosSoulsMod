@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.WorldGeneration;
 using Microsoft.Xna.Framework;
 using System;
@@ -8,6 +8,7 @@ using Terraria;
 using Terraria.GameContent.Biomes;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class PyramidGenSystem : ModSystem
     {
-        public static bool ShouldGenerateArena => !ModLoader.HasMod("Remnants");
+        public static bool ShouldGenerateArena => FargowiltasSouls.RemnantsMod == null;
 
         public static List<string> PassesToWaitFor { get; } = ["SOTS: Pyramid"];
 
@@ -114,61 +115,6 @@ namespace FargowiltasSouls.Core.Systems
         {
             //Main.NewText("pyramid pos: " + PyramidLocation.X + " " + PyramidLocation.Y + " your pos: " + Main.LocalPlayer.Bottom.ToTileCoordinates().X + " " + Main.LocalPlayer.Bottom.ToTileCoordinates().Y);
         }
-        // Makes a Dunes biome and designates a Pyramid spot in it
-        public static void GenerateDunesWithPyramid()
-        {
-            double worldSizeXMod = (double)Main.maxTilesX / 4200.0;
-            DunesBiome dunesBiome = GenVars.configuration.CreateBiome<DunesBiome>();
-            bool success = false;
-            for (int i = 0; i < 1000; i++)
-            {
-                Point dunePoint = Point.Zero;
-                int huh = 0; // what's up with this variable. it's very strange.
-                for (int j = 0; j < 1000; j++)
-                {
-                    dunePoint = WorldGen.RandomWorldPoint(0, 500, 0, 500);
-                    bool nearJungle = Math.Abs(dunePoint.X - GenVars.jungleOriginX) < (int)(600.0 * worldSizeXMod);
-                    bool nearEdge = Math.Abs(dunePoint.X - Main.maxTilesX / 2) < 300;
-                    bool nearSnow = dunePoint.X > GenVars.snowOriginLeft - 300 && dunePoint.X < GenVars.snowOriginRight + 300;
-                    huh++;
-                    if (huh >= Main.maxTilesX)
-                    {
-                        nearJungle = false;
-                    }
-                    if (huh >= Main.maxTilesX * 2)
-                    {
-                        nearSnow = false;
-                    }
-                    bool validated = !(nearJungle || nearEdge || nearSnow);
-                    if (validated)
-                    {
-                        break;
-                    }
-                }
-                dunesBiome.Place(dunePoint, GenVars.structures);
-                int x = WorldGen.genRand.Next(dunePoint.X - 200, dunePoint.X + 200);
-                for (int y = 0; y < Main.maxTilesY; y++)
-                {
-                    if (Main.tile[x, y].HasTile && ValidatePosition(x, y, GenVars.numPyr))
-                    {
-                        GenVars.PyrX[GenVars.numPyr] = x;
-                        GenVars.PyrY[GenVars.numPyr] = y + 20;
-                        GenVars.numPyr++;
-                        success = true;
-                        break;
-                    }
-                }
-                if (GenVars.numPyr > 0)
-                {
-                    success = true;
-                    break;
-                }
-                   
-            }
-            //if (!success)
-            //    throw new Exception("Fargo's Souls: Pyramid position could not be correctly designated. Post a bug report in Fargo's Mods Discord and provide this world's seed and your modlist.");
-
-        }
         // Rummages through the world until it finds a valid spot for a Pyramid
         // Runs the "generate dune + designate pyramid" code except without generating a dune, until a pyramid spot is found in Sand tiles
         public static void DesignatePyramidSpot()
@@ -216,7 +162,7 @@ namespace FargowiltasSouls.Core.Systems
         public static bool ValidatePosition(int x, int y, int index)
         {
             // Checks built into Pyramids pass.
-            
+
             if (
                 x <= 300
              || x >= Main.maxTilesX - 300
@@ -231,7 +177,7 @@ namespace FargowiltasSouls.Core.Systems
             {
             }
 
-            if (y >= Main.worldSurface || Main.tile[x, y].TileType != 53)
+            if (y >= Main.worldSurface || Main.tile[x, y].TileType != TileID.Sand)
             {
                 return false;
             }
@@ -257,14 +203,14 @@ namespace FargowiltasSouls.Core.Systems
             }
 
             y--;
-            
+
             // Checks built into WorldGen::Pyramid
 
-            if (Main.tile[x, y].TileType == 151 || Main.tile[x, y].WallType == 151)
+            if (Main.tile[x, y].TileType == TileID.SandstoneBrick || Main.tile[x, y].WallType == WallID.PalmWood)
             {
                 return false;
             }
-            
+
             return true;
         }
         public bool SaveDrunkWorldGen;
@@ -274,24 +220,9 @@ namespace FargowiltasSouls.Core.Systems
                 return;
 
             ShouldWaitForPasses = tasks.Any(x => PassesToWaitFor.Contains(x.Name));
-            
-            // Find index of Dunes pass
-            int dunesIndex = tasks.FindIndex(g => g.Name == "Dunes");
-            // After Dunes pass, generate a Dunes biome and designate a Pyramid spot if no pyramid spot was designated
-            // Note that this pyramid spot may still be invalidated by later worldgen; which is why later code exists
-            tasks.Insert(dunesIndex + 1, new PassLegacy("GuaranteePyramid", delegate
-            {
-                if (ShouldWaitForPasses)
-                {
-                    // Don't force a pyramid normally if we have to wait.
-                    return;
-                }
-                
-                if (GenVars.numPyr <= 0)
-                    GenerateDunesWithPyramid();
-            }));
+
             // Find index of Pyramid pass
-            
+
             // Find latest pass after pyramid generation.
             int pyramidIndex = tasks.FindIndex(p => p.Name.Equals("Pyramids"));
             // Before Pyramid pass, if there's STILL no valid pyramid spot, keep designating Pyramid spots until one works.
@@ -328,20 +259,20 @@ namespace FargowiltasSouls.Core.Systems
             // Generate Cursed Coffin arena right after Pyramid pass
             tasks.Insert(pyramidIndex + 1, new PassLegacy("CursedCoffinArena", (progress, config) =>
             {
-                progress.Message = "Burying a sarcophagus";
+                progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.Message.WorldGen.Pyramid");
                 ShouldWaitForPasses = false;
                 if (PyramidLocation == Point.Zero)
                 {
                     // In the event that there were no valid pyramids generated,
                     // attempt to force one.
-                    
+
                     // Generate at entrace.
                     Rectangle undergroundDesertLocation = GenVars.UndergroundDesertLocation;
                     int x = undergroundDesertLocation.Center.X;
                     int y = undergroundDesertLocation.Top - 10;
                     var didGenerate = WorldGen.Pyramid(x, y);
 
-                    // Okay, desperate attempt to genrate to the side.
+                    // Okay, desperate attempt to generate to the side.
                     if (!didGenerate)
                     {
                         var bounds = undergroundDesertLocation.Width - undergroundDesertLocation.Center.X;

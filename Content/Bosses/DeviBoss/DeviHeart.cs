@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Eternity/Enemies/Vanilla/Cavern", "FakeHeart");
 
         public override void SetStaticDefaults()
-        { 
+        {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }

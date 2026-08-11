@@ -127,7 +127,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                     if (owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1)            //bow
                     {
-                        if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().AttackSpeed;
+                        if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
                         if (AllSet(owner))
                         {
                             if (AtkTimer <= 0)
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             if (AllSet(owner))
                             {
 
-                                if (!owner.CheckMana(2, true))
+                                if (!owner.CheckMana(owner.HeldItem, 2, true))
                                 {
                                     owner.channel = false;
                                     AtkTimer = 180;
@@ -186,7 +186,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                         {
                                             float f = Main.rand.NextFloat() * MathHelper.TwoPi;
                                             float num2 = Main.rand.NextFloat();
-                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), 157, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
+                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), DustID.ChlorophyteWeapon, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
                                             dust.scale = 0.9f;
                                             dust.fadeIn = 1.15f + num2 * 0.3f;
                                             dust.noGravity = true;
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                                 }
 
-                                if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().AttackSpeed;
+                                if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
                                 if (AtkTimer <= 0)
                                 {
                                     AtkTimer = 180;
@@ -232,7 +232,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (owner.channel)
                         {
-                            if (!owner.CheckMana(2, true))
+                            if (!owner.CheckMana(owner.HeldItem, 2, true))
                             {
                                 owner.channel = false;
                                 AtkTimer = 0;
@@ -240,7 +240,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             }
                             owner.manaRegenDelay = 10;
 
-                            AtkTimer += owner.FargoSouls().AttackSpeed;
+                            AtkTimer += owner.FargoSouls().CachedAttackSpeed;
                             if (AtkTimer > 5)
                             {
                                 AtkTimer = 0;

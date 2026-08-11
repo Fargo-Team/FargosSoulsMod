@@ -1,29 +1,27 @@
-using System.IO;
-using Terraria.ModLoader.IO;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Content.Projectiles.Eternity;
-using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
-using Terraria;
-using Terraria.Audio;
-using Terraria.ID;
-using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Core.NPCMatching;
-using Terraria.GameContent;
-using Terraria.WorldBuilding;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System.Collections.Generic;
-using Luminance.Core.Graphics;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.NPCMatching;
+using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -55,7 +53,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.buffImmune[BuffID.Ichor] = true;
             npc.buffImmune[BuffID.Poisoned] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
             npc.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = true;
         }
 
@@ -74,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         CombatText.NewText(npc.Hitbox, CombatText.HealLife, HealPerSecond);
                     }
-                                        
+
                 }
             }
             return base.SafePreAI(npc);
@@ -112,7 +109,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.LoadSprites(npc, recolor);
 
             LoadGolemSpriteBuffered(recolor, npc.type, TextureAssets.Npc, FargowiltasSouls.TextureBuffer.NPC, "NPC_");
-            
+
         }
     }
 
@@ -448,6 +445,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             for (int i = 1; i <= 3; i++)
                 LoadGolem(recolor, i);
+
+            for (int j = 360; j <= 370; j++)
+                LoadGolemSpriteBuffered(recolor, j, TextureAssets.Gore, FargowiltasSouls.TextureBuffer.Gore, "Gores/Gore_");
             LoadExtra(recolor, 107);
             LoadGolemSpriteBuffered(recolor, 5, TextureAssets.NpcHeadBoss, FargowiltasSouls.TextureBuffer.NPCHeadBoss, "NPC_Head_Boss_");
         }
@@ -457,7 +457,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             int wallType = Framing.GetTileSafely(pos).WallType;
             if (wallType == WallID.LihzahrdBrickUnsafe)
                 return true;
-            if (ModLoader.TryGetMod("Remnants", out Mod remnants))
+            if (FargowiltasSouls.RemnantsMod is Mod remnants)
             {
                 if (remnants.TryFind("temple", out ModWall remnantsWall1) && wallType == remnantsWall1.Type)
                     return true;

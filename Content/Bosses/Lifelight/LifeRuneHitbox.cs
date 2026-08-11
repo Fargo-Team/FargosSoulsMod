@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.height = 18;
             Projectile.aiStyle = 0;
             Projectile.hostile = true;
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         {
             if (WorldSavingSystem.EternityMode)
                 target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
-        }       
+        }
         public override bool PreDraw(ref Color lightColor)
         {
             int i = (int)Projectile.ai[1];
@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     glowColor = new Color(1f, 1f, 0f, 0f) * 0.7f;
                 else //pink
                     glowColor = new Color(1, 192 / 255f, 203 / 255f, 0f) * 0.7f;
-            
+
                 Utilities.Draw(Main.spriteBatch, RuneTexture, Projectile.Center + afterimageOffset - Main.screenPosition, null, glowColor, Projectile.rotation, RuneTexture.Size * 0.5f, new Vector2(Projectile.scale), SpriteEffects.None);
             }
 

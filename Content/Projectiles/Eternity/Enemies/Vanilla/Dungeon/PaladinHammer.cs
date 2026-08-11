@@ -1,11 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -77,7 +75,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
         public override bool PreDraw(ref Color lightColor)
         {
             Asset<Texture2D> t = TextureAssets.Projectile[Type];
-            Asset<Texture2D> glow = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow").Asset; 
+            Asset<Texture2D> glow = FargoAssets.GetTexture2D("Content/Projectiles", "GlowRingHollow");
             if (Projectile.timeLeft < 30)
             {
                 float x = 1 - Projectile.timeLeft / 30f;

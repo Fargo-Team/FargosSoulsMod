@@ -1,4 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -10,8 +11,8 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    [AutoloadEquip(EquipType.Waist)]   
-    
+    [AutoloadEquip(EquipType.Waist)]
+
     public class TrawlerSoul : BaseSoul
     {
         public override void SetStaticDefaults()
@@ -27,8 +28,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.value = 750000;
         }
-        public static readonly Color ItemColor = new(0, 238, 125);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -39,9 +38,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Player Player = player;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             //instacatch
-            modPlayer.FishSoul1 = true;
+            modPlayer.AnglerEnchant = true;
             //extra lures
-            modPlayer.FishSoul2 = true;
+            modPlayer.TrawlerSoul = true;
 
             //tackle bag
             Player.fishingSkill += 60;
@@ -116,7 +115,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "AnglerEnchant")
+            .AddIngredient<AnglerEnchant>()
             .AddIngredient(ItemID.CelestialShell)
             .AddIngredient(ItemID.ArcticDivingGear)
             .AddIngredient(ItemID.GreedyRing)
@@ -178,8 +177,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
                 {
                     Vector2 spawnPos = npc.Center + npc.DirectionTo(player.Center) * 120;
                     spawnPos += Main.rand.NextVector2Circular(160, 160);
-
-                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1);
+                    float ai2 = player.FargoSouls().DimensionSoul ? 1 : 0;
+                    Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<TrawlerFog>(), BaseDamage(player), knockBack, player.whoAmI, 0f, -1, ai2: ai2);
                 }
             }
         }

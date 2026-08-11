@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -58,7 +58,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Buffs
             Projectile.Center = owner.Top - 30f * Vector2.UnitY;
 
             //diffuse if wet or exposed to rain
-            if ((owner.wet || (Main.raining && Main.raining && owner.position.Y < Main.worldSurface * 16 
+            if ((owner.wet || (Main.raining && Main.raining && owner.position.Y < Main.worldSurface * 16
                 && Framing.GetTileSafely(owner.Center).WallType == WallID.None)) && ratio > 0.05f)
             {
                 Projectile.ai[2] = 1;

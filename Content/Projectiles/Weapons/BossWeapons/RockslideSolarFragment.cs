@@ -1,7 +1,7 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -56,7 +56,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             if (!Projectile.tileCollide && !Collision.SolidTiles(Projectile.position, Projectile.width, Projectile.height))
                 Projectile.tileCollide = true;
 
-            if (Timer < 30) 
+            if (Timer < 30)
                 Timer++;
             Projectile.rotation += Projectile.velocity.X * 0.1f;
 

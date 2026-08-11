@@ -1,9 +1,9 @@
-﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinDarkSouls : ModProjectile
     {
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
 
         const int TrailLength = 10;
 
@@ -41,8 +42,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.ignoreWater = true;
 
             Projectile.scale = 1f;
-
-            Projectile.light = 1;
 
             Projectile.timeLeft = 60 * 6;
         }

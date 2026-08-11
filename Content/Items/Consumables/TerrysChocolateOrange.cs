@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -38,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         public override void SetDefaults()
         {
             Item.DefaultToFood(40, 36, BuffID.WellFed3, 36000);
-            Item.UseSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Chippy/chippy") with { Variants = [1, 2, 3, 4, 5], PitchVariance = 1f};
+            Item.UseSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Chippy/chippy") with { Variants = [1, 2, 3, 4, 5], PitchVariance = 1f };
             Item.value = Item.sellPrice(0, 0, 10, 0);
             Item.rare = ItemRarityID.Orange;
         }

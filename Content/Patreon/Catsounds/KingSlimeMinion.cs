@@ -14,8 +14,9 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("King Slime");
-            Main.projFrames[Projectile.type] = 6;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+            Main.projFrames[Type] = 6;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()
@@ -25,7 +26,7 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
             Projectile.width = 38;
             Projectile.height = 40;
             Projectile.timeLeft *= 5;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             AIType = ProjectileID.BabySlime;
             Projectile.friendly = true;
             Projectile.minion = true;

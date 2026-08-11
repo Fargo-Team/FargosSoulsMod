@@ -1,11 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -28,7 +24,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<ShroomiteEnchant>()
             ];
 
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -81,6 +77,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 recipe.AddIngredient(ench);
             recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
+        }
+
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+
+            //tooltip gives the maxxed charge dmg always
+            int damage = NatureEffect.BaseDamage(Main.LocalPlayer);
+            damage += (int)(damage * SnowEffect.MULT_CAP(Main.LocalPlayer));
+            return damage;
         }
     }
     public class NatureEffect : AccessoryEffect

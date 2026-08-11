@@ -1,10 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Hell;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                 }
 
                 if (Timer > 60 && Timer < 150
-                    && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>())
+                    && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>())
                     && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
                 {
                     float rotation = Projectile.velocity.ToRotation();

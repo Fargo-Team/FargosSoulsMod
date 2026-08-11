@@ -1,9 +1,27 @@
 // FMMBanner.MapEntry: Banner
-// MutantStatue.MapEntry: Mutant Statue
-// MutantStatueGift.MapEntry: Mutant Statue
 // SquidwardDoorClosed.MapEntry: Squidward Door
 // SquidwardDoorOpen.MapEntry: Squidward Door
-// LifeRevitalizerPlaced.MapEntry: Life Revitalizer
-// ChampionMusicBoxSheet.MapEntry: Music Box
-// MutantMusicBoxSheet.MapEntry: Music Box
 // CrackedSandstoneBricks.MapEntry: Cracked Sandstone Bricks
+// CursedUrn.MapEntry: Cursed Urn
+// CursedUrnTile.MapEntry: Cursed Urn
+// BigBounshroomTile.MapEntry: Big Bounshroom
+// PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+
+PlanksChestTile: {
+	// MapEntry0: Living Wood Planks Chest
+	// MapEntry1: Living Wood Planks Chest
+}
+
+// MysteriousMonolithTile.MapEntry: Mysterious Monolith
+// MonolithofTheCosmosTile.MapEntry: Monolith of the Cosmos
+// EternalMonolithTile.MapEntry: Eternal Monolith
+// LifeRevitalizerTile.MapEntry: Life Revitalizer
+// MutantStatueGiftTile.MapEntry: Mutated Statue
+// MutantStatueTile.MapEntry: Mutant Statue
+// TentTile.MapEntry: Tent
+// ChimesTile.MapEntry: Wind Chimes
+// BoxLanternTile.MapEntry: Box Lantern
+// BoxLanternTileDefaults.MapEntry: NOT A TILE
+// BoxLanternTileThree.MapEntry: Box Lantern
+// BoxLanternTileTwo.MapEntry: Box Lantern
+// BaronMonolithTile.MapEntry: Weather Radar

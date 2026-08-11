@@ -1,4 +1,3 @@
-using FargowiltasSouls.Assets.Textures;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -20,7 +19,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         {
             base.SetStaticDefaults();
 
-            ItemID.Sets.ItemNoGravity[Type] = true;            
+            ItemID.Sets.ItemNoGravity[Type] = true;
         }
 
         public override void SetDefaults()

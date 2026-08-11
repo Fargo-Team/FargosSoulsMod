@@ -4,12 +4,12 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UtfUnknown.Core.Probers;
 using Color = Microsoft.Xna.Framework.Color;
 using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
@@ -23,9 +23,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
         public bool blingle;
         public int lastFrame;
+        public bool reverseFrame;
+        public bool forceKill;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 5;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
 
         public override void SetDefaults()
@@ -33,9 +36,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.width = 20;
             Projectile.height = 20;
             Projectile.hostile = true;
+            Projectile.hide = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 1200;
+            Projectile.Opacity = 1f;
         }
 
         public override void SendExtraAI(BinaryWriter writer)
@@ -44,6 +49,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             writer.Write(Projectile.localAI[1]);
             writer.Write(lastFrame);
             writer.Write(blingle);
+            writer.Write(reverseFrame);
+            writer.Write(forceKill);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
@@ -52,6 +59,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Projectile.localAI[1] = reader.ReadSingle();
             lastFrame = reader.ReadInt32();
             blingle = reader.ReadBoolean();
+            reverseFrame = reader.ReadBoolean();
+            forceKill = reader.ReadBoolean();
         }
 
         public override bool? CanDamage()
@@ -59,13 +68,17 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             return false;
         }
 
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            behindNPCs.Add(index);
+            base.DrawBehind(index, behindNPCsAndTiles, behindNPCs, behindProjectiles, overPlayers, overWiresUI);
+        }
+
         public override void AI()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            if (recolor)
-                Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
-            else
-                Lighting.AddLight(Projectile.Center, .4f, 1.2f, .4f);
+
+            Lighting.AddLight(Projectile.Center, 25f / 255, 47f / 255, 64f / 255);
 
 
             if (Projectile.localAI[2] == 0) //random rotation direction
@@ -132,17 +145,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     lastFrame = Projectile.frame;
                 }
 
-                if (Projectile.localAI[0] < -30 && Projectile.localAI[0] > -120)
+                if (Projectile.frame == 0 && reverseFrame)
                 {
-                    if (++Projectile.frameCounter >= 22)
-                    {
-                        Projectile.frameCounter = 0;
-                        if (++Projectile.frame >= Main.projFrames[Type])
-                            Projectile.frame = Main.projFrames[Type] - 1;
-                    }
-                    //Projectile.rotation += 0.2f * Projectile.localAI[2] * (float)Math.Sin(Projectile.localAI[0] / 60 * MathHelper.Pi + Projectile.localAI[2]);
+                    if (forceKill)
+                        Projectile.Kill();
+                    reverseFrame = false;
+                    Projectile.rotation = Main.rand.Next(360);
                 }
-                else if (Projectile.localAI[0] == -120)
+
+                if (++Projectile.frameCounter >= (reverseFrame ? 4 : 22))
+                {
+                    Projectile.frameCounter = 0;
+                    Projectile.frame += reverseFrame ? -1 : 1;
+                    if (Projectile.frame >= Main.projFrames[Type])
+                        Projectile.frame = Main.projFrames[Type] - 1;
+                }
+
+                if (Projectile.localAI[0] == -120)
                 {
                     for (int index1 = 0; index1 < 20; ++index1)
                     {
@@ -172,14 +191,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Projectile.netUpdate = true;
 
                     SoundEngine.PlaySound(SoundID.Item14, Projectile.Center); //spray
-                 
+
                     if (FargoSoulsUtil.HostCheck)
                     {
                         bool planteraAlive = NPC.plantBoss > -1 && NPC.plantBoss < Main.maxNPCs && Main.npc[NPC.plantBoss].active && Main.npc[NPC.plantBoss].type == NPCID.Plantera;
                         //die after this many explosions, plantera is dead, or if i have no decent line of sight to plantera
                         if (!planteraAlive || !Collision.CanHitLine(Projectile.Center, 0, 0, Main.npc[NPC.plantBoss].Center + (Projectile.Center - Main.npc[NPC.plantBoss].Center) / 2, 0, 0))
                         {
-                            Projectile.Kill();
+                            forceKill = true;
+                            reverseFrame = true;
                             return;
                         }
                         else //do the actual attack
@@ -195,13 +215,14 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                                 if (p != Main.maxProjectiles)
                                     Main.projectile[p].timeLeft = (int)time;
                             }
-                            Projectile.frame = 0;
-                            Projectile.rotation = Main.rand.Next(360);
+                            reverseFrame = true;
+                            //Projectile.frame -= 1;
+                            //Projectile.rotation = Main.rand.Next(360);
                         }
 
-                        
+
                         if (Projectile.localAI[1]-- < -3)
-                            Projectile.Kill();
+                            forceKill = true;
                     }
                 }
             }
@@ -217,8 +238,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             SoundEngine.PlaySound(SoundID.NPCDeath1, Projectile.Center);
         }
 
-        
 
+        public float shakeTimer;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
@@ -229,11 +250,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
 
             SpriteEffects spriteEffects = SpriteEffects.None;
 
-            Color color26 = Color.White;
+            Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
             float scale = Projectile.scale;
-           
+
             if (lastFrame == Projectile.frame)
             {
                 if (!Main.gamePaused)
@@ -251,10 +272,28 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                 }
                 if (scale <= 1)
                     scale = 1;
-            
+
             }
-            
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, spriteEffects, 0);
+            Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            if (Projectile.frame >= Main.projFrames[Type] - 1)
+            {
+                if (!Main.gamePaused && shakeTimer < 55)
+                    shakeTimer += 0.8f;
+                float lerp = shakeTimer / 55;
+                //Main.NewText(lerp);
+                float shakeIntensity = MathHelper.Lerp(0, 8, lerp);
+                if (!Main.gamePaused)
+                {
+                    position += Main.rand.NextVector2Circular(shakeIntensity, shakeIntensity);
+                }
+                //scale = MathHelper.Lerp(Projectile.scale, 1.05f, lerp * 0.6f);
+
+            }
+            else
+                shakeTimer = 0;
+
+
+            Main.EntitySpriteDraw(texture2D13, position, new Rectangle?(rectangle), color26, Projectile.rotation, origin2, scale, spriteEffects, 0);
             return false;
         }
     }

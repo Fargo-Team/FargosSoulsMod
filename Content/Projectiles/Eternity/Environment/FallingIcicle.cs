@@ -1,11 +1,8 @@
-﻿using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -166,13 +163,11 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Frostburn, 120);
             Projectile.Kill();
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Frostburn, 120);
             Projectile.Kill();
         }
 
@@ -184,7 +179,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
 
                 FargoSoulsUtil.DustRing(Projectile.Center, 5, DustID.SnowflakeIce, 1);
             }
-            
+
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

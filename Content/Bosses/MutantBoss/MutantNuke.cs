@@ -1,7 +1,8 @@
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -10,10 +11,8 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
@@ -54,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
             }
 
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 || Main.npc[EModeGlobalNPC.mutantBoss].dontTakeDamage)
             {
                 Projectile.Kill();
@@ -96,7 +95,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(FargosSoundRegistry.NukeFishronExplosion with { Volume = 6}, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.NukeFishronExplosion with { Volume = 6 }, Projectile.Center);
             int num1 = 36;
             for (int index1 = 0; index1 < num1; ++index1)
             {

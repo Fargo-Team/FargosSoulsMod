@@ -1,4 +1,5 @@
 ﻿
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ModLoader;
@@ -13,6 +14,8 @@ namespace FargowiltasSouls.Content.Buffs.Boss
             Main.debuff[Type] = true;
             Main.buffNoSave[Type] = true;
             Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+
+            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)
@@ -23,6 +26,7 @@ namespace FargowiltasSouls.Content.Buffs.Boss
             fargoPlayer.GrabDamage = true;
 
             player.Incapacitate();
+            player.SetCCed();
         }
 
     }

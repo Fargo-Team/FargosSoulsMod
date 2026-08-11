@@ -1,11 +1,11 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Assets.Textures;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
 {
@@ -35,9 +35,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.PureHeart
         public override bool PreAI()
         {
             if (Projectile.ai[1] == 0)
-                SoundEngine.PlaySound(SoundID.Item154 with {Volume = 0.5f}, Projectile.Center);
-                Projectile.ai[1] = 1;
-                return true;
+                SoundEngine.PlaySound(SoundID.Item154 with { Volume = 0.5f }, Projectile.Center);
+            Projectile.ai[1] = 1;
+            return true;
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

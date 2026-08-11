@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             Projectile.width = 30;
             Projectile.height = 36;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             AIType = ProjectileID.BlackCat;
             Projectile.netImportant = true;
             Projectile.friendly = true;

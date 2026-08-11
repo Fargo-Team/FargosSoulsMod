@@ -1,12 +1,18 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Achievements;
+using FargowiltasSouls.Content.Achievements.Gameplay;
+using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Armor;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI.Elements;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -17,9 +23,21 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
     public class StyxCrown : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Styx", Name);
+
+        public Asset<Texture2D> glowTexture;
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
+        }
+
         public override void SetStaticDefaults()
-        {           
+        {
             ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Armor/Styx", Name + "_HeadGlow");
         }
 
         public override void SetDefaults()
@@ -45,20 +63,21 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             return body.type == ModContent.ItemType<StyxChestplate>() && legs.type == ModContent.ItemType<StyxLeggings>();
         }
 
-        public override void ArmorSetShadows(Player player)
-        {
-            //player.armorEffectDrawOutlinesForbidden = true;
-        }
+        public const int maxTokens = 12;
+        public const int maxMeter = 1500000;
 
-        public const int MINIMUM_CHARGE_TIME = 40 * 60;
-        public const int MAX_SCYTHES = 12;
-        public const int METER_THRESHOLD = 1500000 / MAX_SCYTHES; //based off mutant hp 7.7M
-        public const int MINIMUM_DPS = METER_THRESHOLD * MAX_SCYTHES / MINIMUM_CHARGE_TIME * 60;
+        public const int meterThreshold = 1500000 / maxTokens; //based off mutant hp 7.7M
+        public const int minimumChargeTime = 40 * 60;
+        public const int minimumDPS = meterThreshold * maxTokens / minimumChargeTime * 60;
+
+        public const int SuperAttackMaxWindow = 30;
+
+        public const int HealPerToken = 12;
 
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus = getSetBonusString();
-            StyxSetBonus(player, Item);
+            StyxSetBonus(player);
         }
 
         public static string getSetBonusString()
@@ -68,26 +87,10 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
         }
         public static void StyxSetBonusKey(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.StyxSet && player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[ModContent.ProjectileType<StyxGazerArmor>()] <= 0)
+            player.TryGetModPlayer<StyxPlayer>(out StyxPlayer sp);
+            if (sp.StyxSet && player.whoAmI == Main.myPlayer)
             {
-                int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-                bool superAttack = modPlayer.StyxAttackReadyTimer > 0;
-
-                for (int i = 0; i < Main.maxProjectiles; i++)
-                {
-                    if (Main.projectile[i].active && Main.projectile[i].friendly && Main.projectile[i].type == scytheType && Main.projectile[i].owner == player.whoAmI)
-                    {
-                        if (!superAttack)
-                        {
-                            Projectile.NewProjectile(Main.projectile[i].GetSource_FromThis(), Main.projectile[i].Center, Vector2.Normalize(Main.projectile[i].velocity) * 24f, ModContent.ProjectileType<StyxArmorScythe2>(),
-                                Main.projectile[i].damage, Main.projectile[i].knockBack, player.whoAmI, -1, -1);
-                        }
-
-                        Main.projectile[i].Kill();
-                    }
-                }
-
+                bool superAttack = sp.StyxAttackReadyTimer > 0;
                 if (superAttack)
                 {
                     Vector2 speed = Vector2.Normalize(Main.MouseWorld - player.Center);
@@ -97,63 +100,170 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
 
                     player.controlUseItem = false; //this kills other heldprojs
                     player.releaseUseItem = true;
-                    modPlayer.StyxAttackReadyTimer = 0;
+                    sp.StyxAttackReadyTimer = 0;
+                    sp.StyxMeter = 0;
+
+                    for (int i = 0; i < Main.maxProjectiles; i++)
+                    {
+                        Projectile p = Main.projectile[i];
+                        if (p.Alive() && p.type == ModContent.ProjectileType<StyxToken>())
+                            p.ai[2] = 1;
+
+                    }
 
                     if (Main.myPlayer == player.whoAmI)
                     {
                         ModContent.GetInstance<SuperAttackAchievement>().Condition.Complete();
                     }
                 }
+                else
+                {
+                    int scythes = (int)((double)sp.StyxMeter / maxMeter * maxTokens);
+
+                    for (int i = 0; i < Main.maxProjectiles; i++)
+                    {
+                        Projectile p = Main.projectile[i];
+                        if (p.Alive() && p.type == ModContent.ProjectileType<StyxToken>())
+                            p.ai[1] = 1;
+                    }
+
+                    if (scythes > 0)
+                        sp.StyxMeter = 0;
+                }
             }
         }
-        public static void StyxSetBonus(Player player, Item item)
+        public static void StyxSetBonus(Player player)
         {
             player.GetDamage(player.ProcessDamageTypeFromHeldItem()) += 0.20f;
 
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            fargoPlayer.StyxSet = true;
+            player.TryGetModPlayer<StyxPlayer>(out StyxPlayer sp);
+            sp.StyxSet = true;
+            sp.StyxCharge = true;
 
-            int scytheType = ModContent.ProjectileType<StyxArmorScythe>();
-            if (fargoPlayer.StyxMeter > METER_THRESHOLD)
+            if (player.whoAmI == Main.myPlayer)
             {
-                fargoPlayer.StyxMeter -= METER_THRESHOLD;
-                if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[scytheType] < MAX_SCYTHES)
-                {
-                    Projectile.NewProjectile(player.GetSource_Accessory(item), player.Center, Vector2.Zero, scytheType, 0, 10f, player.whoAmI, player.ownedProjectileCounts[scytheType], -1f);
-                    if (++player.ownedProjectileCounts[scytheType] >= MAX_SCYTHES)
-                    {
-                        if (!Main.dedServ)
-                            SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, player.Center);
-                    }
-                }
-            }
+                CooldownBarManager.Activate("StyxCrownGraze", FargoAssets.GetTexture2D("Content/Items/Armor/Styx", "StyxCrown").Value, Color.DarkOrange, () => (float)sp.StyxMeter / maxMeter, true, 0, () => sp.StyxSet);
 
-            if (player.whoAmI == Main.myPlayer && player.ownedProjectileCounts[scytheType] >= MAX_SCYTHES)
-            {
-                fargoPlayer.StyxMeter = 0;
-                fargoPlayer.StyxTimer = 0;
-                fargoPlayer.StyxAttackReadyTimer = FargoSoulsPlayer.SuperAttackMaxWindow;
+                if (sp.StyxMeter >= maxMeter)
+                    sp.StyxAttackReadyTimer = SuperAttackMaxWindow;
             }
         }
-        public enum ChargeContext
-        {
-            DealDamage,
-            DPS,
-            Graze
-        }
-        public static float StyxChargeMultiplier(Player player, ChargeContext context)
-        {
-            return 1f;
-        }
+        public static float StyxChargeMultiplier() => 1f;
         public override void AddRecipes()
         {
             CreateRecipe()
             .AddIngredient(ItemID.SoulofSight, 15)
             .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
+        }
+    }
+
+    public class StyxPlayer : ModPlayer
+    {
+        public bool StyxCharge;
+        public bool StyxSet;
+        public int StyxMeter;
+        public int StyxTimer;
+        public int StyxAttackReadyTimer;
+        public const int SuperAttackMaxWindow = 30;
+        public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone) => OnHitEither(target, hit);
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) => OnHitEither(target, hit);
+
+        private void OnHitEither(NPC target, NPC.HitInfo hit)
+        {
+            if (StyxCharge)
+            {
+                StyxMeter += (int)(hit.Damage * StyxCrown.StyxChargeMultiplier());
+                if (StyxTimer <= 0 && target.Hostile())
+                    StyxTimer = 60;
+            }
+        }
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+        {
+            FargoSoulsPlayer fp = Player.FargoSouls();
+            if (StyxCharge && !fp.ImmuneToDamage && Player.ownedProjectileCounts[ModContent.ProjectileType<StyxToken>()] > 0)
+            {
+                modifiers.ModifyHurtInfo += (ref Player.HurtInfo hurtInfo) =>
+                {
+                    if (hurtInfo.Damage < 10) return;
+
+                    const int maxSacrifice = 4;
+                    const double maxDR = 0.20;
+                    int tokensToConsume = StyxMeter / StyxCrown.meterThreshold;
+                    if (tokensToConsume > maxSacrifice)
+                        tokensToConsume = maxSacrifice;
+
+                    StyxMeter -= StyxCrown.meterThreshold * tokensToConsume;
+
+                    // should not go below 1 due to math so no hacking here
+                    if (fp.AnabasisCellItem != null)
+                        hurtInfo.Damage = (int)(hurtInfo.Damage * (1.0f - (float)maxDR / maxSacrifice * tokensToConsume));
+                };
+            }
+        }
+        public override void PostUpdateEquips()
+        {
+            if (StyxCharge)
+            {
+                Player.accDreamCatcher = true; //dps counter is on
+
+                //even if you attack weaker enemies or with less dps, you'll eventually get a charge
+                if (StyxTimer > 0 && --StyxTimer == 1) //yes, 1, to avoid a possible edge case of frame perfect attacks blocking this
+                {
+                    int dps = Player.getDPS();
+                    if (dps != 0)
+                    {
+                        int diff = StyxCrown.minimumDPS - dps;
+                        if (diff > 0)
+                            StyxMeter += (int)(diff * StyxCrown.StyxChargeMultiplier() / 2f); //from testing: compared to 1.4.3, this was giving twice as much meter. thus we're halving it
+                    }
+
+                    //if (Player.getDPS() == 0) Main.NewText("bug! styx timer ran with 0 dps, show this to terry");
+                }
+
+                int scytheType = ModContent.ProjectileType<StyxToken>();
+                int scytheCount = (int)((double)StyxMeter / StyxCrown.maxMeter * StyxCrown.maxTokens);
+                if (Player.ownedProjectileCounts[scytheType] < scytheCount)
+                {
+                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] < StyxCrown.maxTokens)
+                    {
+                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, scytheType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[scytheType], -1f);
+                        if (++Player.ownedProjectileCounts[scytheType] >= StyxCrown.maxTokens)
+                        {
+                            if (!Main.dedServ && StyxSet) // only play max charge sfx with armor
+                                SoundEngine.PlaySound(FargosSoundRegistry.StyxCharge, Player.Center);
+                        }
+                    }
+                }
+
+                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[scytheType] >= StyxCrown.maxTokens)
+                {
+                    StyxTimer = 0;
+                }
+            }
+            else
+            {
+                StyxMeter = 0;
+                StyxTimer = 0;
+            }
+        }
+
+        public override void UpdateDead()
+        {
+            StyxMeter = 0;
+            StyxTimer = 0;
+            StyxAttackReadyTimer = 0;
+        }
+
+        public override void ResetEffects()
+        {
+            StyxSet = false;
+            StyxCharge = false;
+            if (StyxAttackReadyTimer > 0)
+                StyxAttackReadyTimer--;
         }
     }
 }

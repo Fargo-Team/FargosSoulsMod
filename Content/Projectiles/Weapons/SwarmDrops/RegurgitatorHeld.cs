@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Dusts;
@@ -7,6 +5,8 @@ using Luminance.Assets;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 if (ReleaseState) //happens regardless of mouse click
                 {
-                    if (ReleaseHungry > 0 && Timer >= -200 && FargoSoulsUtil.HostCheck)
+                    if (ReleaseHungry > 0 && Timer >= -200 && Projectile.owner == Main.myPlayer)
                     {
                         Vector2 vel = velocity;
                         if (HungryCounter == 2)
@@ -98,14 +98,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         else vel *= 1.5f;
                         if (HungryCounter == 4)
                             vel /= 3;
-                        
+
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), position, vel, ModContent.ProjectileType<RegurgitatorMass>(), Projectile.damage * 10, Projectile.knockBack, Projectile.owner, HungryCounter);
                         HungryCounter++;
                         ReleaseHungry--;
                         Timer = -206;
                     }
 
-                    Timer += player.FargoSouls().AttackSpeed;
+                    Timer += player.FargoSouls().CachedAttackSpeed;
                     if (Timer >= -150) //~50f of endlag, holdout should stay if you hold when it ends
                     {
                         Timer = 0;
@@ -117,12 +117,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 }
                 else if (player.channel) //holding
                 {
-                    Timer += player.FargoSouls().AttackSpeed;
+                    Timer += player.FargoSouls().CachedAttackSpeed;
 
                     if (Timer > -11)
                     {
                         int evilEyes = ModContent.ProjectileType<RegurgitatorEye>();
-                        if (player.ownedProjectileCounts[evilEyes] < 2 && FargoSoulsUtil.HostCheck)
+                        if (player.ownedProjectileCounts[evilEyes] < 2 && Main.myPlayer == Projectile.owner)
                         {
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), pcenter, Vector2.Zero, evilEyes, Projectile.originalDamage, Projectile.knockBack, player.whoAmI, 0, Projectile.whoAmI);
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), pcenter, Vector2.Zero, evilEyes, Projectile.originalDamage, Projectile.knockBack, player.whoAmI, 1, Projectile.whoAmI);
@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 scale += ReleaseHungry / 20f;
             }
 
-            if (shake < 0) 
+            if (shake < 0)
                 shake = 0;
             drawPos += Main.rand.NextVector2CircularEdge(shake, shake);
 

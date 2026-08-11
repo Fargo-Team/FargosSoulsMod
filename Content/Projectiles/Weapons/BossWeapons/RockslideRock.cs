@@ -1,11 +1,11 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -69,8 +69,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             HitPauseTimer = reader.ReadInt32();
             HitPauseTarget = reader.ReadInt32();
             PostHitTimer = reader.ReadInt32();
-            KillTimer = reader.ReadInt32(); 
-            StoredDamageBuff = reader.ReadInt32();  
+            KillTimer = reader.ReadInt32();
+            StoredDamageBuff = reader.ReadInt32();
             ScaleLerpTimer = reader.ReadInt32();
             GlowTimer = reader.ReadInt32();
         }
@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 Projectile.rotation += 0.02f * (Strength / 2) * owner.direction;
                 Projectile.timeLeft = 2;
                 Vector2 pos = book.Center + new Vector2(-6 * book.spriteDirection, -200);
-                Timer += owner.FargoSouls().AttackSpeed;
+                Timer += owner.FargoSouls().CachedAttackSpeed;
 
                 //we want this to be a little swingily and out of control
                 float speedmod = 2 - (Strength / 5);
@@ -119,10 +119,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         if (Strength == 4)
                         {
-                            SoundEngine.PlaySound(SoundID.Item89 with { Pitch = -0.5f}, owner.Center);
+                            SoundEngine.PlaySound(SoundID.Item89 with { Pitch = -0.5f }, owner.Center);
                             SoundEngine.PlaySound(SoundID.Item151 with { Pitch = 0.5f }, owner.Center);
                         }
-                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength}, Projectile.Center);
+                        else SoundEngine.PlaySound(SoundID.Item69 with { Pitch = 0.2f * Strength }, Projectile.Center);
                     }
 
                     Timer = 0;
@@ -157,19 +157,25 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         Projectile.ResetLocalNPCHitImmunity();
                         Projectile.penetrate = (int)Strength * 3;
                         Projectile.timeLeft = 600;
-                        if (Main.myPlayer == Projectile.owner)
-                            mousePos = Main.MouseWorld;
+                        Projectile.alpha = 0;
 
+                        if (Projectile.owner == Main.myPlayer)
+                        {
+                            FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
+                        }
                         StoredDamageBuff = (int)Strength * 10;
                         if (!Main.dedServ)
                             SoundEngine.PlaySound(SoundID.DD2_WyvernDiveDown with { Pitch = (-0.2f * Strength) + 0.2f }, Projectile.Center);
-                        Projectile.velocity = Projectile.Center.DirectionTo(mousePos) * owner.HeldItem.shootSpeed;
-
+                        Projectile.velocity = Projectile.Center.DirectionTo(owner.FargoSouls().GetLocalMousePosition()) * owner.HeldItem.shootSpeed;
                         if (book != null)
                             book.ai[0] = owner.itemAnimationMax + 1;
                         else owner.SetDummyItemTime(owner.itemAnimationMax);
                     }
-                    else Projectile.Kill();
+                    else
+                    {
+                        Projectile.Kill();
+                        book?.Kill();
+                    }
                 }
                 else
                 {
@@ -296,6 +302,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     {
                         HitPauseTimer = Strength < 4 ? 3 : 4;
                         HitPauseTarget = target.whoAmI;
+                        Projectile.netUpdate = true;
                     }
                 }
                 else if (Projectile.velocity.Length() > 3)
@@ -310,7 +317,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 int type = Main.rand.NextBool(3) ? DustID.GoldFlame : DustID.Lihzahrd;
                 Dust d = Dust.NewDustPerfect(pos, type, Alpha: Main.rand.Next(0, 100), Scale: 1f + (0.2f * Strength));
                 d.noGravity = true;
-                d.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver4) / (2f + (6f - Strength)/3);
+                d.velocity -= Projectile.velocity.RotatedByRandom(MathHelper.PiOver4) / (2f + (6f - Strength) / 3);
                 d.velocity *= Main.rand.NextFloat(0.5f, 1.5f);
                 if (Main.rand.NextBool(3))
                 {

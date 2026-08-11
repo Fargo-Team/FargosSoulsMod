@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Terraria;
@@ -14,10 +15,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsChainsaw[Type] = true; //does not actually affect stats for modded items
+
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
         public override void SetDefaults()
         {
-            Item.damage = 12;
+            Item.damage = 17;
             Item.DamageType = DamageClass.Melee;
             Item.width = 36;
             Item.height = 36;
@@ -38,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.tileBoost = -1; //all chainsaws/drills have a range down
             Item.axe = 14; //70%
             Item.useTime = 8; //usetime affects tool speed, useanim affects holdout swing time
-            Item.useAnimation = 27; 
+            Item.useAnimation = 27;
         }
         public override void AddRecipes()
         {

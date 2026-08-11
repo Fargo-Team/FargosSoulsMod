@@ -5,30 +5,30 @@ using Terraria;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
-	public class RectangleParticle : Particle
-	{
+    public class RectangleParticle : Particle
+    {
         public override string AtlasTextureName => "FargowiltasSouls.RectangleParticle";
         public Color BloomColor;
         public readonly bool UseBloom;
         public readonly bool UseGravity;
 
-		public override BlendState BlendState => BlendState.Additive;
+        public override BlendState BlendState => BlendState.Additive;
 
         public RectangleParticle(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool Gravity = false, bool useBloom = true, Color? bloomColor = null)
-		{
-			Position = worldPosition;
-			Velocity = velocity;
-			DrawColor = drawColor;
-			Scale = new(scale);
-			Lifetime = lifetime;
-			UseBloom = useBloom;
+        {
+            Position = worldPosition;
+            Velocity = velocity;
+            DrawColor = drawColor;
+            Scale = new(scale);
+            Lifetime = lifetime;
+            UseBloom = useBloom;
             UseGravity = Gravity;
-			bloomColor ??= Color.White;
-			BloomColor = bloomColor.Value;
-		}
+            bloomColor ??= Color.White;
+            BloomColor = bloomColor.Value;
+        }
 
-		public override void Update()
-		{
+        public override void Update()
+        {
             // Shrink, fade, and slow over time.
             if (UseGravity)
             {
@@ -36,19 +36,22 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             }
 
             Velocity *= 0.95f;
-			Scale *= 0.95f;
-			Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio);
-		}
+            Scale *= 0.95f;
+            Opacity = FargoSoulsUtil.SineInOut(1f - LifetimeRatio);
 
-		public override void Draw(SpriteBatch spriteBatch)
-		{
+            if (RotationSpeed != 0)
+                Velocity = Velocity.RotateTowards(Velocity.ToRotation() + RotationSpeed, 0.02f);
+        }
+
+        public override void Draw(SpriteBatch spriteBatch)
+        {
             Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
             Vector2 scale = new Vector2(0.5f, 1.6f) * Scale;
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale, 0);
-			spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale * new Vector2(0.45f, 1f), 0);
+            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale, 0);
+            spriteBatch.Draw(Texture, Position - Main.screenPosition, null, DrawColor, Rotation, null, scale * new Vector2(0.45f, 1f), 0);
 
-			if (UseBloom)
-				spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f, Rotation, null, scale, 0);
-		}
-	}
+            if (UseBloom)
+                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.5f, Rotation, null, scale, 0);
+        }
+    }
 }

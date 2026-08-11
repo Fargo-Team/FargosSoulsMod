@@ -1,18 +1,23 @@
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
+using System.Linq;
 using Terraria;
+using Terraria.GameContent.Generation;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static FargowiltasSouls.ILEditUtils_Souls;
 namespace FargowiltasSouls
 {
-    internal abstract class ILEditUtils_Souls : ModSystem
+    internal static class ILEditUtils_Souls
     {
         public static bool CanFallthrough(Player player)
         {
@@ -26,8 +31,8 @@ namespace FargowiltasSouls
                 Player player = Main.player[projectile.owner];
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }
@@ -38,8 +43,8 @@ namespace FargowiltasSouls
             {
                 if (player.HasEffect<TungstenEffect>())
                     YoyoRangeMult += 0.25f;
-                if (player.FargoSouls().AttackSpeed > 0f)
-                    YoyoRangeMult += player.FargoSouls().AttackSpeed - 1f;
+                if (player.FargoSouls().CachedAttackSpeed > 0f)
+                    YoyoRangeMult += player.FargoSouls().CachedAttackSpeed - 1f;
             }
             return YoyoRangeMult;
         }
@@ -50,10 +55,6 @@ namespace FargowiltasSouls
         public static bool ProjectileIsNotFromArrowRain(Projectile projectile)
         {
             return !projectile.FargoSouls().ArrowRain;
-        }
-        public static bool NotSafeFromCactusDamage(Player player)
-        {
-            return player.whoAmI.IsWithinBounds(Main.maxPlayers) && !player.HasEffect<CactusPassiveEffect>();
         }
         public static float DrillMountRangeMult(Player player)
         {
@@ -80,11 +81,93 @@ namespace FargowiltasSouls
         {
             if (CD != 30 || !projectile.owner.IsWithinBounds(Main.maxProjectiles) || !EmodeItemBalance.HasEmodeChange(Main.player[projectile.owner], ItemID.NebulaHelmet).AsSpan().Contains("NebulaSet"))
                 return CD;
-            
+
             return CD * 4;
         }
+        /// <summary>
+        /// Makes the minion's platform fallthrough behaviour prioritize its target's Y position rather than the player's.
+        /// </summary>
+        /// <param name="projectile"></param>
+        /// <param name="startAttackRange"></param>
+        public static void GroundedMinionShouldFallThrough(Projectile projectile, int startAttackRange)
+        {
+            if (projectile.minionSlots == 0 || !projectile.decidesManualFallThrough)
+                return;
+            var globalProj = projectile.Eternity();
+            if (!globalProj.PerformSafetyChecks(projectile, globalProj.SourceItemType, out _, "ImprovedGroundMinion"))
+                return;
+            int attackTarget = -1;
+            projectile.Minion_FindTargetInRange(startAttackRange, ref attackTarget, true, (_, _) => true);
+            if (attackTarget == -1)
+            {
+                return;
+            }
+            projectile.shouldFallThrough &= Main.npc[attackTarget].Top.Y > projectile.Bottom.Y;
+            projectile.netUpdate = true;
+        }
+        /// <summary>
+        /// Makes minions ignore whip tagged worm segments in favor of proximity targetting.
+        /// This is important because they go on a real bad goose chase otherwise.
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="projectile"></param>
+        /// <returns></returns>
+        public static NPC? IgnoreTaggedSegment(NPC npc, Projectile projectile)
+        {
+            if (npc == null || (npc.aiStyle != NPCAIStyleID.Worm && npc.aiStyle != NPCAIStyleID.TheDestroyer) || npc.realLife == -1)
+                return npc;
+
+            var globalProj = projectile.Eternity();
+            int SourceItemType = projectile.type switch
+            {
+                >= ProjectileID.Pygmy and <= ProjectileID.Pygmy4 => 0, // Shooters don't ignore tags
+                >= ProjectileID.VenomSpider and <= ProjectileID.DangerousSpider => ItemID.SpiderStaff,
+                >= ProjectileID.OneEyedPirate and <= ProjectileID.PirateCaptain => ItemID.PirateStaff,
+                ProjectileID.VampireFrog => ItemID.VampireFrogStaff,
+                _ => 0,
+            };
+
+            if (SourceItemType == 0 || globalProj?.PerformSafetyChecks(projectile, SourceItemType, out _, "ImprovedGroundMinion") != true)
+                return npc;
+            return null;
+        }
+        public static float BuffSpiderJumpLenienceX(float lenience, Projectile projectile)
+        {
+            if (projectile.type < ProjectileID.VenomSpider || projectile.type > ProjectileID.DangerousSpider)
+                return lenience;
+            var globalProj = projectile.Eternity();
+            if (globalProj?.PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion") != true)
+                return lenience;
+            lenience *= 4f;
+            return lenience;
+        }
+        public static float BuffSpiderJumpLenienceY(float lenience, Projectile projectile)
+        {
+            if (lenience < 380f || projectile.type < ProjectileID.VenomSpider || projectile.type > ProjectileID.DangerousSpider)
+                return lenience;
+            var globalProj = projectile.Eternity();
+            if (globalProj?.PerformSafetyChecks(projectile, ItemID.SpiderStaff, out _, "ImprovedGroundMinion") != true)
+                return lenience;
+            lenience = 379f;
+            return lenience;
+        }
+        public static bool StopDeerclopsSlow(NPC deerclops)
+        {
+            if (!WorldSavingSystem.EternityMode || !WorldSavingSystem.EternityVanillaBehaviour)
+                return false;
+            return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
+        }
+        public static int GuaranteeLivingWoodTrees(int _, int treeCount)
+        {// Discarded parameter is important to fool the previous label in the IL
+            if (treeCount == 0 && SquirrelWorkshopGenSystem.ShouldGenerate)
+            {
+                treeCount = 1;
+                FargowiltasSouls.Instance.Logger.Info("Successfully clamped minimum Living Tree structure amount to 1");
+            }
+            return treeCount;
+        }
     }
-    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ILEditUtils_Souls
+    internal sealed class Mount_DrillSmartCursor_Blocks_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Mount.DrillSmartCursor_Blocks += Mount_DrillSmartCursor_Blocks_IL;
         public static void Mount_DrillSmartCursor_Blocks_IL(ILContext context)
@@ -110,7 +193,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Mul); // Multiply
         }
     }
-    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ILEditUtils_Souls // This is nearly a copy paste of the above IL because they are practically mirrored in origin
+    internal sealed class Mount_DrillSmartCursor_Walls_ILEdit : ModSystem // This is nearly a copy paste of the above IL because they are practically mirrored in origin
     {
         public override void OnModLoad() => IL_Mount.DrillSmartCursor_Walls += Mount_DrillSmartCursor_Walls_IL;
         public static void Mount_DrillSmartCursor_Walls_IL(ILContext context)
@@ -136,7 +219,25 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Mul); // Multiply
         }
     }
-    internal sealed class PlayerInput_GamePadInput_ILEdit : ILEditUtils_Souls
+    internal sealed class NPC_AI_123_Deerclops_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_NPC.AI_123_Deerclops += NPC_AI_123_Deerclops_IL;
+        public static void NPC_AI_123_Deerclops_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdfld<Player>("creativeGodMode")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Deerclops AI IL Edit failed: Could not find Ldfld<Player>(\"creativeGodMode\")");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            // Put NPC object onto the stack
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(StopDeerclopsSlow);
+            cursor.Emit(OpCodes.Or);
+        }
+    }
+    internal sealed class PlayerInput_GamePadInput_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_PlayerInput.GamePadInput += PlayerInput_GamePadInput_IL;
         public static void PlayerInput_GamePadInput_IL(ILContext context)
@@ -172,24 +273,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Stloc_S, (byte)16); // Set cursor range to the value
         }
     }
-    internal sealed class Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_ILEdit : ILEditUtils_Souls
-    {
-        public override void OnModLoad() => IL_Player.ItemCheck_UseMiningTools_ActuallyUseMiningTool += Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL;
-        public static void Player_ItemCheck_UseMiningTools_ActuallyUseMiningTool_IL(ILContext context)
-        {
-            ILCursor cursor = new(context);
-            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdsfld<Main>("dontStarveWorld"))) // Go directly after the second Main.dontStarveWorld check
-            {
-                FargowiltasSouls.Instance.Logger.Warn("dontStarveWorld cactus damage immunity failure on MatchLdfld<Main>('dontStarveWorld')");
-                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
-                return;
-            }
-            cursor.Emit(OpCodes.Ldarg_0); // Get Player instance
-            cursor.EmitDelegate(NotSafeFromCactusDamage); // Check if the player has Cactus Passive Effect
-            cursor.EmitAnd(); // Push the two bools together
-        }
-    }
-    internal sealed class Player_Update_ILEdit : ILEditUtils_Souls
+    internal sealed class Player_Update_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Player.Update += Player_Update_IL;
         public static void Player_Update_IL(ILContext context)
@@ -208,7 +292,7 @@ namespace FargowiltasSouls
             cursor.EmitDelegate(CanFallthrough); // outputs 1 or 0, next instruction is "or" to include this and the previous stuff we collected with EmitOr
         }
     }
-    internal sealed class Player_UpdateBuffs_ILEdit : ILEditUtils_Souls
+    internal sealed class Player_UpdateBuffs_ILEdit : ModSystem
     {
         public static bool ShouldNerf() => WorldSavingSystem.EternityMode && !NPC.downedBoss2;
         public override void OnModLoad() => IL_Player.UpdateBuffs += Player_UpdateBuffs_IL;
@@ -246,7 +330,89 @@ namespace FargowiltasSouls
             cursor.Remove();
         }
     }
-    internal sealed class Projectile_AI_099_1_ILEdit : ILEditUtils_Souls
+    internal sealed class Projectile_AI_026_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.AI_026 += Projectile_AI_026_IL;
+        public static void Projectile_AI_026_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(207))) // ownerMinionAttackTargetNPC2
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(207)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(IgnoreTaggedSegment);
+
+            #region Buff Spider Jump Lenience
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc(227)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(227)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldloc_S, (byte)227);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceY);
+            cursor.Emit(OpCodes.Stloc_S, (byte)227);
+            if (!cursor.TryGotoPrev(MoveType.Before, i => i.MatchLdcR4(0f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(0f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchLdcR4(50f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(50f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceX);
+            if (!cursor.TryGotoPrev(MoveType.After, i => i.MatchLdcR4(-50f)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchLdcR4(-50f)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceX);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc(282)))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchStloc(282)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            if (!cursor.TryGotoPrev(MoveType.Before, i => i.MatchSub()))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 026 ILEdit failed MatchSub()");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(BuffSpiderJumpLenienceY);
+            #endregion
+        }
+    }
+    internal sealed class Projectile_AI_067_FreakingPirates_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.AI_067_FreakingPirates += Projectile_AI_067_FreakingPirates_IL;
+        public static void Projectile_AI_067_FreakingPirates_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStfld<Projectile>("shouldFallThrough")))
+            {
+                FargowiltasSouls.Instance.Logger.Warn("AI 067 ILEdit failed MatchStfld<Projectile>(\"shouldFallThrough\")");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.Emit(OpCodes.Ldloc_S, (byte)6);
+            cursor.EmitDelegate(GroundedMinionShouldFallThrough);
+        }
+    }
+    internal sealed class Projectile_AI_099_1_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_099_1 += Projectile_AI_099_1_IL;
         public static void Projectile_AI_099_1_IL(ILContext context)
@@ -272,7 +438,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_0); // Compensate for its usage from earlier by filling in the rest for next instruction}
         }
     }
-    internal sealed class Projectile_AI_099_2_ILEdit : ILEditUtils_Souls
+    internal sealed class Projectile_AI_099_2_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_099_2 += Projectile_AI_099_2_IL;
         public static void Projectile_AI_099_2_IL(ILContext context)
@@ -304,7 +470,7 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldloc_S, (byte)5); // Compensate for using the original one by filling in the rest for next instruction
         }
     }
-    internal sealed class Projectile_AI_130_FlameBurstTower_ILEdit : ILEditUtils_Souls
+    internal sealed class Projectile_AI_130_FlameBurstTower_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.AI_130_FlameBurstTower += Projectile_AI_130_FlameBurstTower_IL;
         public static void Projectile_AI_130_FlameBurstTower_IL(ILContext context)
@@ -321,7 +487,7 @@ namespace FargowiltasSouls
             cursor.EmitDelegate(PredictiveAim); // change the projectile velocity to become better at predicting
         }
     }
-    internal sealed class Projectile_Damage_ILEdit : ILEditUtils_Souls
+    internal sealed class Projectile_Damage_ILEdit : ModSystem
     {
         public override void OnModLoad() => IL_Projectile.Damage += Projectile_Damage_IL;
         public static void Projectile_Damage_IL(ILContext context)
@@ -329,7 +495,7 @@ namespace FargowiltasSouls
             ILCursor cursor = new(context);
             if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStfld<Player>("nebulaCD")))
             {
-                FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchLdfld<Player>('nebulaCD')");
+                FargowiltasSouls.Instance.Logger.Warn("Nebula armor CD nerf failure on MatchStfld<Player>('nebulaCD')");
                 MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
@@ -344,6 +510,117 @@ namespace FargowiltasSouls
             cursor.Emit(OpCodes.Ldarg_0); // Get Projectile instance
             cursor.EmitDelegate(ProjectileIsNotFromArrowRain); // Check whether the arrow is spawned from Red Riding Enchantment's Arrow Rain. If so, fail Phantasm's Phantom Arrow spawn.
             cursor.EmitAnd(); // Push the two bools together
+        }
+    }
+    internal sealed class Projectile_Minion_FindTargetInRange_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Projectile.Minion_FindTargetInRange += Projectile_Minion_FindTargetInRange_IL;
+        public static void Projectile_Minion_FindTargetInRange_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+            if (!cursor.TryGotoNext(MoveType.Before, i => i.MatchStloc3())) // ownerMinionAttackTargetNPC
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Minion_FindTargetInRange ILEdit failure on MatchStloc3()");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate(IgnoreTaggedSegment);
+        }
+    }
+    internal sealed class Player_UpdateManaRegen_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
+        public static void Player_UpdateManaRegen_IL(ILContext context)
+        {
+            ILCursor cursor = new(context);
+
+            // Find manaRegenCount += manaRegen;
+            if (cursor.TryGotoNext(
+                MoveType.After,
+                i => i.MatchLdarg0(),
+                i => i.MatchLdarg0(),
+                i => i.MatchLdfld<Player>("manaRegenCount"),
+                i => i.MatchLdarg0(),
+                i => i.MatchLdfld<Player>("manaRegen"),
+                i => i.MatchAdd()
+            ))
+            {
+                cursor.Emit(OpCodes.Ldarg_0);
+                cursor.EmitDelegate<Action<Player>>(player =>
+                {
+                    float regenMultiplier = 1;
+
+                    if (WorldSavingSystem.EternityMode) // portion of mana regen potion -> base stats
+                    {
+                        bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
+                        float regenDelayDeduction = 0;
+
+                        // structured like vanilla code
+                        if (player.manaRegenDelay > 0f)
+                        {
+                            if (!manaRegenCondition)
+                            {
+                                regenDelayDeduction += 0.75f;
+                            }
+                        }
+
+                        if (regenDelayDeduction != 0 && player.manaRegenDelay - regenDelayDeduction > 0)
+                            player.manaRegenDelay -= regenDelayDeduction;
+
+                        if (player.manaRegenDelay <= 0f)
+                        {
+                            if (!manaRegenCondition)
+                            {
+                                float bonus = player.statManaMax2 / 4;
+                                player.manaRegen += (int)bonus; // just for visual display
+                                player.manaRegenCount += (int)bonus;
+                            }
+                        }
+                    }
+
+                    if (player.FargoSouls().BrambleArmor)
+                    {
+                        regenMultiplier *= BrambleBattlemageHat.BrambleManaRegen(player);
+                    }
+                    if (regenMultiplier != 1)
+                    {
+                        // - 1 because vanilla already did a += regen
+                        player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1));
+                    }
+                });
+            }
+        }
+    }
+    // Custom name since there's not a realistic default name for this edit
+    internal sealed class WorldGen_ModifyPass_LivingTrees_ILEdit : ModSystem
+    {
+        public override void OnModLoad() => WorldGen.ModifyPass(WorldGen.VanillaGenPasses["Living Trees"] as PassLegacy, LivingTreePity);
+        public static void LivingTreePity(ILContext context)
+        {
+            ILCursor cursor = new(context);
+
+            for (int i = 0; i < 5; i++)
+            {
+                if (!cursor.TryGotoNext(MoveType.After, i => i.MatchStloc2()))
+                {
+                    FargowiltasSouls.Instance.Logger.Warn("Living Tree structure pity ILEdit failure on MatchStloc2()");
+                    MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                    return;
+                }
+            }
+            if (!cursor.TryGotoNext(MoveType.After, i => i.MatchLdcI4(0))) // Important to fool the previous label
+            {
+                FargowiltasSouls.Instance.Logger.Warn("Living Tree structure pity ILEdit failure on MatchLdcI4(0)");
+                MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
+                return;
+            }
+            
+            cursor.Emit(OpCodes.Ldloc_2);
+            cursor.EmitDelegate(GuaranteeLivingWoodTrees);
+            cursor.Emit(OpCodes.Stloc_2);
+
+            cursor.Emit(OpCodes.Ldc_I4_0); // Important to fool the previous label
         }
     }
 }

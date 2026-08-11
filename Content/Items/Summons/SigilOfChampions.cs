@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Bosses.Champions.Spirit;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.Champions.Will;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -23,14 +24,14 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;          
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
 
         public override void SetDefaults()
         {
             Item.width = 40;
             Item.height = 40;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.maxStack = 1;
             Item.useAnimation = 30;
             Item.useTime = 30;
@@ -170,10 +171,10 @@ namespace FargowiltasSouls.Content.Items.Summons
             .AddIngredient(ItemID.Acorn, 5)
             .AddRecipeGroup("IronBar", 5)
             .AddIngredient(ItemID.HellstoneBar, 5)
-            .AddIngredient(ItemID.FrostCore, 5)
+            .AddIngredient(ItemID.FrostCore, 2)
             .AddIngredient(ItemID.SoulofLight, 5)
             .AddIngredient(ItemID.SoulofNight, 5)
-            .AddIngredient(ItemID.AncientBattleArmorMaterial, 5)
+            .AddIngredient(ItemID.AncientBattleArmorMaterial, 2)
             .AddIngredient(ItemID.Coral, 5)
             .AddIngredient(ItemID.LunarBar, 5)
             .DisableDecraft()

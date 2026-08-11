@@ -37,8 +37,8 @@ namespace FargowiltasSouls
             projection = Matrix.CreateOrthographicOffCenter(0f, Main.screenWidth * zoom.X, 0f, Main.screenHeight * zoom.Y, 0f, 1f) * zoomScaleMatrix;
         }
 
-		private static readonly FieldInfo shaderTextureField = typeof(MiscShaderData).GetField("_uImage1", BindingFlags.NonPublic | BindingFlags.Instance);
-		private static readonly FieldInfo shaderTextureField2 = typeof(MiscShaderData).GetField("_uImage2", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo shaderTextureField = typeof(MiscShaderData).GetField("_uImage1", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo shaderTextureField2 = typeof(MiscShaderData).GetField("_uImage2", BindingFlags.NonPublic | BindingFlags.Instance);
 
         /// <summary>
         /// Uses reflection to set uImage1. Its underlying data is private and the only way to change it publicly
@@ -80,7 +80,30 @@ namespace FargowiltasSouls
             Main.EntitySpriteDraw(texture, drawPos.Value - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), rectangle, projectile.GetAlpha(lightColor),
                     rotation.Value, origin, projectile.scale, spriteEffects, 0);
         }
+        public static void DrawGlow(Asset<Texture2D> texture, Vector2 position, float rotation, float scale, Color glowColor, float glowRadius, bool additiveGlow = true, Rectangle? source = null, Vector2? origin = null, int spriteDir = 1)
+        {
+            int sizeY = texture.Height();
+            if (source != null) sizeY = source.Value.Height;
+            Rectangle rectangle = new(0, source == null ? 0 : source.Value.Y, texture.Width(), sizeY);
+            if (origin == null) origin = rectangle.Size() / 2;
+            SpriteEffects effects = spriteDir > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            if (additiveGlow)
+            {
+                Main.spriteBatch.UseBlendState(BlendState.Additive);
+            }
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * glowRadius;
 
+                Main.EntitySpriteDraw(texture.Value, position + afterimageOffset - Main.screenPosition, rectangle, glowColor,
+                    rotation, origin.Value, scale, effects, 0);
+            }
+            if (additiveGlow)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+            }
+        }
         public static void ProjectileWithGlowDraw(Projectile projectile, Color lightColor, Color? glowColor, float glowRadius, Texture2D texture = null, bool additiveGlow = true, bool alsoAdditiveMainSprite = false)
         {
             texture ??= TextureAssets.Projectile[projectile.type].Value;
@@ -154,5 +177,30 @@ namespace FargowiltasSouls
             }
         }
         public static string EmptyTexture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
+
+        public static Vector2 MonitorResOffset(Texture2D texture)
+        {
+            Vector2 drawOffset = Vector2.Zero;
+            float xScale = (float)Main.screenWidth / texture.Width;
+            float yScale = (float)Main.screenHeight / texture.Height;
+            float scale = xScale;
+
+            if (xScale != yScale)
+            {
+                if (yScale > xScale)
+                {
+                    scale = yScale;
+                    drawOffset.X -= (texture.Width * scale - Main.screenWidth) * 0.5f;
+                }
+                else
+                {
+                    drawOffset.Y -= (texture.Height * scale - Main.screenHeight) * 0.5f;
+                }
+            }
+
+            return drawOffset;
+        }
+
+        public static float MonitorResScale(Texture2D texture) => MonitorResOffset(texture).X;
     }
 }

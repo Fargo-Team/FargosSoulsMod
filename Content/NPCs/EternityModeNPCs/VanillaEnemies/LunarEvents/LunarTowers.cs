@@ -84,7 +84,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             {
                 npc.ai[1] = 1000; //disable first tick vanilla constellation spawn
             }
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
         public bool AnyPlayerWithin(NPC npc, int range)
         {

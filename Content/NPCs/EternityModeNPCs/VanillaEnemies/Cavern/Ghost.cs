@@ -1,7 +1,7 @@
-﻿using System;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI;
@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             base.OnFirstTick(npc);
 
             //if (Main.rand.NextBool(5) && npc.FargoSouls().CanHordeSplit)
-                //EModeGlobalNPC.Horde(npc, 3);
+            //EModeGlobalNPC.Horde(npc, 3);
         }
         public bool MadeDustRingForTrans;
         public bool swap;
@@ -27,9 +27,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             base.AI(npc);
             //EModeGlobalNPC.Aura(npc, 100, BuffID.Cursed, false, 20);
             Player target = Main.player[npc.target];
-            if (Math.Abs(npc.Center.X - target.Center.X) <= 16*40 && Math.Abs(npc.Center.Y - target.Center.Y) <= 16*10)
+            if (Math.Abs(npc.Center.X - target.Center.X) <= 16 * 40 && Math.Abs(npc.Center.Y - target.Center.Y) <= 16 * 10)
             {
-                if (npc.HasPlayerTarget && target.Alive() && target.direction == Math.Sign(npc.Center.X - target.Center.X) && npc.spriteDirection == -target.direction && npc.Distance(target.Center) >= 16*3)
+                if (npc.HasPlayerTarget && target.Alive() && target.direction == Math.Sign(npc.Center.X - target.Center.X) && npc.spriteDirection == -target.direction && npc.Distance(target.Center) >= 16 * 3)
                 {
                     if (!swap)
                     {
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
         {
             //if (Main.rand.NextBool(3))
-                //modifiers.SetMaxDamage(1);
+            //modifiers.SetMaxDamage(1);
         }
     }
 }

@@ -4,13 +4,7 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Steamworks;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -91,7 +85,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
                 if (timer > timeToDet)
                 {
-                    float safeRot = MathHelper.PiOver4;
+                    float safeRot = 1.3f * MathHelper.PiOver4;
                     int count = 50;
                     if (timer % 3 == 1)
                     {
@@ -111,10 +105,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                             new ElectricSpark(Projectile.Center, scale * 6 * Vector2.UnitX.RotatedBy(rot), Color.RoyalBlue, scale, 90).Spawn();
                         }
                     }
-                    
+
                     if (timer % 2 == 0)
                     {
-                        SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.DD2_SkyDragonsFuryShot with { Pitch = -0.2f }, Projectile.Center);
                     }
 
                 }
@@ -152,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             float retractTime = 20;
             if (Projectile.ai[1] == 0)
             {
-                ai2 = MathHelper.Lerp(0, 58, (-1)*(180f+Projectile.ai[2]) / 360f);
+                ai2 = MathHelper.Lerp(0, 58, (-1) * (180f + Projectile.ai[2]) / 360f);
             }
             else
             {
@@ -176,9 +170,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             // aimed to betsy
 
-            float radius = 20 * MathHelper.Min(15, ai2);
-            float arcWidth = Projectile.ai[2] <= timeToDet ? 0 : 1.04f * MathHelper.PiOver4;
+            float innerRadius = 20 * MathHelper.Min(15, ai2);
+            float radius = Projectile.ai[1] == 0 ? 20 * 58 : 20 * ai2;
+            float arcWidth = Projectile.ai[1] == 0 ? 0 : MathHelper.Lerp(0, 0.7f * MathHelper.PiOver4, LumUtils.Saturate(Projectile.ai[2] / 90f));
+
             float arcAngle = Projectile.AngleTo(betsy.Center);
+            float opac = Projectile.ai[2] > timeToDet ? 0.35f : MathHelper.Lerp(0f, 0.3f, LumUtils.Saturate(ai2 / 58f));
 
             var blackTile = TextureAssets.MagicPixel;
             var noise = FargoAssets.PerlinNoise;
@@ -187,24 +184,18 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 return false;
             }
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.DestroyerScanTelegraph");
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BetsyLightning");
             shader.TrySetParameter("colorMult", 7.35f);
             shader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
             shader.TrySetParameter("radius", radius);
+            shader.TrySetParameter("innerRadius", innerRadius);
             shader.TrySetParameter("arcAngle", arcAngle.ToRotationVector2());
             shader.TrySetParameter("arcWidth", arcWidth);
             shader.TrySetParameter("anchorPoint", pos);
             shader.TrySetParameter("screenPosition", Main.screenPosition);
             shader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            shader.TrySetParameter("maxOpacity", Projectile.ai[2] > timeToDet ? 0.35f : 0.2f);
+            shader.TrySetParameter("maxOpacity", opac);
             shader.TrySetParameter("color", color.ToVector4());
-            
-            // rest
-
-            float radius2 = Projectile.ai[1] == 0 ? 20 * 58 : 20 * ai2;
-            float lerp = LumUtils.Saturate(Projectile.ai[2] / 90f);
-            float arcWidth2 = Projectile.ai[1] == 0 ? 1.3f * MathHelper.Pi : MathHelper.Lerp(1.3f * MathHelper.Pi, (MathHelper.Pi - 0.05f * MathHelper.PiOver4), lerp);
-            float arcAngle2 = MathHelper.Pi + Projectile.AngleTo(betsy.Center);
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
 
@@ -215,30 +206,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-            float colorMult = Projectile.ai[1] == 0 ? ai2 / 58f : 1;
+            float timeSinceDet = Projectile.ai[2] - timeToDet;
+            float progress = (timeSinceDet / 60f);
+            if (timeSinceDet >= 0 && progress <= 1)
+            {
+                ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Shockwave");
+                filter.SetFocusPosition(Projectile.Center);
+                filter.TrySetParameter("progress", progress);
+                filter.TrySetParameter("screenPosition", Main.screenPosition);
+                filter.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                filter.TrySetParameter("distortStrength", 200f);
+                filter.TrySetParameter("rippleCount", 10f);
+                filter.TrySetParameter("rippleSize", 10f);
+                filter.TrySetParameter("waveSpeed", 20f);
 
-            ManagedShader shader2 = ShaderManager.GetShader("FargowiltasSouls.DestroyerScanTelegraph");
-            shader2.TrySetParameter("colorMult", 7.35f);
-            shader2.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            shader2.TrySetParameter("radius", radius2);
-            shader2.TrySetParameter("arcAngle", arcAngle2.ToRotationVector2());
-            shader2.TrySetParameter("arcWidth", arcWidth2);
-            shader2.TrySetParameter("anchorPoint", pos);
-            shader2.TrySetParameter("screenPosition", Main.screenPosition);
-            shader2.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            shader2.TrySetParameter("maxOpacity", Projectile.ai[2] > timeToDet ? 0.5f : 0.4f);
-            shader2.TrySetParameter("color", color.ToVector4() * colorMult);
+                filter.Activate();
 
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader2.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Rectangle rekt2 = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt2, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
+            }
 
             return false;
         }

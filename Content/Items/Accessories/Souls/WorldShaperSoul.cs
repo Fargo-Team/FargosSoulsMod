@@ -1,8 +1,11 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -16,11 +19,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class WorldShaperSoul : BaseSoul
     {
         public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];
+
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 36));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = Color.White });
+            return false;
         }
         public override void SetDefaults()
         {
@@ -28,9 +40,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.value = 750000;
         }
-        public static readonly Color ItemColor = new(255, 239, 2);
-        protected override Color? nameColor => ItemColor;
-
         public override void UpdateInventory(Player player)
         {
             //hand of creation
@@ -90,7 +99,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         {
             CreateRecipe()
 
-            .AddIngredient(null, "MinerEnchant")
+            .AddIngredient<MinerEnchant>()
             .AddIngredient(ItemID.HandOfCreation)
             .AddIngredient(ItemID.Toolbelt)
             .AddIngredient(ItemID.Toolbox)

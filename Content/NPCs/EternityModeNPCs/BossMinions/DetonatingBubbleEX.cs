@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent;
@@ -15,14 +14,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Detonating Bubble");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "爆炸泡泡");
             Main.npcFrameCount[NPC.type] = 2;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -89,7 +86,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 target.AddBuff(BuffID.Wet, 420);
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
                 target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                target.FargoSouls().MaxLifeReduction += FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+                target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
             }
         }
 

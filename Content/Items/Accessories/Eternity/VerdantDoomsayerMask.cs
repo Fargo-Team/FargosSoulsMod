@@ -1,9 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 32;
             Item.height = 54;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 7);
             //Item.defense = 8;
         }
@@ -67,14 +66,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<MagicalBulb>())
-            .AddIngredient(ModContent.ItemType<LihzahrdTreasureBox>())
-            .AddIngredient(ModContent.ItemType<CelestialRune>())
+            .AddIngredient<MagicalBulb>()
+            .AddIngredient<LihzahrdTreasureBox>()
+            .AddIngredient<CelestialRune>()
             .AddIngredient(ItemID.FragmentSolar, 1)
             .AddIngredient(ItemID.FragmentVortex, 1)
             .AddIngredient(ItemID.FragmentNebula, 1)
             .AddIngredient(ItemID.FragmentStardust, 1)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+            .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile(TileID.LunarCraftingStation)
 

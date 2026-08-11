@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -11,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.Yoyo[Item.type] = true;
+            ItemID.Sets.Yoyo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -34,6 +35,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.rare = ItemRarityID.Yellow;
         }
 
-        public override void HoldItem(Player player) => player.stringColor = 5;
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            damage = Item.damage; //continuous scaling requires this
+        }
+
+        public override void HoldItem(Player player) => player.stringColor = 11;
     }
 }

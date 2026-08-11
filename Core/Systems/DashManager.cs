@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Reflection;
 using Terraria;
@@ -14,6 +15,7 @@ namespace FargowiltasSouls.Core.Systems
         {
             None,
             Shadow,
+            Supersonic,
             Valhalla,
             Monk,
             Jungle,
@@ -23,6 +25,9 @@ namespace FargowiltasSouls.Core.Systems
         public static void AddDashes(Player player)
         {
             if (player.whoAmI != Main.myPlayer)
+                return;
+
+            if (Fargowiltas.Fargowiltas.SwarmActive)
                 return;
 
             // Furthest down = highest priority
@@ -49,6 +54,10 @@ namespace FargowiltasSouls.Core.Systems
             if (player.HasEffect<ValhallaDashEffect>())
             {
                 ValhallaDashEffect.AddDash(player);
+            }
+            if (player.HasEffect<SupersonicDashEffect>())
+            {
+                SupersonicDashEffect.AddDash(player);
             }
             if (player.HasEffect<ShadowForceDashEffect>())
             {
@@ -80,6 +89,11 @@ namespace FargowiltasSouls.Core.Systems
                         case DashType.Shadow:
                             {
                                 ShadowForceDashEffect.ShadowDash(Player, dir);
+                            }
+                            break;
+                        case DashType.Supersonic:
+                            {
+                                SupersonicDashEffect.SupersonicDash(Player, dir);
                             }
                             break;
                         case DashType.Monk:
@@ -114,6 +128,11 @@ namespace FargowiltasSouls.Core.Systems
             {
                 switch (modPlayer.FargoDash)
                 {
+                    case DashType.Supersonic:
+                        {
+                            SupersonicDashEffect.WhileDashing(Player);
+                        }
+                        break;
                     case DashType.Crystal:
                         {
                             CrystalAssassinDash.WhileDashing(Player);
@@ -141,7 +160,7 @@ namespace FargowiltasSouls.Core.Systems
         public static MethodInfo DashHandleMethod { get; set; }
         public override void Load()
         {
-            DashHandleMethod = typeof(Player).GetMethod("DoCommonDashHandle", LumUtils.UniversalBindingFlags);
+            DashHandleMethod = typeof(Player).GetMethod("DoCommonDashHandle", FargoSoulsUtil.UniversalBindingFlags);
         }
         public static void HandleDash(out bool dashing, out int dir)
         {

@@ -154,7 +154,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
+            target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             hasHit = true;
         }
 
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             return 1.1f * Projectile.width * Projectile.scale / 2;
         }
-        
+
 
         public static Color ColorFunction(float trailInterpolant)
         {
@@ -200,7 +200,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 spinny *= MathF.Sin(MathF.Tau * (i % 4) * Main.GlobalTimeWrappedHourly * 60f / 67);
                 baseDrawPoints[i] += offsets[i] + 0.1f * dif * spinny;
             }
-               
+
 
             FargoSoulsUtil.SetTexture1(FargoAssets.CracksNoise.Value);
 

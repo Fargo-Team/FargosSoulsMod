@@ -1,7 +1,6 @@
 ﻿using Fargowiltas;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Utilities
@@ -12,7 +11,7 @@ namespace FargowiltasSouls.Common.Utilities
         {
             if (WorldSavingSystem.EternityMode && prerequisite && !downed && FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && !droppedSummonFlag)
             {
-                
+
                 Player player = Main.player[npc.target];
                 if (player.HasItem(itemType) || player.inventory[58].type == itemType)
                 {
@@ -44,7 +43,7 @@ namespace FargowiltasSouls.Common.Utilities
                         Item.NewItem(npc.GetSource_Loot(), player.Hitbox, type);
                         player.GetModPlayer<FargoPlayer>().ItemHasBeenOwned[type] = true;
                     }
-                    
+
                 }
                 droppedSummonFlag = true;
             }

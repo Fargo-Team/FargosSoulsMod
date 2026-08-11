@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Mine");
             Main.projFrames[Type] = 16;
         }
         public override void SetDefaults()
@@ -27,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
+            //Projectile.light = 0;
             Projectile.alpha = 255;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }

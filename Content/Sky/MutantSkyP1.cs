@@ -1,13 +1,8 @@
-using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core.Globals;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
@@ -21,7 +16,7 @@ namespace FargowiltasSouls.Content.Sky
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 && (Main.npc[EModeGlobalNPC.mutantBoss].ai[0] >= 0 && Main.npc[EModeGlobalNPC.mutantBoss].ai[0] < 10))
             {
                 intensity += increment;

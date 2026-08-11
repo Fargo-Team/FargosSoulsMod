@@ -5,6 +5,7 @@ using FargowiltasSouls.Core.Systems;
 using System;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -82,6 +83,7 @@ namespace FargowiltasSouls.Core
 
     internal class CursedCoffinSceneEffect : ModSceneEffect
     {
+        private static readonly FieldInfo? CursedCoffin_Phase_FieldInfo = typeof(CursedCoffin).GetField("Phase", FargoSoulsUtil.UniversalBindingFlags);
         public override int Music
         {
             get
@@ -91,7 +93,7 @@ namespace FargowiltasSouls.Core
                 {
                     int? type = ModSceneUtils.GetModNPC(this)?.Type;
                     NPC? nPC = ModSceneUtils.SearchForNPC(type);
-                    var Phase = typeof(CursedCoffin).GetField("Phase", LumUtils.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int?;
+                    var Phase = CursedCoffin_Phase_FieldInfo?.GetValue(nPC?.ModNPC) as int?;
                     if (Phase == 0)
                     {
                         music = MusicLoader.GetMusicSlot(Mod, "Assets/Sounds/Silent");
@@ -121,6 +123,7 @@ namespace FargowiltasSouls.Core
     }
     internal class BanishedBaronSceneEffect : ModSceneEffect
     {
+        private static readonly FieldInfo? BanishedBaron_Phase_FieldInfo = typeof(BanishedBaron).GetField("Phase", FargoSoulsUtil.UniversalBindingFlags);
         public override int Music
         {
             get
@@ -128,7 +131,7 @@ namespace FargowiltasSouls.Core
                 int? type = ModSceneUtils.GetModNPC(this)?.Type;
                 NPC? nPC = ModSceneUtils.SearchForNPC(type);
 
-                bool Phase2 = typeof(BanishedBaron).GetField("Phase", LumUtils.UniversalBindingFlags)?.GetValue(nPC?.ModNPC) as int? > 1;
+                bool Phase2 = BanishedBaron_Phase_FieldInfo?.GetValue(nPC?.ModNPC) as int? > 1;
                 int music = Phase2 ? MusicID.Boss2 : MusicID.DukeFishron;
 
                 if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod))
@@ -195,7 +198,8 @@ namespace FargowiltasSouls.Core
         public override float GetWeight(Player player) => 0.515f;
     }
     internal class TimberChampionSceneEffect : ChampionSceneEffect
-    {        public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
+    {
+        public override bool IsSceneEffectActive(Player player) => ModSceneUtils.TryFindBoss(this);
         public override float GetWeight(Player player) => 0.516f;
     }
     internal class TimberChampionHeadSceneEffect : ChampionSceneEffect

@@ -28,6 +28,9 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 return $"{itemIcon} {desc}";
             }
         }
+
+        public virtual string ActiveSkillDisplayName => Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.DisplayName");
+        public virtual string ActiveSkillTooltip => Language.GetTextValue($"Mods.{Mod.Name}.ActiveSkills.{Name}.Tooltip");
         /// <summary>
         /// The toggle's header in the display. <br/>
         /// If the effect shouldn't have a toggle, set this to null.
@@ -95,6 +98,16 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         public virtual void ModifyHitInfo(Player player, NPC target, ref NPC.HitInfo hitInfo, DamageClass damageClass) { }
         public virtual void OnHitNPCWithProj(Player player, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) { }
         public virtual void OnHitNPCWithItem(Player player, Item item, NPC target, NPC.HitInfo hit, int damageDone) { }
+        /// <summary>
+        /// Only called on the client.
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="target"></param>
+        /// <param name="hitInfo"></param>
+        /// <param name="damageClass"></param>
+        /// <param name="baseDamage"></param>
+        /// <param name="projectile"></param>
+        /// <param name="item"></param>
         public virtual void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item) { }
         public virtual void MeleeEffects(Player player, Item item, Rectangle hitbox) { }
         public virtual float ModifyUseSpeed(Player player, Item item) { return 0f; }

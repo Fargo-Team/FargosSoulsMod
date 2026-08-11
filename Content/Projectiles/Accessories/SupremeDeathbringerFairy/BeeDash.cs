@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
             //player.controlMount = false;
 
             //if (player.mount.Active)
-                //player.mount.Dismount(player);
+            //player.mount.Dismount(player);
 
             if (Projectile.velocity != Vector2.Zero)
                 Projectile.rotation = Projectile.velocity.ToRotation();

@@ -1,5 +1,22 @@
 // SoulToggler: "[s:FargowiltasSouls/EffectToggler] Effect Toggles"
 // ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Active Skills"
+
+DeviQuestBoard: {
+	// Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
+	// Title: Quest Board
+	// InfoBlank: Select a Quest!
+	// TaskButton: Tasks
+	// RewardButton: Rewards
+	// SubmitButton: Submit
+	// TasksHeader: Current Tasks
+	// RewardsHeader: Completion Rewards
+}
+
+StatSheet: {
+	// AttackSpeed: Attack Speed: {0}%
+	// SummonCritical: Summon Critical: {0}%
+}
+
 // Standard: Standard Mode
 // Eternity: Eternity Mode
 // Masochist: Masochist Mode
@@ -12,7 +29,7 @@ MasochistEnabled: Modo Masoquista está ativado
 // Close: Close
 // OpenKeybinds: Open Keybinds
 // ActiveSkillMenuButton: Open Active Skills
-// ModName: "[c/00FFFF:Fargo's Souls Mod] "
+// ModName: "[c/00FFFF:Fargo's Souls] "
 // ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {
@@ -51,14 +68,13 @@ TitleLinks: {
 	'''
 	Eternity features include:
 
-	-Reworks bosses and enemies, making them stronger
+	-Reworks bosses, enemies, and other mechanics
 	-Enables Master Mode drops
 	-New Eternity-exclusive item drops
 	-Deviantt provides a starter pack and progress-based advice
-	-Improves base stats
-	-Player damage reduction is now scaled to emulate multiplicative scaling: 
-	 Every additional 15% DR reduces damage by 15% compared to the previous value, instead of being additive
-	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs unless in Masochist Mode
+	-Improves base stats and you always respawn at max life
+	-Player damage reduction now scales multiplicatively, rather than additively
+	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs
 	-Changes the functionality and strength of certain items
 	''' */
 // MasochistMultiplayer: -In Masochist multiplayer, each player can only respawn once per bossfight
@@ -79,8 +95,36 @@ TitleLinks: {
 // AvailableSkills: Available Skills
 // SelectDifficulty: Select Difficulty
 // NoRespawn: Respawn prevented: Only one respawn per boss in {0} multiplayer!
+// GameModeCategory: Game Modes
 /* TogglesEternity:
 	'''
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+// SquirrelWorkshop: Squirrel Workshop
+// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+
+EModeAdvisor: {
+	// Summon: Summon Method
+	// NoneText: No Recommendations
+	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	// NotUnlockedDevi_0: Um, let's come back to this one later!
+	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	// NotUnlockedDevi_2: This one's a problem for future you!
+	// NotUnlockedDevi_3: I'll get back to you later on this one...
+	// DeviPoke_0: Hey!
+	// DeviPoke_1: Quit it!
+	// DeviPoke_2: Stop!
+	// DeviPoke_3: Knock it off!
+	// EqualEntry: Can be fought interchangeably with:
+	// Defeated: You have defeated this entry!
+}
+
+Categories: {
+	// Movement: Movement
+	// Combat: Combat
+	// Melee: Melee
+	// Ranged: Ranged
+	// Magic: Magic
+	// Summon: Summoner
+}

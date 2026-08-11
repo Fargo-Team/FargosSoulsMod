@@ -1,5 +1,22 @@
 // SoulToggler: "[s:FargowiltasSouls/EffectToggler] Effect Toggles"
 // ActiveSkillMenu: "[s:FargowiltasSouls/ActiveSkillMenu] Active Skills"
+
+DeviQuestBoard: {
+	// Menu: "[s:FargowiltasSouls/DeviQuestBoard] Quest Board"
+	// Title: Quest Board
+	// InfoBlank: Select a Quest!
+	// TaskButton: Tasks
+	// RewardButton: Rewards
+	// SubmitButton: Submit
+	// TasksHeader: Current Tasks
+	// RewardsHeader: Completion Rewards
+}
+
+StatSheet: {
+	// AttackSpeed: Attack Speed: {0}%
+	// SummonCritical: Summon Critical: {0}%
+}
+
 Standard: 标准模式
 Eternity: 永恒模式
 Masochist: 受虐模式
@@ -12,7 +29,7 @@ HoldShift: 按住Shift阅读更多内容
 Close: 关闭
 OpenKeybinds: 打开控件页面
 // ActiveSkillMenuButton: Open Active Skills
-// ModName: "[c/00FFFF:Fargo's Souls Mod] "
+// ModName: "[c/00FFFF:Fargo's Souls] "
 // ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {
@@ -75,8 +92,36 @@ ActiveSkills: 主动技能
 AvailableSkills: 可用技能
 SelectDifficulty: 选择难度
 NoRespawn: 禁止重生：在{0}多人模式中每个玩家每场Boss战只能重生一次！
+// GameModeCategory: Game Modes
 /* TogglesEternity:
 	'''
 	Toggles the Eternity Mode, which overhauls many parts of the game. 
 	If combined with Master Mode, toggles Masochist Mode.
 	''' */
+// SquirrelWorkshop: Squirrel Workshop
+// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+
+EModeAdvisor: {
+	// Summon: Summon Method
+	// NoneText: No Recommendations
+	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	// NotUnlockedDevi_0: Um, let's come back to this one later!
+	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	// NotUnlockedDevi_2: This one's a problem for future you!
+	// NotUnlockedDevi_3: I'll get back to you later on this one...
+	// DeviPoke_0: Hey!
+	// DeviPoke_1: Quit it!
+	// DeviPoke_2: Stop!
+	// DeviPoke_3: Knock it off!
+	// EqualEntry: Can be fought interchangeably with:
+	// Defeated: You have defeated this entry!
+}
+
+Categories: {
+	// Movement: Movement
+	// Combat: Combat
+	// Melee: Melee
+	// Ranged: Ranged
+	// Magic: Magic
+	// Summon: Summoner
+}

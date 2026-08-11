@@ -5,7 +5,6 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;

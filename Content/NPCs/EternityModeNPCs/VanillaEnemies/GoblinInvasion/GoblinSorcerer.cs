@@ -1,5 +1,4 @@
-﻿using Daybreak.Common.Features.Hooks;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
+﻿using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.GoblinInvasion;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -42,24 +41,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
             {
                 frame = 2;
                 float x = 1 - (npc.localAI[0]) / (10 * Goblins.SorcererSpeedModifier);
-                
+
                 rot = Utils.AngleLerp(0, MathHelper.ToRadians(15) * -npc.spriteDirection, -MathF.Pow(2 * x - 1, 2) + 1);
             }
             //framing and rotating for picking up and throwing something
             if (npcTeleport >= 0)
             {
-                
+
                 if (npc.ai[0] <= -140 * Goblins.SorcererSpeedModifier) frame = 1;
                 else if (npc.ai[0] <= 70 * Goblins.SorcererSpeedModifier) frame = 2;
                 if (npc.ai[0] > 40 * Goblins.SorcererSpeedModifier && npc.ai[0] < 50 * Goblins.SorcererSpeedModifier)
                 {
-                    float x = (npc.ai[0]-40 * Goblins.SorcererSpeedModifier) / (10 * Goblins.SorcererSpeedModifier);
+                    float x = (npc.ai[0] - 40 * Goblins.SorcererSpeedModifier) / (10 * Goblins.SorcererSpeedModifier);
 
                     rot = Utils.AngleLerp(0, MathHelper.ToRadians(15) * -npc.spriteDirection, -MathF.Pow(2 * x - 1, 2) + 1);
                 }
             }
             Rectangle source = new Rectangle(0, t.Height() / Main.npcFrameCount[npc.type] * frame, t.Width(), t.Height() / Main.npcFrameCount[npc.type]);
-            spriteBatch.Draw(t.Value, npc.Bottom - new Vector2(0, t.Height() / Main.npcFrameCount[npc.type]/ 2 * npc.scale - 2) - Main.screenPosition,
+            spriteBatch.Draw(t.Value, npc.Bottom - new Vector2(0, t.Height() / Main.npcFrameCount[npc.type] / 2 * npc.scale - 2) - Main.screenPosition,
                 source,
                 drawColor, npc.rotation + rot, source.Size() / 2, npc.scale, npc.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);
             return false;
@@ -72,9 +71,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         {
             npcTeleport = binaryReader.Read7BitEncodedInt();
         }
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+        {
+            return false;
+        }
         public override bool SafePreAI(NPC npc)
         {
-            
+
             if (npc.collideY)
             {
                 npc.velocity.X *= 0.9f;
@@ -126,8 +129,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                     }
                     if (npc.AI_AttemptToFindTeleportSpot(ref tile, targettilepos.X, targettilepos.Y) && npcTeleport == -1)
                     {
-                        npc.ai[2] = tile.X*16;
-                        npc.ai[3] = tile.Y*16;
+                        npc.ai[2] = tile.X * 16;
+                        npc.ai[3] = tile.Y * 16;
                         npc.ai[0] = (int)(120 * Goblins.SorcererSpeedModifier);
                     }
                     npc.netUpdate = true;
@@ -161,7 +164,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                             n.Bottom = Vector2.Lerp(n.Bottom, npc.Center, 0.08f);
                             n.spriteDirection = npc.spriteDirection;
                         }
-                        else 
+                        else
                             n.Center = Vector2.Lerp(n.Center, npc.Center - new Vector2(0, 30), 0.08f);
                         n.velocity = Vector2.Zero;
                     }
@@ -189,7 +192,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
                         tpDust();
                         n.netUpdate = true;
                         npc.netUpdate = true;
-                        
+
                     }
                     //stand still a moment
                     if (npc.ai[0] > -140 * Goblins.SorcererSpeedModifier && npc.ai[0] < -100 * Goblins.SorcererSpeedModifier)

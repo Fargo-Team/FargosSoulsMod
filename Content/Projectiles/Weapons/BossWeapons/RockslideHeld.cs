@@ -1,12 +1,11 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -66,8 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
 
             //direction
             Vector2 pcenter = owner.RotatedRelativePoint(owner.MountedCenter);
-            if (Main.myPlayer == Projectile.owner)
-                Projectile.spriteDirection = Projectile.direction = owner.HorizontalDirectionTo(Main.MouseWorld).NonZeroSign();
+            Projectile.spriteDirection = Projectile.direction = owner.HorizontalDirectionTo(owner.FargoSouls().GetLocalMousePosition()).NonZeroSign();
             Projectile.position = pcenter + new Vector2(24f * owner.direction, 0) - Projectile.Size / 2f;
             owner.ChangeDir(Projectile.direction);
             owner.heldProj = Projectile.whoAmI;
@@ -93,14 +91,14 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             {
                 //spawn proj
                 int rock = ModContent.ProjectileType<RockslideRock>();
-                if (!Main.projectile.Where(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI).Any())
+                if (!Main.projectile.Any(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI))
                 {
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), visualCenter - Vector2.UnitY * 200, Main.rand.NextVector2CircularEdge(1, 1), rock, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 }
 
                 //dust
-                Projectile p = Main.projectile.FirstOrDefault(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI, null);
-                if (p != null)
+                Projectile p = Main.projectile.FirstOrDefault(p => p.active && p.type == rock && p.ai[2] == 0 && p.owner == owner.whoAmI, null)!;
+                if (p != null && owner.CheckMana(owner.HeldItem))
                 {
                     shakeAmount = p.ai[1] - 4f;
                     if ((p.ai[1] < 5 && Main.rand.NextBool(2)) || Main.rand.NextBool(5))

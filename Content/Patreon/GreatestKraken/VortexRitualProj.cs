@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             //kill me if player is not holding
             Player player = Main.player[Projectile.owner];
 
-            if (player.dead || !player.active || !(player.HeldItem.type == ModContent.ItemType<VortexMagnetRitual>() && player.channel && player.CheckMana(player.HeldItem.mana)))
+            if (player.dead || !player.active || !(player.HeldItem.type == ModContent.ItemType<VortexMagnetRitual>() && player.channel && player.CheckMana(player.HeldItem)))
             {
                 Projectile.Kill();
                 return;

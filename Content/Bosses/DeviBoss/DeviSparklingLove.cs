@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
@@ -89,7 +88,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -16 + scaleCounter);
 
-                        
+
 
                     }
                 }
@@ -112,9 +111,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 if (!Main.dedServ && Main.LocalPlayer.active)
                     ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-                
-                    
-                
+
+
+
 
                 if (FargoSoulsUtil.HostCheck)
                 {
@@ -171,7 +170,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         }
 
         public override void OnSpawn(IEntitySource source)
-        {   
+        {
             if (FargoSoulsUtil.HostCheck)
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Siblings/Deviantt/DeviAxeSizeup" + Main.rand.Next(1, 3)), Projectile.Center);
             base.OnSpawn(source);

@@ -1,11 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.GameContent.Creative;
-using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -32,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Vanity.SoulGuyVanity
 
         public override void AddRecipes()
         {
-            CreateRecipe().AddIngredient(ModContent.ItemType<Masochist>(), 5).AddTile(TileID.WorkBenches).Register();
+            
         }
     }
 }

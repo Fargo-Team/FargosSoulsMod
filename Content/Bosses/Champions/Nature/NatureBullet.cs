@@ -1,6 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -89,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             target.AddBuff(BuffID.Frostburn, 180);
             //if (WorldSavingSystem.EternityMode)
-                //target.AddBuff(BuffID.Chilled, 180);
+            //target.AddBuff(BuffID.Chilled, 180);
         }
 
         public override void OnKill(int timeLeft)
@@ -126,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             int p = Player.FindClosest(Projectile.Center, 0, 0);
             if (--Projectile.ai[0] < 0 && Projectile.ai[0] > -40 * Projectile.MaxUpdates && p != -1)
             {
-                Asset<Texture2D> line = TextureAssets.Extra[178];
+                Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
                 float opacity = LumUtils.InverseLerp(0, -40 * Projectile.MaxUpdates, Projectile.ai[0]);
                 Main.EntitySpriteDraw(line.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.Cyan * opacity, Projectile.DirectionTo(Main.player[p].Center).ToRotation(), new Vector2(0, line.Height() * 0.5f), new Vector2(1f, 2), SpriteEffects.None);
             }

@@ -1,10 +1,8 @@
-using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Lifelight;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -287,11 +285,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.Red;
                         radius = DecrepitAirstrikeNuke.ExplosionDiameter / 2;
                         maxTime = (int)Projectile.ai[1];
-                        if (Projectile.timeLeft > maxTime)
-                        {
-                            Projectile.timeLeft = maxTime; //otherwise doesn't dissappear faster with ninja, ninja scales timeLeft tick speed
-                        }
-                        alphaModifier = 3;
+                        alphaModifier = 1;
                     }
                     break;
 

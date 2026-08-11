@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;           
+            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
         }
 
         public override void SetDefaults()
@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noMelee = true;
             Item.knockBack = 2f;
             Item.UseSound = SoundID.Item1;
-            Item.value = Item.sellPrice(0, 6);
+            Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<FishStickProj>();

@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             for (int i = 0; i < 1000; i++)
             {
                 Projectile projectile = Main.projectile[i];
-                if (projectile.active && projectile.owner == Projectile.owner && projectile.type == Projectile.type && (projectile.type != 759 || projectile.frame == Main.projFrames[projectile.type] - 1))
+                if (projectile.active && projectile.owner == Projectile.owner && projectile.type == Projectile.type && (projectile.type != ProjectileID.BabyBird || projectile.frame == Main.projFrames[projectile.type] - 1))
                 {
                     if (Projectile.whoAmI > i)
                     {

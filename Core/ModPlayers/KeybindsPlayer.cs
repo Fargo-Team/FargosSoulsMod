@@ -1,14 +1,11 @@
 ﻿using Fargowiltas.Content.UI;
-using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameInput;
-using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -17,7 +14,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
             bool stunned = GoldShell || Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
-            
+
             var keys = FargowiltasSouls.ActiveSkillKeys;
             for (int i = 0; i < keys.Length; i++)
             {
@@ -41,7 +38,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 CombinedUI.ToggleUI<ActiveSkillMenu>();
 
             if (FargowiltasSouls.SoulToggleKey.JustPressed && Player.whoAmI == Main.myPlayer)
-                CombinedUI.ToggleUI<SoulToggler>();
+                CombinedUI.ToggleUI<SoulTogglerUI>();
 
             if (Mash)
             {

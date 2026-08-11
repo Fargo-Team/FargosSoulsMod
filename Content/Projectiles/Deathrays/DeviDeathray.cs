@@ -4,16 +4,14 @@ using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Steamworks;
 using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
-	public class DeviDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
+    public class DeviDeathray : BaseDeathray, IPixelatedPrimitiveRenderer
     {
         const int MaxLength = 3000;
         int Length = 10;

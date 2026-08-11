@@ -1,13 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Fargowiltas.FargoSets;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 {
@@ -20,8 +19,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             [AccessoryEffectLoader.GetEffect<FrigidGraspKeyEffect>()];
 
         public override void SetStaticDefaults()
-        {            
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+        {
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
             Item.defense = 3;
         }
@@ -70,7 +69,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         //public override bool CanRightClick() => true;
         //public override void RightClick(Player player)
         //{
-            //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
+        //player.ReplaceItem(Item, ModContent.ItemType<FrigidGemstoneInactive>());
         //}
     }
     /*

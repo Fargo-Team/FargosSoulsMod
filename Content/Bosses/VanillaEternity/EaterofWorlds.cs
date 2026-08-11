@@ -1,36 +1,21 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Corruption;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EaterOfWorlds;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
-using Humanizer;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Newtonsoft.Json.Linq;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static FargowiltasSouls.Content.Bosses.MutantBoss.MutantBoss;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -230,21 +215,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.damage = (int)(npc.damage * 4.0 / 3.0);
         }
 
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
-        {
-            if (Main.getGoodWorld)
-                cooldownSlot = ImmunityCooldownID.Bosses;
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
-        }
 
         public override bool SafePreAI(NPC npc)
         {
             EModeGlobalNPC.eaterBoss = npc.whoAmI;
-            FargoSoulsGlobalNPC.boss = npc.whoAmI;
 
             //if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 2000)
             //{
-                //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
+            //Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
             //}
 
             if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3500)
@@ -315,8 +293,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 NoSelfDestructTimer--;
             }
-            
-            
+
+
             bool ret = false;
 
             NPC = npc;
@@ -476,8 +454,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (Math.Abs(NPC.Center.X - Target.Center.X) < 700)
                         NPC.position.X += Target.HorizontalDirectionTo(NPC.Center) * 12f;
                 }
-                    
-                    
+
+
             }
             else if (Timer == prepTime + upTime)
             {
@@ -849,7 +827,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 NPC.velocity.X -= NPC.HorizontalDirectionTo(Target.Center) * 0.4f;
                 NPC.velocity.Y += 0.12f;
-                
+
             }
             else
             {
@@ -991,13 +969,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public static Point FindGround(Point p)
         {
-            if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
-            {
-                Point result = LumUtils.FindGroundVertical(p);
-                if (result.X > 0 && result.Y > 0 && WorldGen.InWorld(result.X, result.Y, 2))
-                    return result;
-            }
-            return p;
+            return FargoSoulsUtil.FindGround(p);
         }
         public static Vector2 UnevenGroundFix(Vector2 p, Player target)
         {
@@ -1010,16 +982,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             return p;
         }
         #endregion
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            LocalizedText DeathText = Language.GetText("Mods.FargowiltasSouls.DeathMessage.EOW");
-            if (Main.getGoodWorld)
-            {
-                target.KillMe(PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(target.name)), 999999, 0);
-            }
-        }
 
         public override void LoadSprites(NPC npc, bool recolor)
         {

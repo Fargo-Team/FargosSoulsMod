@@ -1,12 +1,11 @@
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Verlet;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -62,7 +61,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         }
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath12 with { Pitch = -0.3f, MaxInstances = 6 }, Projectile.Center);
             Timer = -15;
 
             for (int i = 0; i < 20; i++)
@@ -100,7 +99,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 if (IdleMovementTimer < 0)
                     IdleMovementTimer = 30; //go back to peering immediately
-                Timer += player.FargoSouls().AttackSpeed;
+                Timer += player.FargoSouls().CachedAttackSpeed;
                 IdleMovementTimer++;
             }
             else
@@ -310,7 +309,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                                 scale.Y *= (emptyspace + height) / height + .05f;
                             }
 
-                            Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                            SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                            if (Main.GameUpdateCount % 30 < 15)
+                                pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                            Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, pulse);
                         }
                     }
                 }

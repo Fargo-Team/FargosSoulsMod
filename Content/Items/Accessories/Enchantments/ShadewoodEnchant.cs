@@ -1,9 +1,6 @@
-﻿using System;
-using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -13,7 +10,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Items.Accessories.Forces.TimberForce;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -92,7 +88,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                         if (count < 10)
                         {
                             player.IncrementCooldown<ShadewoodEffect>(2f / count);
-                            if (Main.rand.NextBool(count) && player.GetCooldown<ShadewoodEffect>() < MaxCharge)
+                            if (Main.rand.NextBool() && player.GetCooldown<ShadewoodEffect>() < MaxCharge)
                             {
                                 int d = Dust.NewDust(npc.position, npc.width, npc.height, ModContent.DustType<ShadewoodDust>(), Scale: 1.5f);
                                 Main.dust[d].customData = player;
@@ -125,14 +121,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("ShadewoodEnchantBuildup", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ShadewoodEnchant").Value, Color.DarkRed,
                     () => (int)Main.LocalPlayer.GetCooldown<ShadewoodEffect>() / (float)MaxCharge, true, activeFunction: player.HasEffect<ShadewoodEffect>);
-            if (!MoltenAuraProj.CombinedAura(player))
+            /*if (!MoltenAuraProj.CombinedAura(player))
             {
                 int visualProj = ModContent.ProjectileType<ShadewoodAuraProj>();
                 if (player.ownedProjectileCounts[visualProj] <= 0)
                 {
                     Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, Vector2.Zero, visualProj, 0, 0, Main.myPlayer);
                 }
-            }
+            }*/
 
         }
         public static float GetScaledDamage(Player player, float sourceDamage)
@@ -154,13 +150,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             bool forceEffect = modPlayer.ForceEffect<ShadewoodEnchant>();
-            if (player.GetCooldown<ShadewoodEffect>() >= MaxCharge && (projectile == null || projectile.type != ModContent.ProjectileType<SuperBlood>()) && player.whoAmI == Main.myPlayer)
+            if (player.GetCooldown<ShadewoodEffect>() >= MaxCharge && player.whoAmI == Main.myPlayer)
             {
                 player.SetCooldown<ShadewoodEffect>(-60);
 
                 Vector2 rot = player.DirectionTo(target.Center);
                 if (projectile != null && projectile.oldVelocity.Length() > 0)
-                    rot = projectile.oldVelocity.ToRotation().ToRotationVector2(); //oldvelocity used to compensate for projs that change vel on hit
+                    rot = projectile.oldVelocity.ToRotation().ToRotationVector2(); //oldvelocity used for projs that change vel on hit
 
                 float dmg = GetScaledDamage(player, baseDamage);
                 Projectile.NewProjectile(player.GetSource_EffectItem<ShadewoodEffect>(), target.Center, rot, ModContent.ProjectileType<SuperBloodCut>(), (int)dmg, 0f, Main.myPlayer, target.whoAmI, forceEffect ? 1 : 0);

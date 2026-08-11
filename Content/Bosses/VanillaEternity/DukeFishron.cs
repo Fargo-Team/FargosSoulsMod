@@ -1,7 +1,7 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron;
 using FargowiltasSouls.Core.Globals;
@@ -70,7 +70,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.damage *= 3;// 1.5);
                 npc.defense *= 30;
             }
-            if (EModeGlobalNPC.spawnFishronEX || Main.getGoodWorld)
+            if (EModeGlobalNPC.spawnFishronEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
 
@@ -87,8 +87,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-
             if (IsEX)
             {
                 npc.buffImmune[ModContent.BuffType<GodEaterBuff>()] = true;
@@ -102,9 +100,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             }
 
-            if (IsEX || Main.getGoodWorld)
+            if (IsEX)
                 npc.GivenName = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.DukeFishronEX.DisplayName");
         }
+        bool Phase2 = false;
 
         public override bool SafePreAI(NPC npc)
         {
@@ -157,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             #region duke ex ai
 
-            if (IsEX || Main.getGoodWorld) //fishron EX
+            if (IsEX) //fishron EX
             {
                 npc.FargoSouls().LifePrevious = int.MaxValue; //cant stop the healing
                 while (npc.buffType[0] != 0)
@@ -390,6 +389,18 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.position += npc.velocity * 0.25f; //fishron regular
                 const int spectralFishronDelay = 3;
+                if (npc.ai[0] >= 5)
+                    Phase2 = true;
+                if (Phase2)
+                {
+                    foreach (var p in Main.ActiveProjectiles)
+                    {
+                        if (p.TypeAlive(ProjectileID.Sharknado) || p.TypeAlive(ProjectileID.SharknadoBolt) || p.TypeAlive(ProjectileID.Cthulunado))
+                        {
+                            p.Kill();
+                        }
+                    }
+                }
                 switch ((int)npc.ai[0])
                 {
                     case -1: //just spawned
@@ -1020,7 +1031,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.lifeMax *= 5;
             npc.lavaImmune = true;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
             {
                 npc.lifeMax *= 5000;//20;//2;
             }
@@ -1043,14 +1054,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron))
             {
                 npc.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
                 npc.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
             }
 
             npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
@@ -1059,7 +1069,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 600);
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -1077,26 +1087,55 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
+            RunEmodeAI = false;
 
-            npc.lavaImmune = true;
-            if (!NPC.downedBoss3)
-                npc.noTileCollide = false;
+        }
+
+        public override void OnSpawn(NPC npc, IEntitySource source)
+        {
+            if (source is EntitySource_Parent e && e.Entity is NPC fish && fish.type == NPCID.DukeFishron && fish.TryGetGlobalNPC(out DukeFishron eFish) && eFish.RunEmodeAI)
+            {
+                RunEmodeAI = true;
+            }
         }
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.OnFire] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
+            if (RunEmodeAI)
+            {
+                npc.lavaImmune = true;
+                npc.buffImmune[BuffID.OnFire] = true;
+            }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            if (RunEmodeAI)
+            {
+                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
+                target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
+            }
+        }
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            bitWriter.WriteBit(RunEmodeAI);
+            if (RunEmodeAI)
+            {
+                bitWriter.WriteBit(npc.lavaImmune);
+                bitWriter.WriteBit(npc.buffImmune[BuffID.OnFire]);
+            }
+        }
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            RunEmodeAI = bitReader.ReadBit();
+            if (RunEmodeAI)
+            {
+                npc.lavaImmune = bitReader.ReadBit();
+                npc.buffImmune[BuffID.OnFire] = bitReader.ReadBit();
+            }
         }
     }
 }

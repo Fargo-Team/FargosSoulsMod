@@ -1,7 +1,9 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,7 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/SwarmDrops", Name);
         public override void SetStaticDefaults()
-        {           
+        {
             ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
         }
 
@@ -22,8 +24,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.damage = 250;
             Item.width = 30;
             Item.height = 10;
-            Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.value = Item.sellPrice(0, 20);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
@@ -41,8 +43,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Eyeleash>())
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerEye"))
+            .AddIngredient<Eyeleash>()
+            .AddIngredient<EnergizerEye>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

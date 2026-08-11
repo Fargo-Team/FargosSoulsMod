@@ -1,7 +1,7 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Item ammo = player.FindAmmo([AmmoID.Arrow, AmmoID.Bullet, AmmoID.Rocket, AmmoID.CandyCorn, AmmoID.Stake]);
             int damage = (int)((UfoMinionEffect.BaseDamage(player) + ammo.damage) * player.ActualClassDamage(DamageClass.Ranged));
             float shotspeed = ammo.shootSpeed + 14;
-            bool sotm = player.FargoSouls().MasochistSoul;
+            bool sotm = player.FargoSouls().SoulofTheMaster;
 
             int switcher = (ammo.ammo == AmmoID.Bullet || ammo.ammo == AmmoID.CandyCorn) ? 1 : (ammo.ammo == AmmoID.Arrow || ammo.ammo == AmmoID.Stake) ? 2 : ammo.ammo == AmmoID.Rocket ? 3 : 4;
             if (player.active && !player.dead && player.FargoSouls().MiniSaucer)

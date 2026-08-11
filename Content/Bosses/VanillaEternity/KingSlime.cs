@@ -3,10 +3,8 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -16,7 +14,6 @@ using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -44,6 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public ref float State => ref NPC.ai[1];
         public ref float Phase => ref NPC.ai[2];
         public ref float Timer => ref NPC.ai[3];
+        public int JumpiesCD;
         public int TeleportCD;
         public int ExplosionCD;
         public float Stretch;
@@ -59,28 +57,35 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             JumpCycle,
             Burst,
             Teleport,
-            Explosion
+            Explosion,
+            Jumpies
         };
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             binaryWriter.Write(DeathTimer);
+            binaryWriter.Write(JumpiesCD);
             binaryWriter.Write(TeleportCD);
             binaryWriter.Write(ExplosionCD);
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 binaryWriter.Write(CustomAI[i]);
             }
-            
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             DeathTimer = binaryReader.ReadInt32();
+            JumpiesCD = binaryReader.ReadInt32();
             TeleportCD = binaryReader.ReadInt32();
             ExplosionCD = binaryReader.ReadInt32();
             for (int i = 0; i < CustomAI.Length; i++)
             {
                 CustomAI[i] = binaryReader.ReadSingle();
             }
+        }
+        public override void SetDefaults(NPC npc)
+        {
+            // base damage is 40
+            npc.damage = 35;
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -90,17 +95,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (DeathTimer >= 0)
             {
                 Stretch = 0;
-                int scale = 1;
-                if (scale != npc.scale)
-                {
-                    npc.position.X += npc.width / 2;
-                    npc.position.Y += npc.height;
-                    npc.scale = scale;
-                    npc.width = Math.Clamp((int)(98f * npc.scale), 32, short.MaxValue);
-                    npc.height = Math.Clamp((int)(92f * npc.scale), 32, short.MaxValue);
-                    npc.position.X -= npc.width / 2;
-                    npc.position.Y -= npc.height;
-                }
 
                 DeathAnimation(npc);
                 if (++DeathTimer >= 300)
@@ -128,7 +122,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     return true; // run vanilla despawn code
                 }
             }
-            
+
             // Scaling (from vanilla)
             float num255 = (float)npc.life / (float)npc.lifeMax;
             num255 = num255 * 0.5f + 0.75f;
@@ -146,7 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             {
                 npc.position.X += npc.width / 2;
                 npc.position.Y += npc.height;
-                var minScale =  33 / 92f;
+                var minScale = 33 / 92f;
                 if (num255 < minScale)
                     num255 = minScale;
                 npc.scale = num255;
@@ -199,6 +193,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
                 case States.Explosion:
                     Explosion();
+                    break;
+                case States.Jumpies:
+                    Jumpies();
                     break;
             }
             if (npc.velocity.Y < 0)
@@ -305,7 +302,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                         }
                     }
-                    
+
                 }
                 else
                 {
@@ -314,7 +311,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else if (NPC.velocity.Y < 18)
                         NPC.velocity.Y += 1;
                 }
-                    
+
             }
             else // after jump
             {
@@ -363,7 +360,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Timer++;
                     NPC.velocity.X *= 0.96f;
                 }
-                    
+
                 NPC.noGravity = NPC.velocity.Y > 0;
                 if (NPC.velocity.Y == 0)
                 {
@@ -454,7 +451,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         teleX = Target.Bottom.X;
                         teleY = Target.Bottom.Y;
                     }
-                        
+
                 }
                 NPC.scale *= 1f - Timer / fadeTime;
 
@@ -463,7 +460,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     float x = teleX - NPC.width / 2;
                     float y = teleY - NPC.height;
-                    int num250 = Dust.NewDust(new Vector2(x, y) + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, new Color(78, 136, 255, 80), 2f);
+                    int num250 = Dust.NewDust(new Vector2(x, y) + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
                     Main.dust[num250].noGravity = true;
                     Dust dust = Main.dust[num250];
                     dust.velocity *= 0.5f;
@@ -497,7 +494,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             // dust at npc position
             for (int num249 = 0; num249 < 10; num249++)
             {
-                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, new Color(78, 136, 255, 80), 2f);
+                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
                 Main.dust[num250].noGravity = true;
                 Dust dust = Main.dust[num250];
                 dust.velocity = (dust.position - NPC.Center).SafeNormalize(Main.rand.NextVector2CircularEdge(1, 1)) * Main.rand.NextFloat(4, 7);
@@ -506,29 +503,24 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             float speedScale = 2f - NPC.GetLifePercent();
             Timer += speedScale;
         }
+        private int explosionTelegraphTime => WorldSavingSystem.MasochistModeReal ? 35 : 70;
         public void Explosion()
         {
-            int telegraphTime = 70;
-            int explosionTime = 70;
-            if (WorldSavingSystem.MasochistModeReal)
-            {
-                telegraphTime /= 2;
-                explosionTime /= 2;
-            }
+            int explosionTime = WorldSavingSystem.MasochistModeReal ? 35 : 70;
             if (Timer == 0)
             {
-                Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, telegraphTime, true, Color.Transparent);
-                p.Spawn();
+                //Particle p = new ExpandingBloomParticle(NPC.Center, Vector2.Zero, Color.Blue, Vector2.One, Vector2.One * 60, explosionTelegraphTime, true, Color.Transparent);
+                //p.Spawn();
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/KingSlime/KSCharge"), NPC.Center);
             }
-            if (Timer == telegraphTime)
+            if (Timer == explosionTelegraphTime)
             {
                 ExplosionProjectiles();
             }
-            if (Timer >= telegraphTime + explosionTime)
+            if (Timer >= explosionTelegraphTime + explosionTime)
             {
                 ResetToJumps();
-                ExplosionCD = 2;
+                ExplosionCD = PhaseTwo ? 1 : 2;
                 return;
             }
             Timer++;
@@ -545,6 +537,79 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     dir = dir.RotatedByRandom(MathHelper.PiOver2 * 0.07f);
 
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + dir * Main.rand.NextFloat(10f, 40f), dir * Main.rand.NextFloat(11f, 18f), ModContent.ProjectileType<KingSlimeBall>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 0.75f), 0f, Main.myPlayer);
+                }
+            }
+        }
+        public void Jumpies()
+        {
+            float up = 12;
+
+            ref float counter = ref CustomAI[1];
+            if (JumpWindup())
+                return;
+
+            float xDir = NPC.HorizontalDirectionTo(Target.Center);
+            if (Timer == 0) // before jump
+            {
+                if (NPC.velocity.Y == 0) // grounded
+                {
+                    int side = 16; // base jump values
+                    NPC.velocity.X = -xDir * side * 0.5f;
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    NPC.netUpdate = true;
+                }
+            }
+            else if (Timer == 1) // during jump
+            {
+                float threshold = 400;
+                float distanceFactor = MathF.Abs(Target.Center.X - NPC.Center.X) / threshold;
+                float accel = 0.35f;
+                if (NPC.velocity.X.NonZeroSign() != xDir || distanceFactor > 1)
+                    NPC.velocity.X += xDir * accel;
+                else
+                    NPC.velocity.X += xDir * accel * distanceFactor;
+                int cap = 14;
+                NPC.velocity.X = MathHelper.Clamp(NPC.velocity.X, -cap, cap);
+                NPC.noGravity = NPC.velocity.Y > 0;
+                if (NPC.velocity.Y == 0)
+                {
+                    //NPC.velocity.X = 0;
+                    Timer = 2;
+                    NPC.netUpdate = true;
+                }
+                else
+                {
+                    if (Math.Abs(NPC.velocity.Y) < 3)
+                        NPC.velocity.Y += 0.4f;
+                    else if (NPC.velocity.Y < 18)
+                        NPC.velocity.Y += 1;
+                }
+
+            }
+            else // after jump
+            {
+                if (counter < 4)
+                {
+                    counter++;
+                    SoundEngine.PlaySound(SoundID.Item154, NPC.position);
+                    NPC.velocity.Y = -up;
+                    Timer = 1;
+                    return;
+                }
+                NPC.velocity.X = 0;
+                Timer++;
+                float delay = 25;
+                if (WorldSavingSystem.MasochistModeReal)
+                {
+                    delay -= 10;
+                }
+                delay += NPC.GetLifePercent() * 25;
+                if (Timer > delay)
+                {
+                    ResetToJumps();
+                    ExplosionCD = PhaseTwo ? 1 : 2;
+                    return;
                 }
             }
         }
@@ -595,16 +660,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ResetState();
                     State = (int)States.Explosion;
                 }
-                return;
             }
-            if (ExplosionCD > 0)
+            else
             {
-                ExplosionCD--;
+                if (ExplosionCD > 0)
+                {
+                    ExplosionCD--;
+                }
+                else if (Main.rand.NextBool(3))
+                {
+                    ResetState();
+                    State = (int)States.Explosion;
+                }
             }
-            else if (Main.rand.NextBool(3))
+
+            if (State == (int)States.Explosion && PhaseTwo)
             {
-                ResetState();
-                State = (int)States.Explosion;
+                if (JumpiesCD == 0)
+                    JumpiesCD++;
+                else
+                {
+                    State = (int)States.Jumpies;
+                    JumpiesCD = 0;
+                }
             }
         }
         public override bool? CanFallThroughPlatforms(NPC npc)
@@ -622,8 +700,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return true;
 
             // Dont do the anim if mutant already exists
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
-                || (ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC mutant) && NPC.AnyNPCs(mutant.Type)) || !SoulConfig.Instance.BossRecolors)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
+                || NPC.AnyNPCs(ModContent.NPCType<Mutant>()) || !SoulConfig.Instance.BossRecolors)
             {
                 return true;
             }
@@ -650,10 +728,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.OnKill(npc);
 
             if (FargoSoulsUtil.HostCheck
-                && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
-                && ModContent.TryFind("Fargowiltas", "Mutant", out ModNPC mutant) && !NPC.AnyNPCs(mutant.Type) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
-            {   
-                
+                && !Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss.MutantBoss>())
+                && !NPC.AnyNPCs(ModContent.NPCType<Mutant>()) && !NPC.AnyNPCs(ModContent.NPCType<ReleasedMutant>()))
+            {
+
                 // manual gore spawn
                 Gore.NewGore(npc.GetSource_FromThis(), npc.Center, -15 * Vector2.UnitY, GoreID.KingSlimeCrown);
 
@@ -692,7 +770,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             ninjaOffset /= 3;
             var ninjaRotation = npc.velocity.X * 0.05f;
             ninjaRotation /= 2;
-            
+
             switch (npc.frame.Y)
             {
                 case 120:
@@ -707,9 +785,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     ninjaOffset.Y -= 6f;
                     break;
             }
-            
-            spriteBatch.Draw(TextureAssets.Ninja.Value, new Vector2(npc.position.X - screenPos.X + npc.width / 2f + ninjaOffset.X, npc.position.Y - screenPos.Y + npc.height / 2f + ninjaOffset.Y), new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
-            
+
+            spriteBatch.Draw(TextureAssets.Ninja.Value, npc.Center - screenPos, new Rectangle(0, 0, TextureAssets.Ninja.Width(), TextureAssets.Ninja.Height()), drawColor, ninjaRotation, TextureAssets.Ninja.Size() / 2f, 1f, SpriteEffects.None, 0f);
+
             // We have to manually set drawing to immediate mode when rendering
             // the NPC normally.  Bestiary icons don't have this requirement.
             if (!npc.IsABestiaryIconDummy && resprite)
@@ -720,7 +798,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             // Can also use npc.type instead.
             var ksTexture = TextureAssets.Npc[NPCID.KingSlime].Value;
-            
+
             // Render KS through DrawData since we need to apply a game shader.
             // We also want to stretch him.
             var frameCount = Main.npcFrameCount[npc.type];
@@ -736,7 +814,25 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             StretchX = MathHelper.Lerp(StretchX, xStretch, 0.3f);
             if (StretchX > 0)
                 scale.X *= 1 - StretchX * 0.42f;
-            
+
+            if (State == (int)States.Explosion)
+            {
+                Vector2 explosionScale = new(0.6f, 2f);
+                Vector2 explosionScale2 = new(1.2f, 0.5f);
+                int punchTime = 24;
+                if (Timer < explosionTelegraphTime - punchTime)
+                {
+                    scale = Vector2.Lerp(scale, explosionScale, MathF.Pow(Timer / (explosionTelegraphTime - punchTime), 0.4f));
+                }
+                else if (Timer < explosionTelegraphTime)
+                {
+                    scale = Vector2.Lerp(explosionScale, explosionScale2, MathF.Pow((Timer - (explosionTelegraphTime - punchTime)) / punchTime, 5f));
+                }
+                else
+                {
+                    scale = Vector2.Lerp(explosionScale2, scale, LumUtils.Saturate(MathF.Pow((Timer - explosionTelegraphTime) / 12, 2f)));
+                }
+            }
             var drawData = new DrawData(ksTexture, npc.Bottom - screenPos + new Vector2(0f, 2f), frame, drawColor /*with { A = 200 }*/, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
             if (resprite)
                 GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);
@@ -744,9 +840,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (resprite)
                 Main.pixelShader.CurrentTechnique.Passes[0].Apply();
 
-            
+
             // Render the crown normally without the shader.
-            var crownTexture = TextureAssets.Extra[39].Value;
+            var crownTexture = TextureAssets.Extra[ExtrasID.KingSlimeCrown].Value;
             var center = npc.IsABestiaryIconDummy ? npc.Bottom - screenPos + new Vector2(212f, 20f) : npc.Center;
 
             var yOffset = (npc.frame.Y / (ksTexture.Height / Main.npcFrameCount[NPCID.KingSlime])) switch
@@ -761,7 +857,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             };
 
             var spriteEffects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            center.Y += npc.gfxOffY - (70f - yOffset) * scale.Y;
+            center.Y += npc.gfxOffY - (78f - yOffset) * scale.Y;
 
             float crownUp = 30 * StretchX;
             spriteBatch.UseBlendState(BlendState.Additive);
@@ -774,18 +870,21 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f * P2Visuals * npc.scale;
                     Color color = Color.Red;
 
-                    spriteBatch.Draw(crownTexture, center + afterimageOffset- screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+                    spriteBatch.Draw(crownTexture, center + afterimageOffset - screenPos - Vector2.UnitY * crownUp, null, color, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
                 }
             }
             spriteBatch.ResetToDefault();
-            
-            spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+
+            if (!npc.IsABestiaryIconDummy)
+                spriteBatch.Draw(crownTexture, center - screenPos - Vector2.UnitY * crownUp, null, drawColor, 0f, crownTexture.Size() / 2f, 1f, spriteEffects, 0f);
+            else
+                spriteBatch.Draw(crownTexture, (npc.Top + new Vector2(0, yOffset + npc.gfxOffY) - screenPos) * Main.UIScale, null, drawColor, 0f, crownTexture.Size() / 2f, 1f * Main.UIScale, spriteEffects, 0f);
             return false;
         }
 
         public void DeathAnimation(NPC npc)
         {
-            
+
             Particle p;
             float scaleMult;
             int screenshake = 3;
@@ -794,28 +893,34 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.noTileCollide = false;
             npc.velocity.Y = npc.velocity.ClampLength(0, 35).Y;
 
-            Vector2 mutantEyePos = npc.Center + new Vector2(-5f, -12f);         
+            Vector2 mutantEyePos = npc.Center + new Vector2(-5f, -12f);
 
             // stall death animation whilst in the air
             if (npc.velocity.Y != 0)
             {
                 DeathTimer--;
-               
+
             }
 
             // Dust
             if (Main.rand.NextBool(5))
-            {          
+            {
                 SoundEngine.PlaySound(npc.HitSound, npc.Center);
             }
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-            Dust.NewDust(npc.TopLeft, npc.width, npc.height, DustID.t_Slime);
+
+            for (int num249 = 0; num249 < 10; num249++)
+            {
+                int num250 = Dust.NewDust(NPC.position + Vector2.UnitX * -20f, NPC.width + 40, NPC.height, DustID.TintableDust, NPC.velocity.X, NPC.velocity.Y, 150, GetRandomDustColor(80), 2f);
+                Main.dust[num250].noGravity = true;
+                Dust dust = Main.dust[num250];
+                dust.velocity = (dust.position - NPC.Center).SafeNormalize(Main.rand.NextVector2CircularEdge(1, 1)) * Main.rand.NextFloat(4, 7);
+            }
 
             if (DeathTimer == 100 || DeathTimer == 200 || DeathTimer == 250)
             {
                 screenshake += 2;
                 FargoSoulsUtil.ScreenshakeRumble(screenshake);
-                SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 0.6f}, npc.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.MutantSword with { Volume = 0.6f }, npc.Center);
             }
 
             // initial charge up
@@ -841,7 +946,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 // explosions
                 if (DeathTimer % 5 == 0)
                 {
-                    if (FargoSoulsUtil.HostCheck) 
+                    if (FargoSoulsUtil.HostCheck)
                     {
                         Vector2 spawnPos = npc.position + new Vector2(Main.rand.Next(npc.width), Main.rand.Next(npc.height));
                         int type = ModContent.ProjectileType<MutantBombSmall>();
@@ -858,6 +963,39 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 FargoSoulsUtil.ScreenshakeRumble(7f);
                 SoundEngine.PlaySound(FargosSoundRegistry.MutantKSKill, npc.Center);
             }
+        }
+
+        public static Color GetRandomDustColor(byte alpha)
+        {
+            Color color = new(0, 80, 255, 100);
+            if (SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode)
+                color = Main.rand.NextFromList(Color.Blue, Color.LightGreen, Color.Magenta, Color.Pink, Color.LightGray, Color.Red);
+            color.A = alpha;
+            return color;
+        }
+
+        public override void Load()
+        {
+            base.Load();
+            On_NPC.VanillaHitEffect += KingSlime_VanillaHitEffect;
+        }
+
+        public static void KingSlime_VanillaHitEffect(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
+        {
+            if (self != null && self.type == NPCID.KingSlime && !Main.gameMenu && WorldSavingSystem.EternityMode && self.TryGetGlobalNPC(out KingSlime ks) && ks.RunEmodeAI)
+            {
+                if (ks.DeathTimer >= 0)
+                    return;
+                else if (SoulConfig.Instance.BossRecolors)
+                {
+                    for (int i = 0; (double)i < dmg / (double)self.lifeMax * 300.0; i++)
+                    {
+                        Dust.NewDust(self.position, self.width, self.height, DustID.TintableDust, hitDirection, -1f, 175, GetRandomDustColor(100));
+                    }
+                    return;
+                }
+            }
+            orig(self, hitDirection, dmg, instantKill);
         }
     }
 }

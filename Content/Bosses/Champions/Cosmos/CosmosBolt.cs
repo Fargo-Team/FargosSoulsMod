@@ -18,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Bolt");
             Main.projFrames[Projectile.type] = 5;
         }
 
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.height = 8;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.PhantasmalBolt;
             Projectile.penetrate = -1;
             Projectile.alpha = 0;
@@ -57,7 +56,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Projectile.frame = 0;
             }*/
 
-            if (WorldSavingSystem.EternityMode && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
+            if (WorldSavingSystem.EternityMode && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>()))
             {
                 float rotation = Projectile.velocity.ToRotation();
                 Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;
@@ -77,7 +76,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -87,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Asset<Texture2D> line = TextureAssets.Extra[178];
+            Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
             float opacity = Projectile.Opacity * 0.75f;
             float lerper = Projectile.timeLeft / (75f * 4);
             float lineLength = MathHelper.SmoothStep(1f, 0f, lerper);

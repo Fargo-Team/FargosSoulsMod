@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void AI()
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
                 && !Main.npc[EModeGlobalNPC.abomBoss].dontTakeDamage)
             {
                 if (Projectile.localAI[0] == 0)

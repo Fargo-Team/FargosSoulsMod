@@ -483,11 +483,6 @@ ShellSmashBuff: {
 	Description: 暂时无法缩壳
 }
 
-CrimsonRegenBuff: {
-	DisplayName: 猩红治愈
-	Description: 你上次的伤口即将恢复
-}
-
 FirstStrikeBuff: {
 	DisplayName: 先发制人
 	Description: 你的下一次攻击将会得到增强
@@ -767,7 +762,49 @@ BabyEarthBuff: {
 	// Description: Baby Earth follows you
 }
 
+DynamiteSquirrelBuff: {
+	// DisplayName: Dynamite Squirrel
+	// Description: The dynamite squirrel will fight for you
+}
+
 GelatinMinionBuff: {
 	// DisplayName: Gelatin Subject
 	// Description: The Gelatin Subject will fight for you
+}
+
+BabyBaronBuff: {
+	// DisplayName: Baronet, The Banished One
+	// Description: Baronet follows you
+}
+
+DeerSinewBuff: {
+	// DisplayName: Deer Sinew
+	/* Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		''' */
+}
+
+AdeptBuff: {
+	// DisplayName: Adept Buff
+	// Description: Increased defense and critical chance
+}
+
+FlonxMountBuff: {
+	// DisplayName: Flonx Mount Buff
+	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	// DisplayName: Destroyer Whip Debuff
+	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
+}
+
+SoulMinionBuff: {
+	// DisplayName: Drifted Spirit
+	// Description: The drifted spirits will fight for you
 }

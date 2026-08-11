@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -19,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public bool flip;
 
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -37,7 +38,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<StyxScythe>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             //Item.noMelee = true; //no melee hitbox
             //Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;
@@ -115,13 +116,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-            .AddIngredient(ModContent.ItemType<BrokenHilt>())
-            .AddIngredient(ModContent.ItemType<AbominableWand>())
+            .AddIngredient<EternalEnergy>(30)
+            .AddIngredient<AbomEnergy>(30)
+            .AddIngredient<DeviatingEnergy>(30)
+            .AddIngredient<BrokenHilt>()
+            .AddIngredient<AbominableWand>()
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

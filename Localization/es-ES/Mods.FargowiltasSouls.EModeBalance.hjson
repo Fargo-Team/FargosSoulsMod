@@ -1,6 +1,3 @@
-// Nerf: "[c/ff0000:Eternity Mode: ]"
-// Buff: "[c/00ff00:Eternity Mode: ]"
-// Neutral: "[c/ffff00:Eternity Mode: ]"
 // Damage: Reduced damage by {0}%
 // DamagePositive: Increased damage by {0}%
 // Speed: Reduced speed by {0}%
@@ -11,9 +8,6 @@
 // ChaosState: Eternity Mode: Reduced damage, defense and damage reduction by 40%
 // RodOfHarmony: Can only be obtained after defeating the Mutant
 // Split: Reduced split frequency
-// WaterBolt: Cannot be used until Skeletron is defeated
-// SpaceGun: Cannot be used until an evil boss is defeated
-// DemonScythe: Reduced damage and speed by 40% until an evil boss is defeated
 // EarlyPotions: Reduced effect until an evil boss is defeated
 // HolyDodge: Dodge cooldown increased to 45 seconds
 // ZenithNone: No nerfs in effect
@@ -21,12 +15,11 @@
 // VampireKnives: Reduced lifesteal rate when above 50% life
 // Zapinator: Cannot receive random damage multipliers
 // CoinGun: Damage of Platinum and Gold Coins heavily reduced, damage of Silver Coins slightly reduced, and damage of Copper Coins increased
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 // OOASet: Set bonus increases minimum summon damage when you attack using other classes
 // MiningHelmet: Increases Undead Miner spawn rates
 // MoonsDrops: Bosses and minibosses drop no items until wave {0}
 // MoonsWaves: Dying decreases wave progress
-// WhipSpeed: Does not benefit from melee speed bonuses
 // WhipStack: Tag damage has reduced effect when stacked
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 // DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -35,7 +28,6 @@
 // MinionStack: Damage of minions diminishes when summoning over 3 copies (effect caps at 12)
 // SummonMulticlass: Summon damage decreases when you attack using other classes (except in OOA)
 // ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
-// IceBarrier: Eternity Mode: 10% reduced damage
 // SwordRework: Reworked broadsword swing animation
 // SpearRework: Reworked spear swing animation
 // PalladiumPikeRework: Greatly increases life regeneration and heal 1 HP (1/2 second cooldown)
@@ -69,7 +61,7 @@
 // AmberStaff: Bolts boomerang back
 // RubyStaff: Bolts split in half after a duration
 // MeleeDamageBugFix: Fixed projectiles not dealing melee damage
-// VortexSet: Stealth lasts up to 10 seconds before going on cooldown
+// VortexSet: Stealth lasts up to 7 seconds before going on cooldown
 // NebulaSet: Increased buff booster spawn cooldown
 // PossessedHatchet: Bounces off and between enemies
 // BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
@@ -79,3 +71,7 @@
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
+// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
+// ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegenPotion: Part of effect is now granted by default

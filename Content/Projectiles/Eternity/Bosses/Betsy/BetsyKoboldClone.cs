@@ -1,9 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -23,94 +23,142 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
-            Projectile.tileCollide = false;
-            Projectile.frame = 2;
-            Projectile.extraUpdates = 1;
+            Projectile.width = 40;
+            Projectile.height = 60;
+            Projectile.tileCollide = true;
+            Projectile.frame = 1;
             Projectile.light = 0.5f;
         }
 
-        Vector2 koboldPos;
+        float Timer = 0;
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            base.ReceiveExtraAI(reader);
+            Timer = reader.ReadInt32();
+        }
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            base.SendExtraAI(writer);
+            writer.Write(Timer);
+        }
 
         public override void AI()
         {
-            Projectile.frame = 1;
-            float timeToExplode = WorldSavingSystem.MasochistModeReal ? 60 : 120;
-            Projectile.ai[2]++;
+            Timer++;
+            if (Timer % 2 == 0)
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Scale: 2f);
 
-            if (Projectile.ai[0] < 0)
+            if (Timer == 1)
             {
-                Projectile.active = false;
-                return;
+                Vector2 target = new Vector2(Projectile.ai[1], Projectile.ai[2]);
+                Projectile.velocity = 12 * Projectile.Center.SafeDirectionTo(target);
+                Projectile.rotation = MathHelper.Pi + Projectile.velocity.ToRotation();
+                Projectile.spriteDirection = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                Projectile.ai[1] = -1;
+                Projectile.ai[2] = 0;
             }
-
-            Projectile owner = Main.projectile[(int)Projectile.ai[0]];
-
-            if (!owner.active || owner.type != ModContent.ProjectileType<BetsyFusedSigil>())
+            else if (Timer > 10)
             {
-                Projectile.active = false;
-                return;
-            }
+                Player p = Main.player[Player.FindClosest(Projectile.position, Projectile.width, Projectile.height)];
+                if (Projectile.ai[1] >= 0)
+                {
+                    if (Projectile.ai[1] < 10)
+                    {
+                        Projectile.velocity *= 0.9f;
+                    }
+                    Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.Center.AngleTo(p.Center), 0.04f);
+                    int dir = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                    Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (MathHelper.PiOver2 * dir);
+                    Projectile.spriteDirection = dir;
+                    if (Projectile.ai[1] > 50)
+                        Projectile.Kill();
+                    Projectile.ai[1]++;
+                    return;
+                }
 
-            if (Projectile.ai[2] % 2 == 0)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, Scale: 1f);
+                float detectRange = 4f * Projectile.height;
+                if (p.Alive())
+                {
+                    if (Projectile.Distance(p.Center) < detectRange)
+                    {
+                        SoundEngine.PlaySound(SoundID.DD2_KoboldIgnite, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.DD2_KoboldFlyerChargeScream, Projectile.Center);
+                        Projectile.ai[1] = 0;
+                    }
+                    else
+                    {
+                        Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.Center.AngleTo(p.Center), 0.01f);
+                        Projectile.velocity.Y = MathF.Max(Projectile.velocity.Y, 4);
+                        int dir = (int)Projectile.HorizontalDirectionTo(Projectile.Center - Projectile.velocity);
+                        Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + (MathHelper.PiOver2 * dir);
+                        Projectile.spriteDirection = dir;
+                    }
 
-            if (Projectile.ai[2] == timeToExplode / 2)
-                SoundEngine.PlaySound(SoundID.DD2_KoboldIgnite, Projectile.Center);
-
-            if (Projectile.ai[2] == 1)
-            {
-                SoundEngine.PlaySound(SoundID.DD2_KoboldIgnite, Projectile.Center);
-                Projectile.velocity = Projectile.DirectionTo(owner.Center) * (Projectile.Distance(owner.Center) / timeToExplode);
-                Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
+                }
             }
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Vector2 auraPos = Projectile.Center;
-            float radius = Projectile.width * 8;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoAssets.WavyNoise;
-            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return false;
-            float timeToExplode = WorldSavingSystem.MasochistModeReal ? 90 : 120;
-            var maxOpacity = 0.9f * Projectile.Opacity * (1 * (Projectile.ai[2] - (0f * timeToExplode)) / timeToExplode);
+            if (Timer > 10 && Projectile.ai[1] >= 0)
+            {
+                float timeToExplode = 50;
+                float progress = Projectile.ai[1] / timeToExplode;
 
-            Vector4 darkColor = Color.Red.ToVector4();
-            Vector4 midColor = Color.Orange.ToVector4();
-            Vector4 lColor = Color.Yellow.ToVector4();
+                Vector2 auraPos = Projectile.Center;
+                float radius = Projectile.width * 4 * progress;
+                var blackTile = TextureAssets.MagicPixel;
+                var diagonalNoise = FargoAssets.WavyNoise;
+                if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                    return false;
 
+                var maxOpacity = 0.9f * Projectile.Opacity * progress;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureExplosionTelegraphShader");
-            borderShader.TrySetParameter("darkColor", darkColor);
-            borderShader.TrySetParameter("midColor", midColor);
-            borderShader.TrySetParameter("lightColor", lColor);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                Vector4 darkColor = Color.Red.ToVector4();
+                Vector4 midColor = Color.Orange.ToVector4();
+                Vector4 lColor = Color.Yellow.ToVector4();
 
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+                ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.NatureExplosionTelegraphShader");
+                borderShader.TrySetParameter("darkColor", darkColor);
+                borderShader.TrySetParameter("midColor", midColor);
+                borderShader.TrySetParameter("lightColor", lColor);
+                borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
+                borderShader.TrySetParameter("radius", radius);
+                borderShader.TrySetParameter("anchorPoint", auraPos);
+                borderShader.TrySetParameter("screenPosition", Main.screenPosition);
+                borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+                borderShader.TrySetParameter("maxOpacity", maxOpacity);
+
+                Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+                Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+                Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+            }
+
+            FargoSoulsUtil.ProjectileWithGlowDraw(Projectile, lightColor, Color.White, 2);
             return false;
         }
 
         public override void OnKill(int timeLeft)
         {
             base.OnKill(timeLeft);
+            SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion, Projectile.Center);
+            for (int i = 0; i < 4; i++)
+            {
+                int goreId = Main.rand.NextFromCollection([GoreID.DD2KoboldFlyerT2_1, GoreID.DD2KoboldFlyerT2_2, GoreID.DD2KoboldFlyerT2_3, GoreID.DD2KoboldFlyerT2_4, GoreID.DD2KoboldFlyerT2_5]);
+                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.UnitY, goreId);
+            }
+            if (FargoSoulsUtil.HostCheck)
+                Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<BetsyFusedSigilProj>(),
+                    Projectile.damage, 0f);
         }
     }
 }

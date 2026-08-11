@@ -1,5 +1,6 @@
 ﻿using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,8 +10,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-using FargowiltasSouls.Core.Systems;
 
 namespace FargowiltasSouls.Content.NPCs
 {
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs
         {
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.NoTownNPCHappiness[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
@@ -49,8 +48,8 @@ namespace FargowiltasSouls.Content.NPCs
             NPC.lifeMax = 250;
             NPC.dontTakeDamageFromHostiles = true;
             NPC.noTileCollide = false;
-            NPC.height = 46;
-            NPC.width = 18;
+            NPC.width = 36;
+            NPC.height = 40;
         }
 
         public override bool CanChat() => true;
@@ -76,13 +75,13 @@ namespace FargowiltasSouls.Content.NPCs
                     NPC.Transform(ModContent.NPCType<Mutant>());
                     WorldSavingSystem.HaveForcedMutantFromKS = true;
                 }
-                    
+
                 int mutant = NPC.FindFirstNPC(ModContent.NPCType<Mutant>());
                 if (mutant != -1)
                 {
                     Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.ReleasedMutant.Introduction");
                 }
-                
+
             }
         }
 
@@ -114,7 +113,7 @@ namespace FargowiltasSouls.Content.NPCs
         public override void AI()
         {
             DrawOffsetY = -2;
-            
+
 
             if (NPC.ai[0] == 1)
             {
@@ -134,7 +133,7 @@ namespace FargowiltasSouls.Content.NPCs
                 }
             }
             if (NPC.ai[0] == 2)
-            {   
+            {
                 if (NPC.ai[1] >= 30)
                 {
                     if (NPC.Center.X < Main.LocalPlayer.Center.X)
@@ -155,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                 }
-                
+
             }
 
             if (NPC.velocity.Y == 0 && landsound == false)
@@ -182,7 +181,7 @@ namespace FargowiltasSouls.Content.NPCs
 
             if (NPC.ai[0] == 2 && ++NPC.ai[1] >= 15)
             {
-                NPC.frame.Y = 2 * frameHeight;               
+                NPC.frame.Y = 2 * frameHeight;
             }
         }
 
@@ -206,9 +205,9 @@ namespace FargowiltasSouls.Content.NPCs
                 }
 
                 Vector2 origin2 = rectangle.Size() / 2f;
-                    spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(5 * NPC.spriteDirection, -45), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
+                spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(5 * NPC.spriteDirection, -45), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
             }
-            
+
             base.PostDraw(spriteBatch, screenPos, drawColor);
         }
 

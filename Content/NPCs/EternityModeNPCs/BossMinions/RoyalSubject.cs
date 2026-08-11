@@ -1,6 +1,4 @@
-﻿using Fargowiltas;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -20,11 +18,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         public int ContactDamageTimer = 0;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Royal Subject");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "皇家工蜂");
-            Main.npcFrameCount[NPC.type] = 7;
+            Main.npcFrameCount[Type] = 7;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type] = NPCID.Sets.SpecificDebuffImmunity[NPCID.QueenBee];
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -43,13 +41,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             NPC.width = 40;
             NPC.height = 40;
-            NPC.aiStyle = 43;
+            NPC.aiStyle = NPCAIStyleID.QueenBee;
             AIType = NPCID.QueenBee;
             NPC.damage = 35;
             NPC.defense = 8;
             NPC.lifeMax = 440;
             NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.DeathSound = SoundID.NPCDeath16 with { Pitch = -0.6f };
             NPC.knockBackResist = 0f;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -69,14 +67,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         }
         public override void AI()
         {
-            if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee)
+            /*if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee)
                 && !NPC.AnyNPCs(NPCID.QueenBee))
             {
                 NPC.life = 0;
                 NPC.HitEffect();
                 NPC.checkDead();
                 return;
-            }
+            }*/
 
             if (ContactDamageTimer < 120)
                 ContactDamageTimer++;
@@ -135,17 +133,33 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
         {
             if (NPC.life <= 0)
             {
-                //SoundEngine.PlaySound(NPC.DeathSound, NPC.Center);
-                for (int i = 0; i < 20; i++)
+                for (int i = 0; i < 12; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Blood);
-                    Main.dust[d].velocity *= 3f;
-                    Main.dust[d].scale += 0.75f;
+                    Dust d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Bee, 2 * hit.HitDirection, -2f);
+                    if (Main.rand.NextBool())
+                    {
+                        d.noGravity = true;
+                        d.scale = 1.5f;
+                    }
+                    else d.scale = 0.8f;
                 }
 
                 for (int i = 303; i <= 308; i++)
                     if (!Main.dedServ)
                         Gore.NewGore(NPC.GetSource_FromThis(), NPC.position + new Vector2(Main.rand.Next(NPC.width), Main.rand.Next(NPC.height)), NPC.velocity / 2, i, NPC.scale / 2);
+            }
+            else
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Dust d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Bee, 2 * hit.HitDirection, -2f);
+                    if (Main.rand.NextBool())
+                    {
+                        d.noGravity = true;
+                        d.scale = 1.5f;
+                    }
+                    else d.scale = 0.8f;
+                }
             }
         }
 

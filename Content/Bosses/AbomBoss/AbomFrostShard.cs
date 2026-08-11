@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             Projectile.width = 10;
             Projectile.height = 10;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.FrostShard;
             Projectile.hostile = true;
             Projectile.timeLeft = 360;
@@ -49,7 +49,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.velocity.X *= 0.95f;
             Projectile.position.Y += Projectile.velocity.Y / 2;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
             {
                 if (Projectile.position.Y > Main.npc[EModeGlobalNPC.abomBoss].Center.Y + (Main.npc[EModeGlobalNPC.abomBoss].localAI[3] == 1 ? 2000 : 1400))
                     Projectile.Kill();

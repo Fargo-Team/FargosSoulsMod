@@ -1,11 +1,13 @@
 ﻿using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Items.Materials;
+using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.BossBags
 {
-    public class AbomBag : BossBag
+    public class AbomBag : BossBag, IFloatingLootItem
     {
         protected override bool IsPreHMBag => false;
 

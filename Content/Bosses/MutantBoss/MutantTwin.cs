@@ -1,15 +1,11 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -130,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                                 }
                             }
 
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, Vector2.Zero, ModContent.ProjectileType<MutantNukeBomb>(), 0, 0f, Projectile.owner);
+                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), center, Vector2.Zero, ModContent.ProjectileType<MutantNukeBomb>(), 0, 0f, Projectile.owner, ai2: Main.rand.Next(0, 365));
                         }
                         for (int i = 0; i < 30; i++)
                         {
@@ -165,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Projectile.frame = 0;
             }
 
-            
+
 
             if (Projectile.frame >= 3)
                 Projectile.frame = 0;

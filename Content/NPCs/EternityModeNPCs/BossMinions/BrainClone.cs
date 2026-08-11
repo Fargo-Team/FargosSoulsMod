@@ -1,13 +1,10 @@
 ﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -19,12 +16,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Brain of Cthulhu");
-            //isplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "克苏鲁之脑");
             Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.BrainofCthulhu];
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
@@ -44,13 +39,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.aiStyle = -1;
 
             NPC.Opacity = 0;
+
+            
         }
 
-        int trueAlpha;
+        public ref float Side => ref NPC.ai[0];
+        public ref float Timer => ref NPC.ai[1];
+        public ref float State => ref NPC.ai[2];
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            return trueAlpha == 0;
+            return NPC.Opacity > 0.6f;
         }
 
         public override void AI()
@@ -75,6 +74,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                 NPC.DelBuff(0);
             }
 
+            Lighting.AddLight(NPC.Center, new Vector3(1, 1, 1));
+
+            if (NPC.Opacity < 0.7f)
+                NPC.Opacity += 0.1f;
+            else
+                NPC.Opacity = 0.7f;
+
             NPC.target = brain.target;
             NPC.damage = brain.damage;
             NPC.defDamage = brain.defDamage;
@@ -84,43 +90,65 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             NPC.lifeMax = brain.lifeMax;
             NPC.knockBackResist = 0;
 
-            NPC.ai[2]++;
-            int time = Main.getGoodWorld ? 110 : 80;
-            if (Main.npc.Any(n => n.TypeAlive<BrainIllusionAttack>() && n.localAI[0] < BrainIllusionAttack.attackDelay))
-                NPC.ai[2] = 9999;
-            if (NPC.ai[2] < time && NPC.HasPlayerTarget)
+            NPC.dontTakeDamage = true;
+
+            Player target = Main.player[brain.target];
+
+            if (target == null)
             {
-                if (NPC.Opacity < 1)
-                    NPC.Opacity += 0.05f;
-                Player player = Main.player[NPC.target];
-                if (brain.GetGlobalNPC<BrainofCthulhu>().ClonefadeDashTimer <= 0 && NPC.ai[1] == 0) // ai1: if has not yet dashed
+                NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                NPC.active = false;
+                return;
+            }
+
+            if (State == 0) // side dash
+            {
+                int outTime = 70;
+                float xMult = 0.5f;
+                if (Timer == 0)
+                    NPC.velocity.X = Side * 25;
+
+                Timer++;
+
+                if (Timer < outTime)
                 {
-                    NPC.velocity *= 0;
-                    NPC.Center = player.Center + (player.Center - brain.Center);
+                    NPC.velocity.X -= Side * xMult;
+
+                    float yDif = target.Center.Y - NPC.Center.Y;
+                    NPC.velocity.Y = MathHelper.Lerp(NPC.velocity.Y, yDif / 15f, 0.05f);
                 }
                 else
                 {
-                    NPC.velocity += NPC.DirectionTo(player.Center) * 0.28f;
-                    NPC.ai[1] = 1; // lock to "dashing state" for rest of duration
+                    NPC.velocity.X -= Side * xMult;
+                    NPC.velocity.Y *= 0.85f;
+
+                    if (Timer > outTime * 4)
+                    {
+                        NPC.active = false;
+                        return;
+                    }
                 }
-                   
             }
-            else
+            else if (State == 1) // roof slam
             {
-                NPC.Opacity -= 0.05f;
-                NPC.damage = 0;
-                if (NPC.Opacity <= 0.05f)
+                NPC.velocity = brain.velocity;
+
+                Timer++;
+                float fadeout = 30;
+                if (Timer > Side - fadeout)
                 {
-                    NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                    NPC.Opacity = MathHelper.Lerp(NPC.Opacity, 0f, (Timer - (Side - fadeout)) / fadeout);
+                }
+                if (Timer > Side)
+                {
                     NPC.active = false;
-                    return;
                 }
             }
         }
 
         public override void FindFrame(int frameHeight)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
             {
                 NPC.frame.Y = Main.npc[EModeGlobalNPC.brainBoss].frame.Y;
             }

@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             .AddIngredient(ItemID.Silk, 10)
             .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 12)
             .AddIngredient(ItemID.PinkGel, 10)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
             .AddTile(TileID.Loom)
 
             .Register();

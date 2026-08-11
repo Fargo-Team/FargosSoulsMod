@@ -1,5 +1,4 @@
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight;
 using FargowiltasSouls.Core.Globals;
@@ -329,7 +328,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             const float radius = 600;
             if (Main.player[npc.target].Distance(targetPos) > radius)
                 targetPos = Main.player[npc.target].Center + Main.player[npc.target].SafeDirectionTo(targetPos) * radius;
-            
+
             /*
             if (AttackTimer < startDelay + 30)
             {

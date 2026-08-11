@@ -1,20 +1,15 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Mono.CompilerServices.SymbolWriter;
-using rail;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -30,14 +25,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
             NPCID.DD2DarkMageT3
         );
 
-        public override void SetDefaults(NPC entity)
+        public override void SetDefaults(NPC npc)
         {
-            base.SetDefaults(entity);
-            int tier = entity.type == NPCID.DD2DarkMageT1 ? 1 : 3;
-            float mult = tier == 1 ? 2 : 1.2f;
-            entity.lifeMax = (int)(entity.lifeMax * mult);
+            base.SetDefaults(npc);
+            int tier = npc.type == NPCID.DD2DarkMageT1 ? 1 : 3;
+            float mult = tier == 1 ? 1.8f : 1f;
+            npc.lifeMax = (int)(npc.lifeMax * mult);
             if (tier == 3)
-                entity.damage = (int)(entity.damage * 0.7f);
+                npc.damage = (int)(npc.damage * 0.7f);
         }
 
         public int AnimState = -1;
@@ -376,6 +371,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 DD2Event.CheckProgress(npc.type);
             }
 
+            for (int i = 0; i < 8; i++)
+            {
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, new Item(ItemID.Heart));
+            }
             base.OnKill(npc);
         }
     }

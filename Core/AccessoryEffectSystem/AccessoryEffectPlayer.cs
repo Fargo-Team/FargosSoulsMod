@@ -1,13 +1,11 @@
 ﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
-using FargowiltasSouls.Core.ModPlayers;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 
@@ -101,7 +99,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 {
                     effect.PostUpdate(Player);
                 }
-                    
+
             }
 
             FargoSoulsPlayer modPlayer = Player.FargoSouls();
@@ -198,8 +196,8 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     effect.OnHitNPCWithProj(Player, proj, target, hit, damageDone);
             }
 
-          //if (proj.minion)// && proj.type != ModContent.ProjectileType<CelestialRuneAncientVision>() && proj.type != ModContent.ProjectileType<SpookyScythe>())
-          //    TryAdditionalAttacks(proj.damage, proj.DamageType);
+            //if (proj.minion)// && proj.type != ModContent.ProjectileType<CelestialRuneAncientVision>() && proj.type != ModContent.ProjectileType<SpookyScythe>())
+            //    TryAdditionalAttacks(proj.damage, proj.DamageType);
 
             OnHitNPCEither(target, hit, proj.DamageType, projectile: proj);
 

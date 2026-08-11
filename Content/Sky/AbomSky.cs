@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Sky
         public override void Update(GameTime gameTime)
         {
             const float increment = 0.01f;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
             {
                 intensity += increment;
                 if (intensity > 1f)
@@ -70,9 +70,9 @@ namespace FargowiltasSouls.Content.Sky
                     blackShader.TrySetParameter("maxOpacity", intensity);
 
                     spriteBatch.End();
-                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-                    Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-                    spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+                    Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+                    spriteBatch.Draw(blackTile.Value, rekt, default);
                     spriteBatch.End();
                     Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
                 }

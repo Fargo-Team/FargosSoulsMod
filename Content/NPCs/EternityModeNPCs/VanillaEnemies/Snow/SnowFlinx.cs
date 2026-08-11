@@ -1,7 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -22,7 +20,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
 
         public int AttackTimer;
         public int State;
-        
+
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
@@ -50,8 +48,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 }
                 State = 1;
 
-                if (Math.Abs(npc.velocity.X) < 15)
-                    npc.velocity.X = npc.direction * (float) Math.Pow(1.1, (AttackTimer - 300));
+                if (Math.Abs(npc.velocity.X) < 8)
+                    npc.velocity.X = npc.direction * (float)Math.Pow(1.1, (AttackTimer - 300));
                 else if (AttackTimer % 2 == 0)
                 {
                     Dust d = Dust.NewDustDirect(npc.Bottom, 0, 0, DustID.Snow);
@@ -70,7 +68,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51, npc.Center);
                     FargoSoulsUtil.ScreenshakeRumble(2f);
-                    npc.velocity = 10 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
+                    npc.velocity = 6 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
                     npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;
                     State = 0;
                     AttackTimer = 0;
@@ -107,8 +105,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 // draw snowball second so it's in front
                 Texture2D sTexture = ModContent.Request<Texture2D>("Terraria/Images/Projectile_109", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle sFrame = new(0, 0, sTexture.Width, sTexture.Height);
-                
-                Main.EntitySpriteDraw(sTexture, npc.Center - screenPos, sFrame, drawColor, npc.rotation, new Vector2(sFrame.Width / 2, sFrame.Height / 2), 3.5f * npc.scale * ((xSpeed)/15f), flip);
+
+                Main.EntitySpriteDraw(sTexture, npc.Center - screenPos, sFrame, drawColor, npc.rotation, new Vector2(sFrame.Width / 2, sFrame.Height / 2), 3.5f * npc.scale * ((xSpeed) / 15f), flip);
                 return false;
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);

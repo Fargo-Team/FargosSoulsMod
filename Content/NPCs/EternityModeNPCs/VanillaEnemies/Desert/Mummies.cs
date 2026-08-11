@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.FargoSouls().AddBuffNoStack(BuffID.Webbed, 60);
+            //target.FargoSouls().AddBuffNoStack(BuffID.Webbed, 60);
         }
 
         public override void OnKill(NPC npc)
@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
 
             if (Main.rand.NextBool(5))
             {
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2; i++)
                     FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.WallCreeper, velocity: new Vector2(Main.rand.NextFloat(-5f, 5f), -Main.rand.NextFloat(10f)));
             }
         }

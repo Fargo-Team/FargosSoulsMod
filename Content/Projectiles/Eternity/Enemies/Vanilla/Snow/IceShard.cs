@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
-            Projectile.ai[0] = (Projectile.ai[0]+1)%5;
+            Projectile.ai[0] = (Projectile.ai[0] + 1) % 5;
             if (Projectile.ai[0] == 0)
                 Projectile.frame = (Projectile.frame + 1) % 3;
             if (Projectile.ai[0] % 2 == 0)

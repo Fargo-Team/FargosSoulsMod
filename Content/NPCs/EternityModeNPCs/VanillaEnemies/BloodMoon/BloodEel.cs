@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -7,6 +6,8 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.BloodMoon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -117,7 +118,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                             SoundEngine.PlaySound(SoundID.NPCDeath13 with { Pitch = 0.8f }, npc.Center);
                             for (int i = 0; i < 6; i++)
                             {
-                                Vector2 vel = (30 - (Math.Abs(i-3)*3)) * Vector2.UnitX.RotatedBy(npc.rotation - MathHelper.PiOver2).RotatedBy(Math.PI / 10 * i - MathHelper.PiOver4);
+                                Vector2 vel = (30 - (Math.Abs(i - 3) * 3)) * Vector2.UnitX.RotatedBy(npc.rotation - MathHelper.PiOver2).RotatedBy(Math.PI / 10 * i - MathHelper.PiOver4);
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, vel, ModContent.ProjectileType<EelDrippler>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.5f), 0, Main.myPlayer);
                             }
                         }
@@ -133,7 +134,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             Player target = Main.player[npc.target];
             AttackTimer++;
             npc.ai[1] = -1;
-            if (target.Alive() && npc.Distance(target.Center) >= 16*20 && AttackTimer >= 180)
+            if (target.Alive() && npc.Distance(target.Center) >= 16 * 20 && AttackTimer >= 180)
             {
                 if (Cycle == true)
                 {
@@ -153,7 +154,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         {
             //speeds up if travelling to destination for too long bc rungod :(
             float speedmult = MathHelper.Lerp(1, 3, (float)AttackTimer / 120f);
-            float coagmult = npc.FargoSouls().BloodDrinker ? 1.5f : 1; 
+            float coagmult = npc.FargoSouls().BloodDrinker ? 1.5f : 1;
             float accel = 0.8f * speedmult * coagmult;
             float decel = 1.3f * speedmult * coagmult;
             float resistance = npc.velocity.Length() * accel / (40 * speedmult * coagmult);
@@ -185,7 +186,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public override void SafeModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
         {
             if (!FargoSoulsUtil.IsSummonDamage(projectile)
-            && !FargoSoulsSets.Projectiles.PierceResistImmune[projectile.type]
+            && !SoulsProjectileSets.PierceResistImmune[projectile.type]
             && !EModeGlobalProjectile.PierceResistImmuneAiStyles.Contains(projectile.aiStyle)
             && !projectile.FargoSouls().IsAHeldProj)
             {
@@ -208,7 +209,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             if (npc.lifeRegen >= 0) return;
             npc.lifeRegen /= 2;
             damage /= 2;
-        } 
+        }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {

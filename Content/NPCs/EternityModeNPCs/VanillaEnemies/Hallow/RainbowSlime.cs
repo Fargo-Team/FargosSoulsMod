@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime;
@@ -9,6 +6,9 @@ using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -47,9 +47,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
             ThirdJumpCount = binaryReader.ReadInt32();
         }
 
+        public override void SetStaticDefaults()
+        {
+            NPCID.Sets.TrailingMode[NPCID.RainbowSlime] = 1;
+        }
+
         public override void OnFirstTick(NPC npc)
         {
-            base.OnFirstTick(npc); 
+            base.OnFirstTick(npc);
             npc.buffImmune[BuffID.Wet] = true;
             if (!SpawnedByOtherSlime)
             {
@@ -148,9 +153,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 {
                     npc.TargetClosest();
                     npc.noTileCollide = true;
-                    npc.velocity.Y = -18;
+                    npc.velocity.Y = SpawnedByOtherSlime ? -14 : -18;
                     int direction = Math.Sign(target.Center.X - npc.Center.X);
-                    int pastPlayer = 2000;
+                    int pastPlayer = SpawnedByOtherSlime ? 1000 : 2000;
                     Vector2 desiredDestination = target.Center + (Vector2.UnitX * pastPlayer * direction);
 
                     //jump arc stolen from old ks
@@ -179,7 +184,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         Vector2 vel = new(Main.rand.NextFloat(-0.5f, 0.5f), 2);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, vel, ModContent.ProjectileType<RainbowSlimeSpike>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.5f), 0f, Main.myPlayer);
                     }
-                    int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ProjectileID.RainbowBack, 0, 1);
+
+                    /*int p = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.velocity, ProjectileID.RainbowBack, 0, 1);
                     if (p != Main.maxProjectiles)
                     {
                         Main.projectile[p].friendly = false;
@@ -187,7 +193,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                         Main.projectile[p].FargoSouls().Rainbow = true;
                         Main.projectile[p].Opacity /= 4;
                         Main.projectile[p].scale = SpawnedByOtherSlime ? 1 : 2;
-                    }
+                    }*/
                 }
                 if (AttackCounter > 90 && Counter == 0)
                     npc.TargetClosest();
@@ -278,7 +284,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 {
                     int type = Main.rand.NextFromList(slimes.ToArray());
                     slimes.Remove(type);
-                    int spawn = NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, 1);
+                    int spawn = NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, NPCID.BlueSlime);
                     Main.npc[spawn].SetDefaults(type);
                     Main.npc[spawn].velocity = new Vector2(5 * i, -14);
                 }
@@ -290,6 +296,28 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
         public float StretchX = 0;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            SpriteEffects effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            if (State == 1 && AttackCounter > 30 && AttackCounter < 120)
+            {
+                Main.instance.LoadProjectile(250);
+                Texture2D rainbow = TextureAssets.Projectile[250].Value;
+                Vector2 origin22 = new(rainbow.Width / 2, 0f);
+                Vector2 npcorigin = npc.Size / 2;
+                int traillength = (npc.scale > 1) ? npc.oldPos.Length - 1 : npc.oldPos.Length - 4;
+                for (int i = traillength; i > 0; i--)
+                {
+                    Vector2 drawpos = npc.oldPos[i] + npcorigin;
+                    if (drawpos != npcorigin)
+                    {
+                        Vector2 prevpos = npc.oldPos[i - 1] + npcorigin;
+                        float rot = (prevpos - drawpos).ToRotation() - (float)Math.PI / 2f;
+                        Vector2 rainbowscale = new(npc.scale, Vector2.Distance(drawpos, prevpos) / rainbow.Height);
+                        Color c = Color.White with { A = 127 } * (1f - i / npc.oldPos.Length);
+                        Main.EntitySpriteDraw(rainbow, drawpos - Main.screenPosition, null, c, rot, origin22, rainbowscale, effects);
+                    }
+                }
+            }
+
             if (!npc.IsABestiaryIconDummy)
             {
                 spriteBatch.End();
@@ -310,7 +338,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 scale.X *= 1 - StretchX * 0.42f;
             float offset = !SpawnedByOtherSlime ? 8f : 4f;
 
-            var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, offset), frame, drawColor, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+            var drawData = new DrawData(t, npc.Bottom - screenPos + new Vector2(0f, offset), frame, drawColor, npc.rotation, frame.Size() * new Vector2(0.5f, 1f), scale, effects);
             GameShaders.Misc["FargowiltasSouls:KingSlime"].Apply(drawData);
             drawData.Draw(spriteBatch);
             Main.pixelShader.CurrentTechnique.Passes[0].Apply();

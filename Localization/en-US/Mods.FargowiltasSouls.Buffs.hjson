@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Mutant Presence
-	Description: Reduces healing received and graze radius, disables certain accessory effects
+	Description: Reduces healing received and graze radius, disables dodges and most accessory minions
 }
 
 SoulBurnBuff: {
@@ -195,7 +195,7 @@ BloodDrinkerBuff: {
 
 BloodthirstyBuff: {
 	DisplayName: Bloodthirsty
-	Description: Hugely increased enemy spawn rate
+	Description: Increased enemy spawn rate
 }
 
 ClippedWingsBuff: {
@@ -215,7 +215,7 @@ DefenselessBuff: {
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Flames of the Cosmos
+	DisplayName: Flames of the Universe
 	Description: The heavens themselves have judged you
 }
 
@@ -487,11 +487,6 @@ ShellSmashBuff: {
 	Description: Sharply raised movement and attack speed
 }
 
-CrimsonRegenBuff: {
-	DisplayName: Crimson Healing
-	Description: Your lifeforce is building up
-}
-
 FirstStrikeBuff: {
 	DisplayName: First Strike
 	Description: Your next attack will be enhanced
@@ -630,7 +625,7 @@ SublimationBuff: {
 }
 
 CoffinTossBuff: {
-	DisplayName: Coffin Toss Buff
+	DisplayName: Coffin Toss
 	Description: ""
 }
 
@@ -680,7 +675,7 @@ StardustBuff: {
 }
 
 AmbrosiaBuff: {
-	DisplayName: Ambrosia Buff
+	DisplayName: Ambrosia
 	Description: +20% damage, +8% damage reduction, increased life regeneration
 }
 
@@ -771,7 +766,49 @@ BabyEarthBuff: {
 	Description: Baby Earth follows you
 }
 
+DynamiteSquirrelBuff: {
+	DisplayName: Dynamite Squirrel
+	Description: The dynamite squirrel will fight for you
+}
+
 GelatinMinionBuff: {
 	DisplayName: Gelatin Subject
 	Description: The Gelatin Subject will fight for you
+}
+
+BabyBaronBuff: {
+	DisplayName: Baronet, The Banished One
+	Description: Baronet follows you
+}
+
+DeerSinewBuff: {
+	DisplayName: Deer Sinew
+	Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		'''
+}
+
+AdeptBuff: {
+	DisplayName: Adept Buff
+	Description: Increased defense and critical chance
+}
+
+FlonxMountBuff: {
+	DisplayName: Flonx Mount Buff
+	Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	DisplayName: Destroyer Whip Debuff
+	Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
+}
+
+SoulMinionBuff: {
+	DisplayName: Drifted Spirit
+	Description: The drifted spirits will fight for you
 }

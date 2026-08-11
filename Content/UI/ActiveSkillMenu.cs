@@ -5,7 +5,6 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,7 +72,7 @@ namespace FargowiltasSouls.Content.UI
                 config.ActiveSkillMenuY = baseOffset.Y - 72;
                 config.OnChanged();
             }
-                
+
             Vector2 offset = new(config.ActiveSkillMenuX, config.ActiveSkillMenuY);
 
             BackPanel = new UIPanel();

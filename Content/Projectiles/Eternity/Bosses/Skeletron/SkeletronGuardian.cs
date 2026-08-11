@@ -4,9 +4,7 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -19,9 +17,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
         public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baby Guardian");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            ProjectileID.Sets.TrailCacheLength[Type] = 8;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 4;
         }
 
@@ -34,7 +31,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-            //CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.timeLeft = 360;
             Projectile.hide = true;
@@ -53,54 +49,43 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
             }
             Projectile.frame = 1;
         }
+        int frame;
         public ref float TargetID => ref Projectile.ai[2];
         public override void AI()
         {
             if (Projectile.Opacity < 1f)
                 Projectile.Opacity += 1 / 15f;
 
-            Projectile.position = Projectile.Center;
-            Projectile.scale = Projectile.Opacity;
-            Projectile.width = (int)(42 * Projectile.scale);
-            Projectile.height = (int)(42 * Projectile.scale);
-            Projectile.Center = Projectile.position;
 
             if (Projectile.localAI[0] == 0)
             {
                 Projectile.localAI[0] = 1;
-                //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
-
-                //SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
-
-                for (int i = 0; i < 50; i++)
-                {
-                    Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                    int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                }
+                frame = Main.rand.Next(3);
             }
 
             if (Projectile.ai[0] == 0)
             {
                 Projectile.velocity -= new Vector2(Projectile.ai[1], 0).RotatedBy(Projectile.velocity.ToRotation());
 
-                if (Projectile.velocity.Length() < 1)
+                int p = (int)TargetID;
+                if (p.IsWithinBounds(Main.maxPlayers))
                 {
-                    int p = (int)TargetID;
-                    if (p.IsWithinBounds(Main.maxPlayers))
+                    if (Projectile.velocity.Length() < 1)
                     {
                         Projectile.velocity = Projectile.SafeDirectionTo(Main.player[p].Center);
                         Projectile.ai[0] = 1f;
                         Projectile.ai[1] = p; //now used for tracking player
                         Projectile.netUpdate = true;
+                    }
 
-                        //SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                    }
-                    else
-                    {
-                        Projectile.Kill();
-                    }
+                    Vector2 dist = Main.player[(int)TargetID].Center - Projectile.Center;
+                    Projectile.direction = Projectile.spriteDirection = dist.X < 0 ? -1 : 1;
+                    Projectile.rotation = dist.ToRotation();
+                }
+                else
+                {
+                    Projectile.Kill();
                 }
             }
             else //weak homing
@@ -115,10 +100,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
                     float targetAngle = vel.ToRotation();
                     Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.055f));
                 }
-            }
 
-            Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
-            Projectile.rotation = Projectile.velocity.ToRotation();
+                Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+                Projectile.rotation = Projectile.velocity.ToRotation();
+            }
 
 
             if (Projectile.Opacity > 0.75f)
@@ -151,7 +136,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
         }
 
@@ -164,7 +148,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Rectangle rectangle = new(46 * (int)frame, frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);

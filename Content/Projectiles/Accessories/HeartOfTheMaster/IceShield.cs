@@ -1,29 +1,25 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using Fargowiltas.Common.Configs;
+﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 {
     public class IceShield : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Flocko);
-        private Vector2 mousePos;
-        private int syncTimer;
 
         public Vector2 VisualCenter;
 
@@ -51,21 +47,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public const int ShatterTime = 45;
         public bool Shattered => ShatterTimer >= ShatterTime;
         public ref float ShatterTimer => ref Projectile.ai[0];
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-        }
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-            }
-        }
 
         public override void AI()
         {
@@ -133,7 +114,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Main.dust[d].velocity = (Main.dust[d].position - player.Center).SafeNormalize(Vector2.UnitX) * Main.rand.NextFloat(7, 9);
                         Main.dust[d].noGravity = true;
                     }
-                        
+
                 }
                 float shatterEnd = 6;
                 if (ShatterTimer >= ShatterTime)
@@ -148,22 +129,9 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
         }
 
-        private Vector2 MousePos(Player player) => player.Center + player.Center.SafeDirectionTo(Main.MouseWorld) * 150;
-
         private void Position(Player player)
         {
-            if (player.whoAmI == Main.myPlayer)
-            {
-                mousePos = MousePos(player);
-
-                if (++syncTimer > 20)
-                {
-                    syncTimer = 0;
-                    Projectile.netUpdate = true;
-                }
-            }
-
-            Vector2 desiredPos = mousePos;
+            Vector2 desiredPos = player.FargoSouls().GetLocalMousePosition(150);
             Projectile.velocity = (desiredPos - Projectile.Center) / 5;
         }
 

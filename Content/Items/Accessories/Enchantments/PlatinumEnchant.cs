@@ -26,6 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().PlatinumEffect = Item;
+            player.FargoSouls().PlatinumVisual = !hideVisual;
         }
 
         public override void AddRecipes()

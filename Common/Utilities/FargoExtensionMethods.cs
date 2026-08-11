@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Misc;
+﻿using FargowiltasSouls.Content.Items.Misc;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Quests;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
@@ -141,10 +142,15 @@ namespace FargowiltasSouls //lets everything access it without using
             => projectile.GetGlobalProjectile<EModeGlobalProjectile>();
         public static FargoSoulsPlayer FargoSouls(this Player player)
             => player.GetModPlayer<FargoSoulsPlayer>();
+        public static PatreonPlayer Patreon(this Player player)
+            => player.GetModPlayer<PatreonPlayer>();
         public static EModePlayer Eternity(this Player player)
             => player.GetModPlayer<EModePlayer>();
         public static AccessoryEffectPlayer AccessoryEffects(this Player player)
             => player.GetModPlayer<AccessoryEffectPlayer>();
+        public static DeviQuestModPlayer QuestPlayer(this Player player)
+            => player.GetModPlayer<DeviQuestModPlayer>();
+
         public static bool ForceEffect<T>(this Player player) where T : AccessoryEffect
         {
             Item item = player.EffectItem<T>();
@@ -159,9 +165,10 @@ namespace FargowiltasSouls //lets everything access it without using
         public static bool TypeAlive(this Projectile projectile, int type) => projectile.Alive() && projectile.type == type;
         public static bool TypeAlive<T>(this Projectile projectile) where T : ModProjectile => projectile.Alive() && projectile.type == ModContent.ProjectileType<T>();
         public static bool TypeAlive(this NPC npc, int type) => npc.Alive() && npc.type == type;
+        public static bool TypeAlive(this NPC npc, int[] types) => npc.Alive() && types.Contains(npc.type);
         public static bool TypeAlive<T>(this NPC npc) where T : ModNPC => npc.Alive() && npc.type == ModContent.NPCType<T>();
 
-        public static bool Hostile(this NPC npc) => npc.active && !npc.townNPC && !npc.friendly && !npc.CountsAsACritter && npc.life > 10 && npc.type != NPCID.TargetDummy;
+        public static bool Hostile(this NPC npc) => npc.active && !npc.townNPC && !npc.friendly && !npc.CountsAsACritter && npc.lifeMax > 10 && npc.type != NPCID.TargetDummy;
 
         public static Texture2D GetTexture(this NPC npc) => TextureAssets.Npc[npc.type].Value;
         public static Texture2D GetTexture(this Projectile projectile) => TextureAssets.Projectile[projectile.type].Value;
@@ -173,6 +180,36 @@ namespace FargowiltasSouls //lets everything access it without using
             int sizeY = texture.Height / Main.projFrames[projectile.type]; //ypos of lower right corner of sprite to draw
             int frameY = projectile.frame * sizeY;
             return new(0, frameY, texture.Width, sizeY);
+        }
+
+        /// <summary>
+        /// Checks whether the NPC is a bestiary dummy. <para/>
+        /// Additionally checks if the NPC is the preview portrait or the full portrait.
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="preview"></param>
+        /// <returns></returns>
+        public static bool IsBestiaryDummy(this NPC npc, bool preview, out bool hovered)
+        {
+            if (!npc.IsABestiaryIconDummy || npc.FargoSouls().IsABestiaryPreview == null)
+            {
+                hovered = false;
+                return false;
+            }
+            hovered = npc.FargoSouls().BestiaryHovered;
+            bool value = npc.FargoSouls().IsABestiaryPreview.Value;
+            return !value ^ preview;
+        }
+
+        /// <summary>
+        /// Checks if the entity has line of sight to the given position
+        /// </summary>
+        /// <param name="npc"></param>
+        /// <param name="sightPosition"></param>
+        /// <returns></returns>
+        public static bool HasLineOfSight(this Entity entity, Vector2 sightPosition)
+        {
+            return Collision.CanHitLine(entity.Center, 1, 1, sightPosition, 1, 1);
         }
 
         /// <summary>
@@ -264,13 +301,13 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static float ActualClassDamage(this Player player, DamageClass damageClass)
             => player.GetTotalDamage(damageClass).Additive * player.GetTotalDamage(damageClass).Multiplicative;
-        public static bool IsWeapon(this Item item)
+        public static bool IsWeapon(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0 && item.pick == 0 && item.axe == 0 && item.hammer == 0) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0))) || item.type == ItemID.CoinGun; // I HATE COIN GUN GRAAAAAAAAAAAAAAAAGHHHHHHHHHHHH
         }
-        public static bool IsWeaponWithDamageClass(this Item item)
+        public static bool IsWeaponWithDamageClass(this Item item, bool allowTools = true)
         {
-            return (item.damage > 0 && item.DamageType != DamageClass.Default && item.pick == 0 && item.axe == 0 && item.hammer == 0) || item.type == ItemID.CoinGun;
+            return (item.damage > 0 && (allowTools || (item.pick == 0 && item.axe == 0 && item.hammer == 0)) && item.DamageType != DamageClass.Default) || item.type == ItemID.CoinGun;
         }
         /// <summary>
         /// Lower bound is 0 and inclusive, cap is exclusive
@@ -294,24 +331,33 @@ namespace FargowiltasSouls //lets everything access it without using
         /// <param name="damageClass"></param>
         /// <returns></returns>
         public static float ActualClassCrit(this Player player, DamageClass damageClass)
-            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.FargoSouls().MinionCrits)
+            => (damageClass == DamageClass.Summon || damageClass == DamageClass.SummonMeleeSpeed) && !(player.CanSummonsCrit())
             ? 0
             : player.GetTotalCritChance(damageClass);
 
-        private static readonly FieldInfo? _critOverrideField =
-            typeof(NPC.HitModifiers).GetField("_critOverride", LumUtils.UniversalBindingFlags);
+        internal static readonly FieldInfo? _critOverrideField =
+            typeof(NPC.HitModifiers).GetField("_critOverride", FargoSoulsUtil.UniversalBindingFlags);
         /// <summary>
         /// Allows tweaking _critOverride directly to get around its restrictions.
-        /// True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.
-        /// Null by default.
+        /// <br/>True forces a crit, false forces non-crit, null disables forced crit/non-crit behaviour.
+        /// <br/>_critOverride is null by default.
         /// </summary>
         /// <param name="modifiers"></param>
+        /// <param name="_critOverride"></param>
         public static void SetCritOverride(ref this NPC.HitModifiers modifiers, bool? _critOverride = null)
         {
             object? unboxedModifiers = modifiers;
             _critOverrideField?.SetValue(unboxedModifiers, _critOverride);
             modifiers = (NPC.HitModifiers)unboxedModifiers;
         }
+
+        /// <summary>
+        /// Returns whether summmons are capable of critical hits.
+        /// </summary>
+        /// <param name="player"></param>
+        /// <returns></returns>
+        public static bool CanSummonsCrit(this Player player)
+            => player.FargoSouls().SummonCrits;
 
         public static bool FeralGloveReuse(this Player player, Item item)
             => player.autoReuseGlove && (item.CountsAsClass(DamageClass.Melee) || item.CountsAsClass(DamageClass.SummonMeleeSpeed));
@@ -390,8 +436,8 @@ namespace FargowiltasSouls //lets everything access it without using
         public static Rectangle ToTileCoords(this Rectangle rectangle) => new(rectangle.X / 16, rectangle.Y / 16, rectangle.Width / 16, rectangle.Height / 16);
 
         /// <summary>
-        /// Checks ProjectileID.Sets.CultistIsResistantTo[projectile.type] for homing.
-        /// Additionally, allows manual checking specific projectile behaviours dynamically for homing.
+        /// Checks <see cref="ProjectileID.Sets.CultistIsResistantTo"/> for homing.
+        /// <br/>Additionally, allows manual checking specific projectile behaviours dynamically for homing.
         /// </summary>
         /// <param name="projectile"></param>
         /// <param name="player"></param>
@@ -443,6 +489,12 @@ namespace FargowiltasSouls //lets everything access it without using
                     break;
             }
             return false;
+        }
+
+        public static void ResetToDefault(this SpriteBatch spriteBatch, bool ui = false)
+        {
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, ui ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix);
         }
     }
 }

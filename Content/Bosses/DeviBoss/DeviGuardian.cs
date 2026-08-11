@@ -5,7 +5,6 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -48,6 +47,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Projectile.localAI[0] = 1;
                 //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
+                Projectile.ai[1] = Main.rand.Next(3);
 
                 SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
 
@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             //target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
         }
 
@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);

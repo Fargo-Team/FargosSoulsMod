@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -25,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
 
@@ -52,7 +53,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     public class TimsInspectEffect : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        public override bool ActiveSkill =>  true;
+        public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<TimsConcoction>();
 
         public override void ActiveSkillJustPressed(Player player, bool stunned)

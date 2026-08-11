@@ -1,21 +1,19 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using Fargowiltas.Content.Items.Vanity;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
 using FargowiltasSouls.Content.Items.Armor.Gaia;
 using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using FargowiltasSouls.Content.Items.Armor.Styx;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.PlayerDrawLayers;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using FargowiltasSouls.Content.Rarities;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -30,7 +28,26 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 4));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ArmorIDs.Head.Sets.DrawHead[EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head)] = false;
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Player player = drawInfo.drawPlayer;
+
+            Texture2D texture = TextureAssets.Item[Type].Value;
+
+            Vector2 Position = drawData.position
+                + new Vector2(-1 * player.direction, player.gravDir == 1 ? -6 : 17)
+                + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
+
+            Rectangle frame = Main.itemAnimations[Type].GetFrame(texture);
+
+            drawData = new(texture, Position, frame, drawInfo.drawPlayer.GetImmuneAlphaPure(Color.White, drawInfo.shadow), drawInfo.drawPlayer.headRotation, frame.Size() / 2f, 1, drawInfo.playerEffect)
+            { shader = player.cHead };
+            drawInfo.DrawDataCache.Add(drawData);
+            return false;
         }
 
         public override void SetDefaults()
@@ -53,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
             player.manaCost -= 0.25f;
             player.ammoCost75 = true;
 
-            
+
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -81,7 +98,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         {
             player.AddEffect<MasoAbom>(item);
             player.AddEffect<MasoRing>(item);
-            player.AddBuff(ModContent.BuffType<MutantPowerBuff>(), 2);
 
             player.FargoSouls().MutantSetBonusItem = item;
             player.FargoSouls().GodEaterImbue = true;
@@ -91,11 +107,11 @@ namespace FargowiltasSouls.Content.Items.Armor.Eternal
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NekomiHood>())
-            .AddIngredient(ModContent.ItemType<GaiaHelmet>())
-            .AddIngredient(ModContent.ItemType<StyxCrown>())
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 8)
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddIngredient<NekomiHood>()
+            .AddIngredient<GaiaHelmet>()
+            .AddIngredient<StyxCrown>()
+            .AddIngredient<EternalEnergy>(8)
+            .AddTile<CrucibleCosmosSheet>()
             .Register();
         }
     }

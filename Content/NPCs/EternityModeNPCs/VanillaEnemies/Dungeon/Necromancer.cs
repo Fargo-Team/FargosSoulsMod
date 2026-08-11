@@ -1,16 +1,11 @@
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using System;
-using System.ComponentModel;
 using System.IO;
-using System.Security.Cryptography.X509Certificates;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
@@ -31,7 +26,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 Vector2 spot = Main.player[npc.target].Center;
                 Vector2 tile = Vector2.Zero;
-                if (npc.AI_AttemptToFindTeleportSpot(ref tile, (int)spot.X / 16, (int)spot.Y / 16) )
+                if (npc.AI_AttemptToFindTeleportSpot(ref tile, (int)spot.X / 16, (int)spot.Y / 16))
                 {
                     npc.ai[2] = tile.X;
                     npc.ai[3] = tile.Y;
@@ -46,7 +41,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (npc.ai[2] != 0)
             {
                 tpDust();
-                npc.Center = new Vector2(npc.ai[2] * 16 + 8, npc.ai[3]*16 - npc.height/2);
+                npc.Center = new Vector2(npc.ai[2] * 16 + 8, npc.ai[3] * 16 - npc.height / 2);
                 npc.netOffset *= 0;
                 npc.velocity = Vector2.Zero;
                 npc.ai[2] = 0;
@@ -54,7 +49,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 npc.netUpdate = true;
                 npc.ai[1] = 1;
                 tpDust();
-                if (FargoSoulsUtil.HostCheck) {
+                if (FargoSoulsUtil.HostCheck)
+                {
                     int guys = Main.rand.Next(2, 4);
                     for (int i = 0; i < guys; i++)
                     {
@@ -109,7 +105,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         }
         public override void AI(NPC npc)
         {
-            
+
             base.AI(npc);
         }
     }
@@ -119,7 +115,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             return new NPCMatcher().MatchTypeRange([.. Necromancer.Spawnees, .. AngryBones.AllBones]);
         }
-        
+
         public override bool InstancePerEntity => true;
 
         public int AnimTimer = 0;
@@ -134,7 +130,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             Owner = binaryReader.Read7BitEncodedInt();
         }
-        
+
         public override void OnFirstTick(NPC npc)
         {
             if (Owner >= 0)
@@ -178,7 +174,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         {
             if (Owner >= 0)
             {
-                return immuneTimer == 0;
+                return immuneTimer == 0 ? base.CanBeHitByProjectile(npc, projectile) : false;
             }
             return base.CanBeHitByProjectile(npc, projectile);
         }
@@ -188,7 +184,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 return base.CanHitPlayer(npc, target, ref cooldownSlot);
             }
-            return AnimTimer < 60;
+            return AnimTimer < 60 && base.CanHitPlayer(npc, target, ref cooldownSlot);
         }
         public override bool SafePreAI(NPC npc)
         {
@@ -197,7 +193,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 return base.SafePreAI(npc);
             }
             npc.DelBuff(0);
-            if (Main.rand.Next(2) == 0)
+            if (Main.rand.NextBool(2))
             {
                 int d = Dust.NewDust(new Vector2(npc.position.X, npc.position.Y + 2f), npc.width, npc.height, DustID.ShadowbeamStaff);
                 Dust dust = Main.dust[d];
@@ -205,11 +201,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 dust.velocity.Y *= 0.5f;
             }
             //int animationTime = 60;
-            if (AnimTimer < 60+1)
+            if (AnimTimer < 60 + 1)
             {
                 AnimTimer++;
             }
-            
+
             if (immuneTimer > 0)
             {
                 immuneTimer--;
@@ -224,7 +220,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 float x = AnimTimer / 30f;
                 npc.velocity = new Vector2(0, 0);
-                npc.Center = Vector2.Lerp(start, start + new Vector2(0, -npc.height/2), 1 - MathF.Pow(1 - x, 5));
+                npc.Center = Vector2.Lerp(start, start + new Vector2(0, -npc.height / 2), 1 - MathF.Pow(1 - x, 5));
                 npc.behindTiles = true;
                 return false;
             }
@@ -237,7 +233,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 }
                 float x = (AnimTimer - (30)) / (10f);
                 npc.velocity = new Vector2(0, 0);
-                npc.Center = Vector2.Lerp(start + new Vector2(0, -npc.height / 2),start + new Vector2(0, -npc.height), x);
+                npc.Center = Vector2.Lerp(start + new Vector2(0, -npc.height / 2), start + new Vector2(0, -npc.height), x);
                 npc.behindTiles = true;
                 return false;
             }

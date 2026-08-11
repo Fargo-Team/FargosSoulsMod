@@ -1,13 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<DebuffInstallKeyEffect>()];
+            [AccessoryEffectLoader.GetEffect<AgitatingLensInstall>()];
 
 
         public override void SetDefaults()
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(gold: 1);
         }
 
@@ -34,62 +33,35 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
 
-            player.AddEffect<AgitatingLensEffect>(Item);
             player.AddEffect<AgitatingLensInstall>(Item);
-            player.AddEffect<DebuffInstallKeyEffect>(Item);
-        }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Magic;
-            tooltipColor = null;
-            scaling = null;
-            return AgitatingLensEffect.BaseDamage(Main.LocalPlayer);
-        }
-    }
-    public class AgitatingLensEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
-        public override bool ExtraAttackEffect => true;
-        public static int BaseDamage(Player player) => (int)(18 * player.ActualClassDamage(DamageClass.Magic));
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (player.IncrementCooldownTowards<AgitatingLensEffect>(1, 60))
-            {
-                if ((Math.Abs(player.velocity.X) >= 5 || Math.Abs(player.velocity.Y) >= 5) && player.whoAmI == Main.myPlayer)
-                {
-                    player.SetCooldown<AgitatingLensEffect>(0);
-                    if (!modPlayer.SupremeDeathbringerFairy)
-                        Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, player.velocity * 0.1f, ModContent.ProjectileType<BloodScytheFriendly>(), BaseDamage(player), 5f, player.whoAmI);
-                    else if (modPlayer.IsDashingTimer == 0 && !modPlayer.SpecialDash)
-                    {
-                        for (int i = 0; i < Main.rand.Next(1, 3); i++)
-                        {
-                            Vector2 vel = -player.velocity + new Vector2(Main.rand.NextFloat(-1, 1), Main.rand.NextFloat(-6, -4));
-                            Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, vel, ModContent.ProjectileType<KingSlimeBallFriendly>(), SupremeDashEffect.BaseDamage(player), 5f, player.whoAmI, ai2: 1);
-                        }
-                    }
-                }
-            }
+            player.AddEffect<LensDashBoost>(Item);
         }
     }
     public class AgitatingLensInstall : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
-        
-    }
-    public class DebuffInstallKeyEffect : AccessoryEffect
-    {
         public override Header ToggleHeader => null;
         public override bool ActiveSkill => true;
         public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
+
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
-            if (stunned)
-                return;
-            player.FargoSouls().DebuffInstallKey();
+            if (!player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>()) && !player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
+            {
+                SoundEngine.PlaySound(SoundID.Item119, player.Center);
+                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), LumUtils.SecondsToFrames(8f));
+                player.FargoSouls().BerserkedFromAgitation = true;
+                for (int i = 0; i < 60; i++)
+                {
+                    int index2 = Dust.NewDust(player.position, player.width, player.height, DustID.RedTorch, 0f, 0f, 0, default, 3f);
+                    Main.dust[index2].noGravity = true;
+                    Main.dust[index2].velocity *= 9;
+                }
+            }
         }
+    }
+    public class LensDashBoost : AccessoryEffect
+    {
+        public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
+        public override int ToggleItemType => ModContent.ItemType<AgitatingLens>();
     }
 }

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -12,12 +12,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinSlamShockwave : ModProjectile
     {
-        //public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public override string Texture => FargoAssets.GetAssetString("Content/Bosses/CursedCoffin", Name);
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 12;
             ProjectileID.Sets.TrailingMode[Type] = 2;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -58,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 oldPos = Projectile.position;
             // lock on block grid
             Projectile.position.Y = (MathF.Floor((Projectile.position.Y + Projectile.height) / 16) * 16) - Projectile.height;
-             
+
             int i = 0;
             const int maxIter = 10;
             do
@@ -98,14 +99,13 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             //modifiers.Null();
-            if (Main.getGoodWorld)
-                modifiers.Knockback *= 0;
+
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (Main.getGoodWorld)
-                target.AddBuff(BuffID.Dazed, 60 * 2);
+
         }
+        public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)
         {
             float rotation = Projectile.rotation;
@@ -124,16 +124,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
             {
-                Color oldColor = Color.White;
+                Color oldColor = Projectile.GetAlpha(lightColor);
                 oldColor *= 0.5f;
                 oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2 + offset;
                 float oldRot = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture, oldPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(oldColor),
+                Main.EntitySpriteDraw(texture, oldPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, oldColor,
                     oldRot, origin, scale, spriteEffects, 0);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(Color.White),
+            Main.EntitySpriteDraw(texture, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, Projectile.GetAlpha(lightColor),
                     rotation, origin, scale, spriteEffects, 0);
 
             return false;

@@ -1,18 +1,12 @@
-using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -117,7 +111,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         for (int j = 0; j < 5; j++)
                         {
-                            Dust.NewDust(new Vector2(goreX, i), 32, 32, 5, (float)Main.rand.Next(-60, 61) * 0.1f, (float)Main.rand.Next(-60, 61) * 0.1f);
+                            Dust.NewDust(new Vector2(goreX, i), 32, 32, DustID.Blood, (float)Main.rand.Next(-60, 61) * 0.1f, (float)Main.rand.Next(-60, 61) * 0.1f);
                         }
                         Vector2 vel = new Vector2((float)Main.rand.Next(-80, 81) * 0.1f, (float)Main.rand.Next(-60, 21) * 0.1f);
                         vel.X -= 7 * direction; //so they dont fall in your way

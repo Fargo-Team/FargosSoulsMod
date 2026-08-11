@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Collections.Generic;
-using System.Security.Cryptography.Pkcs;
 using Terraria;
 using static FargowiltasSouls.Core.Systems.DashManager;
 
@@ -9,41 +8,37 @@ namespace FargowiltasSouls.Core.ModPlayers
 {
     public partial class FargoSoulsPlayer
     {
-        public Item QueenStingerItem;
+        #region armor
+        public Item MutantSetBonusItem;
+        public bool GodEaterImbue;
+        public bool AbomMinion;
+        public bool PhantasmalRing;
         public bool EridanusSet;
         public bool EridanusEmpower;
         public int EridanusTimer;
         public bool GaiaSet;
         public bool GaiaOffense;
-        public bool StyxSet;
-        public int StyxMeter;
-        public int StyxTimer;
-        public int StyxAttackReadyTimer;
-        public bool NekomiSet;
-        public int NekomiMeter;
-        public int NekomiTimer;
-        public int NekomiHitCD;
-        public int NekomiAttackReadyTimer;
-        public const int SuperAttackMaxWindow = 30;
+        #endregion
 
-        public int RunicRitualManaGoal;
-        public int RunicRitualManaStored;
-        public int RunicRitualTime;
-
-        public bool SupersonicDodge;
-
-        //        //minions
+        #region minions
+        public bool SquirrelMinion;
+        public bool SoulMinion;
         public bool BrainMinion;
         public bool EaterMinion;
         public bool PixieMinion;
         public bool BigBrainMinion;
         public bool DukeFishron;
         public bool GelatinMinion;
+        public HashSet<int> GelatinMinions = new(0);
+        public bool OmniscienceMinion;
+        public bool JungleKeyMinion;
+        #endregion
 
-        //mount
+        #region mount
         public bool SquirrelMount;
+        #endregion
 
-        //pet
+        #region pet
         public bool SeekerOfAncientTreasures;
         public bool AccursedSarcophagus;
         public bool BabySilhouette;
@@ -59,6 +54,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MiniCoffin;
         public bool MiniTrojanSquirrel;
         public bool BabyEarth;
+        public bool BabyBaron;
+        #endregion
 
         #region enchantments
 
@@ -67,7 +64,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool CosmosForce;
         public bool LifeForceActive;
         public float AncientShadowCounter;
-        public NPC AncientShadowTarget;
 
         public int TimeSinceHurt;
 
@@ -76,7 +72,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool WoodEnchantDiscount;
         //force of terra
         public bool GuardRaised;
-        public int ParryDebuffImmuneTime;
         public int ShieldCooldownMax;
         public bool LavaWet;
         public float TinCritMax = 25;
@@ -87,8 +82,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ChlorophyteEnchantActive = false;
         public bool MonkEnchantActive = false;
         public bool ShinobiEnchantActive = false;
+        public bool CanShinobiTeleport;
 
-        public bool TitaniumDRBuff;
+        public bool TitaniumDR;
         public bool TitaniumCD;
         public Item SquireEnchantItem;
         public bool ValhallaEnchantActive = false;
@@ -97,6 +93,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public static int NinjaDecrementMaxCD = 20;
 
         public Item PlatinumEffect;
+        public bool PlatinumVisual;
         public float MythrilTimer;
         public int MythrilDelay;
         public int MythrilSoundCooldown;
@@ -107,8 +104,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool GalacticMinionsDeactivatedBuffer = false; // Needed to make sure the item effect is applied during the entirety of the update cycle, so it doesn't miss anything
 
         public int DeactivatedMinionEffectCount = 0;
-
-        public int CrimsonRegenAmount;
 
         public List<int> ForbiddenTornados = [];
         public List<int> ShadowOrbs = [];
@@ -155,11 +150,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public int DashCD;
 
-        public bool SnowVisual;
-        public bool MinionCrits;
         //public bool squireReduceIframes;
         public bool FreezeTime;
         public int freezeLength;
+        public int PalladiumDisable;
+
+        public bool MoltenAmplified;
 
         public int HallowRepelTime;
         public float TurtleShellHP = TurtleEffect.TurtleShellMaxHP;
@@ -173,114 +169,147 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public bool MiningImmunity;
 
+        public bool AnglerEnchant;
+
         public HashSet<int> ForceEffects = [];
 
         #endregion
 
-        //        //soul effects
+        # region soul effects
+
+        //universe soul
         public bool MeleeSoul;
         public bool MagicSoul;
         public bool RangedSoul;
         public bool SummonSoul;
+        public bool UniverseSoul;
+        public bool UniverseSoulBuffer; // Needed to make sure the item effect is applied during the entirety of the update cycle, so it doesn't miss anything
+
+        //dimension soul
         public bool ColossusSoul;
         public bool SupersonicSoul;
+        public bool SupersonicDodge;
+        public bool AeolusBootEffects;
+        public bool ZephyrusBootEffects;
         public bool WorldShaperSoul;
         public bool FlightMasterySoul;
-        public int FlightSoulWingFrameX;
+        public int wingFrameX;
         public bool BuilderMode;
         public bool DimensionSoul;
-        public bool UniverseSoul;
-        public bool UniverseSoulBuffer;  // Needed to make sure the item effect is applied during the entirety of the update cycle, so it doesn't miss anything
-        public bool UniverseCore;
-        public bool FishSoul1;
-        public bool FishSoul2;
+        public bool TrawlerSoul;
+
         public bool TerrariaSoul;
+
         public bool VoidSoul;
         public bool Eternity;
         public float TinEternityDamage;
 
         public int MinionSlotsNonstack;
         public int SentrySlotsNonstack;
+        #endregion
 
-        //maso items
+        #region eternity items
+
+        // supreme deathbringer fairy
         public Item SlimyShieldItem;
-        public bool SlimyShieldFalling;
+        public bool OnGround;
+        public bool Falling;
         public bool BerserkedFromAgitation = false;
-        public Item RottingHeartItem;
-        public int GuttedHeartCD = 60; //should prevent spawning despite disabled toggle when loading into world
+        public Item QueenStingerItem;
         public Item NecromanticBrewItem;
-        public float NecromanticBrewRotation;
+        public bool SkeletronArms;
+        public bool SupremeDeathbringerFairy;
+
         public int IsDashingTimer;
         public bool DeerSinewNerf;
-        public bool PureHeart;
+
+        // pure heart
+        public Item RottingHeartItem;
+        public int GuttedHeartCD = 60; //should prevent spawning despite disabled toggle when loading into world
         public bool PungentEyeballMinion;
+        public bool PungentEyeball;
+        public Item GelicWingsItem;
+        public bool PureHeart;
+
+        //lithospheric lantern
+        public bool LanternGuarding;
+        public int RunicRitualManaGoal;
+        public int RunicRitualManaStored;
+        public int RunicRitualTime;
         public bool CrystalSkullMinion;
+        public bool CrystalSkull;
+        public bool SecurityWallet;
+
+        // dubious circuitry
         public bool FusedLensCursed;
         public bool FusedLensIchor;
         public bool DubiousCircuitry;
         public bool Supercharged;
         public bool TwinsInstall;
         public bool Probes;
+
+        //verdant doomsayer mask
         public bool PlanterasChild;
-        public bool CrystalSkull;
-        public bool PungentEyeball;
         public Item LihzahrdTreasureBoxItem;
         public int GroundPound;
+        public bool LunarCultist;
+
+        //heart of the master
         public Item BetsysHeartItem;
         public bool BetsyDashing;
         public bool MutantAntibodies;
-        public Item GravityGlobeEXItem;
-        public bool LunarCultist;
+        public Item ChaliceofTheMoonItem;
         public bool TrueEyes;
-        public Item AbomWandItem;
-        public bool MasochistSoul;
-        public bool MasochistHeart;
-        public bool SandsofTime;
-        public bool SecurityWallet;
-        public bool NymphsPerfume;
-        public bool NymphsPerfumeRespawn;
-        public int NymphsPerfumeRestoreLife;
-        public bool RainbowSlime;
-        public bool SkeletronArms;
-        public bool CirnoGraze;
+        public bool HeartofTheMaster;
         public bool MiniSaucer;
-        public bool SupremeDeathbringerFairy;
-        public bool GodEaterImbue;
-        public Item MutantSetBonusItem;
-        public bool AbomMinion;
-        public bool PhantasmalRing;
-        public bool RabiesVaccine;
-        public bool TwinsEX;
-        public bool TimsConcoction;
-        public bool TimsInspect;
-        public bool ReceivedMasoGift;
-        public bool DeviGraze;
-        public bool Graze;
-        public float GrazeRadius;
-        public double DeviGrazeBonus;
-        public Item DevianttHeartItem;
-        public Item MutantEyeItem;
-        public bool MutantEyeVisual;
-        public bool AbominableWandRevived;
-        public bool AbomRebirth;
-        public bool WasHurtBySomething;
         public bool PrecisionSeal;
         public bool PrecisionSealNoDashNoJump;
-        public Item GelicWingsItem;
 
-        // consumable perma
+        public bool SoulofTheMaster;
+
+        //bionomic cluster
+        public bool SandsofTime;
+        public bool NymphsPerfume;
+        public int NymphsPerfumeRestoreLife;
+        public bool RainbowSlime;
+        public bool TimsConcoction;
+        public bool TimsInspect;
+
+        public bool ReceivedMasoGift;
+
+        public bool Graze;
+        public float GrazeRadius;
+        public bool WasHurtBySomething;
+
+        //sibling items
+        public double DeviGrazeBonus;
+        public bool DeviGraze;
+        public Item DevianttHeartItem;
+        public Item AnabasisCellItem;
+        public bool AnabasisCellRevived;
+        public bool AbomRebirth;
+        public bool BurningDesire;
+        public Item MutantEyeItem;
+        public bool MutantEyeVisual;
+
+        #endregion
+
+        #region consumable perma
         public bool MutantsDiscountCard;
         public bool MutantsCreditCard;
         public bool MutantsPactSlot;
         public bool DeerSinew;
         public bool OrdinaryCarrot;
         public bool ConcentratedRainbowMatter;
+        public bool RabiesVaccine;
+        #endregion
 
-        // buffs
+        #region buffs
         public bool Ambrosia;
         public bool SpecialDash;
+        #endregion
 
-        //debuffs
+        #region debuffs
         public bool Hexed;
         public int HexedInflictor = -1;
         public bool Unstable;
@@ -295,6 +324,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool noDodge;
         public bool NoMomentum;
         public bool Bloodthirsty;
+        public float BloodthirstyObstruction;
         public bool Unlucky;
         public bool DisruptedFocus;
         public bool BaronsBurden;
@@ -306,7 +336,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool IvyVenom;
         public bool Neurotoxin;
         public bool GodEater;               //defense removed, endurance removed, colossal DOT
-        public bool FlamesoftheUniverse;    //activates various vanilla debuffs
+        public bool FlamesoftheCosmos;    //activates various vanilla debuffs
         public int StatLifePrevious = -1;   //used for mutantNibble
         public bool Asocial;                //disables minions, disables pets
         public bool WasAsocial;
@@ -339,6 +369,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool LowGround;
         public int FallthroughTimer;
         public bool Illuminated;
+        public bool WendidogSkull;
         public bool Mash;
         public bool GrabDamage;
         public bool[] MashPressed = new bool[4];
@@ -352,11 +383,16 @@ namespace FargowiltasSouls.Core.ModPlayers
 
 
         public int ReallyAwfulDebuffCooldown;
+        #endregion
 
+        #region expert accessories
+        public bool UniverseCore;
         public Item SquirrelCharm;
         public bool OxygenTank;
+        #endregion
 
-        public bool LanternGuarding;
+        #region misc effects
+
         public int shieldTimer;
         public int shieldCD;
         public int shieldHeldTime;
@@ -378,9 +414,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     HasDash = true;
             }
         }
-        public bool CanShinobiTeleport;
 
         public int WeaponUseTimer;
+        #endregion
 
     }
 }

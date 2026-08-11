@@ -4,10 +4,8 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -68,6 +66,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
                 Projectile.localAI[0] = 1;
                 //Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
                 Projectile.hide = false;
+                Projectile.ai[1] = Main.rand.Next(3);
 
                 /*for (int i = 0; i < 50; i++)
                 {
@@ -129,7 +128,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron
 
             int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
             int frameY = Projectile.frame * sizeY;
-            Rectangle rectangle = new(0, frameY, texture.Width, sizeY);
+            Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
             Vector2 origin = rectangle.Size() / 2f;
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
             Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(lightColor), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);

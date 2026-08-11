@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,7 +13,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
-    public class DecrepitAirstrikeNuke : TrojanAcorn
+    public class DecrepitAirstrikeNuke : ModProjectile
     {
         public static readonly int ExplosionDiameter = 450;
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronNuke";
@@ -20,6 +21,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
+            ProjectileID.Sets.TrailCacheLength[Type] = 10;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -79,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             }
             Vector2 target = TargetX * Vector2.UnitX + TargetY * Vector2.UnitY;
             Projectile.rotation = (-Projectile.SafeDirectionTo(target)).ToRotation();
-            
+
             if (Projectile.timeLeft <= 3)
             {
                 Projectile.width = ExplosionDiameter;
@@ -95,11 +98,26 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.NukeBeep, Projectile.Center);
             }
+
+            Vector2 backPos = Projectile.Center + (Projectile.rotation.ToRotationVector2() * 85) + Main.rand.NextVector2Circular(10, 10);
+            if (Main.rand.NextBool(3))
+            {
+                new Bubble(backPos, -Projectile.rotation.ToRotationVector2().RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
+            }
+            Dust d = Dust.NewDustPerfect(backPos, DustID.BubbleBlock, Scale: 1.6f);
+            d.velocity -= Projectile.velocity;
+            d.noGravity = true;
+
+            if (++Projectile.frameCounter > 8)
+            {
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+                Projectile.frameCounter = 0;
+            }
         }
 
         public override void OnKill(int timeLeft)
         {
-            
             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             foreach (Projectile p in Main.projectile.Where(p => p.active && !p.hostile && p.owner == Main.myPlayer && p.minion && p.minionSlots > 0 && FargoSoulsUtil.IsSummonDamage(p, false, false) && Projectile.Colliding(Projectile.Hitbox, p.Hitbox)))
@@ -107,25 +125,17 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 vel = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 15f;
-                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6 * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), p.Center, p.velocity + vel, ModContent.ProjectileType<DecrepitAirstrikeNukeSplinter>(), (int)(Projectile.damage / 6f * p.minionSlots), Projectile.knockBack / 10, Projectile.owner);
+                    new SparkParticle(p.Center, p.velocity / 5 + Main.rand.NextVector2CircularEdge(6, 6) * Main.rand.NextFloat(0.4f, 0.7f), Color.Brown, Main.rand.NextFloat(0.6f, 1f), 50, false).Spawn();
                 }
                 p.Kill();
 
                 SoundEngine.PlaySound(SoundID.Item67, p.Center);
             }
 
-            for (int i = 0; i < 100; i++)
-            {
-                Vector2 pos = Projectile.Center + new Vector2(0, Main.rand.NextFloat(ExplosionDiameter * 0.8f)).RotatedBy(Main.rand.NextFloat(MathHelper.TwoPi)); //circle with highest density in middle
-                int d = Dust.NewDust(pos, 0, 0, DustID.Fireworks, 0f, 0f, 0, default, 1f);
-                Main.dust[d].noGravity = true;
-            }
-
-            for (int j = 0; j < 20; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 2);
-            }
             SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion, Projectile.Center);
+
+            BaronNuke.ExplosionVisual(Projectile.Center, ExplosionDiameter / 1.5f, Projectile.GetSource_FromThis());
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -134,22 +144,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
             {
                 return false;
             }
-            /*
-            //draw glow ring
-            float modifier = Projectile.localAI[0] / Projectile.ai[0];
-            Color RingColor = Color.Lerp(Color.Orange, Color.Red, modifier);
-            Texture2D ringTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Projectiles/GlowRing", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            int ringy = ringTexture.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            float RingScale = Projectile.scale * ExplosionDiameter / ringTexture.Height;
-            int ringy3 = ringy * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle ringrect = new(0, ringy3, ringTexture.Width, ringy);
-            Vector2 ringorigin = ringrect.Size() / 2f;
-            RingColor *= modifier;
-            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
-            */
 
             //draw projectile
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
             int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
@@ -161,18 +158,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Color color27 = color26 * 0.75f;
+                Color color27 = color26 * 0.5f;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
-
+            Main.spriteBatch.ResetToDefault();
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-
 
             return false;
         }

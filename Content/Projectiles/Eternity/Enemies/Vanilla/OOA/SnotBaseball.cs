@@ -1,15 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -71,7 +64,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                     FargoSoulsUtil.DustRing(Projectile.Center, 20, DustID.Torch, 4f, scale: 2);
                     SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact with { Variants = [2], Pitch = 1f }, Projectile.Center);
                 }
-                    
+
             }
             else
             {
@@ -80,10 +73,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
                     SoundEngine.PlaySound(SoundID.NPCDeath19, Projectile.Center);
                     float spread = 0.3f;
                     if (FargoSoulsUtil.HostCheck)
-                        for (int i = 0; i < 7; i++)
+                        for (int i = 0; i < 4; i++)
                             Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, 0.4f * Projectile.velocity.RotatedBy(Main.rand.NextFloat(-spread, spread)), ModContent.ProjectileType<SnotBaseballSplit>(), Projectile.damage, 1f);
                     Projectile.Kill();
-                }   
+                }
             }
         }
 
@@ -150,7 +143,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
         {
             base.OnHitPlayer(target, info);
 
-            target.AddBuff(BuffID.OgreSpit, 180);
+            if (Projectile.ai[0] == 0)
+                target.AddBuff(BuffID.OgreSpit, 180);
+            else if (Projectile.ai[0] == 1)
+                target.AddBuff(BuffID.Stinky, 360);
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -160,6 +156,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.OOA
 
         public override void OnKill(int timeLeft)
         {
+            SoundEngine.PlaySound(SoundID.NPCDeath9, Projectile.Center);
             for (int i = 0; i < 20; i++)
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.JungleGrass);
             base.OnKill(timeLeft);

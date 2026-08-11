@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Humanizer;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -101,8 +99,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         float speed = forceEffect ? 24 : 16;
                         Vector2 offset = -Vector2.UnitY * 55 * MathHelper.Clamp(Projectile.Distance(n.Center) / 720, 0, 1);
                         Vector2 velocity = Vector2.Normalize(n.Center + offset - Projectile.Center) * speed;
-                        velocity.Y -= 32/speed; //account for gravity
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), 2, Projectile.owner);
+                        velocity.Y -= 32 / speed; //account for gravity
+                        velocity += n.velocity * 0.5f;
+                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), forceEffect ? 16 : 10, Projectile.owner);
                     }
                     Projectile.ai[1] = 0f;
                 }

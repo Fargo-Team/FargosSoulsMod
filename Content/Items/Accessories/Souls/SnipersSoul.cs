@@ -1,6 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -11,16 +14,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Back)]
     public class SnipersSoul : BaseSoul
     {
+        public Asset<Texture2D> glowTexture;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 12));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+
+            if (!Main.dedServ)
+                glowTexture = FargoAssets.GetTexture2D("Content/Items/Accessories/Souls", Name + "_BackGlow");
         }
 
-
-        public static readonly Color ItemColor = new(188, 253, 68);
-        protected override Color? nameColor => ItemColor;
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glowTexture.Value, color = Color.White });
+            return false;
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -79,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddRecipeGroup("FargowiltasSouls:AnySharktoothNecklace")
             .AddIngredient(ItemID.PiranhaGun)
             .AddIngredient(ItemID.Tsunami)
-            .AddIngredient(ModContent.ItemType<AbomEnergy>(), 10)
+            .AddIngredient<AbomEnergy>(10)
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

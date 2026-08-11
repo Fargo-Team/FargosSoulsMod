@@ -29,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             Item.UseSound = SoundID.Item44;
             Item.maxStack = Item.CommonMaxStack;
             Item.makeNPC = (short)ModContent.NPCType<TophatSquirrelCritter>();
+            Item.value = Item.sellPrice(0, 0, 5);
         }
 
         public override void AddRecipes()
@@ -36,6 +37,11 @@ namespace FargowiltasSouls.Content.Items.Misc
             CreateRecipe()
             .AddRecipeGroup("FargowiltasSouls:AnySquirrel")
             .AddIngredient(ItemID.TopHat)
+            .Register();
+
+            Recipe.Create(ItemID.GrilledSquirrel, 1)
+            .AddIngredient<TopHatSquirrelCaught>()
+            .AddTile(TileID.CookingPots)
             .Register();
         }
     }

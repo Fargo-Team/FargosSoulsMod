@@ -3,7 +3,6 @@ using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
@@ -24,8 +23,9 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 
             foreach (var player in Main.ActivePlayers)
             {
-                if (player.HasEffect<MoltenEffect>())
+                if (player.HasEffect<MoltenEffect>() && !player.FargoSouls().MoltenAmplified)
                 {
+                    player.FargoSouls().MoltenAmplified = true;
                     float modifier = 0.15f;
                     if (!player.HasEffectEnchant<MoltenEffect>())
                         modifier = 0.2f;

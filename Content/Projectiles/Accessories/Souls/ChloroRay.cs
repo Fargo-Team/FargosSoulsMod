@@ -1,12 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Newtonsoft.Json.Linq;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -24,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.CloneDefaults(ProjectileID.CrystalLeafShot);
             Projectile.DamageType = DamageClass.Generic;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = -1;
         }
         public override void AI()
@@ -50,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Color value3 = Color.White;
             if (Projectile.frameCounter++ >= 1)
             {
-                Projectile.frameCounter = 0; 
+                Projectile.frameCounter = 0;
                 ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
                 {
                     PositionInWorld = Projectile.Center,

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -11,23 +12,21 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
-    [LegacyName("HentaiSword")]
+    [LegacyName("HentaiSpear")]
     public class Penetrator : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
 
-        public override int NumFrames => 10;
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 
-            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;            
+            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
         }
 
         public override void SetDefaults()
@@ -44,7 +43,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.value = Item.sellPrice(1);
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.DamageType = DamageClass.Melee;
@@ -121,6 +120,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 }
                 else if (player.controlDown && !player.controlUp)
                 {
+                    if (player.velocity.Y == 0)
+                        return false;
                     Item.shoot = ModContent.ProjectileType<PenetratorDive>();
                     Item.shootSpeed = 6f;
                 }
@@ -246,13 +247,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerMoon"))
-                .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<BrokenSpearhead>())
-                .AddIngredient(ModContent.ItemType<MutantEye>())
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                //.AddIngredient<EnergizerMoon>()
+                .AddIngredient<EternalEnergy>(30)
+                .AddIngredient<AbomEnergy>(30)
+                .AddIngredient<DeviatingEnergy>(30)
+                .AddIngredient<BrokenSpearhead>()
+                .AddIngredient<MutantEye>()
+                .AddTile<CrucibleCosmosSheet>()
                 .Register();
         }
     }

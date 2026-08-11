@@ -1,7 +1,12 @@
+// Disable: Disable
+// Enable: Enable
 DisableAllAttackEffects: 禁用所有额外攻击效果
 DisableAllMinionEffects: 禁用所有召唤物效果
-// DisableAllExtraJumpEffects: Wings Disable All Extra Jumps
-// DisabledByToggle: Disabled by '{0}' toggle
+// DisableAllExtraJumpEffects: Wings {0} All Extra Jumps
+MinionsDeactivatedEffect: 禁用仆从效果来提高伤害
+// OpenTabs: Open All Tabs
+// CloseTabs: Close All Tabs
+// DisabledByToggle: Disabled by toggle settings
 // DisabledByPresence: Disabled by Mutant's Presence
 TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: 木 图鉴解锁加快
@@ -49,7 +54,6 @@ LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: 蜜蜂 花朵
 BeetleEffect: 甲虫 相关效果
 CactusEffect: 仙人掌 针刺
-// CactusPassiveEffect: Passive Cactuses
 PumpkinEffect: 南瓜 种植南瓜
 SpiderEffect: 蜘蛛 召唤物暴击
 TurtleEffect: 乌龟 缩壳减伤
@@ -110,15 +114,13 @@ SinisterIconDropsEffect: 战利品掉落
 MasoGraze: 擦弹
 MasoGrazeRing: 擦弹范围可视化
 DevianttHearts: 追踪红心攻击
-AbomWandCrit: 幽灵憎恶攻击
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 SlimyShieldEffect: 凝胶球
 PlatformFallthroughEffect: 下落直穿平台
 SlimeFallEffect: 提高下落速度
-AgitatingLensEffect: 鲜血镰刀
 AgitatingLensInstall: 狂暴负载
+LensDashBoost: 骷髅王旋转冲刺
 SkeleMinionEffect: 骷髅王手臂
-NecroBrewSpin: 骷髅王旋转冲刺
 DeerclawpsEffect: 冲刺留下冰刺
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: 蒂姆的秘药
@@ -137,7 +139,7 @@ ProbeMinionEffect: 探测器召唤物
 // RemoteLightningEffect: Lightning Strike
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
 RottingHeartEaters: 迷你噬魂者
-GuttedHeartMinions: 飞眼怪
+// GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: 明胶尖刺
 GelicWingJump: 明胶羽翼跳跃
 PungentEyeballCursor: 易伤区域光标
@@ -145,14 +147,13 @@ PungentEyeballCursor: 易伤区域光标
 IvyVenomEffect: 世纪之花召唤物
 LihzahrdBoulders: 下落坠地火焰
 CelestialRuneAttacks: 天界符文额外攻击
-MinionsDeactivatedEffect: 禁用仆从效果来提高伤害
 HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
 PrecisionSealHurtbox: 缩小碰撞箱
 PumpkingsCapeEffect: 南瓜王披肩格挡
 UfoMinionEffect: 迷你飞碟召唤物
 ChalicePotionEffect: 药水增益
 MasoTrueEyeMinion: 克苏鲁真眼召唤物
-MutantArmorHeader: 真·突变体套装
+MutantArmorHeader: 永恒套装
 MasoAbom: 幽灵憎恶
 MasoRing: 幻影球召唤物
 UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
@@ -174,7 +175,7 @@ FlightMasteryGravity: 增加重力
 SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: 提高基础奔跑速度
 NoMomentum: 不计算动量
-SupersonicTabi: 分趾厚底袜冲刺
+// SupersonicDashEffect: Supersonic Dash
 SupersonicClimbing: 猛虎攀爬装备
 SupersonicJumps: 超音速之魂五段跳
 SupersonicRocketBoots: 超音速之魂火箭靴

@@ -1,5 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -12,7 +14,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
     {
         public override void SetDefaults()
         {
-            Item.damage = 111;
+            Item.damage = 144;
             Item.DamageType = DamageClass.Magic;
             Item.useTime = 16;
             Item.useAnimation = 16;
@@ -28,7 +30,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Item.width = 28;
             Item.height = 30;
             Item.value = Item.sellPrice(0, 12);
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.UseSound = SoundID.Item21;
         }
 
@@ -48,17 +50,16 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-
-            .AddIngredient(ItemID.MagnetSphere)
-            .AddIngredient(ItemID.FragmentVortex, 35)
-            .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<CelestialRune>())
-            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerCultist"))
-
-            .AddTile<LuminiteOmniforgeTile>()
-
-            .Register();
+            if (SoulConfig.Instance.PatreonVortex)
+            {
+                CreateRecipe()
+                .AddIngredient(ItemID.MagnetSphere)
+                .AddIngredient(ItemID.FragmentVortex, 35)
+                .AddIngredient(ItemID.LunarBar, 5)
+                .AddIngredient<CelestialRune>()
+                .AddTile<LuminiteOmniforgeTile>()
+                .Register();
+            }
         }
     }
 }

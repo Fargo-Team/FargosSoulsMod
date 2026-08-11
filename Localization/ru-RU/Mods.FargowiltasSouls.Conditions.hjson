@@ -1,4 +1,4 @@
-// Conditions (used in recipes, NPC shop, etc)
+﻿// Conditions (used in recipes, NPC shop, etc)
 RoombaPetSold: Когда включена конфигурация Румбы
 // ItemDropRuleConditions (used in NPC loot, etc)
 DownedEvilBoss: После победы над любым боссом зла
@@ -16,3 +16,4 @@ DownedCursedCoffin: После победы над Скверным Саркоф
 PostEvilEternity: Режим Вечность: После победы над любым боссом зла
 RabiesVaccine: Выпадает только если уже не была использована всеми игроками в мире
 Swarm: Выпадает с перегруженного босса
+NotDownedSkeletron: До победы над Скелетроном

@@ -146,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.ai[0] = 0f;
             Projectile.velocity *= 0;
             Projectile.knockBack *= 2f;
-            Projectile.Resize(80, 80);;
+            Projectile.Resize(80, 80); ;
         }
     }
 }

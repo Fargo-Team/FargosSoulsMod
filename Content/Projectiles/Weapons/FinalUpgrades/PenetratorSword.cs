@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,11 +13,24 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 {
     public class PenetratorSword : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_454";
+        public override string Texture => "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphere";
+        private bool? runkeymode;
+        public bool Runkeymode
+        {
+            get
+            {
+                if (!runkeymode.HasValue)
+                {
+                    Player projOwner = Main.player[Projectile.owner];
+                    runkeymode = projOwner != null && projOwner.active && projOwner.name.ToLower() == "runkeymonkeyy";
+                }
+                return runkeymode.Value;
+            }
+        }
 
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 2;
+            Main.projFrames[Projectile.type] = 11;
 
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -37,6 +51,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             Projectile.FargoSouls().TimeFreezeImmune = true;
 
             Projectile.timeLeft = MAXTIME;
+
+
         }
 
         const int MAXTIME = 15;
@@ -95,13 +111,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                 projOwner.itemTime = 2;
             if (projOwner.itemAnimation < 2)
                 projOwner.itemAnimation = 2;
-
-            if (++Projectile.frameCounter >= 6)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type])
-                    Projectile.frame = 0;
-            }
         }
 
         public override void OnKill(int timeLeft)
@@ -187,6 +196,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             if (Projectile.velocity == Vector2.Zero)
                 return false;
 
+            if (Runkeymode)
+            {
+                Texture2D tex = TextureAssets.Item[ItemID.BladeofGrass].Value;
+                int length = MUTANT_SWORD_MAX * MUTANT_SWORD_SPACING;
+                float scale = length / tex.Size().Length();
+                float angle = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+                Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), null, Color.White,
+                    angle, Vector2.UnitY * tex.Height, scale, SpriteEffects.None, 0);
+                return false;
+            }
             Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSphereGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int rect1 = glow.Height;
             int rect2 = 0;
@@ -207,10 +226,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     if (max0 < 0)
                         continue;
                     Vector2 oldPos = Vector2.Lerp(Projectile.oldPos[(int)j], Projectile.oldPos[max0], 1 - j % 1);
+
                     float oldRot = MathHelper.Lerp(Projectile.oldRot[(int)j], Projectile.oldRot[max0], 1 - j % 1);
                     Vector2 trailOffset = Vector2.Normalize(oldRot.ToRotationVector2()) * MUTANT_SWORD_SPACING * Projectile.scale * i;
-                    Main.EntitySpriteDraw(glow, oldPos + Projectile.Size / 2f + trailOffset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
-                        Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 1.5f, SpriteEffects.None, 0);
+
+                    if (Projectile.timeLeft > 1)
+                        Main.EntitySpriteDraw(glow, oldPos + Projectile.Size / 2f + trailOffset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
+                            Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 1.5f, SpriteEffects.None, 0);
                 }
                 glowcolor = Color.Lerp(new Color(255, 255, 255, 0), Color.Transparent, 0.85f);
                 Vector2 offset = Vector2.Normalize(Projectile.velocity) * MUTANT_SWORD_SPACING * Projectile.scale * i;
@@ -234,8 +256,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     Vector2 oldPos = Vector2.Lerp(Projectile.oldPos[(int)j], Projectile.oldPos[max0], 1 - j % 1);
                     float oldRot = MathHelper.Lerp(Projectile.oldRot[(int)j], Projectile.oldRot[max0], 1 - j % 1);
                     Vector2 trailOffset = Vector2.Normalize(oldRot.ToRotationVector2()).RotatedBy(MathHelper.ToRadians(45 * i)) * MUTANT_SWORD_SPACING * 1.5f * Projectile.scale;
-                    Main.EntitySpriteDraw(glow, oldPos + Projectile.Size / 2f + trailOffset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
-                        Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 1.5f, SpriteEffects.None, 0);
+
+                    if (Projectile.timeLeft > 1)
+                        Main.EntitySpriteDraw(glow, oldPos + Projectile.Size / 2f + trailOffset - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
+                            Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale * 1.5f, SpriteEffects.None, 0);
                 }
                 glowcolor = Color.Lerp(new Color(255, 255, 255, 0), Color.Transparent, 0.85f);
                 Vector2 offset = Vector2.Normalize(Projectile.velocity).RotatedBy(MathHelper.ToRadians(45 * i)) * MUTANT_SWORD_SPACING * 1.5f * Projectile.scale;
@@ -249,6 +273,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         public override void PostDraw(Color lightColor)
         {
             if (Projectile.velocity == Vector2.Zero)
+                return;
+
+            if (Runkeymode)
                 return;
 
             for (int i = 0; i < MUTANT_SWORD_MAX; i++)

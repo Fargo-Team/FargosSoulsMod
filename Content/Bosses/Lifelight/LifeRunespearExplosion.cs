@@ -99,7 +99,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                     p.Spawn();
                 }
             }
-            
+
 
             NPC parent = FargoSoulsUtil.NPCExists(ParentIndex);
             // Stick to a position set by lifelight.
@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         }
         public override void OnKill(int timeLeft)
         {
-            
+
         }
         public override Color? GetAlpha(Color lightColor)
         {

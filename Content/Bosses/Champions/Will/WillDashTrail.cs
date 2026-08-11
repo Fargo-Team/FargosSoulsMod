@@ -1,19 +1,13 @@
-﻿using FargowiltasSouls;
-using FargowiltasSouls.Assets.Textures;
-using Luminance.Common.Utilities;
+﻿using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
@@ -72,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.Opacity -= (1f / 8);
             }
-            
+
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {

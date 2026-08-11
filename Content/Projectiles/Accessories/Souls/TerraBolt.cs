@@ -10,12 +10,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.FargoSoulsSets;
-using static log4net.Appender.ColoredConsoleAppender;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -27,7 +24,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
             ProjectileID.Sets.TrailingMode[Type] = 2;
-            Main.projFrames[Type] = Main.projFrames[ProjectileID.ClothiersCurse];
         }
 
         public override void SetDefaults()
@@ -75,19 +71,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
             if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
             else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
-
-            if (++Projectile.frameCounter > 4)
-            {
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-                Projectile.frameCounter = 0;
-            }
-
-
-            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, Alpha: 100, Scale: 1.5f);
-            Main.dust[d].noGravity = true;
-            Main.dust[d].velocity = -Projectile.velocity / 2;
-            Main.dust[d].fadeIn = 0.5f;
 
             NPC? ValidTarget(int index) => index.IsWithinBounds(Main.maxNPCs) && Main.npc[index].Hostile() && Main.npc[index].CanBeChasedBy(Projectile) ? Main.npc[index] : null;
             var n = ValidTarget((int)Target);
@@ -180,14 +163,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);
             }
 
-            List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
+            /*List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
             FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[modPlayer.CosmosMoonCycle] with { A = 50 }, scale: 3f);
             for (int i = 0; i < 30; i++)
             {
                 int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);
                 Main.dust[d].noGravity = true;
                 Main.dust[d].velocity = 25 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
-            }
+            }*/
 
             // terra
             target.AddBuff(BuffID.Electrified, 60 * 5);

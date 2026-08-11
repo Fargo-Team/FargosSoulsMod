@@ -6,7 +6,6 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
@@ -63,15 +62,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (SkullTimer < 0) SkullTimer++;
             if (SkulledPlayer != -1)
             {
-                
+
                 Player skulled = Main.player[SkulledPlayer];
                 if (SkullTimer > 0 && skulled.active && !skulled.ghost && !skulled.dead
                 && (npc.Distance(skulled.Center) < 160 || skulled.whoAmI != Main.myPlayer)
-                && skulled.FargoSouls().MashCounter < 20){
+                && skulled.FargoSouls().MashCounter < 20)
+                {
                     npc.Top = skulled.Top - new Vector2(0, 6);
                     npc.spriteDirection = -skulled.direction;
                     npc.direction = npc.spriteDirection;
-                    npc.rotation = MathHelper.ToRadians(skulled.velocity.Y*2);
+                    npc.rotation = MathHelper.ToRadians(skulled.velocity.Y * 2);
                     skulled.AddBuff(BuffID.Cursed, 2);
                     skulled.AddBuff(BuffID.Obstructed, 2);
                     skulled.AddBuff(ModContent.BuffType<GrabbedBuff>(), 2);

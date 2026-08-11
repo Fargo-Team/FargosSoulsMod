@@ -1,15 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,13 +23,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         private static Asset<Texture2D> FlailTexture;
 
         public bool HasHitEnemy = false;
-        public LoopedSoundInstance Loop;
 
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
 
         public int EyeTimer = 0;
         public int WaitTimer = 0;
-        
+
 
         private enum AIState
         {
@@ -130,7 +126,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         {
                             Vector2 unitVectorTowardsMouse = mountedCenter.DirectionTo(Main.MouseWorld).SafeNormalize(Vector2.UnitX * player.direction);
                             player.ChangeDir((unitVectorTowardsMouse.X > 0f).ToDirectionInt());
-                            if (!player.channel) 
+                            if (!player.channel)
                             {
                                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Weapons/LeashThrow") with { Variants = [1, 2] }, player.Center);
                                 CurrentAIState = AIState.LaunchingForward;
@@ -144,7 +140,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             }
                         }
                         SpinningStateTimer += 0.85f;
-                        
+
                         Vector2 offsetFromPlayer = new Vector2(player.direction).RotatedBy((float)Math.PI * 10f * (SpinningStateTimer / 60f) * player.direction);
 
                         if (++EyeTimer >= 20)
@@ -159,12 +155,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                             EyeTimer = 0;
                         }
 
-                        Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.LeashSpin with { Volume = 0.5f}, () =>
+                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
                         {
-                            return CurrentAIState != AIState.Spinning || !Projectile.active;
-                        });
+                            s.Position = Projectile.Center;
+                            s.Volume = Main.gamePaused ? 0 : 0.5f;
+                            if (CurrentAIState != AIState.Spinning || !Projectile.active)
+                                return false;
+                            return true;
 
-                        Loop.Update(player.Center);
+                        });
 
                         offsetFromPlayer.Y *= 0.8f;
                         if (offsetFromPlayer.Y * player.gravDir > 0f)
@@ -173,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         }
                         Projectile.Center = mountedCenter + offsetFromPlayer * 80f + new Vector2(0, player.gfxOffY);
                         Projectile.velocity = Vector2.Zero;
-                        Projectile.localNPCHitCooldown = spinHitCooldown; 
+                        Projectile.localNPCHitCooldown = spinHitCooldown;
 
 
 
@@ -181,7 +180,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     }
                 case AIState.LaunchingForward:
                     {
-                        
+
                         bool shouldSwitchToRetracting = StateTimer++ >= launchTimeLimit;
                         shouldSwitchToRetracting |= Projectile.Distance(mountedCenter) >= maxLaunchLength;
                         if (shouldSwitchToRetracting)
@@ -200,7 +199,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Vector2 unitVectorTowardsPlayer = Projectile.DirectionTo(mountedCenter).SafeNormalize(Vector2.Zero);
                         if (Projectile.Distance(mountedCenter) <= maxRetractSpeed)
                         {
-                            Projectile.Kill(); 
+                            Projectile.Kill();
                             return;
                         }
                         else
@@ -217,7 +216,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Vector2 unitVectorTowardsPlayer = Projectile.DirectionTo(mountedCenter).SafeNormalize(Vector2.Zero);
                         if (Projectile.Distance(mountedCenter) <= maxForcedRetractSpeed)
                         {
-                            Projectile.Kill(); 
+                            Projectile.Kill();
                             return;
                         }
                         Projectile.velocity *= 0.98f;
@@ -226,7 +225,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         Vector2 value = mountedCenter.DirectionFrom(target).SafeNormalize(Vector2.Zero);
                         if (Vector2.Dot(unitVectorTowardsPlayer, value) < 0f)
                         {
-                            Projectile.Kill(); 
+                            Projectile.Kill();
                             return;
                         }
                         player.ChangeDir((player.Center.X < Projectile.Center.X).ToDirectionInt());
@@ -241,7 +240,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                         player.ChangeDir((player.Center.X < Projectile.Center.X).ToDirectionInt());
                         break;
                     }
-                
+
             }
             Projectile.ownerHitCheck = shouldOwnerHitCheck;
             Vector2 vectorTowardsPlayer = Projectile.DirectionTo(mountedCenter).SafeNormalize(Vector2.Zero);
@@ -249,9 +248,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
 
 
-            Projectile.timeLeft = 2; 
+            Projectile.timeLeft = 2;
             player.heldProj = Projectile.whoAmI;
-            player.SetDummyItemTime(2); 
+            player.SetDummyItemTime(2);
             player.itemRotation = Projectile.DirectionFrom(mountedCenter).ToRotation();
             if (Projectile.Center.X < mountedCenter.X)
             {
@@ -329,7 +328,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool? CanDamage()
         {
-           
+
             if (CurrentAIState == AIState.Spinning && SpinningStateTimer <= 12f)
             {
                 return false;
@@ -339,22 +338,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            
+
             if (CurrentAIState == AIState.Spinning)
             {
                 Vector2 mountedCenter = Main.player[Projectile.owner].MountedCenter;
                 Vector2 shortestVectorFromPlayerToTarget = targetHitbox.ClosestPointInRect(mountedCenter) - mountedCenter;
-                shortestVectorFromPlayerToTarget.Y /= 0.8f; 
-                float hitRadius = 120f; 
+                shortestVectorFromPlayerToTarget.Y /= 0.8f;
+                float hitRadius = 120f;
                 return shortestVectorFromPlayerToTarget.Length() <= hitRadius;
             }
-            
+
             return base.Colliding(projHitbox, targetHitbox);
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            
+
 
             // Flails do 20% more damage while spinning
             if (CurrentAIState == AIState.Spinning)
@@ -391,7 +390,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 if (projectile.type == ModContent.ProjectileType<ReleasedLeashofCthulhu>() && projectile.active)
                 {
                     return;
-                }        
+                }
             }
 
             if (CurrentAIState != AIState.Spinning && CurrentAIState != AIState.Retracting && CurrentAIState != AIState.ForcedRetracting)
@@ -432,11 +431,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
         {
             Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile);
 
-           
+
             playerArmPosition.Y -= Main.player[Projectile.owner].gfxOffY;
 
             Rectangle? chainSourceRectangle = null;
-            
+
             float chainHeightAdjustment = 0f;
 
             Vector2 chainOrigin = chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Size() / 2f : chainTexture.Size() / 2f;
@@ -446,13 +445,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float chainSegmentLength = (chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Height : chainTexture.Height()) + chainHeightAdjustment;
             if (chainSegmentLength == 0)
             {
-                chainSegmentLength = 10; 
+                chainSegmentLength = 10;
             }
             float chainRotation = unitVectorFromProjectileToPlayerArms.ToRotation() + MathHelper.PiOver2;
             int chainCount = 0;
             float chainLengthRemainingToDraw = vectorFromProjectileToPlayerArms.Length() + chainSegmentLength / 2f;
 
-           
+
             while (chainLengthRemainingToDraw > 0f)
             {
 
@@ -460,19 +459,19 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
                 var chainTextureToDraw = chainTexture;
 
-               
+
                 Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
 
-               
+
                 chainDrawPosition += unitVectorFromProjectileToPlayerArms * chainSegmentLength;
                 chainCount++;
-                chainLengthRemainingToDraw -= chainSegmentLength;        
+                chainLengthRemainingToDraw -= chainSegmentLength;
                 if (!Projectile.active && !Main.dedServ)
                 {
                     Gore.NewGore(Projectile.GetSource_Death(), chainDrawPosition, Projectile.velocity * 0.4f, ModContent.Find<ModGore>(Mod.Name, "ChainGore").Type, 1f);
                     Gore.goreTime = 5;
                 }
-                               
+
             }
             Main.spriteBatch.Draw(CurrentAIState == AIState.Spinning ? EyeTexture.Value : FlailTexture.Value, Projectile.Center - Main.screenPosition, null, Lighting.GetColor((int)Projectile.Center.X / 16, (int)(Projectile.Center.Y / 16f)), Projectile.rotation, new Vector2(32, 25), 1f, SpriteEffects.None, 0f);
 

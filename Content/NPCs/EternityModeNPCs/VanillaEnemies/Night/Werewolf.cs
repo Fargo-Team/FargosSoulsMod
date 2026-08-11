@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                         float vel = 5f + 15f * distanceScale;
                         npc.velocity = npc.DirectionTo(targetPoint) * vel;
                         SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort with { Pitch = 0.5f }, npc.Center);
-                    }  
+                    }
                 }
             }
             else

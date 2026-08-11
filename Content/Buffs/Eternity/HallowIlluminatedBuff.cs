@@ -1,3 +1,4 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ID;
@@ -17,6 +18,8 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             Main.pvpBuff[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
             BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+
+            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)

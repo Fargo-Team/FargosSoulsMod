@@ -1,11 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -23,7 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.CloneDefaults(ProjectileID.CrystalLeafShot);
             Projectile.DamageType = DamageClass.Generic;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = -1;
         }
         public override void AI()
@@ -35,7 +30,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 //SoundEngine.PlaySound(SoundID., Projectile.Center);
                 for (int num345 = 0; num345 < 8; num345++)
                 {
-                    int num346 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.BlueTorch);
+                    int num346 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
                     Main.dust[num346].noGravity = true;
                     Dust dust2 = Main.dust[num346];
                     dust2.velocity *= 3f;
@@ -47,20 +42,21 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             float num347 = 1f - (float)Projectile.timeLeft / 180f;
             float num348 = ((num347 * -6f * 0.85f + 0.33f) % 1f + 1f) % 1f;
             Color value3 = Color.White;
+            byte color = Projectile.ai[0] == 1 ? (byte)(Main.rgbToHsl(value3 with { G = 60 }).X * 255f) : (byte)(Main.rgbToHsl(value3 with { R = 0 }).X * 255f);
             if (Projectile.frameCounter++ >= 1)
             {
-                Projectile.frameCounter = 0; 
+                Projectile.frameCounter = 0;
                 ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
                 {
                     PositionInWorld = Projectile.Center,
                     MovementVector = Projectile.velocity,
-                    UniqueInfoPiece = (byte)(Main.rgbToHsl(value3 with { R = 0 }).X * 255f)
+                    UniqueInfoPiece = color
                 });
             }
             Lighting.AddLight(Projectile.Center, new Vector3(1f, 1f, 1f) * 1f);
             if (Main.rand.NextBool(5))
             {
-                Dust dust12 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BlueTorch);
+                Dust dust12 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
                 dust12.noGravity = true;
                 Dust dust2 = dust12;
                 dust2.velocity *= 0.1f;
@@ -77,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             for (int num506 = 0; num506 < 15; num506++)
             {
-                int num507 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.BlueTorch);
+                int num507 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
                 Main.dust[num507].noGravity = true;
                 Dust dust2 = Main.dust[num507];
                 dust2.velocity += Projectile.oldVelocity * Main.rand.NextFloat();

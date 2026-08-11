@@ -1,9 +1,11 @@
 using System;
 using System.IO;
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -47,10 +49,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
             bool result = base.SafePreAI(npc);
             if (!Main.hardMode && npc.GetLifePercent() > 0.99f)
             {
+                npc.chaseable = false;
                 if (Main.GameUpdateCount % 49 == 0)
                     CombatText.NewText(npc.Hitbox, Color.Gray, "z");
                 return false;
             }
+            else if (npc.chaseable == false)
+                npc.chaseable = true;
 
             //throw mini boulder instead of rock for 1/3 rocks
             if (npc.ai[2] == 83 && MiniBoulderCount++ % 3 == 0 && FargoSoulsUtil.HostCheck && !Main.player[npc.target].Hitbox.Intersects(npc.Hitbox) && Collision.CanHit(Main.player[npc.target], npc))
@@ -191,6 +196,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, -Vector2.UnitY * 3 + Vector2.UnitX * 2 * i, ProjectileID.Boulder, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1.5f), 0f, Main.myPlayer);
                 }
             }
+        }
+
+        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (!Main.hardMode && npc.GetLifePercent() > 0.99f)
+            {
+                Texture2D shleep = FargoAssets.GetTexture2D("Content/NPCs/EternityModeNPCs/VanillaEnemies/Cavern", "RockGolemSleep").Value;
+                SpriteEffects dir = npc.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                spriteBatch.Draw(shleep, npc.GetDrawPosition(), null, drawColor, npc.rotation, shleep.Size() / 2, npc.scale, dir, 0);
+                return false;
+            }
+            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 }

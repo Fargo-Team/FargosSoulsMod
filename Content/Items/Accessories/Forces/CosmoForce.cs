@@ -1,17 +1,14 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Build.Tasks;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
@@ -19,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
     {
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<CosmosMoonEffect>()]; //doing it like this solely so the tooltip displays the decreased cooldown
-        
+
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -53,7 +50,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
 
-            recipe.AddIngredient(ModContent.ItemType<Eridanium>(), 5);
+            recipe.AddIngredient<Eridanium>(5);
 
             recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
@@ -119,7 +116,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                             modPlayer.CosmosMoonCycle++;
                             modPlayer.CosmosMoonCycle %= 4;
                         }
-                        
+
                     }
                 }
                 return;
@@ -137,7 +134,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                     modPlayer.CosmosMoonCycle %= 4;
                 }
             }
-            
+
         }
     }
     public class CosmoForceEffect : AccessoryEffect

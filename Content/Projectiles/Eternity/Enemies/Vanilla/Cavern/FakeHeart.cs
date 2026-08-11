@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                     target.statDefense = defense;
                     target.endurance = endurance;
 
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
                     {
                         target.AddBuff(ModContent.BuffType<HexedBuff>(), 240);
                         target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;

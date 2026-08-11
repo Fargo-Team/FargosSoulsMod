@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -13,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/BossDrops", Name);
         public override void SetStaticDefaults()
-        {            
+        {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noUseGraphic = true;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 3;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
             Item.rare = ItemRarityID.Pink;
             Item.shootSpeed = 10;
             Item.shoot = ProjectileID.WoodenArrowFriendly;
@@ -37,7 +36,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
 
         public override bool AltFunctionUse(Player player)
-        {   
+        {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] >= 3)
             {
                 return false;
@@ -48,7 +47,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool CanUseItem(Player player)
         {
             if (player.altFunctionUse == 2 && player.ownedProjectileCounts[ModContent.ProjectileType<Retirang>()] < 3)
-            {   
+            {
                 Item.shoot = ModContent.ProjectileType<Retirang>();
                 Item.shootSpeed = 10;
             }

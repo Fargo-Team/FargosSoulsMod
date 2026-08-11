@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Achievements.Gameplay;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
@@ -27,6 +28,13 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                 drawParams.Texture = tex;
             }
             return base.PreDraw(spriteBatch, buffIndex, ref drawParams);
+        }
+
+        public override void Update(Player player, ref int buffIndex)
+        {
+            ReviveAchievementPlayer p = player.GetModPlayer<ReviveAchievementPlayer>();
+            if (Main.CurrentFrameFlags.AnyActiveBossNPC)
+                p.hasRevived = true;
         }
     }
 }

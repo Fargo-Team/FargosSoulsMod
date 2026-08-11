@@ -1,3 +1,4 @@
+using Fargowiltas;
 using FargowiltasSouls.Assets.Textures;
 using Terraria;
 using Terraria.ID;
@@ -17,7 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
 
         public override void Update(Player player, ref int buffIndex)
         {
-            if (LumUtils.AnyBosses() && player.buffTime[buffIndex] < 10)
+            if (FargoUtils.AnyBossAlive() && player.buffTime[buffIndex] < 10)
                 player.buffTime[buffIndex] = 10;
         }
     }

@@ -1,18 +1,25 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 {
-    public class BaronTuskShrapnel : ModProjectile
+    public class BaronTuskShrapnel : ModProjectile, IPixelatedPrimitiveRenderer
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronShrapnel";
         public override void SetStaticDefaults()
         {
+            ProjectileID.Sets.TrailCacheLength[Type] = 10;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
         public override void SetDefaults()
         {
@@ -34,6 +41,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public NPC EmbeddedNPC = null;
         public Vector2 embedOffset = Vector2.Zero;
+
+        public override bool? CanDamage() => Projectile.ai[1] == 1 ? false : base.CanDamage();
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             ref float State = ref Projectile.ai[1];
@@ -46,6 +56,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                 Projectile.netUpdate = true;
             }
 
+            for (int i = 0; i < 5; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
+            }
+
+            if (Main.player[Projectile.owner] != null)
+            {
+                IEnumerable<Projectile> embeddedShrapnel = Main.projectile.Where(p => p.TypeAlive<BaronTuskShrapnel>() && p.owner == Main.player[Projectile.owner].whoAmI && p.As<BaronTuskShrapnel>().EmbeddedNPC == target);
+                int shrapnel = embeddedShrapnel.Count();
+                if (shrapnel >= 15 && hit.Damage > 2)
+                {
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronHit with { Volume = 0.6f, PitchVariance = 0.4f }, Projectile.Center);
+                    for (int i = 0; i <= 4; i++)
+                    {
+                        new RectangleParticle(target.Center, -Projectile.oldVelocity + Main.rand.NextVector2Circular(10, 10), Color.DarkRed, 0.25f, 45, true, false).Spawn();
+                    }
+                }
+            }
         }
         public override void AI()
         {
@@ -62,9 +95,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
                 case 1:
                     {
-                        Projectile.friendly = false;
                         Projectile.tileCollide = false;
-                        if (EmbeddedNPC.active)
+                        Projectile.noEnchantmentVisuals = true;
+                        if (EmbeddedNPC != null && EmbeddedNPC.Alive())
                         {
                             Projectile.Center = EmbeddedNPC.Center + embedOffset;
                             Projectile.rotation = embedOffset.ToRotation();
@@ -77,8 +110,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
                 case 2:
                     {
-                        Projectile.velocity = Vector2.Normalize(embedOffset) * 20;
-                        Projectile.friendly = true;
+                        Projectile.noEnchantmentVisuals = false;
+                        Projectile.velocity = Vector2.Normalize(embedOffset) * Main.rand.NextFloat(15f, 25f);
                         Projectile.tileCollide = true;
                         Projectile.penetrate = 2;
                         EmbeddedNPC = null;
@@ -93,26 +126,50 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
                     }
             }
 
+            if (Main.rand.NextBool(State == 1 ? 80 : 20))
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
+            }
         }
         public override void OnKill(int timeLeft)
         {
             for (int i = 0; i < 5; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Iron, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.UnusedBrown, Scale: 0.7f);
+                if (!Main.rand.NextBool(3))
+                {
+                    d.noGravity = true;
+                    d.scale *= 1.7f;
+                }
             }
         }
+
+        public float WidthFunction(float completionRatio) => MathHelper.SmoothStep(Projectile.width * 1.2f, 2.5f, completionRatio);
+        public Color ColorFunction(float completionRatio)
+        {
+            Color lightColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates());
+            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+
+            return Color.Lerp(Color.Tan * 0.5f, Color.Brown * 0.5f, completionRatio) * 0.5f * lightLevel;
+        }
+        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        {
+            if (Projectile.ai[1] != 1)
+            {
+                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+                FargoAssets.CrustyNoise.Value.SetTexture1();
+                PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
+            }
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            SpriteEffects effects = SpriteEffects.None;
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
     }

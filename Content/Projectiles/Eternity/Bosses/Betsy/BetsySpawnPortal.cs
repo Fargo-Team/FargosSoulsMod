@@ -1,10 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,7 +10,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 {
     public class BetsySpawnPortal : ModProjectile
     {
-        public override string Texture => FargoAssets.GetAssetString("Content/NPCs", "TavernkeepPortal");
+        public override string Texture => FargoAssets.GetAssetString("Content/NPCs/EternityModeNPCs/CustomEnemies/OOA", "TavernkeepPortal");
 
         public override void SetStaticDefaults()
         {
@@ -77,7 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                         SoundEngine.PlaySound(SoundID.DD2_KoboldFlyerChargeScream, Projectile.Center);
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center + Vector2.UnitY * 30, Vector2.Zero,
-                                ModContent.ProjectileType<BetsyKoboldClone>(), Projectile.damage, 1f, ai0: target);
+                                ModContent.ProjectileType<BetsyKoboldClone>(), Projectile.damage, 1f, ai1: target, ai2: Projectile.ai[2]);
                         break;
                     case NPCID.DD2LightningBugT3:
                         SoundEngine.PlaySound(SoundID.DD2_LightningBugHurt, Projectile.Center);

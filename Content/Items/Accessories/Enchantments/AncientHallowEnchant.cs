@@ -30,31 +30,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             AddEffects(player, Item);
         }
-        public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<AncientHallowEnchant>()? 350 : 200;
+        public static int BaseDamage(Player player) => player.FargoSouls().ForceEffect<AncientHallowEnchant>() ? 350 : 200;
         public static void AddEffects(Player player, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
             bool minion = player.AddEffect<AncientHallowMinion>(item);
             modPlayer.AddMinion(item, minion, ModContent.ProjectileType<HallowSword>(), BaseDamage(player), 2);
-        }
-
-        public static Color GetFairyQueenWeaponsColor(float alphaChannelMultiplier, float lerpToWhite, float rawHueOverride)
-        {
-            float num = rawHueOverride;
-
-            float num2 = (num + 0.5f) % 1f;
-            float saturation = 1f;
-            float luminosity = 0.5f;
-
-            Color color3 = Main.hslToRgb(num2, saturation, luminosity, byte.MaxValue);
-            //color3 *= this.Opacity;
-            if (lerpToWhite != 0f)
-            {
-                color3 = Color.Lerp(color3, Color.White, lerpToWhite);
-            }
-            color3.A = (byte)(color3.A * alphaChannelMultiplier);
-            return color3;
         }
 
         public override void AddRecipes()

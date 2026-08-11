@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
@@ -9,6 +6,9 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
                     if (AttackTimer % 3 == 0 && npc.velocity.Y == 0 && Math.Abs(npc.velocity.X) >= 10)
                     {
-                        if (AttackTimer % 30 == 0) SoundEngine.PlaySound(SoundID.Item22 with {Pitch = 0}, npc.Bottom);
+                        if (AttackTimer % 30 == 0) SoundEngine.PlaySound(SoundID.Item22 with { Pitch = 0 }, npc.Bottom);
                         Vector2 vel = 16f * -Vector2.UnitY.RotatedByRandom(MathHelper.ToRadians(30));
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom, vel, ProjectileID.SharpTears, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, 0, 1f);
 

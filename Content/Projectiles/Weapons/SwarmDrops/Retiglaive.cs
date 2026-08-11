@@ -175,7 +175,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             }
             //travel back to player
             else if (Projectile.ai[0] == 2)
-            {   
+            {
 
                 Projectile.ai[1] += 0.6f;
                 //Projectile.extraUpdates = (Projectile.ai[1] < 40) ? 0 : 1;
@@ -193,7 +193,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            
+
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Main.spriteBatch.Draw(flare2, Projectile.Center - Main.screenPosition, null, Color.Red with { A = 0 } * Projectile.Opacity, Main.GlobalTimeWrappedHourly * -2f, flare2.Size() * 0.5f, 0.2f, 0, 0f);
                 DrawTrail = true;
             }
-            
+
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
@@ -256,7 +256,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
             }
-            
+
         }
     }
 }

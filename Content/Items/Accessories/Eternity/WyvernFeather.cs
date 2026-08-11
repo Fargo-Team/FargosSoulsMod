@@ -1,12 +1,13 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Eternity
@@ -18,8 +19,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
-        {            
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+        {
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override void SetDefaults()
@@ -27,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ModContent.RarityType<EternityRarity>();
             Item.value = Item.sellPrice(0, 4);
         }
         public static void PassiveEffects(Player player, Item item)
@@ -78,7 +79,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<WyvernFeather>();
         public override void PostUpdateEquips(Player player)
         {
-            if (player.velocity.Y != 0 && player.IncrementCooldownTowards<WyvernBalls>(1, 180) && EffectItem(player).type == ModContent.ItemType<WyvernFeather>())
+            if (player.velocity.Y != 0 && !player.IncrementCooldownTowards<WyvernBalls>(1, 180) && EffectItem(player).type == ModContent.ItemType<WyvernFeather>())
             {
                 player.SetCooldown<WyvernBalls>(0);
                 if (player.whoAmI == Main.myPlayer)

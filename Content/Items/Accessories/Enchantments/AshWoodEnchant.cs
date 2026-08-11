@@ -1,7 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -29,15 +28,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.Blue;
             Item.value = 10000;
         }
-        public static void PassiveEffect(Player player)
-        {
-            //player.FargoSouls().fireNoDamage = true;
-        }
-        public override void UpdateInventory(Player player) => PassiveEffect(player);
-        public override void UpdateVanity(Player player) => PassiveEffect(player);
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            PassiveEffect(player);
             player.AddEffect<AshWoodEffect>(Item);
             player.AddEffect<AshWoodFireballs>(Item);
             player.lavaMax += 60 * 3;
@@ -62,7 +55,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(DamageClass.Magic)) / 2;
+            scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
             if (scaling < 0)
                 scaling = 0;
 
@@ -71,7 +64,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 scaling = ((48 * softcapMult) + scaling) / 3;
             scaling = (int)Math.Round((decimal)scaling, MidpointRounding.AwayFromZero);
 
-            damageClass = DamageClass.Magic;
+            damageClass = DamageClass.Generic;
             tooltipColor = null;
             return 100;
         }
@@ -82,7 +75,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void PostUpdateEquips(Player player)
         {
-            AshWoodEnchant.PassiveEffect(player);
             //player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
             player.ashWoodBonus = true;
         }
@@ -91,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             for (int i = 0; i < Player.MaxBuffs; i++)
             {
                 int type = player.buffType[i];
-                if (type > 0 && Main.debuff[type] && FargoSoulsSets.Buffs.Debuffs[type])
+                if (type > 0 && Main.debuff[type] && SoulsBuffSets.Debuffs[type])
                 {
                     return true;
                 }
@@ -127,7 +119,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 float fireballDamage = damage;
                 if (heldItem != null && heldItem.IsWeaponWithDamageClass())
                 {
-                    fireballDamage *= player.ActualClassDamage(DamageClass.Magic) / player.ActualClassDamage(heldItem.DamageType);
+                    fireballDamage = FargoSoulsUtil.HighestDamageTypeScaling(player, (int)fireballDamage) / player.ActualClassDamage(heldItem.DamageType);
                     if (fireballDamage > 24f * softcapMult)
                         fireballDamage = (float)Math.Round(((48f * softcapMult) + fireballDamage) / 3f);
                 }

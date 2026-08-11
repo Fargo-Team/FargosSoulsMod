@@ -1,10 +1,10 @@
-using System;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Assets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -17,7 +17,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/Minions", Name);
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Projectile.type] = 10;
+            Main.projFrames[Type] = 10;
+            ProjectileID.Sets.MinionCannotBeFreed[Type] = true;
         }
 
         public override void SetDefaults()
@@ -64,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             const float rotationModifier = 0.12f;
             const float chargeTime = 360f;
 
-            if (player.FargoSouls().MasochistSoul && Projectile.localAI[0] >= chargeTime - 1) //release ray instantly in sotm
+            if (player.FargoSouls().SoulofTheMaster && Projectile.localAI[0] >= chargeTime - 1) //release ray instantly in sotm
             {
                 Projectile.localAI[1] = 120f;
                 Projectile.localAI[0] = 0;
@@ -86,7 +87,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 if (Projectile.localAI[1] == 0)
                 {
                     Projectile.localAI[0] += 1f * player.FargoSouls().CachedAttackSpeed;
-                    if (player.whoAmI == Main.myPlayer && !player.FargoSouls().MasochistSoul)
+                    if (player.whoAmI == Main.myPlayer && !player.FargoSouls().SoulofTheMaster)
                         CooldownBarManager.Activate("FleshLumpMinionCharge", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "LithosphericCluster").Value, Color.Purple, () => Projectile.localAI[0] / chargeTime, displayAtFull: true, activeFunction: Projectile.Alive, animationFrames: 5);
                 }
                 if (Projectile.localAI[0] == chargeTime)
@@ -95,7 +96,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     {
                         Projectile.netUpdate = true;
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -1, Projectile.whoAmI);
-                        SoundEngine.PlaySound(SoundID.DD2_WitherBeastHurt with {Pitch = 0.5f}, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.DD2_WitherBeastHurt with { Pitch = 0.5f }, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item131, Projectile.Center);
                     }
                 }

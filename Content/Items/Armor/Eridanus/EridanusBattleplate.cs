@@ -1,6 +1,7 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         {
             Item.width = 18;
             Item.height = 18;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EridanusRarity>();
             Item.value = Item.sellPrice(0, 20);
             Item.defense = 30;
         }
@@ -32,7 +33,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Eridanus
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Eridanium>(), 5)
+            .AddIngredient<Eridanium>(5)
             .AddIngredient(ItemID.FragmentSolar, 5)
             .AddIngredient(ItemID.FragmentVortex, 5)
             .AddIngredient(ItemID.FragmentNebula, 5)

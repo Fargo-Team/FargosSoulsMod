@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Bosses.Champions.Shadow;
-using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
+﻿using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Stardust;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -43,33 +42,6 @@ namespace FargowiltasSouls.Content.BossBars
                     lifeSegments += trojanSquirrel.arms.life;
                 life = npc.life + lifeSegments;
                 lifeMax = npc.lifeMax + trojanSquirrel.lifeMaxHead + trojanSquirrel.lifeMaxArms;
-            }
-            else if (npc.type == ModContent.NPCType<ShadowChampion>())
-            {
-                float shieldSegments = 0;
-                float shieldMaxSegments = 0;
-                if (npc.ai[0] == -1)
-                {
-                    shield = 1;
-                    shieldMax = 1;
-                    // shieldPercent = 1;
-                }
-                else
-                {
-                    foreach (NPC n in Main.npc.Where(n => n.active && n.type == ModContent.NPCType<ShadowOrbNPC>() && n.ai[0] == npc.whoAmI))
-                    {
-                        shieldMaxSegments++;
-                        if (!n.dontTakeDamage)
-                            shieldSegments++;
-                    }
-                    shield = shieldSegments;
-                    shieldMax = shieldMaxSegments;
-                    if (shield <= 0)
-                    {
-                        return null;
-                    }
-
-                }
             }
             else if (npc.type == NPCID.LunarTowerStardust)
             {

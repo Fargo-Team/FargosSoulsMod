@@ -1,6 +1,5 @@
 using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -78,7 +77,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<ForbiddenEnchant>();
         public override bool ActiveSkill => true;
-        public override bool MutantsPresenceAffects => true;
         public static int Cooldown(Player player) => player.ForceEffect<ForbiddenEffect>() ? 60 * 10 : 60 * 18;
         public static int BaseDamage(Player player) => (int)((player.ForceEffect<ForbiddenEffect>() ? 30 : 20) * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
         public override void PostUpdateEquips(Player player)
@@ -90,7 +88,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     CooldownBarManager.Activate("ForbiddenTornadoCD", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "ForbiddenEnchant").Value, new(231, 178, 28),
                         () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / Cooldown(Main.LocalPlayer), activeFunction: Main.LocalPlayer.HasEffectEnchant<ForbiddenEffect>, displayAtFull: false);
             }
-                
+
         }
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
@@ -217,7 +215,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Color color12 = player.GetImmuneAlphaPure(Lighting.GetColor((int)(drawInfo.Position.X + player.width * 0.5) / 16, (int)(drawInfo.Position.Y + player.height * 0.5) / 16, Color.White), drawInfo.shadow);
                 Color color21 = Color.Lerp(color12, value2: Color.White, 0.7f);
 
-                Texture2D texture2D2 = TextureAssets.Extra[74].Value;
+                Texture2D texture2D2 = TextureAssets.Extra[ExtrasID.ForbiddenSign].Value;
                 Texture2D texture = TextureAssets.GlowMask[217].Value;
                 bool flag8 = !player.setForbiddenCooldownLocked;
                 int num52 = (int)((player.miscCounter / 300f * 6.28318548f).ToRotationVector2().Y * 6f);

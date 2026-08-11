@@ -1,13 +1,13 @@
-﻿using FargowiltasSouls.Assets.Textures;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -22,7 +22,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         private const float realRotation = MathHelper.Pi / 180f;
         public float VisualScale = 0f;
 
-        public AbomRitual() : base(realRotation, 1400f, ModContent.NPCType<AbomBoss>(), 87, visualCount: 64) { }
+        public AbomRitual() : base(realRotation, 1400f, ModContent.NPCType<AbomBoss>(), -1, visualCount: 64) { }
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -55,6 +55,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.Opacity = 0.5f;
             if (VisualScale < 1)
                 VisualScale += 0.01f;
+            else VisualScale = 1;
 
             if (!WorldSavingSystem.MasochistModeReal)
             {
@@ -67,6 +68,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                         player.AddBuff(BuffID.Bleeding, 240);
                         if (WorldSavingSystem.EternityMode)
                             player.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
+
+                        Vector2 pos = Main.rand.NextVector2FromRectangle(player.Hitbox) + (player.position - player.oldPosition);
+                        Color c = Color.Lerp(Color.Magenta, Color.OrangeRed, Main.rand.NextFloat());
+                        new ElectricSpark(pos, -pos.DirectionTo(player.Center) * Main.rand.NextFloat(5, 10) + (player.position - player.oldPosition), c, Main.rand.NextFloat(1, 1.5f), Main.rand.Next(90, 120), true, c).Spawn();
+                        new SparkParticle(pos, Vector2.UnitY * Main.rand.NextFloat(-2, 2), c, 1f, 30, true, c).Spawn();
                     }
                     else
                     {
@@ -94,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         }
         public override bool PreDraw(ref Color lightColor)
         {
-           // base.PreDraw(ref lightColor);
+            // base.PreDraw(ref lightColor);
             Vector2 auraPos = Projectile.Center;
 
             float leeway = Projectile.width / 2 * Projectile.scale;
@@ -102,7 +108,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             float radius = threshold - leeway;
 
             var target = Main.LocalPlayer;
-             
+
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;
 

@@ -1,7 +1,5 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModPlayers
@@ -42,7 +40,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 VortexTimer--;
                 Player.GetCritChance(DamageClass.Generic) += 15;
             }
-                
+
             if (NebulaTimer > 0)
             {
                 NebulaTimer--;

@@ -1,7 +1,6 @@
 using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons;
@@ -17,7 +16,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items
 {
@@ -34,18 +32,45 @@ namespace FargowiltasSouls.Content.Items
             On_Player.GrantPrefixBenefits -= EModePrefixChanges;
         }
         const float newViolentBaseAttackSpeed = 0.005f;
+        public const int AdamantiteBuildupMax = 60 * 5;
+        public const string FavorablePrefixContext = "RollPrefixFavorably";
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if (!WorldSavingSystem.EternityMode)
+                return;
+            if (source != null && source.Context == FavorablePrefixContext)
+            {
+                List<int> positives = FargoGlobalItem.PositivePrefixes(item);
+                int originalPrefix = item.prefix;
+                positives.RemoveAll(p => !item.Prefix(p));
+                item.ResetPrefix();
+                if (positives.Count > 0)
+                {
+                    if (positives.Count == 1)
+                    {
+                        item.Prefix(positives.First());
+                    }
+                    else
+                    {
+                        int prefix = Main.rand.Next(positives);
+                        item.Prefix(prefix);
+                    }
+                    return;
+                }
+                item.Prefix(originalPrefix);
+            }
+        }
         private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
         {
             orig(self, item);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)
+            if (item.prefix == PrefixID.Warding)
             {
                 if (!Main.hardMode)
                 {
                     self.statDefense -= 1;
                 }
-                self.statLifeMax2 += 5;
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {
@@ -91,9 +116,8 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
             EmodeItemBalance.BalanceTooltips(item, ref tooltips);
-            if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)
+            if (item.prefix == PrefixID.Warding)
             {
-                const int life = 5;
                 foreach (TooltipLine tooltip in tooltips)
                 {
                     if (tooltip.Name == "PrefixAccDefense")
@@ -104,8 +128,6 @@ namespace FargowiltasSouls.Content.Items
                             text[1] = (char)((int)text[1] - 1);
                             tooltip.Text = new string(text.ToArray());
                         }
-
-                        tooltip.Text += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.DefensePrefixMaxLife", life);
                     }
                 }
             }
@@ -134,7 +156,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 if (tooltips.TryFindTooltipLine("Consumable", out TooltipLine line))
                 {
-                    line.Text = $"[s:FargowiltasSouls/BossIcon] [c/{FargowiltasSouls.EModeColor().Hex3()}:{Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ConsumeBossSummon")}]";
+                    line.Text = $"[s:FargowiltasSouls/InfiniteUntilDefeated] [c/{FargowiltasSouls.EModeColor().Hex3()}:{Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ConsumeBossSummon")}]";
                 }
             }
         }
@@ -172,7 +194,7 @@ namespace FargowiltasSouls.Content.Items
                 return;
             }
             EModePlayer ePlayer = player.Eternity();
-            if (item.type == ItemID.MythrilHalberd || item.type == ItemID.MythrilSword)
+            if ((item.type == ItemID.MythrilHalberd || item.type == ItemID.MythrilSword) && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("MythrilHalberdRework"))
             {
                 if (!player.ItemAnimationActive)
                 {
@@ -186,7 +208,7 @@ namespace FargowiltasSouls.Content.Items
 
                 if (ePlayer.MythrilHalberdTimer == 120 && player.whoAmI == Main.myPlayer)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged"), player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f }, player.Center);
                 }
             }
             else
@@ -204,13 +226,11 @@ namespace FargowiltasSouls.Content.Items
 
             EModePlayer ePlayer = player.Eternity();
 
-            if (item.type == ItemID.CobaltSword)
-            {
-                ePlayer.CobaltHitCounter = 0;
-            }
+            if (item == player.HeldItem)
+                ePlayer.WeaponHitCounter = 0;
 
             /*
-            if (item.type == ItemID.RodOfHarmony && LumUtils.AnyBosses())
+            if (item.type == ItemID.RodOfHarmony && FargoUtils.AnyBossAlive())
             {
                 player.hurtCooldowns[0] = 0;
                 var defense = player.statDefense;
@@ -250,9 +270,9 @@ namespace FargowiltasSouls.Content.Items
                 { ModContent.ItemType<SquirrelCoatofArms>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.TrojanSquirrel] },
                 { ItemID.SlimeCrown, () => NPC.downedSlimeKing },
                 { ItemID.SuspiciousLookingEye, () => NPC.downedBoss1 },
-                { ModContent.ItemType<CoffinSummon>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
+                //{ ModContent.ItemType<CursedArtifact>(), () => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] },
                 { ItemID.WormFood, () => WorldSavingSystem.DownedEater },
-                { ItemID.BloodySpine, () =>WorldSavingSystem.DownedBrain },
+                { ItemID.BloodySpine, () => WorldSavingSystem.DownedBrain },
                 { ItemID.Abeemination, () => NPC.downedQueenBee },
                 { ItemID.DeerThing, () => NPC.downedDeerclops },
                 { ModContent.ItemType<SuspiciousSkull>(), () => NPC.downedBoss3 },
@@ -286,7 +306,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            
+
             return base.ConsumeItem(item, player);
         }
         public override void ModifyItemScale(Item item, Player player, ref float scale)
@@ -321,7 +341,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
         {
-            if (player.Eternity().MythrilHalberdTimer >= 120 && (item.type == ItemID.MythrilSword))
+            if (player.Eternity().MythrilHalberdTimer >= 120 && item.type == ItemID.MythrilSword)
             {
                 float attackSpeedContrib = player.FargoSouls().AttackSpeed - 1;
                 attackSpeedContrib /= 3;
@@ -360,7 +380,8 @@ namespace FargowiltasSouls.Content.Items
             switch (item.type)
             {
                 case ItemID.OrichalcumSword:
-                    modifiers.SourceDamage *= SpearRework.OrichalcumDoTDamageModifier(target.lifeRegen);
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("OrichalcumHalberdRework"))
+                        modifiers.SourceDamage *= SpearRework.OrichalcumDoTDamageModifier(target.lifeRegen);
                     break;
                 default:
                     break;
@@ -374,40 +395,73 @@ namespace FargowiltasSouls.Content.Items
             switch (item.type)
             {
                 case ItemID.CobaltSword:
-                    if (ePlayer.CobaltHitCounter < 2) //only twice per swing
+                    if (ePlayer.WeaponHitCounter < 2 && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("CobaltNaginataRework")) //only twice per swing
                     {
                         Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(player.GetSource_OnHit(target), target.position + Vector2.UnitX * Main.rand.Next(target.width) + Vector2.UnitY * Main.rand.Next(target.height), Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), (int)(hit.SourceDamage * 0.4f), 0f, Main.myPlayer);
                         if (p != null)
                             p.FargoSouls().CanSplit = false;
-                        ePlayer.CobaltHitCounter++;
+                        ePlayer.WeaponHitCounter++;
                     }
                     break;
                 case ItemID.PalladiumSword:
+                    if (target.Hostile() && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("PalladiumPikeRework")) //may add more checks here idk
                     {
-                        if (target.Hostile()) //may add more checks here idk
+                        player.AddBuff(BuffID.RapidHealing, 60 * 5);
+                        if (player.Eternity().PalladiumHealTimer <= 0)
                         {
-                            player.AddBuff(BuffID.RapidHealing, 60 * 5);
-                            if (player.Eternity().PalladiumHealTimer <= 0)
-                            {
-                                player.FargoSouls().HealPlayer(1);
-                                player.Eternity().PalladiumHealTimer = 30;
-                            }
+                            player.FargoSouls().HealPlayer(1);
+                            player.Eternity().PalladiumHealTimer = 30;
                         }
-                        break;
                     }
+                    break;
+                case ItemID.AdamantiteSword:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("AdamantiteMelee"))
+                    {
+                        if (ePlayer.WeaponHitCounter < 1)
+                        {
+                            ePlayer.WeaponHitCounter += 1;
+                            ePlayer.AdamantiteWeaponSpeed += 60;
+                        }
+
+                        if (ePlayer.AdamantiteWeaponSpeed > AdamantiteBuildupMax)
+                            ePlayer.AdamantiteWeaponSpeed = AdamantiteBuildupMax;
+
+                    }
+                    break;
             }
         }
         public override float UseSpeedMultiplier(Item item, Player player)
         {
             if (!WorldSavingSystem.EternityMode)
                 return base.UseSpeedMultiplier(item, player);
-            if (item.type == ItemID.SapphireStaff && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("SapphireStaff"))
+            switch (item.type)
             {
-                return 1.5f;
-            }
-            if (item.type == ItemID.EmeraldStaff && EmodeItemBalance.HasEmodeChange(player, item.type).Contains("EmeraldStaff"))
-            {
-                return 0.75f;
+                case ItemID.SapphireStaff:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("SapphireStaff"))
+                    {
+                        return 1.5f;
+                    }
+                    break;
+                case ItemID.EmeraldStaff:
+                    if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("EmeraldStaff"))
+                    {
+                        return 0.75f;
+                    }
+                    break;
+                case ItemID.TitaniumSword:
+                case ItemID.TitaniumTrident:
+                    if (player.Eternity().TitaniumWeaponSpeed > 0)
+                    {
+                        return 1.25f;
+                    }
+                    break;
+                case ItemID.AdamantiteSword:
+                case ItemID.AdamantiteGlaive:
+                    if (player.Eternity().AdamantiteWeaponSpeed > 0)
+                    {
+                        return 1f + player.Eternity().AdamantiteWeaponSpeed * 0.25f / AdamantiteBuildupMax;
+                    }
+                    break;
             }
             return base.UseSpeedMultiplier(item, player);
         }
@@ -416,7 +470,7 @@ namespace FargowiltasSouls.Content.Items
             if (!WorldSavingSystem.EternityMode)
                 return;
             switch (item.type)
-            {                    
+            {
                 case ItemID.ChlorophyteSaber:
                     if (EmodeItemBalance.HasEmodeChange(player, item.type).Contains("ChlorophyteSaber"))
                     {

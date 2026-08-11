@@ -1,11 +1,7 @@
-﻿using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Patreon.Tiger;
+﻿using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
-using Mono.Cecil;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -119,7 +115,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             {
                 CreateRecipe()
                 .AddRecipeGroup(RecipeGroupID.IronBar, 10)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
+                .AddIngredient<DeviatingEnergy>(10)
                 .AddIngredient(ItemID.Leather, 3)
                 .AddRecipeGroup("FargowiltasSouls:AnyFairy", 5)
                 /*.AddIngredient(ItemID.FlinxFur, 10)

@@ -4,10 +4,8 @@ using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
@@ -45,7 +43,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 npc.velocity.X = 0;
                 mineTimer--;
-                if (mineTimer == 10 && FargoSoulsUtil.HostCheck) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Landmine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage * 2), 1);
+                if (mineTimer == 10 && FargoSoulsUtil.HostCheck) Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<Landmine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage * 2), 1);
                 if (mineTimer == 0)
                 {
                     mineTimer = -1;
@@ -67,7 +65,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (WorldGen.SolidTile(Main.tile[npc.Top.ToTileCoordinates() - new Point(0, i)]))
                 {
                     if (jumpTimer < 120)
-                    jumpTimer = 120;
+                        jumpTimer = 120;
                     break;
                 }
             }
@@ -95,7 +93,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 npc.velocity = npc.DirectionFrom(Main.player[npc.target].Center) * 3;
                 npc.knockBackResist = ContentSamples.NpcsByNetId[npc.type].knockBackResist;
             }
-            
+
             realOldvelY = npc.velocity.Y;
         }
     }

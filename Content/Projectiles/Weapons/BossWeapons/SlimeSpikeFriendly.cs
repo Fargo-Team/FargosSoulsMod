@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Projectile.DamageType = DamageClass.Melee;
             Projectile.height = 6;
             Projectile.width = 6;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.hostile = false;
             Projectile.friendly = true;
             Projectile.timeLeft = 30;

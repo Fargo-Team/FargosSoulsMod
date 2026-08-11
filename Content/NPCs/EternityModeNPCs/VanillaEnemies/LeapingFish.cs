@@ -1,7 +1,7 @@
-﻿using System.IO;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -15,10 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.Piranha,
             NPCID.Shark,
             NPCID.Arapaima,
-            NPCID.SandShark, //sand sharks dont really do anything unless theyre in water but may as well
-            NPCID.SandsharkCorrupt,
-            NPCID.SandsharkCrimson,
-            NPCID.SandsharkHallow);
+            NPCID.BloodFeeder);
 
         public int JumpTimer;
         public Vector2 StoredDestination;
@@ -40,7 +37,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             Player target = Main.player[npc.target];
             bool piranha = npc.type == NPCID.Piranha;
             bool arapaima = npc.type == NPCID.Arapaima;
-            Vector2 mouthpos = npc.Center + npc.velocity + new Vector2(npc.width/2 * npc.direction, npc.height/4 + npc.rotation * 30 * npc.spriteDirection);
+            Vector2 mouthpos = npc.Center + npc.velocity + new Vector2(npc.width / 2 * npc.direction, npc.height / 4 + npc.rotation * 30 * npc.spriteDirection);
             bool vulnerableTarget = npc.HasValidTarget && (target.bleed || !piranha && npc.GetLifePercent() < 0.5f);
             const float time = 20;
             const float grav = 0.5f;
@@ -56,7 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
                     if (!target.wet) //swim veritcally to reach target
                     {
-                        float speciesmult = piranha ? 1f : npc.type == NPCID.Arapaima ? 2f : 1.5f;
+                        float speciesmult = piranha ? 1f : arapaima ? 2f : 1.5f;
                         npc.velocity.Y += npc.directionY * 0.1f * speciesmult;
                         if (npc.velocity.Y > 2f * speciesmult) npc.velocity.Y = 2f * speciesmult;
                         if (npc.velocity.Y < -2f * speciesmult) npc.velocity.Y = -2f * speciesmult;

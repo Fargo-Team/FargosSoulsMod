@@ -82,14 +82,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             player.hurtCooldowns[0] = 2;
             player.hurtCooldowns[1] = 2;
 
-            //dust!
-            int dustId = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.MagicMirror, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId].noGravity = true;
-            int dustId3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.MagicMirror, Projectile.velocity.X * 0.2f,
-                Projectile.velocity.Y * 0.2f, 100, default, 2f);
-            Main.dust[dustId3].noGravity = true;
-
             if (--Projectile.localAI[0] < 0)
             {
                 Projectile.localAI[0] = 3;

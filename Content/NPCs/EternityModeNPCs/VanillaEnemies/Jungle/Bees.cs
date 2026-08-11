@@ -4,7 +4,6 @@ using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -19,48 +18,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
             NPCID.BeeSmall
         );
 
-        public override void OnFirstTick(NPC npc)
+        public override void SetDefaults(NPC npc)
         {
-            base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Poisoned] = true;
-            npc.buffImmune[BuffID.Venom] = true;
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+            {
+                if (npc.damage < 35) //base is 20, has 0.6x difficulty scaling
+                    npc.damage = 35; //needs to be a larger buff due to difficulty scaling
+            }
         }
-
-        //public override void OnSpawn(NPC npc)
-        //{
-        //    base.OnSpawn(npc);
-
-        //    if (Main.rand.NextBool(5))
-        //        switch ((Main.hardMode && !FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee)) ? Main.rand.Next(16, 21) : Main.rand.Next(16))
-        //        {
-        //            case 0: npc.Transform(NPCID.Hornet); break;
-        //            case 1: npc.Transform(NPCID.HornetFatty); break;
-        //            case 2: npc.Transform(NPCID.HornetHoney); break;
-        //            case 3: npc.Transform(NPCID.HornetLeafy); break;
-        //            case 4: npc.Transform(NPCID.HornetSpikey); break;
-        //            case 5: npc.Transform(NPCID.HornetStingy); break;
-        //            case 6: npc.Transform(NPCID.LittleHornetFatty); break;
-        //            case 7: npc.Transform(NPCID.LittleHornetHoney); break;
-        //            case 8: npc.Transform(NPCID.LittleHornetLeafy); break;
-        //            case 9: npc.Transform(NPCID.LittleHornetSpikey); break;
-        //            case 10: npc.Transform(NPCID.LittleHornetStingy); break;
-        //            case 11: npc.Transform(NPCID.BigHornetFatty); break;
-        //            case 12: npc.Transform(NPCID.BigHornetHoney); break;
-        //            case 13: npc.Transform(NPCID.BigHornetLeafy); break;
-        //            case 14: npc.Transform(NPCID.BigHornetSpikey); break;
-        //            case 15: npc.Transform(NPCID.BigHornetStingy); break;
-        //            case 16: npc.Transform(NPCID.MossHornet); break;
-        //            case 17: npc.Transform(NPCID.BigMossHornet); break;
-        //            case 18: npc.Transform(NPCID.GiantMossHornet); break;
-        //            case 19: npc.Transform(NPCID.LittleMossHornet); break;
-        //            case 20: npc.Transform(NPCID.TinyMossHornet); break;
-        //        }
-        //}
 
         public override bool CheckDead(NPC npc)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
             {
                 npc.life = 0;
                 npc.HitEffect();
@@ -79,7 +48,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
             {
                 SpriteEffects effects = npc.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
                 Main.spriteBatch.UseBlendState(BlendState.Additive);

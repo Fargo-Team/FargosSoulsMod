@@ -1,17 +1,16 @@
-﻿using Terraria;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Luminance.Core.Graphics;
-using Fargowiltas.Common.Configs;
+﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Textures;
-using Terraria.GameContent;
-using Microsoft.Xna.Framework.Graphics;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Buffs.Souls;
+using Luminance.Core.Graphics;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
-using System;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -84,7 +83,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(SoundID.Item45 with {Pitch = -0.5f, Volume = 1.5f}, target.Center);
+            SoundEngine.PlaySound(SoundID.Item45 with { Pitch = -0.5f, Volume = 1.5f }, target.Center);
             target.AddBuff(ModContent.BuffType<SolarFlareBuff>(), 180);
         }
 

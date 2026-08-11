@@ -8,7 +8,7 @@ using Terraria.ID;
 namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomDeathraySmall : BaseDeathray
-    {   
+    {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", "AbomDeathray");
         public AbomDeathraySmall() : base(30) { }
 

@@ -125,7 +125,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.localAI[1] = 1f;
                 if (!WorldSavingSystem.MasochistModeReal || Variant > 0)
-                {   
+                {
                     //bullshit to make it play the maso sound on the final throw of predictives
                     if (Projectile.ai[1] != -2)
                     {
@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     }
 
                 }
-                else 
+                else
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.PenetratorExplosion, Projectile.Center);
                 }

@@ -1,6 +1,9 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -17,13 +20,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override void SetStaticDefaults()
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;            
+            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
         }
         private static readonly int[] RiffVariants = [1, 2, 3, 4];
         private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.2f, MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
         public override void SetDefaults()
         {
-            Item.damage = 60;
+            Item.damage = 75;
             Item.knockBack = 4f;
             Item.shootSpeed = 12f;
 
@@ -38,8 +41,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
 
             Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 10); //
-            Item.rare = ItemRarityID.Purple; //
+            Item.value = Item.sellPrice(0, 20);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.DamageType = DamageClass.Ranged;
         }
 
@@ -110,8 +113,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "BoneZone")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerSkele"))
+            .AddIngredient<BoneZone>()
+            .AddIngredient<EnergizerSkele>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

@@ -73,7 +73,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             if (SourceIsTerra)
             {
-                target.AddBuff(BuffID.Electrified, 60 * 5);
                 if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<LeadEffect>())
                     target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 60 * 5);
             }
@@ -87,27 +86,5 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
-        /*
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            for (int i = 0; i < 50; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-            for (int i = 0; i < 30; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-        }
-        */
     }
 }

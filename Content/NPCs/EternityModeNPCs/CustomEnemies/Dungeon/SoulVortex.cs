@@ -1,20 +1,15 @@
-﻿using Fargowiltas;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Dungeon
 {
     public class SoulVortex : ModNPC
     {
@@ -24,7 +19,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             NPCID.Sets.TrailCacheLength[Type] = 15;
             NPCID.Sets.TrailingMode[Type] = 3;
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
             base.SetStaticDefaults();
         }
         public override void SetDefaults()
@@ -41,7 +36,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             NPC.HitSound = SoundID.DD2_GhastlyGlaiveImpactGhost;
             NPC.scale = 0;
             NPC.friendly = false;
-            
+
             base.SetDefaults();
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -49,11 +44,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             Asset<Texture2D> t = TextureAssets.Npc[Type];
             Main.spriteBatch.UseBlendState(BlendState.Additive);
 
-            for(int i = 0; i < NPC.oldPos.Length; i++)
+            for (int i = 0; i < NPC.oldPos.Length; i++)
             {
-                Main.EntitySpriteDraw(t.Value, NPC.oldPos[i] - Main.screenPosition + NPC.Size/2, null, drawColor * 0.8f * (1 - (float)i / NPC.oldPos.Length), NPC.oldRot[i] * 0.8f, t.Size() / 2, NPC.scale * 1.5f * MathHelper.Lerp(1, 0.5f, (float)i / NPC.oldPos.Length), SpriteEffects.None);
+                Main.EntitySpriteDraw(t.Value, NPC.oldPos[i] - Main.screenPosition + NPC.Size / 2, null, drawColor * 0.8f * (1 - (float)i / NPC.oldPos.Length), NPC.oldRot[i] * 0.8f, t.Size() / 2, NPC.scale * 1.5f * MathHelper.Lerp(1, 0.5f, (float)i / NPC.oldPos.Length), SpriteEffects.None);
             }
-            
+
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 0.5f, NPC.rotation * 0.8f, t.Size() / 2, NPC.scale * 1.7f, SpriteEffects.None);
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 0.5f, NPC.rotation * 0.9f, t.Size() / 2, NPC.scale * 1.7f, SpriteEffects.None);
             Main.EntitySpriteDraw(t.Value, NPC.Center - Main.screenPosition, null, drawColor * 1, NPC.rotation * 1.5f, t.Size() / 2, NPC.scale * 1.5f, SpriteEffects.None);
@@ -99,12 +94,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 packet.Write(NPC.ai[3]);
                 packet.WriteVector2(NPC.velocity);
                 packet.Send();
-            }else if (Main.netMode == NetmodeID.Server)
+            }
+            else if (Main.netMode == NetmodeID.Server)
             {
                 NPC.netUpdate = true;
             }
 
-                base.OnHitByProjectile(projectile, hit, damageDone);
+            base.OnHitByProjectile(projectile, hit, damageDone);
         }
         public override void OnHitByItem(Player player, Item item, NPC.HitInfo hit, int damageDone)
         {
@@ -176,7 +172,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     int size = (int)(40 * NPC.scale);
                     int diff = Math.Abs(NPC.width - size);
                     NPC.width = NPC.height = size;
-                    NPC.Center -= new Vector2(diff, diff)/2;
+                    NPC.Center -= new Vector2(diff, diff) / 2;
 
                     if (!Main.dedServ)
                     {
@@ -185,16 +181,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
                         Dust.NewDustDirect(pos, 1, 1, DustID.SpectreStaff, vel.X, vel.Y, 100, Scale: 2).noGravity = true;
                     }
-                    
+
                     if (NPC.ai[1] == 120 && owner.HasValidTarget)
                     {
                         if (!Main.dedServ)
-                        SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, NPC.Center);
+                            SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, NPC.Center);
                         NPC.velocity = NPC.AngleTo(Main.player[owner.target].Center).ToRotationVector2() * 10;
                     }
                 }
             }
-            
+
 
             if (!Main.dedServ)
             {
@@ -216,6 +212,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             if (NPC.ai[2] > 0) NPC.ai[2]--;
 
             base.AI();
+        }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
+        {
+            target.AddBuff(BuffID.Blackout, Main.rand.Next(120, 361));
         }
     }
 }

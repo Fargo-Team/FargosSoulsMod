@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
-            Main.projFrames[Type] = 6;
+            Main.projFrames[Type] = 3;
         }
 
         public override void SetDefaults()
@@ -60,10 +60,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
-            if (owner.whoAmI == Main.myPlayer)
-                mousePos = Main.MouseWorld;
             Vector2 hand = owner.HandPosition != null ? (Vector2)owner.HandPosition : owner.MountedCenter;
-            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(State == 0 ? mousePos : Projectile.Center, 1200, true));
+            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPC(State == 0 ? owner.FargoSouls().GetLocalMousePosition() : Projectile.Center, 1200, true));
 
             if (Projectile.frameCounter++ >= 4 && Main.projFrames[Type] > 1)
             {
@@ -88,10 +86,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Timer % 30 == 0 || Timer == 1)
                     RandomHoverSide = Main.rand.NextVector2Circular(20, 20);
 
-                float distance = Math.Min(320, owner.Distance(mousePos));
-                Vector2 desiredPos = owner.Center + (Vector2.Normalize(mousePos - owner.Center) * distance) + RandomHoverMain + RandomHoverSide;
+                float distance = Math.Min(320, owner.Distance(owner.FargoSouls().GetLocalMousePosition()));
+                Vector2 desiredPos = owner.Center + (Vector2.Normalize(owner.FargoSouls().GetLocalMousePosition() - owner.Center) * distance) + RandomHoverMain + RandomHoverSide;
 
-                if (target.Alive() && target.Distance(mousePos) < 300) //small homing/auto assist effect
+                if (target.Alive() && target.Distance(owner.FargoSouls().GetLocalMousePosition()) < 300) //small homing/auto assist effect
                     desiredPos = Vector2.Lerp(desiredPos, target.Hitbox.ClosestPointInRect(desiredPos), 0.5f);
 
                 if (Timer % 100 < 50) //real hungries alternate between having high range and low range, this mimics that but less extreme
@@ -111,7 +109,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         if (Projectile.position.X < p.position.X)
                             Projectile.velocity.X -= 1f;
                         else Projectile.velocity.X += 1f;
-                        if (Projectile.position.Y < p.position.Y) 
+                        if (Projectile.position.Y < p.position.Y)
                             Projectile.velocity.Y -= 1f;
                         else Projectile.velocity.Y += 1f;
                     }
@@ -153,7 +151,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                             SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = 0.2f }, Projectile.Center);
 
                         Dust d = Dust.NewDustDirect(Projectile.Center, Projectile.width, Projectile.height, DustID.Blood, Scale: 1.7f);
-                        if (!Main.rand.NextBool(3)) 
+                        if (!Main.rand.NextBool(3))
                             d.noGravity = true;
                         else d.scale = 1f;
                         d.velocity += Projectile.velocity / 2;
@@ -187,7 +185,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 if (Timer > 20) Timer = 20;
                 float desiredFlySpeedInPixelsPerFrame = 10 + Timer;
                 const float amountOfFramesToLerpBy = 25; // minimum of 1, please keep in full numbers even though it's a float!
-                if (target.Alive())
+                if (target.Alive() && target.CanBeChasedBy(Projectile))
                 {
                     Vector2 desiredVelocity = Projectile.SafeDirectionTo(target.Center) * desiredFlySpeedInPixelsPerFrame;
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 1f / amountOfFramesToLerpBy);
@@ -230,10 +228,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                     d.noGravity = true;
                     d.velocity *= 2f;
                 }
-                else 
+                else
                 {
                     d.fadeIn = 1;
-                    d.scale = 2f; 
+                    d.scale = 2f;
                 }
                 d.velocity += Projectile.velocity / 2;
             }
@@ -278,21 +276,29 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         float height = chain.Height * Projectile.scale;
                         float emptyspace = VerletChain[i].Position.Distance(VerletChain[i + 1].Position) - height;
                         if (i == 0)
-                            offset = (emptyspace + height) / height * (owner.channel ? 10 : 16) * Vector2.UnitX.RotatedBy(rotation);
+                        {
+                            scale.Y /= 1.5f;
+                            offset = (emptyspace + height) / height * 12 * Vector2.UnitX.RotatedBy(rotation);
+                        }
                         scale.Y *= ((emptyspace + height) / height) + .01f;
                     }
                     else
                     {
                         float height = chain.Height * Projectile.scale;
                         float emptyspace = VerletChain[i].Position.Distance(VerletChain[i - 1].Position) - height;
-                        offset = (emptyspace + height) / height * -10 * Vector2.UnitX.RotatedBy(rotation);
+                        scale.Y /= 1.5f;
+                        offset = (emptyspace + height) / height * -12 * Vector2.UnitX.RotatedBy(rotation);
                         scale.Y *= ((emptyspace + height) / height) + .01f;
                     }
 
-                    Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, SpriteEffects.None);
+                    SpriteEffects pulse = i % 2 == 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                    if (Projectile.timeLeft % 30 < 15)
+                        pulse = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+                    Main.EntitySpriteDraw(chain, position + offset - Main.screenPosition, null, light, rotation + MathHelper.PiOver2, chain.Size() / 2, scale, pulse);
                 }
             }
-            
+
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }

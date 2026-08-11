@@ -1,8 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -26,8 +24,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             Item.defense = 10;
         }
-        public static readonly Color ItemColor = new(252, 59, 0);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -81,12 +77,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .Register();
         }
     }
-    
+
     public class ShimmerImmunityEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<ColossusHeader>();
         public override int ToggleItemType => ItemID.ShimmerCloak;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             player.buffImmune[BuffID.Shimmer] = true;

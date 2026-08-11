@@ -1,19 +1,13 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Resources;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.UI.ResourceOverlays
-{   
+{
     public class HealthOverlays : ModResourceOverlay
     {
         private Dictionary<string, Asset<Texture2D>> vanillaAssetCache = new();
@@ -44,17 +38,17 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
             {
                 if (asset == TextureAssets.Heart || asset == TextureAssets.Heart2)
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Heart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Heart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, fancyFolder + "Heart_Fill") || CompareAssets(asset, fancyFolder + "Heart_Fill_B"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyHeart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyHeart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, barsFolder + "HP_Fill") || CompareAssets(asset, barsFolder + "HP_Fill_Honey"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarHeart", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarHeart", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
             }
@@ -93,22 +87,22 @@ namespace FargowiltasSouls.Content.UI.ResourceOverlays
 
             if (Main.LocalPlayer.FargoSouls().MagicSoul != true && Main.LocalPlayer.FargoSouls().UniverseSoul != true)
                 return;
-            
+
             if (AssetString() != string.Empty)
             {
                 if (asset == TextureAssets.Mana)
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Mana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "Mana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, fancyFolder + "Star_Fill"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyMana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "FancyMana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
                 else if (CompareAssets(asset, barsFolder + "MP_Fill"))
                 {
-                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarMana", AssetRequestMode.ImmediateLoad).Asset;
+                    context.texture = FargoAssets.GetTexture2D("UI/ResourceOverlays", AssetString() + "BarMana", AssetRequestMode.ImmediateLoad);
                     context.Draw();
                 }
             }

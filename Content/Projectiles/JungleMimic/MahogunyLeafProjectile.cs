@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
         }
         public override void SetDefaults()
         {
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.width = 5;
             Projectile.height = 9;
             Projectile.friendly = true;

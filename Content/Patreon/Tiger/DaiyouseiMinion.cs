@@ -1,8 +1,8 @@
-﻿using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria;
+﻿using Fargowiltas.Content.Projectiles;
 using Microsoft.Xna.Framework;
-using Fargowiltas.Content.Projectiles;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {

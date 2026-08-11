@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
     public class PhantasmalDeathrayWOF : BaseDeathray, IPixelatedPrimitiveRenderer
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Deathrays", Name);
-        public PhantasmalDeathrayWOF() : base(WorldSavingSystem.SwarmActive ? 45 : 90) { }
+        public PhantasmalDeathrayWOF() : base(90) { }
 
         public override void SetStaticDefaults()
         {
@@ -159,7 +159,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 10);
-            if (WorldSavingSystem.MasochistModeReal && Main.getGoodWorld)
+            if (WorldSavingSystem.MasochistModeReal && Main.zenithWorld)
                 target.AddBuff(ModContent.BuffType<UnstableBuff>(), 300);
         }
 
@@ -169,7 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             if (Projectile.hide)
                 behindNPCs.Add(index);
         }
-        
+
         public override bool PreDraw(ref Color lightColor) => false;
 
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * (WorldSavingSystem.MasochistModeReal ? 0.7f : 2.2f);
@@ -196,7 +196,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             for (int i = 0; i < baseDrawPoints.Length; i++)
                 baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
 
-            
+
             // Set shader parameters.
             shader.TrySetParameter("mainColor", new Color(240, 220, 240, 0));
             FargoSoulsUtil.SetTexture1(FargoAssets.DeviInnerStreak.Value);
@@ -208,6 +208,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
             PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Pixelate: true, Shader: shader), WorldSavingSystem.MasochistModeReal ? 15 : 15);
         }
-        
+
     }
 }

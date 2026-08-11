@@ -1,4 +1,3 @@
-using FargowiltasSouls.Core.Systems;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -30,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         {
             target.AddBuff(BuffID.Wet, 300);
             //if (WorldSavingSystem.EternityMode)
-                //target.AddBuff(BuffID.Frostburn, 300);
+            //target.AddBuff(BuffID.Frostburn, 300);
         }
     }
 }

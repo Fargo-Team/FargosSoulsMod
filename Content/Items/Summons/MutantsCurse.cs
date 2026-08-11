@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -13,18 +13,17 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Summons", Name);
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 11));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            ItemID.Sets.ItemNoGravity[Item.type] = true;
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(6, 6));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
+            ItemID.Sets.ItemNoGravity[Type] = true;
             ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
             Item.ResearchUnlockCount = 3;
         }
-        public override int NumFrames => 11;
         public override void SetDefaults()
         {
             Item.width = 52;
             Item.height = 52;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.maxStack = Item.CommonMaxStack;
             Item.useAnimation = 30;
             Item.useTime = 30;
@@ -40,7 +39,5 @@ namespace FargowiltasSouls.Content.Items.Summons
             FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<MutantBoss>());
             return true;
         }
-
-        public override Color? GetAlpha(Color lightColor) => Color.White;
     }
 }

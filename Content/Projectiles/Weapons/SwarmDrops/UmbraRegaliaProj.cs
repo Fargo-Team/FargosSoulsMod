@@ -1,9 +1,7 @@
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -165,16 +163,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             float HoldoutRangeMax = (float)Projectile.Size.Length() / 2; //since sprite is diagonal
             float HoldoutRangeMin = (float)-Projectile.Size.Length() / 6;
 
-            if ((Main.mouseLeft || chargeLevel < 60) && thrown < 2)
+            if ((player.channel || chargeLevel < 60) && thrown < 2)
             {
                 player.heldProj = Projectile.whoAmI;
-                Projectile.velocity = player.SafeDirectionTo(Main.MouseWorld);
+                Projectile.velocity = player.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
                 Projectile.Center = player.MountedCenter + Projectile.velocity * HoldoutRangeMin;
                 canDamage = false;
                 if (chargeLevel < maxCharge * 5) //yes, allow overcharge
                     chargeLevel++;
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("UmbraRegaliaCharge", FargoAssets.GetTexture2D("Content/Items/Weapons/SwarmDrops", "UmbraRegalia").Value, Color.DarkRed, 
+                    CooldownBarManager.Activate("UmbraRegaliaCharge", FargoAssets.GetTexture2D("Content/Items/Weapons/SwarmDrops", "UmbraRegalia").Value, Color.DarkRed,
                         () => Projectile.ai[2] / maxCharge, true, activeFunction: () => player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<UmbraRegalia>());
                 if (chargeLevel == (int)maxCharge - 1 && player.whoAmI == Main.myPlayer)
                 {

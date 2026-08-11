@@ -1,13 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using ReLogic.Utilities;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
@@ -278,7 +274,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             Texture2D text = TextureAssets.Projectile[Type].Value;
             int height = text.Height / Main.projFrames[Type];
-            Rectangle frame = new (0, Projectile.frame * height, text.Width, height);
+            Rectangle frame = new(0, Projectile.frame * height, text.Width, height);
 
             //float count = 10;
             //for (int i = 0; i < count; i++)

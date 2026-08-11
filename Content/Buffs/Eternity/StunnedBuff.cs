@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         {
             player.Incapacitate();
             player.FargoSouls().Stunned = true;
+            player.SetCCed();
 
             if (player.whoAmI == Main.myPlayer && player.buffTime[buffIndex] % 60 == 55)
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Debuffs/DizzyBird"));

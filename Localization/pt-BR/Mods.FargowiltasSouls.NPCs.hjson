@@ -148,6 +148,7 @@ RoyalSubject.DisplayName: Sujeito Real
 
 MutantBoss: {
 	// DisplayName: Mutant
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
@@ -319,6 +320,8 @@ BanishedBaron: {
 	}
 
 	// Slurp: slurp
+	// Weather: Hurricane
+	// FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {
@@ -326,7 +329,7 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		// SpawnInfo: Awoken by using [i:FargowiltasSouls/CoffinSummon] in a special chamber in the Pyramid
+		// SpawnInfo: Defeat 2 Vagrant Souls, spawned from urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		// DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
@@ -384,7 +387,7 @@ UnconsciousDeviantt: {
 	// DisplayName: ???
 	// Unconscious: ...
 	// UnconsciousChatButton: Check for a pulse
-	// Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm {0}, your new (and way cooler than the other) guide! Take these before you head off, I'm sure they'll be useful to you!
+	// Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm {0}, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
 }
 
 ReleasedMutant: {
@@ -401,6 +404,17 @@ ReleasedAbom: {
 	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
 
+Tyrantlion: {
+	// DisplayName: Tyrantlion
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm
+		// DespawnMessage: Tyrantlion burrows back into the sand...
+		// KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
 // BloodPuddle.DisplayName: Blood Puddle
 // SoulVortex.DisplayName: Soul Vortex
 // CactusMimic.DisplayName: Cactus Mimic
@@ -409,3 +423,24 @@ ReleasedAbom: {
 // GoblinFlag.DisplayName: Goblin Flag
 // GoblinBarrel.DisplayName: Goblin Barrel
 // AbomCage.DisplayName: Caged Abominationn
+// VagrantSoul.DisplayName: Vagrant Soul
+// ShadowMaster.DisplayName: Shadow Master
+// Harpoyle.DisplayName: Harpoyle
+
+Escarghost: {
+	// DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon][i:Fargowiltas/Anemometer]Blizzard
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
+// Flonx.DisplayName: Flonx
+// Flunx.DisplayName: Flunx
+// GoblinFlagAura.DisplayName: Goblin Flag Aura
+// SnowElemental.DisplayName: Snow Elemental
+// Wendidog.DisplayName: Wendidog
+// Chipmunk.DisplayName: Chipmunk

@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Statues;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -12,61 +14,85 @@ namespace FargowiltasSouls.Core.Systems
 {
     public class WorldGenSystem : ModSystem
     {
-        public static bool TryPlacingStatue(int baseCheckX, int baseCheckY)
+        public static bool TryPlacingUrns()
         {
-            List<int> legalBlocks =
-                [
-                    TileID.Stone,
-                    TileID.Grass,
-                    TileID.Dirt,
-                    TileID.SnowBlock,
-                    TileID.IceBlock,
-                    TileID.ClayBlock,
-                    TileID.Mud,
-                    TileID.JungleGrass,
-                    TileID.Sand,
-                    TileID.Ash,
-                    TileID.AshGrass
-                ];
+            int urnAmount = 6 + WorldGen.GetWorldSize() * 2; // 6/8/10 for small/medium/large
+            int tries = 0;
+            int successes = 0;
+            do
+            {
+                if (successes >= urnAmount)
+                    return true;
+                int i = WorldGen.genRand.Next(GenVars.UndergroundDesertLocation.Left, GenVars.UndergroundDesertLocation.Right);
 
-            bool canPlaceStatueHere = true;
-            for (int i = 0; i < 3; i++) //check no obstructing blocks
-                for (int j = 0; j < 4; j++)
+                int j = WorldGen.genRand.Next((int)(Main.worldSurface), (int)(GenVars.UndergroundDesertLocation.Bottom));
+                Point point = new(i, j);
+
+                // drill until we find surface
+                for (int it = 0; it <= 10; it++)
                 {
-                    Tile tile = Framing.GetTileSafely(baseCheckX + i, baseCheckY + j);
-                    if (WorldGen.SolidOrSlopedTile(tile))
+                    Tile tile = Framing.GetTileSafely(point.X, point.Y);
+                    Tile tileAbove = Framing.GetTileSafely(point.X, point.Y - 1);
+                    if (tile.HasUnactuatedTile) // in ground
                     {
-                        canPlaceStatueHere = false;
-                        break;
+                        if (tileAbove.HasUnactuatedTile)
+                            point.Y -= 1; // go up
+                        else
+                            break; // good
+                    }
+                    else // in air
+                    {
+                        point.Y += 1; // go down
                     }
                 }
-            for (int i = 0; i < 3; i++) //check for solid foundation
-            {
-                Tile tile = Framing.GetTileSafely(baseCheckX + i, baseCheckY + 4);
-                if (!WorldGen.SolidTile(tile) || !legalBlocks.Contains(tile.TileType))
+
+                // check for good conditions
+                bool CheckGroundTile(int x, int y)
                 {
-                    canPlaceStatueHere = false;
-                    break;
+                    Tile tile = Framing.GetTileSafely(x, y);
+                    if (WorldGen.SolidOrSlopedTile(tile) && (tile.TileType == TileID.Sand || tile.TileType == TileID.HardenedSand || tile.TileType == TileID.Sandstone || tile.TileType == TileID.FossilOre))
+                        return true;
+                    return false;
                 }
-            }
+                bool CheckAirTile(int x, int y)
+                {
+                    Tile tile = Framing.GetTileSafely(x, y);
+                    if (!tile.HasTile)
+                        return true;
+                    return false;
+                }
+                bool good = true;
+                for (int xOffset = 0; xOffset <= 1; xOffset++)
+                {
+                    good &= CheckGroundTile(point.X + xOffset, point.Y);
+                    if (good)
+                    {
+                        Tile tileToUnslope = Main.tile[point.X + xOffset, point.Y];
+                        tileToUnslope.Slope = 0;
+                    }
 
-            if (canPlaceStatueHere)
-            {
-                for (int i = 0; i < 3; i++) //MAKE SURE nothing in the way
-                    for (int j = 0; j < 4; j++)
-                        WorldGen.KillTile(baseCheckX + i, baseCheckY + j);
+                    for (int yOffset = 1; yOffset <= 3; yOffset++)
+                    {
+                        good &= CheckAirTile(point.X + xOffset, point.Y - yOffset);
+                        if (good)
+                            WorldGen.KillTile(point.X + xOffset, point.Y - yOffset);
+                        else
+                            break;
+                    }
+                    if (!good)
+                        break;
+                }
+                if (good)
+                {
+                    WorldGen.PlaceTile(point.X, point.Y - 1, ModContent.TileType<CursedUrnTile>(), false, true);
+                    Tile checkTile = Framing.GetTileSafely(point.X, point.Y - 1);
+                    if (checkTile.TileType == ModContent.TileType<CursedUrnTile>()) // succeeded!
+                        successes++;
+                }
 
-                WorldGen.PlaceTile(baseCheckX, baseCheckY + 4, TileID.GrayBrick, false, true);
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 4, TileID.GrayBrick, false, true);
-                WorldGen.PlaceTile(baseCheckX + 2, baseCheckY + 4, TileID.GrayBrick, false, true);
-                Tile tile = Main.tile[baseCheckX, baseCheckY + 4]; tile.Slope = 0;
-                tile = Main.tile[baseCheckX + 1, baseCheckY + 4]; tile.Slope = 0;
-                tile = Main.tile[baseCheckX + 2, baseCheckY + 4]; tile.Slope = 0;
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGift>(), false, true);
 
-                return true;
-            }
 
+            } while (tries <= 20000);
             return false;
         }
         public override void PostWorldGen()
@@ -79,28 +105,7 @@ namespace FargowiltasSouls.Core.Systems
             Main.tile[Main.spawnTileX + 1, Main.spawnTileY].slope(0);
             WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY - 1, ModContent.Find<ModTile>("Fargowiltas", "RegalStatueSheet"), false, true);*/
 
-
-            int positionX = Main.spawnTileX - 1; //offset by dimensions of statue
-            int positionY = Main.spawnTileY - 4;
-            int checkUp = -30;
-            int checkDown = 10;
-            bool placed = false;
-            for (int offsetX = -50; offsetX <= 50; offsetX++)
-            {
-                for (int offsetY = checkUp; offsetY <= checkDown; offsetY++)
-                {
-                    if (TryPlacingStatue(positionX + offsetX, positionY + offsetY))
-                    {
-                        placed = true;
-                        WorldSavingSystem.PlacedMutantStatue = true;
-                        break;
-                    }
-                }
-
-                if (placed)
-                    break;
-            }
-
+            TryPlacingUrns();
         }
 
 
@@ -109,8 +114,6 @@ namespace FargowiltasSouls.Core.Systems
             int mushroomIndex = getStepIndex(tasks, "Mushroom Patches");
             tasks.Insert(mushroomIndex + 1, new PassLegacy("Bouncy Mushroom", addBouncyMushrooms));
 
-
-            base.ModifyWorldGenTasks(tasks, ref totalWeight);
         }
 
         private int getStepIndex(List<GenPass> tasks, string name)
@@ -165,7 +168,7 @@ namespace FargowiltasSouls.Core.Systems
                         int strength = WorldGen.genRand.Next(5, 15);
                         int steps = WorldGen.genRand.Next(5, 15);
 
-                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BouncyMushroomTile>());
+                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BounshroomTile>());
                     }
                     else
                     {
@@ -174,15 +177,15 @@ namespace FargowiltasSouls.Core.Systems
 
                         createMarioMushroom(x, y, height, width);
                     }
-                        
+
                 }
 
-                
 
-                
+
+
             }
 
-            
+
         }
 
         private void createMarioMushroom(int x, int y, int height, int width)
@@ -197,13 +200,13 @@ namespace FargowiltasSouls.Core.Systems
             //surface
             for (int i = x - width / 2; i <= x + width / 2; i++)
             {
-                addBlock(i, y, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
             }
 
             //stalk
             for (int i = y; i < y + height; i++)
             {
-                addBlock(x, i, ModContent.TileType<BouncyMushroomTile>());
+                addBlock(x, i, ModContent.TileType<BounshroomTile>());
             }
         }
 

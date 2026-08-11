@@ -1,4 +1,4 @@
-﻿TrojanSquirrelMountBuff: {
+TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -50,7 +50,7 @@ ObsidianLavaWetBuff: {
 
 TitaniumDRBuff: {
 	DisplayName: Титановый щит
-	Description: Дополнительное сопротивление урону и сопротивляемость многим дебаффам
+	Description: Дополнительное сопротивление урону и сопротивляемость многим ослаблениям
 }
 
 KingSlimeMinionBuff: {
@@ -130,7 +130,7 @@ BaronsBurdenBuff: {
 
 DeviPresenceBuff: {
 	DisplayName: Девиантное присутствие
-	Description: Дружественные НИПы получают увеличенный урон
+	Description: Дружественные существа получают увеличенный урон
 }
 
 GrabbedBuff: {
@@ -145,7 +145,7 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Присутствие Мутанта
-	Description: Получаемое здоровье и радиус грэйза снижены, некоторые переключаемые эффекты выключены
+	Description: Получаемое здоровье и радиус грэйза снижены, некоторые уклонения и миньоны отключены
 }
 
 SoulBurnBuff: {
@@ -155,7 +155,7 @@ SoulBurnBuff: {
 
 MagicalCleanseCDBuff: {
 	DisplayName: Перезарядка магического очищения
-	Description: Вы пока не можете очиститься от дебаффов
+	Description: Вы пока не можете очиститься от ослаблений
 }
 
 AbomCooldownBuff: {
@@ -195,7 +195,7 @@ BloodDrinkerBuff: {
 
 BloodthirstyBuff: {
 	DisplayName: Кровожадность
-	Description: Значительно увеличивает скорость появления врагов
+	Description: Скорость появления врагов увеличена
 }
 
 ClippedWingsBuff: {
@@ -211,11 +211,11 @@ CurseoftheMoonBuff: {
 DefenselessBuff: {
 	DisplayName: Пробитие
 	Description: Получаемый урон снижает вашу защиту
-	// DefenseLoss: -{0}
+	DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Пламя Космоса
+	DisplayName: Пламя вселенной
 	Description: Сами небеса судят вас
 }
 
@@ -233,7 +233,7 @@ FusedBuff: {
 	Description:
 		'''
 		Сейчас вылетит бомба!
-		Коснитесь врага, чтобы передать ему дебафф!
+		Коснитесь врага, чтобы передать ему бомбу!
 		'''
 }
 
@@ -290,7 +290,7 @@ MarkedforDeathBuff: {
 }
 
 MidasBuff: {
-	DisplayName: Мидас
+	DisplayName: Проклятие Мидаса
 	Description: Вы роняете деньги при получении урона
 }
 
@@ -317,8 +317,8 @@ PoweroftheCosmosBuff: {
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
 	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
-	LifeUp: +5 макс. здоровья
-	LifeDown: -5 макс. здоровья
+	LifeUp: +5 к макс. запасу здоровья
+	LifeDown: -5 к макс. запасу здоровья
 }
 
 OceanicSealBuff: {
@@ -487,11 +487,6 @@ ShellSmashBuff: {
 	Description: Скорость передвижения и атаки резко увеличены
 }
 
-CrimsonRegenBuff: {
-	DisplayName: Багряное исцеление
-	Description: Ваша жизненная сила накапливается
-}
-
 FirstStrikeBuff: {
 	DisplayName: Первый удар
 	Description: Ваша следующая атака будет усилена
@@ -604,12 +599,12 @@ JungleMimicSummonBuff: {
 
 GladiatorBuff: {
 	DisplayName: Сила гладиатора
-	Description: Увеличение сопротивления урону, иммунитет к отбрасыванию, улучшение дождя копий
+	Description: Увеличение сопротивления урону, невосприимчивость к отбрасыванию, улучшение дождя копий
 }
 
 GladiatorSpiritBuff: {
 	DisplayName: Сила гладиатора
-	Description: +10% к сопротивлению урону, иммунитет к отбрасыванию, улучшение урона за попадания
+	Description: +10% к сопротивлению урону, невосприимчивость к отбрасыванию, улучшение урона за попадания
 }
 
 ROBBuff: {
@@ -620,17 +615,17 @@ ROBBuff: {
 }
 
 RainCDBuff: {
-	DisplayName: Перезарядка зонта Дождя
+	DisplayName: Перезарядка зонта дождя
 	Description: Ваш зонт ещё не готов
 }
 
 SublimationBuff: {
 	Description: Mods.FargowiltasSouls.Buffs.SublimationBuff.Description
-	DisplayName: Бафф сублимации
+	DisplayName: Сублимация
 }
 
 CoffinTossBuff: {
-	DisplayName: Бафф броска Саркофага
+	DisplayName: Бросок Саркофага
 	Description: ""
 }
 
@@ -640,12 +635,12 @@ HellFireMarkedBuff: {
 }
 
 MagicalCurseBuff: {
-	DisplayName: Бафф магического проклятья
+	DisplayName: Волшебное проклятие
 	Description: Mods.FargowiltasSouls.Buffs.MagicalCurseBuff.Description
 }
 
 WitheredForceBuff: {
-	DisplayName: Бафф Артефакта Увядающий
+	DisplayName: Увядание
 	Description: Mods.FargowiltasSouls.Buffs.WitheredForceBuff.Description
 }
 
@@ -771,7 +766,49 @@ BabyEarthBuff: {
 	Description: Дитя Земли следует за вами
 }
 
+DynamiteSquirrelBuff: {
+	DisplayName: Белка с динамитом
+	Description: Белка с динамитом сражается на вашей стороне
+}
+
 GelatinMinionBuff: {
-	// DisplayName: Gelatin Subject
-	// Description: The Gelatin Subject will fight for you
+	DisplayName: Желатиновый субъект
+	Description: Желатиновый субъект сражается на вашей стороне
+}
+
+BabyBaronBuff: {
+	DisplayName: Баронет Бранный
+	Description: Баронет следует за вами
+}
+
+DeerSinewBuff: {
+	DisplayName: Оленье сухожилие
+	Description:
+		'''
+		Позволяет совершать рывок без предназначенных для этого аксессуаров
+		Для этого дважды нажмите клавишу передвижения
+		При получении урона вы ненадолго замедляетесь
+		Вы наносите в 0,9 раза меньше урона
+		Перечисленные эффекты аннулируются, если предмёт отключён или используется другой рывок
+		'''
+}
+
+AdeptBuff: {
+	DisplayName: Усиление знатока
+	Description: Ваши защита и шанс критического удара увеличены
+}
+
+FlonxMountBuff: {
+	DisplayName: Бафф наездного флонкса
+	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	DisplayName: Дебафф хлыста уничтожителя
+	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
+}
+
+SoulMinionBuff: {
+	DisplayName: Дрейфующий дух
+	Description: Дрейфующий дух сражается за вас
 }

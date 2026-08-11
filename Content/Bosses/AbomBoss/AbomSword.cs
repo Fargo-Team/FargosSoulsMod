@@ -1,14 +1,13 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -28,6 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             base.SetDefaults();
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.extraUpdates = 1;
+            Projectile.alpha = 0;
             Projectile.netImportant = true;
         }
         public override void AI()
@@ -169,20 +169,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                             vel *= Main.rand.NextFloat(2f, 4f);
                             vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.3f);
 
-                            int index = Gore.NewGore(Projectile.GetSource_FromThis(), spawnPos, vel, Main.rand.Next(61, 64), 1f);
+                            Particle p = new SmokeCloudParticle(spawnPos, vel, Color.Orange, Main.rand.Next(20, 30), Vector2.One / 2f, 1f);
+                            p.Spawn();
+                            /*int index = Gore.NewGore(Projectile.GetSource_FromThis(), spawnPos, vel, Main.rand.Next(61, 64), 1f);
                             Main.gore[index].scale *= Main.rand.NextFloat(0.6f, 0.9f);
-                            Main.gore[index].rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                            Main.gore[index].rotation = Main.rand.NextFloat(MathHelper.TwoPi);*/
                         }
                     }
                 }
-                /*
-                for (int i = 0; i < 15; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position + Projectile.velocity * Main.rand.NextFloat(2000), Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
-                }
-                */
             }
 
             if (!spawnedHandle)
@@ -208,8 +202,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
+        public override Color? GetAlpha(Color lightColor) => null;
+
         public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
-        public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255)); 
+        public static Color FromDecimal(double r, double g, double b, double a) => new((int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
         public static readonly Color darkColor = FromDecimal(0.75, 0.36, 0.08, 1);
         public static readonly Color midColor = FromDecimal(0.96, 0.60, 0.09, 1);
         public static readonly Color lightColor = FromDecimal(0.98, 0.95, 0.79, 1);
@@ -264,7 +260,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             FargoSoulsUtil.SetTexture1(fademap);
             for (int j = 0; j < 2; j++)
             {
-                PrimitiveSettings primSettings = new(widthFunction, ColorFunction, Shader: shader);
+                PrimitiveSettings primSettings = new(widthFunction, x => projectile.GetAlpha(ColorFunction(x)), Shader: shader);
                 PrimitiveRenderer.RenderTrail(baseDrawPoints, primSettings, 30);
                 /*
                 for (int i = 0; i < baseDrawPoints.Length / 2; i++)
@@ -288,12 +284,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 6f;
                     Color glowColor = darkColor;
 
-                    Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, glowColor,
+                    Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset + afterimageOffset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(glowColor),
                         direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
                 }
                 Main.spriteBatch.ResetToDefault();
 
-                Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, lightColor,
+                Main.EntitySpriteDraw(hiltTexture, projectile.Center + offset - Main.screenPosition + new Vector2(0f, projectile.gfxOffY), null, projectile.GetAlpha(lightColor),
                     direction.ToRotation() + MathHelper.PiOver2, Vector2.UnitX * hiltTexture.Width / 2, projectile.scale, SpriteEffects.None, 0);
             }
             else

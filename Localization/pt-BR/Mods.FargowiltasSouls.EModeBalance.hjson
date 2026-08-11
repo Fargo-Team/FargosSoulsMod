@@ -1,6 +1,3 @@
-Nerf: "[c/ff0000:Modo Eternidade: ]"
-Buff: "[c/00ff00:Modo Eternidade: ]"
-Neutral: "[c/ffff00:Modo Eternidade: ]"
 Damage: Dano reduzido em {0}%
 // DamagePositive: Increased damage by {0}%
 Speed: Velocidade reduzida em {0}%
@@ -11,9 +8,6 @@ RodofDiscord: Durante batalhas contra chefes, cada uso leva vida
 // ChaosState: Eternity Mode: Reduced damage, defense and damage reduction by 40%
 // RodOfHarmony: Can only be obtained after defeating the Mutant
 Split: Frequência de divisão reduzida
-WaterBolt: Não pode ser usado até que Esqueletron seja derrotado
-// SpaceGun: Cannot be used until an evil boss is defeated
-// DemonScythe: Reduced damage and speed by 40% until an evil boss is defeated
 // EarlyPotions: Reduced effect until an evil boss is defeated
 // HolyDodge: Dodge cooldown increased to 45 seconds
 ZenithNone: Nenhum enfraquecimento em vigor
@@ -21,12 +15,11 @@ ZenithHitRate: "Taxa de acerto consideravelmente reduzida, melhora ao derrotar: 
 VampireKnives: Reduz a taxa de roubo de vida quando acima de 33% de vida
 Zapinator: Não pode acumular multiplicadores de dano
 // CoinGun: Damage of Platinum and Gold Coins heavily reduced, damage of Silver Coins slightly reduced, and damage of Copper Coins increased
-// OOAWaves: Reworked event wave progression
+// OOAWaves: Reworked event wave progression, waves drop twice as many Defender Medals
 OOASet: O bônus de conjunto aumenta o dano de invocação mínimo quando você ataca usando outras classes
 MiningHelmet: Aumenta a taxa de criação do Minerador Zumbi
 MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias
 MoonsWaves: Morrer diminui o progresso da onda
-WhipSpeed: Não se beneficia de bônus de velocidade do ataque físico
 WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
 // DefensePrefix_HM: Adjusted prefix stats: +5 max life
@@ -35,7 +28,6 @@ WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 MinionStack: O dano dos lacaios diminui ao invocar mais de 3 cópias (o limite do efeito é 12)
 SummonMulticlass: O dano por lacaios diminui quando você ataca usando outras classes (exceto no EdA)
 // ShadowDodge: Eternity Mode: Dodge cooldown increased to 45 seconds
-IceBarrier: Modo Eternidade: 10% de redução nos danos
 // SwordRework: Reworked broadsword swing animation
 // SpearRework: Reworked spear swing animation
 // PalladiumPikeRework: Greatly increases life regeneration and heal 1 HP (1/2 second cooldown)
@@ -69,7 +61,7 @@ IceBarrier: Modo Eternidade: 10% de redução nos danos
 // AmberStaff: Bolts boomerang back
 // RubyStaff: Bolts split in half after a duration
 // MeleeDamageBugFix: Fixed projectiles not dealing melee damage
-// VortexSet: Stealth lasts up to 10 seconds before going on cooldown
+// VortexSet: Stealth lasts up to 7 seconds before going on cooldown
 // NebulaSet: Increased buff booster spawn cooldown
 // PossessedHatchet: Bounces off and between enemies
 // BetsysCurse: Decreased effectiveness and duration of Betsy's Curse
@@ -79,3 +71,7 @@ IceBarrier: Modo Eternidade: 10% de redução nos danos
 // Tipsy: Tipsy buff additionally reduces defense by 2
 // SkyFracture: Increased projectile speed
 // FlameburstSentry: Prioritizes aerial targets, improved projectile accuracy
+// TitaniumMelee: +25% attack speed for 4 seconds after you take damage
+// AdamantiteMelee: +5% attack speed on hit, up to 25%, decaying over time
+// ImprovedGroundMinion: Improved minion targetting behaviour
+// ManaRegenPotion: Part of effect is now granted by default

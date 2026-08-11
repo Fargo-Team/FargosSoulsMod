@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             if (NPC.downedMechBossAny)
             {
-                npc.lifeMax *= 3; 
+                npc.lifeMax *= 3;
             }
         }
         public override void AI(NPC npc)

@@ -1,11 +1,8 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;
@@ -91,7 +88,7 @@ namespace FargowiltasSouls.Content.Buffs
                 && !Main.buffNoTimeDisplay[type]
                 && type != BuffID.Tipsy && (!BuffID.Sets.NurseCannotRemoveDebuff[type] || type == BuffID.ManaSickness || type == BuffID.PotionSickness)
                 && !DebuffsToLetDecreaseNormally.Contains(type)
-                && !(type == BuffID.Confused && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
+                && !(type == BuffID.Confused && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
             {
                 player.buffTime[buffIndex] -= 1;
                 if (modPlayer.UsingAnkh && player.itemTime % 2 == 1)
@@ -123,10 +120,6 @@ namespace FargowiltasSouls.Content.Buffs
 
                 case BuffID.Slimed:
                     npc.FargoSouls().Slimed = true;
-                    break;
-
-                case BuffID.Suffocation:
-                    npc.FargoSouls().Suffocation = true;
                     break;
 
                 case BuffID.OnFire:

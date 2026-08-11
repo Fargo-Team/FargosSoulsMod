@@ -1,6 +1,9 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
@@ -18,10 +21,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void SetDefaults()
         {
             Item.noMelee = true;
-            Item.damage = 600;
+            Item.damage = 610;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 40;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.width = 44;
             Item.height = 48;
             Item.useTime = 45;
@@ -34,7 +37,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.autoReuse = true;
             Item.channel = true;
 
-            Item.value = Item.sellPrice(0, 2, 50, 0);
+            Item.value = Item.sellPrice(0, 20);
         }
 
         public override Vector2? HoldoutOffset()
@@ -54,7 +57,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return Main.projectile.Where(p => p.active && p.type == Item.shoot && p.ai[1] < 4 && p.owner == player.whoAmI).Count() < 9 && base.CanShoot(player);
         }
 
-
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (!CanShoot(player))
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
+        }
 
         public override void HoldItem(Player player)
         {
@@ -78,8 +88,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "DarkTome")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerDarkMage"))
+            .AddIngredient<DarkTome>()
+            .AddIngredient<EnergizerDarkMage>()
             .AddIngredient(ItemID.LunarBar, 10)
 
             .AddTile<LuminiteOmniforgeTile>()

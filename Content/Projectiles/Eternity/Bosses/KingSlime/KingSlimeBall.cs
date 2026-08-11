@@ -43,15 +43,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
                 Projectile.alpha = 50;
             if (Projectile.alpha == 50 && Main.rand.NextBool(3) && (Projectile.tileCollide || !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height)))
             {
-                Color color = Color.Blue;
+                Color color = new(0, 80, 255, 100);
                 switch (Projectile.ai[0])
                 {
-                    case <= 2: color = Color.Blue; break;
-                    case <= 5: color = Color.LightGreen; break;
-                    case <= 8: color = Color.Magenta; break;
-                    case <= 11: color = Color.Pink; break;
-                    case <= 14: color = Color.LightGray; break;
-                    case <= 17: color = Color.Red; break;
+                    case <= 2: color = new(0, 80, 255, 100); break;
+                    case <= 5: color = new(0, 220, 40, 100); break;
+                    case <= 8: color = new(200, 0, 255, 150); break;
+                    case <= 11: color = new(250, 30, 90, 90); break;
+                    case <= 14: color = new(0, 0, 0, 50); break;
+                    case <= 17: color = new(255, 30, 0, 100); break;
                 }
 
                 int d = Dust.NewDust(Projectile.position - Projectile.velocity * 3f, Projectile.width, Projectile.height, DustID.TintableDust, 0f, 0f, 150, color, 1.2f);
@@ -75,6 +75,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
             }
         }
 
+        public override bool CanHitPlayer(Player target)
+        {
+            if (Projectile.velocity.Y <= 0) // going up
+                return false;
+            return base.CanHitPlayer(target);
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             target.AddBuff(BuffID.Slimed, 60);
@@ -82,15 +88,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.KingSlime
 
         public override void OnKill(int timeLeft)
         {
-            Color color = Color.Blue;
+            Color color = new(0, 80, 255, 100);
             switch (Projectile.ai[0])
             {
-                case <= 2: color = Color.Blue; break;
-                case <= 5: color = Color.LightGreen; break;
-                case <= 8: color = Color.Magenta; break;
-                case <= 11: color = Color.Pink; break;
-                case <= 14: color = Color.LightGray; break;
-                case <= 17: color = Color.Red; break;
+                case <= 2: color = new(0, 80, 255, 100); break;
+                case <= 5: color = new(0, 220, 40, 100); break;
+                case <= 8: color = new(200, 0, 255, 150); break;
+                case <= 11: color = new(250, 30, 90, 90); break;
+                case <= 14: color = new(0, 0, 0, 50); break;
+                case <= 17: color = new(255, 30, 0, 100); break;
             }
 
             for (int i = 0; i < 10; i++)

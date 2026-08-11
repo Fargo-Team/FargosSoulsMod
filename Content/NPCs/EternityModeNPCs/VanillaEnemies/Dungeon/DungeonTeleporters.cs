@@ -7,6 +7,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
     public class DungeonTeleporters : Teleporters
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
+            NPCID.DarkCaster,
             NPCID.DiabolistRed,
             NPCID.DiabolistWhite,
             NPCID.Necromancer,

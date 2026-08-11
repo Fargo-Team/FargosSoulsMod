@@ -1,5 +1,5 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.ShadowFlame, 120);
-            SoundEngine.PlaySound(SoundID.Item14 with {MaxInstances = 2, Volume = 0.66f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.Item14 with { MaxInstances = 2, Volume = 0.66f }, Projectile.Center);
 
             // more vanilla dust but like way toned down
             for (int i = 0; i < 14; i++)
@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 else
                 {
                     fadein = 0.5f;
-                    s.position = Projectile.Center + Vector2.UnitY.RotatedByRandom(Math.PI) * Main.rand.NextFloat() * (Projectile.width*10) / 3f;
+                    s.position = Projectile.Center + Vector2.UnitY.RotatedByRandom(Math.PI) * Main.rand.NextFloat() * (Projectile.width * 10) / 3f;
                     s.velocity *= 2f;
                 }
                 s.noGravity = true;

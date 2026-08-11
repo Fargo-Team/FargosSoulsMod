@@ -1,8 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Placables;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +12,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -43,10 +40,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             Banner = Type;
             BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            ItemID.Sets.KillsToBanner[BannerItem] = 50;
             //base.SetDefaults();
         }
-        
+
         public override void SetStaticDefaults()
         {
             NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -89,7 +85,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             int[] sand = [TileID.Sand, TileID.Ebonsand, TileID.Pearlsand, TileID.Crimsand];
-            if (sand.Contains(spawnInfo.SpawnTileType) && WorldSavingSystem.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !DD2Event.Ongoing)
+            if (sand.Contains(spawnInfo.SpawnTileType) && WorldSavingSystem.EternityMode && !spawnInfo.Player.ZoneBeach && !spawnInfo.Water && !spawnInfo.Invasion
+                && spawnInfo.Player.ZoneDesert && ((Main.remixWorld && spawnInfo.Player.ZoneRockLayerHeight) || spawnInfo.Player.ZoneOverworldHeight)
+                && (Main.IsItDay() || Main.remixWorld))
             {
                 return Main.hardMode ? 0.2f : 0.7f;
             }
@@ -99,6 +97,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         {
             Main.instance.DrawCacheNPCsMoonMoon.Add(index);
             base.DrawBehind(index);
+        }
+
+        public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
+        {
+            boundingBox = new((int)NPC.position.X, (int)NPC.position.Y, NPC.width, NPC.height * 3);
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -143,7 +146,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     float x = 1 - MathF.Cos((NPC.localAI[0] - 20) / 10 * MathF.PI / 2);
                     rotation = MathHelper.ToRadians(30).AngleLerp(0, x);
                 }
-                spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2( -5, -8).RotatedBy(NPC.rotation), jaw1, drawColor, NPC.rotation - rotation, new Vector2(3, 21), NPC.scale, SpriteEffects.None, 0);
+                spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(-5, -8).RotatedBy(NPC.rotation), jaw1, drawColor, NPC.rotation - rotation, new Vector2(3, 21), NPC.scale, SpriteEffects.None, 0);
                 spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(5, -8).RotatedBy(NPC.rotation), jaw2, drawColor, NPC.rotation + rotation, new Vector2(9, 21), NPC.scale, SpriteEffects.None, 0);
             }
             return false;
@@ -158,9 +161,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             }
             Player target = Main.player[NPC.target];
-            if (NPC.GetLifePercent() < 0.9f || NPC.Distance(target.Center) < 200 && !target.invis && !target.HasEffect<CactusPassiveEffect>() || NPC.ai[0] == 1)
+            if (NPC.GetLifePercent() < 0.9f || NPC.Distance(target.Center) < 200 && !target.invis || NPC.ai[0] != 0)
             {
-                if (NPC.ai[0] == 0)
+                if (NPC.ai[0] != 1)
                 {
                     NPC.ShowNameOnHover = true;
                     NPC.ai[0] = 1;
@@ -173,7 +176,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                     NPC.width = 64;
                     NPC.height = 10;
                     NPC.Center = center;
-                    SoundEngine.PlaySound(SoundID.Zombie2 with { Volume = 0.3f}, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Zombie2 with { Volume = 0.3f }, NPC.Center);
                     NPC.netUpdate = true;
                     for (int i = 0; i < NPC.buffImmune.Length; i++)
                     {
@@ -216,7 +219,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 NPC.velocity.X *= 0.8f;
             }
 
-                base.AI();
+            base.AI();
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
@@ -278,7 +281,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 {
                     Gore.NewGoreDirect(NPC.GetSource_Death(), NPC.position + new Vector2(Main.rand.NextFloat(0, NPC.width), -8), NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"CactusGore" + gore + 2).Type);
                 }
-               
+
             }
             base.HitEffect(hit);
         }

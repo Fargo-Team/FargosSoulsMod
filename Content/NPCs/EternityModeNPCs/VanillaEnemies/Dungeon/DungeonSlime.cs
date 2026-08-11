@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
@@ -12,26 +12,24 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override void SetDefaults(NPC npc)
         {
             npc.lifeMax *= 3;
-            npc.knockBackResist = 0f;
-            npc.scale *= 2;
-        }
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(BuffID.Blackout, 300);
         }
 
-        public override void OnKill(NPC npc)
+        public NPC SpikeBall;
+        public override void OnSpawn(NPC npc, IEntitySource source)
         {
-            base.OnKill(npc);
-
-            if (npc.HasValidTarget && Main.player[npc.target].ZoneDungeon && NPC.downedPlantBoss && FargoSoulsUtil.HostCheck)
+            if (FargoSoulsUtil.HostCheck)
             {
-                int n = FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.Paladin, velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-10, 0)));
-                if (n != Main.maxNPCs)
+                int spikeBall = NPC.NewNPC(npc.GetSource_FromAI(), (int)(npc.position.X + npc.width / 2), (int)(npc.position.Y + npc.height), NPCID.SpikeBall);
+                if (spikeBall != Main.maxNPCs)
                 {
-                    //Main.npc[n].GetGlobalNPC<Paladin>().IsSmallPaladin = true;
+                    Main.npc[spikeBall].scale = 1;
+                    Main.npc[spikeBall].width = Main.npc[spikeBall].height = 22;
+                    Main.npc[spikeBall].direction = npc.direction;
+                    Main.npc[spikeBall].GetGlobalNPC<SpikeBall>().DungeonSlime = npc;
+                    Main.npc[spikeBall].GetGlobalNPC<SpikeBall>().SpawnedByDungeonSlime = true;
+                    SpikeBall = Main.npc[spikeBall];
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, spikeBall);
                 }
             }
         }

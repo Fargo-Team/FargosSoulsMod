@@ -1,6 +1,6 @@
-using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
@@ -85,63 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 if (!Main.dedServ)
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Thunder") { Volume = 0.8f, Pitch = 0.5f }, Projectile.Center);
 
-                for (int a = 0; a < 4; a++)
-                {
-                    for (int index1 = 0; index1 < 3; ++index1)
-                    {
-                        int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                        Main.dust[index2].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                    }
-                    for (int index1 = 0; index1 < 10; ++index1)
-                    {
-                        int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                        Main.dust[index2].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                        Main.dust[index2].noGravity = true;
-                        Dust dust1 = Main.dust[index2];
-                        dust1.velocity *= 1f;
-                        int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                        Main.dust[index3].position = new Vector2(Projectile.width / 2, 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                        Dust dust2 = Main.dust[index3];
-                        dust2.velocity *= 1f;
-                        Main.dust[index3].noGravity = true;
-                    }
-
-                    for (int i = 0; i < 10; i++)
-                    {
-                        int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default, 3f);
-                        Main.dust[dust].velocity *= 1.4f;
-                    }
-
-                    for (int i = 0; i < 10; i++)
-                    {
-                        int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                        Main.dust[dust].noGravity = true;
-                        Main.dust[dust].velocity *= 7f;
-                        dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                        Main.dust[dust].velocity *= 3f;
-                    }
-
-                    for (int index1 = 0; index1 < 10; ++index1)
-                    {
-                        int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 2f);
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].velocity *= 21f * Projectile.scale;
-                        Main.dust[index2].noLight = true;
-                        int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 1f);
-                        Main.dust[index3].velocity *= 12f;
-                        Main.dust[index3].noGravity = true;
-                        Main.dust[index3].noLight = true;
-                    }
-
-                    for (int i = 0; i < 10; i++)
-                    {
-                        int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default, Main.rand.NextFloat(2f, 3.5f));
-                        if (Main.rand.NextBool(3))
-                            Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= Main.rand.NextFloat(9f, 12f);
-                        Main.dust[d].position = Main.player[Projectile.owner].Center;
-                    }
-                }
+                MutantDust.ExplosionDust(100, Projectile.position, Projectile.width, Projectile.height, 3f, 20f);
             }
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -152,7 +96,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         }
         public override void OnKill(int timeLeft)
         {
-            
+
         }
 
         public override Color? GetAlpha(Color lightColor)

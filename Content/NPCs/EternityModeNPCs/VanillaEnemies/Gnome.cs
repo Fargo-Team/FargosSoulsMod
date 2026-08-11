@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             base.OnFirstTick(npc);
 
             //if (Main.rand.NextBool(3) && npc.FargoSouls().CanHordeSplit)
-                //EModeGlobalNPC.Horde(npc, Main.rand.Next(2, 10));
+            //EModeGlobalNPC.Horde(npc, Main.rand.Next(2, 10));
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

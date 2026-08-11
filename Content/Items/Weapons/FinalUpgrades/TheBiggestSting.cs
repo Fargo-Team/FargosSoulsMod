@@ -3,6 +3,7 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -25,8 +26,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.2f;
-            Item.value = 500000;
-            Item.rare = ItemRarityID.Purple;
+            Item.value = Item.sellPrice(1);
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<BigStinger>();
             Item.useAmmo = AmmoID.Dart;
@@ -68,10 +69,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<TheBigSting>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<TheBigSting>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.TileType<CrucibleCosmosSheet>())
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

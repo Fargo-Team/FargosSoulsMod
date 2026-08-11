@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                     */
                 }
             }
-           
+
         }
     }
 
@@ -102,7 +102,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 var netMessage = FargowiltasSouls.Instance.GetPacket();
                 netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
                 netMessage.Write((byte)Main.LocalPlayer.whoAmI);
-                netMessage.Write((byte)0); // 0 = disable emode
+                netMessage.Write((byte)0); // 0 = disable emode              
                 netMessage.Send();
             }
         }

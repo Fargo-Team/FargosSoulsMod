@@ -1,8 +1,7 @@
+using Fargowiltas;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.FrostMoon;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon;
+using FargowiltasSouls.Content.Items.Consumables;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
@@ -12,9 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent.Events;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -27,7 +25,9 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int TorchGodTimer;
         public int ShorterDebuffsTimer;
         public int MythrilHalberdTimer;
-        public int CobaltHitCounter;
+        public int WeaponHitCounter;
+        public int AdamantiteWeaponSpeed;
+        public int TitaniumWeaponSpeed;
         public int CrossNecklaceTimer;
         public int PalladiumHealTimer;
         private int WeaponUseTimer => Player.FargoSouls().WeaponUseTimer;
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public override void ResetEffects()
         {
 
-            if (!LumUtils.AnyBosses())
+            if (!FargoUtils.AnyBossAlive())
                 Respawns = 0;
         }
 
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             else
                 diff = false;
 
-            return diff && LumUtils.AnyBosses() && Respawns >= 2;
+            return diff && FargoUtils.AnyBossAlive() && Respawns >= 2;
         }
         public override void UpdateDead()
         {
@@ -92,14 +92,14 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (ModLoader.TryGetMod("AlchemistNPC", out Mod alchNPC) && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && FargoUtils.AnyBossAlive())
             {
                 if (alchNPC.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {
                     MurderBuff(greaterDangersense.Type);
                 }
             }
-            if (ModLoader.TryGetMod("AlchemistNPCLite", out Mod alchNPCLite) && LumUtils.AnyBosses())
+            if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && FargoUtils.AnyBossAlive())
             {
                 if (alchNPCLite.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
                 {
@@ -224,10 +224,10 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             //whips no longer benefit from melee speed bonus
-            if (Player.HeldItem.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[Player.HeldItem.shoot] && !Player.HasEffect<TikiEffect>())
+            /*if (Player.HeldItem.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[Player.HeldItem.shoot] && !Player.HasEffect<TikiEffect>())
             {
                 Player.GetAttackSpeed(DamageClass.Melee) = 1;
-            }
+            }*/
             //Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) /= Player.GetAttackSpeed(DamageClass.Melee);
 
             if (Player.happyFunTorchTime && ++TorchGodTimer > 60)
@@ -239,13 +239,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Projectile.NewProjectile(Player.GetSource_Misc("TorchGod"), Main.rand.NextVector2FromRectangle(Player.Hitbox), Vector2.Zero, ModContent.ProjectileType<TorchGodFlame>(), 20, 0f, Main.myPlayer, ai0, ai1);
             }
 
+            if (AdamantiteWeaponSpeed > 0)
+                AdamantiteWeaponSpeed--;
+            if (TitaniumWeaponSpeed > 0)
+                TitaniumWeaponSpeed--;
         }
 
-        public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)/* tModPorter If you don't need the Projectile, consider using ModifyHitNPC instead */
+        /*public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
         public override void PreUpdateMovement()
         {
             if (!WorldSavingSystem.EternityMode)
@@ -281,17 +285,17 @@ namespace FargowiltasSouls.Core.ModPlayers
                 modifiers.FinalDamage *= 0.85f;
             }
         }
-        public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+        /*public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
 
-        public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
+        /*public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
         {
             if (!WorldSavingSystem.EternityMode)
                 return;
-        }
+        }*/
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             ShorterDebuffsTimer = MaxShorterDebuffsTimer;
@@ -306,7 +310,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             base.ModifyHurt(ref modifiers);
         }
-
+        public override void OnHurt(Player.HurtInfo info)
+        {
+            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumMelee"))
+            {
+                TitaniumWeaponSpeed = 60 * 4;
+            }
+        }
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
             if (!WorldSavingSystem.EternityMode)
@@ -314,7 +324,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (WorldSavingSystem.MasochistModeReal && Player.whoAmI == Main.myPlayer)
             {
-                if (LumUtils.AnyBosses())
+                if (FargoUtils.AnyBossAlive())
                     Respawns++;
                 /*
                 foreach (NPC npc in Main.npc.Where(npc => npc.active && (npc.boss || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsTail)))
@@ -405,16 +415,16 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            if (LumUtils.AnyBosses())
+            if (FargoUtils.AnyBossAlive())
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<RushJobBuff>(), 10);
         }
 
         public override void ModifyZoom(ref float zoom)
         {
-            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<Content.Items.Consumables.MasoCarrotEffect>())
+            if (!WorldSavingSystem.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
                 return;
 
-            if (Terraria.GameInput.PlayerInput.UsingGamepad && (Terraria.GameInput.PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
+            if (PlayerInput.UsingGamepad && (PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
             {
                 if (zoom == -1f)
                     zoom = 1f;

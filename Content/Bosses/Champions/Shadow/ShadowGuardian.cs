@@ -1,9 +1,9 @@
-﻿using System;
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -73,10 +73,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
             }
-
-            /*if (!Main.dedServ)
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 3, ModContent.Find<ModGore>(Mod.Name,
-                Main.rand.NextBool() ? "Gore_54" : "Gore_55").Type, Projectile.scale);*/
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -90,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 if (WorldSavingSystem.EternityMode)
                 {
                     target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
-                    if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
                 }
             }

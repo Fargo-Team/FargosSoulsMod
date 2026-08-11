@@ -1,15 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using Luminance.Core.Graphics;
-using Luminance.Core.Sounds;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,7 +22,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         private static Asset<Texture2D> FlailTexture;
 
         public bool HasHitEnemy = false;
-        public LoopedSoundInstance Loop;
 
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles", "Empty");
 
@@ -129,7 +124,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         {
                             Vector2 unitVectorTowardsMouse = mountedCenter.DirectionTo(Main.MouseWorld).SafeNormalize(Vector2.UnitX * player.direction);
                             player.ChangeDir((unitVectorTowardsMouse.X > 0f).ToDirectionInt());
-                            if (!player.channel) 
+                            if (!player.channel)
                             {
                                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Weapons/LeashThrow") with { Variants = [1, 2] }, player.Center);
                                 CurrentAIState = AIState.LaunchingForward;
@@ -157,12 +152,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                             EyeTimer = 0;
                         }
 
-                        Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.LeashSpin with { Volume = 0.5f}, () =>
+                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
                         {
-                            return CurrentAIState != AIState.Spinning || !Projectile.active;
-                        });
+                            s.Position = Projectile.Center;
+                            s.Volume = Main.gamePaused ? 0 : 0.5f;
+                            if (CurrentAIState != AIState.Spinning || !Projectile.active)
+                                return false;
+                            return true;
 
-                        Loop.Update(player.Center);
+                        });
 
                         offsetFromPlayer.Y *= 0.8f;
                         if (offsetFromPlayer.Y * player.gravDir > 0f)
@@ -171,7 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         }
                         Projectile.Center = mountedCenter + offsetFromPlayer * 80f + new Vector2(0, player.gfxOffY);
                         Projectile.velocity = Vector2.Zero;
-                        Projectile.localNPCHitCooldown = spinHitCooldown; 
+                        Projectile.localNPCHitCooldown = spinHitCooldown;
 
 
 
@@ -223,7 +221,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                         Vector2 value = mountedCenter.DirectionFrom(target).SafeNormalize(Vector2.Zero);
                         if (Vector2.Dot(unitVectorTowardsPlayer, value) < 0f)
                         {
-                            Projectile.Kill(); 
+                            Projectile.Kill();
                             return;
                         }
                         player.ChangeDir((player.Center.X < Projectile.Center.X).ToDirectionInt());
@@ -240,15 +238,15 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                     }
 
             }
-            Projectile.ownerHitCheck = shouldOwnerHitCheck; 
+            Projectile.ownerHitCheck = shouldOwnerHitCheck;
             Vector2 vectorTowardsPlayer = Projectile.DirectionTo(mountedCenter).SafeNormalize(Vector2.Zero);
             Projectile.rotation = vectorTowardsPlayer.ToRotation() - MathHelper.PiOver2;
 
 
 
-            Projectile.timeLeft = 2; 
+            Projectile.timeLeft = 2;
             player.heldProj = Projectile.whoAmI;
-            player.SetDummyItemTime(2); 
+            player.SetDummyItemTime(2);
             player.itemRotation = Projectile.DirectionFrom(mountedCenter).ToRotation();
             if (Projectile.Center.X < mountedCenter.X)
             {
@@ -330,7 +328,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         }
 
         public override bool? CanDamage()
-        {           
+        {
             if (CurrentAIState == AIState.Spinning && SpinningStateTimer <= 12f)
             {
                 return false;
@@ -340,21 +338,21 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            
+
             if (CurrentAIState == AIState.Spinning)
             {
                 Vector2 mountedCenter = Main.player[Projectile.owner].MountedCenter;
                 Vector2 shortestVectorFromPlayerToTarget = targetHitbox.ClosestPointInRect(mountedCenter) - mountedCenter;
-                shortestVectorFromPlayerToTarget.Y /= 0.8f; 
-                float hitRadius = 120f; 
+                shortestVectorFromPlayerToTarget.Y /= 0.8f;
+                float hitRadius = 120f;
                 return shortestVectorFromPlayerToTarget.Length() <= hitRadius;
             }
-  
+
             return base.Colliding(projHitbox, targetHitbox);
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {           
+        {
 
             // Comedy.
             if (CurrentAIState == AIState.Spinning)
@@ -413,16 +411,16 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             base.OnHitNPC(target, hit, damageDone);
         }
 
-        
+
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile);
 
-           
+
             playerArmPosition.Y -= Main.player[Projectile.owner].gfxOffY;
 
             Rectangle? chainSourceRectangle = null;
-            
+
             float chainHeightAdjustment = 0f;
 
             Vector2 chainOrigin = chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Size() / 2f : chainTexture.Size() / 2f;
@@ -432,22 +430,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
             float chainSegmentLength = (chainSourceRectangle.HasValue ? chainSourceRectangle.Value.Height : chainTexture.Height()) + chainHeightAdjustment;
             if (chainSegmentLength == 0)
             {
-                chainSegmentLength = 10; 
+                chainSegmentLength = 10;
             }
             float chainRotation = unitVectorFromProjectileToPlayerArms.ToRotation() + MathHelper.PiOver2;
             int chainCount = 0;
             float chainLengthRemainingToDraw = vectorFromProjectileToPlayerArms.Length() + chainSegmentLength / 2f;
 
-            
+
             while (chainLengthRemainingToDraw > 0f)
             {
-                
+
                 Color chainDrawColor = Lighting.GetColor((int)chainDrawPosition.X / 16, (int)(chainDrawPosition.Y / 16f));
-           
+
                 var chainTextureToDraw = chainTexture;
 
                 Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
-               
+
                 chainDrawPosition += unitVectorFromProjectileToPlayerArms * chainSegmentLength;
                 chainCount++;
                 chainLengthRemainingToDraw -= chainSegmentLength;

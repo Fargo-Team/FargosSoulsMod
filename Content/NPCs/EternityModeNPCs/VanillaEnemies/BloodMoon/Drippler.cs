@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Fargowiltas.Content.Projectiles;
-using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
-using Mono.Cecil;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon
 {
@@ -49,7 +44,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                     }
 
                     // hover towards nearby alive demon eyes
-                    if (n.Distance(npc.Center) < 16*8 && Collision.CanHitLine(npc.Center, 0, 0, n.Center, 0, 0) && CurrentScrumptiousDemonEye == null)
+                    if (n.Distance(npc.Center) < 16 * 8 && Collision.CanHitLine(npc.Center, 0, 0, n.Center, 0, 0) && CurrentScrumptiousDemonEye == null)
                     {
                         CurrentScrumptiousDemonEye = n;
                     }
@@ -66,15 +61,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
             }
             return base.SafePreAI(npc);
         }
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+        public override void ModifyHoverBoundingBox(NPC npc, ref Rectangle boundingBox)
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-            //target.AddBuff(ModContent.BuffType<AnticoagulationBuff>(), 300);
+            boundingBox = npc.Hitbox;
         }
 
         public override void OnKill(NPC npc)
@@ -90,6 +80,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
                         Main.npc[n].life = Main.npc[n].lifeMax / 2;
                         Main.npc[n].FargoSouls().CanHordeSplit = false;
                         Main.npc[n].velocity = Main.rand.NextVector2Circular(8, 8);
+                        Main.npc[n].netUpdate = true;
                     }
                 }
             }

@@ -1,4 +1,3 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -35,6 +34,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.timeLeft = 300;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 20;
+            Projectile.scale = 0;
         }
 
         public override void AI()

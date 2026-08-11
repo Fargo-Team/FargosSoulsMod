@@ -1,16 +1,10 @@
-﻿using FargowiltasSouls.Content.Items;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria.ID;
+﻿using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.AubreyFlower
 {
-    [AutoloadEquip(EquipType.Legs)]   
-    
+    [AutoloadEquip(EquipType.Legs)]
+
     public class AzureknightsLeggings : PatreonModItem
     {
         public override void SetDefaults()
@@ -19,6 +13,7 @@ namespace FargowiltasSouls.Content.Patreon.AubreyFlower
             Item.height = 14;
             Item.rare = ItemRarityID.Cyan;
             Item.vanity = true;
+            Item.value = Terraria.Item.sellPrice(0, 0, 1);
         }
 
         public override void AddRecipes()

@@ -3,7 +3,6 @@ using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
@@ -42,7 +41,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         }
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.IsABestiaryIconDummy) return false;
+            if (npc.IsABestiaryIconDummy)
+                return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+
             Asset<Texture2D> t = TextureAssets.Npc[npc.type];
             Rectangle source = new(0, 0, t.Width(), t.Height() / 21);
             if (shooting)
@@ -58,7 +59,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 Vector2 ropeKnot = npc.Center + new Vector2(0, 10).RotatedBy(npc.rotation);
                 for (int i = 0; i < npc.Distance(ropeOrigin); i += rource.Height)
                 {
-                    Vector2 pos = ropeKnot + npc.DirectionTo(ropeOrigin + new Vector2(8*npc.direction,0)) * i;
+                    Vector2 pos = ropeKnot + npc.DirectionTo(ropeOrigin + new Vector2(8 * npc.direction, 0)) * i;
                     spriteBatch.Draw(rope.Value, pos - Main.screenPosition, rource, Lighting.GetColor(pos.ToTileCoordinates()), npc.AngleTo(ropeOrigin) + MathHelper.PiOver2, rource.Size() / 2, 1, SpriteEffects.None, 1);
                 }
                 spriteBatch.Draw(rope.Value, ropeOrigin - Main.screenPosition, rourceEnd, Lighting.GetColor(ropeOrigin.ToTileCoordinates()), 0, rourceEnd.Size() / 2, 1, SpriteEffects.None, 1);
@@ -72,7 +73,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             if (hiding && !rope)
             {
                 source = new Rectangle(18, 18, 16, 8);
-                
+
                 int type = 0;
                 if (GenVars.crackedType == TileID.CrackedGreenDungeonBrick) type = 1;
                 if (GenVars.crackedType == TileID.CrackedPinkDungeonBrick) type = 2;
@@ -90,7 +91,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 spriteBatch.Draw(rope.Value, npc.Center - Main.screenPosition + new Vector2(0, 10).RotatedBy(npc.rotation), source, drawColor, MathHelper.PiOver2, source.Size() / 2, npc.scale, SpriteEffects.None, 1);
             base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
-        
+
         public override void OnFirstTick(NPC npc)
         {
             hidingPos = npc.Center;
@@ -99,7 +100,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 Point pos = npc.Center.ToTileCoordinates() + new Point(0, -i);
                 if (WorldGen.SolidTile(pos))
                 {
-                    hidingPos = pos.ToWorldCoordinates() + new Vector2(0, 16+8);
+                    hidingPos = pos.ToWorldCoordinates() + new Vector2(0, 16 + 8);
                     rope = true;
                     if (i < 10)
                     {
@@ -122,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             {
                 for (int j = 0; j < 3; j++)
                 {
-                    Rectangle source = new Rectangle(sourcepos.X + 18*i, sourcepos.Y + 18*j, 16, 16);
+                    Rectangle source = new Rectangle(sourcepos.X + 18 * i, sourcepos.Y + 18 * j, 16, 16);
                     Vector2 drawPos = bottomLeft + new Vector2(i * 16, j * 16);
                     Main.EntitySpriteDraw(t.Value, drawPos - Main.screenPosition, source, drawcolor, 0, Vector2.Zero, 1, SpriteEffects.None);
                 }
@@ -137,7 +138,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             }
             else
             {
-                
+
                 Player player = Main.player[npc.target];
                 float angle = MathHelper.ToDegrees(npc.AngleTo(player.Center));
                 if (((npc.Distance(player.Center) < 400 && Collision.CanHitLine(npc.Center, 1, 1, player.Center, 1, 1) && hiding && !rope) ||
@@ -176,14 +177,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     {
                         npc.velocity.X += 0.05f;
                         if (npc.velocity.X < 0) npc.velocity.X += 0.02f;
-                    }else if (npc.Center.X > hidingPos.X)
+                    }
+                    else if (npc.Center.X > hidingPos.X)
                     {
                         npc.velocity.X -= 0.05f;
                         if (npc.velocity.X > 0) npc.velocity.X -= 0.02f;
                     }
                 }
                 shooting = false;
-                if (npc.HasValidTarget) {
+                if (npc.HasValidTarget)
+                {
                     Player player = Main.player[npc.target];
                     shooting = true;
                     shootTimer++;
@@ -195,7 +198,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                             {
                                 Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center,
                                     (npc.DirectionTo(player.Center) * Main.rand.NextFloat(10, 14)).RotatedByRandom(MathHelper.ToRadians(5)),
-                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.damage * 1.5)), 1);
+                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.defDamage * 1.5)), 1);
 
                             }
                         }
@@ -205,10 +208,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                     }
                     npc.direction = player.Center.X > npc.Center.X ? 1 : -1;
                     npc.spriteDirection = npc.direction;
-                    
+
                 }
                 spiner = MathHelper.Lerp(spiner, 0, 0.03f);
-                npc.rotation = npc.AngleTo(hidingPos) + MathHelper.PiOver2 + MathHelper.ToRadians((60+spiner) * npc.direction);
+                npc.rotation = npc.AngleTo(hidingPos) + MathHelper.PiOver2 + MathHelper.ToRadians((60 + spiner) * npc.direction);
                 return false;
             }
             if (hiding && !rope)
@@ -225,12 +228,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 if (Collision.CanHitLine(npc.Top, 1, 1, player.Center, 1, 1))
                 {
                     shootTimer++;
-                    
+
                     if (shootTimer > 120)
                     {
                         shooting = true;
                         if (npc.collideY)
-                        npc.velocity.X *= 0.9f;
+                            npc.velocity.X *= 0.9f;
                     }
                     if (shootTimer == 180)
                     {
@@ -240,7 +243,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                             {
                                 Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Center,
                                     (npc.DirectionTo(player.Center) * Main.rand.NextFloat(10, 14)).RotatedByRandom(MathHelper.ToRadians(5)),
-                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.damage * 1.5)), 1);
+                                    ProjectileID.BulletDeadeye, FargoSoulsUtil.ScaledProjectileDamage((int)(npc.defDamage * 1.5)), 1);
 
                             }
                         }
@@ -262,7 +265,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
                 npc.Center = hidingPos;
                 return false;
             }
-            
+
             return base.SafePreAI(npc);
         }
         public override void OnHitByAnything(NPC npc, Player player, NPC.HitInfo hit, int damageDone)
@@ -284,7 +287,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
             }
             base.AI(npc);
 
-            
+
         }
     }
 }

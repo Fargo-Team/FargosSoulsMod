@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.ai[0]++;
             if (Projectile.ai[0] <= 50)
             {
-                
+
                 if (Main.rand.NextBool(4))
                 {
                     Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
@@ -105,7 +105,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         float f = Main.rand.NextFloat() * 6.283185f;
                         float num2 = Main.rand.NextFloat();
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), 229, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
+                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
                         dust.scale = 0.9f;
                         dust.fadeIn = 1.15f + num2 * 0.3f;
                         //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Projectile.scale = (Projectile.ai[0] - 50) / 40 * maxScale;
                 Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
                 Projectile.rotation = Projectile.rotation - 0.1570796f;
-                
+
                 if (Main.rand.NextBool())
                 {
                     Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     {
                         float f = Main.rand.NextFloat() * 6.283185f;
                         float num2 = Main.rand.NextFloat();
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), 229, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
+                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
                         dust.scale = 0.9f;
                         dust.fadeIn = 1.15f + num2 * 0.3f;
                         //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
@@ -300,8 +300,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Electrified, 360);
-            //if (WorldSavingSystem.MasochistMode) target.AddBuff(ModContent.BuffType<Buffs.Masomode.LightningRod>(), 360);
+            if (WorldSavingSystem.EternityMode)
+                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
         }
 
         public override void OnKill(int timeLeft)

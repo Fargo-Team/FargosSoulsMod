@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster
         {
             Projectile.width = 10;
             Projectile.height = 10;
-            Projectile.aiStyle = 91;
+            Projectile.aiStyle = ProjAIStyleID.ShadowFlame;
             AIType = ProjectileID.ShadowFlame;
             Projectile.alpha = 255;
             Projectile.friendly = true;

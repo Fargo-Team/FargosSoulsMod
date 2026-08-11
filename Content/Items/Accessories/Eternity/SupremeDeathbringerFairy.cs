@@ -1,6 +1,8 @@
+using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -17,13 +19,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override List<AccessoryEffect> ActiveSkillTooltips =>
             [AccessoryEffectLoader.GetEffect<SupremeDashEffect>()];
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
+        }
+
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
             Item.accessory = true;
-            Item.rare = ItemRarityID.LightRed;
+            Item.rare = ModContent.RarityType<ZenithRarity>();
             Item.value = Item.sellPrice(0, 4);
             //Item.defense = 2;
         }
@@ -46,10 +55,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
             //agitating lens
             player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
-            //player.GetDamage(DamageClass.Generic) += 0.1f;
-            player.AddEffect<AgitatingLensEffect>(Item);
-            player.AddEffect<AgitatingLensInstall>(Item);
-            //player.AddEffect<DebuffInstallKeyEffect>(Item);
+            player.AddEffect<LensDashBoost>(Item);
+            //player.AddEffect<AgitatingLensInstall>(Item);
 
             //queen stinger
             player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
@@ -64,13 +71,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             fargoPlayer.QueenStingerItem = Item;
             player.AddEffect<SupremeDashEffect>(Item);
             //if (player.honey)
-                //player.GetArmorPenetration(DamageClass.Generic) += 5;
+            //player.GetArmorPenetration(DamageClass.Generic) += 5;
 
             //necromantic brew
             player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
             fargoPlayer.NecromanticBrewItem = Item;
-            player.AddEffect<NecroBrewSpin>(Item);
-            //player.AddEffect<SkeleMinionEffect>(Item);
+            player.AddEffect<SkeleMinionEffect>(Item);
 
             // deerclawps
             player.buffImmune[BuffID.Slow] = true;
@@ -83,13 +89,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SlimyShield>())
-            .AddIngredient(ModContent.ItemType<AgitatingLens>())
-            .AddIngredient(ModContent.ItemType<QueenStinger>())
-            .AddIngredient(ModContent.ItemType<Deerclawps>())
-            .AddIngredient(ModContent.ItemType<NecromanticBrew>())
+            .AddIngredient<SlimyShield>()
+            .AddIngredient<AgitatingLens>()
+            .AddIngredient<QueenStinger>()
+            .AddIngredient<Deerclawps>()
+            .AddIngredient<NecromanticBrew>()
             .AddIngredient(ItemID.HellstoneBar, 10)
-            .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 5)
+            .AddIngredient<DeviatingEnergy>(5)
 
             .AddTile(TileID.DemonAltar)
 

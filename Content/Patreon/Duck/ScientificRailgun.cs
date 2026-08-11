@@ -1,4 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -21,7 +23,7 @@ namespace FargowiltasSouls.Content.Patreon.Duck
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 20;
             Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             //Item.UseSound = SoundID.Item33;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<RailgunBlast>();
@@ -42,14 +44,17 @@ namespace FargowiltasSouls.Content.Patreon.Duck
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddIngredient(ItemID.CoinGun)
-                .AddIngredient(ItemID.ChargedBlasterCannon)
-                .AddIngredient(ItemID.LastPrism)
-                .AddIngredient(ItemID.LunarBar, 10)
-                .AddIngredient(ItemID.MartianConduitPlating, 100)
-                .AddTile<LuminiteOmniforgeTile>()
-                .Register();
+            if (SoulConfig.Instance.PatreonRailgun)
+            {
+                CreateRecipe()
+                    .AddIngredient(ItemID.CoinGun)
+                    .AddIngredient(ItemID.ChargedBlasterCannon)
+                    .AddIngredient(ItemID.LastPrism)
+                    .AddIngredient(ItemID.LunarBar, 10)
+                    .AddIngredient(ItemID.MartianConduitPlating, 100)
+                    .AddTile<LuminiteOmniforgeTile>()
+                    .Register();
+            }
         }
     }
 }

@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 //kill when back to player
                 if (Projectile.Distance(Main.player[Projectile.owner].Center) <= 30)
                     Projectile.Kill();
-                
+
             }
 
             if (Projectile.ai[0] == 2)
@@ -104,7 +104,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             }*/
 
             if (Projectile.ai[0] != 2)
-            Projectile.rotation += 0.42f;
+                Projectile.rotation += 0.42f;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -129,10 +129,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                         SoundEngine.PlaySound(SoundID.Item22, Projectile.Center);
                         target.AddBuff(BuffID.CursedInferno, 120);
                         return;
-                            
+
                     }
                 }
-                
+
             }
             if (n.Alive() && (n.type != NPCID.GolemFistLeft || n.type != NPCID.GolemFistRight || n.type != ModContent.NPCType<CrystalLeaf>()))
             {
@@ -142,7 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 }
             }
             target.AddBuff(BuffID.CursedInferno, 120);
-            
+
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)

@@ -1,18 +1,16 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 {
@@ -120,8 +118,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                         Projectile.netUpdate = true;
                         NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                     }
-                        
-                    
+
+
                 }
             }
             else
@@ -133,7 +131,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 Projectile.velocity *= 1.06f;
                 Projectile.velocity = Projectile.velocity.ClampLength(0, 20f);
             }
-            
+
 
             Projectile.rotation += 0.04f;
         }
@@ -187,12 +185,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             List<Color> colors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
-            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 30, color: colors[(int)FragmentType] with {A = 50}, scale: 3f);
+            FargoSoulsUtil.DustRing(Projectile.Center, 15, DustID.PortalBoltTrail, 20, color: colors[(int)FragmentType] with { A = 50 }, scale: 2.5f);
             for (int i = 0; i < 30; i++)
             {
-                int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 2f);
+                int d = Dust.NewDust(Projectile.Center, 0, 0, Main.rand.NextFromList(DustID.DarkCelestial, DustID.Heavenforge, DustID.StarRoyale, DustID.Astra), Scale: 1.5f);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity = 25 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
+                Main.dust[d].velocity = 15 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 30 * i);
             }
         }
 

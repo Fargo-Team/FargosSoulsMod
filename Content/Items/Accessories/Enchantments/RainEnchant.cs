@@ -1,13 +1,12 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,7 +18,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            FargoSoulsSets.Items.HasPassiveInventoryEffects[Type] = true;
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override Color nameColor => new(255, 236, 0);
@@ -61,13 +60,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
 
         public override void Update(ref float gravity, ref float maxFallSpeed)
-        {   
+        {
             if (Main.rand.NextBool(10))
             {
                 int rain = Rain.NewRainForced(new Vector2(Item.Bottom.X, Item.Bottom.Y + 12) + Main.rand.NextVector2Circular(12, 0), new Vector2(0, 5));
                 Main.rain[rain].scale = Main.rand.NextFloat(0.3f, 0.6f);
             }
-                     
+
             base.Update(ref gravity, ref maxFallSpeed);
         }
         public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)

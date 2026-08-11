@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using Humanizer;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -99,9 +98,9 @@ namespace FargowiltasSouls.Content.Sky
             //Main.spriteBatch.GraphicsDevice.Textures[2] = noise2.Value;
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
+            spriteBatch.Draw(blackTile.Value, rekt, default);
 
             // aurora
 
@@ -152,7 +151,7 @@ namespace FargowiltasSouls.Content.Sky
                 float sin = MathF.Sin(MathF.PI * ray.TimeLeft / (float)ray.MaxTimeLeft);
                 int amp = 60;
                 pos.Y += amp - sin * amp * 2;
-                spriteBatch.Draw(rayTexture.Value, pos - Main.screenPosition, rayTexture.Value.Bounds, Color.White * rayOpacity * 0.4f, ray.Rotation + MathHelper.Pi, lightRayOrigin, 0.59f, SpriteEffects.None, 0);
+                spriteBatch.Draw(rayTexture.Value, pos - Main.screenPosition, rayTexture.Value.Bounds, Color.White * rayOpacity * 0.4f, ray.Rotation + MathHelper.Pi, lightRayOrigin, FargoSoulsUtil.MonitorResScale(rayTexture.Value) + 0.59f, SpriteEffects.None, 0);
             }
 
             foreach (var ray in removeRays)
@@ -186,18 +185,22 @@ namespace FargowiltasSouls.Content.Sky
                 bgColor = Color.Lerp(bgColor, Color.Black, colorLerps[i]);
 
                 Rectangle frame = new Rectangle(0, i * bg.Height / 3, bg.Width, bg.Height / 3);
+                float topY = (int)((float)((int)Main.worldSurface * 16 - 16) - Main.screenPosition.Y + 16f);
 
-                Vector2 pos1 = new(
+                Vector2 pos1 = new Vector2(
                     -screenCenter.X * scalers[i] % bg.Width,
-                    MathHelper.Lerp(Main.screenHeight / 2 + yOffset[i], Main.screenHeight * 0.85f + yOffset[i] / 2, 1 - yLerp)
+                    (int)Math.IEEERemainder(topY, bg.Height / 3) + bg.Height / 3 + yOffset[i]
                     );
+
+                // (int)((float)((int)Main.worldSurface * 16 - 16) - Main.screenPosition.Y + 16f)
+                // (Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange, Main.offScreenRange) / 2)
 
                 int count = (int)Math.Ceiling(Main.screenWidth * 2f / bg.Width);
                 for (int j = 0; j < count; j++)
                 {
                     Vector2 pos = pos1;
                     pos.X += bg.Width * j;
-                    spriteBatch.Draw(bg, pos, frame, bgColor, 0, Vector2.Zero, 1f, SpriteEffects.None, 0);
+                    spriteBatch.Draw(bg, pos, frame, bgColor);
                 }
 
                 if (i == 2)

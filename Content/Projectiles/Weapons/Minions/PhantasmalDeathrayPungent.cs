@@ -1,9 +1,7 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -67,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (Projectile.localAI[0] == 0f)
             {
                 SoundEngine.PlaySound(SoundID.DD2_WitherBeastDeath with { Pitch = 0.5f }, Projectile.Center);
-                SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray with {Volume = 1.5f}, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.GenericDeathray with { Volume = 1.5f }, Projectile.Center);
             }
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)

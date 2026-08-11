@@ -1,12 +1,11 @@
-using System;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -77,30 +76,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
                 if (WorldSavingSystem.EternityMode)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<WillRitual>(), Projectile.damage, 0f, Main.myPlayer, 0f, Projectile.ai[1]);
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
                 {
                     if (Main.npc[EModeGlobalNPC.championBoss].ai[0] > -1)
                     {
-                        if (Main.npc[EModeGlobalNPC.championBoss].localAI[2] == 1)
-                        {
-                            SpawnSphereRing(8, 8f, Projectile.damage, 2f);
-                            SpawnSphereRing(8, 8f, Projectile.damage, -2f);
-                        }
-
-                        if (Main.npc[EModeGlobalNPC.championBoss].localAI[3] == 1)
-                        {
-                            SpawnSphereRing(8, 8f, Projectile.damage, 0.5f);
-                            SpawnSphereRing(8, 8f, Projectile.damage, -0.5f);
-                        }
+                        SpawnSphereRing(8, 8f, Projectile.damage, 2f);
+                        SpawnSphereRing(8, 8f, Projectile.damage, -2f);
                     }
 
                     for (int i = 0; i < 4; i++)
                     {
-                        float rotation = 0;
-                        if (Main.npc[EModeGlobalNPC.championBoss].localAI[2] == 1)
-                            rotation = MathHelper.Pi / 4f / 420f;
-                        if (Main.npc[EModeGlobalNPC.championBoss].localAI[3] == 1)
-                            rotation = MathHelper.Pi / -3f / 420f;
+                        float rotation = MathHelper.Pi / 4f / 420f;
 
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitX.RotatedBy(Math.PI / 4 * 2 * i + Math.PI / 4),
                             ModContent.ProjectileType<WillDeathray>(), Projectile.damage, 0f, Main.myPlayer, rotation, Projectile.ai[1]);
@@ -120,7 +106,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             // fire
             if (FargoSoulsUtil.HostCheck)
             {
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40);
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.ExplosionVisual>(), 0, 0, Main.myPlayer, ai0: radius, ai1: 40, ai2: 1);
             }
 
             // sparks

@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 15; 
+            Projectile.timeLeft = 15;
             Projectile.penetrate = 1;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.tileCollide = true;

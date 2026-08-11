@@ -103,6 +103,11 @@ i forgor"); */
                 WorldSavingSystem.DownedMutant = false;
                 for (int i = 0; i < WorldSavingSystem.DownedBoss.Length; i++)
                     WorldSavingSystem.DownedBoss[i] = false;
+                WorldSavingSystem.DownedEater = false;
+                WorldSavingSystem.DownedBrain = false;
+
+                WorldSavingSystem.downedTyrantlion = false;
+                WorldSavingSystem.downedEscarghost = false;
             }
 
             FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.ForgorGift.Message", Color.White);

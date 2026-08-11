@@ -20,7 +20,7 @@ namespace FargowiltasSouls.Content.Items.Pets
         public override void SetStaticDefaults()
         {
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;            
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override Color? GetAlpha(Color lightColor) => Color.White;

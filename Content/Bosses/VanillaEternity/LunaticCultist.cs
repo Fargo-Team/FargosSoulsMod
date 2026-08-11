@@ -1,8 +1,5 @@
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -12,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -22,7 +18,18 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
-{
+{   
+    public class DungeonCultists : EModeNPCBehaviour
+    {
+        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.CultistDevote, NPCID.CultistArcherBlue);
+        public override void LoadSprites(NPC npc, bool recolor)
+        {
+            base.LoadSprites(npc, recolor);
+
+            LoadNPCSprite(recolor, npc.type);
+            LoadGoreRange(recolor, 900, 901);
+        }
+    }
     public class LunaticCultist : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.CultistBoss);
@@ -107,8 +114,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
@@ -213,7 +218,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (alone)
                             duration = WorldSavingSystem.MasochistModeReal ? 8 : 30;
                         animation = (int)Animation.Float;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 420;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
 
                         npc.velocity = (Vector2.Lerp(npc.Center, desiredPos, 0.3f * timer / (float)duration) - npc.Center) * 0.25f;
 
@@ -232,7 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.SpawnClones:
                     {
                         animation = (int)Animation.Laugh;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 420;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 420;
                         Movement(npc, desiredPos, 0.8f, 0.8f);
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
 
@@ -307,7 +312,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
                             if (npc.Distance(player.Center) < 420)
                             {
-                                npc.velocity -= npc.DirectionTo(player.Center) * 1.1f;
+                                npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.1f;
                             }
                             npc.velocity *= 0.93f;
                         }
@@ -326,7 +331,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (progress < speedupTime)
                                 accel = MathHelper.SmoothStep(0, accel, progress / speedupTime);
 
-                            npc.velocity += npc.DirectionTo(player.Center) * accel;
+                            npc.velocity += npc.SafeDirectionTo(player.Center) * accel;
                             npc.velocity = npc.velocity.ClampLength(0, alone ? 22 : 22);
                         }
 
@@ -345,20 +350,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         int shatterTime = alone ? 110 : 130;
                         if (WorldSavingSystem.MasochistModeReal)
                             shatterTime -= 15;
-                        Vector2 desiredPos = player.Center + player.DirectionTo(npc.Center) * 400;
+                        Vector2 desiredPos = player.Center + player.SafeDirectionTo(npc.Center) * 400;
                         Movement(npc, desiredPos, 1.2f, 1.2f);
                         if (npc.Distance(player.Center) < 650)
                             npc.velocity *= 0.9f;
                         if (timer < positionTime)
                         {
-                            
+
                         }
                         else if (timer == positionTime)
                         {
                             SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2 }, npc.Center);
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                Vector2 vel = npc.DirectionTo(player.Center) * 5;
+                                Vector2 vel = npc.SafeDirectionTo(player.Center) * 5;
                                 Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, vel, ModContent.ProjectileType<CultistIceBall>(), damage, 1f, ai0: vel.ToRotation(), ai1: shatterTime, ai2: npc.whoAmI);
                             }
                         }
@@ -380,7 +385,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         animation = (int)Animation.HoldUp;
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                        Vector2 dir = player.DirectionTo(npc.Center);
+                        Vector2 dir = player.SafeDirectionTo(npc.Center);
                         dir = dir.RotateTowards(player.velocity.ToRotation(), 0.1f);
                         Vector2 desiredPos = player.Center + dir * 400;
 
@@ -397,7 +402,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 }
                             }
                         }
-                        
+
                         int duration = AttackDuration;
                         if (alone)
                             duration = 60;
@@ -412,7 +417,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         animation = alone ? (int)Animation.HoldForward : (int)Animation.HoldUp;
                         npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
-                        Vector2 dir = player.DirectionTo(npc.Center);
+                        Vector2 dir = player.SafeDirectionTo(npc.Center);
                         if (alone)
                         {
                             npc.velocity *= 0.92f;
@@ -423,7 +428,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             Vector2 desiredPos = player.Center + dir * 400;
                             Movement(npc, desiredPos, 1.6f, 1.6f);
                         }
-                            
+
                         void Circle()
                         {
                             if (FargoSoulsUtil.HostCheck)
@@ -447,7 +452,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         if (timer == 10)
                         {
-                            SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2}, npc.Center);
+                            SoundEngine.PlaySound(SoundID.Zombie91 with { Volume = 2 }, npc.Center);
                             Circle();
                         }
                         if (WorldSavingSystem.MasochistModeReal && timer == 130)
@@ -496,13 +501,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Vector2 desiredPos = player.Center + player.HorizontalDirectionTo(npc.Center) * Vector2.UnitX * 450;
                         if (timer < windup)
                         {
-                            
+
                             Movement(npc, desiredPos, 1.2f, 1.2f);
 
                             npc.direction = npc.spriteDirection = npc.HorizontalDirectionTo(player.Center).NonZeroSign();
                             if (npc.Distance(player.Center) < 420)
                             {
-                                npc.velocity -= npc.DirectionTo(player.Center) * 1.8f;
+                                npc.velocity -= npc.SafeDirectionTo(player.Center) * 1.8f;
                             }
                             npc.velocity *= 0.98f;
                         }
@@ -594,7 +599,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (others[i] == null) continue;
                 int minDistance = 500;
                 if (desiredPos.Distance(others[i].Center) < minDistance)
-                    desiredPos = others[i].Center + others[i].DirectionTo(desiredPos) * minDistance;
+                    desiredPos = others[i].Center + others[i].SafeDirectionTo(desiredPos) * minDistance;
             }
         }
         #endregion
@@ -609,7 +614,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             if (npc.IsABestiaryIconDummy)
             {
-                if (npc.frameCounter > 5.0)
+                if (npc.frameCounter >= 12.0)
                 {
                     npc.frameCounter = 0.0;
                     npc.frame.Y += frameHeight;
@@ -621,41 +626,29 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else
             {
+                if (npc.frameCounter >= 12.0)
+                {
+                    npc.frameCounter = 0.0;
+                }
                 switch ((Animation)AnimationState)
                 {
                     case Animation.Float:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 4) * frameHeight;
                         break;
 
                     case Animation.HoldUp:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 7) * frameHeight;
                         break;
                     case Animation.HoldForward:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 10) * frameHeight;
                         break;
 
                     case Animation.Laugh:
-                        if (npc.frameCounter >= 15.0)
-                        {
-                            npc.frameCounter = 0.0;
-                        }
                         npc.frame.Y = ((int)npc.frameCounter / 5 + 13) * frameHeight;
                         break;
                 }
             }
-            npc.frameCounter += 1.0;
+            //npc.frameCounter += 1.0;
         }
         public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
         {
@@ -756,8 +749,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
@@ -895,8 +886,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
@@ -954,7 +943,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lavaImmune = true;
-            //MoonLordAlive = FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore);
+            //MoonLordAlive = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore);
 
             npc.dontTakeDamage = true;
             npc.immortal = true;
@@ -965,7 +954,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
             npc.buffImmune[BuffID.OnFire] = true;
         }
 
@@ -977,7 +965,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             npc.immortal = true;
             npc.chaseable = false;
 
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
             {
                 if (npc.HasPlayerTarget)
                 {
@@ -1011,7 +999,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.velocity.X = npc.ai[2];
                 npc.velocity.Y = npc.ai[3];
             }
-            else if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+            else if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
             {
                 if (++Timer < 40)
                 {
@@ -1073,11 +1061,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
 
-            npc.buffImmune[BuffID.Suffocation] = true;
-
             if (npc.type == NPCID.CultistDragonHead)
             {
-                if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+                if (WorldSavingSystem.MasochistModeReal && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
                     npc.Center = Main.npc[EModeGlobalNPC.cultBoss].Center;
             }
         }
@@ -1131,8 +1117,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

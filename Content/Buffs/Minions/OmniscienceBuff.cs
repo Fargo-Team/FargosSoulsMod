@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<OpticRetinazer>()] > 0)
             {
-                player.FargoSouls().TwinsEX = true;
+                player.FargoSouls().OmniscienceMinion = true;
                 player.buffTime[buffIndex] = 2;
             }
         }

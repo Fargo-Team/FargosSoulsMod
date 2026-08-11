@@ -272,7 +272,7 @@ namespace FargowiltasSouls.Core.Systems
                     int y = undergroundDesertLocation.Top - 10;
                     var didGenerate = WorldGen.Pyramid(x, y);
 
-                    // Okay, desperate attempt to genrate to the side.
+                    // Okay, desperate attempt to generate to the side.
                     if (!didGenerate)
                     {
                         var bounds = undergroundDesertLocation.Width - undergroundDesertLocation.Center.X;

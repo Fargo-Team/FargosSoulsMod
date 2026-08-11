@@ -461,7 +461,7 @@ PalladiumEnchant: {
 		Você invoca uma esfera de energia vital que causa danos a cada 80 de vida regenerada
 		'Você sente suas feridas cicatrizando lentamente'
 		'''
-	// WizardEffect: Increased orb damage, increased lifesteal to 15
+	// WizardEffect: Increased orb damage, increased heal to 15
 }
 
 PalmWoodEnchant: {

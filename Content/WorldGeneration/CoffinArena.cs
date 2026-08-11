@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Content.WorldGeneration
                     if (!validSpot)
                         continue;
                     Point arenaTopCenter = new(pyramidTop.X + curXSearch, pyramidTop.Y + curYSearch);
-                    ExtendPyramid(pyramidTop, arenaTopCenter.Y + StructureSize.Y + 4);
+                    //ExtendPyramid(pyramidTop, arenaTopCenter.Y + StructureSize.Y + 4);
                     Place(arenaTopCenter);
                     PlacePassage(arenaTopCenter);
                     return;

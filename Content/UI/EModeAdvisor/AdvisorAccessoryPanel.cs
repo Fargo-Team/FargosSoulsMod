@@ -13,8 +13,10 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
 using static FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries.AdvisorCategoryManager;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.UI.EModeAdvisor
 {
@@ -357,6 +359,7 @@ namespace FargowiltasSouls.Content.UI.EModeAdvisor
                     Item item = new Item(accs[index]);
                     Main.HoverItem = item.Clone();
                     Main.hoverItemName = item.Name;
+                    Main.instance.MouseTextHackZoom(string.Empty);
                 }
             }
 

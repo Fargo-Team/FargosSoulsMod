@@ -132,8 +132,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 
         public override bool? UseItem(Player player)
         {
-            Main.playerInventory = true;
-            FargoUIManager.Toggle<GizmoItemUI>();
+            if (player.whoAmI == Main.myPlayer)
+            {
+                Main.playerInventory = true;
+                FargoUIManager.Toggle<GizmoItemUI>();
+            }
             return true;
         }
 
@@ -144,8 +147,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void RightClick(Player player)
         {
             //UnboxItems(player);
-            Main.playerInventory = true;
-            FargoUIManager.Toggle<GizmoItemUI>();
+            if (player.whoAmI == Main.myPlayer)
+            {
+                Main.playerInventory = true;
+                FargoUIManager.Toggle<GizmoItemUI>();
+            }
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)

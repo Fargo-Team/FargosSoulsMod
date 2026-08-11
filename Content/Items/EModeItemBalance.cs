@@ -887,9 +887,9 @@ namespace FargowiltasSouls.Content.Items
                     ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
-            if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)
+            if (item.prefix == PrefixID.Warding && !Main.hardMode)
             {
-                ItemBalance(tooltips, EModeChange.Neutral, "DefensePrefix" + (Main.hardMode ? "_HM" : ""));
+                ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {

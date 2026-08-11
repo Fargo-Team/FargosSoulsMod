@@ -2686,12 +2686,16 @@ AbominationnVoodooDoll: {
 
 AbomsCurse: {
 	DisplayName: Maldição do Abominationn
-	// Tooltip: Must be used on the surface
+	/* Tooltip:
+		'''
+		Summons the Abominationn
+		Must be used on the surface
+		''' */
 }
 
 DevisCurse: {
 	DisplayName: Maldição da Deviantt
-	// Tooltip: ""
+	// Tooltip: Summons the Deviantt
 }
 
 MutantsCurse: {

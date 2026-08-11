@@ -2581,18 +2581,23 @@ AbominationnVoodooDoll: {
 
 AbomsCurse: {
 	// DisplayName: Abominationn's Curse
-	// Tooltip: Must be used on the surface
+	/* Tooltip:
+		'''
+		Summons the Abominationn
+		Must be used on the surface
+		''' */
 }
 
 DevisCurse: {
 	// DisplayName: Deviantt's Curse
-	// Tooltip: ""
+	// Tooltip: Summons the Deviantt
 }
 
 MutantsCurse: {
 	// DisplayName: Mutant's Curse
 	/* Tooltip:
 		'''
+		Summons the Mutant
 		Must be used on the surface
 		'At least this way, you don't need that doll'
 		''' */

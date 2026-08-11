@@ -21,8 +21,7 @@ MiningHelmet: Increases Undead Miner spawn rates
 MoonsDrops: Bosses and minibosses drop no items until wave {0}
 MoonsWaves: Dying decreases wave progress
 WhipStack: Tag damage has reduced effect when stacked
-DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
-DefensePrefix_HM: Adjusted prefix stats: +5 max life
+DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
 ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
 ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: Damage of minions diminishes when summoning over 3 copies (effect caps at 12)

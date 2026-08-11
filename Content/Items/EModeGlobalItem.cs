@@ -65,13 +65,12 @@ namespace FargowiltasSouls.Content.Items
             orig(self, item);
             if (!WorldSavingSystem.EternityMode)
                 return;
-            if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)
+            if (item.prefix == PrefixID.Warding)
             {
                 if (!Main.hardMode)
                 {
                     self.statDefense -= 1;
                 }
-                self.statLifeMax2 += 5;
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {
@@ -117,9 +116,8 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
             EmodeItemBalance.BalanceTooltips(item, ref tooltips);
-            if (item.prefix >= PrefixID.Hard && item.prefix <= PrefixID.Warding)
+            if (item.prefix == PrefixID.Warding)
             {
-                const int life = 5;
                 foreach (TooltipLine tooltip in tooltips)
                 {
                     if (tooltip.Name == "PrefixAccDefense")
@@ -130,8 +128,6 @@ namespace FargowiltasSouls.Content.Items
                             text[1] = (char)((int)text[1] - 1);
                             tooltip.Text = new string(text.ToArray());
                         }
-
-                        tooltip.Text += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.DefensePrefixMaxLife", life);
                     }
                 }
             }

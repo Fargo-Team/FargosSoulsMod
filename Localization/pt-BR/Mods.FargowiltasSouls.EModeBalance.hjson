@@ -21,8 +21,7 @@ MiningHelmet: Aumenta a taxa de criação do Minerador Zumbi
 MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias
 MoonsWaves: Morrer diminui o progresso da onda
 WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
-// DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode, +5 max life
-// DefensePrefix_HM: Adjusted prefix stats: +5 max life
+// DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
 // ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
 // ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: O dano dos lacaios diminui ao invocar mais de 3 cópias (o limite do efeito é 12)

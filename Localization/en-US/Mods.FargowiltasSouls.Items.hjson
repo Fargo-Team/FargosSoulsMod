@@ -458,7 +458,7 @@ PalladiumEnchant: {
 		You spawn an orb of damaging life energy every 80 life healed or regenerated from any source
 		'Not very long ago, health and time were in perfect synergy.'
 		'''
-	WizardEffect: Increased orb damage, increased lifesteal to 15
+	WizardEffect: Increased orb damage, increased heal to 15
 }
 
 PalmWoodEnchant: {

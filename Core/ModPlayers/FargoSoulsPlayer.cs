@@ -386,6 +386,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             MonkEnchantActive = false;
             ShinobiEnchantActive = false;
             PlatinumEffect = null;
+            PlatinumVisual = false;
             CobaltEnchantActive = false;
             SquireEnchantItem = null;
             ValhallaEnchantActive = false;

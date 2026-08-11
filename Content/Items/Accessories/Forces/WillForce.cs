@@ -41,6 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             player.AddEffect<GoldKeyEffect>(Item);
             // platinum
             modPlayer.PlatinumEffect = Item;
+            modPlayer.PlatinumVisual = !hideVisual;
             // red riding
             player.AddEffect<HuntressEffect>(Item);
             player.AddEffect<RedRidingHuntressEffect>(Item);

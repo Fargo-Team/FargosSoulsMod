@@ -1065,7 +1065,7 @@ namespace FargowiltasSouls.Core.Globals
                         for (int i = 0; i < repeats - 1; i++)
                             DropLoot(npc);
 
-                        if (npc.Hostile() && (!npc.dontCountMe || npc.value > 0))
+                        if (player.FargoSouls().PlatinumVisual && npc.Hostile() && (!npc.dontCountMe || npc.value > 0))
                         {
                             SoundEngine.PlaySound(SoundID.ResearchComplete with { Pitch = 1 }, npc.Center);
 

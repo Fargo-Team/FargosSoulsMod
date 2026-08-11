@@ -1058,7 +1058,7 @@ namespace FargowiltasSouls.Core.Globals
                 {
                     bool isForcePlatinum = player.FargoSouls().ForceEffect(player.FargoSouls().PlatinumEffect.type);
 
-                    if (player.RollLuck(isForcePlatinum ? 3 : 5) != 0 && !IllegalLootMultiplierNPCs.Contains(npc.type))
+                    if (player.RollLuck(isForcePlatinum ? 3 : 5) == 0 && !IllegalLootMultiplierNPCs.Contains(npc.type))
                     {
                         int repeats = 4;
                         npc.extraValue /= repeats;

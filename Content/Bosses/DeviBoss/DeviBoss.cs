@@ -649,14 +649,14 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        Vector2 spawnVel = NPC.DirectionTo(Main.player[NPC.target].Center) * 14f;
+                        Vector2 spawnVel = NPC.DirectionTo(Main.player[NPC.target].Center) * 24f;
                         int boost = 0;
                         if (WorldSavingSystem.EternityMode)
                             boost += 1;
                         if (WorldSavingSystem.MasochistModeReal)
                             boost += 1;
 
-                        int hearts = 4 + boost;
+                        int hearts = 5 + boost;
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), projectileDamage, 0f, Main.myPlayer, side, hearts, NPC.target);
                     }
                 }

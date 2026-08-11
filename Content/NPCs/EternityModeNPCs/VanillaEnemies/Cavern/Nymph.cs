@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
                     if (FargoSoulsUtil.HostCheck && npc.HasPlayerTarget && npc.Distance(Main.player[npc.target].Center) < 1000)
                     {
-                        Vector2 spawnVel = npc.DirectionTo(Main.player[npc.target].Center) * 14f;
+                        Vector2 spawnVel = npc.DirectionTo(Main.player[npc.target].Center) * 24f;
                         float rotDir = Main.rand.NextBool() ? 1 : -1;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, spawnVel, ModContent.ProjectileType<BlowKissHeart>(), FargoSoulsUtil.ScaledProjectileDamage(npc.damage), 0f, Main.myPlayer, ai0: rotDir, ai1: 5, ai2: npc.target);
                     }

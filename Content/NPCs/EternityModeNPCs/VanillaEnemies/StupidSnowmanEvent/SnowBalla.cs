@@ -7,6 +7,7 @@ using Terraria.ID;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSnowmanEvent
 {
+    /*
     public class SnowBalla : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SnowBalla);
@@ -48,4 +49,5 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSn
             target.AddBuff(BuffID.Frostburn, 300);
         }
     }
+    */
 }

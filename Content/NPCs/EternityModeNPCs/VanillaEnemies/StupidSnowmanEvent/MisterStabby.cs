@@ -7,6 +7,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSnowmanEvent
 {
+    /*
     public class MisterStabby : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.MisterStabby);
@@ -49,4 +50,5 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.StupidSn
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
         }
     }
+    */
 }

@@ -21,7 +21,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
 {

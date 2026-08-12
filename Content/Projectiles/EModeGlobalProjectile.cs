@@ -33,7 +33,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.Projectiles
 {

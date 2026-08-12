@@ -14,7 +14,6 @@ using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
 
 namespace FargowiltasSouls.Content.Bosses.Escarghost
 {

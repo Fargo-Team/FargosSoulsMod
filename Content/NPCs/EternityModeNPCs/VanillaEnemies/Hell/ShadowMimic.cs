@@ -16,12 +16,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
-using Color = Microsoft.Xna.Framework.Color;
 using OpCodes = Mono.Cecil.Cil.OpCodes;
 using Point = Microsoft.Xna.Framework.Point;
 using Point16 = Terraria.DataStructures.Point16;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {

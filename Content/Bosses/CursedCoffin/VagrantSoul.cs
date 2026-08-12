@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
@@ -9,6 +6,9 @@ using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

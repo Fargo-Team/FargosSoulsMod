@@ -204,14 +204,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
 
                         if (Counter == time - 60)
                         {
-                            
+
                         }
 
                         if (Counter > time)
                         {
 
 
-                            
+
 
                             NetSync(npc);
 

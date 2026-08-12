@@ -120,7 +120,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Main.NewText(text, Color.LightCyan);
 
                 player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), reviveCooldown);
-            };
+            }
+            ;
 
             if (modPlayer.Eternity)
             {

@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
             Item.shootSpeed = 14f;
             Item.width = 36;
             Item.height = 16;
-            Item.UseSound = SoundID.Zombie54 with { Pitch = 0.5f, MaxInstances = 3};
+            Item.UseSound = SoundID.Zombie54 with { Pitch = 0.5f, MaxInstances = 3 };
             Item.useAnimation = 37;
             Item.useTime = 37;
             Item.noMelee = true;

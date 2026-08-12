@@ -1,7 +1,7 @@
-using System;
-using System.Linq;
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

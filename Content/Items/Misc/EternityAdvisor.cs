@@ -736,7 +736,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                 .AddIngredient(ItemID.MusicBox)
                 .Register();
             }
-            
+
         }
     }
 }

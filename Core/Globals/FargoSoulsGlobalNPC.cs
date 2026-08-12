@@ -1,4 +1,3 @@
-using Fargowiltas;
 using Fargowiltas.Content.Items.Misc;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.AbominationnNPC;

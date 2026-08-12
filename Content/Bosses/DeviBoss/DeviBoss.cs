@@ -312,7 +312,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 TeleportDust();
                 SoundEngine.PlaySound(FargosSoundRegistry.DeviTeleport with { Volume = 0.5f }, NPC.Center);
-            };
+            }
+            ;
 
             // Set this to false, it will be set to true below if needed.
             DrawRuneBorders = false;
@@ -602,7 +603,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                             for (int i = 0; i < 4; i++)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.UnitX.RotatedBy(Math.PI / 2 * i + angleOffset) * speed, ModContent.ProjectileType<DeviHammer>(), projectileDamage, 0f, Main.myPlayer, acc, time);
-                        };
+                        }
+                        ;
 
                         SpawnHammers(100, MathHelper.PiOver4);
                         SpawnHammers(150, 0);

@@ -2,7 +2,6 @@ using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Items.Weapons.Tyrantlion;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -183,7 +182,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 {
                     charge = 0;
                 }
-                
+
             }
             return false;
         }
@@ -271,7 +270,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Coffin
                 if (!Main.rand.NextBool(3))
                     d.noGravity = true;
                 else d.scale *= 0.7f;
-                                            
+
             }
         }
 

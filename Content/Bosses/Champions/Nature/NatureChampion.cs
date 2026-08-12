@@ -486,7 +486,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                             };
                             if (FargoSoulsUtil.HostCheck)
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Projectiles.GlowRing>(), 0, 0f, Main.myPlayer, targetHead, glowType);
-                        };
+                        }
+                        ;
 
                         NPC.ai[2] = 1;
                         NPC.netUpdate = true;

@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Statues;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;

@@ -1,19 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
-using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent.Generation;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
-using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Core.Systems
 {
@@ -113,7 +104,7 @@ namespace FargowiltasSouls.Core.Systems
             }
             return orig(i, j, patch);
         }
-        
+
         public static void GenerateWorkshop(int i, int j)
         {
 

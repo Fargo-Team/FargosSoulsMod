@@ -641,8 +641,8 @@ namespace FargowiltasSouls
                     Action<bool> setWorkshop = (value) => SquirrelWorkshopGenSystem.ShouldGenerate = value;
                     BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.SquirrelWorkshop", "Mods.FargowiltasSouls.UI.TogglesSquirrelWorkshop", Color.White, FargoAssets.Filepath + "Content/Items/Materials/Planks", true, setWorkshop, true, 10f);
                 }
-                
-                
+
+
                 //symbols
                 fargos.Call("AddSymbolPath", Name, $"{Name}/Assets/Textures/Symbols");
             }

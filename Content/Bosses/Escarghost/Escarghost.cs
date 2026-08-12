@@ -224,7 +224,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                     projPos.X += Main.rand.NextFloat(-14, 14);
                     new SparkParticle(projPos, dustVel, Color.HotPink, 0.5f, 15, true, Color.White).Spawn();
                 }
-                
+
             }
 
             NPC.direction = NPC.spriteDirection = (int)NPC.HorizontalDirectionTo(player.Center);

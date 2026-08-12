@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Common.Graphics.Metaballs
 
         public override Color EdgeColor => Color.Transparent;
 
-        public override Func<Texture2D>[] LayerTextures => [() => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/FlamePixel").Value ];
+        public override Func<Texture2D>[] LayerTextures => [() => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/FlamePixel").Value];
 
         public override bool LayerIsFixedToScreen(int layerIndex) => false;
 

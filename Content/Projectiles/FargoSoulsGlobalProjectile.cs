@@ -1528,7 +1528,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         if (ProjectileLoader.CanDamage(projectile) != false && ProjectileLoader.CanHitPlayer(projectile, Main.LocalPlayer) && GrazeCheck(projectile))
                         {
                             GrazeCD = 30 * projectile.MaxUpdates;
-                       
+
                             if (player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np) && np.NekomiSet)
                                 NekomiHood.OnGraze(player);//, projectile.damage * 4);
                             if (fargoPlayer.DeviGraze)
@@ -1599,7 +1599,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             return base.Colliding(projectile, projHitbox, targetHitbox);
         }
-       
+
         public override bool TileCollideStyle(Projectile projectile, ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             if (projectile.type == ProjectileID.SmokeBomb)
@@ -1907,7 +1907,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (MushroomBounceCap >= 4 && !Main.projPet[projectile.type])
             {
-               return base.OnTileCollide(projectile, oldVelocity);
+                return base.OnTileCollide(projectile, oldVelocity);
             }
 
             Rectangle futureHitbox = projectile.Hitbox;
@@ -1984,7 +1984,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             }
                             return false;
                         }
-                        
+
                     }
                 }
             }

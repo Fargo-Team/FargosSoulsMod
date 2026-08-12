@@ -62,7 +62,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     player.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
                     player.wingTime = 60;
                 }
-            };
+            }
+            ;
 
             Projectile.ai[0]++;
             if (Projectile.ai[0] <= 50)

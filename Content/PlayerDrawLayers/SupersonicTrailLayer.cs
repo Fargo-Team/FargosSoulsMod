@@ -1,7 +1,7 @@
-﻿using System;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
+﻿using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Graphics;
@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 c *= MathHelper.Lerp(0, 1, velocity / 20f);
                 TrailColor = c;
                 float opacity = 1f - (float)TrailColor.A / 255f;
-                
+
                 Main.PlayerRenderer.DrawPlayer(camera, Player, Player.GetAdvancedShadow(i).Position, Player.GetAdvancedShadow(i).Rotation, Player.GetAdvancedShadow(i).Origin, opacity);
             }
 

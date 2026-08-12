@@ -427,11 +427,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override void AI()
         {
             if (Phase == 2)
-            {   
-                float targetWindSpeed = MathHelper.Lerp(128, 78, NPC.GetLifePercent() + (Main.expertMode? 0.33f : 0.5f)) / 50f;
+            {
+                float targetWindSpeed = MathHelper.Lerp(128, 78, NPC.GetLifePercent() + (Main.expertMode ? 0.33f : 0.5f)) / 50f;
                 float currentWindSpeed = Math.Abs(Main.windSpeedCurrent);
                 if (currentWindSpeed <= targetWindSpeed || currentWindSpeed >= targetWindSpeed)
-                {                
+                {
                     int worldSide = (NPC.Center.X / 16f) <= Main.spawnTileX ? -1 : 1;
 
                     //Main.windSpeedCurrent = targetWindSpeed * worldSide;
@@ -1075,7 +1075,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     float spd = 6f;
                     float max = 55f;
-                    float ramp = MathHelper.Clamp((Timer - startup) / (accelTime * 0.7f), 0 , 1);
+                    float ramp = MathHelper.Clamp((Timer - startup) / (accelTime * 0.7f), 0, 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                     NPC.velocity = NPC.velocity.ClampLength(0f, max);
@@ -1130,7 +1130,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     float spd = 6f;
                     float max = 55f;
-                    float ramp = MathHelper.Clamp((Timer - d2startTime) / (accelTime * 0.7f), 0 , 1);
+                    float ramp = MathHelper.Clamp((Timer - d2startTime) / (accelTime * 0.7f), 0, 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                     NPC.velocity = NPC.velocity.ClampLength(0f, max);

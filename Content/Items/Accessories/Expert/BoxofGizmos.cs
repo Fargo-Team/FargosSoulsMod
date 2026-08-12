@@ -4,12 +4,10 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
-using Terraria.Chat;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ID;
@@ -17,8 +15,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
-using static AssGen.Assets;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
@@ -69,7 +65,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             for (int i = 0; i < storedItems.Length; i++)
             {
-                if (storedItems[i] is not null && !storedItems[i].IsAir) 
+                if (storedItems[i] is not null && !storedItems[i].IsAir)
                     tag.Add("item" + i, ItemIO.Save(storedItems[i]));
             }
         }

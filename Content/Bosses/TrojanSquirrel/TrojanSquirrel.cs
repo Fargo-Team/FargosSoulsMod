@@ -26,7 +26,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -157,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (body != null)
                 body = FargoSoulsUtil.NPCExists(body.whoAmI, ModContent.NPCType<TrojanSquirrel>());
-            
+
             if (body == null)
             {
                 if (FargoSoulsUtil.HostCheck)
@@ -227,7 +226,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             });
 
             if (!Main.dedServ)
-            {   
+            {
                 ArmTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelArms", ReLogic.Content.AssetRequestMode.ImmediateLoad);
                 LegTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanSquirrelLegs", ReLogic.Content.AssetRequestMode.ImmediateLoad);
             }
@@ -321,7 +320,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     {
                         NPC.Center = player.Center - Vector2.UnitX * 1000 * player.direction;
                     }
-                };
+                }
+                ;
             }
 
         }

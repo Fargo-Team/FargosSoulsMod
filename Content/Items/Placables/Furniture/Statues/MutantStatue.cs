@@ -34,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.Statues
 
         public override void AddRecipes()
         {
-            
+
         }
     }
     [LegacyName("MutantStatue")]

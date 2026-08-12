@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.penetrate = 1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-        } 
+        }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {

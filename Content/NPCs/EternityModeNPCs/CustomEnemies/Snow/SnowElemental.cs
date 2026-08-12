@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using FargowiltasSouls.Assets.Sounds;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -57,7 +57,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override int SpawnNPC(int tileX, int tileY)
         {
             return NPC.NewNPC(Terraria.Entity.GetSource_NaturalSpawn(), tileX * 16 + 8, tileY * 16, NPC.type);
-            
+
         }
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         {
             int[] blocks = [TileID.SnowBlock];
             bool condition = blocks.Contains(spawnInfo.SpawnTileType) && spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneOverworldHeight && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
-            
+
             // check adjacent blocks too
             if (condition)
             {
@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     return 0f;
                 }
             }
-           
+
             return condition ? Main.hardMode ? 0.2f : 0.7f : 0f;
         }
         public override void DrawBehind(int index)
@@ -311,7 +311,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                             Timer = 0;
                             NPC.noTileCollide = false;
                             NPC.netUpdate = true;
-                            
+
                             break;
                         }
                     }
@@ -403,7 +403,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 for (int i = 0; i < 30; i++)
                 {
                     var d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
-                   
+
                 }
 
                 Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "SnowElementalGore1").Type);

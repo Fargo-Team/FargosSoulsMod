@@ -1,12 +1,7 @@
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
-using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using FargowiltasSouls.Core.Systems;
@@ -168,7 +163,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (ConfusionCooldown > 0)
                     ConfusionCooldown--;
             }
-                
+
 
             switch ((States)State)
             {
@@ -257,7 +252,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             StateReset();
                         }
                     }
-                    
+
                     break;
                 case States.CreeperEject:
                     {
@@ -282,7 +277,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         int teleTime = 40;
                         int teleEndTime = teleTime + 30;
-                        int confusionTime = teleEndTime + (WorldSavingSystem.MasochistModeReal ? 50: 80);
+                        int confusionTime = teleEndTime + (WorldSavingSystem.MasochistModeReal ? 50 : 80);
                         int lineupTime = confusionTime + 120;
                         int dashTime = lineupTime + 100;
                         int endTime = dashTime + 15;
@@ -330,23 +325,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 p = new SparkParticle(player.Center - vel * 80, vel * 10, Color.Magenta, 0.5f, 8, true, Color.White);
                                 p.Spawn();
                             }
-                            
+
                         }
                         else if (Timer == confusionTime)
                         {
-                            
+
                             foreach (var player in Main.ActivePlayers)
                             {
                                 FargoSoulsUtil.AddDebuffFixedDuration(player, BuffID.Confused, dashTime - confusionTime);
                                 SoundEngine.PlaySound(SoundID.NPCDeath17, Main.LocalPlayer.Center);
-                                
+
                                 for (int i = 0; i < 24; i++)
                                 {
                                     Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
                                     var p = new SparkParticle(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 0.5f, 8, true, Color.White);
                                     p.Spawn();
                                 }
-                                
+
                             }
                         }
                         else if (Timer < lineupTime)
@@ -376,10 +371,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             if (dashTimer == 5)
                                 SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
-                            
+
                             if (dashTimer < dashDur / 2f)
                             {
-                                
+
                                 NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.UnitY * 26 + extra, 0.1f);
 
                             }
@@ -480,7 +475,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     }
                                 }
                             }
-                        } 
+                        }
                     }
                     break;
                 case States.CloneSpin:
@@ -501,7 +496,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     AI2 *= -1;
                                 NPC.netUpdate = true;
                             }
-                                
+
                             if (timer < spinTime)
                             {
 
@@ -551,7 +546,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
                             else
                             {
-                                
+
                                 if (timer - spinTime <= 9)
                                 {
                                     npc.velocity *= 0.75f;
@@ -575,7 +570,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     if (timer > spinTime + 30 && dif > MathHelper.PiOver2)
                                         Timer += (int)(cycleTime - timer);
                                 }
-                                    
+
                             }
                         }
                         else
@@ -657,13 +652,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     dir.X = MathF.Sign(dir.X) * MathF.Pow(MathF.Abs(dir.X), 2f);
                                     dir.X *= max;
                                     Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, dir, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
-                                    
+
                                     if (WorldSavingSystem.MasochistModeReal)
                                         Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center - Vector2.UnitY * npc.height / 3 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * npc.width * 0.4f, Vector2.UnitX * dir.X * -1 + Vector2.UnitY * dir.Y, ProjectileID.GoldenShowerHostile, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0);
                                 }
                             }
                         }
-                        
+
 
                         if (Timer > totalTime)
                         {
@@ -926,7 +921,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             NPC brain = Main.npc[BrainIndex];
             var brainAI = brain.GetGlobalNPC<BrainofCthulhu>();
 
-            
+
 
             if (brain == null)
                 return result;
@@ -974,7 +969,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             IdleAI(1.25f, 0.25f);
                             if (timer < -80 && Main.rand.NextBool(10))
                             {
-                                
+
                                 npc.StrikeInstantKill();
                             }
                         }
@@ -1004,7 +999,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             Vector2 lanceDirection = basePos.DirectionTo(brainAI.Player.Center);
 
-                            
+
 
                             if (timer < telegraphTime)
                             {
@@ -1012,7 +1007,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 0.75f, 0.75f);
                                 LockVector1 = lanceDirection;
                             }
-                            else 
+                            else
                             {
                                 if (timer <= telegraphTime + 22)
                                 {
@@ -1021,7 +1016,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     {
                                         npc.velocity = npc.velocity.RotateTowards(npc.DirectionTo(Main.player[brain.target].Center).ToRotation(), 0.01f);
                                     }
-                                    
+
                                 }
 
                                 if (timer > telegraphTime + 44 - MyIndex)
@@ -1065,7 +1060,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             Vector2 basePos = brain.Center;
                             Vector2 dir = brainAI.LockVector1.RotatedBy(angle);
-                            
+
 
                             float offset = npc.width / 2 + 1100f * frac;
 

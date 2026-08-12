@@ -2,7 +2,6 @@
 using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;

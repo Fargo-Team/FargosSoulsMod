@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Core.Systems
                             {
                                 NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
                             }
-                                
+
                             if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
                             {
                                 ShiftingSandEvent = true;

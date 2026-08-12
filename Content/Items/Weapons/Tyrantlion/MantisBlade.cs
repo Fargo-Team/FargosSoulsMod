@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -7,8 +6,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Fargowiltas.Common.Systems.InstaVisual;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 {
@@ -138,14 +135,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
 
                     Charge = Utils.GetLerpValue(prepEnd * 0.2f, prepEnd, progress, true);
                     Charge = MathHelper.Clamp(Charge, 0, 1);
-                    
+
                 }
                 if (Charge > 0.96f)
                     Charge = 1f;
                 if (Charge > 0.9f && !soundCheck)
                 {
                     soundCheck = true;
-                    SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.4f}, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.4f }, Projectile.Center);
                 }
 
                 float maxAngle = MathHelper.PiOver2 * 1.5f;

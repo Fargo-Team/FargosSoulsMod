@@ -134,7 +134,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             NPC.lavaImmune = true;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
-            NPC.HitSound = CoffinHitSound with { Volume = 0.4f};
+            NPC.HitSound = CoffinHitSound with { Volume = 0.4f };
             NPC.DeathSound = SoundID.NPCDeath6;
 
 

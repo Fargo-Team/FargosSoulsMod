@@ -1,12 +1,9 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Items.Armor.Nekomi;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
@@ -151,7 +148,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Styx
             Vector2 origin = rectangle.Size() / 2f;
 
             float scale = Projectile.scale;
-            
+
             Color color = (Color.White * 0.75f) * Projectile.Opacity;
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center.Floor() - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, color, Projectile.rotation, origin, scale, SpriteEffects.FlipHorizontally, 0);

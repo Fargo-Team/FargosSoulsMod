@@ -7,12 +7,12 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items
-{   
+{
     /// <summary>
     /// Items will float when dropped as loot, will not float when dropped otherwise.
     /// </summary>
     public interface IFloatingLootItem
-    {   
+    {
         /// <summary>
         /// The color of the aura visual given to items
         /// </summary>

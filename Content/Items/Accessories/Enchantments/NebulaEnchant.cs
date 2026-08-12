@@ -94,7 +94,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                             break;
                         }
                     }
-                };
+                }
+                ;
 
                 if (player.nebulaLevelDamage == 3)
                     DecrementBuff(BuffID.NebulaUpDmg3);

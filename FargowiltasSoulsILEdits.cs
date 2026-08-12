@@ -615,7 +615,7 @@ namespace FargowiltasSouls
                 MonoModHooks.DumpIL(ModContent.GetInstance<FargowiltasSouls>(), context);
                 return;
             }
-            
+
             cursor.Emit(OpCodes.Ldloc_2);
             cursor.EmitDelegate(GuaranteeLivingWoodTrees);
             cursor.Emit(OpCodes.Stloc_2);

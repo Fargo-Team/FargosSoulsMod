@@ -1,8 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -11,7 +9,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
@@ -93,7 +90,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Projectile.NewProjectile(player.GetSource_EffectItem<AncientShadowBolt>(), player.Center, player.DirectionTo(aim) * spd, ModContent.ProjectileType<ShadowBolt>(),
                         damage, 0, player.whoAmI, ai0: force.ToInt(), ai1: i);
                 }
-                
+
             }
         }
         public static int BaseDamage(Player player, int baseDamage)

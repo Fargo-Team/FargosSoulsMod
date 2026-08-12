@@ -4,7 +4,6 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Terraria;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Misc
 
         // todo: move to ModifyItemLoot? seems like a better solution here
         public override void RightClick(Player player)
-        {   
+        {
             if (WorldGen.SavedOreTiers.Silver == TileID.Silver)
             {
                 player.QuickSpawnItem(null, ItemID.SilverPickaxe);

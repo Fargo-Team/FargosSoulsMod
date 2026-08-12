@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
             }
         }
 
-        public override Color? GetAlpha(Color lightColor) =>  new Color(200, 200, 200, 25);
+        public override Color? GetAlpha(Color lightColor) => new Color(200, 200, 200, 25);
 
         public float WidthFunction(float completionRatio)
         {

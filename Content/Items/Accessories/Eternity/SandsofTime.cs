@@ -1,10 +1,10 @@
-using System;
-using System.Linq;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
+using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -180,7 +180,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                         if (Main.netMode == NetmodeID.MultiplayerClient)
                             NetMessage.SendData(MessageID.TeleportEntity, -1, -1, null, 0, player.whoAmI, teleport.X, teleport.Y, 1);
 
-                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f}, teleport);
+                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, teleport);
                         SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, teleport);
                     }
 

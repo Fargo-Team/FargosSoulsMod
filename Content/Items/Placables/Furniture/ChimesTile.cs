@@ -2,8 +2,6 @@
 using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -11,9 +9,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
-using static Daybreak.Common.Features.Hooks.GlobalInfoDisplayHooks;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture
 {
@@ -53,7 +49,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
             if (Position.Y > Main.worldSurface)
                 return;
 
-            if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1) 
+            if ((Main.windSpeedCurrent <= -0.4f && Main.windSpeedCurrent >= -1)
                 || (Main.windSpeedCurrent >= 0.4f && Main.windSpeedCurrent <= 1))
             {
                 if (WorldGen.genRand.NextBool(70))

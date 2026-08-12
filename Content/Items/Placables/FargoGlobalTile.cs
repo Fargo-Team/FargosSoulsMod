@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Placables.Furniture;
-using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+﻿using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 using FargowiltasSouls.Core.Systems;
 using System.Linq;
 using Terraria;

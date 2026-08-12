@@ -53,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             ArmsAnimationAngle = reader.ReadInt32();
             AltArmAnimationType = reader.ReadInt32();
             looptimer = reader.ReadInt32();
-            hasPlayedLoop = reader.ReadBoolean();        
+            hasPlayedLoop = reader.ReadBoolean();
         }
 
         public ref float State => ref NPC.ai[0];

@@ -335,7 +335,7 @@ namespace FargowiltasSouls.Core.Systems
                             SoulsItemSets.MaterialOfImportantItem[item.type] = [];
                         SoulsItemSets.MaterialOfImportantItem[item.type].Add(recipe.createItem.type);
                     }
-                        
+
                     foreach (var i in recipe.acceptedGroups)
                     {
                         foreach (var itemType in RecipeGroup.recipeGroups[i].ValidItems)

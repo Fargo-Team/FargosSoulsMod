@@ -113,7 +113,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Main.NewText(text, Color.SandyBrown);
 
                 player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), reviveCooldown);
-            };
+            }
+            ;
 
             bool forceEffect = modPlayer.ForceEffect<FossilEnchant>();
             Revive(forceEffect ? 200 : 20, 18000);

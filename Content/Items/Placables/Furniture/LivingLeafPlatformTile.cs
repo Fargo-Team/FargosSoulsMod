@@ -1,18 +1,13 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Assets.Textures;
-using FullSerializer.Internal;
+﻿using FargowiltasSouls.Assets.Textures;
 using Microsoft.Xna.Framework;
 using System;
 using System.Reflection;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using static AssGen.Assets;
 
 namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
 {
@@ -144,7 +139,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
                     Tile tilebelow = Main.tile[i, j + 1];
                     if (!WorldGen.SolidTile(tile) && tilebelow.LiquidAmount <= 0)
                     {
-                        Gore.NewGoreDirect(entity.GetSource_TileInteraction(i, j), playerbottom, new Vector2 (0,entity.oldVelocity.Y), GoreID.TreeLeaf_Normal);
+                        Gore.NewGoreDirect(entity.GetSource_TileInteraction(i, j), playerbottom, new Vector2(0, entity.oldVelocity.Y), GoreID.TreeLeaf_Normal);
                     }
 
                     if (Main.netMode != NetmodeID.SinglePlayer)

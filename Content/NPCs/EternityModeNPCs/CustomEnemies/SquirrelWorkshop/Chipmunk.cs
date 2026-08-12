@@ -1,10 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Content.Bosses.Champions.Timber;
-using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
-using FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Content.Projectiles.Enemies;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,10 +9,8 @@ using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Utilities;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelWorkshop
 {
@@ -123,7 +116,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             Player target = Main.player[NPC.target];
                             if (NPC.velocity.Y == 0 && Math.Abs(NPC.Center.X - target.Center.X) < 350 && NPC.Distance(target.Center) < 1000 && Collision.CanHitLine(NPC.Center, 1, 1, target.Center, 1, 1))
                             {
-                                
+
                                 if (Timer < 0 && Main.rand.NextBool(4))
                                 {
                                     Timer = 0;
@@ -142,7 +135,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
                                     return false;
                                 }
-                                
+
                             }
 
                             if (SpawnBurrow || Timer < 0)
@@ -198,7 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                     {
                                         yVelocity += (target.Center.Y - startPos.Y) / 48f;
                                     }
-                                    
+
                                     float gravity = ChipmunkAcorn.Gravity;
                                     float xDiff = target.Center.X - startPos.X;
                                     float yDiff = target.Center.Y - startPos.Y;
@@ -218,11 +211,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                     int type = ModContent.ProjectileType<ChipmunkAcorn>();
                                     int damage = FargoSoulsUtil.ScaledProjectileDamage(NPC.damage);
                                     int p = Projectile.NewProjectile(NPC.GetSource_FromAI(), startPos, velocity, type, damage, 0f);
-            
+
                                 }
                             }
                         }
-                        else 
+                        else
                         {
                             Animation = 0;
                             if (Timer == animTime)
@@ -303,7 +296,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
                                         break;
                                 }
-                                
+
                             }
                         }
                         else if (Timer < burrowTime + unburrowTime)
@@ -328,11 +321,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                                 Smoke();
                             }
                         }
-                        
+
                     }
                     return false;
             }
-            
+
             return base.PreAI();
         }
         public static int AnimationSpeed => 5;
@@ -406,7 +399,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            
+
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -416,7 +409,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             if (NPC.life <= 0)
             {
-                
+
             }
         }
     }

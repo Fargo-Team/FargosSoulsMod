@@ -18,7 +18,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
-{   
+{
     public class DungeonCultists : EModeNPCBehaviour
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(NPCID.CultistDevote, NPCID.CultistArcherBlue);

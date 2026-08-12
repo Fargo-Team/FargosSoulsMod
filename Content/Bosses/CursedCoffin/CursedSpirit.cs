@@ -47,7 +47,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         Vector2 LockVector1 = new();
 
-        public static Asset<Texture2D> glowMask; 
+        public static Asset<Texture2D> glowMask;
 
         #endregion
         #region Standard

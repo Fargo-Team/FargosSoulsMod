@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                     offset /= 30;
                     int d = Dust.NewDust(center + offset, 0, 0, DustID.IchorTorch, vel.X, vel.Y);
                     Main.dust[d].velocity = vel;
-                    
+
                 }
             }
             if (Timer >= ExplosionTime + 4)

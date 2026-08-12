@@ -92,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 player.velocity.X = -player.velocity.X;
                 player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
                 if (FargoSoulsUtil.HostCheck)
-                    SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f}, Projectile.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f }, Projectile.Center);
                 player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
             }
         }
@@ -112,7 +112,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 Main.dust[d].velocity += Projectile.velocity;
             }
 
-            if (!Main.dedServ) 
+            if (!Main.dedServ)
             {
                 for (int i = 1; i <= 3; i++)
                 {

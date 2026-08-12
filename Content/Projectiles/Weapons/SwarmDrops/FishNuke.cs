@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             if (Projectile.owner == Main.myPlayer && Projectile.width < 200 && Projectile.height < 200 && Projectile.ai[0] != -2f)
             {
                 SoundEngine.PlaySound(FargosSoundRegistry.NukeFishronExplosion with { Volume = 0.5f, MaxInstances = 1 }, Projectile.Center);
-                SoundEngine.PlaySound(SoundID.Splash with { Pitch = -0.5f}, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Splash with { Pitch = -0.5f }, Projectile.Center);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FishNukeExplosion>(), Projectile.damage, Projectile.knockBack * 2f, Projectile.owner, 0, 0, Main.rand.Next(0, 365));
                 Projectile.timeLeft = 20;
                 Projectile.hide = true;

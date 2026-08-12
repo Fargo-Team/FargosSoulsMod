@@ -1,9 +1,9 @@
-﻿using System.Linq;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -79,7 +79,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 c.noGravity = true;
                 c.fadeIn = -0.5f;
             }
-            
+
             for (int i = 0; i < 30; i++)
             {
                 Dust g = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.TintableDust, DustID.ToxicBubble), Alpha: 100);

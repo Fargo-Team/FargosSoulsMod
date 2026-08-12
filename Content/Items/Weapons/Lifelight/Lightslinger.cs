@@ -1,4 +1,3 @@
-using System;
 using Fargowiltas.Common.Systems.Collections;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
@@ -8,6 +7,7 @@ using FargowiltasSouls.Content.UI.Elements;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -231,7 +231,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                 Color color27 = Color.Pink * Projectile.Opacity * 0.5f;
                 color27.A = 100;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type];
-                Vector2 value4 = Vector2.Lerp( Projectile.oldPos[i], Projectile.position, 0.5f);
+                Vector2 value4 = Vector2.Lerp(Projectile.oldPos[i], Projectile.position, 0.5f);
                 float num165 = Projectile.oldRot[i];
                 float scale = Projectile.scale - (0.1f * (i - 1));
                 Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
@@ -353,7 +353,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
                         Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, vector, ModContent.ProjectileType<LightslingerShot>(), Projectile.damage / 4, Projectile.knockBack / 3, Projectile.owner, 1, rotationDirection);
                 }
             }
-            
+
         }
 
         public override bool PreDraw(ref Color lightColor)

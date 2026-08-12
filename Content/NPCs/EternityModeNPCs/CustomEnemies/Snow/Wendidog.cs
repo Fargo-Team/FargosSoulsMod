@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Armor;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -34,8 +34,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             NPC.knockBackResist = 0.1f;
             NPC.lifeMax = 200;
-            NPC.HitSound = SoundID.NPCHit6 with { Pitch = 0.2f};
-            NPC.DeathSound = SoundID.NPCDeath5 with { Pitch = 0.3f};
+            NPC.HitSound = SoundID.NPCHit6 with { Pitch = 0.2f };
+            NPC.DeathSound = SoundID.NPCDeath5 with { Pitch = 0.3f };
             NPC.coldDamage = true;
 
             NPC.npcSlots = 2;
@@ -62,7 +62,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
             bool condition = spawnInfo.Player.ZoneSnow && spawnInfo.Player.ZoneOverworldHeight && !spawnInfo.Player.ZoneDungeon && !spawnInfo.PlayerInTown && !spawnInfo.Player.ZoneOldOneArmy && !Main.snowMoon && !Main.pumpkinMoon;
-            
+
             condition &= Main.IsItRaining;
 
             float rate = condition ? Main.hardMode ? 0.08f : 0.16f : 0f;
@@ -195,7 +195,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     }
                     return false;
             }
-            
+
             return base.PreAI();
         }
         public int Frame;

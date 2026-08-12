@@ -1,13 +1,13 @@
-﻿using System;
-using System.IO;
-using System.Reflection;
-using FargowiltasSouls.Common.Graphics.Particles;
+﻿using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRain;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using System;
+using System.IO;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -191,7 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
                 {
                     opacity = 1.4f * TelegraphTimer / 50f;
                 }
-                    
+
                 TelegraphTimer--;
 
                 spriteBatch.Draw(t.Value, NPC.Center - Main.screenPosition + new Vector2(0, Perch == 2 ? 28 : 0), source, drawColor * opacity, NPC.rotation + funnyRot, origin, NPC.scale, NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 1);

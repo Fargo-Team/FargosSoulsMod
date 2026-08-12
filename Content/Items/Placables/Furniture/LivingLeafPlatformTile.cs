@@ -117,7 +117,7 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
                 Type type = typeof(TileDrawing);
                 TileDrawing instance = new TileDrawing(new TilePaintSystemV2());
 
-                MethodInfo Leaves = type.GetMethod("EmitLivingTreeLeaf", LumUtils.UniversalBindingFlags);
+                MethodInfo Leaves = type.GetMethod("EmitLivingTreeLeaf", FargoSoulsUtil.UniversalBindingFlags);
                 Leaves.Invoke(instance, [i, j, GoreID.TreeLeaf_Normal]);
             }
 

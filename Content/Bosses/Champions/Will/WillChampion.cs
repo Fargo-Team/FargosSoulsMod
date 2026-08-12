@@ -362,6 +362,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
                                 SoundEngine.PlaySound(SoundID.NPCHit14, NPC.Center);
 
+                                
+                                
                                 if (WorldSavingSystem.MasochistModeReal && !LumUtils.AnyProjectiles(ModContent.ProjectileType<WillTyphoon>())) // evil
                                 {
                                     SoundEngine.PlaySound(SoundID.Item92, NPC.Center);

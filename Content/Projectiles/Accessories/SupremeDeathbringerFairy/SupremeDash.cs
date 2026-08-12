@@ -1,3 +1,4 @@
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Buffs;
 using Microsoft.Xna.Framework;
@@ -90,7 +91,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
                 player.immuneTime += 4;
                 player.velocity.X = -player.velocity.X;
                 player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
-                SoundEngine.PlaySound(SoundID.Item175, Projectile.Center);
+                if (FargoSoulsUtil.HostCheck)
+                    SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f}, Projectile.Center);
                 player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
             }
         }

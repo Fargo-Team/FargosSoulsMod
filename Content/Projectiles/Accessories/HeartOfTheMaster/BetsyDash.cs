@@ -109,13 +109,13 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.BetsysCurse, LumUtils.SecondsToFrames(20));
+            target.AddBuff(BuffID.BetsysCurse, FargoSoulsUtil.SecondsToFrames(20));
 
             if (Projectile.owner == Main.myPlayer)
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, 0, 0f, Main.myPlayer);
 
-                int reducedCooldown = LumUtils.SecondsToFrames(3.25f);
+                int reducedCooldown = FargoSoulsUtil.SecondsToFrames(3.25f);
                 if (Main.player[Projectile.owner].GetCooldown<SpecialDashEffect>() > reducedCooldown)
                     Main.player[Projectile.owner].SetCooldown<SpecialDashEffect>(reducedCooldown);
 

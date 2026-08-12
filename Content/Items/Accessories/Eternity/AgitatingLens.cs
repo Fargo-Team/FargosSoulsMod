@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             if (!player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>()) && !player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
             {
                 SoundEngine.PlaySound(SoundID.Item119, player.Center);
-                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), LumUtils.SecondsToFrames(8f));
+                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), FargoSoulsUtil.SecondsToFrames(8f));
                 player.FargoSouls().BerserkedFromAgitation = true;
                 for (int i = 0; i < 60; i++)
                 {

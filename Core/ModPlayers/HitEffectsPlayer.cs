@@ -532,7 +532,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (TitaniumDR && !TitaniumCD)
             {
-                Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), LumUtils.SecondsToFrames(15));
+                Player.AddBuff(ModContent.BuffType<TitaniumCDBuff>(), FargoSoulsUtil.SecondsToFrames(15));
             }
 
             if (DeerSinewNerf && info.Damage > 10 && (info.DamageSource.SourceNPCIndex.IsWithinBounds(Main.maxNPCs) || (info.DamageSource.SourceProjectileType.IsWithinBounds(Main.maxProjectiles) && Main.projectile[info.DamageSource.SourceProjectileType].aiStyle != ProjAIStyleID.FallingTile)))

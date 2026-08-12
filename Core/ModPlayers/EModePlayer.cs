@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (!WorldSavingSystem.EternityMode)
                 return;
 
-            float regenReductionTime = LumUtils.SecondsToFrames(5);
+            float regenReductionTime = FargoSoulsUtil.SecondsToFrames(5);
 
             if (Player.lifeRegen > 0 && Player.lifeRegenTime < regenReductionTime)
                 Player.lifeRegen = (int)(Player.lifeRegen * Player.lifeRegenTime / regenReductionTime);

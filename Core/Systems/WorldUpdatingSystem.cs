@@ -402,7 +402,7 @@ namespace FargowiltasSouls.Core.Systems
             // ice golem, sand elemental and wyvern early spawn
             if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
             {
-                int baseCooldown = LumUtils.SecondsToFrames(40);
+                int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
                 int postSpawnCooldown = LumUtils.MinutesToFrames(5);
 
                 int hellBaseCooldown = NPC.downedBoss2 ? LumUtils.MinutesToFrames(5) : LumUtils.MinutesToFrames(2);
@@ -411,7 +411,7 @@ namespace FargowiltasSouls.Core.Systems
                 int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
                 int blizzardNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Escarghost>() : NPCID.IceGolem;
 
-                int messageDelay = LumUtils.SecondsToFrames(10);
+                int messageDelay = FargoSoulsUtil.SecondsToFrames(10);
 
 
                 bool sandstorm = Sandstorm.Happening;

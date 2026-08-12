@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 if (!player.ItemTimeIsZero)
                 {
                     player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
-                    if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
+                    if (player.GetCooldown<CosmosMoonEffect>() >= FargoSoulsUtil.SecondsToFrames(3) && player.whoAmI == Main.myPlayer)
                     {
 
                         NPC result = null;
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             {
                 player.IncrementCooldown<CosmosMoonEffect>(2f * modPlayer.AttackSpeed);
                 int moonCount = player.ownedProjectileCounts[ModContent.ProjectileType<CosmosForceMoon>()];
-                if (player.GetCooldown<CosmosMoonEffect>() >= LumUtils.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
+                if (player.GetCooldown<CosmosMoonEffect>() >= FargoSoulsUtil.SecondsToFrames(3) && player.whoAmI == Main.myPlayer && moonCount < 4)
                 {
                     Projectile.NewProjectileDirect(player.GetSource_EffectItem<CosmosMoonEffect>(), player.Center, Vector2.Zero, ModContent.ProjectileType<CosmosForceMoon>(), BaseDamage(player), 1, player.whoAmI, MathHelper.Pi, ai2: modPlayer.CosmosMoonCycle);
                     player.SetCooldown<CosmosMoonEffect>(0);

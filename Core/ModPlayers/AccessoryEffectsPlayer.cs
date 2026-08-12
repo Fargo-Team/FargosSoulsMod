@@ -198,7 +198,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             Player player = Main.player[Main.myPlayer];
             if (Player.GetCooldown<SpecialDashEffect>() <= 0)
             {
-                Player.SetCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(5));
+                Player.SetCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(5));
 
                 if (Player.whoAmI == Main.myPlayer)
                 {
@@ -228,27 +228,27 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Player.hurtCooldowns[1] = Math.Max(Player.hurtCooldowns[1], 2);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "BetsysHeart").Value, Color.OrangeRed,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
                     }
                     else if (player.HasEffect<SupremeDashEffect>() && type == 1)
                     {
-                        Player.IncrementCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(1));
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 25;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<SupremeDash>(), SupremeDashEffect.BaseDamage(player) * 3, 6f, Player.whoAmI);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "SupremeDeathbringerFairy").Value, Color.LightGray,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     else if (player.HasEffect<SpecialDashEffect>() && type == 0)
                     {
-                        Player.IncrementCooldown<SpecialDashEffect>(LumUtils.SecondsToFrames(1));
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 20;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<BeeDash>(), (int)(44 * Player.ActualClassDamage(DamageClass.Melee)), 6f, Player.whoAmI);
 
                         CooldownBarManager.Activate("SpecialDashCooldown", FargoAssets.GetTexture2D("Content/Items/Accessories/Eternity", "QueenStinger").Value, Color.Yellow,
-                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / LumUtils.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
+                            () => 1 - Main.LocalPlayer.GetCooldown<SpecialDashEffect>() / FargoSoulsUtil.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
                     Player.AddBuff(ModContent.BuffType<BetsyDashBuff>(), 20);
                 }
@@ -300,7 +300,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     if (Main.npc[i].Distance(Player.Center) < 2500 && Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5 && !Main.npc[i].dontTakeDamage)
                     {
-                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), LumUtils.SecondsToFrames(5));
+                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), FargoSoulsUtil.SecondsToFrames(5));
                         float speed = Main.npc[i].scale * 10;
                         for (int p = 0; p < 10; p++)
                         {
@@ -314,7 +314,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), LumUtils.SecondsToFrames(cdInSec));
+                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), FargoSoulsUtil.SecondsToFrames(cdInSec));
 
                 SoundEngine.PlaySound(SoundID.Item4, Player.Center);
 

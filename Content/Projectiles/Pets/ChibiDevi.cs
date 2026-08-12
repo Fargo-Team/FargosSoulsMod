@@ -220,7 +220,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             bool bossAlive = FargoUtils.AnyBossAlive();
             //only do idle talk when awake, not a boss fight, and not in danger
             if (TalkCDs[(int)TalkType.Idle] < 60 && (bossAlive || asleep || player.statLife < player.statLifeMax2 / 2))
-                TalkCDs[(int)TalkType.Idle] = Math.Max(TalkCDs[(int)TalkType.Idle], LumUtils.SecondsToFrames(12));
+                TalkCDs[(int)TalkType.Idle] = Math.Max(TalkCDs[(int)TalkType.Idle], FargoSoulsUtil.SecondsToFrames(12));
 
             if (bossAlive)
             {

@@ -476,7 +476,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     LightningCounter++;
 
                 int lighntningMinSeconds = WorldSavingSystem.MasochistModeReal ? 10 : 17;
-                if (LightningCounter >= LumUtils.SecondsToFrames(lighntningMinSeconds))
+                if (LightningCounter >= FargoSoulsUtil.SecondsToFrames(lighntningMinSeconds))
                 {
                     Point tileCoordinates = Player.Top.ToTileCoordinates();
 
@@ -588,7 +588,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             LightLevelCounter++;
-            if (LightLevelCounter > LumUtils.SecondsToFrames(20) && Main.rand.NextBool(600))
+            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(20) && Main.rand.NextBool(600))
             {
                 Vector2 pos = Player.Center + Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 270;
                 bool failed = false;
@@ -635,7 +635,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 return;
 
             LightLevelCounter++;
-            if (LightLevelCounter > LumUtils.SecondsToFrames(10) && Main.rand.NextBool(300))
+            if (LightLevelCounter > FargoSoulsUtil.SecondsToFrames(10) && Main.rand.NextBool(300))
             {
                 LightLevelCounter = 0;
                 Vector2 pos = Player.Center;

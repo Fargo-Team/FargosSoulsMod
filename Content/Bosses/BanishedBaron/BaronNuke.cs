@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.timeLeft = LumUtils.SecondsToFrames(60);
+            Projectile.timeLeft = FargoSoulsUtil.SecondsToFrames(60);
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) //circular hitbox

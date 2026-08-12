@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantAntibodies && Player.wet)
             {
                 Player.wingTime = Player.wingTimeMax;
-                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), LumUtils.SecondsToFrames(30f));
+                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30f));
             }
 
             if (!GaiaSet)
@@ -362,7 +362,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
             else
             {
-                Player.IncrementCooldownTowards<SpecialDashEffect>(1, LumUtils.SecondsToFrames(7));
+                Player.IncrementCooldownTowards<SpecialDashEffect>(1, FargoSoulsUtil.SecondsToFrames(7));
             }
             OnLandingEffects();
 

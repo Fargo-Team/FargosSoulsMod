@@ -35,6 +35,8 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static bool HostCheck => Main.netMode != NetmodeID.MultiplayerClient;
 
+        public static int SecondsToFrames(int seconds) => seconds * 60;
+
 
         public static bool ActuallyClickingInGameplay(Player player) => !player.mouseInterface && !CaptureManager.Instance.Active;
 

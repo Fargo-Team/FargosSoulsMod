@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
                 int heartsToConsume = NekomiMeter / NekomiHood.meterThreshold;
                 if (heartsToConsume > 1)
                     heartsToConsume = 1;
-                Player.AddBuff(BuffID.RapidHealing, LumUtils.SecondsToFrames(heartsToConsume) * 4);
+                Player.AddBuff(BuffID.RapidHealing, FargoSoulsUtil.SecondsToFrames(heartsToConsume) * 4);
 
                 NekomiMeter -= meterLost;
                 if (NekomiMeter < 0)

@@ -1,4 +1,8 @@
-﻿using FargowiltasSouls.Content.Items.Weapons.Challengers;
+﻿using AssGen;
+using FargowiltasSouls.Common.Graphics.FastParticleSystems;
+using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
@@ -27,6 +31,8 @@ namespace FargowiltasSouls.Content.Items
                 if (!Broadswords.Contains(item.type))
                     Broadswords.Add(item.type);
 
+                SwingSound = item.UseSound;
+                item.UseSound = null;
             }
         }
         public bool VanillaShoot = false;
@@ -72,7 +78,7 @@ namespace FargowiltasSouls.Content.Items
                 if (player.itemAnimation == player.itemAnimationMax)
                 {
                     mplayer.swingDirection *= -1;
-
+                    new BroadswordSlash(player).Spawn();
                 }
 
                 mplayer.useDirection = -1;
@@ -89,8 +95,15 @@ namespace FargowiltasSouls.Content.Items
                 }
 
                 float x = 1 - (float)player.itemAnimation / player.itemAnimationMax;
+
+                float swordSwingPoint = Math.Min(8f / player.itemAnimationMax, 0.23f);
+
                 //ease in out quint
-                float lerp = x < 0.5f ? 4 * x * x * x : 1 - (float)Math.Pow(-2 * x + 2, 3) / 2;
+                float lerp = 0f;
+                lerp = Easing.KeyFloat(x, 0f, swordSwingPoint, -0.1f, 1f, Easing.InSine, lerp);
+                lerp = Easing.KeyFloat(x, swordSwingPoint, 0.6f, 1f, 1.2f, Easing.OutBack, lerp);
+                lerp = Easing.KeyFloat(x, 0.6f, 1f, 1.2f, 1.2f, Easing.Linear, lerp);
+
 
                 float arcMult = 1f;
                 if (player.itemAnimationMax > 20)
@@ -116,13 +129,16 @@ namespace FargowiltasSouls.Content.Items
                     MethodInfo PlayerItemCheck_Shoot = typeof(Player).GetMethod("ItemCheck_Shoot", FargoSoulsUtil.UniversalBindingFlags);
                     PlayerItemCheck_Shoot.Invoke(player, [player.whoAmI, item, player.GetWeaponDamage(item)]);
                     VanillaShoot = false;
-
                 }
 
-
+                if (player.itemAnimation == player.itemAnimationMax - (int)(swordSwingPoint * 0.5f * player.itemAnimationMax))
+                {
+                    SoundEngine.PlaySound(SwingSound, player.Center);
+                }
 
                 player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
-                player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
+                player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection)) + new Vector2(0, player.gfxOffY);
             }
             base.UseStyle(item, player, heldItemFrame);
         }
@@ -135,9 +151,10 @@ namespace FargowiltasSouls.Content.Items
                 int itemWidth = (int)(TextureAssets.Item[item.type].Width() * (player.GetAdjustedItemScale(item)));
                 hitbox = new Rectangle(0, 0, itemWidth, itemWidth);
                 hitbox.Inflate(itemWidth / 8, itemWidth / 8);
-                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(player.itemRotation - MathHelper.ToRadians(mplayer.useDirection == 1 ? 40 : 140)) - hitbox.Size() / 2).ToPoint();
-
+                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(mplayer.useRotation) - hitbox.Size() / 2).ToPoint();
             }
+            if (player.itemAnimation < player.itemAnimationMax - 7) 
+                noHitbox = true;
             base.UseItemHitbox(item, player, ref hitbox, ref noHitbox);
         }
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

@@ -30,6 +30,10 @@ namespace FargowiltasSouls.Assets.Textures
 
         //TODO: Change these to use Luminance's LazyAsset loading system.
 
+        #region Misc
+        public static Asset<Texture2D> BroadswordSlash => ModContent.Request<Texture2D>(Filepath + "Misc/BroadswordSlash");
+        #endregion
+
         #region Additive Textures
         public static Asset<Texture2D> BlobBloomTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/BlobGlow");
         public static Asset<Texture2D> BloomTexture => ModContent.Request<Texture2D>(Filepath + "AdditiveTextures/Bloom");

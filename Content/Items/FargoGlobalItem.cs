@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Items
                 {
                     if (item.type == ItemID.Mushroom)
                     {
-                        player.AddBuff(ModContent.BuffType<MushroomPowerBuff>(), FargoSoulsUtil.SecondsToFrames(20f));
+                        player.AddBuff(ModContent.BuffType<MushroomPowerBuff>(), FargoSoulsUtil.SecondsToFrames(20));
                         if (player.HasEffect<NatureEffect>())
                         {
                             player.FargoSouls().SnowEnchantBuildup += 120;

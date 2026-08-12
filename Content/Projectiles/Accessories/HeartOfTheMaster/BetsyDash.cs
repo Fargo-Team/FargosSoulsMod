@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster
             {
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileID.SolarWhipSwordExplosion, 0, 0f, Main.myPlayer);
 
-                int reducedCooldown = FargoSoulsUtil.SecondsToFrames(3.25f);
+                int reducedCooldown = FargoSoulsUtil.SecondsToFrames(3);
                 if (Main.player[Projectile.owner].GetCooldown<SpecialDashEffect>() > reducedCooldown)
                     Main.player[Projectile.owner].SetCooldown<SpecialDashEffect>(reducedCooldown);
 

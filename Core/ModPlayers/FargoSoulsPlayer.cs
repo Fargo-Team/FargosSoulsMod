@@ -1308,7 +1308,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                     Player.hurtCooldowns[1] = 180;
                     string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
                     Main.NewText(text, Color.LimeGreen);
-                    Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), FargoSoulsUtil.SecondsToFrames(120f));
+                    Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), FargoSoulsUtil.SecondsToFrames(120));
                     retVal = false;
                 }
 

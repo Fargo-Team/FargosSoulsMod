@@ -113,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
 
                 if (player.HasEffectEnchant<SpectreEffect>() && !modPlayer.TerrariaSoul && !modPlayer.Eternity)
-                    player.SetCooldown<SpectreEffect>(FargoSoulsUtil.SecondsToFrames(5f));
+                    player.SetCooldown<SpectreEffect>(FargoSoulsUtil.SecondsToFrames(5));
 
                 string text = Language.GetTextValue($"Mods.{FargowiltasSouls.Instance.Name}.Message.Revived");
                 CombatText.NewText(player.Hitbox, Color.LightCyan, text, true);

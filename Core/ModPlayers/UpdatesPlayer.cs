@@ -301,7 +301,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (MutantAntibodies && Player.wet)
             {
                 Player.wingTime = Player.wingTimeMax;
-                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30f));
+                Player.AddBuff(ModContent.BuffType<RefreshedBuff>(), FargoSoulsUtil.SecondsToFrames(30));
             }
 
             if (!GaiaSet)

@@ -996,9 +996,9 @@ StyxToken.DisplayName: Жетон Стикс
 CongregatingPixie.DisplayName: Скапливающаяся фея
 MantisBladeProj.DisplayName: Клешня богомола
 SpiritShot.DisplayName: Эктоплазма эскардуха
-BlowKissHeart.DisplayName: Ложное сержце
+BlowKissHeart.DisplayName: Ложное сердце
 OmmatophoreStaffProj.DisplayName: Посох омматофора
 SpiritShotFriendly.DisplayName: Эктоплазма омматофора
-// BlenderCounterweight.DisplayName: The Blender
-// BlenderCounterweightLoose.DisplayName: The Blender
-// ChipmunkAcorn.DisplayName: Chipmunk Acorn
+BlenderCounterweight.DisplayName: Блендер
+BlenderCounterweightLoose.DisplayName: Блендер
+ChipmunkAcorn.DisplayName: Жёлудь

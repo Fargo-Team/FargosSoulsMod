@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Content.Sky
 
             float startOffset = MathHelper.SmoothStep(800, 0, LumUtils.Saturate(MathF.Pow(fadeIn / 60f, 0.5f)));
 
-            float yLerp = 0.7f; // LumUtils.InverseLerp(0, (float)Main.worldSurface * 16, screenCenter.Y);
+            float yLerp = 0.7f; // Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
 
             var bg = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Misc/MutantBackground").Value;
 

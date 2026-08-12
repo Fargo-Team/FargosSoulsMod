@@ -403,9 +403,9 @@ namespace FargowiltasSouls.Core.Systems
             if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
             {
                 int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
-                int postSpawnCooldown = LumUtils.MinutesToFrames(5);
+                int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
 
-                int hellBaseCooldown = NPC.downedBoss2 ? LumUtils.MinutesToFrames(5) : LumUtils.MinutesToFrames(2);
+                int hellBaseCooldown = NPC.downedBoss2 ? FargoSoulsUtil.SecondsToFrames(60 * 5) : FargoSoulsUtil.SecondsToFrames(60 * 2);
                 int hellPostSpawnCooldown = hellBaseCooldown * 2;
 
                 int desertNPC = FargowiltasSouls.LoadWIP ? ModContent.NPCType<Tyrantlion>() : NPCID.SandElemental;
@@ -597,7 +597,7 @@ namespace FargowiltasSouls.Core.Systems
                 Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
                 if (surfacePlayer != null && !NPC.AnyNPCs(ModContent.NPCType<TavernkeepPortal>()))
                 {
-                    int portalCD = LumUtils.MinutesToFrames(1.5f);
+                    int portalCD = FargoSoulsUtil.SecondsToFrames(90);
 
                     TavernkeepPortalTimer++;
                     if (TavernkeepPortalTimer >= portalCD && !NPC.AnyNPCs(NPCID.BartenderUnconscious))

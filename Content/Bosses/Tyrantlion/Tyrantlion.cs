@@ -382,7 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                 else
                 {
                     HitPlayer = true;
-                    float unbProgress = LumUtils.InverseLerp(burrowStart, burrowStart + unburrowTime, Timer);
+                    float unbProgress = Utils.GetLerpValue(burrowStart, burrowStart + unburrowTime, Timer, true);
                     Ground = false;
                     NPC.position.Y -= NPC.height * 1.2f / unburrowTime;
 

@@ -618,9 +618,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Earth
                     if (NPC.ai[1] < 75f)
                         opacity = 0f;
                     else if (NPC.ai[1] < 120f)
-                        opacity = LumUtils.InverseLerp(75f, 120f, NPC.ai[1]);
+                        opacity = Utils.GetLerpValue(75f, 120f, NPC.ai[1], true);
                     else if (NPC.ai[1] < 140f)
-                        opacity = LumUtils.InverseLerp(140f, 120f, NPC.ai[1]);
+                        opacity = Utils.GetLerpValue(140f, 120f, NPC.ai[1], true);
                     glowColor *= opacity;
                     float scale = NPC.scale * Main.rand.NextFloat(1f, 1.3f);
                     Main.EntitySpriteDraw(texture, NPC.Center + afterimageOffset - screenPos + new Vector2(0f, NPC.gfxOffY), rectangle, glowColor, NPC.rotation, origin2, scale, effects, 0);

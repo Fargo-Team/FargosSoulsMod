@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             float progress = attacking ? 1 : 0;
             if (progress == 0)
             {
-                progress = LumUtils.InverseLerp(SwingTime - AngryBones.TelegraphTime, SwingTime, Projectile.ai[1]);
+                progress = Utils.GetLerpValue(SwingTime - AngryBones.TelegraphTime, SwingTime, Projectile.ai[1], true);
             }
             if (progress > 0.025f)
             {

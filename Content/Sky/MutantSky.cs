@@ -323,7 +323,7 @@ namespace FargowiltasSouls.Content.Sky
             float[] yOffset = [0f, 80f, 240f, 640f];
             float[] colorLerps = [0.2f, 0.5f, 0.9f, 1f];
 
-            float yLerp = LumUtils.InverseLerp(0, (float)Main.worldSurface * 16, screenCenter.Y);
+            float yLerp = Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
 
             var bg = ModContent.Request<Texture2D>($"FargowiltasSouls/Assets/Textures/Misc/MutantBackground").Value;
 

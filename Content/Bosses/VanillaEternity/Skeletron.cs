@@ -163,7 +163,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.velocity *= 0.84f;
                     if (Math.Abs(npc.Center.X - Target.Center.X) < 400)
                         npc.velocity.X -= npc.HorizontalDirectionTo(Target.Center) * 0.7f;
-                    npc.rotation += npc.HorizontalDirectionTo(Target.Center) * MathF.Pow(LumUtils.InverseLerp(800 - telegraphTime, 800, npc.ai[2]), 1) * MathF.Tau / 20f;
+                    npc.rotation += npc.HorizontalDirectionTo(Target.Center) * MathF.Pow(Utils.GetLerpValue(800 - telegraphTime, 800, npc.ai[2], true), 1) * MathF.Tau / 20f;
                     npc.ai[2]++;
                     result = false;
                 }

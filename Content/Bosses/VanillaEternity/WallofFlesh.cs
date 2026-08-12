@@ -969,7 +969,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     Vector2 desiredPos = eye.Center - dir.RotatedBy(MathHelper.PiOver2 * 0.35f * MathF.Sin(MathF.Tau * (timer + 70 * factor) / 137)) * (200 + 80 * MathF.Sin(MathF.Tau * (timer + 30 * factor) / 97));
                     npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1f, 1f);
 
-                    float desiredai0 = LumUtils.InverseLerp(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50);
+                    float desiredai0 = Utils.GetLerpValue(Main.wofDrawAreaTop, Main.wofDrawAreaBottom, eye.Center.Y + factor * 50, true);
                     npc.ai[0] = MathHelper.Lerp(npc.ai[0], desiredai0, 0.025f);
                 }
 

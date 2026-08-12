@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Assets.Particles
 
         public override void Draw(SpriteBatch spriteBatch)
         {
-            float opacity = Utilities.InverseLerpBump(0f, 0.02f, 0.4f, 1f, LifetimeRatio) * 0.75f;
+            float opacity = Utils.GetLerpValue(0, 0.02f, LifetimeRatio) * Utils.GetLerpValue(1f, 0.4f, LifetimeRatio) * 0.75f;
             int horizontalFrame = (int)MathF.Round(MathHelper.Lerp(0f, 2f, LifetimeRatio));
             int width = 28;
             int height = 28;

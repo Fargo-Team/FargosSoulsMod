@@ -103,7 +103,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     Vector2 dir = Vector2.UnitX * npc.direction;
                     dir.Normalize();
                     float angleDown = MathHelper.PiOver4 * 1.2f;
-                    float progress = LumUtils.InverseLerp(telegraphEnd, swoopEnd, SwoopTimer);
+                    float progress = Utils.GetLerpValue(telegraphEnd, swoopEnd, SwoopTimer, true);
                     // if facing left, rotate clockwise. otherwise, anti-clockwise
                     angleDown *= npc.direction;
                     dir = dir.RotatedBy(angleDown - 2 * angleDown * progress);

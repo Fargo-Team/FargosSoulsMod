@@ -598,7 +598,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     {
                         if (AttackTimer > -60)
                         {
-                            npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, -60, AttackTimer)));
+                            npc.frame.Y = frameHeight * (13 + (int)(4f * Utils.GetLerpValue(0, -60, AttackTimer, true)));
                         }
                         else
                         {
@@ -624,7 +624,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                     int duration = GetAttackDuration();
                     if (CurrentAttackDuration >= duration - 30)
                     {
-                        npc.frame.Y = frameHeight * (13 + (int)(4f * LumUtils.InverseLerp(0, 30, duration - CurrentAttackDuration)));
+                        npc.frame.Y = frameHeight * (13 + (int)(4f * Utils.GetLerpValue(0, 30, duration - CurrentAttackDuration)));
                     }
                     else
                     {

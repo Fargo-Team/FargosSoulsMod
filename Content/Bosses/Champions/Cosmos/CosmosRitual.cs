@@ -77,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 if (player.active && !player.dead && !player.ghost && Projectile.Center != player.Center && Projectile.Distance(player.Center) < 3000)
                 {
                     float mult = 0.5f;
-                    mult += 0.5f * LumUtils.InverseLerp(1200, 600, threshold);
+                    mult += 0.5f * Utils.GetLerpValue(1200, 600, threshold, true);
 
                     // scales 0 to 1 as life goes down
                     float phaseHealthRatioRemaining = 1f - MathHelper.Min(npc.life, npc.lifeMax / 5f) / (npc.lifeMax / 5f);
@@ -141,7 +141,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         {
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float mult = 0.25f;
-            mult += 1f * LumUtils.InverseLerp(1200, 600, threshold);
+            mult += 1f * Utils.GetLerpValue(1200, 600, threshold);
             float radius = threshold * mult * 0.3f;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;

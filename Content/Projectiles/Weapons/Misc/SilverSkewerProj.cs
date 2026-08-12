@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                     {
                         FargoSoulsPlayer.SyncLocalMousePosition(-1, Main.myPlayer);
                         Projectile.velocity = Projectile.rotation.ToRotationVector2() * (8f + 15f * ChargeLevel);
-                        Projectile.damage = (int)(Projectile.damage * (1f + LumUtils.InverseLerp(25f / MaxCharge, 1f, ChargeLevel))); //modify this to change damage charge
+                        Projectile.damage = (int)(Projectile.damage * (1f + Utils.GetLerpValue(25f / MaxCharge, 1f, ChargeLevel, true))); //modify this to change damage charge
                         ThrowState = 1;
                         Projectile.tileCollide = true;
                         Projectile.netUpdate = true;

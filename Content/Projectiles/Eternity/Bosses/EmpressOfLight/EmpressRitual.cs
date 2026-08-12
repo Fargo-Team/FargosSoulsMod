@@ -97,7 +97,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EmpressOfLight
             Timer++;
             if (Timer >= maxTime - endTime)
             {
-                Projectile.Opacity = 1f - LumUtils.InverseLerp(maxTime - endTime, maxTime, Timer);
+                Projectile.Opacity = 1f - Utils.GetLerpValue(maxTime - endTime, maxTime, Timer, true);
                 if (Timer >= maxTime)
                 {
                     Projectile.Kill();

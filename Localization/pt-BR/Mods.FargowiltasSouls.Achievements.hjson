@@ -1,6 +1,6 @@
 AeolusBootsAchievement: {
-	// FriendlyName: Boots of Terraria
-	// Description: Obtain the Aeolus Boots, the zenith of all footwear.
+	// FriendlyName: Infinity +1 Boots
+	// Description: Obtain the Aeolus Boots, comprised of the finest soles in all of the lands.
 }
 
 LifelightAchievement: {
@@ -55,7 +55,7 @@ StyxGazerAchievement: {
 
 SwarmWeaponAchievement: {
 	// FriendlyName: Test Your Might
-	// Description: Using one of the potent energizers, craft yourself a most powerful weapon to add to your arsenal.
+	// Description: Using one of the potent energizers, craft yourself a weapon most powerful to add to your arsenal.
 }
 
 PerfectParryAchievement: {

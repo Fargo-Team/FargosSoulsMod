@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             topPos += offset;
             Vector2 pos = new(Projectile.Center.X, topPos);
-            //float timeLerp = LumUtils.Saturate(MathF.Pow(LumUtils.InverseLerp(MaxTime / 2, MaxTime, Projectile.timeLeft), 2));
+            //float timeLerp = LumUtils.Saturate(MathF.Pow(Utils.GetLerpValue(MaxTime / 2, MaxTime, Projectile.timeLeft), 2), true);
             float arcAngle = Vector2.UnitY.ToRotation();
             float arcWidth = MathF.PI * 0.04f;
 

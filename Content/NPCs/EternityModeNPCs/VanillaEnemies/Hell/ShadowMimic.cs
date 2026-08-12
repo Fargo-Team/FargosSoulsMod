@@ -16,7 +16,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
-using OpCodes = Mono.Cecil.Cil.OpCodes;
 using Point16 = Terraria.DataStructures.Point16;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell

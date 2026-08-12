@@ -6,6 +6,7 @@ global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using Color = Microsoft.Xna.Framework.Color;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using Point = Microsoft.Xna.Framework.Point;
+global using OpCodes = Mono.Cecil.Cil.OpCodes;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.UI;

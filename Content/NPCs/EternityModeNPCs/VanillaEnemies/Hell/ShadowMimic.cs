@@ -17,13 +17,12 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
 using OpCodes = Mono.Cecil.Cil.OpCodes;
-using Point = Microsoft.Xna.Framework.Point;
 using Point16 = Terraria.DataStructures.Point16;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 {
     public class LockedShadowChestSystem : ModSystem
-    {
+    {   
         public override bool IsLoadingEnabled(Mod mod) => FargowiltasSouls.LoadWIP;
         public static Dictionary<Point16, bool> ShadowChests = new(0);
         public bool PostShadowMasterWorld = false;

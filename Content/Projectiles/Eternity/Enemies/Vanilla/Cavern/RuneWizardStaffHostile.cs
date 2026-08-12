@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         Vector2 targetPos = Main.player[npc.target].Center;
                         float swang = ItemTime / swingTime;
-                        float spread = MathHelper.Lerp(0.02f, 0.65f, LumUtils.Saturate(swang / 6));
+                        float spread = MathHelper.Lerp(0.02f, 0.65f, MathHelper.Clamp(swang / 6, 0, 1));
                         for (int i = -2; i < 2; i++)
                         {
 

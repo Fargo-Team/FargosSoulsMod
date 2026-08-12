@@ -78,7 +78,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
             Color color = Color.Yellow;
 
             Vector2 pos = Projectile.Center;
-            float timeLerp = LumUtils.Saturate(MathF.Pow(Utils.GetLerpValue(MaxTime / 2, MaxTime, Projectile.timeLeft, true), 2));
+            float timeLerp = MathHelper.Clamp(MathF.Pow(Utils.GetLerpValue(MaxTime / 2, MaxTime, Projectile.timeLeft, true), 2), 0, 1);
             float radius = Radius;
             float arcAngle = Projectile.rotation;
             float arcWidth = ArcAngle * (1 - timeLerp);

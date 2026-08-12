@@ -34,8 +34,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
                 return;
             }
 
-            Projectile.scale = LumUtils.Saturate(MathHelper.SmoothStep(0f, 1f, Projectile.ai[1] / 60));
-            Projectile.Opacity = LumUtils.Saturate(MathHelper.Lerp(0f, 1f, Projectile.ai[1] / 60));
+            Projectile.scale = MathHelper.Clamp(MathHelper.SmoothStep(0f, 1f, Projectile.ai[1] / 60), 0, 1);
+            Projectile.Opacity = MathHelper.Clamp(MathHelper.Lerp(0f, 1f, Projectile.ai[1] / 60), 0, 1);
 
             Projectile.ai[1]++;
             Projectile.ai[2] = Projectile.ai[1] < 60 ? (Projectile.ai[1] / 6) % 4 : 4;

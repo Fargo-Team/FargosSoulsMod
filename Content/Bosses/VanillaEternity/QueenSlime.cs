@@ -170,7 +170,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             float desiredScale = 1f;
             int subjects = NPC.CountNPCS(ModContent.NPCType<GelatinSubject>());
-            float subjectScale = LumUtils.Saturate(subjects / MaxSubjects);
+            float subjectScale = MathHelper.Clamp(subjects / MaxSubjects, 0, 1);
             if (subjects > 0)
             {
                 desiredScale *= 1 - subjectScale;
@@ -305,7 +305,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     NPC.velocity.Y += 0.25f;
                 }
-                float gravityMod = 1.75f * LumUtils.Saturate(HopGravityTimer / 220f);
+                float gravityMod = 1.75f * MathHelper.Clamp(HopGravityTimer / 220f, 0, 1);
                 NPC.velocity.Y += gravityMod;
 
                 float horDir = NPC.HorizontalDirectionTo(Target.Center);

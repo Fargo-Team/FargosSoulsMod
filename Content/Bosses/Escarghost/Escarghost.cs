@@ -275,7 +275,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 Movement(desiredPos, 20f, 1f);
 
                 ShellInterpolate = (float)Timer * 2f / prepTime;
-                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+                ShellInterpolate = MathHelper.Clamp(ShellInterpolate, 0, 1);
 
                 Timer++;
                 if (Timer > prepTime)
@@ -431,7 +431,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.velocity.Y *= 0.9f;
 
                 ShellInterpolate = (float)Timer * 2f / floatup;
-                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+                ShellInterpolate = MathHelper.Clamp(ShellInterpolate, 0, 1);
 
                 if (Timer >= floatup)
                 {
@@ -546,12 +546,12 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 NPC.velocity.Y *= 0.9f;
 
                 ShellInterpolate = (float)Timer * 2f / floatup;
-                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+                ShellInterpolate = MathHelper.Clamp(ShellInterpolate, 0, 1);
             }
             if (Timer >= spinEnd)
             {
                 ShellInterpolate = MathHelper.Lerp(1, 0, (Timer - spinEnd) / (duration - spinEnd));
-                ShellInterpolate = LumUtils.Saturate(ShellInterpolate);
+                ShellInterpolate = MathHelper.Clamp(ShellInterpolate, 0, 1);
             }
             if (Timer >= spinStart)
             {

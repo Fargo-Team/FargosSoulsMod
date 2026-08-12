@@ -115,7 +115,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 else if (Projectile.localAI[1] >= 0 && Projectile.localAI[0] >= 60 && player.ownedProjectileCounts[ModContent.ProjectileType<PhantasmalDeathrayPungent>()] < 1)
                 {
                     float timeMult = Projectile.localAI[0] / chargeTime;
-                    timeMult = (int)(120 * LumUtils.Saturate(timeMult));
+                    timeMult = (int)(120 * MathHelper.Clamp(timeMult, 0, 1));
                     if (Projectile.owner == Main.myPlayer)
                     {
                         Projectile.netUpdate = true;

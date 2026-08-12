@@ -3056,7 +3056,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
                     Vector2 basePos = NPC.Center;
                     float lerper = Utils.GetLerpValue(masoMovingRainAttackTime + 30, endTime, NPC.ai[1], true);
-                    lerper = LumUtils.Saturate(lerper);
+                    lerper = MathHelper.Clamp(lerper, 0, 1);
                     float angle = MathHelper.TwoPi * lerper * 1.12f;
                     Vector2 xDir = Vector2.UnitX.RotatedBy(angle);
                     Vector2 yDir = Vector2.UnitY.RotatedBy(angle);

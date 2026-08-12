@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.Sky
             float[] yOffset = [0f, 80f, 240f];
             float[] colorLerps = [0.2f, 0.5f, 0.9f];
 
-            float startOffset = MathHelper.SmoothStep(800, 0, LumUtils.Saturate(MathF.Pow(fadeIn / 60f, 0.5f)));
+            float startOffset = MathHelper.SmoothStep(800, 0, MathHelper.Clamp(MathF.Pow(fadeIn / 60f, 0.5f), 0, 1));
 
             float yLerp = 0.7f; // Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
 

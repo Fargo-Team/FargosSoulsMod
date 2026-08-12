@@ -822,7 +822,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                         if (Timer < time1)
                         {
                             float lerper = timer / (duration * 0.5f);
-                            lerper = LumUtils.Saturate(lerper);
+                            lerper = MathHelper.Clamp(lerper, 0, 1);
 
                             MirrorLerpToDefault([up1Down, up2Down, low1Down, low2Down, low3Down], 1 - lerper);
                         }
@@ -937,7 +937,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             if (timer < duration2)
                             {
                                 float lerper = (timer - duration) / 10f;
-                                lerper = LumUtils.Saturate(lerper);
+                                lerper = MathHelper.Clamp(lerper, 0, 1);
 
                                 up1 = MathHelper.SmoothStep(up1Down, up1Up, lerper);
                                 up2 = MathHelper.SmoothStep(up2Down, up2Up, lerper);
@@ -949,7 +949,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             else // return to idle
                             {
                                 float lerper = (timer - duration2) / 20f;
-                                lerper = LumUtils.Saturate(lerper);
+                                lerper = MathHelper.Clamp(lerper, 0, 1);
 
                                 up1 = MathHelper.SmoothStep(up1Up, idle[0], lerper);
                                 up2 = MathHelper.SmoothStep(low1Up, idle[1], lerper);
@@ -991,7 +991,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
                             duration = 20;
 
                         float lerper = timer / duration;
-                        lerper = LumUtils.Saturate(lerper);
+                        lerper = MathHelper.Clamp(lerper, 0, 1);
 
                         float up1 = PI2 * 0.5f;
                         float up2 = PI2;

@@ -32,7 +32,7 @@ namespace FargowiltasSouls.Content.BossBars
             //drawParams.BarColor = drawParams.IconColor *= interpolant;
             (Texture2D barTexture, Vector2 barCenter, _, _, Color iconColor, float life, float lifeMax, float shield, float shieldMax, float iconScale, bool showText, Vector2 textOffset) = drawParams;
 
-            float lifeRatio = LumUtils.Saturate(life / lifeMax);
+            float lifeRatio = MathHelper.Clamp(life / lifeMax, 0, 1);
 
             int headTextureIndex = NPCID.Sets.BossHeadTextures[npc.type];
             if (headTextureIndex == -1)

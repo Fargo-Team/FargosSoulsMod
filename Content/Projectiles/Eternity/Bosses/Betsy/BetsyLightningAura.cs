@@ -172,10 +172,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
 
             float innerRadius = 20 * MathHelper.Min(15, ai2);
             float radius = Projectile.ai[1] == 0 ? 20 * 58 : 20 * ai2;
-            float arcWidth = Projectile.ai[1] == 0 ? 0 : MathHelper.Lerp(0, 0.7f * MathHelper.PiOver4, LumUtils.Saturate(Projectile.ai[2] / 90f));
+            float arcWidth = Projectile.ai[1] == 0 ? 0 : MathHelper.Lerp(0, 0.7f * MathHelper.PiOver4, MathHelper.Clamp(Projectile.ai[2] / 90f, 0, 1));
 
             float arcAngle = Projectile.AngleTo(betsy.Center);
-            float opac = Projectile.ai[2] > timeToDet ? 0.35f : MathHelper.Lerp(0f, 0.3f, LumUtils.Saturate(ai2 / 58f));
+            float opac = Projectile.ai[2] > timeToDet ? 0.35f : MathHelper.Lerp(0f, 0.3f, MathHelper.Clamp(ai2 / 58f, 0, 1));
 
             var blackTile = TextureAssets.MagicPixel;
             var noise = FargoAssets.PerlinNoise;

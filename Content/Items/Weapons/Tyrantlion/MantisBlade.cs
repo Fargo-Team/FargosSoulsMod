@@ -137,7 +137,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
                         ItemTime = SwingTime * prepEnd;
 
                     Charge = Utils.GetLerpValue(prepEnd * 0.2f, prepEnd, progress, true);
-                    Charge = LumUtils.Saturate(Charge);
+                    Charge = MathHelper.Clamp(Charge, 0, 1);
                     
                 }
                 if (Charge > 0.96f)

@@ -341,7 +341,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
 
                 Asset<Texture2D> line = TextureAssets.Extra[ExtrasID.FairyQueenLance];
-                float opacity = LumUtils.Saturate(ChargeLevel * 5);
+                float opacity = MathHelper.Clamp(ChargeLevel * 5, 0, 1);
                 float lineLength = 0.16f * ChargeLevel;
                 Color color = Color.Lerp(Color.White, Color.Blue, 0.4f);
                 if (ChargeLevel >= 1)

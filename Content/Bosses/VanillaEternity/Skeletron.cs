@@ -286,7 +286,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     else
                     {
                         float timer2 = timer - (dashStart + dashWindup + dashTime);
-                        float lerp = LumUtils.Saturate(timer2 / dashEndlag);
+                        float lerp = MathHelper.Clamp(timer2 / dashEndlag, 0, 1);
                         VelocityOverride = Vector2.Lerp(VelocityOverride, npc.DirectionTo(Target.Center) * 6.5f, 0.06f);
                         if (lerp >= 1)
                             VelocityOverride = Vector2.Zero;

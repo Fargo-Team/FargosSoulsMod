@@ -530,7 +530,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     float radius = MathHelper.Clamp(maxRadius * Timer / 120f, 0, maxRadius);
                     float rot = npc.direction * MathHelper.TwoPi * Timer / 120f;
                     npc.Center = Main.projectile[heldProj].Center + radius * Vector2.UnitX.RotatedBy(rot);
-                    float rotLerp = LumUtils.Saturate(0.03f + 0.95f * Timer / 90f);
+                    float rotLerp = MathHelper.Clamp(0.03f + 0.95f * Timer / 90f, 0, 1);
 
                     npc.rotation = MathHelper.Lerp(npc.rotation, rot + MathHelper.PiOver2, rotLerp);
 

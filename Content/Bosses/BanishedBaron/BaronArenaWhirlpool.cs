@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 float smallDistance = 200;
                 float lerp = (baronAI.Timer - 40f) / 100f;
-                lerp = LumUtils.Saturate(lerp);
+                lerp = MathHelper.Clamp(lerp, 0, 1);
                 MaxDistance = MathHelper.SmoothStep(MaxDistance, smallDistance, lerp);
             }
 

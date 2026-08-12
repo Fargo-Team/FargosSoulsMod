@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.BossBars
                     return false;
             }
 
-            float lifeRatio = LumUtils.Saturate(life / lifeMax);
+            float lifeRatio = MathHelper.Clamp(life / lifeMax, 0, 1);
 
             Texture2D iconTexture = TextureAssets.NpcHeadBoss[headTextureIndex].Value;
             Rectangle iconFrame = iconTexture.Frame();

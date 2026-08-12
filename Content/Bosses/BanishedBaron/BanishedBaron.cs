@@ -938,7 +938,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, rot);
 
-                float ramp = LumUtils.Saturate((Timer - startup) / (chaseTime * 0.7f));
+                float ramp = MathHelper.Clamp((Timer - startup) / (chaseTime * 0.7f), 0, 1);
                 NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                 NPC.velocity = NPC.velocity.ClampLength(0f, 24f);
 
@@ -1075,7 +1075,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     float spd = 6f;
                     float max = 55f;
-                    float ramp = LumUtils.Saturate((Timer - startup) / (accelTime * 0.7f));
+                    float ramp = MathHelper.Clamp((Timer - startup) / (accelTime * 0.7f), 0 , 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                     NPC.velocity = NPC.velocity.ClampLength(0f, max);
@@ -1130,7 +1130,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     float spd = 6f;
                     float max = 55f;
-                    float ramp = LumUtils.Saturate((Timer - d2startTime) / (accelTime * 0.7f));
+                    float ramp = MathHelper.Clamp((Timer - d2startTime) / (accelTime * 0.7f), 0 , 1);
                     NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 1);
                     NPC.velocity += NPC.rotation.ToRotationVector2() * spd * ramp;
                     NPC.velocity = NPC.velocity.ClampLength(0f, max);

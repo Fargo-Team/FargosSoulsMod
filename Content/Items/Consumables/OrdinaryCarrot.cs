@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Consumables
         {
             if (player.itemAnimation > 0 && player.itemTime == 0)
             {
-                player.AddBuff(BuffID.WellFed3, 10800);
+                player.AddBuff(BuffID.WellFed, 10800);
                 player.FargoSouls().OrdinaryCarrot = true;
             }
             return true;

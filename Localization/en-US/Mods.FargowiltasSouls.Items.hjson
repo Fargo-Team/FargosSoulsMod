@@ -19,7 +19,7 @@ AncientCobaltEnchant: {
 	DisplayName: Ancient Cobalt Enchantment
 	Tooltip:
 		'''
-		Grants an explosion jump with greatly increased jump height and speed
+		Boosts your jump with an explosion, greatly increased jump height, and speed
 		Explosion inflicts Slimed, increasing fire debuff damage
 		Hold down to fall faster
 		'Ancient Kobold'
@@ -140,7 +140,7 @@ CobaltEnchant: {
 	DisplayName: Cobalt Enchantment
 	Tooltip:
 		'''
-		Grants an explosion jump with greatly increased jump height and speed
+		Boosts your jump with an explosion, greatly increased jump height, and speed
 		Explosion jump inflicts Oiled
 		Your double jumps are stronger and cause explosions
 		Hold down to fall faster
@@ -2205,7 +2205,7 @@ OrdinaryCarrot: {
 		Increases night vision
 		[c/00FFFF:Permanent toggleable effect once consumed:]
 		<right> to increase view range (toggled off by default)
-		{$CommonItemTooltip.MajorStats}
+		{$CommonItemTooltip.MinorStats}
 		'Gotcha nose!'
 		'''
 }

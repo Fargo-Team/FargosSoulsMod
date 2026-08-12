@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.aiStyle = -1;
             NPC.lifeMax = 28000;
             NPC.defense = 15;
-            NPC.damage = 69;
+            NPC.damage = 60;
             NPC.knockBackResist = 0f;
             NPC.width = 132; //194
             NPC.height = 132;

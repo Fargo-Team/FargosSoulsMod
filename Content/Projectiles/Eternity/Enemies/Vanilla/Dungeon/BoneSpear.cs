@@ -243,7 +243,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                     else if (AttackTimer < AngryBones.TelegraphTime + AngryBones.AttackTime)
                     {
                         float progress = (AttackTimer - AngryBones.TelegraphTime) / AngryBones.AttackTime;
-                        jut = LumUtils.Convert01To010(MathHelper.SmoothStep(0, 1, progress)) * 34;
+                        jut = MathF.Sin(MathF.PI * MathHelper.Clamp(MathHelper.SmoothStep(0, 1, progress), 0, 1)) * 34;
                     }
                     Projectile.Center += (Projectile.rotation + MathHelper.PiOver4).ToRotationVector2() * jut * -owner.spriteDirection;
                 }

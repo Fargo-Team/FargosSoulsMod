@@ -35,8 +35,20 @@ namespace FargowiltasSouls //lets everything access it without using
 
         public static bool HostCheck => Main.netMode != NetmodeID.MultiplayerClient;
 
+        // taken from luminance
+        // 
         public static int SecondsToFrames(int seconds) => seconds * 60;
 
+        public static int NonZeroSign(this float x)
+        {
+            return (x >= 0f) ? 1 : (-1);
+        }
+
+        public static Vector2 SafeDirectionTo(this Entity entity, Vector2 destination)
+        {
+            return (destination - entity.Center).SafeNormalize(Vector2.Zero);
+        }
+        //
 
         public static bool ActuallyClickingInGameplay(Player player) => !player.mouseInterface && !CaptureManager.Instance.Active;
 

@@ -941,6 +941,7 @@ namespace FargowiltasSouls
                                 spirit.BiteTimer = -90; //cooldown
 
                                 // dash away otherwise it's bullshit
+                                
                                 npc.velocity = -npc.SafeDirectionTo(victim.Center) * 12;
                                 victim.immune = true;
                                 victim.immuneTime = Math.Max(victim.immuneTime, 30);

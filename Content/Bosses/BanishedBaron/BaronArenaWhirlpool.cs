@@ -101,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int side = LumUtils.NonZeroSign(player.Center.X - Projectile.Center.X);
+                        int side = FargoSoulsUtil.NonZeroSign(player.Center.X - Projectile.Center.X);
                         if (WorldSavingSystem.MasochistModeReal) //sides alternate in maso
                         {
                             side = Timer % (wallAttackTime * 2) == 0 ? 1 : -1;

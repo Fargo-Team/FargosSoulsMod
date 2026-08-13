@@ -21,8 +21,10 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items
 {
-    public class SwordGlobalItem : GlobalItem
+    public partial class SwordGlobalItem : GlobalItem
     {
+        public Color SlashColor = Color.White;
+        public bool SlashGlow = false;
         public override bool InstancePerEntity => true;
         public override void SetDefaults(Item item)
         {
@@ -31,8 +33,20 @@ namespace FargowiltasSouls.Content.Items
                 if (!Broadswords.Contains(item.type))
                     Broadswords.Add(item.type);
 
-                SwingSound = item.UseSound;
+                SoundStyle sound = item.UseSound.GetValueOrDefault(SoundID.Item1) with { MaxInstances = 6 };
+                if (item.UseSound == SoundID.Item1) sound = sound.WithPitchOffset(1.5f - (float)(item.useAnimation / 24f));
+
+                SwingSound = sound;
                 item.UseSound = null;
+
+                if (SwordGlobalItem_Defaults.AllCustomSlashes.Length > item.type)
+                {
+                    if (SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Color.HasValue)
+                    {
+                        SlashColor = SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Color.GetValueOrDefault(Color.White);
+                        SlashGlow = SwordGlobalItem_Defaults.AllCustomSlashes[item.type].Glow;
+                    }
+                }
             }
         }
         public bool VanillaShoot = false;
@@ -78,7 +92,7 @@ namespace FargowiltasSouls.Content.Items
                 if (player.itemAnimation == player.itemAnimationMax)
                 {
                     mplayer.swingDirection *= -1;
-                    new BroadswordSlash(player).Spawn();
+                    new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
                 }
 
                 mplayer.useDirection = -1;

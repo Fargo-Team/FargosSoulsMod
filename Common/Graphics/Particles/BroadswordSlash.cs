@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Patreon.DanielTheRobot;
+using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,16 +20,18 @@ namespace FargowiltasSouls.Common.Graphics.Particles
     {
         int whoDoIBelongTo;
         Color Color;
+        bool Glow = false;
 
         public override string AtlasTextureName => "FargowiltasSouls.BroadswordSlash";
 
-        public BroadswordSlash(Player player)
+        public BroadswordSlash(Player player, Color color, bool glow)
         {
             Position = player.Center;
             Velocity = Vector2.Zero;
             Scale = new(1f);
             Lifetime = player.itemAnimationMax;
-            Color = Color.White;
+            Color = color;
+            Glow = glow;
             whoDoIBelongTo = player.whoAmI;
             Opacity = 0f;
         }
@@ -36,9 +39,11 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public override void Draw(SpriteBatch spriteBatch)
         {
             float rot = Owner.itemRotation - MathHelper.ToRadians(Owner.direction == 1 ? 45 : 135) + MathHelper.ToRadians(45f);
+            Color col = Color.MultiplyRGBA(new(Opacity, Opacity, Opacity, Glow ? 0f : Opacity));
+            if (!Glow) col = col.MultiplyRGBA(Lighting.GetColor((Owner.Center / 16).ToPoint()));
             var asset = FargoAssets.BroadswordSlash;
             spriteBatch.Draw(
-                asset.Value, Owner.itemLocation - Main.screenPosition, asset.Frame(), Color.MultiplyRGBA(new(Opacity, Opacity, Opacity, Opacity)), rot,
+                asset.Value, Owner.itemLocation - Main.screenPosition, asset.Frame(), col, rot,
                 new Vector2(0 + 30, 128 - 30), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() / 90f), SpriteEffects.None, 0f
                 );
         }

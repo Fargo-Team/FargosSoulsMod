@@ -296,7 +296,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
                         }
                         player.velocity.X = -num3 * 9;
                         player.velocity.Y = -4f;
-                        player.GiveImmuneTimeForCollisionAttack(4);
+                        player.GiveImmuneTimeForCollisionAttack(6);
 
                         Projectile.Kill();
                         return;

@@ -677,7 +677,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             freezeLength = 0;
 
             Falling = false;
-            GuttedHeartCD = 60;
             IsDashingTimer = 0;
             GroundPound = 0;
             Player.SetCooldown<NymphPerfumeEffect>(30);

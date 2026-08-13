@@ -808,3 +808,8 @@ SoulMinionBuff: {
 	// DisplayName: Drifted Spirit
 	// Description: The drifted spirits will fight for you
 }
+
+GuttedHeartCDBuff: {
+	// DisplayName: Gutted Heart C D Buff
+	// Description: Mods.FargowiltasSouls.Buffs.GuttedHeartCDBuff.Description
+}

@@ -373,16 +373,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (Main.IsItDay())
                 {
-                    npc.Transform(NPCID.DungeonGuardian);
-                    //DGDaytime = true;
+                    //npc.Transform(NPCID.DungeonGuardian);
+                    DGDaytime = true;
                 }
-                /*
+                
                 if (DGDaytime)
                 {
                     npc.position += npc.velocity * DGSpeedRampup / 120;
-                    DGSpeedRampup++;
+                    if (DGSpeedRampup < 120)
+                        DGSpeedRampup++;
                 }
-                */
+                
             }
 
             if (BabyGuardianTimer <= 28 && BabyGuardianTimer != 0)

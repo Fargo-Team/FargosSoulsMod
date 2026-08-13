@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
@@ -10,7 +11,7 @@ namespace FargowiltasSouls.Content.Buffs.Souls
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;
-            Main.pvpBuff[Type] = true;
+            BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
             Main.buffNoSave[Type] = true;
         }
     }

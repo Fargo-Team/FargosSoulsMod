@@ -225,7 +225,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         // pure heart
         public Item RottingHeartItem;
-        public int GuttedHeartCD = 60; //should prevent spawning despite disabled toggle when loading into world
         public bool PungentEyeballMinion;
         public bool PungentEyeball;
         public Item GelicWingsItem;

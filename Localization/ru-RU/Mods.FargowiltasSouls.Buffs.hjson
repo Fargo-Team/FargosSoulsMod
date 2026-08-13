@@ -812,3 +812,8 @@ SoulMinionBuff: {
 	DisplayName: Дрейфующий дух
 	Description: Дрейфующий дух сражается за вас
 }
+
+GuttedHeartCDBuff: {
+	// DisplayName: Gutted Heart C D Buff
+	// Description: Mods.FargowiltasSouls.Buffs.GuttedHeartCDBuff.Description
+}

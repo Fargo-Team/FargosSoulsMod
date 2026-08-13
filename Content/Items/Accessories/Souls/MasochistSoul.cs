@@ -145,7 +145,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
             //gutted heart
             player.AddEffect<GuttedHeartEffect>(Item);
-            //fargoPlayer.GuttedHeartCD -= 2; //faster spawns
 
             //gelic wings
             player.FargoSouls().GelicWingsItem = Item;

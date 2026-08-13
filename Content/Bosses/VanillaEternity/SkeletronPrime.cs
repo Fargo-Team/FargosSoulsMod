@@ -257,10 +257,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.buffImmune[npc.buffType[0]] = true;
                         npc.DelBuff(0);
                     }
-                    if (!Main.dayTime)
-                    {
-                        npc.rotation += MathHelper.Pi / 6;
-                    }
 
                     if (!Main.dayTime)
                     {

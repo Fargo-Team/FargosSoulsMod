@@ -32,7 +32,6 @@ namespace FargowiltasSouls.Content.Buffs.Souls
                     pos = tilePos.ToWorldCoordinates();
                     if (pos.Distance(player.Center) < 16 * 8)
                     {
-                        Dust.QuickDust(tilePos.ToWorldCoordinates(), Color.Red);
                         player.buffTime[buffIndex] -= 1;
                     }
                 }

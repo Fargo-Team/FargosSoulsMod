@@ -1356,8 +1356,6 @@ RemoteControl: {
 	/* Tooltip:
 		'''
 		Grants immunity to Electrified and Lightning Rod
-		Taking damage from an electric or beam attack converts half of its damage into charge duration
-		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
 		'The batteries are dead'
 		''' */
 }

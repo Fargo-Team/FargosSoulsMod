@@ -1209,7 +1209,7 @@ DubiousCircuitry: {
 		Grants immunity to knockback and various mechanical debuffs (hold [c/FF3399:{0}] to view all)
 		[i:FargowiltasSouls/FusedLens] Taking damage over time increases attack speed, having defense reduced increases critical strike chance
 		[i:FargowiltasSouls/FusedLens] Debuff Install inflicts yourself with Cursed Inferno and Ichor 
-		[i:FargowiltasSouls/RemoteControl] Electric attacks charge you, increasing movement and attack speed
+		[i:FargowiltasSouls/RemoteControl] Call down lightning, and hit yourself to increase movement and attack speed
 		[i:FargowiltasSouls/ReinforcedPlating] Increases defense and damage reduction while debuffed
 		'Malware probably not included'
 		'''
@@ -1293,8 +1293,6 @@ RemoteControl: {
 	Tooltip:
 		'''
 		Grants immunity to Electrified and Lightning Rod
-		Taking damage from an electric or beam attack converts half of its damage into charge duration
-		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
 		'The batteries are dead'
 		'''
 }

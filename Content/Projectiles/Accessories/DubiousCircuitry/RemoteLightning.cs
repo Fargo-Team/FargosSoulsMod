@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
+            //info.Damage /= 2;
             target.AddBuff(BuffID.Electrified, 120);
             SoundEngine.PlaySound(SoundID.Item62);
             if (FargoSoulsUtil.HostCheck)

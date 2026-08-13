@@ -62,6 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<RemoteControl>();
         private static readonly int[] ElectricAttacks =
         [
+            /*
             ProjectileID.DeathLaser,
             ProjectileID.EyeLaser,
             ProjectileID.PinkLaser,
@@ -75,12 +76,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             ProjectileID.VortexVortexLightning,
             ProjectileID.DD2LightningBugZap,
             ProjectileID.EyeBeam,
-            ModContent.ProjectileType<RainExplosion>()
+            */
+            ModContent.ProjectileType<RainExplosion>(),
+            ModContent.ProjectileType<RemoteLightning>(),
+            ModContent.ProjectileType<RemoteLightningExplosion>()
         ];
         public static bool ElectricAttack(Projectile projectile, Player player)
         {
-            if (player.HasBuff<SuperchargedBuff>() || NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()))
+            if (player.HasBuff<SuperchargedBuff>() /*|| NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()) */)
                 return false;
+            /*
             if (projectile.ModProjectile == null)
             {
                 if (projectile.aiStyle == ProjAIStyleID.MartianDeathRay || projectile.aiStyle == ProjAIStyleID.ThickLaser || projectile.aiStyle == ProjAIStyleID.LightningOrb || ElectricAttacks.Contains(projectile.type))
@@ -95,27 +100,24 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 string name = projectile.ModProjectile.Name.ToLower();
                 if (name.Contains("lightning") || name.Contains("electr") || name.Contains("thunder") || name.Contains("laser") || name.Contains("zap") || name.Contains("beam"))
                     return true;
-            }
+            } */
+
+            if (ElectricAttacks.Contains(projectile.type))
+                return true;
             return false;
         }
         public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)
         {
             float dr = 0;
-            if (EffectItem(player).type == ModContent.ItemType<RemoteControl>() && ElectricAttack(projectile, player) && player.whoAmI == Main.myPlayer)
-                dr = 0.5f;
+            if (ElectricAttack(projectile, player) && player.whoAmI == Main.myPlayer)
+                dr = 0.67f;
             modifiers.FinalDamage *= 1 - dr;
         }
         public override void OnHitByProjectile(Player player, Projectile proj, Player.HurtInfo hurtInfo)
         {
             if (ElectricAttack(proj, player) && player.whoAmI == Main.myPlayer)
             {
-                int duration = hurtInfo.Damage * 30;
-                if (duration > 3600)
-                    duration = 3600;
-                if (duration < 600)
-                    duration = 600;
-                if (EffectItem(player).type != ModContent.ItemType<RemoteControl>())
-                    duration /= 2;
+                int duration = 1200; // 20 seconds
                 player.AddBuff(ModContent.BuffType<SuperchargedBuff>(), duration);
                 SoundEngine.PlaySound(SoundID.Thunder, player.Center);
                 for (int i = 0; i < duration / 80; i++)

@@ -393,9 +393,7 @@ namespace FargowiltasSouls
                 #endregion challengers
 
                 #region minibosses
-                if (LoadWIP)
-                {
-                    Add("MiniBoss",
+                Add("MiniBoss",
                     "Escarghost",
                     [ModContent.NPCType<Escarghost>()],
                     () => WorldSavingSystem.DownedEscarghost,
@@ -407,20 +405,20 @@ namespace FargowiltasSouls
                     [ModContent.ItemType<WeatherBalloon>()],
                     true
                 );
-                    Add("MiniBoss",
-                        "Tyrantlion",
-                        [ModContent.NPCType<Tyrantlion>()],
-                        () => WorldSavingSystem.DownedTyrantlion,
-                        () => true,
-                        [
-                            ModContent.ItemType<SandsofTime>(),
+
+                Add("MiniBoss",
+                    "Tyrantlion",
+                    [ModContent.NPCType<Tyrantlion>()],
+                    () => WorldSavingSystem.DownedTyrantlion,
+                    () => true,
+                    [
+                        ModContent.ItemType<SandsofTime>(),
                         ModContent.ItemType<MantisBlade>(),
                         ModContent.ItemType<DesertEagle>(),
-                        ],
-                        [ModContent.ItemType<ForbiddenScarab>()],
-                        true
-                    );
-                }
+                    ],
+                    [ModContent.ItemType<ForbiddenScarab>()],
+                    true
+                );
                 #endregion
             }
         }

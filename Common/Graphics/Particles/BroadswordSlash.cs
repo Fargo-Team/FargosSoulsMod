@@ -40,11 +40,12 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         {
             float rot = Owner.itemRotation - MathHelper.ToRadians(Owner.direction == 1 ? 45 : 135) + MathHelper.ToRadians(45f);
             Color col = Color.MultiplyRGBA(new(Opacity, Opacity, Opacity, Glow ? 0f : Opacity));
+            float itemScale = Owner.GetAdjustedItemScale(Owner.HeldItem);
             if (!Glow) col = col.MultiplyRGBA(Lighting.GetColor((Owner.Center / 16).ToPoint()));
             var asset = FargoAssets.BroadswordSlash;
             spriteBatch.Draw(
                 asset.Value, Owner.itemLocation - Main.screenPosition, asset.Frame(), col, rot,
-                new Vector2(0 + 30, 128 - 30), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() / 90f), SpriteEffects.None, 0f
+                new Vector2(0 + 30, 128 - 30), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None, 0f
                 );
         }
         public override void Update()

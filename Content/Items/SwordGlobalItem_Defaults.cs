@@ -49,21 +49,22 @@ public class SwordGlobalItem_Defaults : ModSystem
         RegisterColorForSwords(Color.Purple, [ItemID.DD2SquireDemonSword], true); // brand of the inferno
         RegisterColorForSwords(Color.Yellow, [ItemID.ChristmasTreeSword], true);
         RegisterColorForSwords(Color.Red, [ItemID.DD2SquireBetsySword]); // flying dragon
+        RegisterColorForSwords(Color.LightSkyBlue, [ItemID.InfluxWaver], true);
         RegisterColorForSwords(Color.Pink, [ItemID.Meowmere], true);
 
-        RegisterColorForSwords(Color.Yellow, [ItemID.Bladetongue], true);
+        RegisterColorForSwords(Color.DarkGoldenrod, [ItemID.Bladetongue], true);
         RegisterColorForSwords(Color.IndianRed, [ItemID.CandyCaneSword]);
         RegisterColorForSwords(Color.Purple, [ItemID.BeeKeeper]);
+        RegisterColorForSwords(Color.Lerp(Color.CornflowerBlue, Color.White, 0.5f), [ItemID.Keybrand]);
 
         // nights edge line
-        RegisterColorForSwords(Color.DarkGreen, [ItemID.BladeofGrass], true);
+        RegisterColorForSwords(Color.DarkGreen, [ItemID.BladeofGrass]);
         RegisterColorForSwords(Color.DarkMagenta, [ItemID.LightsBane], true);
-        RegisterColorForSwords(Color.DarkRed, [ItemID.BloodButcherer], true);
-        RegisterColorForSwords(Color.Purple, [ItemID.LightsBane], true);
+        RegisterColorForSwords(Color.DarkRed, [ItemID.BloodButcherer]);
         RegisterColorForSwords(Color.DarkBlue, [ItemID.Muramasa], true);
         RegisterColorForSwords(Color.OrangeRed, [ItemID.FieryGreatsword], true);
 
-        RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber], true);
+        RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber]);
 
         // modded items
         RegisterColorForSwords(Color.Tan, [ModContent.ItemType<TheBaronsTusk>()]);
@@ -71,6 +72,7 @@ public class SwordGlobalItem_Defaults : ModSystem
         RegisterColorForSwords(Color.Gold * 2, [ModContent.ItemType<StyxGazer>()], true);
 
         // misc
+        RegisterColorForSwords(Color.ForestGreen, [ItemID.CactusSword]);
         RegisterColorForSwords(Color.Purple, [ItemID.TentacleSpike, ItemID.PurpleClubberfish]);
         RegisterColorForSwords(Color.Purple, [ItemID.DeathSickle], true);
         RegisterColorForSwords(new Color(233, 174, 78), [ItemID.AntlionClaw]); // mandible blade
@@ -149,6 +151,14 @@ public class SwordGlobalItem_Defaults : ModSystem
                         }
 
                         Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(item, item.useAmmo), vector56, spinningpoint2, type, (int)(damage * 0.25f), knockback, player.whoAmI, num177, num180);
+                        break;
+                    }
+
+                case ItemID.DD2SquireBetsySword:
+                    {
+                        velocity = velocity.Length() * player.DirectionTo(Main.MouseWorld);
+                        position = player.RotatedRelativePoint(player.MountedCenter) + velocity;
+                        Projectile.NewProjectile(player.GetSource_ItemUse_WithPotentialAmmo(item, item.useAmmo), position, velocity, type, damage, knockback, player.whoAmI);
                         break;
                     }
 

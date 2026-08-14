@@ -34,7 +34,25 @@ public class SwordGlobalItem_Defaults : ModSystem
         RegisterColorForSwords(Color.Purple, [ItemID.PurplePhaseblade, ItemID.PurplePhasesaber], true);
         RegisterColorForSwords(Color.White, [ItemID.WhitePhaseblade, ItemID.WhitePhasesaber], true);
 
+        // magic swords
+        RegisterColorForSwords(new Color(69, 96, 233), [ItemID.EnchantedSword], true);
+        RegisterColorForSwords(Color.Teal, [ItemID.IceBlade, ItemID.Frostbrand, ItemID.IceSickle], true);
         RegisterColorForSwords(Color.Magenta, [ItemID.Starfury, ItemID.StarWrath], true);
+        RegisterColorForSwords(Color.Yellow, [ItemID.BeamSword], true);
+        RegisterColorForSwords(Color.Purple, [ItemID.DD2SquireDemonSword], true); // brand of the inferno
+        RegisterColorForSwords(Color.Yellow, [ItemID.ChristmasTreeSword], true);
+        RegisterColorForSwords(Color.Red, [ItemID.DD2SquireBetsySword]); // flying dragon
+        RegisterColorForSwords(Color.Pink, [ItemID.Meowmere], true);
+
+        RegisterColorForSwords(Color.Yellow, [ItemID.Bladetongue], true);
+        RegisterColorForSwords(Color.IndianRed, [ItemID.CandyCaneSword]);
+        RegisterColorForSwords(Color.Purple, [ItemID.BeeKeeper]);
+
+        // nights edge line
+        RegisterColorForSwords(Color.DarkGreen, [ItemID.BladeofGrass], true);
+        RegisterColorForSwords(Color.DarkRed, [ItemID.BloodButcherer], true);
+        RegisterColorForSwords(Color.Purple, [ItemID.LightsBane], true);
+        RegisterColorForSwords(Color.DarkBlue, [ItemID.Muramasa], true);
 
         RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber], true);
 

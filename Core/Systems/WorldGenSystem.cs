@@ -2,6 +2,8 @@
 using FargowiltasSouls.Content.Items.Placables.Furniture;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
@@ -110,7 +112,7 @@ namespace FargowiltasSouls.Core.Systems
 
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
         {
-            int mushroomIndex = getStepIndex(tasks, "Mushroom Patches");
+            int mushroomIndex = getStepIndex(tasks, "Shinies");
             tasks.Insert(mushroomIndex + 1, new PassLegacy("Bouncy Mushroom", addBouncyMushrooms));
 
         }
@@ -139,19 +141,23 @@ namespace FargowiltasSouls.Core.Systems
             {
                 Point mushroomPoint = GenVars.mushroomBiomesPosition[i];
 
+                List<Vector2> spawnlist = new List<Vector2>();
+                spawnlist.Add(new(0, 0));
+                
+
                 //pick some random points close by the center point
-                for (int j = 0; j < 10; j++)
+                for (int j = 0; j < 30; j++)
                 {
                     int x = WorldGen.genRand.Next(mushroomPoint.X - 50, mushroomPoint.X + 50);
                     int y = WorldGen.genRand.Next(mushroomPoint.Y - 50, mushroomPoint.Y + 50);
+                    bool valid = false;
 
                     //try to move to an open surface
                     Tile tile;
-
+ 
                     do
                     {
                         tile = Main.tile[x, y--];
-
                     } while (tile.HasTile);
 
                     y += 2;
@@ -161,30 +167,45 @@ namespace FargowiltasSouls.Core.Systems
                         continue;
                     }
 
-                    //ore spot
-                    if (WorldGen.genRand.NextBool())
+                    
+                    foreach (Vector2 v in spawnlist) //basically just check if theres anything else close by. is this scuffed?
                     {
-                        int strength = WorldGen.genRand.Next(5, 15);
-                        int steps = WorldGen.genRand.Next(5, 15);
-
-                        WorldGen.OreRunner(x, y, strength, steps, (ushort)ModContent.TileType<BounshroomTile>());
+                        Vector2 testLocation = new(x, y);
+                        if (spawnlist.All(v => v.DistanceSQ(testLocation) > 35))
+{
+                            spawnlist.Add(testLocation);
+                            valid = true;
+                            break;
+                        }
                     }
-                    else
-                    {
-                        int height = WorldGen.genRand.Next(2, 6);
-                        int width = WorldGen.genRand.Next(3, 8);
+                    if (!valid) continue;
 
-                        createMarioMushroom(x, y, height, width);
+                    int height = WorldGen.genRand.Next(5, 12);
+                    int width = WorldGen.genRand.Next(5, 8);
+                    if (WorldGen.genRand.NextBool() && !Main.tile[x, y - height - 1].HasTile)
+                    {
+                        createMarioMushroom(x, y, height, width); 
+                    }
+                    else if (WorldGen.genRand.NextBool() && !Main.tile[x, y - 2].HasTile)
+                    {
+                        WorldGen.PlaceTile(x, y - 1, ModContent.TileType<BigBounshroomTile>(), false, true);
+                    } else
+                    {
+                        createMushroomPlatform(x, y, width);
                     }
 
                 }
-
-
-
-
             }
 
 
+        }
+
+        private void createMushroomPlatform(int x, int y, int width)
+        {
+            for (int i = x - width / 2; i <= x + width / 2; i++)
+            {
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
+            }
         }
 
         private void createMarioMushroom(int x, int y, int height, int width)
@@ -200,12 +221,21 @@ namespace FargowiltasSouls.Core.Systems
             for (int i = x - width / 2; i <= x + width / 2; i++)
             {
                 addBlock(i, y, ModContent.TileType<BounshroomTile>());
+                
+            }
+            //second layer, random
+            if (WorldGen.genRand.NextBool())
+            {
+                for (int i = (x - width / 2) + 1; i <= (x + width / 2) - 1; i++)
+                {
+                    addBlock(i, y - 1, ModContent.TileType<BounshroomTile>());
+                }
             }
 
             //stalk
-            for (int i = y; i < y + height; i++)
+            for (int i = y + 1; i < y + height; i++)
             {
-                addBlock(x, i, ModContent.TileType<BounshroomTile>());
+                addBlock(x, i, TileID.MushroomBeam);
             }
         }
 

@@ -28,6 +28,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.useAnimation = 30;
             Item.useTime = 30;
             Item.useStyle = ItemUseStyleID.HoldUp;
+            Item.UseSound = SoundID.Roar;
             Item.consumable = true;
             Item.value = Item.buyPrice(0, 2);
         }

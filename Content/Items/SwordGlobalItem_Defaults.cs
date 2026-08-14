@@ -53,12 +53,18 @@ public class SwordGlobalItem_Defaults : ModSystem
         RegisterColorForSwords(Color.DarkRed, [ItemID.BloodButcherer], true);
         RegisterColorForSwords(Color.Purple, [ItemID.LightsBane], true);
         RegisterColorForSwords(Color.DarkBlue, [ItemID.Muramasa], true);
+        RegisterColorForSwords(Color.OrangeRed, [ItemID.FieryGreatsword], true);
 
         RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber], true);
 
-        RegisterColorForSwords(Color.DarkGreen, [ItemID.BladeofGrass], true);
-
-        RegisterColorForSwords(Color.OrangeRed, [ItemID.FieryGreatsword], true);
+        // misc
+        RegisterColorForSwords(Color.Purple, [ItemID.TentacleSpike, ItemID.PurpleClubberfish]);
+        RegisterColorForSwords(Color.Purple, [ItemID.DeathSickle], true);
+        RegisterColorForSwords(new Color(233, 174, 78), [ItemID.AntlionClaw]); // mandible blade
+        RegisterColorForSwords(new Color(178, 102, 124), [ItemID.HamBat]);
+        RegisterColorForSwords(new Color(110, 102, 94), [ItemID.BatBat]);
+        RegisterColorForSwords(Color.Green, [ItemID.Seedler], true);
+        RegisterColorForSwords(new Color(151, 155, 100), [ItemID.ZombieArm]);
         RegisterColorForSwords(Color.DarkOliveGreen, [ItemID.Flymeal]);
     }
 }

@@ -1,11 +1,12 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -16,6 +17,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
     public class SlimeRain : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Weapons/FinalUpgrades", Name);
+
+        public override void SetStaticDefaults()
+        {
+            SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
+        }
 
         public override void SetDefaults()
         {

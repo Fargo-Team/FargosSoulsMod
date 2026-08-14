@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static System.Net.Mime.MediaTypeNames;
-using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.Items;
 
@@ -65,6 +65,11 @@ public class SwordGlobalItem_Defaults : ModSystem
 
         RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber], true);
 
+        // modded items
+        RegisterColorForSwords(Color.Tan, [ModContent.ItemType<TheBaronsTusk>()]);
+        RegisterColorForSwords(Color.DarkBlue, [ModContent.ItemType<SlimeRain>()], true);
+        RegisterColorForSwords(Color.Gold * 2, [ModContent.ItemType<StyxGazer>()], true);
+
         // misc
         RegisterColorForSwords(Color.Purple, [ItemID.TentacleSpike, ItemID.PurpleClubberfish]);
         RegisterColorForSwords(Color.Purple, [ItemID.DeathSickle], true);
@@ -78,7 +83,7 @@ public class SwordGlobalItem_Defaults : ModSystem
 
     public static void NewShootLogic(out bool shoot, Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {
-        if (SwordGlobalItem.BroadswordRework(item))
+        if (SwordGlobalItem.BroadswordRework(item, player))
         {
             shoot = false;
             switch (item.type)

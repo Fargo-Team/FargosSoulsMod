@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
@@ -54,12 +52,13 @@ namespace FargowiltasSouls.Content.Items
         public static List<int> Broadswords = [ ItemID.BluePhasesaber, ItemID.GreenPhasesaber, ItemID.PurplePhasesaber, ItemID.YellowPhasesaber, ItemID.OrangePhasesaber, ItemID.RedPhasesaber, ItemID.WhitePhasesaber,
             ItemID.NightsEdge, ItemID.Excalibur, ItemID.TrueExcalibur, ItemID.TrueNightsEdge, ItemID.TheHorsemansBlade, ItemID.TerraBlade, ItemID.LucyTheAxe];
 
-        public static int[] AllowedModdedSwords = { ModContent.ItemType<TheBaronsTusk>(), /*ModContent.ItemType<TreeSword>(),*/ ModContent.ItemType<SlimeRain>() };
-        public static bool BroadswordRework(Item item)
+        public static bool BroadswordRework(Item item, Player? player = null)
         {
             if (!WorldSavingSystem.EternityMode)
                 return false;
             if (!SoulConfig.Instance.WeaponReworks)
+                return false;
+            if (player != null && player.altFunctionUse == 2) //right clicks dont count by default
                 return false;
             return CountsAsBroadsword(item);
         }
@@ -69,7 +68,7 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            if (item.type >= ItemID.Count && !AllowedModdedSwords.Contains(item.type))
+            if (item.type >= ItemID.Count && SoulsItemSets.BroadswordUsesBroadswordRework[item.type] == false)
             {
                 return false;
             }
@@ -78,7 +77,7 @@ namespace FargowiltasSouls.Content.Items
 
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
-            if (BroadswordRework(item))
+            if (BroadswordRework(item, player))
             {
                 FargoSoulsPlayer mplayer = player.FargoSouls();
                 if (player.itemAnimation == player.itemAnimationMax)
@@ -117,7 +116,7 @@ namespace FargowiltasSouls.Content.Items
                 bool shooter = mplayer.shouldShoot && !EModeGlobalProjectile.FancySwings.Contains(item.shoot);
                 if (player.itemAnimation == player.itemAnimationMax && mplayer.shouldShoot && EModeGlobalProjectile.FancySwings.Contains(item.shoot)) shooter = true;
 
-                if (shooter)
+                if (shooter && CombinedHooks.CanUseItem(player, item)) //please dont ask about the canuseitem here it fixes the dumbest fucking bug ever
                 {
                     mplayer.shouldShoot = false;
                     VanillaShoot = true;
@@ -139,7 +138,7 @@ namespace FargowiltasSouls.Content.Items
 
         public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox)
         {
-            if (BroadswordRework(item))
+            if (BroadswordRework(item, player))
             {
                 FargoSoulsPlayer mplayer = player.FargoSouls();
                 int itemWidth = (int)(TextureAssets.Item[item.type].Width() * (player.GetAdjustedItemScale(item)));
@@ -153,7 +152,7 @@ namespace FargowiltasSouls.Content.Items
         }
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (BroadswordRework(item) && !VanillaShoot)
+            if (BroadswordRework(item, player) && !VanillaShoot)
             {
                 return false;
             }

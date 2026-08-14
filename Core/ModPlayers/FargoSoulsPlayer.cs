@@ -1687,10 +1687,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             //        }
             //    }
             //}
-            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem) && drawInfo.drawPlayer.ItemAnimationActive)
+            if (SwordGlobalItem.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
             {
-
-                Terraria.DataStructures.PlayerDrawLayers.HeldItem.Hide();
+                PlayerDrawLayers.HeldItem.Hide();
             }
         }
 

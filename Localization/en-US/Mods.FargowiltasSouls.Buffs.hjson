@@ -205,7 +205,7 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	DisplayName: Curse of the Moon
-	Description: Defense, damage reduction, damage and critical strike chance reduced
+	Description: The moon's wrath consumes you, defense, damage reduction, damage and critical strike chance reduced
 }
 
 DefenselessBuff: {

@@ -793,7 +793,7 @@ namespace FargowiltasSouls //lets everything access it without using
             {
                 // If the player using the item is the client
                 // (explicitely excluded serverside here)
-                SoundEngine.PlaySound(SoundID.Roar, player.position);
+                //SoundEngine.PlaySound(SoundID.Roar, player.position);
 
                 if (FargoSoulsUtil.HostCheck)
                 {

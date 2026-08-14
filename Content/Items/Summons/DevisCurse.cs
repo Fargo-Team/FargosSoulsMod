@@ -1,5 +1,6 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -28,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.useAnimation = 30;
             Item.useTime = 30;
             Item.useStyle = ItemUseStyleID.HoldUp;
+            Item.UseSound = SoundID.Roar;
             Item.consumable = true;
             Item.value = Item.buyPrice(0, 2);
         }
@@ -36,6 +38,14 @@ namespace FargowiltasSouls.Content.Items.Summons
         public override bool? UseItem(Player player)
         {
             FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<DeviBoss>());
+            return true;
+        }
+
+        public override bool CanUseItem(Player player)
+        {
+            if (NPC.AnyNPCs(ModContent.NPCType<DeviBoss>()))
+                return false;
+
             return true;
         }
 

@@ -587,7 +587,7 @@ ShroomiteEnchant: {
 	Tooltip:
 		'''
 		Piercing projectiles spawn a cloud of mushrooms on their first hit
-		Mushrooms heal 50 HP and consuming them grants Mushroom Power for 20 seconds
+		Eating [i:5] mushrooms will heal 50 HP and grant Mushroom Power for 20 seconds
 		Mushroom Power grants +12% damage and critical strike chance
 		'Made with real shrooms!'
 		'''

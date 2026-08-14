@@ -205,7 +205,7 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	// DisplayName: Curse of the Moon
-	// Description: The moon's wrath consumes you
+	// Description: The moon's wrath consumes you, defense, damage reduction, damage and critical strike chance reduced
 }
 
 DefenselessBuff: {
@@ -286,7 +286,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	// DisplayName: Marked for Death
-	// Description: Just don't get hit
+	// Description: Multiplies damage received by 1.5x
 }
 
 MidasBuff: {

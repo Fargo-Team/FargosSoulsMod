@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,7 +7,8 @@ namespace FargowiltasSouls.Content.Items;
 public class SwordGlobalItem_Defaults : ModSystem
 {
     #region SwordSlashOptions & backend
-    public struct SwordSlashOptions(bool g, Color c) {
+    public struct SwordSlashOptions(bool g, Color c)
+    {
         public bool Glow = g;
         public Color? Color = c;
     }
@@ -56,8 +56,9 @@ public class SwordGlobalItem_Defaults : ModSystem
 
         RegisterColorForSwords(Color.ForestGreen, [ItemID.ChlorophyteClaymore, ItemID.ChlorophyteSaber], true);
 
-        AllCustomSlashes[ItemID.FieryGreatsword] = new(true, Color.OrangeRed);
+        RegisterColorForSwords(Color.DarkGreen, [ItemID.BladeofGrass], true);
 
-        AllCustomSlashes[ItemID.Flymeal] = new(false, Color.DarkOliveGreen);
+        RegisterColorForSwords(Color.OrangeRed, [ItemID.FieryGreatsword], true);
+        RegisterColorForSwords(Color.DarkOliveGreen, [ItemID.Flymeal]);
     }
 }

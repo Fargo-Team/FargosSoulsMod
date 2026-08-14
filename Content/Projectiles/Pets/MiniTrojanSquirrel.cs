@@ -74,6 +74,12 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         }
         public override void AI()
         {
+            Projectile.rotation = 0;
+            Projectile.direction = Math.Sign(Owner.Center.X - Projectile.Center.X);
+        }
+
+        public override bool PreAI()
+        {
             CheckRoutine(ModContent.BuffType<MiniTrojanSquirrelBuff>());
 
             Animation();
@@ -85,13 +91,61 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             if (fly)
             {
-                Projectile.position += Projectile.velocity / 2;
+                float distance = Projectile.Distance(Owner.Center);
+                if (distance < 100)
+                {
+                    if (++Projectile.ai[2] > 60)
+                    {
+                        Projectile.ai[0] = 0;
+                        Projectile.ai[2] = 0;
+                        return true;
+                    }
+                }
+                else
+                {
+                    Projectile.ai[2] = 0;
+                }
+
+                Vector2 position = Projectile.Center + Vector2.UnitY * 12;
+                FlightDust(Main.GameUpdateCount % 5 == 0, position);
+
+                Vector2 velocity = Projectile.DirectionTo(Owner.Center) * Projectile.velocity.Length();
+                Projectile.velocity += velocity * 0.1f;
+
+                Vector2 direction = new(Math.Sign(Projectile.velocity.X), Math.Sign(Projectile.velocity.Y));
+                float mul = distance * 0.01f;
+                float clamp = 5 * mul;
+
+                if (Projectile.velocity.X * direction.X > clamp)
+                {
+                    Projectile.velocity.X = clamp * direction.X;
+                }
+
+                if (Projectile.velocity.Y * direction.Y > clamp)
+                {
+                    Projectile.velocity.Y = clamp * direction.Y;
+                }
+
+                return false;
             }
             else
             {
                 const float gravity = 0.3f;
                 Projectile.velocity.Y += gravity;
             }
+
+            return true;
+        }
+
+        private void FlightDust(bool spawn, Vector2 position)
+        {
+            if (!spawn)
+                return;
+
+            var d = Dust.NewDustPerfect(position, DustID.Torch);
+            d.noLight = true;
+            d.velocity += Projectile.velocity * 0.5f;
+            d.scale = Main.rand.NextFloat(1f, 1.25f);
         }
 
         private void CheckRoutine(int buffType)
@@ -126,7 +180,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                     return;
                 }
 
-                float speed = 0.1f + Projectile.velocity.Length() / 2;
+                float speed = 0.25f + Projectile.velocity.Length() / 2;
                 Projectile.frameCounter += (int)speed;
 
                 if (Projectile.frameCounter > animationSpeed)

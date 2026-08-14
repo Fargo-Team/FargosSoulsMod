@@ -16,6 +16,9 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().AttackSpeed -= .15f;
+            player.pickSpeed += 0.15f;
+            player.tileSpeed -= 0.15f;
+            player.wallSpeed -= 0.15f;
             player.FargoSouls().BoneFracture = true;
         }
     }

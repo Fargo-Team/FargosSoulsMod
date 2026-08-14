@@ -387,11 +387,6 @@ SwarmingBuff: {
 	Description: Шершни атакуют со всех сторон!
 }
 
-ThiefCDBuff: {
-	DisplayName: Перезарядка воровства
-	Description: Ваши вещи пока не могут быть украдены
-}
-
 UnluckyBuff: {
 	DisplayName: Невезение
 	Description: Вы чувствуете неудачу
@@ -440,11 +435,6 @@ PlanterasChildBuff: {
 PungentEyeballBuff: {
 	DisplayName: Мрачный фонарь
 	Description: Мрачный фонарь защищает вас
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Радужный слизень
-	Description: Радужный слизень защищает вас
 }
 
 SaucerMinionBuff: {
@@ -575,21 +565,6 @@ MoonBowBuff: {
 TwinsInstallBuff: {
 	DisplayName: Установка близнецов
 	Description: Эффекты проклятья ада и ихора
-}
-
-WretchedHexBuff: {
-	DisplayName: Скверное заклинание
-	Description: Щупальца теневого пламени и значительно увеличенный урон, но значительно сниженная скорость и защита
-}
-
-CorruptedBuff: {
-	DisplayName: Увядание
-	Description: Вы увяли
-}
-
-CorruptedBuffForce: {
-	DisplayName: Увядание (Артефакт)
-	Description: Вы увяли
 }
 
 JungleMimicSummonBuff: {
@@ -814,6 +789,6 @@ SoulMinionBuff: {
 }
 
 GuttedHeartCDBuff: {
-	// DisplayName: Gutted Heart C D Buff
-	// Description: Mods.FargowiltasSouls.Buffs.GuttedHeartCDBuff.Description
+	// DisplayName: Gutted Heart Cooldown
+	// Description: Your creeper shield is reforming
 }

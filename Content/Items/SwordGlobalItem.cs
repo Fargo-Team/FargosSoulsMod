@@ -95,21 +95,10 @@ namespace FargowiltasSouls.Content.Items
                     new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
                 }
 
-                mplayer.useDirection = -1;
-                if (player.FargoSouls().GetLocalMousePosition().X >= player.Center.X)
-                {
-                    mplayer.useDirection = 1;
-
-                }
+                mplayer.useDirection = player.FargoSouls().GetLocalMousePosition().X >= player.Center.X  ? 1 : - 1;
                 player.direction = mplayer.useDirection;
                 mplayer.useRotation = player.Center.AngleTo(player.FargoSouls().GetLocalMousePosition());
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    //netcode
-                }
-
                 float x = 1 - (float)player.itemAnimation / player.itemAnimationMax;
-
                 float swordSwingPoint = Math.Min(8f / player.itemAnimationMax, 0.23f);
 
                 //ease in out quint
@@ -154,7 +143,6 @@ namespace FargowiltasSouls.Content.Items
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
                 player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection)) + new Vector2(0, player.gfxOffY);
             }
-            base.UseStyle(item, player, heldItemFrame);
         }
 
         public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox)
@@ -165,11 +153,12 @@ namespace FargowiltasSouls.Content.Items
                 int itemWidth = (int)(TextureAssets.Item[item.type].Width() * (player.GetAdjustedItemScale(item)));
                 hitbox = new Rectangle(0, 0, itemWidth, itemWidth);
                 hitbox.Inflate(itemWidth / 8, itemWidth / 8);
-                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(mplayer.useRotation) - hitbox.Size() / 2).ToPoint();
+                hitbox.Location = (player.Center + new Vector2(itemWidth, 0).RotatedBy(mplayer.useRotation + player.itemRotation) - hitbox.Size() / 2).ToPoint();
+
+                if (player.itemAnimation < player.itemAnimationMax - 9)
+                    noHitbox = true;
+                Main.NewText(player.itemAnimation + " " + player.itemAnimationMax + " " + noHitbox);
             }
-            if (player.itemAnimation < player.itemAnimationMax - 7) 
-                noHitbox = true;
-            base.UseItemHitbox(item, player, ref hitbox, ref noHitbox);
         }
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {

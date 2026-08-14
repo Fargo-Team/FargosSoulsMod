@@ -1,5 +1,7 @@
-﻿using AssGen;
-using FargowiltasSouls.Common.Graphics.FastParticleSystems;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
@@ -8,10 +10,6 @@ using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -25,6 +23,7 @@ namespace FargowiltasSouls.Content.Items
     {
         public Color SlashColor = Color.White;
         public bool SlashGlow = false;
+
         public override bool InstancePerEntity => true;
         public override void SetDefaults(Item item)
         {
@@ -76,14 +75,7 @@ namespace FargowiltasSouls.Content.Items
             }
             return (item.CountsAsClass(DamageClass.Melee) && item.IsWeapon(false) && item.useStyle == ItemUseStyleID.Swing && !item.noMelee && !item.noUseGraphic) || Broadswords.Contains(item.type);
         }
-        public override bool? UseItem(Item item, Player player)
-        {
-            if (Main.myPlayer == player.whoAmI && BroadswordRework(item))
-            {
 
-            }
-            return base.UseItem(item, player);
-        }
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
             if (BroadswordRework(item))
@@ -107,7 +99,7 @@ namespace FargowiltasSouls.Content.Items
                 lerp = Easing.KeyFloat(x, swordSwingPoint, 0.6f, 1f, 1.2f, Easing.OutBack, lerp);
                 lerp = Easing.KeyFloat(x, 0.6f, 1f, 1.2f, 1.2f, Easing.Linear, lerp);
 
-
+                
                 float arcMult = 1f;
                 if (player.itemAnimationMax > 20)
                 {
@@ -157,7 +149,6 @@ namespace FargowiltasSouls.Content.Items
 
                 if (player.itemAnimation < player.itemAnimationMax - 9)
                     noHitbox = true;
-                Main.NewText(player.itemAnimation + " " + player.itemAnimationMax + " " + noHitbox);
             }
         }
         public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -166,7 +157,8 @@ namespace FargowiltasSouls.Content.Items
             {
                 return false;
             }
-            return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
+            SwordGlobalItem_Defaults.NewShootLogic(out bool shoot, item, player, source, position, velocity, type, damage, knockback);
+            return shoot && base.Shoot(item, player, source, position, velocity, type, damage, knockback);
         }
     }
 }

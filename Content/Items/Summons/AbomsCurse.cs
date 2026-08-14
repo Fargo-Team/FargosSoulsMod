@@ -2,6 +2,7 @@ using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -37,7 +38,13 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.value = Item.buyPrice(gold: 8);
         }
 
-        public override bool CanUseItem(Player player) => player.Center.Y / 16 < Main.worldSurface;
+        public override bool CanUseItem(Player player)
+        {
+            if (NPC.AnyNPCs(ModContent.NPCType<AbomBoss>()))
+                return false;
+
+            return player.Center.Y / 16 < Main.worldSurface;
+        }
 
         public override bool? UseItem(Player player)
         {

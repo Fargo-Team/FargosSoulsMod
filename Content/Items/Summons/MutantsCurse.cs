@@ -1,5 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
@@ -32,12 +34,19 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.value = Item.buyPrice(1);
         }
 
-        public override bool CanUseItem(Player player) => player.Center.Y / 16 < Main.worldSurface;
+        public override bool CanUseItem(Player player)
+        {
+            if (NPC.AnyNPCs(ModContent.NPCType<MutantBoss>()))
+                return false;
+
+            return player.Center.Y / 16 < Main.worldSurface;
+        }
 
         public override bool? UseItem(Player player)
         {
             FargoSoulsUtil.SpawnBossNetcoded(player, ModContent.NPCType<MutantBoss>());
             return true;
-        }
+
     }
+}
 }

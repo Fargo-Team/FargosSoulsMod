@@ -35,6 +35,14 @@ namespace FargowiltasSouls.Content.Items.Summons
             return true;
         }
 
+        public override bool CanUseItem(Player player)
+        {
+            if (NPC.AnyNPCs(ModContent.NPCType<TrojanSquirrel>()))
+                return false;
+
+            return true;
+        }
+
         public override void AddRecipes()
         {
             CreateRecipe()

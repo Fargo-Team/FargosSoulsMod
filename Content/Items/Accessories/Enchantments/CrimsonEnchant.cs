@@ -65,6 +65,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (!wiz && !Main.rand.NextBool(4))
                 return;
+            if (wiz && !Main.rand.NextBool(2))
+                return;
 
             int heal = wiz ? 3 : 2; // increase to buff how much health per proc
             float mult = wiz ? 4f : 5; // increase to nerf by decreasing cap

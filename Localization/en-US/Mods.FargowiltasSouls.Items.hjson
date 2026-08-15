@@ -322,7 +322,7 @@ LeadEnchant: {
 	DisplayName: Lead Enchantment
 	Tooltip:
 		'''
-		You take 40% less from damage over time
+		You take 40% less from damage over time effects
 		Attacks inflict enemies with Lead Poisoning
 		Lead Poisoning deals damage over time and spreads to nearby enemies
 		'Not recommended for eating'

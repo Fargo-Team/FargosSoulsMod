@@ -101,7 +101,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Vector2 velocity = Vector2.Normalize(n.Center + offset - Projectile.Center) * speed;
                         velocity.Y -= 32 / speed; //account for gravity
                         velocity += n.velocity * 0.5f;
-                        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), forceEffect ? 16 : 10, Projectile.owner);
+                        if (Projectile.owner == Main.myPlayer)
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<PalmwoodShot>(), PalmwoodEffect.BaseDamage(player), forceEffect ? 16 : 10, Projectile.owner);
                     }
                     Projectile.ai[1] = 0f;
                 }

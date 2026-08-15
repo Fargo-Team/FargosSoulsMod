@@ -3,8 +3,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Tyrantlion
@@ -16,6 +18,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 9;
+            ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -34,6 +37,15 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         public ref float Timer => ref Projectile.ai[0];
         public ref float PlayerID => ref Projectile.ai[1];
         public ref float SpriteVariant => ref Projectile.localAI[2];
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write(SpriteVariant);
+        }
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            SpriteVariant = reader.ReadSingle();
+        }
         public override void AI()
         {
             if (SpriteVariant == 0)

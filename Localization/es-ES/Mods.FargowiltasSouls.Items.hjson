@@ -1034,7 +1034,7 @@ BionomicCluster: {
 	// DisplayName: Bionomic Cluster
 	/* Tooltip:
 		'''
-		Grants immunity to various enviornmental debuffs (hold [c/FF3399:{0}] to view all)
+		Grants immunity to various environmental debuffs (hold [c/FF3399:{0}] to view all)
 		[i:FargowiltasSouls/NymphsPerfume] Attacks produce lifestealing hearts occasionally
 		[i:FargowiltasSouls/SqueakyToy] Enemy attacks have a 10% chance to squeak and only deal 1 damage to you
 		[i:FargowiltasSouls/SandsofTime] Use to save your position, granting the ability to teleport to it from the map one time
@@ -1372,7 +1372,7 @@ MutantAntibodies: {
 	// DisplayName: Mutant Antibodies
 	/* Tooltip:
 		'''
-		Grants immunity to Oceanic Maul and debuffs caused by entering water
+		Grants immunity to Oceanic Maul
 		Increases damage for your current weapon class by 20%, but decreases life regeneration
 		Submerging in water refreshes flight time and gives you improved speed and increased max flight time
 		Grants effects of Wet debuff while riding Cute Fishron

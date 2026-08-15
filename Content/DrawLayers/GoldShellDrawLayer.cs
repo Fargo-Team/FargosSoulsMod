@@ -38,12 +38,12 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             else if (!shelled && animTimer > 0) //disappearing anim
             {
                 frame = (int)MathHelper.Lerp(9, 0, animTimer / 40f);
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellVanish", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShellVanish", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Frame(verticalFrames: 9, frameY: frame);
             }
             else
             {
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShell", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShell", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Bounds;
             }
 

@@ -91,7 +91,7 @@ DisplayAll: Показать все
 DisplayEquipped: Показать экипированные
 SearchText: Поиск...
 MainMenu: Fargo's
-// BaronMenu: Riptide
+BaronMenu: Прилив
 DisabledUnequipped: Отключено: Не экипировано
 ActiveSkills: Активные умения
 AvailableSkills: Доступные умения

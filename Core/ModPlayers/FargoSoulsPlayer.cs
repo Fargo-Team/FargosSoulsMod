@@ -698,6 +698,9 @@ namespace FargowiltasSouls.Core.ModPlayers
             CurrentLifeReduction = 0;
 
             The22Incident = 0;
+
+            DefenselessLostDefense = 0;
+            DefenseRecoveryTimer = 0;
         }
 
 

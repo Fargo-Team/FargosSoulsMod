@@ -2585,7 +2585,7 @@ SigilOfChampions: {
 		'''
 		Summons the Champions
 		Summons vary depending on time and biome
-		<right> in hand to check for possible summons
+		Press <right> in hand to check for possible summons
 		Not consumed on use
 		'''
 

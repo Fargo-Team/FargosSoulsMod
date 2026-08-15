@@ -603,7 +603,7 @@ SilverEnchant: {
 		Reduces shield guard cooldown
 		'Reflection'
 		'''
-	WizardEffect: Parrying blocks up to 200 damage, Parry Boost duration tripled
+	WizardEffect: Cooldown lowered, Parry Boost duration tripled
 }
 
 SnowEnchant: {
@@ -1063,7 +1063,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1085,7 +1085,7 @@ LithosphericCluster: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects also work passively from inventory or vanity slots (<right> to disable in inventory):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1104,7 +1104,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1119,7 +1119,7 @@ LithosphericClusterInactive: {
 		[i:FargowiltasSouls/CrystalSkull] Enemies are less likely to target you
 		[i:FargowiltasSouls/CrystalSkull] Summons a glooming lantern that charges shadow energy as you attack, stop attacking to release energy as a barrage of spirits
 		[i:FargowiltasSouls/WretchedPouch] Fires a concentrated beam of shadowflame if fully charged
-		[i:FargowiltasSouls/DreadShell] Counterattack negates up to 200 damage and curses enemies
+		[i:FargowiltasSouls/DreadShell] Counterattack negates damage and curses enemies
 		[i:FargowiltasSouls/WyvernFeather] Cursed enemies drop feathers on hit that refill shadow energy and flight time
 		[c/00FFFF:Following effects are currently disabled in inventory (<right> to enable):]
 		    Grants immunity to [i:FargowiltasSouls/RunicCandle] Suffocation and [i:FargowiltasSouls/SecurityWallet] Midas
@@ -1196,7 +1196,7 @@ DreadShell: {
 	Tooltip:
 		'''
 		Grants immunity to knockback and Anticoagulation
-		Counterattack negates up to 200 damage and inflicts Anticoagulation, causing enemies to drop blood clots when hit
+		Counterattack negates damage and inflicts Anticoagulation, causing enemies to drop blood clots when hit
 		Absorbing blood clots temporarily increases your damage by 25%
 		'It was a mistake to chum here'
 		'''
@@ -1620,7 +1620,7 @@ SlimyShield: {
 		'''
 		Grants immunity to Slimed
 		Increases fall speed
-		Hold down to fall through platforms
+		Hold down to fall through platforms without stopping
 		When you land after a jump, slime will spout upwards from your body
 		Slime inflicts Slimed, increasing fire debuff damage
 		'It wobbles with every movement'
@@ -1654,7 +1654,7 @@ SupremeDeathbringerFairy: {
 	Tooltip:
 		'''
 		Grants immunity to various early-game enemy debuffs (hold [c/FF3399:{0}] to view all)
-		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms
+		Greatly increases [i:FargowiltasSouls/AgitatingLens] dashing and [i:FargowiltasSouls/SlimyShield] falling speed, hold down to fall through platforms quickly
 		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Summons Skeletron arms to punch and slime enemies
 		[i:FargowiltasSouls/Deerclawps] While dashing, leave a trail of blood spikes and gain 20% damage reduction
 		'Supremacy not necessarily guaranteed'

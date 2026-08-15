@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.UI
+namespace FargowiltasSouls.Content.UI.MainMenus
 {
     public class FargoMenuScreen : ModMenu
     {

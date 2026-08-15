@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (shelled && animTimer < 40) //forming anim
             {
                 frame = (int)MathHelper.Lerp(0, 10, animTimer / 40f);
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellForming", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShellForming", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Frame(verticalFrames: 10, frameY: frame);
 
                 pos += new Vector2(1, -1); //why are you offset

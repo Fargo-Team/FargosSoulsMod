@@ -61,6 +61,7 @@ namespace FargowiltasSouls.Content.Sky
 
             return color;
         }
+
         public List<LightRay> LightRays = [];
         public override bool PreDrawCloseBackground(SpriteBatch spriteBatch)
         {
@@ -68,24 +69,20 @@ namespace FargowiltasSouls.Content.Sky
             float opacity = 0f;
             Color color = ColorToUse(ref opacity);
 
-            Vector2 screenCenter = Main.screenPosition + Vector2.UnitX * Main.screenWidth / 2 + Vector2.UnitY * Main.screenHeight / 2;
+            Vector2 centerOffset = Vector2.UnitY * 50;
+            Vector2 screenCenter = Main.screenPosition + Main.ScreenSize.ToVector2() * 0.5f - centerOffset;
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value,
-                new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), color * opacity * 1.2f);
+            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value, fullScreen, color * opacity * 1.2f);
 
             var blackTile = TextureAssets.MagicPixel;
             var noise = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
             var rayTexture = FargoAssets.LightRayTexture;
-            //var noise2 = FargoAssets.SandyNoise;
-            if (!blackTile.IsLoaded)
-                return base.PreDrawCloseBackground(spriteBatch);
-            if (!noise.IsLoaded)
-                return base.PreDrawCloseBackground(spriteBatch);
-            if (!rayTexture.IsLoaded)
-                return base.PreDrawCloseBackground(spriteBatch);
-            //if (!noise2.IsLoaded)
-            //    return;
 
+            if (!blackTile.IsLoaded || !noise.IsLoaded || !rayTexture.IsLoaded)
+                return base.PreDrawCloseBackground(spriteBatch);
+
+            #region Sky
             ManagedShader blackShader = ShaderManager.GetShader("FargowiltasSouls.MutantNewBackgroundShader");
             blackShader.TrySetParameter("radius", Main.screenHeight * 1.6f);
             blackShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
@@ -93,20 +90,14 @@ namespace FargowiltasSouls.Content.Sky
             blackShader.TrySetParameter("screenPosition", Main.screenPosition);
             blackShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
             blackShader.TrySetParameter("maxOpacity", opacity);
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = noise.Value;
-            //Main.spriteBatch.GraphicsDevice.Textures[2] = noise2.Value;
+            blackShader.SetTexture(noise.Value, 1);
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
-            Rectangle rekt = new(0, 0, Main.screenWidth, Main.screenHeight);
-            spriteBatch.Draw(blackTile.Value, rekt, default);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, Main.Rasterizer, blackShader.WrappedEffect, Main.UIScaleMatrix);
+            spriteBatch.Draw(blackTile.Value, fullScreen, default);
+            #endregion
 
-            // aurora
-
-
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
-
+            #region Aurora
             int timer = (int)(Main.GlobalTimeWrappedHourly * 60f);
             if (timer % 4 == 0)
             {
@@ -122,9 +113,13 @@ namespace FargowiltasSouls.Content.Sky
                 LightRays.Add(ray);
             }
 
-
             Vector2 lightRayOrigin = Vector2.UnitX * rayTexture.Width() / 2;
             List<LightRay> removeRays = [];
+
+            spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
+
+            Vector2 rayBasePos = screenCenter + Vector2.UnitY * 1300;
             for (int i = 0; i < LightRays.Count; i++)
             {
                 var ray = LightRays[i];
@@ -147,26 +142,22 @@ namespace FargowiltasSouls.Content.Sky
                 {
                     rayOpacity *= 1 - (ray.TimeLeft - fadeThreshold) / fadeTime;
                 }
-                Vector2 pos = new(screenCenter.X + ray.Position.X, screenCenter.Y + 1362);
+                Vector2 pos = new(ray.Position.X, 0);
+
                 float sin = MathF.Sin(MathF.PI * ray.TimeLeft / (float)ray.MaxTimeLeft);
                 int amp = 60;
                 pos.Y += amp - sin * amp * 2;
-                spriteBatch.Draw(rayTexture.Value, pos - Main.screenPosition, rayTexture.Value.Bounds, Color.White * rayOpacity * 0.4f, ray.Rotation + MathHelper.Pi, lightRayOrigin, FargoSoulsUtil.MonitorResScale(rayTexture.Value) + 0.59f, SpriteEffects.None, 0);
+                spriteBatch.Draw(rayTexture.Value, rayBasePos + pos - Main.screenPosition, null, Color.White * rayOpacity * 0.4f, ray.Rotation + MathHelper.Pi, lightRayOrigin, 0.59f, SpriteEffects.None, 0);
             }
+
+            spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.UIScaleMatrix);
 
             foreach (var ray in removeRays)
                 LightRays.Remove(ray);
+            #endregion
 
-            spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-
-            //Main.spriteBatch.ResetToDefault();
-
-            //DoTvBands(spriteBatch, opacity);
-
-
-
+            #region Background
             float[] scalers = [0.1f, 0.15f, 0.2f];
             float[] yOffset = [0f, 80f, 240f];
             float[] colorLerps = [0.2f, 0.5f, 0.9f];
@@ -181,19 +172,14 @@ namespace FargowiltasSouls.Content.Sky
             {
                 yOffset[i] += (int)(startOffset * (0.55f + 0.45f * (i / 3f)));
 
-                Color bgColor = color;
-                bgColor = Color.Lerp(bgColor, Color.Black, colorLerps[i]);
+                Color bgColor = Color.Lerp(color, Color.Black, colorLerps[i]);
+                Rectangle frame = new(0, bg.Height / 3 * i, bg.Width, bg.Height);
 
-                Rectangle frame = new Rectangle(0, i * bg.Height / 3, bg.Width, bg.Height / 3);
-                float topY = (int)((float)((int)Main.worldSurface * 16 - 16) - Main.screenPosition.Y + 16f);
-
-                Vector2 pos1 = new Vector2(
+                Vector2 pos1 = new
+                (
                     -screenCenter.X * scalers[i] % bg.Width,
-                    (int)Math.IEEERemainder(topY, bg.Height / 3) + bg.Height / 3 + yOffset[i]
-                    );
-
-                // (int)((float)((int)Main.worldSurface * 16 - 16) - Main.screenPosition.Y + 16f)
-                // (Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange, Main.offScreenRange) / 2)
+                    MathHelper.Lerp(Main.screenHeight / 2 + yOffset[i], Main.screenHeight * 0.5f + yOffset[i] / 2, 1 - yLerp)
+                );
 
                 int count = (int)Math.Ceiling(Main.screenWidth * 2f / bg.Width);
                 for (int j = 0; j < count; j++)
@@ -210,14 +196,9 @@ namespace FargowiltasSouls.Content.Sky
                     spriteBatch.Draw(texture, pos1, frame, Color.Black, 0, Vector2.Zero, new Vector2(10000f, 10000f), SpriteEffects.None, 0);
                 }
             }
-            return base.PreDrawCloseBackground(spriteBatch);
+            #endregion
 
-            /*
-            spriteBatch.Draw(ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/MutantSky2", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value,
-                    new Rectangle(0, 0, Main.screenWidth, Main.screenHeight), Color.White * 0.9f);
             return base.PreDrawCloseBackground(spriteBatch);
-            */
         }
-
     }
 }

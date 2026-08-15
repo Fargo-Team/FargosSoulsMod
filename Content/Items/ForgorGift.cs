@@ -1,3 +1,4 @@
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -108,6 +109,7 @@ i forgor"); */
 
                 WorldSavingSystem.downedTyrantlion = false;
                 WorldSavingSystem.downedEscarghost = false;
+                LockedShadowChestSystem.downedShadowMimic = false;
             }
 
             FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.ForgorGift.Message", Color.White);

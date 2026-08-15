@@ -526,7 +526,7 @@ namespace FargowiltasSouls
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 116 - 22) - upBump);
             Color color = new Microsoft.Xna.Framework.Color(b, b, b, 255);
             upBump += 32f;
-            if (MenuLoader.CurrentMenu is FargoMenuScreen or BaronMenuScreen)
+            if (MenuLoader.CurrentMenu is FargoMenuScreen /*or BaronMenuScreen*/)
             {
                 if (!WorldGen.drunkWorldGen && Main.menuMode == 0)
                 {

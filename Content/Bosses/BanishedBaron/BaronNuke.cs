@@ -189,7 +189,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());
 
-            new ShockwaveParticle(Projectile.Center, 50, 30).Spawn();
+            new ShockwaveParticle(Projectile.Center, 50, 7).Spawn();
             /*
             for (int i = 0; i < 200; i++)
             {

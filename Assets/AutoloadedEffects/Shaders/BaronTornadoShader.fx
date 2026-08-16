@@ -1,40 +1,42 @@
 ﻿sampler baseTexture : register(s0);
 sampler noiseTexture : register(s1);
+sampler windTexture : register(s2);
 
 float globalTime;
-float4 mainColor;
-float4 lightColor;
-float2 screenPosition;
-float2 screenSize;
-float2 anchorPoint;
 float opacity;
+float4 mainColor;
+
+float widthMul;
+float topMul;
+
+float GetMask(float2 uv, float distance, float mul)
+{
+    return smoothstep(widthMul * mul, 0, distance);
+}
 
 float4 PixelShaderFunction(float2 uv : TEXCOORD0) : COLOR0
 {
-    float time = globalTime * 0.5;
-    float2 anchorCoord = (anchorPoint - screenPosition) / screenSize;
+    float time = globalTime;
+    float2 center = float2(0.5, 0.5);
     
-    float distSin = sin(time * 15 + uv.y * 10) * 0.01;
-    float distCos = cos(time * 10 + uv.x * 20) * 2;
+    uv.x += sin(uv.y * 10 + time * 3) * 0.1;
+    float toCenter = length(center - uv.x);
     
-    float distX = abs(uv.x - anchorCoord.x) + distSin * distCos;
+    // noise
+    float2 speed = float2(0.65, 0.5) * time;
+    float2 stretch = float2(0.15, 10) * 0.8f;
+    float noise = tex2D(noiseTexture, uv * stretch + speed) * GetMask(uv, toCenter, 0.75);
+    //
     
-    float colWidth = 0.08;
-    float colMask = smoothstep(colWidth, colWidth * 0.1, distX);
+    // trails
+    speed = float2(0.5, 0.5) * time;
+    stretch = float2(0.1, 10) / 4;
+    float winds = tex2D(windTexture, uv * stretch + speed);
+    winds = floor(0.4f + min(1, winds)) * GetMask(uv, toCenter, 1) * 0.2;
+    //
     
-    float2 spin = float2(3, 2);
-    float2 stretch = float2(1.25, 3);
-    
-    float noise = tex2D(noiseTexture, uv * stretch + time * spin) * 2;
-    noise = clamp(noise, 0.5, 1.5);
-    
-    float4 color = tex2D(baseTexture, uv) * noise * colMask;
-
-    float lum = (color.r + color.g + color.b) / 5;
-    float light = smoothstep(0, 0.5, lum);
-    
-    color *= lerp(mainColor, lightColor, lum - 0.25);
-    return color * opacity;
+    float4 color = tex2D(baseTexture, uv) * mainColor * noise;
+    return (color + winds) * 1.5 * opacity;
 }
 
 technique Technique1

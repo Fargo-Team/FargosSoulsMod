@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection;
-using FargowiltasSouls.Common.Collections;
+﻿using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -86,7 +86,7 @@ namespace FargowiltasSouls.Content.Items
                     new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
                 }
 
-                mplayer.useDirection = player.FargoSouls().GetLocalMousePosition().X >= player.Center.X  ? 1 : - 1;
+                mplayer.useDirection = player.FargoSouls().GetLocalMousePosition().X >= player.Center.X ? 1 : -1;
                 player.direction = mplayer.useDirection;
                 mplayer.useRotation = player.Center.AngleTo(player.FargoSouls().GetLocalMousePosition());
                 float x = 1 - (float)player.itemAnimation / player.itemAnimationMax;
@@ -98,7 +98,16 @@ namespace FargowiltasSouls.Content.Items
                 lerp = Easing.KeyFloat(x, swordSwingPoint, 0.6f, 1f, 1.2f, Easing.OutBack, lerp);
                 lerp = Easing.KeyFloat(x, 0.6f, 1f, 1.2f, 1.2f, Easing.Linear, lerp);
 
-                
+                if (player.itemAnimationMax <= 10)
+                {
+                    lerp = Easing.OutBack(x);
+                }
+
+                if (player.itemAnimationMax <= 5)
+                {
+                    lerp = Easing.OutBack(x / 2f);
+                }
+
                 float arcMult = 1f;
                 if (player.itemAnimationMax > 20)
                 {

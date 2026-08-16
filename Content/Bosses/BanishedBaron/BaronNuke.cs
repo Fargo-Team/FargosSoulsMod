@@ -184,7 +184,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion, Projectile.Center);
+            SoundEngine.PlaySound(FargosSoundRegistry.BaronNukeExplosion with { PauseBehavior = PauseBehavior.PauseWithGame}, Projectile.Center);
             ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
 
             ExplosionVisual(Projectile.Center, ExplosionDiameter, Projectile.GetSource_FromThis());

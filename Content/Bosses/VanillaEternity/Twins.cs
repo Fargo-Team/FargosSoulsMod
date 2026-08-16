@@ -646,7 +646,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     if (FargoSoulsUtil.HostCheck)
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
 
-                                    SoundEngine.PlaySound(FargosSoundRegistry.TwinsWarning with { Volume = 4f }, npc.Center);
+                                    SoundEngine.PlaySound(FargosSoundRegistry.TwinsWarning with { PauseBehavior = PauseBehavior.PauseWithGame }, npc.Center);
                                 }
 
                                 if (Main.netMode == NetmodeID.Server)
@@ -680,7 +680,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (npc.ai[0] >= 155f) //FIRE LASER
                             {
                                 if (!Main.dedServ)
-                                    SoundEngine.PlaySound(FargosSoundRegistry.TwinsDeathray with { Volume = 2f }, npc.Center);
+                                    SoundEngine.PlaySound(FargosSoundRegistry.TwinsDeathray with { PauseBehavior = PauseBehavior.PauseWithGame }, npc.Center);
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Vector2 speed = Vector2.UnitX.RotatedBy(npc.rotation);

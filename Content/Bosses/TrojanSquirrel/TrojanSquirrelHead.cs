@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     if (NPC.ai[1] == 0 && !WorldSavingSystem.MasochistModeReal)
                     {
                         //telegraph
-                        SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup, NPC.Center);
+                        SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
                         HeadAnimationType = 2;
 
 

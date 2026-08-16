@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             body.velocity.X *= 0.9f;
                             if (NPC.ai[1] <= 1)
                             {
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph, NPC.Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
 
                                 // start shot prep animation
                             }

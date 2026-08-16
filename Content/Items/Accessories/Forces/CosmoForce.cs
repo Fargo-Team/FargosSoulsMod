@@ -1,13 +1,20 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using Fargowiltas;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
@@ -29,6 +36,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<MeteorEnchant>(),
                 ModContent.ItemType<WizardEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Type, new DrawAnimationRectangularV(3, 10, 12, 118));
+            ItemID.Sets.AnimatesAsSoul[Type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -61,6 +71,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             tooltipColor = null;
             scaling = null;
             return CosmosMoonEffect.BaseDamage(Main.LocalPlayer);
+        }
+
+        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        {
+            Texture2D texture = TextureAssets.Item[Type].Value;
+            spriteBatch.Draw(texture, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            return false;
         }
     }
     public class CosmosMoonEffect : AccessoryEffect

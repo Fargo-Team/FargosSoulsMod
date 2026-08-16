@@ -1,8 +1,8 @@
-﻿using System;
-using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Textures;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.GameContent;
 
@@ -48,7 +48,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             else Opacity = MathHelper.Lerp(Opacity, -0.5f, 0.2f);
             Opacity = MathHelper.Clamp(Opacity, 0f, 1f);
 
-            if (Opacity == 0f) Kill();
+            if (Owner.itemAnimationMax <= 5) Opacity = 0.3f;
+
+            if (Opacity == 0f || Owner.ItemAnimationEndingOrEnded) Kill();
         }
     }
 }

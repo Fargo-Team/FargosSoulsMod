@@ -442,10 +442,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Phase == 2 && !startedThrusterLoop)
             {
                 startedThrusterLoop = true;
-                SoundEngine.PlaySound(FargosSoundRegistry.BaronThrusterLoop with { Volume = 0.8f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronThrusterLoop with { Volume = 0.8f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                 {
                     s.Position = NPC.Center;
-                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                    s.Volume = 0.6f;
                     s.Pitch = 1 + (NPC.velocity.Length() / 20);
                     if (!NPC.active || State == (int)StateEnum.DeathAnimation)
                         return false;

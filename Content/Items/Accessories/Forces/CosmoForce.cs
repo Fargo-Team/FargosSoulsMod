@@ -75,8 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
 
         public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {
-            Texture2D texture = TextureAssets.Item[Type].Value;
-            spriteBatch.Draw(texture, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
             return false;
         }
     }

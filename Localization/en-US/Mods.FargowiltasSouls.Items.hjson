@@ -843,7 +843,7 @@ UniverseCore: {
 }
 
 CosmoForce: {
-	DisplayName: Force of the Cosmos
+	DisplayName: Force of Cosmos
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/SolarEnchant] Attacking generates up to 4 moons that orbit around you 

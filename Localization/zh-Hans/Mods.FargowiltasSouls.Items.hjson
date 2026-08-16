@@ -3531,6 +3531,7 @@ Extra: {
 	StarlightTungsten: 装备钨魔石时只造成75%伤害
 	DefensePrefixMaxLife: +{0} 最大生命值
 	ViolentPrefix: +{0}% 攻击速度
+	// ArmoredPrefix: +{0}% damage reduction
 	EternityItem: 永恒
 	DisabledEffects: 有效果被饰品效果配置禁用
 	PatreonItem: "[i:Diamond]捐赠者物品[i:Diamond]"
@@ -4325,7 +4326,7 @@ TapedAcorn: {
 }
 
 MonolithofTheCosmos: {
-	// DisplayName: Monolith of The Cosmos
+	// DisplayName: Monolith of the Cosmos
 	// Tooltip: "'Harness the power of the cosmos'"
 }
 

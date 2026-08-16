@@ -3429,6 +3429,7 @@ Extra: {
 	StarlightTungsten: Увеличение от зачарования вольфрама менее эффективно
 	DefensePrefixMaxLife: +{0} к макс. запасу здоровья
 	ViolentPrefix: +{0}% к скорости атаки
+	// ArmoredPrefix: +{0}% damage reduction
 	EternityItem: Вечность
 	DisabledEffects: Некоторые эффекты выключены в меню переключения эффектов
 	PatreonItem: "[i:Diamond]Предмет Патреона[i:Diamond]"

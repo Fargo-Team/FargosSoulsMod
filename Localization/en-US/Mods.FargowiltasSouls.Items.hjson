@@ -3403,6 +3403,7 @@ Extra: {
 	StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	DefensePrefixMaxLife: +{0} max life
 	ViolentPrefix: +{0}% attack speed
+	ArmoredPrefix: +{0}% damage reduction
 	EternityItem: Eternity
 	DisabledEffects: Has effects disabled by the Effect Toggles menu
 	PatreonItem: "[i:Diamond]Patreon Item[i:Diamond]"

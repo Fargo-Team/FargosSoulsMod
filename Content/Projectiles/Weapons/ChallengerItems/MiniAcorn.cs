@@ -15,8 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
         public override string Texture => FargoAssets.GetAssetString("Content/Projectiles/Weapons/ChallengerItems", Name);
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = Projectile.height = 12;
             Projectile.timeLeft = 600;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Ranged;
@@ -38,6 +37,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override void OnKill(int timeLeft)
         {
+            Projectile.position += Projectile.velocity;
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
             for (int i = 0; i < 4; i++)
             {

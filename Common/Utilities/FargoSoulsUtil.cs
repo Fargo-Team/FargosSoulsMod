@@ -1121,22 +1121,27 @@ namespace FargowiltasSouls //lets everything access it without using
 
         }
 
-        public static Vector2 FindGround(Vector2 position) => FindGround(position.ToTileCoordinates()).ToWorldCoordinates();
-        public static Point FindGround(Point p)
+        public static Vector2 FindGround(Vector2 position, bool allowPlatforms = false) => FindGround(position.ToTileCoordinates(), allowPlatforms).ToWorldCoordinates();
+        public static Point FindGround(Point p, bool allowPlatforms = false)
         {
+            bool solid(Point po)
+            {
+                Tile tile = Main.tile[po];
+                return WorldGen.SolidTile(po) || allowPlatforms && tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]);
+            }
             if (p.X > 0 && p.Y > 0 && WorldGen.InWorld(p.X, p.Y, 2))
             {
                 Point result = p;
-                if (WorldGen.SolidTile(result))
+                if (solid(result))
                 {
-                    while (WorldGen.SolidTile(result.X, result.Y - 1) && result.Y >= 1)
+                    while (solid(new(result.X, result.Y - 1)) && result.Y >= 1)
                     {
                         result.Y--;
                     }
                 }
                 else
                 {
-                    while (!WorldGen.SolidTile(result.X, result.Y + 1) && result.Y < Main.maxTilesY)
+                    while (!solid(new(result.X, result.Y + 1)) && result.Y < Main.maxTilesY)
                     {
                         result.Y++;
                     }

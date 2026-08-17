@@ -2300,15 +2300,6 @@ EternityAdvisor: {
 	Summon: Предмет призыва: {0}
 }
 
-GalacticReformer: {
-	DisplayName: Галактический преобразователь
-	Tooltip:
-		'''
-		Разрушает всё в невероятно большой области
-		Используйте на свой страх и риск
-		'''
-}
-
 MutantsFury: {
 	DisplayName: Гнев Мутанта
 	Tooltip: «СЕРЬЁЗНО разъяряет Мутанта... или нет»
@@ -2319,11 +2310,6 @@ MutantsFury: {
 TopHatSquirrelCaught: {
 	DisplayName: Белка в цилиндре
 	Tooltip: ""
-}
-
-UniversalCollapse: {
-	DisplayName: Вселенский коллапс
-	Tooltip: Уничтожает Вселенную
 }
 
 AcornConstruct: {

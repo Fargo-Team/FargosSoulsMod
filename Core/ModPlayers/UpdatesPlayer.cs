@@ -240,6 +240,24 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.GetCooldown<SpectreEffect>() > 0)
                 SpectreEffect.GhostUpdate(Player);
 
+            if (!Player.HasEffect<FossilEffect>())
+            {
+                FossilQuickswap = false;
+            }
+            if (!Player.HasEffect<SpectreEffect>())
+            {
+                SpectreQuickswap = false;
+            }
+            if (!Player.HasEffect<GoldEffect>())
+            {
+                GoldQuickswap = false;
+            }
+            if (!Player.HasEffect<StardustEffect>())
+            {
+                StardustQuickswap = false;
+            }
+
+
             if (DeerSinew)
             {
                 if (Player.AddEffect<DeerSinewEffect>(ModContent.GetInstance<DeerSinew>().Item))

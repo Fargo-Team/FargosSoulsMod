@@ -120,6 +120,11 @@ namespace FargowiltasSouls.Core.ModPlayers
         public static Item? ApprenticeSupportItem;
         public int ApprenticeItemUse;
 
+        public bool FossilQuickswap;
+        public bool SpectreQuickswap;
+        public bool GoldQuickswap;
+        public bool StardustQuickswap;
+
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
         public bool Toggler_OpenAllTabs = false;
@@ -394,7 +399,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
-
 
             //            #endregion
 

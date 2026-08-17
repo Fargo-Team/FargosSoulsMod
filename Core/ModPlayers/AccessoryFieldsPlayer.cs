@@ -354,9 +354,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ReverseManaFlow;
         public bool CurseoftheMoon;
         public bool OceanicMaul;
-        public int MaxLifeReduction;
-        public int CurrentLifeReduction;
-        public int LifeReductionUpdateTimer;
         public bool Midas;
         public bool HadMutantPresence;
         public bool MutantPresence;

@@ -701,9 +701,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             WizardEnchantActive = false;
             MashCounter = 0;
 
-            MaxLifeReduction = 0;
-            CurrentLifeReduction = 0;
-
             The22Incident = 0;
 
             DefenselessLostDefense = 0;
@@ -724,81 +721,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         internal List<int> prevDyes = null;
-
-        public void ManageLifeReduction()
-        {
-            if (MaxLifeReduction > 100)
-                MaxLifeReduction = 100;
-
-            if (OceanicMaul && LifeReductionUpdateTimer <= 0)
-                LifeReductionUpdateTimer = 1; //trigger life reduction behaviour
-
-            if (LifeReductionUpdateTimer > 0)
-            {
-                const int threshold = 30;
-                if (LifeReductionUpdateTimer++ > threshold)
-                {
-                    LifeReductionUpdateTimer = 1;
-
-                    if (OceanicMaul) //with maul, real max life gradually decreases to the desired point
-                    {
-                        //if (MutantFang) //update faster
-                        //LifeReductionUpdateTimer = threshold - 10;
-
-                        int newLifeReduction = CurrentLifeReduction + 5;
-                        if (newLifeReduction > MaxLifeReduction)
-                            newLifeReduction = MaxLifeReduction;
-                        if (newLifeReduction > Player.statLifeMax2 - 100) //i.e. max life wont go below 100
-                            newLifeReduction = Player.statLifeMax2 - 100;
-
-                        if (CurrentLifeReduction < newLifeReduction)
-                        {
-                            CurrentLifeReduction = newLifeReduction;
-                            CombatText.NewText(Player.Hitbox, Color.DarkRed, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeDown"));
-
-                            if (!Main.dedServ)
-                                SoundEngine.PlaySound(SoundID.NPCDeath11 with { Pitch = -0.2f, PitchVariance = 0.4f }, Player.Center);
-                            for (int i = 0; i < 12; i++)
-                            {
-                                int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Scale: 2f);
-                                Main.dust[d].velocity *= 2f;
-                            }
-                        }
-                    }
-                    else //after maul wears off, real max life gradually recovers to normal value
-                    {
-                        CurrentLifeReduction -= 5;
-                        if (MaxLifeReduction > CurrentLifeReduction)
-                            MaxLifeReduction = CurrentLifeReduction;
-                        CombatText.NewText(Player.Hitbox, Color.DarkGreen, Language.GetTextValue($"Mods.{Mod.Name}.Buffs.OceanicMaulBuff.LifeUp"));
-
-                        if (!Main.dedServ)
-                            SoundEngine.PlaySound(SoundID.NPCDeath9 with { Pitch = 0.2f, PitchVariance = 0.4f }, Player.Center);
-                        for (int i = 0; i < 12; i++)
-                        {
-                            Dust d = Dust.NewDustDirect(Player.position + Player.velocity, Player.width, Player.height, DustID.Blood, Alpha: 150, Scale: 2f);
-                            d.noGravity = true;
-                            d.position += Main.rand.NextVector2Square(-40, 41);
-                            d.velocity = (Player.Center + Player.velocity - d.position) * 0.1f;
-                        }
-                    }
-                }
-            }
-
-            if (CurrentLifeReduction > 0)
-            {
-                if (CurrentLifeReduction > Player.statLifeMax2 - 100) //i.e. max life wont go below 100
-                    CurrentLifeReduction = Player.statLifeMax2 - 100;
-                Player.statLifeMax2 -= CurrentLifeReduction;
-                //if (Player.statLife > Player.statLifeMax2) Player.statLife = Player.statLifeMax2;
-            }
-            else if (!OceanicMaul) //deactivate behaviour
-            {
-                CurrentLifeReduction = 0;
-                MaxLifeReduction = 0;
-                LifeReductionUpdateTimer = 0;
-            }
-        }
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             if (Player.HasEffect<NinjaEffect>() && item.IsWeapon())

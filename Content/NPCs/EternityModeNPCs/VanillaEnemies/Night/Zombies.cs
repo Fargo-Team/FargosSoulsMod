@@ -172,6 +172,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             Death = true;
             npc.dontTakeDamage = true;
             npc.netUpdate = true;
+            npc.damage = 0;
             return false;
         }
         public override void OnKill(NPC npc)

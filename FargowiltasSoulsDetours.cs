@@ -898,7 +898,7 @@ namespace FargowiltasSouls
             if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
             {
                 Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
-                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
                 int num = orb.Width;
                 int num2 = 10;
                 Rectangle rect = Main.LocalPlayer.getRect();

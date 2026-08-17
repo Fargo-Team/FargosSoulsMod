@@ -101,7 +101,7 @@ StardustEffect: {
 	Tooltip:
 		'''
 		Freezes time for 6 seconds
-		While time is frozen, your minions will continue to attack
+		While time is frozen, you and your minions are able to attack
 		90 second cooldown
 		'''
 }

@@ -7,7 +7,7 @@ using Terraria.DataStructures;
 using Terraria.Graphics;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     //drawlayer approach that copies all draw layers modded included, but can bug all player drawing if something goes wrong
     /*public class SupersonicTrailLayer : PlayerDrawLayer

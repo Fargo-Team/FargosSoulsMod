@@ -70,6 +70,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle
 
         public override void Load()
         {
+            base.Load();
             On_NPCUtils.SearchFilters.NonBeeNPCs += DontTargetRoyalSubjects;
         }
 

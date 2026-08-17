@@ -6,6 +6,7 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using System;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -33,10 +34,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.value = 40000;
         }
 
+        private void ResetFossil(Player player)
+        {
+            player.FargoSouls().FossilQuickswap = true;
+            player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), 10 * 60);
+        }
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
+
             player.AddEffect<FossilEffect>(Item);
             player.AddEffect<FossilBones>(Item);
+            if (!player.FargoSouls().FossilQuickswap)
+            {
+                if (player.HasBuff<FossilReviveCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<FossilReviveCDBuff>())] < 10 * 60)) 
+                { 
+                    ResetFossil(player);
+                } 
+                else
+                {
+                    ResetFossil(player);
+                }
+            }
         }
 
         public override void AddRecipes()

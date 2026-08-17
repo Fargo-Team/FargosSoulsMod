@@ -54,12 +54,12 @@ ApprenticeEnchant: {
 	// DisplayName: Apprentice Enchantment
 	/* Tooltip:
 		'''
-		While attacking, fire your next closest weapon's projectile as support
-		The support weapon will fire 1/7 as often as it would normally
+		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
+		The previously held weapon will deal 1/5th of the damage
 		Consumables are consumed, mana is spent, and ammo is selected
 		'A long way to perfection'
 		''' */
-	// WizardEffect: Secondary weapon frequency increased to 1/4
+	// WizardEffect: Secondary weapon damage increased to a third
 }
 
 AshWoodEnchant: {
@@ -189,12 +189,12 @@ DarkArtistEnchant: {
 	// DisplayName: Dark Artist Enchantment
 	/* Tooltip:
 		'''
-		While attacking, fire your next closest weapon's projectile as support
-		The support weapon will fire 1/7 as often as it would normally
-		Summons a Flameburst that will also fire homing flamebursts while you attack
+		When you swap weapons, you will continue to fire the previously held weapon for 3 seconds
+		The previously held weapon will deal 1/5th of the damage
+		Alongside your previously held weapon, a Flameburst will fire homing flamebursts while you attack
 		'The shadows hold more than they seem'
 		''' */
-	// WizardEffect: Secondary weapon frequency increased to 1/4
+	// WizardEffect: Secondary weapon damage increased to a third
 }
 
 EbonwoodEnchant: {
@@ -924,7 +924,7 @@ DeathForce: {
 		[i:FargowiltasSouls/SpookyEnchant] Shade dashes swing a scythe around you, healing you and inflicting Marked for Death on hit
 		[i:FargowiltasSouls/NecroEnchant] Slain enemies may drop a pile of bones that empower Shadow Tendrils on pickup
 		[i:FargowiltasSouls/NinjaEnchant] Drastically increases projectile velocity while moving slowly or dashing
-		[i:FargowiltasSouls/DarkArtistEnchant] While attacking fire your next closest weapon's projectiles as support, if none exist instead empowers Shadow Tendrils
+		[i:FargowiltasSouls/DarkArtistEnchant] Swap weapons to continue firing and empower your Shadow Tendrils
 		'Dark, Darker, Yet Darker'
 		''' */
 }

@@ -118,6 +118,14 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
+        public int ApprenticeItemUse;
+
+        public bool FossilQuickswap;
+        public bool SpectreQuickswap;
+        public bool GoldQuickswap;
+        public bool StardustQuickswap;
+        public bool GuttedQuickswap;
+
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 
@@ -393,7 +401,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             CrystalAssassinDiagonal = false;
             MoltenAmplified = false;
             SummonCrits = false;
-
 
             //            #endregion
 

@@ -34,10 +34,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.value = 250000;
         }
 
+        private void ResetSpectre(Player player)
+        {
+            player.FargoSouls().SpectreQuickswap = true;
+            player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), 10 * 60);
+        }
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<SpectreEffect>(Item);
             player.AddEffect<SpectreOnHitEffect>(Item);
+            if (!player.FargoSouls().SpectreQuickswap)
+            {
+                if (player.HasBuff<FossilReviveCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<FossilReviveCDBuff>())] < 10 * 60))
+                {
+                    ResetSpectre(player);
+                }
+                else
+                {
+                    ResetSpectre(player);
+                }
+            }
         }
 
         public override void AddRecipes()

@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
@@ -29,11 +30,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.Blue;
             Item.value = 150000;
         }
+        private void ResetGold(Player player)
+        {
+            player.FargoSouls().GoldQuickswap = true;
+            player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 10 * 60);
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<GoldEffect>(Item);
             player.AddEffect<GoldKeyEffect>(Item);
+            if (!player.FargoSouls().GoldQuickswap)
+            {
+                if (player.HasBuff<GoldenStasisCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<GoldenStasisCDBuff>())] < 10 * 60))
+                {
+                    ResetGold(player);
+                }
+                else
+                {
+                    ResetGold(player);
+                }
+            }
         }
         public override void AddRecipes()
         {

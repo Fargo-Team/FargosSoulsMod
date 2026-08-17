@@ -97,11 +97,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FishNukeExplosion>(), Projectile.damage, Projectile.knockBack * 2f, Projectile.owner, 0, 0, Main.rand.Next(0, 365));
                 Projectile.timeLeft = 20;
                 Projectile.hide = true;
-                Projectile.ai[0] = -2f;
                 Projectile.velocity *= 0;
                 Projectile.knockBack *= 2f;
                 Projectile.Resize(500, 500);
+                Projectile.netUpdate = true;
 
+                FargoSoulsUtil.DustRing(Projectile.Center, 36, DustID.DungeonWater, 30, scale: 1.4f);
                 for (int i = 0; i < 20; i++)
                 {
                     new Bubble(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
@@ -124,12 +125,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 SoundEngine.PlaySound(SoundID.Splash with { Pitch = -0.5f }, Projectile.Center);
                 Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<FishNukeExplosion>(), Projectile.damage, Projectile.knockBack * 2f, Projectile.owner, 0, 0, Main.rand.Next(0, 365));
                 Projectile.timeLeft = 20;
-                Projectile.hide = true;
                 Projectile.ai[0] = -2f;
                 Projectile.velocity *= 0;
                 Projectile.knockBack *= 2f;
                 Projectile.Resize(500, 500);
+                Projectile.netUpdate = true;
 
+                FargoSoulsUtil.DustRing(Projectile.Center, 36, DustID.DungeonWater, 30, scale: 1.4f);
                 for (int i = 0; i < 20; i++)
                 {
                     new Bubble(Projectile.Center, Main.rand.NextVector2Circular(14, 14), Main.rand.NextFloat(1.1f, 1.6f), Main.rand.Next(20, 40), rotation: Main.rand.NextFloat(MathF.Tau)).Spawn();
@@ -140,16 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public override void OnKill(int timeLeft)
         {
-            int num1 = 36;
-            for (int index1 = 0; index1 < num1; ++index1)
-            {
-                Vector2 vector2_1 = (Projectile.velocity.SafeNormalize(Vector2.UnitY) * new Vector2(40, 40) * 0.55f).RotatedBy((index1 - (num1 / 2 - 1)) * 6.28318548202515 / num1, new Vector2()) + Projectile.Center;
-                Vector2 vector2_2 = vector2_1 - Projectile.Center;
-                int index2 = Dust.NewDust(vector2_1 + vector2_2, 0, 0, DustID.DungeonWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].noLight = true;
-                Main.dust[index2].velocity = vector2_2;
-            }
+
         }
 
         public float WidthFunction(float completionRatio)
@@ -169,7 +162,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
         {
-            if (Projectile.hide)
+            if (Projectile.ai[0] == -2)
                 return;
             ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
             FargoAssets.ColorNoiseMap.Value.SetTexture1();
@@ -186,7 +179,8 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             float scale = Projectile.scale * (Projectile.localAI[0] / 20f);
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, effects, 0);
+            if (Projectile.ai[0] != -2)
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, scale, effects, 0);
             return false;
         }
     }

@@ -71,6 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             binaryWriter.Write(SubState);
             binaryWriter.Write(Timer);
             binaryWriter.Write(heldProj);
+            binaryWriter.Write(npc.dontTakeDamage);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -84,6 +85,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             SubState = binaryReader.ReadInt32();
             Timer = binaryReader.ReadInt32();
             heldProj = binaryReader.ReadInt32();
+            npc.dontTakeDamage = binaryReader.ReadBoolean();
         }
 
         public override void SetDefaults(NPC npc)
@@ -607,6 +609,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         frameY = 4;
                         SubState = 4;
                         Timer = 0;
+                        npc.netUpdate = true;
                         foreach (var p in Main.ActiveProjectiles)
                         {
                             if (p.type == ModContent.ProjectileType<BetsyWindVortex>())

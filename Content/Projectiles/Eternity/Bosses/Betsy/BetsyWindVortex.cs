@@ -85,30 +85,32 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
             void suck()
             {
-                Player p = Main.LocalPlayer;
-                if (p.Alive())
+                foreach (Player p in Main.ActivePlayers)
                 {
-                    float dist = p.Distance(Projectile.Center);
-                    if (dist > 1000)
-                        return;
-
-                    float dragSpeed = dist / 80;
-                    if (p.velocity.Y != 0 && !Collision.SolidCollision(p.position + Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed, p.width, p.height))
-                        p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed * 1.5f;
-                    p.wingTime++; // inf flight
-                    p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
-                    p.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
-                    if (dist > 350)
-                        p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
-
-                    if (p.velocity.Length() > 15)
+                    if (p.Alive())
                     {
-                        p.velocity.Normalize();
-                        p.velocity *= 14;
-                    }
+                        float dist = p.Distance(Projectile.Center);
+                        if (dist > 1000)
+                            return;
 
-                    //if (p.velocity.Y <= 0 && dist < 350)
-                    //    p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.PiOver2) * 3 * dragSpeed;
+                        float dragSpeed = dist / 80;
+                        if (p.velocity.Y != 0 && !Collision.SolidCollision(p.position + Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed, p.width, p.height))
+                            p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed * 1.5f;
+                        p.wingTime++; // inf flight
+                        p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
+                        p.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
+                        if (dist > 350)
+                            p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
+
+                        if (p.velocity.Length() > 15)
+                        {
+                            p.velocity.Normalize();
+                            p.velocity *= 14;
+                        }
+
+                        //if (p.velocity.Y <= 0 && dist < 350)
+                        //    p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.PiOver2) * 3 * dragSpeed;
+                    }
                 }
             }
             suck();

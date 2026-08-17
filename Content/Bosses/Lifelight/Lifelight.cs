@@ -776,7 +776,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 AttackF1 = false;
 
                 //string extra = !phaseTransition ? "Short" : "";
-                SoundEngine.PlaySound((!phaseTransition ? FargosSoundRegistry.LifelightDeathrayShort : FargosSoundRegistry.LifelightDeathray) with { Volume = 3f }, NPC.Center);
+                SoundEngine.PlaySound((!phaseTransition ? FargosSoundRegistry.LifelightDeathrayShort : FargosSoundRegistry.LifelightDeathray) with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, LockVector1,

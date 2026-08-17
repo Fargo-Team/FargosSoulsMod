@@ -11,14 +11,14 @@ namespace FargowiltasSouls.Core
         public int Width;
         public int Height;
 
-        public DrawAnimationRectangularV(int ticksperframe, int horizontalFrames, int verticalFrames)
+        public DrawAnimationRectangularV(int ticksperframe, int horizontalFrames, int verticalFrames, int maxFrame = -1)
         {
             Frame = 0;
             FrameCounter = 0;
             Width = horizontalFrames;
             Height = verticalFrames;
             TicksPerFrame = ticksperframe;
-            FrameCount = Width * Height;
+            FrameCount = maxFrame == -1? Width * Height : maxFrame;
         }
 
         public override void Update()

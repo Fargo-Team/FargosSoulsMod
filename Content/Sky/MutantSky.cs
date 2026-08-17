@@ -213,13 +213,14 @@ namespace FargowiltasSouls.Content.Sky
             //if (maxDepth < float.MaxValue || minDepth >= float.MaxValue)
             //return;
 
-            Vector2 screenCenter = Main.screenPosition + Vector2.UnitX * Main.screenWidth / 2 + Vector2.UnitY * Main.screenHeight / 2;
+            Vector2 centerOffset = Vector2.UnitY * 50;
+            Vector2 screenCenter = Main.screenPosition + Main.ScreenSize.ToVector2() * 0.5f - centerOffset;
+            Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
             float opacity = 0f;
             Color color = ColorToUse(ref opacity);
 
-            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value,
-                new Rectangle(0, 0, Main.instance.GraphicsDevice.Viewport.Width, Main.instance.GraphicsDevice.Viewport.Height), color * opacity * 1.2f);
+            spriteBatch.Draw(ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/MutantSky{FargoSoulsUtil.TryAprilFoolsTexture}").Value, fullScreen, color * opacity * 1.2f);
 
             var blackTile = TextureAssets.MagicPixel;
             var noise = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Sky/deepspace");
@@ -230,15 +231,6 @@ namespace FargowiltasSouls.Content.Sky
                 return;
             if (!rayTexture.IsLoaded)
                 return;
-
-            /// TODO: make the star background and auroras appear fixed in place while scrolling between 100% and 200% zoom.
-            /// i.e. make it so no matter how much you zoom in, the background always looks the same.
-            /// rn it seems like the shader origin is glued to the pre-zoom screenPosition? idk
-            float zoomValue = Math.Clamp(Main.GameZoomTarget, 1f, 2f);
-            Vector2 zoomedScreenSize = Main.ScreenSize.ToVector2() / zoomValue;
-            float zoomedScreenWidth = zoomedScreenSize.X;
-            float zoomedScreenHeight = zoomedScreenSize.Y;
-            Vector2 zoomedScreenPos = screenCenter - zoomedScreenSize / 2;
 
             //if (!Main.gamePaused) Main.NewText($"{Main.screenPosition} {Main.screenWidth} {Main.screenHeight} {Main.GameZoomTarget} {zoomedScreenSize} {zoomedScreenPos}");
 
@@ -260,7 +252,8 @@ namespace FargowiltasSouls.Content.Sky
             // aurora
 
 
-            spriteBatch.UseBlendState(BlendState.Additive);
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
 
             int timer = (int)(Main.GlobalTimeWrappedHourly * 60f);
             if (timer % 4 == 0)

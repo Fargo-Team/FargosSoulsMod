@@ -512,10 +512,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (!playedLoop)
                             {
                                 playedLoop = true;
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                                 {
                                     s.Position = NPC.Center;
-                                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                                    s.Volume = 0.8f;
                                     if (Main.gameMenu || !NPC.active || State != 0 || NPC.localAI[0] <= 0)
                                     {
                                         playedLoop = false;

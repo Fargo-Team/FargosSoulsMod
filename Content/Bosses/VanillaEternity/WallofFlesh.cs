@@ -188,7 +188,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         DidGrowl = true;
                         if (!Main.dedServ)
                         {
-                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck,
+                            SoundEngine.PlaySound(FargosSoundRegistry.WoFSuck with { PauseBehavior = PauseBehavior.PauseWithGame },
                                 npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
                             SetAnimationFrame(npc, (int)FrameType.ToFlesh);
                         }
@@ -294,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -352,7 +352,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (!Main.dedServ)
                 {
-                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech,
+                    SoundEngine.PlaySound(FargosSoundRegistry.WoFScreech with { PauseBehavior = PauseBehavior.PauseWithGame },
                         npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                     if (Main.LocalPlayer.active)
@@ -382,7 +382,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (!Main.dedServ)
                     {
-                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { Volume = 1.5f },
+                        SoundEngine.PlaySound(FargosSoundRegistry.WoFGrowl with { PauseBehavior = PauseBehavior.PauseWithGame },
                             npc.HasValidTarget && Main.player[npc.target].ZoneUnderworldHeight ? Main.player[npc.target].Center : npc.Center);
 
                         if (Main.LocalPlayer.active)
@@ -789,7 +789,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (t != -1)
                         {
                             if (npc.Distance(Main.player[t].Center) < 3000)
-                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph, Main.player[t].Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph with { PauseBehavior = PauseBehavior.PauseWithGame }, Main.player[t].Center);
                             ai_State = -2f;
                             npc.ai[3] = (npc.Center - Main.player[t].Center).ToRotation();
                             if (npc.realLife != -1 && Main.npc[npc.realLife].velocity.X > 0)

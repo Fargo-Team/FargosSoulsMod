@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         {
             Player player = drawInfo.drawPlayer;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            Texture2D bandagedPlayer = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/BandagedPlayer").Value;
+            Texture2D bandagedPlayer = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/BandagedPlayer").Value;
             if (++modPlayer.BandageFrameCounter >= 7)
             {
                 modPlayer.BandageFrameCounter = 0;

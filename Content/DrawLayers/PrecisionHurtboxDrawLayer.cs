@@ -27,7 +27,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         {
             Player drawPlayer = drawInfo.drawPlayer;
 
-            Texture2D hurtbox = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/PrecisionHurtboxDrawLayer", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D hurtbox = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/PrecisionHurtboxDrawLayer", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Rectangle rectangle = hurtbox.Bounds;
 
             float opacity = Main.mouseTextColor / 255f;

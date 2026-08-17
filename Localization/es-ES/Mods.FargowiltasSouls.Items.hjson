@@ -3425,6 +3425,7 @@ Extra: {
 	// StarlightTungsten: Reduced size benefit from Tungsten Enchantment
 	// DefensePrefixMaxLife: +{0} max life
 	// ViolentPrefix: +{0}% attack speed
+	// ArmoredPrefix: +{0}% damage reduction
 	// EternityItem: Eternity
 	// DisabledEffects: Has effects disabled by the Effect Toggles menu
 	// PatreonItem: "[i:Diamond]Patreon Item[i:Diamond]"
@@ -4215,7 +4216,7 @@ TapedAcorn: {
 }
 
 MonolithofTheCosmos: {
-	// DisplayName: Monolith of The Cosmos
+	// DisplayName: Monolith of the Cosmos
 	// Tooltip: "'Harness the power of the cosmos'"
 }
 

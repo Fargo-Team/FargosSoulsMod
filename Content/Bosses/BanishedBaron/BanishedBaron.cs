@@ -442,10 +442,10 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             if (Phase == 2 && !startedThrusterLoop)
             {
                 startedThrusterLoop = true;
-                SoundEngine.PlaySound(FargosSoundRegistry.BaronThrusterLoop with { Volume = 0.8f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                SoundEngine.PlaySound(FargosSoundRegistry.BaronThrusterLoop with { Volume = 0.8f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                 {
                     s.Position = NPC.Center;
-                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                    s.Volume = 0.6f;
                     s.Pitch = 1 + (NPC.velocity.Length() / 20);
                     if (!NPC.active || State == (int)StateEnum.DeathAnimation)
                         return false;
@@ -1840,7 +1840,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (Timer == PositioningTime + WindupTime)
                 {
                     AI4 = FargoSoulsUtil.RotationDifference(NPC.rotation.ToRotationVector2(), (LockVector2 - NPC.Center)); //cache rotation direction towards player
-                    SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserSoundSlow with { Pitch = -0.2f }, NPC.Center);
+                    SoundEngine.PlaySound(FargosSoundRegistry.BaronLaserSoundSlow with { Pitch = -0.2f, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.rotation.ToRotationVector2(), ModContent.ProjectileType<BaronDeathray>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0: NPC.whoAmI, ai2: AttackTime);

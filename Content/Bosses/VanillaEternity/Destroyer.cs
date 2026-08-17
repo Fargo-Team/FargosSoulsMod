@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.TheDestroyer);
 
-        public static readonly SoundStyle ScanSound = FargosSoundRegistry.DestroyerScan with { Volume = 5 };
+        public static readonly SoundStyle ScanSound = FargosSoundRegistry.DestroyerScan with { PauseBehavior = PauseBehavior.PauseWithGame };
 
         public int AttackModeTimer;
         public int CoilRadius;

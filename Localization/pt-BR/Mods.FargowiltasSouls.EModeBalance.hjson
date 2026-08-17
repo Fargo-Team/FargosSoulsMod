@@ -22,7 +22,9 @@ MoonsDrops: Os chefes e minichefes não deixam cair itens até ondas tardias
 MoonsWaves: Morrer diminui o progresso da onda
 WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
+// ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 // ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
+// Ironskin: Defense reduced to 4 before Hardmode
 // ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: O dano dos lacaios diminui ao invocar mais de 3 cópias (o limite do efeito é 12)
 SummonMulticlass: O dano por lacaios diminui quando você ataca usando outras classes (exceto no EdA)

@@ -138,10 +138,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         if (looptimer >= 90 && !hasPlayedLoop)
                         {
                             hasPlayedLoop = true;
-                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.6f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.6f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                             {
                                 s.Position = NPC.Center;
-                                s.Volume = Main.gamePaused ? 0 : 0.6f;
+                                s.Volume = 0.6f;
                                 if (Main.gameMenu || !NPC.active || State != (int)StateEnum.Hookshots)
                                 {
                                     hasPlayedLoop = false;
@@ -167,7 +167,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             body.velocity.X *= 0.9f;
                             if (NPC.ai[1] <= 1)
                             {
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph, NPC.Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
 
                                 // start shot prep animation
                             }

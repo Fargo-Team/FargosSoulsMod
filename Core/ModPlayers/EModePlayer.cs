@@ -165,6 +165,11 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 Player.GetCritChance(DamageClass.Generic) -= 5f;
             }
+
+            if (!Main.hardMode && Player.HasBuff(BuffID.Ironskin) && EmodeItemBalance.HasEmodeChange(Player, ItemID.IronskinPotion).Contains("Ironskin"))
+            {
+                Player.statDefense -= 4;
+            }
         }
 
         public override void UpdateBadLifeRegen()

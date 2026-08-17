@@ -104,11 +104,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             npcLoot.Add(ItemDropRule.Common(ItemID.FlinxFur, 1, 4, 9));
         }
 
-        public override void OnSpawn(IEntitySource source)
-        {
-            base.OnSpawn(source);
-        }
-
         public override void AI()
         {
             Timer++;

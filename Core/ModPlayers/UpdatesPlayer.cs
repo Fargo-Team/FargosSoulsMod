@@ -886,8 +886,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 AttackSpeed -= 0.1f;
             }
 
-            ManageLifeReduction();
-
             if (Eternity)
                 Player.statManaMax2 = 999;
             else if (UniverseSoul)

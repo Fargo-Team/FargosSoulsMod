@@ -86,7 +86,6 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron
         {
             target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 5);
             target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-            target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
         }
 
         public override void OnKill(int timeLeft)

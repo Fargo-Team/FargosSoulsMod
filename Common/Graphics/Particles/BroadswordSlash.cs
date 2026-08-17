@@ -1,18 +1,10 @@
 ﻿using FargowiltasSouls.Assets.Textures;
-using FargowiltasSouls.Content.Patreon.DanielTheRobot;
-using FargowiltasSouls.Content.Projectiles;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace FargowiltasSouls.Common.Graphics.Particles
 {
@@ -45,7 +37,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             var asset = FargoAssets.BroadswordSlash;
             spriteBatch.Draw(
                 asset.Value, Owner.itemLocation - Main.screenPosition, asset.Frame(), col, rot,
-                new Vector2(0 + 30, 128 - 30), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None, 0f
+                new Vector2(0 + 40, 128 - 40), 1f * (TextureAssets.Item[Owner.HeldItem.type].Value.Size().Length() * itemScale / 90f), SpriteEffects.None, 0f
                 );
         }
         public override void Update()
@@ -56,7 +48,9 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             else Opacity = MathHelper.Lerp(Opacity, -0.5f, 0.2f);
             Opacity = MathHelper.Clamp(Opacity, 0f, 1f);
 
-            if (Opacity == 0f) Kill();
+            if (Owner.itemAnimationMax <= 5) Opacity = 0.3f;
+
+            if (Opacity == 0f || Owner.ItemAnimationEndingOrEnded) Kill();
         }
     }
 }

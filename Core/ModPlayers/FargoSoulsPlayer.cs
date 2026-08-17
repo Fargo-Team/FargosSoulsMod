@@ -118,6 +118,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int swingDirection = -1;
 
         public static Item? ApprenticeSupportItem;
+        public int ApprenticeItemUse;
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 

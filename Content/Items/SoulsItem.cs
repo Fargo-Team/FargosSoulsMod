@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Items
                 Rectangle frame = FrameCount > 1 ? Main.itemAnimations[Item.type].GetFrame(texture, Main.itemFrameCounter[whoAmI]) : texture.Frame();
                 Vector2 origin = frame.Size() / 2f;
                 Vector2 DrawCenter = Item.Bottom - Main.screenPosition - new Vector2(0, origin.Y);
-
+                
                 Main.EntitySpriteDraw(texture, DrawCenter, frame, Color.White, rotation, origin, scale, SpriteEffects.None, 0);
             }
             SafePostDrawInWorld(spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI);
@@ -91,7 +91,7 @@ namespace FargowiltasSouls.Content.Items
         public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
         {
             if (ModContent.RequestIfExists(GlowmaskTexture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
-                glowMaskDrawData = drawData with { texture = asset.Value, color = Color.White };
+                glowMaskDrawData = drawData with { texture = asset.Value, color = Item.GetAlpha(Color.White) };
 
             return true;
         }

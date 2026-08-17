@@ -61,6 +61,8 @@ namespace FargowiltasSouls.Common.Collections
             ItemID.LucyTheAxe
         ]);
 
+        public static bool[] BroadswordUsesBroadswordRework = ItemFactory.CreateBoolSet(false, []);
+
         public static bool[] AllowedSoulItemExceptions = ItemFactory.CreateBoolSet(false, [
             ModContent.ItemType<ParadoxWolfSoul>(),
                 ItemID.RareEnchantment,

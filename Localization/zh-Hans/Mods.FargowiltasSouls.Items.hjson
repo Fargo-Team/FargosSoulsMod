@@ -2416,15 +2416,6 @@ EternityAdvisor: {
 	Summon: Boss召唤物：{0}
 }
 
-GalacticReformer: {
-	DisplayName: 银河重构器
-	Tooltip:
-		'''
-		破坏一片难以置信的巨大区域
-		风险自负
-		'''
-}
-
 MutantsFury: {
 	DisplayName: 突变之狂怒
 	Tooltip: “真 正 激怒突变体……也许并不”
@@ -2435,11 +2426,6 @@ MutantsFury: {
 TopHatSquirrelCaught: {
 	DisplayName: 高顶礼帽松鼠
 	Tooltip: ""
-}
-
-UniversalCollapse: {
-	DisplayName: 宇宙坍缩
-	Tooltip: 毁灭宇宙
 }
 
 AcornConstruct: {

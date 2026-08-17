@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class DizzyDrawLayer : PlayerDrawLayer
     {
@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         {
             Player drawPlayer = drawInfo.drawPlayer;
 
-            Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/DizzyStars", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/DizzyStars", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             int num156 = texture.Height / 6; //ypos of lower right corner of sprite to draw
             int y3 = num156 * (int)(Main.GlobalTimeWrappedHourly % 0.5 * 12); //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture.Width, num156);

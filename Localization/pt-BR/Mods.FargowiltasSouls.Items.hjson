@@ -2403,15 +2403,6 @@ EternityAdvisor: {
 	// Summon: Summon Item: {0}
 }
 
-GalacticReformer: {
-	DisplayName: Reformador Galáctico
-	Tooltip:
-		'''
-		Destrói uma área incrivelmente enorme
-		Use por sua conta e risco
-		'''
-}
-
 MutantsFury: {
 	DisplayName: Fúria do Mutant
 	Tooltip: "'REALMENTE enfurece o Mutant... ou não'"
@@ -2422,11 +2413,6 @@ MutantsFury: {
 TopHatSquirrelCaught: {
 	DisplayName: Esquilo com Cartola
 	// Tooltip: ""
-}
-
-UniversalCollapse: {
-	DisplayName: Colapso Universal
-	Tooltip: Destrói o Universo
 }
 
 AcornConstruct: {

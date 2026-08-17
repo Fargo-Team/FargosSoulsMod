@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class RoseTintedVisorDrawLayer : PlayerDrawLayer
     {
@@ -18,7 +18,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
             Vector2 visorPos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(0, player.gravDir > 0 ? -22 : 16) - Main.screenPosition + player.headPosition + Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height] * player.gravDir;
 
-            Texture2D visorTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RoseTintedVisorDrawLayer", AssetRequestMode.ImmediateLoad).Value;
+            Texture2D visorTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RoseTintedVisorDrawLayer", AssetRequestMode.ImmediateLoad).Value;
             Rectangle visorRectangle = visorTexture.Bounds;
 
             SpriteEffects flip = player.direction == -player.gravDir ? SpriteEffects.FlipHorizontally : SpriteEffects.None;

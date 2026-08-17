@@ -124,6 +124,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool SpectreQuickswap;
         public bool GoldQuickswap;
         public bool StardustQuickswap;
+        public bool GuttedQuickswap;
+
 
         public Dictionary<int, bool> KnownBuffsToPurify = [];
 

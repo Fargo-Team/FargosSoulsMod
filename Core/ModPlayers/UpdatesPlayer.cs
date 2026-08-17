@@ -256,6 +256,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 StardustQuickswap = false;
             }
+            if (!Player.HasEffect<GuttedHeartEffect>())
+            {
+                GuttedQuickswap = false;
+            }
 
 
             if (DeerSinew)

@@ -28,17 +28,40 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             Item.value = Item.sellPrice(0, 2);
         }
 
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.statLifeMax2 += player.statLifeMax / 10;
             player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
             player.AddEffect<GuttedHeartEffect>(Item);
+
         }
     }
     public class GuttedHeartEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<PureHeartHeader>();
         public override int ToggleItemType => ModContent.ItemType<GuttedHeart>();
+
+        private void ResetGutted(Player player)
+        {
+            player.FargoSouls().GuttedQuickswap = true;
+            player.AddBuff(ModContent.BuffType<GuttedHeartCDBuff>(), 10 * 60);
+        }
+        public override void PostUpdateEquips(Player player)
+        {
+            if (!player.FargoSouls().GuttedQuickswap)
+            {
+                if (player.HasBuff<GuttedHeartCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<GuttedHeartCDBuff>())] < 10 * 60))
+                {
+                    ResetGutted(player);
+                }
+                else
+                {
+                    ResetGutted(player);
+                }
+            }
+            base.PostUpdateEquips(player);
+        }
         public static bool HasBarrier(Player player) => player.HasEffect<GuttedHeartEffect>() && !player.FargoSouls().noDodge && !player.HasBuff(ModContent.BuffType<GuttedHeartCDBuff>());
         public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)
         {

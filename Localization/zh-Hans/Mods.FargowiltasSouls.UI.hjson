@@ -87,6 +87,7 @@ DisplayAll: 显示全部饰品效果
 DisplayEquipped: 显示已装备的饰品效果
 SearchText: 搜索……
 MainMenu: Fargo's
+// BaronMenu: Riptide
 DisabledUnequipped: 禁用：未装备
 ActiveSkills: 主动技能
 AvailableSkills: 可用技能

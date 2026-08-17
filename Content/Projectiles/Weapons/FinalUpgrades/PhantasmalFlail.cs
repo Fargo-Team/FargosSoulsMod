@@ -152,10 +152,10 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                             EyeTimer = 0;
                         }
 
-                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
+                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
                         {
                             s.Position = Projectile.Center;
-                            s.Volume = Main.gamePaused ? 0 : 0.5f;
+                            s.Volume = 0.5f;
                             if (CurrentAIState != AIState.Spinning || !Projectile.active)
                                 return false;
                             return true;

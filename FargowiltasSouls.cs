@@ -639,7 +639,7 @@ namespace FargowiltasSouls
 
                 // emode world gen screen toggle
                 Action<bool> setEmode = (value) => WorldSavingSystem.QueueEnableEternityMode = value;
-                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", false, setEmode, false, 99f);
+                BOBW?.Call("AddWorldGenToggle", Name, "Mods.FargoSeeds.WorldGenMenu.HeaderNewFeatures", "Mods.FargowiltasSouls.UI.Eternity", "Mods.FargowiltasSouls.UI.TogglesEternity", new Color(28, 222, 152), FargoAssets.Filepath + "UI/EternityModeIcon", true, setEmode, true, 99f);
 
                 if (FargowiltasSouls.LoadWIP)
                 {
@@ -941,6 +941,7 @@ namespace FargowiltasSouls
                                 spirit.BiteTimer = -90; //cooldown
 
                                 // dash away otherwise it's bullshit
+                                
                                 npc.velocity = -npc.SafeDirectionTo(victim.Center) * 12;
                                 victim.immune = true;
                                 victim.immuneTime = Math.Max(victim.immuneTime, 30);

@@ -114,7 +114,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
                 float spread = MathHelper.Pi / 24 * (3 - player.ownedProjectileCounts[Type]);
                 float randRot = Main.rand.NextFloat(-spread, spread);
 
-                if (FargoSoulsUtil.HostCheck)
+                if (Projectile.owner == Main.myPlayer)
                     FargoSoulsUtil.NewProjectileDirectSafe(Projectile.GetSource_FromAI(), Projectile.Center, vel.RotatedBy(randRot),
                         ModContent.ProjectileType<TomeShot>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 

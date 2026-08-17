@@ -260,7 +260,7 @@ JammedBuff: {
 
 BoneFractureBuff: {
 	// DisplayName: Bone Fracture
-	// Description: Your arms feel sluggish
+	// Description: Item speed reduced
 }
 
 LightningRodBuff: {
@@ -383,11 +383,6 @@ SwarmingBuff: {
 	Description: 蜂群正从四面八方向你发起进攻！
 }
 
-ThiefCDBuff: {
-	DisplayName: 偷窃冷却
-	Description: 你的物品现在不会再次被偷了
-}
-
 UnluckyBuff: {
 	DisplayName: 霉运
 	Description: 你感觉你现在相当倒霉
@@ -436,11 +431,6 @@ PlanterasChildBuff: {
 PungentEyeballBuff: {
 	DisplayName: 尖刻眼球
 	Description: 尖刻眼球将会保护你
-}
-
-RainbowSlimeBuff: {
-	DisplayName: 彩虹史莱姆
-	Description: 彩虹史莱姆将会保护你
 }
 
 SaucerMinionBuff: {
@@ -571,21 +561,6 @@ MoonBowBuff: {
 TwinsInstallBuff: {
 	DisplayName: 双子负载
 	Description: 诅咒狱火和灵液的效果
-}
-
-WretchedHexBuff: {
-	DisplayName: 诅咒之魔
-	Description: 暗影焰触手伤害大幅提升，但速度和防御大幅下降
-}
-
-CorruptedBuff: {
-	DisplayName: 凋零
-	Description: 你已凋零
-}
-
-CorruptedBuffForce: {
-	DisplayName: 凋零（力级）
-	Description: 你已凋零
 }
 
 JungleMimicSummonBuff: {
@@ -807,4 +782,9 @@ DestroyerWhipDebuff: {
 SoulMinionBuff: {
 	// DisplayName: Drifted Spirit
 	// Description: The drifted spirits will fight for you
+}
+
+GuttedHeartCDBuff: {
+	// DisplayName: Gutted Heart Cooldown
+	// Description: Your creeper shield is reforming
 }

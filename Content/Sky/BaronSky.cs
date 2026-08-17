@@ -17,17 +17,26 @@ namespace FargowiltasSouls.Content.Sky
 {
     public class BaronSky : CustomSky
     {
-        #region Lightnings
-        public struct SkyBolt
+        #region Sky bolts
+        public struct SkyBolt(int time, Vector2 position, Vector2 scale, Vector2 offset)
         {
-            public int TimeLeft;
-            public Vector2 Scale;
-            public Vector2 Position;
-            public Vector2 NoiseOffset;
+            public int TimeLeft = time;
+            public int MaxTime = time;
+            public Vector2 Position = position;
+            public Vector2 Scale = scale;
+            public Vector2 Offset = offset;
+            public float Opacity;
+
+            public void Update()
+            {
+                TimeLeft--;
+                Opacity = MathF.Sin(TimeLeft / (float)MaxTime);
+            }
         }
 
         public int SkyBoltTimer;
         public int SkyBoltMaxTime;
+        public const int SkyBoltMax = 200;
         public List<SkyBolt> Bolts = [];
         #endregion
 
@@ -50,9 +59,13 @@ namespace FargowiltasSouls.Content.Sky
 
         public override void OnLoad()
         {
+            if (Main.dedServ)
+                return;
+
             Texture = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Sky/BaronSky");
         }
 
+        public override float GetCloudAlpha() => MathHelper.Lerp(1, 0, intensity);
         public override Color OnTileColor(Color inColor) => Color.Lerp(inColor, SkyColor, intensity - 0.25f);
 
         public override void Update(GameTime gameTime)
@@ -63,17 +76,17 @@ namespace FargowiltasSouls.Content.Sky
             bool active = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()) || b.baronMonolith > 0;
             if (active)
             {
-                if (++SkyBoltTimer > SkyBoltMaxTime)
-                {
-                    SkyBoltTimer = 0;
-                    SkyBoltMaxTime = Main.rand.Next(15, 45);
-
-                    CreateSkyBolt();
-                }
-
                 intensity += increment;
                 if (intensity > 1)
                     intensity = 1;
+
+                if (++SkyBoltTimer > SkyBoltMaxTime)
+                {
+                    SkyBoltTimer = 0;
+                    SkyBoltMaxTime = Main.rand.Next(10, 20);
+
+                    CreateSkyBolt();
+                }
             }
             else
             {
@@ -90,27 +103,32 @@ namespace FargowiltasSouls.Content.Sky
 
             if (SkyManager.Instance["Ambience"].IsActive()) // FUCK YOOOOUUUUUU
                 SkyManager.Instance.Deactivate("Ambience");
+
+            UpdateBolts();
         }
 
         #region Draw
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
-            Color color = GetSkyColor(Color.Transparent) * 0.35f;
-
-
-            DrawGradient(spriteBatch);
             if (maxDepth >= 0 && minDepth < 0)
             {
                 DrawDarkenBackground(spriteBatch, minDepth, maxDepth);
-                DrawLightningClouds(spriteBatch, minDepth, maxDepth);
-
-                UpdateAndDrawBolts();
             }
 
-        }
-        #endregion
+            if (minDepth >= 10 && maxDepth <= float.MaxValue)
+            {
+                DrawGradient(spriteBatch);
+            }
 
-        #region Helper Methods
+            if (minDepth >= 0 && maxDepth <= float.MaxValue)
+            {
+                DrawGradient(spriteBatch); // don't remove that. it just works, okay?
+
+                DrawLightningClouds(spriteBatch, minDepth, maxDepth);
+                DrawBolts();
+            }
+        }
+
         void DrawDarkenBackground(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             var pixel = TextureAssets.MagicPixel.Value;
@@ -125,7 +143,7 @@ namespace FargowiltasSouls.Content.Sky
             var texture = Texture.Value;
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
-            spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.65f);
+            spriteBatch.Draw(texture, fullScreen, SkyColor * intensity * 0.5f);
         }
 
         void DrawLightningClouds(SpriteBatch spriteBatch, float minDepth, float maxDepth)
@@ -137,70 +155,78 @@ namespace FargowiltasSouls.Content.Sky
             clouds.SetTexture(FargoAssets.TurbulentNoise, 1);
             clouds.TrySetParameter("mainColor", (Color.Lerp(Color.DarkGray, SkyColor, 0.65f)).ToVector4());
             clouds.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-            clouds.TrySetParameter("screenPosition", Main.screenPosition);
-            clouds.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
+            clouds.TrySetParameter("opacity", intensity);
 
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Texture, BlendState.AlphaBlend, null, null, null, clouds.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, clouds.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
             spriteBatch.Draw(pixel, fullScreen, Color.White);
-            spriteBatch.ResetToDefault();
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
+        #endregion
 
+        #region Helper Methods
         void CreateSkyBolt()
         {
-            if (Main.dedServ)
+            if (Main.dedServ || Bolts.Count > 200)
                 return;
 
-            int count = Main.rand.Next(1, 3);
+            int count = Main.rand.Next(0, 4);
+            Vector2 spawnPos = Main.LocalPlayer.Center;
+            Vector2 screenPos = Main.ScreenSize.ToVector2();
+
             for (int i = 0; i < count; i++)
             {
-                var bolt = new SkyBolt()
-                {
-                    TimeLeft = 40,
-                    Scale = new Vector2(Main.rand.NextFloat(1, 2), Main.rand.NextFloat(0.5f, 0.8f)),
-                    Position = Main.rand.NextVector2FromRectangle(new(0, 0, Main.screenWidth, Main.screenHeight / 7)),
-                    NoiseOffset = Main.rand.NextVector2Circular(0.5f, 0.5f)
-                };
+                Vector2 position = new(Main.rand.Next(Main.screenWidth), Main.rand.Next(100));
 
+                var bolt = new SkyBolt(20, position, new Vector2(2f, 0.5f), Main.rand.NextVector2Circular(10, 10));
                 Bolts.Add(bolt);
             }
         }
 
-        void UpdateAndDrawBolts()
+        void UpdateBolts()
         {
             if (Main.dedServ)
                 return;
 
             Bolts.RemoveAll(bolt => bolt.TimeLeft <= 0);
 
-            //Texture2D boltTexture = ModContent.Request<Texture2D>("Terraria/Images/Misc/VortexSky/Bolt").Value;
-            //Vector2 origin = boltTexture.Size() / 2;
+            for (int i = 0; i < Bolts.Count; i++)
+            {
+                SkyBolt updatedBolt = Bolts[i];
+                updatedBolt.Update();
+                Bolts[i] = updatedBolt;
+            }
+        }
+
+        void DrawBolts()
+        {
+            if (Main.dedServ)
+                return;
 
             var spriteBatch = Main.spriteBatch;
             var texture = FargoAssets.BloomTexture.Value;
             Vector2 origin = texture.Size() / 2;
 
-            for (int i = 0; i < Bolts.Count; i++)
+            var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyBoltShader");
+            shader.SetTexture(FargoAssets.CrustyNoise, 1);
+
+            shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
+            shader.TrySetParameter("mainColor", Color.Violet.ToVector4() * intensity);
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, shader.WrappedEffect, FargoSoulsUtil.VanillaTransformationMatrix);
+
+            foreach (var bolt in Bolts)
             {
-                SkyBolt updatedBolt = Bolts[i];
-                updatedBolt.TimeLeft--;
+                shader.TrySetParameter("opacity", bolt.Opacity);
+                shader.TrySetParameter("offset", bolt.Offset);
 
-                Bolts[i] = updatedBolt;
-
-                float opacity = MathF.Sin(Bolts[i].TimeLeft * MathHelper.Pi / 50);
-
-                var shader = ShaderManager.GetShader("FargowiltasSouls.BaronSkyBoltShader");
-                shader.SetTexture(FargoAssets.TurbulentNoise, 1);
-                shader.TrySetParameter("globalTime", Main.GlobalTimeWrappedHourly);
-                shader.TrySetParameter("opacity", opacity);
-                shader.TrySetParameter("randOffset", Bolts[i].NoiseOffset);
-                shader.TrySetParameter("mainColor", Color.Violet.ToVector4());
-
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Texture, BlendState.Additive, null, null, null, shader.WrappedEffect, Main.BackgroundViewMatrix.EffectMatrix);
-                spriteBatch.Draw(texture, Bolts[i].Position, null, Color.White, 0, origin, Bolts[i].Scale, SpriteEffects.None, 0);
-                Main.spriteBatch.ResetToDefault();
+                spriteBatch.Draw(texture, bolt.Position, null, Color.White, 0, origin, bolt.Scale, SpriteEffects.None, 0);
             }
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
         }
         #endregion
     }

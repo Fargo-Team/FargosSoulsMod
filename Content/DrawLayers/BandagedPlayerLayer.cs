@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class BandagedPlayerLayer : PlayerDrawLayer
     {
@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
         {
             Player player = drawInfo.drawPlayer;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            Texture2D bandagedPlayer = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/BandagedPlayer").Value;
+            Texture2D bandagedPlayer = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/BandagedPlayer").Value;
             if (++modPlayer.BandageFrameCounter >= 7)
             {
                 modPlayer.BandageFrameCounter = 0;

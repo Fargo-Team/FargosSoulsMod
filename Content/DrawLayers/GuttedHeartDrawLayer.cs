@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class GuttedHeartDrawLayer : PlayerDrawLayer
     {
@@ -50,7 +50,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             const float scale = 1f;
 
             int extra = modPlayer.SoulofTheMaster ? 2 : modPlayer.PureHeart ? 1 : 0;
-            Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GuttedCreeperSmall" + extra).Value;
+            Texture2D texture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GuttedCreeperSmall" + extra).Value;
             Rectangle rectangle = new(0, 0, texture.Width, texture.Height);
             Vector2 origin2 = rectangle.Size() / 2f;
 

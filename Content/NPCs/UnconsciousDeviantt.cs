@@ -134,9 +134,8 @@ namespace FargowiltasSouls.Content.NPCs
                 NPC.velocity.X += NPC.ai[1] * NPC.spriteDirection;
                 NPC.netUpdate = true;
 
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                 {
-                    s.Volume = Main.gamePaused ? 0 : 1;
                     s.Position = NPC.Center;
 
                     if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)

@@ -223,9 +223,6 @@ namespace FargowiltasSouls.Core.Globals
                 retval = false;
             }
 
-            if (npc.buffImmune[BuffID.Venom])
-                npc.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
-
             if (SinisterIconBoss(npc))
             {
                 if (!Main.player.Any(p => p.Alive() && p.HasEffect<SinisterIconDropsEffect>()))

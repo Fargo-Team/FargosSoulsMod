@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
@@ -91,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             const int damageCap = 999;
             const int cooldown = 900; //15s
-            if (ReflectingTimer <= 0 && player.GetCooldown<AncientHallowMinion>() <= 0)
+            if (ReflectingTimer <= 0 && !player.HasBuff(ModContent.BuffType<HallowCooldownBuff>()))
             {
                 foreach (Projectile p in Main.projectile.Where(p => p.active && p.hostile && p.Distance(player.MountedCenter) < 80 && p.damage <= damageCap &&
                 ProjectileLoader.CanDamage(p) != false && ProjectileLoader.CanHitPlayer(p, player) && FargoSoulsUtil.CanDeleteProjectile(p)))
@@ -108,7 +109,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                     SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/parrynmuse") with { Volume = 0.6f }, p.Center);
                     Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, 20 * Projectile.Center.AngleTo(p.Center).ToRotationVector2(), ModContent.ProjectileType<HallowReflectStar>(), Projectile.damage * 2, Projectile.knockBack * 2, player.whoAmI);
 
-                    player.SetCooldown<AncientHallowMinion>(cooldown);
+                    player.AddBuff(ModContent.BuffType<HallowCooldownBuff>(), cooldown);
                     if (player.ForceEffect<AncientHallowMinion>()) //wiz effect gives iframes
                     {
                         int iframes = player.longInvince ? 45 : 30;
@@ -133,9 +134,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 ReflectingTimer--;
                 return;
             }
-            else player.IncrementCooldownTowards<AncientHallowMinion>(-1, 0);
-
-            CooldownBarManager.Activate("AncientHallowReflect", FargoAssets.GetTexture2D("Content/Items/Accessories/Enchantments", "AncientHallowEnchant").Value, Color.Silver, () => player.GetCooldown<AncientHallowMinion>() / cooldown, true, activeFunction: player.HasEffect<AncientHallowMinion>);
 
             //todo: add semi-line of sight checks like prisma has
             NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));

@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public override void OnKill(int timeLeft)
         {
             Player player = Main.player[Projectile.owner];
-            if (player.HasEffect<PalmwoodEffect>() && player.HasEffectEnchant<PalmwoodEffect>() && FargoSoulsUtil.HostCheck)
+            if (player.HasEffect<PalmwoodEffect>() && player.HasEffectEnchant<PalmwoodEffect>() && Projectile.owner == Main.myPlayer)
             {
                 if (player.whoAmI == Main.myPlayer)
                 {

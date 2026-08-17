@@ -205,7 +205,7 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	DisplayName: Curse of the Moon
-	Description: The moon's wrath consumes you
+	Description: The moon's wrath consumes you, defense, damage reduction, damage and critical strike chance reduced
 }
 
 DefenselessBuff: {
@@ -244,7 +244,7 @@ GodEaterBuff: {
 
 HexedBuff: {
 	DisplayName: Hexed
-	Description: Your attacks heal enemies
+	Description: Your attacks heal your hexer
 }
 
 IvyVenomBuff: {
@@ -260,7 +260,7 @@ JammedBuff: {
 
 BoneFractureBuff: {
 	DisplayName: Bone Fracture
-	Description: Your arms feel sluggish
+	Description: Item speed reduced
 }
 
 LightningRodBuff: {
@@ -276,7 +276,7 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: Low Ground
-	Description: No hooks, cannot stand on platforms or liquids
+	Description: Cannot use hooks or flying mounts, cannot stand on platforms or liquids
 }
 
 LowGroundEridanusBuff: {
@@ -286,7 +286,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	DisplayName: Marked for Death
-	Description: Just don't get hit
+	Description: Increased damage taken
 }
 
 MidasBuff: {
@@ -316,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	DisplayName: Oceanic Maul
-	Description: Defensive stats and max life are savaged
+	Description: Savaged defense, bleed
 	LifeUp: +5 max life
 	LifeDown: -5 max life
 }
@@ -369,12 +369,12 @@ ShadowflameBuff: {
 
 SmiteBuff: {
 	DisplayName: Smite
-	Description: Increased damage taken by 20%, dodge effects don't work
+	Description: Increased damage taken, cannot use dodge effects
 }
 
 SqueakyToyBuff: {
 	DisplayName: Squeaky Toy
-	Description: Your attacks are squeaky toys!
+	Description: Your attacks are harmless!
 }
 
 StunnedBuff: {
@@ -385,11 +385,6 @@ StunnedBuff: {
 SwarmingBuff: {
 	DisplayName: Swarming
 	Description: Hornets are attacking from every direction!
-}
-
-ThiefCDBuff: {
-	DisplayName: Thief Cooldown
-	Description: Your items cannot be stolen again yet
 }
 
 UnluckyBuff: {
@@ -440,11 +435,6 @@ PlanterasChildBuff: {
 PungentEyeballBuff: {
 	DisplayName: Glooming Lantern
 	Description: The Glooming Lantern will protect you
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Rainbow Slime
-	Description: The Rainbow Slime will protect you
 }
 
 SaucerMinionBuff: {
@@ -575,21 +565,6 @@ MoonBowBuff: {
 TwinsInstallBuff: {
 	DisplayName: Twins Install
 	Description: Effects of Cursed Inferno and Ichor
-}
-
-WretchedHexBuff: {
-	DisplayName: Wretched Hex
-	Description: Shadowflame tentacles and vastly increased damage, but vastly decreased speed and defenses
-}
-
-CorruptedBuff: {
-	DisplayName: Withered
-	Description: You have withered
-}
-
-CorruptedBuffForce: {
-	DisplayName: Withered (Force)
-	Description: You have withered
 }
 
 JungleMimicSummonBuff: {
@@ -811,4 +786,9 @@ DestroyerWhipDebuff: {
 SoulMinionBuff: {
 	DisplayName: Drifted Spirit
 	Description: The drifted spirits will fight for you
+}
+
+GuttedHeartCDBuff: {
+	DisplayName: Gutted Heart Cooldown
+	Description: Your creeper shield is reforming
 }

@@ -278,9 +278,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     Vineburst();
                 }
-                if (LumUtils.AnyProjectiles(ModContent.ProjectileType<PlanteraSpikevine>()))
+                foreach (var projectile in Main.ActiveProjectiles)
                 {
-                    npc.velocity *= 0f;
+                    if (projectile.Alive() && projectile.type == ModContent.ProjectileType<PlanteraSpikevine>())
+                        npc.velocity *= 0f;
+       
                 }
                 if (RingTossTimer == 360 + 60)
                 {

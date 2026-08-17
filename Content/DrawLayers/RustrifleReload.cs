@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class RustrifleReload : PlayerDrawLayer
     {
@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
 
                 Vector2 pos = player.Center - Main.screenPosition;
 
-                Texture2D barTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RustrifleReloadBar", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D barTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RustrifleReloadBar", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle barRectangle = barTexture.Bounds;
 
                 Vector2 offset = (Vector2.UnitY * 150 * player.gravDir).RotatedBy(-drawInfo.rotation);
@@ -37,7 +37,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 DrawData bar = new(barTexture, barPos.Floor(), barRectangle, Color.White, player.gravDir < 0 ? MathHelper.Pi - drawInfo.rotation : 0f - drawInfo.rotation, barRectangle.Size() / 2, 1, SpriteEffects.None, 0);
                 drawInfo.DrawDataCache.Add(bar);
 
-                Texture2D zoneTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RustrifleReloadZone", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D zoneTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RustrifleReloadZone", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle zoneRectangle = zoneTexture.Bounds;
 
 
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 DrawData zone = new(zoneTexture, zonePos.Floor(), zoneRectangle, Color.White, player.gravDir < 0 ? MathHelper.Pi - drawInfo.rotation : 0f - drawInfo.rotation, zoneRectangle.Size() / 2, 1, SpriteEffects.None, 0);
                 drawInfo.DrawDataCache.Add(zone);
 
-                Texture2D sliderTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RustrifleReloadSlider", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D sliderTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RustrifleReloadSlider", AssetRequestMode.ImmediateLoad).Value;
                 Rectangle sliderRectangle = sliderTexture.Bounds;
 
                 float ReloadProgress = NavalRustrifle.ReloadProgress(modPlayer.RustRifleTimer);

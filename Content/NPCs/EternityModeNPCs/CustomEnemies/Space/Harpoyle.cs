@@ -25,7 +25,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         public override void SetDefaults()
         {
             NPC.friendly = false;
-            NPC.lifeMax = 120;
+            NPC.lifeMax = 150;
             NPC.aiStyle = -1;
             NPC.width = 40;
             NPC.height = 40;
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space
         }
         public override float SpawnChance(NPCSpawnInfo spawnInfo)
         {
-            return SpawnCondition.Sky.Chance * 0.1f;
+            return SpawnCondition.Sky.Chance * 0.25f;
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {

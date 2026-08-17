@@ -101,7 +101,7 @@ StardustEffect: {
 	Tooltip:
 		'''
 		Freezes time for 6 seconds
-		While time is frozen, your minions will continue to attack
+		While time is frozen, you and your minions are able to attack
 		90 second cooldown
 		'''
 }
@@ -140,6 +140,8 @@ RemoteLightningEffect: {
 	Tooltip:
 		'''
 		Rain lightning on the cursor, dealing massive damage to enemies and players
+		Taking damage from your lightning supercharges you for 20 seconds
+		While charged, you have increased movement and attack speed and summon 3 probes to fight for you
 		12 second cooldown
 		'''
 }

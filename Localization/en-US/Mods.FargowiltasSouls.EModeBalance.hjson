@@ -22,7 +22,9 @@ MoonsDrops: Bosses and minibosses drop no items until wave {0}
 MoonsWaves: Dying decreases wave progress
 WhipStack: Tag damage has reduced effect when stacked
 DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
+ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
+Ironskin: Defense reduced to 4 before Hardmode
 ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: Damage of minions diminishes when summoning over 3 copies (effect caps at 12)
 SummonMulticlass: Summon damage decreases when you attack using other classes (except in OOA)

@@ -22,7 +22,9 @@ MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
 WhipStack: 标记伤害堆叠时效果降低
 DefensePrefix: 词缀效果调整：+5 最大生命值，但困难模式前从词缀获得的防御-1
+// ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 ViolentPrefix: 词缀效果调整：不再增加近战攻速，但增加全职业攻速
+// Ironskin: Defense reduced to 4 before Hardmode
 ManaPots: 魔力疾病期间无法使用，但是恢复速度提升50%
 MinionStack: 同时召唤超过3个相同召唤物时，它们的伤害会降低（超过12个后不再降低）
 SummonMulticlass: 当你使用其他职业的武器攻击时，召唤伤害降低（在撒旦军队中除外）

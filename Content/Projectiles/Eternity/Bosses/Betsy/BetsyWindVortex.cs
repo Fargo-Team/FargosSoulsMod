@@ -49,9 +49,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (progress > 0)
                 progress = 0;
 
-            SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true }, Projectile.Center, delegate (ActiveSound s)
+            SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
             {
-                s.Volume = Main.gamePaused ? 0 : MathHelper.Lerp(0, 2, 1 + (progress / 3));
+                s.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
                 s.Position = Projectile.Center;
                 if (Main.gameMenu || !Projectile.Alive())
                     return false;

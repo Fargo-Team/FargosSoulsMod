@@ -205,7 +205,7 @@ ClippedWingsBuff: {
 
 CurseoftheMoonBuff: {
 	DisplayName: Проклятие Луны
-	Description: Гнев Луны поглощает вас
+	Description: Гнев Луны поглощает вас, уменьшает защиту, сопротивление урону, урон и шанс крит. атаки
 }
 
 DefenselessBuff: {
@@ -244,7 +244,7 @@ GodEaterBuff: {
 
 HexedBuff: {
 	DisplayName: Сглаз
-	Description: Ваши атаки лечат врагов
+	Description: Ваши атаки лечат сглазившего вас врага
 }
 
 IvyVenomBuff: {
@@ -260,7 +260,7 @@ JammedBuff: {
 
 BoneFractureBuff: {
 	DisplayName: Перелом
-	Description: Ваши руки стали вялыми
+	Description: Скорость использования предмета замедлена
 }
 
 LightningRodBuff: {
@@ -276,7 +276,7 @@ LihzahrdBlessingBuff: {
 
 LowGroundBuff: {
 	DisplayName: Заземление
-	Description: Вы не можете пользоваться крюком, стоять на платформах или жидкостях
+	Description: Вы не можете пользоваться крюками или летающими средствами перемещания, стоять на платформах или жидкостях
 }
 
 LowGroundEridanusBuff: {
@@ -286,7 +286,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	DisplayName: Метка смерти
-	Description: Просто не получайте урона
+	Description: Получаемый урон увеличен
 }
 
 MidasBuff: {
@@ -369,12 +369,12 @@ ShadowflameBuff: {
 
 SmiteBuff: {
 	DisplayName: Поражение
-	Description: Вы получаете на 20% больше урона, увороты не действуют
+	Description: Вы получаете больше урона, уклонения не действуют
 }
 
 SqueakyToyBuff: {
 	DisplayName: Игрушка-пищалка
-	Description: Ваше оружие стало вести себя словно игрушка-пищалка!
+	Description: Ваше оружие не наносит урона!
 }
 
 StunnedBuff: {
@@ -385,11 +385,6 @@ StunnedBuff: {
 SwarmingBuff: {
 	DisplayName: Рой
 	Description: Шершни атакуют со всех сторон!
-}
-
-ThiefCDBuff: {
-	DisplayName: Перезарядка воровства
-	Description: Ваши вещи пока не могут быть украдены
 }
 
 UnluckyBuff: {
@@ -440,11 +435,6 @@ PlanterasChildBuff: {
 PungentEyeballBuff: {
 	DisplayName: Мрачный фонарь
 	Description: Мрачный фонарь защищает вас
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Радужный слизень
-	Description: Радужный слизень защищает вас
 }
 
 SaucerMinionBuff: {
@@ -575,21 +565,6 @@ MoonBowBuff: {
 TwinsInstallBuff: {
 	DisplayName: Установка близнецов
 	Description: Эффекты проклятья ада и ихора
-}
-
-WretchedHexBuff: {
-	DisplayName: Скверное заклинание
-	Description: Щупальца теневого пламени и значительно увеличенный урон, но значительно сниженная скорость и защита
-}
-
-CorruptedBuff: {
-	DisplayName: Увядание
-	Description: Вы увяли
-}
-
-CorruptedBuffForce: {
-	DisplayName: Увядание (Артефакт)
-	Description: Вы увяли
 }
 
 JungleMimicSummonBuff: {
@@ -811,4 +786,9 @@ DestroyerWhipDebuff: {
 SoulMinionBuff: {
 	DisplayName: Дрейфующий дух
 	Description: Дрейфующий дух сражается за вас
+}
+
+GuttedHeartCDBuff: {
+	DisplayName: Перезарядка выпотрошенного сердца
+	Description: Ваш щит из зрящих восстанавливается
 }

@@ -13,6 +13,7 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;
+            BuffID.Sets.GrantImmunityWith[Type] = [BuffID.Venom];
             Main.pvpBuff[Type] = true;
         }
 

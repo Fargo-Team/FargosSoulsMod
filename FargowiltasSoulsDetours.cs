@@ -13,6 +13,7 @@ using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -525,7 +526,7 @@ namespace FargowiltasSouls
             Vector2 anchorPosition = new Vector2(18f, (float)(Main.screenHeight - 116 - 22) - upBump);
             Color color = new Microsoft.Xna.Framework.Color(b, b, b, 255);
             upBump += 32f;
-            if (MenuLoader.CurrentMenu is FargoMenuScreen)
+            if (MenuLoader.CurrentMenu is FargoMenuScreen /*or BaronMenuScreen*/)
             {
                 if (!WorldGen.drunkWorldGen && Main.menuMode == 0)
                 {
@@ -897,7 +898,7 @@ namespace FargowiltasSouls
             if (!Main.gameMenu && Main.LocalPlayer.FargoSouls().BloodthirstyObstruction != 0f)
             {
                 Color color = Color.Lerp(Color.Black, Color.Red, 0.2f) * Main.LocalPlayer.FargoSouls().BloodthirstyObstruction;
-                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
+                Texture2D orb = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/RedObfuscation", AssetRequestMode.ImmediateLoad).Value;
                 int num = orb.Width;
                 int num2 = 10;
                 Rectangle rect = Main.LocalPlayer.getRect();

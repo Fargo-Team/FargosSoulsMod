@@ -158,5 +158,6 @@ namespace FargowiltasSouls.Assets.Sounds
 
         // Enemies
         public static readonly SoundStyle SnowElementalCharge = new SoundStyle(SoundsPath + "Enemies/SnowElementalCharge");
+        public static readonly SoundStyle RavenSwoop = new SoundStyle(SoundsPath + "Enemies/RavenSwoop");
     }
 }

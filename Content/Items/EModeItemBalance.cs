@@ -673,12 +673,17 @@ namespace FargowiltasSouls.Content.Items
                 case ItemID.WrathPotion:
                 case ItemID.RagePotion:
                 case ItemID.InfernoPotion:
-                    if (!NPC.downedBoss2)
-                    {
-                        balanceTextKeys = ["EarlyPotions"];
-                        return EModeChange.Nerf;
-                    }
-                    return EModeChange.None;
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotions"];
+                    return EModeChange.Nerf;
+
+
+                case ItemID.IronskinPotion:
+                    if (Main.hardMode)
+                        return EModeChange.None;
+                    balanceTextKeys = ["Ironskin"];
+                    return EModeChange.Nerf;
 
                 #endregion Potions
 
@@ -887,9 +892,13 @@ namespace FargowiltasSouls.Content.Items
                     ItemBalance(tooltips, EModeChange.ReworkNerf, "WhipSpeed");*/
                 ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
             }
-            if (item.prefix == PrefixID.Warding && !Main.hardMode)
+            if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)
             {
                 ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
+            }
+            if (item.prefix is PrefixID.Hard or PrefixID.Armored)
+            {
+                ItemBalance(tooltips, EModeChange.Nerf, "ArmoredPrefix");
             }
             if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {

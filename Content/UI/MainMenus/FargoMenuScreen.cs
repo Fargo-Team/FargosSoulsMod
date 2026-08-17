@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Sky;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -8,7 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.UI
+namespace FargowiltasSouls.Content.UI.MainMenus
 {
     public class FargoMenuScreen : ModMenu
     {
@@ -38,6 +37,7 @@ namespace FargowiltasSouls.Content.UI
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
             //drawColor = Color.Cyan; // Changes the draw color of the logo
+            drawColor = Color.White;
             return true;
         }
 

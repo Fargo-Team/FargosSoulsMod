@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class GoldShellDrawLayer : PlayerDrawLayer
     {
@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             if (shelled && animTimer < 40) //forming anim
             {
                 frame = (int)MathHelper.Lerp(0, 10, animTimer / 40f);
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellForming", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShellForming", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Frame(verticalFrames: 10, frameY: frame);
 
                 pos += new Vector2(1, -1); //why are you offset
@@ -38,12 +38,12 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
             else if (!shelled && animTimer > 0) //disappearing anim
             {
                 frame = (int)MathHelper.Lerp(9, 0, animTimer / 40f);
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShellVanish", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShellVanish", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Frame(verticalFrames: 9, frameY: frame);
             }
             else
             {
-                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/PlayerDrawLayers/GoldShell", AssetRequestMode.ImmediateLoad).Value;
+                shell = ModContent.Request<Texture2D>("FargowiltasSouls/Content/DrawLayers/GoldShell", AssetRequestMode.ImmediateLoad).Value;
                 rect = shell.Bounds;
             }
 

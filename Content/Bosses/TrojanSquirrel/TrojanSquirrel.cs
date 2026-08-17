@@ -2,6 +2,7 @@ using Fargowiltas.Content.Items.Weapons;
 using Fargowiltas.Content.NPCs.SquirrelNPC;
 using FargowiltasSouls.Assets.Particles;
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Items.Accessories;
@@ -366,7 +367,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         float speed = Main.rand.NextFloat(4, 24);
                         Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                         Vector2 pos = NPC.Bottom - Vector2.UnitY * 10;
-                        Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                        Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.98f);
                         p.Spawn();
                     }
                     Jumping = false;
@@ -512,10 +513,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (!playedLoop)
                             {
                                 playedLoop = true;
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true }, NPC.Center, delegate (ActiveSound s)
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                                 {
                                     s.Position = NPC.Center;
-                                    s.Volume = Main.gamePaused ? 0 : 0.8f;
+                                    s.Volume = 0.8f;
                                     if (Main.gameMenu || !NPC.active || State != 0 || NPC.localAI[0] <= 0)
                                     {
                                         playedLoop = false;
@@ -526,14 +527,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 });
                             }
 
-                            if (NPC.localAI[0] % 5 == 0)
+                            if (NPC.localAI[0] % 2 == 0)
                             {
                                 Vector2 vel = (-NPC.velocity).RotatedByRandom(MathHelper.Pi / 11f);
                                 vel /= 2;
 
-                                Vector2 pos = NPC.Bottom - Vector2.UnitY * -5;
+                                Vector2 pos = NPC.Bottom - Vector2.UnitY * 15;
 
-                                Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 60, 0.65f, 0.02f, Main.rand.NextFloat(MathF.Tau / 4));
+                                Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
                                 p.Spawn();
                             }
 
@@ -547,9 +548,9 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (NPC.localAI[0] == 0f)
                                 NPC.TargetClosest(false);
 
-                            if (WorldSavingSystem.EternityMode && head == null && NPC.localAI[0] % 3 == 0 && FargoSoulsUtil.HostCheck)
+                            if (WorldSavingSystem.EternityMode && head == null && NPC.localAI[0] % 9 == 0 && FargoSoulsUtil.HostCheck)
                             {
-                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Top.X, NPC.Top.Y, Main.rand.NextFloat(-5, 5), Main.rand.NextFloat(-3),
+                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Top.X, NPC.Center.Y, Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-3),
                                     Main.rand.Next(326, 329), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
                                 if (p != Main.maxProjectiles)
                                     Main.projectile[p].timeLeft = 90;
@@ -681,7 +682,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         AnimationLengthOverride = threshold;
                         AnimationLengthOverride -= 45;
-                        AnimationLengthOverride = Math.Max(15, AnimationLengthOverride);
+                        AnimationLengthOverride = Math.Max(WorldSavingSystem.MasochistModeReal ? 25 : 35, AnimationLengthOverride);
 
                         if (NPC.ai[3] != 0f) //telegraphing jump
                         {
@@ -781,7 +782,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 float speed = Main.rand.NextFloat(1, 2);
                                 Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                                 Vector2 pos = NPC.Bottom - Vector2.UnitY * 10 + Vector2.UnitX * Main.rand.NextFloat(-1, 1) * NPC.width * 0.7f;
-                                Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 160, 0.65f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                                Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 160, 0.65f, 0.98f);
                                 p.Spawn();
                             }
 
@@ -852,7 +853,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                 if (Main.rand.NextBool(6))
                 {
-                    Particle p = new SmokeParticle(Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height)), NPC.velocity * 0.9f - Vector2.UnitY * 6, Color.Gray, 50, 0.3f, 0.05f, Main.rand.NextFloat(MathF.Tau));
+                    Particle p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(new Rectangle((int)pos.X, (int)pos.Y, width, height)), NPC.velocity * 0.9f - Vector2.UnitY * 6, Color.Gray, 50, 0.3f, 1f);
                     p.Spawn();
                 }
             }
@@ -976,13 +977,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (Main.rand.NextBool(smokeAmount) && head == null)
             {
-                Particle p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 1f, 0.05f, rotationOffset);
+                Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 1f);
                 p.Spawn();
             }
 
             if (Main.rand.NextBool(3) && arms == null && head != null)
             {
-                Particle p = new SmokeParticle(armsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 0.05f, rotationOffset);
+                Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Gray * 3f, 50, 0.25f, 1f);
                 p.Spawn();
                 //Particle p2 = new SmokeParticle(armsmokepos * -1, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 0.05f);
                 //p2.Spawn();

@@ -368,15 +368,15 @@ namespace FargowiltasSouls //lets everything access it without using
 
             void FindClosest(bool boss)
             {
-                float range = detectionRange;
+                float range = detectionRange * detectionRange;
                 foreach (NPC n in Main.ActiveNPCs)
                 {
                     if (boss && !n.boss && n.type != NPCID.EaterofWorldsHead && n.type != NPCID.EaterofWorldsBody && n.type != NPCID.EaterofWorldsTail)
                         continue;
-                    if (n.CanBeChasedBy() && n.Distance(location) < range
+                    if (n.CanBeChasedBy() && n.DistanceSQ(location) < range
                         && (!lineCheck || Collision.CanHitLine(location, 0, 0, n.Center, 0, 0) || (ignoreSightForWallHackers && n.noTileCollide)))
                     {
-                        range = n.Distance(location);
+                        range = n.DistanceSQ(location);
                         closestNpc = n;
                     }
                 }
@@ -585,7 +585,8 @@ namespace FargowiltasSouls //lets everything access it without using
         {
             return Distance(Entity1.Hitbox, Entity2.Hitbox, SquareRoot);
         }
-        public static float RotationDifference(Vector2 from, Vector2 to) => (float)Math.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y);
+        public static float RotationDifference(Vector2 from, Vector2 to) => MathF.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y);
+        public static float RotationDifferenceAbs(Vector2 from, Vector2 to) => MathF.Abs(MathF.Atan2(to.Y * from.X - to.X * from.Y, from.X * to.X + from.Y * to.Y));
         public static Vector2 PredictiveAim(Vector2 startingPosition, Vector2 targetPosition, Vector2 targetVelocity, float shootSpeed, int iterations = 4)
         {
             float previousTimeToReachDestination = 0f;

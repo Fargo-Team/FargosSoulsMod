@@ -4420,3 +4420,13 @@ OmmatophoreStaff: {
 	DisplayName: Посох омматофора
 	Tooltip: Выпускает управляемые лучи из своего стебелька
 }
+
+SlimyBranch: {
+	// DisplayName: Slimy Branch
+	// Tooltip: Summons Escarghost
+}
+
+PortableAntColony: {
+	// DisplayName: Portable Ant Colony
+	// Tooltip: Summons Tyrantlion
+}

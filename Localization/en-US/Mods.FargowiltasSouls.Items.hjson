@@ -4387,3 +4387,13 @@ OmmatophoreStaff: {
 	DisplayName: Ommatophore Staff
 	Tooltip: Unleashes controllable beams from its stalk
 }
+
+SlimyBranch: {
+	DisplayName: Slimy Branch
+	Tooltip: Summons Escarghost
+}
+
+PortableAntColony: {
+	DisplayName: Portable Ant Colony
+	Tooltip: Summons Tyrantlion
+}

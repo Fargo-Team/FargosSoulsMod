@@ -161,7 +161,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         NPC.ai[1]++;
 
-                        int duration = 60 * 8;
+                        int duration = 60 * 4;
                         int freq = 80;
                         if (WorldSavingSystem.MasochistModeReal)
                         {

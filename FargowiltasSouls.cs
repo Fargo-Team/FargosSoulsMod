@@ -280,8 +280,6 @@ namespace FargowiltasSouls
             }
 
             //            PatreonMiscMethods.Load(this);
-
-            LoadDetours();
         }
 
         public override void Unload()
@@ -353,7 +351,6 @@ namespace FargowiltasSouls
 
             Instance = null;
 
-            UnloadDetours();
         }
 
         public override object Call(params object[] args) => ModCallManager.ProcessAllModCalls(this, args); // Our mod calls can be found in ModCalls.cs.

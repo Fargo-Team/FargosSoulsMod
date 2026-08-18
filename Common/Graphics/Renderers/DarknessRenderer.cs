@@ -41,7 +41,10 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 if (Main.gameMenu || EModeGlobalNPC.deviBoss == -1)
                     return false;
 
-                return Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
+                if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+                    return false;
+                NPC devi = Main.npc[EModeGlobalNPC.deviBoss];
+                return devi.ai[0] > -2; // not dead state
             }
         }
 

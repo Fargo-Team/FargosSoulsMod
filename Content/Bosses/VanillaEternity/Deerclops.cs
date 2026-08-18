@@ -73,8 +73,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-
-            npc.damage = (int)(npc.damage * 1.2f);
+            if (npc.damage < 26)
+                npc.damage = 26;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.1, MidpointRounding.ToEven);
         }
 
@@ -244,6 +244,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     if (TeleportTimer > TeleportThreshold + addedThreshold)
                                     {
                                         TeleportTimer = 0;
+                                        if (EnteredPhase3)
+                                        {
+                                            TeleportTimer = -TeleportThreshold / 2;
+                                        }
                                         npc.velocity.X = 0;
                                         npc.ai[0] = 4;
                                         npc.ai[1] = 0;
@@ -274,7 +278,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
 
                 case 1: //ice wave, npc.localai[1] counts them, attacks at ai1=30, last spike 52, ends at ai1=80
-
+                    
+                    if (EnteredPhase3)
+                    {
+                        HandsCheck = false;
+                        if (npc.localAI[1] == 1)
+                        {
+                            npc.localAI[1] = 2;
+                            npc.netUpdate = true;
+                        }
+                    }
+                        
                     if (HandsCheck)
                     {
                         if (!npc.HasPlayerTarget)
@@ -611,7 +625,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Frostburn, 90);
+            target.AddBuff(BuffID.Frostburn, 180);
             target.AddBuff(BuffID.BrokenArmor, 90);
             if (WorldSavingSystem.MasochistModeReal)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);

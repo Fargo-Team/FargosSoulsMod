@@ -2018,7 +2018,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.InsanityShadowHostile:
                 case ProjectileID.DeerclopsIceSpike:
                 case ProjectileID.DeerclopsRangedProjectile:
-                    target.AddBuff(BuffID.Frostburn, 150);
+                    target.AddBuff(BuffID.Frostburn, 180);
                     //target.AddBuff(BuffID.BrokenArmor, 90);
                     if (WorldSavingSystem.MasochistModeReal)
                         target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 900);

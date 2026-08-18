@@ -39,7 +39,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
             if (!spawned)
             {
                 spawned = true;
-                SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, Projectile.Center);
+                if (Projectile.ai[1] != 0)
+                    SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, Projectile.Center);
+                else
+                    SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew}, Projectile.Center);
             }
 
             if (Projectile.ai[1] == 0)
@@ -89,7 +92,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops
 
                     Projectile.velocity *= -1f;
 
-                    SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, Projectile.Center);
+                    SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Projectile.Center);
 
                     Projectile.ai[1] = 1;
                     Projectile.netUpdate = true;

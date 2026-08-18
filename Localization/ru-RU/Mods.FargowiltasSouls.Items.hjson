@@ -817,12 +817,9 @@ SquirrelCharm: {
 		    Враги излучают свет ночью
 		    Даёт авто-атаку предметам, не являющимся оружием
 		'''
-	VanityTooltip:
-		'''
-		Стойте неподвижно, чтобы подсветить ближайшие сокровища и врагов
-		Враги излучают свет ночью
-		Даёт авто-атаку предметам, не являющимся оружием
-		'''
+	// Squirrel: Increases max life by 40, but not to more than 400
+	// Owl: Spelunker and Shine Potion effect
+	// Bunny: +25% movement speed
 }
 
 BoxofGizmos: {

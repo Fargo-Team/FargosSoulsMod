@@ -244,13 +244,6 @@ namespace FargowiltasSouls.Content.Items
             {
                 return true;
             }
-            if (modPlayer.SquirrelCharm != null)
-            {
-                if (item.DamageType == DamageClass.Default && item.damage <= 0 && item.fishingPole <= 0)
-                {
-                    return true;
-                }
-            }
             return base.CanAutoReuseItem(item, player);
         }
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)

@@ -801,21 +801,12 @@ WoodEnchant: {
 }
 
 SquirrelCharm: {
-	DisplayName: Squirrel Charm
-	Tooltip:
-		'''
-		Increases max life by 40, but cannot exceed 400
-		Following effects also work passively from inventory or vanity slots:
-		    Stand still to expose nearby treasure and enemies
-		    Enemies emit light at night
-		    Grants autofire to non-weapon items
-		'''
-	VanityTooltip:
-		'''
-		Stand still to expose nearby treasure and enemies
-		Enemies emit light at night
-		Grants autofire to non-weapon items
-		'''
+	DisplayName: Woodland Charm
+	Tooltip: <right> in inventory to cycle carving
+	OwlName: Owl Charm
+	Squirrel: Increases max life by 40, but not to more than 400
+	Owl: Spelunker and Shine Potion effect
+	Bunny: +25% movement speed
 }
 
 BoxofGizmos: {

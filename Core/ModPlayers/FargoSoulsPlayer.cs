@@ -212,6 +212,9 @@ namespace FargowiltasSouls.Core.ModPlayers
                     activeSkills.Add(slot.Name);
             }
             tag.Add($"{Mod.Name}.{Player.name}.ActiveSkills", activeSkills);
+
+            tag.Add("SquirrelCharmMode", SquirrelCharmMode);
+
             Toggler.Save();
         }
 
@@ -243,6 +246,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                     break;
                 ActiveSkills[i] = savedSkills[i] == "Empty" ? null : AccessoryEffectLoader.AccessoryEffects.Find(x => x.Name == savedSkills[i]);
             }
+
+            SquirrelCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
         }
         public override void OnEnterWorld()
         {
@@ -555,7 +560,6 @@ namespace FargowiltasSouls.Core.ModPlayers
             HasJungleRose = false;
             Quicksanding = false;
             HaveCheckedAttackSpeed = false;
-            SquirrelCharm = null;
             OxygenTank = false;
             //IronEnchantShield = false;
             WizardedItem = null;

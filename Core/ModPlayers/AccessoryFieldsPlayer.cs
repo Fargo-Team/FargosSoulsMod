@@ -383,7 +383,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         #region expert accessories
         public bool UniverseCore;
-        public Item SquirrelCharm;
         public bool OxygenTank;
         #endregion
 
@@ -412,6 +411,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         public int WeaponUseTimer;
+
+        public int SquirrelCharmMode;
         #endregion
 
     }

@@ -7,18 +7,18 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.PlayerDrawLayers
+namespace FargowiltasSouls.Content.DrawLayers
 {
     public class SwordDrawLayer : PlayerDrawLayer
     {
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
         {
-            return SwordGlobalItem.BroadswordRework(drawInfo.drawPlayer.HeldItem) && drawInfo.drawPlayer.ItemAnimationActive;
+            return SwordGlobalItem.BroadswordRework(drawInfo.drawPlayer.HeldItem, drawInfo.drawPlayer) && drawInfo.drawPlayer.ItemAnimationActive;
         }
         public override Position GetDefaultPosition() => new Between(Terraria.DataStructures.PlayerDrawLayers.SolarShield, Terraria.DataStructures.PlayerDrawLayers.ArmOverItem);
 
         protected override void Draw(ref PlayerDrawSet drawInfo)
-        {
+        {       
             Item item = drawInfo.heldItem;
             Asset<Texture2D> t = TextureAssets.Item[item.type];
 
@@ -54,6 +54,12 @@ namespace FargowiltasSouls.Content.PlayerDrawLayers
                 Asset<Texture2D> g = TextureAssets.GlowMask[item.glowMask];
                 color = new(250, 250, 250, item.alpha);
                 drawInfo.DrawDataCache.Add(new DrawData(g.Value, position, null, color, rot, origin, scale, effects, 0));
+            }
+
+            if (item.ModItem != null && item.ModItem is SoulsItem && ModContent.RequestIfExists(item.ModItem.Texture + "_glow", out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
+            {
+                color = item.GetAlpha(Color.White);
+                drawInfo.DrawDataCache.Add(new DrawData(asset.Value, position, null, color, rot, origin, scale, effects, 0));
             }
         }
     }

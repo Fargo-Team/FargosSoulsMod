@@ -3,11 +3,15 @@ using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
@@ -27,6 +31,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<TikiEnchant>(),
                 ModContent.ItemType<SpectreEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 6, 9, 52));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -62,6 +69,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             tooltipColor = Color.Lerp(Color.Lerp(new(204, 45, 239), new(0, 80, 224), 0.5f), Color.LightGray, 0.3f);
             scaling = null;
             return SpiritTornadoEffect.BaseDamage(Main.LocalPlayer) * 2; //returns empowered storm damage
+        }
+
+        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        {
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale + 0.1f, SpriteEffects.None, 0);
+            return false;
         }
     }
     public class SpiritTornadoEffect : AccessoryEffect

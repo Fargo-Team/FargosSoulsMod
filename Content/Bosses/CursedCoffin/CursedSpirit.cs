@@ -45,6 +45,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
         public bool RotateToVelocity = true;
 
+        public bool SwitchSide = false;
+
         Vector2 LockVector1 = new();
 
         public static Asset<Texture2D> glowMask;
@@ -370,6 +372,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 case var _ when SlowChargeStates.Contains((float)coffin.StateMachine.CurrentState.Identifier):
                     if (!SlowChargeStates.Contains(State))
                     {
+                        SwitchSide = false;
                         Timer = 0;
                         AI3 = 0;
                         NPC.netUpdate = true;
@@ -458,7 +461,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 
 
-            if (Timer < 80)
+            if (Timer < 80 && !SwitchSide)
             {
                 LerpScale(0.8f, 0.4f);
                 LerpOpacity(0.5f, 0.4f);
@@ -471,51 +474,72 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
 
             Player player = Main.player[owner.target];
-            if (Timer <= 1)
+            if (Timer <= 0)
             {
                 AI3 = NPC.SafeDirectionTo(player.Center).ToRotation() + Main.rand.NextFloat(-MathHelper.PiOver2 * 0.6f, MathHelper.PiOver2 * 0.6f);
                 NPC.netUpdate = true;
                 // Get the corner with the biggest difference in angle to player (to make npc avoid player on course to the corner)
                 static float CrossProduct(Vector2 v1, Vector2 v2) => (v1.X * v2.Y) - (v1.Y * v2.X); // Ordering by cross product gives the biggest undirected angle difference between two vectors
-                List<Vector2> corners = CoffinArena.TopArenaCorners(NPC);
-                CursedCoffin coffin = owner.As<CursedCoffin>();
-                if (coffin.StateMachine.StateStack.Any() && coffin.StateMachine.CurrentState.Identifier == CursedCoffin.BehaviorStates.WavyShotSlam)
-                    LockVector1 = corners.OrderByDescending(x => x.Distance(player.Center)).First();
+                List<Vector2> corners;
+                if (state != CursedCoffin.BehaviorStates.RandomStuff)
+                {
+                    corners = CoffinArena.BottomArenaCorners(NPC);
+                }
                 else
-                    LockVector1 = corners.OrderByDescending(x => Math.Abs(CrossProduct(NPC.DirectionTo(x), NPC.DirectionTo(player.Center)))).First();
+                {
+                    corners = CoffinArena.TopArenaCorners(NPC);
+                }
+                CursedCoffin coffin = owner.As<CursedCoffin>();
+                if (SwitchSide)
+                {
+                    LockVector1 = corners.OrderBy(x => x.DistanceSQ(NPC.Center)).First();
+                }
+                else
+                {
+                    if (coffin.StateMachine.StateStack.Any() && coffin.StateMachine.CurrentState.Identifier == CursedCoffin.BehaviorStates.WavyShotSlam)
+                        LockVector1 = corners.OrderByDescending(x => x.DistanceSQ(player.Center)).First();
+                    else
+                        LockVector1 = corners.OrderByDescending(x => Math.Abs(CrossProduct(NPC.DirectionTo(x), NPC.DirectionTo(player.Center)))).First();
+                }
+                
+                if (state != CursedCoffin.BehaviorStates.RandomStuff)
+                    LockVector1.Y -= 5;
             }
-            else if (Timer < 80)
+            else if (Timer < 50)
             {
                 //Vector2 dir = Vector2.Lerp(player.DirectionTo(NPC.Center), owner.DirectionTo(player.Center), Timer / 140);
                 //Vector2 desiredPos = CursedCoffin.ClampWithinArena(player.Center + dir * 300, NPC);
-                Movement(LockVector1, 0.2f, 20, 10, 0.1f, 20);
+                Movement(LockVector1, 0.3f, 25, 10, 0.3f, 20);
 
-                NPC.rotation = MathHelper.Lerp(NPC.rotation, NPC.DirectionTo(player.Center).ToRotation() + MathHelper.PiOver2, 0.1f);
+                NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), (NPC.DirectionTo(player.Center).ToRotation() + MathHelper.PiOver2).ToRotationVector2(), 0.1f).ToRotation();
                 RotateToVelocity = false;
+                SwitchSide = false;
             }
-            else if (Timer < 90)
+            else if (Timer < 60)
             {
-                NPC.velocity = Vector2.Lerp(Vector2.Zero, NPC.DirectionTo(player.Center) * 3, 0.2f);
+                if (state != CursedCoffin.BehaviorStates.RandomStuff)
+                    NPC.velocity = Vector2.Lerp(Vector2.Zero, Vector2.UnitX * NPC.HorizontalDirectionTo(player.Center) * 3, 0.2f);
+                else
+                    NPC.velocity = Vector2.Lerp(Vector2.Zero, NPC.DirectionTo(player.Center) * 3, 0.2f);
             }
             else //if (Timer < 240) edit: no longer loops, just continues charging
             {
+                if (Timer > 80)
+                    SwitchSide = false;
                 SoundEngine.PlaySound(CursedCoffin.SpiritDroneSFX, NPC.Center);
 
                 if (state != CursedCoffin.BehaviorStates.RandomStuff) // Charges
                 {
-                    if (Timer > 110)
-                        NPC.noTileCollide = false;
 
-                    if (Timer > 180 || (Timer > 110 && Collision.SolidTiles(NPC.position + NPC.velocity, NPC.width, NPC.height)))
+                    if (Timer > 170)
                     {
                         Timer = 0;
+                        SwitchSide = true;
                         return;
                     }
-                    if (NPC.velocity.LengthSquared() < 10 * 10)
-                    {
-                        NPC.velocity += Utils.SafeNormalize(NPC.velocity, Vector2.Zero) * 0.5f;
-                    }
-                    NPC.velocity = NPC.velocity.ClampLength(0, 10);
+                    float maxSpd = 8f;
+                    NPC.velocity += Utils.SafeNormalize(NPC.velocity, Vector2.Zero) * 0.4f;
+                    NPC.velocity = NPC.velocity.ClampLength(0, maxSpd);
                 }
                 else // Slow crawling
                 {
@@ -600,14 +624,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
         {
-            if (NPC.Distance(pos) > slowdown)
-            {
-                NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * maxSpeed, accel);
-            }
-            else
-            {
-                NPC.velocity = Vector2.Lerp(NPC.velocity, (pos - NPC.Center).SafeNormalize(Vector2.Zero) * lowspeed, decel);
-            }
+            accel *= 10;
+            decel *= 10;
+            float resistance = NPC.velocity.Length() * accel / (maxSpeed);
+            NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, pos, NPC.velocity, accel - resistance, decel + resistance);
         }
         void LerpOpacity(float target, float speed = 0.15f) => NPC.Opacity = (float)Utils.Lerp(NPC.Opacity, target, speed);
         void LerpScale(float target, float speed = 0.15f) => NPC.scale = (float)Utils.Lerp(NPC.scale, target, speed);

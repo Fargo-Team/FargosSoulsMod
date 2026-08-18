@@ -316,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
-	Description: Ваши защитные характеристики и максимальное здоровье обрезаны
+	Description: Ваши защитные характеристики обрезаны, вы теряете кровь
 	LifeUp: +5 к макс. запасу здоровья
 	LifeDown: -5 к макс. запасу здоровья
 }

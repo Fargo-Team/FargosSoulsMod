@@ -135,7 +135,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
                                     return false;
                                 }
-
                             }
 
                             if (SpawnBurrow || Timer < 0)
@@ -258,7 +257,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             {
                                 Vector2 bottomleft = position - Vector2.UnitX * width / 2f;
                                 Vector2 pos = bottomleft + Vector2.UnitX * Main.rand.NextFloat(width);
-                                pos.Y = FargoSoulsUtil.FindGround(pos).Y - 8;
+                                pos.Y = FargoSoulsUtil.FindGround(pos, true).Y - 8;
                                 Vector2 vel = -Vector2.UnitY * Main.rand.NextFloat(0.2f, 3);
                                 vel = vel.RotatedByRandom(MathHelper.PiOver2 * 0.2f);
                                 vel *= 0.6f;
@@ -292,7 +291,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
                             {
                                 for (int i = 0; i < 30; i++)
                                 {
-                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Bottom + Vector2.UnitX * Main.rand.Next(-220, 220)) - Vector2.UnitY * 8;
+                                    NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center + Vector2.UnitX * Main.rand.Next(-220, 220), true) - Vector2.UnitY * 8;
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
                                         break;
                                 }

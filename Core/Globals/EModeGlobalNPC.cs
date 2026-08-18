@@ -113,21 +113,6 @@ namespace FargowiltasSouls.Core.Globals
             if (!WorldSavingSystem.EternityMode)
                 return base.PreAI(npc);
 
-            //squirrel 
-            if (!Main.dayTime && Main.player.Any(p => p.Alive() && p.FargoSouls().SquirrelCharm != null))
-            {
-                int x = (int)npc.Center.X / 16;
-                int y = (int)npc.Center.Y / 16;
-                if (y < Main.worldSurface && y > 0 && x > 0 && x < Main.maxTilesX)
-                {
-                    Tile tile = Framing.GetTileSafely(x, y);
-                    if (tile != null && tile.WallType == WallID.None)
-                    {
-                        Lighting.AddLight(npc.Center, 0.5f, 0.5f, 0.5f);
-                    }
-                }
-            }
-
             if (!npc.dontTakeDamage)
             {
                 Vector2 tileCenter = npc.Center;

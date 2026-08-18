@@ -111,8 +111,8 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         }
         public static void NekomiSetBonus(Player player, Item item)
         {
-            player.GetDamage(DamageClass.Generic) += 0.07f;
-            player.GetCritChance(DamageClass.Generic) += 7;
+            player.GetDamage(player.ProcessDamageTypeFromHeldItem()) += 0.07f;
+            player.GetCritChance(player.ProcessDamageTypeFromHeldItem()) += 7;
             player.maxMinions += 1;
 
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();

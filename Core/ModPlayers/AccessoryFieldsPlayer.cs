@@ -354,9 +354,6 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool ReverseManaFlow;
         public bool CurseoftheMoon;
         public bool OceanicMaul;
-        public int MaxLifeReduction;
-        public int CurrentLifeReduction;
-        public int LifeReductionUpdateTimer;
         public bool Midas;
         public bool HadMutantPresence;
         public bool MutantPresence;
@@ -386,7 +383,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         #region expert accessories
         public bool UniverseCore;
-        public Item SquirrelCharm;
         public bool OxygenTank;
         #endregion
 
@@ -415,6 +411,8 @@ namespace FargowiltasSouls.Core.ModPlayers
         }
 
         public int WeaponUseTimer;
+
+        public int SquirrelCharmMode;
         #endregion
 
     }

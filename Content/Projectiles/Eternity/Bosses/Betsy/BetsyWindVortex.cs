@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
+        public bool hasPlayedLoop;
         public override void AI()
         {
             Projectile.timeLeft++;
@@ -49,15 +50,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (progress > 0)
                 progress = 0;
 
-            SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+            if (!hasPlayedLoop)
             {
-                s.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
-                s.Position = Projectile.Center;
-                if (Main.gameMenu || !Projectile.Alive())
-                    return false;
-                return true;
+                hasPlayedLoop = true;
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                {
+                    s.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
+                    s.Position = Projectile.Center;
+                    if (Main.gameMenu || !Projectile.Alive())
+                    {
+                        hasPlayedLoop = false;
+                        return false;
+                    }
+                    return true;
 
-            });
+                });
+            }
 
             NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
             if (owner == null || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7)
@@ -85,30 +93,32 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             }
             void suck()
             {
-                Player p = Main.LocalPlayer;
-                if (p.Alive())
+                foreach (Player p in Main.ActivePlayers)
                 {
-                    float dist = p.Distance(Projectile.Center);
-                    if (dist > 1000)
-                        return;
-
-                    float dragSpeed = dist / 80;
-                    if (p.velocity.Y != 0 && !Collision.SolidCollision(p.position + Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed, p.width, p.height))
-                        p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed * 1.5f;
-                    p.wingTime++; // inf flight
-                    p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
-                    p.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
-                    if (dist > 350)
-                        p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
-
-                    if (p.velocity.Length() > 15)
+                    if (p.Alive())
                     {
-                        p.velocity.Normalize();
-                        p.velocity *= 14;
-                    }
+                        float dist = p.Distance(Projectile.Center);
+                        if (dist > 1000)
+                            return;
 
-                    //if (p.velocity.Y <= 0 && dist < 350)
-                    //    p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.PiOver2) * 3 * dragSpeed;
+                        float dragSpeed = dist / 80;
+                        if (p.velocity.Y != 0 && !Collision.SolidCollision(p.position + Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed, p.width, p.height))
+                            p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.Pi / 2) * dragSpeed * 1.5f;
+                        p.wingTime++; // inf flight
+                        p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
+                        p.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
+                        if (dist > 350)
+                            p.position += Projectile.DirectionFrom(p.Center) * dragSpeed / 2f;
+
+                        if (p.velocity.Length() > 15)
+                        {
+                            p.velocity.Normalize();
+                            p.velocity *= 14;
+                        }
+
+                        //if (p.velocity.Y <= 0 && dist < 350)
+                        //    p.position += Projectile.DirectionFrom(p.Center).RotatedBy(MathHelper.PiOver2) * 3 * dragSpeed;
+                    }
                 }
             }
             suck();

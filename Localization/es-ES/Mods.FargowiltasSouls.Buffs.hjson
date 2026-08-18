@@ -316,7 +316,7 @@ PoweroftheCosmosBuff: {
 
 OceanicMaulBuff: {
 	// DisplayName: Oceanic Maul
-	// Description: Savaged max life and defense
+	// Description: Savaged defense, bleed
 	// LifeUp: +5 max life
 	// LifeDown: -5 max life
 }

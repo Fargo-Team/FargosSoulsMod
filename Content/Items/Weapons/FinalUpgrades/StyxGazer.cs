@@ -1,12 +1,12 @@
-﻿using Fargowiltas.Content.Items.Tiles;
+﻿using System;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
 using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -22,6 +22,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+            SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
         }
 
         public override void SetDefaults()
@@ -34,27 +35,21 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.knockBack = 14f;
             Item.width = 20;
             Item.height = 20;
-            Item.scale = 1f;
             Item.rare = ItemRarityID.Purple;
             Item.UseSound = SoundID.Item1;
             Item.shoot = ModContent.ProjectileType<StyxScythe>();
             Item.value = Item.sellPrice(1);
-            //Item.noMelee = true; //no melee hitbox
-            //Item.noUseGraphic = true; //dont draw Item
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true;
         }
 
-        public override bool AltFunctionUse(Player player)
-        {
-            return true;
-        }
+        public override bool AltFunctionUse(Player player) => true;
 
         public override bool CanUseItem(Player player)
         {
             if (player.altFunctionUse == 2)
             {
-                Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.StyxGazer>();
+                Item.shoot = ModContent.ProjectileType<Projectiles.Weapons.FinalUpgrades.StyxGazer>();
                 Item.useStyle = ItemUseStyleID.Shoot;
                 Item.DamageType = DamageClass.Magic;
                 Item.noUseGraphic = true;

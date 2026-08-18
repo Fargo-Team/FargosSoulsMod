@@ -2275,7 +2275,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 case ProjectileID.Cthulunado:
                     target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 5);
                     target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 10 * 60);
-                    target.FargoSouls().MaxLifeReduction += Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBossEX, NPCID.DukeFishron) ? 100 : 15;
                     break;
 
                 case ProjectileID.FlamingScythe:

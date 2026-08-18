@@ -40,7 +40,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
 
             Banner = Type;
             BannerItem = ModContent.ItemType<CactusMimicBanner>();
-            //base.SetDefaults();
         }
 
         public override void SetStaticDefaults()
@@ -63,7 +62,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Desert,
                 new FlavorTextBestiaryInfoElement("Mods.FargowiltasSouls.Bestiary.CactusMimic")
             });
-            base.SetBestiary(database, bestiaryEntry);
         }
         public override int SpawnNPC(int tileX, int tileY)
         {
@@ -96,7 +94,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         public override void DrawBehind(int index)
         {
             Main.instance.DrawCacheNPCsMoonMoon.Add(index);
-            base.DrawBehind(index);
         }
 
         public override void ModifyHoverBoundingBox(ref Rectangle boundingBox)
@@ -218,8 +215,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             {
                 NPC.velocity.X *= 0.8f;
             }
-
-            base.AI();
         }
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
@@ -242,15 +237,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             {
                 target.AddBuff(BuffID.Ichor, 600);
             }
-            base.OnHitPlayer(target, hurtInfo);
         }
+
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.Cactus, 1, 2, 7));
             npcLoot.Add(ItemDropRule.Common(ItemID.PinkPricklyPear, 5));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CactusStaff>(), 20));
-            base.ModifyNPCLoot(npcLoot);
         }
+
         public override void HitEffect(NPC.HitInfo hit)
         {
             int dust = DustID.OasisCactus;
@@ -283,8 +278,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 }
 
             }
-            base.HitEffect(hit);
         }
-
     }
 }

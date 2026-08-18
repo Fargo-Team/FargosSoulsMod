@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿using System.IO;
+using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
@@ -7,6 +8,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
 {
@@ -15,22 +17,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SpikeBall);
 
         public bool SpawnedByDungeonSlime;
-        public NPC DungeonSlime;
-        public override bool SafePreAI(NPC npc)
+        public int DungeonSlime;
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
-            return base.SafePreAI(npc);
+            base.SendExtraAI(npc, bitWriter, binaryWriter);
+            binaryWriter.Write(SpawnedByDungeonSlime);
+            binaryWriter.Write(DungeonSlime);
+        }
+
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            SpawnedByDungeonSlime = binaryReader.ReadBoolean();
+            DungeonSlime = binaryReader.ReadInt32();
         }
 
         public override void AI(NPC npc)
         {
             if (npc.ai[3] != 1) npc.ai[3] = 1;
-            if (DungeonSlime != null && DungeonSlime.Alive())
+            NPC dslime = Main.npc[DungeonSlime];
+            if (dslime != null && dslime.Alive())
             {
-                npc.ai[1] = DungeonSlime.Center.X;
-                npc.ai[2] = DungeonSlime.Center.Y;
-                npc.position += DungeonSlime.velocity;
+                npc.ai[1] = dslime.Center.X;
+                npc.ai[2] = dslime.Center.Y;
+                npc.position += dslime.velocity;
 
-                if (DungeonSlime.type != NPCID.DungeonSlime)
+                if (dslime.type != NPCID.DungeonSlime)
                     Kill(npc);
             }
             else Kill(npc);
@@ -39,14 +50,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
         public void Kill(NPC npc)
         {
             npc.active = false;
-            SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak, npc.Center);
             if (SpawnedByDungeonSlime)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak, npc.Center);
                 Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, npc.velocity, ModContent.ProjectileType<LooseSpikeBall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
+            }
         }
 
         public override bool CheckDead(NPC npc)
         {
-            if (DungeonSlime == null || !DungeonSlime.Alive())
+            NPC dslime = Main.npc[DungeonSlime];
+            if (dslime == null || !dslime.Alive())
             {
                 npc.life = 0;
                 npc.dontTakeDamage = false;

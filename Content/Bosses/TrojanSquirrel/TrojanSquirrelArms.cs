@@ -307,13 +307,11 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         }
 
-
-
-
                         if (NPC.ai[1] > start && NPC.ai[1] % 4 == 0)
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.Minigun, GetShootPos());
-                            if (NPC.ai[1] % 16 == 0)
+                            int freq = WorldSavingSystem.MasochistModeReal ? 12 : 16;
+                            if (NPC.ai[1] % freq == 0)
                             {
                                 Vector2 pos = GetShootPos();
 
@@ -321,25 +319,21 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                                 float ratio = (NPC.ai[1] - start) / (end - start);
 
-                                Vector2 target = NPC.Center;
-                                target.X += Math.Sign(NPC.direction) * (WorldSavingSystem.EternityMode ? 1800f : 1200f) * ratio; //gradually targets further and further
-                                                                                                                                 //target.Y -= 8 * 16;
-                                target += Main.rand.NextVector2Circular(16, 16);
-                                const float gravity = 0.5f;
-                                float time = 45f;
-                                Vector2 distance = target - pos;
-                                distance.X /= time;
-                                distance.Y = distance.Y / time - 0.5f * gravity * time;
+                                Vector2 distance = Vector2.UnitX * NPC.direction;
+                                distance.Y -= 0.4f + (WorldSavingSystem.EternityMode ? ratio : 0);
+                                distance *= 1f + ratio * 3f;
+
+                                distance *= 5;
 
                                 float offset = FargoSoulsUtil.RotationDifference(Math.Abs(distance.X) * Vector2.UnitX + distance.Y * Vector2.UnitY, Vector2.UnitX);
                                 ArmsAnimationAngle = (int)(-offset / (MathHelper.PiOver4 * 0.7f));
-
+                                const float gravity = 0.4f;
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance, ModContent.ProjectileType<TrojanSnowball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, gravity);
 
                                 SnowDust();
                             }
-                            NPC.ai[1] += NPC.ai[1] > end / 3 ? NPC.ai[1] > end * (2 / 3) ? 3 : 1 : 0;
+                            NPC.ai[1] += NPC.ai[1] > end / 3 ? NPC.ai[1] > end * (2 / 3) ? 2 : 1 : 0;
                         }
 
                         if (NPC.ai[1] > end)

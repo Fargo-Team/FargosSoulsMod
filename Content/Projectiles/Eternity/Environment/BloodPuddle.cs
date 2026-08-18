@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 Player target = Main.player[(int)NPC.ai[2]];
                 if (target != null && target.active)
                 {
-                    int veinFrameHeight = vein.Height() / 5;
+                    int veinFrameHeight = vein.Height() / Main.npcFrameCount[Type];
                     //Dust d = Dust.NewDustDirect(bigPoint, 1, 1, DustID.Terra);
                     //d.velocity *= 0;
                     for (int i = 0; i < NPC.Distance(target.Center); i += (int)(veinFrameHeight * NPC.scale * 0.5f))
@@ -185,9 +185,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                         Vector2 shakeOffset = new Vector2(MathHelper.Lerp(0, 1f, y * y), 0).RotatedByRandom(MathHelper.TwoPi);
                         Vector2 pos = NPC.Center + NPC.AngleTo(target.Center).ToRotationVector2() * i;
 
-                        int frame = (int)pos.Distance(target.Center) / (int)(veinFrameHeight * NPC.scale * 0.5f) % 5;
+                        int frame = (int)pos.Distance(target.Center) / Math.Max((int)(veinFrameHeight * NPC.scale * 0.5f), 1) % Main.npcFrameCount[Type];
                         frame += (int)NPC.localAI[2];
-                        if (frame > 4) frame -= 5;
+                        if (frame > 4) frame -= Main.npcFrameCount[Type];
                         spriteBatch.Draw(vein.Value, pos - Main.screenPosition + shakeOffset, new Rectangle(0, veinFrameHeight * frame, vein.Width(), veinFrameHeight), drawColor, NPC.AngleTo(target.Center) + MathHelper.PiOver2, new Vector2(vein.Width(), veinFrameHeight) / 2, NPC.scale * 0.5f, SpriteEffects.None, 0);
                     }
                 }

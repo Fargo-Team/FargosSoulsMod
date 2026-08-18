@@ -44,7 +44,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             BannerItem = ModContent.ItemType<SnowElementalBanner>();
         }
 
-
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
@@ -119,6 +118,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     {
                         NPC.direction = 1;
                         NPC.dontTakeDamage = true;
+                        NPC.TargetClosest(false);
                         if (Timer == 0)
                         {
                             Animation = 3;
@@ -152,7 +152,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                                 State = (int)States.Hover;
                                 Timer = 0;
 
-                                NPC.netUpdate = true;
                                 Animation = 0;
 
                                 if (NPC.DirectionTo(target.Center).X > 0)
@@ -162,6 +161,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                                     NPC.rotation = rot.ToRotation();
                                 }
                                 NPC.localAI[0] = 1;
+                                NPC.netUpdate = true;
 
                                 break;
                             }
@@ -361,7 +361,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D texture = NPC.GetTexture();
-            var spef = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            var spef = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
             Vector2 drawPos = NPC.Center - Main.screenPosition + Vector2.UnitY * NPC.gfxOffY;
 
@@ -382,7 +382,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ItemID.SnowBlock, 1, 10, 40));
-            base.ModifyNPCLoot(npcLoot);
         }
 
         public override bool? CanFallThroughPlatforms() => State != (int)States.Hide;
@@ -394,23 +393,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             int dust = DustID.SnowBlock;
 
-            for (int i = 0; i < 5; i++)
-            {
-                Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
-            }
             if (NPC.life <= 0)
             {
                 for (int i = 0; i < 30; i++)
                 {
-                    var d = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
-
+                    Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
                 }
 
                 Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "SnowElementalGore1").Type);
                 Gore.NewGore(NPC.GetSource_Death(), NPC.Center, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, "SnowElementalGore2").Type);
             }
-            base.HitEffect(hit);
+            else
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, dust);
+                }
+            }
         }
-
     }
 }

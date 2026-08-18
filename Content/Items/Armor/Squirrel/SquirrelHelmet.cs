@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 else
                 {
                     if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 6;
+                        modPlayer.SquirrelJumpTimer -= 2;
                     else
                         modPlayer.SquirrelJumpTimer = 0;
                 }
@@ -89,16 +89,33 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float speed = Main.rand.NextFloat(4, 12);
                             Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                             Vector2 pos = player.Bottom;
-                            Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                            Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.4f, 0.98f);
                             p.Spawn();
                         }
                     }
                 }
             }
+            else
+            {
+                if (player.controlUp)
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 1;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+                else
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 2;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+            }
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SquirrelJumpCharge", FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelGreaves").Value, Color.Brown,
-                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => player.velocity.Y == 0, displayAtFull: true);
+                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => true, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);
 

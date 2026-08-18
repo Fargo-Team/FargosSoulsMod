@@ -88,6 +88,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.BrainOfCthulhu
                     Main.dust[d].velocity = vel;
 
                 }
+
+                for (int i = 0; i < sparkAmt; i++)
+                {
+                    Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                    vel /= 1.2f;
+                    Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
+                    offset /= 30;
+                    var p = new SmokeCloudParticle(center + offset, vel, Color.Goldenrod, 60, 0.5f, 1f);
+                    p.Spawn();
+                }
             }
             if (Timer >= ExplosionTime + 4)
             {

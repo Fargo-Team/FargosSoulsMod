@@ -324,7 +324,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     if (attackTimer % divisor == 0)
                                     {
                                         float progress = (float)attackTimer / maxTime;
-                                        Vector2 dir = Vector2.Lerp(-Vector2.UnitY - npc.direction * Vector2.UnitX * 0.4f, npc.direction * Vector2.UnitX + Vector2.UnitY * 0.4f, progress);
+                                        Vector2 angleStart = -Vector2.UnitY * 0.2f - npc.direction * Vector2.UnitX * 0.4f;
+                                        Vector2 angleEnd = npc.direction * Vector2.UnitX + Vector2.UnitY * 0.4f;
+                                        float dif = FargoSoulsUtil.RotationDifference(angleStart, angleEnd);
+                                        Vector2 dir = angleStart.RotatedBy(dif * progress);
                                         SpawnHand(dir.SafeNormalize(Vector2.UnitX));
                                     }
                                 }

@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            NPC.damage = 64;
+            NPC.damage = 67;
             NPC.defense = 10;
             NPC.lifeMax = 5500;
             if (WorldSavingSystem.EternityMode)

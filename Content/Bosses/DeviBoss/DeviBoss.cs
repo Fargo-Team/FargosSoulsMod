@@ -23,6 +23,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SkyAndRain;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Sky;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
@@ -2276,6 +2277,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Main.EntitySpriteDraw(textureToDraw, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            DrawLightBeam(spriteBatch, position);
 
             // Draw borders if needed.
             if (DrawRuneBorders)
@@ -2298,6 +2300,29 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Color outerColor = Color.Green;
                 outerColor.A = 0;
                 spriteBatch.Draw(FargoAssets.SoftEdgeRing.Value, position, null, outerColor * 0.7f, 0f, FargoAssets.SoftEdgeRing.Value.Size() * 0.5f, 2.05f, SpriteEffects.None, 0f);
+            }
+
+            void DrawLightBeam(SpriteBatch spriteBatch, Vector2 position)
+            {
+                DeviSky sky = (DeviSky)SkyManager.Instance["FargowiltasSouls:DeviSky"];
+                if (!sky.IsLoaded)
+                    return;
+
+                spriteBatch.End();
+                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+                Vector2 endPos = Main.screenPosition + Vector2.UnitX * Main.screenWidth;
+                float distance = Vector2.Distance(position, endPos);
+                Color color = Color.White with { A = 0 } * 0.5f;
+
+                var texture = sky.Texture_Light.Value;
+                Vector2 origin = texture.Size() * 0.5f;
+                origin.Y += 125;
+
+                float rotation = position.DirectionTo(endPos - Main.screenPosition).ToRotation() + MathHelper.PiOver2;
+                spriteBatch.Draw(texture, position, null, color, rotation, origin, 2, SpriteEffects.None, 0);
+
+                spriteBatch.ResetToDefault();
             }
         }
         #endregion

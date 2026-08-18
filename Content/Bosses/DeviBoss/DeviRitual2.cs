@@ -1,10 +1,12 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Sky;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
@@ -149,6 +151,30 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
             return false;
+        }
+
+        void DrawLightBeam(SpriteBatch spriteBatch, Vector2 position)
+        {
+            DeviSky sky = (DeviSky)SkyManager.Instance["FargowiltasSouls:DeviSky"];
+            if (!sky.IsLoaded)
+                return;
+
+            Color color = Color.White;
+
+            var texture = sky.Texture_Light.Value;
+            Vector2 origin = texture.Size() * 0.5f;
+
+            spriteBatch.Draw(texture, position, null, color, 0, origin, 1, SpriteEffects.None, 0);
+
+            texture = sky.Texture_Beam.Value;
+            origin = texture.Size() * 0.5f;
+            origin.Y += texture.Height * 0.5f;
+
+            Vector2 endPos = Main.screenPosition + Vector2.UnitX * Main.screenWidth;
+            Vector2 scale = new Vector2(10, Vector2.Distance(position, endPos)) / texture.Size() * 0.5f;
+            float rotation = endPos.DirectionFrom(position).ToRotation();
+
+            spriteBatch.Draw(texture, position, null, color, (Main.LocalPlayer.Center - position).SafeNormalize(Vector2.Zero).ToRotation() + float.Pi, origin, 1, SpriteEffects.None, 0);
         }
 
         public override Color? GetAlpha(Color lightColor)

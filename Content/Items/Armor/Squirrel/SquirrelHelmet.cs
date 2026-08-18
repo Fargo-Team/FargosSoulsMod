@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                 else
                 {
                     if (modPlayer.SquirrelJumpTimer > 0)
-                        modPlayer.SquirrelJumpTimer -= 6;
+                        modPlayer.SquirrelJumpTimer -= 2;
                     else
                         modPlayer.SquirrelJumpTimer = 0;
                 }
@@ -95,10 +95,27 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                     }
                 }
             }
+            else
+            {
+                if (player.controlUp)
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 1;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+                else
+                {
+                    if (modPlayer.SquirrelJumpTimer > 0)
+                        modPlayer.SquirrelJumpTimer -= 2;
+                    else
+                        modPlayer.SquirrelJumpTimer = 0;
+                }
+            }
             // value is depleted in LandingEffects
             if (player.whoAmI == Main.myPlayer)
                 CooldownBarManager.Activate("SquirrelJumpCharge", FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelGreaves").Value, Color.Brown,
-                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => player.velocity.Y == 0, displayAtFull: true);
+                () => (float)Main.LocalPlayer.FargoSouls().SquirrelJumpTimer / maxJumpTime, activeFunction: () => true, displayAtFull: true);
 
             player.jumpSpeedBoost += jumpFrac * (!player.controlDown ? 5f : 2.5f);
 

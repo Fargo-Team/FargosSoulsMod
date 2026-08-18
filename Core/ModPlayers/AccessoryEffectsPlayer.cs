@@ -134,7 +134,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (Player.velocity.Y == 0f)
                 {
                     Falling = false;
-                    SquirrelJumpTimer = 0;
 
                     if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
                     {

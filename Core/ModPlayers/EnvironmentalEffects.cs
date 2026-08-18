@@ -365,7 +365,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     double num7 = (double)Main.maxTilesX / 4200.0;
                     num7 *= (double)Star.starfallBoost;
-                    if (!((double)Main.rand.Next(8000) < 10.0 * num7))
+                    if (!((double)Main.rand.Next(8000) < num7 * 3))
                     {
                         continue;
                     }

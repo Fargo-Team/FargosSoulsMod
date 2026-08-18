@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Coffin;
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using FargowiltasSouls.Content.Items.Weapons.Misc;
@@ -121,6 +122,9 @@ namespace FargowiltasSouls.Core.ModSupport
             //baron
 
             //patreon
+
+            //random
+            AddElementToItem(ModContent.ItemType<TheLightningRod>(), ElementID.Thunder, true);
 
 
 

@@ -1086,7 +1086,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            drawColor = Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
+            drawColor = NPC.IsABestiaryIconDummy ? Color.White : Lighting.GetColor(FargoSoulsUtil.FindGround(NPC.Top.ToTileCoordinates()) + new Point(0, -1));
 
 
             if (UpperArmRotations == null || LowerArmRotations == null)

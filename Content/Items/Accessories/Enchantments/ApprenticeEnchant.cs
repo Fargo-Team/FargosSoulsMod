@@ -133,12 +133,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 { //item use cooldown
                     Item item2 = FargoSoulsPlayer.ApprenticeSupportItem;
 
-                    if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && !item2.channel)
+                    if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && !item2.channel && CombinedHooks.CanShoot(player, item2) && CombinedHooks.CanUseItem(player, item2))
                     {
                         if (!player.HasAmmo(item2) || ContentSamples.ProjectilesByType[item2.shoot].minion || Blacklist.Contains(item2.type))
-                            return;
-
-                        if (!PlayerLoader.CanUseItem(player, item2) || !ItemLoader.CanUseItem(item2, player))
                             return;
 
                         if (player.GetManaCost(item2) is int mana && mana > 0 && !player.CheckMana(item2, mana / 2, false, true))

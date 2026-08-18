@@ -1,5 +1,7 @@
 ﻿using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Weapons.Escarghost;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
@@ -12,6 +14,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -675,15 +678,15 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
-            /* TODO: add loot
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
+            // TODO: finish loot
+            //npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
 
             npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
-            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>()));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<FrigidGrasp>()));
+            npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<OmmatophoreStaff>()));
 
-            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
-            */
+            //npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<TyrantlionRelic>()));
+            
         }
 
         #endregion

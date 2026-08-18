@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Sky
             }
 
             var pixel = TextureAssets.MagicPixel.Value;
-            Rectangle rekt = new(0, (int)float.Lerp(-Main.screenHeight, 0, intensity), Main.screenWidth, Main.screenHeight);
+            Rectangle rekt = new(0, (int)float.Lerp(-Main.screenHeight, 0, MathF.Pow(intensity, 2)), Main.screenWidth, Main.screenHeight);
 
             Color color = Color.Lerp(new(97, 34, 36), Color.Black, 0.25f);
             Vector2 screenSize = Main.ScreenSize.ToVector2();
@@ -122,7 +122,7 @@ namespace FargowiltasSouls.Content.Sky
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, FargoSoulsUtil.VanillaTransformationMatrix);
 
-            DrawPublic(spriteBatch);
+            //DrawPublic(spriteBatch);
         }
 
         private void DrawPublic(SpriteBatch spriteBatch)

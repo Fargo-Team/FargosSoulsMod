@@ -2313,7 +2313,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                 Vector2 endPos = Main.screenPosition + Vector2.UnitX * Main.screenWidth;
                 float distance = Vector2.Distance(position, endPos);
-                Color color = Color.White with { A = 0 } * 0.5f;
+                Color color = Color.White with { A = 0 } * 0.2f;
 
                 var texture = sky.Texture_Light.Value;
                 Vector2 origin = texture.Size() * 0.5f;

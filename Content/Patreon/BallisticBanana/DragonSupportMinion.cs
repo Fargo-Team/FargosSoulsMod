@@ -80,7 +80,7 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 if (Projectile.Distance(closestMinion.Center) > 320)
                     Movement(closestMinion.Center);
                 else Movement(closestMinion.Center - Projectile.SafeDirectionTo(closestMinion.Center) * 200);
-                Projectile.direction = (int)Projectile.HorizontalDirectionTo(closestMinion.Center);
+                Projectile.direction = (int)Projectile.HorizontalDirectionTo(closestMinion.Center).NonZeroSign();
 
                 float offset = (Math.Abs(Projectile.frame - 4) - 2) * 5;
                 Vector2 mouth = new(Projectile.Center.X + 16 * Projectile.direction + (offset / 2), Projectile.Center.Y + offset);
@@ -111,11 +111,13 @@ namespace FargowiltasSouls.Content.Patreon.BallisticBanana
                 {
                     Movement(pos);
                     if (Math.Abs(Projectile.velocity.X) > 3)
-                        Projectile.direction = Math.Sign(Projectile.velocity.X);
+                        Projectile.direction = Projectile.velocity.X.NonZeroSign();
                 }
                 else
                 {
-                    Projectile.velocity *= 0.8f;
+                    if (Projectile.velocity.Length() > 0.0001f)
+                        Projectile.velocity *= 0.8f;
+                    else Projectile.velocity = Vector2.Zero;
                     Projectile.direction = player.direction;
                 }
             }

@@ -107,7 +107,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 if (projectile.type != ModContent.ProjectileType<DeviRitual>())
                     continue;
 
-                AddSpotlight(new(projectile.Center, Vector2.One * 8));
+                AddSpotlight(new(projectile.Center, Vector2.One * 7.2f));
             }
 
             float inc = 0.01f;
@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
             if (!border)
             {
-                if (Opacity > 0) Opacity -= inc;
+                if (Opacity > 0) Opacity -= inc / 3;
                 return;
             }
 

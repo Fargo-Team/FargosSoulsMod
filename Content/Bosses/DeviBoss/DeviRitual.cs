@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRitual : BaseArena
     {
-        public DeviRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<DeviBoss>(), 86, 3) { }
+        public DeviRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<DeviBoss>(), -1, 3) { }
 
         public override void SetStaticDefaults()
         {

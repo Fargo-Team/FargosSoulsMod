@@ -2002,8 +2002,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         State = attackQueue[(int)AttackIndex];
 
-                        int threshold = attackQueue.Length; //only do super attacks in emode
-                        if (!WorldSavingSystem.EternityMode)
+                        int threshold = attackQueue.Length; //only do super attacks in emode p2
+                        if (Phase <= 1 || !WorldSavingSystem.EternityMode)
                             threshold -= 1;
                         if (++AttackIndex >= threshold)
                         {

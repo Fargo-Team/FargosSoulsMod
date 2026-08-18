@@ -16,8 +16,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
     {
         public override string Texture => "Terraria/Images/NPC_30";
 
-        public ref float state => ref Projectile.ai[0];
-        public ref float timer => ref Projectile.ai[1];
+        public ref float State => ref Projectile.ai[0];
+        public ref float Timer => ref Projectile.ai[1];
 
         public override void SetDefaults()
         {
@@ -30,64 +30,99 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
 
         public override void AI()
         {
-            base.AI();
-
-            timer++;
-            switch (state)
+            Timer++;
+            switch (State)
             {
                 case 0:
-                    if (Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height) || (timer > 60 || Main.player.Any(p => p.active && !p.dead && !p.ghost && p.Distance(Projectile.Center) < 75)))
+                    if (Timer >= 60)
                     {
+                        for (int i = 0; i < 16; i++)
+                        {
+                            Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GiantCursedSkullBolt, Scale: 1.4f);
+                            d.velocity *= 3;
+                            d.noGravity = true;
+                            d.fadeIn = 0.5f;
+                        }
                         SoundEngine.PlaySound(SoundID.Item104, Projectile.Center);
                         SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
                         Projectile.velocity *= 0;
                         Projectile.timeLeft = 240;
-                        float mult = 7f;
-                        Projectile.width = (int)(Projectile.width * mult);
-                        Projectile.height = (int)(Projectile.height * mult);
-                        Projectile.position -= Projectile.Size / 2;
-                        state = 1;
-                        timer = 0;
+                        int mult = 5;
+                        Projectile.Resize(Projectile.width * mult, Projectile.height * mult);
+                        State = 1;
+                        Timer = 0;
                     }
                     else
                     {
-                        Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame);
+                        Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame);
+                        d.velocity *= Main.rand.NextFloat(0.4f, 0.6f);
+                        d.velocity -= Projectile.velocity * Main.rand.NextFloat(0.6f, 0.8f);
+                        d.noGravity = true;
+                        d.fadeIn = 0.5f;
+                        if (Timer >= 50)
+                            Projectile.velocity *= 0.9f;
                     }
                     break;
                 case 1:
-                    if (timer <= 20)
+                    if (Timer <= 20)
                     {
-                        Projectile.ai[2] = (timer * Projectile.width) / 40;
-                        Projectile.Opacity = (timer / 20);
+                        Projectile.ai[2] = (Timer * Projectile.width) / 40;
+                        Projectile.Opacity = (Timer / 20);
                     }
                     Projectile.velocity *= 0;
                     if (Projectile.timeLeft <= 20)
                     {
-                        state = 2;
-                        timer = 0;
+                        State = 2;
+                        Timer = 0;
                     }
                     break;
                 case 2:
-                    Projectile.ai[2] = Projectile.width - (timer * Projectile.width) / 40;
-                    Projectile.Opacity = 0.8f - (timer / 20);
+                    Projectile.ai[2] = Projectile.width - (Timer * Projectile.width) / 40;
+                    Projectile.Opacity = 0.8f - (Timer / 20);
                     break;
             }
         }
 
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (State == 0 && Timer >= 10)
+            {
+                SoundEngine.PlaySound(SoundID.Item104, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+                Projectile.velocity *= 0;
+                Projectile.timeLeft = 240;
+                int mult = 5;
+                Projectile.Resize(Projectile.width * mult, Projectile.height * mult);
+                State = 1;
+                Timer = 0;
+                return false;
+            }
+            return base.OnTileCollide(oldVelocity);
+        }
+
+        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        {
+            width /= 3;
+            height /= 3;
+            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            base.OnHitPlayer(target, info);
-
             target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 90);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            if (state == 0)
-                return base.PreDraw(ref lightColor);
+            if (State == 0)
+            {
+                FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+                return false;
+
+            }
 
             Vector2 auraPos = Projectile.Center;
-            float radius = Projectile.ai[2];
+            float radius = Projectile.ai[2] * 1.3f;
             var blackTile = TextureAssets.MagicPixel;
             var diagonalNoise = FargoAssets.WavyNoise;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)

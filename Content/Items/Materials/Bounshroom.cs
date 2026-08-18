@@ -24,5 +24,14 @@ namespace FargowiltasSouls.Content.Items.Materials
             Item.value = Item.sellPrice(0, 0, 0, 10);
             Item.DefaultToPlaceableTile(ModContent.TileType<BounshroomTile>());
         }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient(ItemID.GlowingMushroom, 25)
+                .AddIngredient(ItemID.PinkGel)
+                .AddTile(TileID.WorkBenches)
+                .Register();
+        }
+
     }
 }

@@ -73,6 +73,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
         }
 
         // This AI code was adapted from vanilla code: Terraria.Projectile.AI_015_Flails()
+        public bool hasPlayedLoop;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -152,15 +153,22 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades
                             EyeTimer = 0;
                         }
 
-                        SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                        if (!hasPlayedLoop)
                         {
-                            s.Position = Projectile.Center;
-                            s.Volume = 0.5f;
-                            if (CurrentAIState != AIState.Spinning || !Projectile.active)
-                                return false;
-                            return true;
+                            hasPlayedLoop = true;
+                            SoundEngine.PlaySound(FargosSoundRegistry.LeashSpin with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                            {
+                                s.Position = Projectile.Center;
+                                s.Volume = 0.5f;
+                                if (CurrentAIState != AIState.Spinning || !Projectile.active)
+                                {
+                                    hasPlayedLoop = false;
+                                    return false;
+                                }
+                                return true;
 
-                        });
+                            });
+                        }
 
                         offsetFromPlayer.Y *= 0.8f;
                         if (offsetFromPlayer.Y * player.gravDir > 0f)

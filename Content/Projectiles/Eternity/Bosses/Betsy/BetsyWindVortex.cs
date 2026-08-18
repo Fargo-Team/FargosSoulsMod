@@ -23,6 +23,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
+        public bool hasPlayedLoop;
         public override void AI()
         {
             Projectile.timeLeft++;
@@ -49,15 +50,22 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Betsy
             if (progress > 0)
                 progress = 0;
 
-            SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+            if (!hasPlayedLoop)
             {
-                s.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
-                s.Position = Projectile.Center;
-                if (Main.gameMenu || !Projectile.Alive())
-                    return false;
-                return true;
+                hasPlayedLoop = true;
+                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, Projectile.Center, delegate (ActiveSound s)
+                {
+                    s.Volume = MathHelper.Lerp(0, 2, 1 + (progress / 3));
+                    s.Position = Projectile.Center;
+                    if (Main.gameMenu || !Projectile.Alive())
+                    {
+                        hasPlayedLoop = false;
+                        return false;
+                    }
+                    return true;
 
-            });
+                });
+            }
 
             NPC owner = FargoSoulsUtil.NPCExists(Projectile.ai[0], NPCID.DD2Betsy);
             if (owner == null || owner.GetGlobalNPC<Content.Bosses.VanillaEternity.Betsy>().State != 7)

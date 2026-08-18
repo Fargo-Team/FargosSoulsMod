@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.NPCs
             base.OnSpawn(source);
         }
 
-
+        public bool hasPlayedLoop;
         public override void AI()
         {
             //DrawOffsetY = 2;
@@ -134,14 +134,21 @@ namespace FargowiltasSouls.Content.NPCs
                 NPC.velocity.X += NPC.ai[1] * NPC.spriteDirection;
                 NPC.netUpdate = true;
 
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
+                if (!hasPlayedLoop)
                 {
-                    s.Position = NPC.Center;
+                    hasPlayedLoop = true;
+                    SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
+                    {
+                        s.Position = NPC.Center;
 
-                    if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)
-                        return false;
-                    return true;
-                });
+                        if (Main.gameMenu || !NPC.Alive() || NPC.ai[0] != 0)
+                        {
+                            hasPlayedLoop = true;
+                            return false;
+                        }
+                        return true;
+                    });
+                }
 
                 //CameraPanSystem.PanTowards(NPC.Center, ++camerapaninterpolant * 0.004f);
                 NPC.velocity.X += 0.05f * NPC.spriteDirection;

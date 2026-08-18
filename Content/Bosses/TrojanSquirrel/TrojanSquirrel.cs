@@ -513,7 +513,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (!playedLoop)
                             {
                                 playedLoop = true;
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { Volume = 1f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanTreads with { IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                                 {
                                     s.Position = NPC.Center;
                                     s.Volume = 0.8f;

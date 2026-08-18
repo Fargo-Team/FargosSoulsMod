@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
                             float speed = Main.rand.NextFloat(4, 12);
                             Vector2 vel = (Vector2.UnitX * side * speed).RotatedByRandom(MathHelper.Pi / 11);
                             Vector2 pos = player.Bottom;
-                            Particle p = new SmokeParticle(pos, vel, Color.WhiteSmoke, 90, 0.75f, 0.02f, Main.rand.NextFloat(MathF.Tau));
+                            Particle p = new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 90, 0.4f, 0.98f);
                             p.Spawn();
                         }
                     }

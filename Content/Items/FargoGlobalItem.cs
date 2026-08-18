@@ -313,11 +313,11 @@ namespace FargowiltasSouls.Content.Items
                     modPlayer.TryAdditionalAttacks(dmg, item.DamageType);
                     player.AccessoryEffects().TryAdditionalAttacks(item.damage, item.DamageType);
                 }
+            }
 
-                if (modPlayer.BrambleArmor)
-                {
-                    BrambleBattlemageHat.BrambleSwordSwing(player, item);
-                }
+            if (modPlayer.BrambleArmor)
+            {
+                BrambleBattlemageHat.BrambleSwordSwing(player, item);
             }
 
             if (item.type == ItemID.RodofDiscord && player.chaosState)

@@ -1,3 +1,4 @@
+using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
@@ -272,7 +273,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         VelocityOverride += npc.DirectionTo(Target.Center) * 1.25f;
 
-                        int freq = 5;
+                        int freq = 10;
                         if (timer % freq == 0)
                         {
                             float speed = Main.rand.NextFloat(4f, 9f);
@@ -445,7 +446,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (!npc.HasPlayerTarget)
                 return;
-            const int max = 30;
+            const int max = 18;
             float modifier = lerper;
             modifier *= 4f / 3f; //scaling maxes at 25% life
             if (modifier > 1f) //cap it, or force it to cap in maso
@@ -724,7 +725,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public bool NormalSlaps()
         {
-            int attackDuration = 60 * 7 + 140;
+            int attackDuration = (int)((60 * 7 + 140) * (WorldSavingSystem.MasochistModeReal ? 1f : 1.12f));
             P1Timer++;
             // no dg mode
             NPC.ai[2] = 0;
@@ -780,7 +781,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             // hover to player's side
             // arms individually wind up big side punches which release projs
-            var totalTime = 60 * 6 + 20;
+            var totalTime = 60 * 6 + 50;
             P1Timer++;
 
             if (Phase == 3 && P1Timer % 240 == 180)
@@ -812,6 +813,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             // hover over player then slam down
             float prepTime = 120;
+            float waitTime = 40;
             float endlagTime = 100;
 
 
@@ -825,20 +827,28 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         SprayHomingBabies(NPC);
                 }
 
-                float offsetDist = 350;
-                var upRot = -Vector2.UnitY;
-                var myRot = Target.DirectionTo(NPC.Center);
-                var idealPos = Vector2.UnitY * Target.Center.Y + Vector2.UnitX * (Target.Center.X + Target.velocity.X * 6.2f) + Vector2.Lerp(myRot, upRot, 0.25f).SafeNormalize(Vector2.Zero) * offsetDist;
-                float speed = 3f;
-                Movement(idealPos, maxSpeed: 40, speedMultiplier: speed);
-
-                if (FargoSoulsUtil.RotationDifference(NPC.DirectionTo(Target.Center), Vector2.UnitY) > MathHelper.PiOver2 * 0.4f && P1Timer > prepTime - 35 && P1Timer < prepTime - 12)
-                    P1Timer--;
 
 
                 if (P1Timer > prepTime - 10)
                 {
                     NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.UnitY * 8, (P1Timer - (prepTime - 10)) / 10);
+                }
+                else if (P1Timer > prepTime - waitTime)
+                {
+                    NPC.velocity = Vector2.Lerp(NPC.velocity, Vector2.Zero, 0.12f);
+                }
+                else
+                {
+                    float offsetDist = 350;
+                    var upRot = -Vector2.UnitY;
+                    var myRot = Target.DirectionTo(NPC.Center);
+                    var idealPos = Vector2.UnitY * Target.Center.Y + Vector2.UnitX * (Target.Center.X + Target.velocity.X * 6.2f) + Vector2.Lerp(myRot, upRot, 0.25f).SafeNormalize(Vector2.Zero) * offsetDist;
+                    float speed = 3f;
+                    Movement(idealPos, maxSpeed: 40, speedMultiplier: speed);
+
+
+                    if (FargoSoulsUtil.RotationDifference(NPC.DirectionTo(Target.Center), Vector2.UnitY) > MathHelper.PiOver2 * 0.4f && P1Timer > prepTime - waitTime - 5)
+                        P1Timer--;
                 }
             }
             if (P1Timer == prepTime)
@@ -1051,7 +1061,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
 
             int restDistance = (head.width / 2) + (npc.width / 2) + 30;
-            int rotwaveTime = 84;
+            int rotwaveTime = WorldSavingSystem.MasochistModeReal ? 84 : 94;
             const int extraDistMult = 50;
 
             float restrot = (float)Math.Sin(handSide * ((float)AI_Timer / rotwaveTime) * MathHelper.Pi) * MathHelper.Pi / 3;
@@ -1215,12 +1225,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     SoundEngine.PlaySound(SoundID.Zombie82 with { Volume = 1.4f }, head.Center);
                     Timer = 1;
 
-                    const int sparks = 10;
+                    const int sparks = 5;
                     for (int i = 0; i < sparks; i++)
                     {
                         Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
                         vel *= Main.rand.NextFloat(3, 8);
-                        Particle p = new SparkParticle(npc.Center, vel, Color.Red, 1, LungeWindup);
+                        Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, LungeWindup);
                         p.Spawn();
                         Timer = 1;
                     }
@@ -1365,7 +1375,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             void WindupPunches()
             {
-                const int LungeWindup = 30;
+                const int LungeWindup = 65;
                 ref float handSide = ref npc.ai[0];
                 ref float lockedRotation = ref npc.localAI[0];
                 ref float Timer = ref npc.localAI[1];
@@ -1380,7 +1390,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 bool isActive = activeHand == handSideToPlayer;
                 //if (WorldSavingSystem.MasochistModeReal) actually this is unfair
                 //    isActive = true;
-                if (AI_Timer % punchTime == punchTime / 3) // start telegraph
+                int cycleTime = AI_Timer - 35;
+                if (cycleTime % punchTime == (punchTime / 3 - 35) % punchTime) // start telegraph
                 {
                     if (isActive)
                     {
@@ -1391,18 +1402,20 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 void PrepareLunge()
                 {
                     ref float Timer = ref npc.localAI[1];
-                    SoundEngine.PlaySound(SoundID.Zombie82 with { Volume = 1.4f }, head.Center);
+                    //SoundEngine.PlaySound(SoundID.Zombie82 with { Volume = 1.4f }, head.Center);
                     Timer = 1;
 
-                    const int sparks = 10;
+                    /*
+                    const int sparks = 5;
                     for (int i = 0; i < sparks; i++)
                     {
                         Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
                         vel *= Main.rand.NextFloat(3, 8);
-                        Particle p = new SparkParticle(npc.Center, vel, Color.Red, 1, LungeWindup);
+                        Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, LungeWindup);
                         p.Spawn();
                         Timer = 1;
                     }
+                    */
 
                     NetSync(npc);
                 }
@@ -1419,8 +1432,21 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     {
                         Metaballs();
                         float modifier = 1 - (float)(Timer / LungeWindup);
-                        storedVel = -Vector2.UnitX * npc.HorizontalDirectionTo(player.Center) * modifier * 3;
-                        lockedRotation = (Vector2.UnitX * npc.HorizontalDirectionTo(player.Center)).ToRotation();
+                        float hDir = npc.HorizontalDirectionTo(player.Center);
+                        storedVel = -Vector2.UnitX * hDir * modifier * 3;
+                        lockedRotation = (Vector2.UnitX * hDir).ToRotation();
+
+                        float lerp = Math.Clamp(Timer / (0.8f * LungeWindup), 0, 1);
+                        Vector2 spinny = Vector2.UnitX.RotatedBy(-hDir * MathHelper.TwoPi * Timer * lerp / 17.7f) * 32 * lerp;
+                        desiredPos = head.Center + idleOffset + spinny;
+                        float moveStrength = 0.4f;
+                        npc.velocity = (desiredPos - npc.Center) * moveStrength;
+
+                        int freq = LungeWindup / 3;
+                        if (Timer % freq == 0)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item1, npc.Center);
+                        }
                     }
                     if (Timer == LungeWindup)
                     {
@@ -1458,7 +1484,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (Timer != 0)
                 {
                     Timer += Math.Sign(Timer);
-                    npc.velocity = storedVel + head.velocity;
+                    if (Timer >= LungeWindup)
+                        npc.velocity = storedVel + head.velocity;
                 }
             }
             void SlamDown()
@@ -1472,7 +1499,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (AI_Timer < prepTime)
                 {
                     float sqrt2 = MathF.Sqrt(2);
-                    var idleOffset = -Vector2.UnitX * restDistance * 0.7f * handSide - Vector2.UnitY * restDistance / sqrt2;
+                    var idleOffset = -Vector2.UnitX * restDistance * 0.7f * handSide - Vector2.UnitY * restDistance * 1.2f;
                     Vector2 desiredPos = head.Center + idleOffset;
 
                     float moveStrength = 0.05f;
@@ -1480,15 +1507,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.velocity += head.velocity;
 
                     Metaballs();
-                    if (AI_Timer == prepTime - 30)
+                    if (AI_Timer == prepTime - 40)
                     {
                         SoundEngine.PlaySound(SoundID.Zombie82 with { Volume = 1.4f }, npc.Center);
-                        const int sparks = 10;
+                        const int sparks = 5;
                         for (int i = 0; i < sparks; i++)
                         {
                             Vector2 vel = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * (float)i / sparks).RotatedByRandom(MathHelper.Pi / sparks);
                             vel *= Main.rand.NextFloat(3, 8);
-                            Particle p = new SparkParticle(npc.Center, vel, Color.Red, 1, 30);
+                            Particle p = new SparkParticle(npc.Center + vel * 4, vel, Color.Red, 1, 30);
                             p.Spawn();
                             Timer = 1;
                         }

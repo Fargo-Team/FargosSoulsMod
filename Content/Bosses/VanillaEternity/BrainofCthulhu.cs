@@ -155,6 +155,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (PhaseTwo)
             {
+                Lighting.AddLight(npc.Center, (Color.White * 1f).ToVector3());
                 npc.dontTakeDamage = false;
                 npc.knockBackResist = 0;
 
@@ -170,7 +171,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 case States.Idle:
                     {
                         npc.velocity = npc.DirectionTo(Player.Center);
-                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+                        Teleport(0, TeleportTime, () => Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
 
                         if (Creepers < 7)
                         {
@@ -218,7 +219,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.velocity = npc.DirectionTo(Player.Center);
                         Timer++;
 
-                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+                        Teleport(0, TeleportTime, () => Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
                         if (Timer < TeleportTime + LanceTelegraphTime)
                         {
                             LockVector1 = NPC.DirectionTo(Player.Center);
@@ -240,7 +241,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         }
                         Timer++;
 
-                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+                        Teleport(0, TeleportTime, () =>Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
 
                         if (Timer < TeleportTime)
                         {
@@ -260,7 +261,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         Timer++;
 
-                        Teleport(0, TeleportTime, Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
+                        Teleport(0, TeleportTime, () => Player.Center + 400 * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi));
 
                         if (Timer < TeleportTime)
                         {
@@ -313,7 +314,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         else if (Timer < confusionTime)
                         {
                             Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
-                            var p = new SparkParticle(NPC.Center - Vector2.UnitY * 35 + vel * 30, vel * 8, Color.Magenta, 0.5f, 8, true, Color.White);
+                            var p = new SmokeCloudParticle(NPC.Center - Vector2.UnitY * 35 + vel * 30, vel * 8, Color.Magenta, 20, 0.5f, 1f);
                             p.Spawn();
 
                             SoundEngine.PlaySound(SoundID.Item15 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew }, Main.LocalPlayer.Center);
@@ -322,7 +323,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 vel = Main.rand.NextVector2CircularEdge(1, 1);
 
-                                p = new SparkParticle(player.Center - vel * 80, vel * 10, Color.Magenta, 0.5f, 8, true, Color.White);
+                                p = new SmokeCloudParticle(player.Center - vel * 80, vel * 10, Color.Magenta, 20, 0.5f, 1f);
                                 p.Spawn();
                             }
 
@@ -338,7 +339,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 for (int i = 0; i < 24; i++)
                                 {
                                     Vector2 vel = Main.rand.NextVector2CircularEdge(1, 1);
-                                    var p = new SparkParticle(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 0.5f, 8, true, Color.White);
+                                    var p = new SmokeCloudParticle(player.Center, vel * Main.rand.NextFloat(6, 10f), Color.Magenta, 40, 0.5f, 1f);
                                     p.Spawn();
                                 }
 
@@ -677,7 +678,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return false;
         }
-        public void Teleport(int timerStart, int timerEnd, Vector2 destination)
+        public void Teleport(int timerStart, int timerEnd, Func<Vector2> destination)
         {
             int teleTimer = Timer - timerStart;
             int teleDuration = timerEnd - timerStart;
@@ -692,7 +693,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (teleTimer == teleDuration / 2)
             {
-                NPC.Center = destination;
+                for (int i = 0; i < 30; i++)
+                {
+                    NPC.Center = destination.Invoke();
+                    if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height))
+                        break;
+                }
+                
                 NPC.netUpdate = true;
                 foreach (var otherNPC in Main.ActiveNPCs)
                 {
@@ -927,6 +934,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return result;
 
             npc.Opacity = brain.Opacity;
+
+            Lighting.AddLight(npc.Center, (Color.White * 1f).ToVector3());
 
             int teleportTime = BrainofCthulhu.TeleportTime;
             float indexFrac = 0f;

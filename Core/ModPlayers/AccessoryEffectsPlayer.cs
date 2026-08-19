@@ -721,7 +721,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 int damageBlockCap = 100;
                 const int higherCap = 200;
-                const int highererCap = 300;
+                const int highererCap = 250;
 
                 if (dreadEffect || pumpkingEffect)
                 {

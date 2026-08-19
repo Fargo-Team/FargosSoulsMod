@@ -896,7 +896,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FlightExplosions()
         {
             int startup = 42;
-            int explosions = 4;
+            int explosions = 3;
             int windup = 80;
             int endlag = 30;
             int cycleTime = windup + endlag;

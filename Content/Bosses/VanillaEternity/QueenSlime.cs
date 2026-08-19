@@ -177,6 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             NPC.dontTakeDamage = subjects > 0;
+            NPC.chaseable = !NPC.dontTakeDamage;
 
             float oldScale = NPC.scale;
             NPC.scale = MathHelper.Lerp(NPC.scale, desiredScale, 0.1f);

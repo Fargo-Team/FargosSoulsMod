@@ -721,6 +721,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 int damageBlockCap = 100;
                 const int higherCap = 200;
+                const int highererCap = 300;
 
                 if (dreadEffect || pumpkingEffect)
                 {
@@ -766,7 +767,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                         }
                     }
                     if (ForceEffect<SilverEnchant>())
-                        damageBlockCap = higherCap;
+                        damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
+                    
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }
@@ -795,7 +797,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 shieldCD = invul + extrashieldCD;
                 if (parries > 1)
                 {
-                    shieldCD -= (int)(shieldCD * 0.25f * (parries - 1));
+                    shieldCD -= (int)(shieldCD * 0.2f * (parries - 1));
                 }
                 ShieldCooldownMax = shieldCD;
 

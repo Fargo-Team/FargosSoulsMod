@@ -6,8 +6,7 @@ AdamantiteEnchant: {
 	DisplayName: Adamantite Enchantment
 	Tooltip:
 		'''
-		The longer you fire your weapon, the faster it fires, up to 20% faster
-		Weapon projectiles are also inaccurate, increasing the longer you fire
+		Your weapon fires 20% faster, but fires with an inaccurate spread
 		Halved effectiveness on homing weapons
 		Only works on weapons that directly fire projectiles
 		'Chaos'

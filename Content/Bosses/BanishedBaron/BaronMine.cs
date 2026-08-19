@@ -201,9 +201,17 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
             if (!Main.dedServ)
             {
-                for (int j = 0; j < 4; j++)
+                int sparkDuration = 20;
+                float sparkVel = 200f / sparkDuration;
+                int amt = 12;
+                for (int i = 0; i < amt; i++)
                 {
-                    Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, (Vector2.UnitX * 5).RotatedByRandom(MathHelper.TwoPi), Main.rand.Next(61, 64), 1f);
+                    Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                    vel /= 1.2f;
+                    Vector2 cloudoffset = Main.rand.NextVector2Circular(200f, 200f);
+                    cloudoffset /= 30;
+                    var p = new SmokeCloudParticle(Projectile.Center + cloudoffset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
+                    p.Spawn();
                 }
                 for (int i = 1; i <= 3; i++)
                 {

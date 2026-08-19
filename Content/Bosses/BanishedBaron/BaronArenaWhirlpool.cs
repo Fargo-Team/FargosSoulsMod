@@ -70,13 +70,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             float MaxDistance = (float)BaseMaxDistance - distanceDecrease;
             if (WorldSavingSystem.MasochistModeReal)
             {
-                MaxDistance -= 300;
+                MaxDistance -= 150;
             }
 
             var baronAI = baron.As<BanishedBaron>();
             if (baronAI.State == (int)BanishedBaron.StateEnum.P2TornadoPush)
             {
-                float smallDistance = 200;
+                float smallDistance = 400;
                 float lerp = (baronAI.Timer - 40f) / 100f;
                 lerp = MathHelper.Clamp(lerp, 0, 1);
                 MaxDistance = MathHelper.SmoothStep(MaxDistance, smallDistance, lerp);

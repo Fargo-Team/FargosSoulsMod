@@ -791,9 +791,9 @@ namespace FargowiltasSouls.Content.Items
         {
             if (!ShouldDisplayTooltip(change))
                 return;
-            string prefix = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{change}");
-            string nerf = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}");
-            tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"{prefix}{nerf}{extra}"));
+            string hexToUse = change == EModeChange.Buff ? "b3ffb3" : change == EModeChange.Nerf ? "ffb3b3" : "ffffb3";
+            string info = Language.GetTextValue($"Mods.FargowiltasSouls.EModeBalance.{key}") + extra;
+            tooltips.Add(new TooltipLine(FargowiltasSouls.Instance, $"{change}{key}", $"[s:FargowiltasSouls/EModeIcon] [c/{hexToUse}:{info}]"));
         }
 
         public static void BalanceTooltips(Item item, ref List<TooltipLine> tooltips)

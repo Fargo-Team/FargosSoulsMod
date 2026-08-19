@@ -139,6 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             NPC target = storedTarget > -1 ? Main.npc[storedTarget] : FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
             if (target != null && target.Alive()) //attacking
             {
+                storedTarget = target.whoAmI;
                 if (AttackTimer == 0 && SlashPosRot == -1)
                     SetSlashValues();
 
@@ -149,7 +150,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (AttackTimer < 90) //readying
                 {
-                    storedTarget = target.whoAmI;
+                    
                     //Vector2 yFloat = Vector2.UnitY * (Math.Abs(AttackTimer - 90) / 2);
                     SlashDist += MathHelper.Lerp(3, 0, AttackTimer / 90f);
                     float spd = 0.1f;

@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
             NPC.aiStyle = -1;
             NPC.hide = true;
             NPC.knockBackResist = 0.1f;
-            NPC.lifeMax = 80;
+            NPC.lifeMax = 100;
             NPC.HitSound = SoundID.NPCHit11;
             NPC.DeathSound = SoundID.NPCDeath15;
             NPC.coldDamage = true;
@@ -42,6 +42,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             Banner = Type;
             BannerItem = ModContent.ItemType<SnowElementalBanner>();
+
+            NPC.Opacity = 0;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -110,6 +112,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             }
             Player target = Main.player[NPC.target];
+
+            if (NPC.Opacity < 1)
+                NPC.Opacity += 0.05f;
 
             int dir = 0;
             switch ((States)State)

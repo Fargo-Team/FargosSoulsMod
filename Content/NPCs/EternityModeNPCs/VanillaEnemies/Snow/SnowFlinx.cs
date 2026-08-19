@@ -48,12 +48,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 }
                 State = 1;
 
-                if (Math.Abs(npc.velocity.X) < 8)
+                if (Math.Abs(npc.velocity.X) < 7.9)
                     npc.velocity.X = npc.direction * (float)Math.Pow(1.1, (AttackTimer - 300));
-                else if (AttackTimer % 2 == 0)
+                else
                 {
-                    Dust d = Dust.NewDustDirect(npc.Bottom, 0, 0, DustID.Snow);
-                    d.velocity *= 0.5f;
+                    npc.velocity.X = Math.Clamp(npc.velocity.X, -8, 8);
+                    if (AttackTimer % 2 == 0)
+                    {
+                        Dust d = Dust.NewDustDirect(npc.Bottom, 0, 0, DustID.Snow);
+                        d.velocity *= 0.5f;
+                    }
                 }
 
                 // rotation cap

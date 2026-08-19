@@ -71,7 +71,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 {
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51, npc.Center);
-                    FargoSoulsUtil.ScreenshakeRumble(2f);
+                    if (!Main.dedServ)
+                    {
+                        int minDistance = 700;
+                        float rumble = 2f;
+                        float dist = npc.Distance(Main.LocalPlayer.Center);
+                        if (dist > minDistance)
+                        {
+                            rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
+                        }
+                        FargoSoulsUtil.ScreenshakeRumble(rumble);
+                    }
+                    
                     npc.velocity = 6 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
                     npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;
                     State = 0;

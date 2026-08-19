@@ -715,6 +715,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 bool dreadEffect = Player.HasEffect<DreadShellEffect>();
                 bool lithoEffect = Player.HasEffect<LithosphericEffect>();
                 bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
+                int parries = silverEffect.ToInt() + dreadEffect.ToInt() + pumpkingEffect.ToInt();
                 int invul = Player.longInvince ? 90 : 60;
                 int extrashieldCD = 40;
 
@@ -792,6 +793,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 Player.SetImmuneTimeForAllTypes(invul);
                 shieldCD = invul + extrashieldCD;
+                if (parries > 1)
+                {
+                    shieldCD -= (int)(shieldCD * 0.25f * (parries - 1));
+                }
                 ShieldCooldownMax = shieldCD;
 
                 if (pumpkingEffect)

@@ -47,6 +47,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
         public float SlashPosRot = -1;
         public float vel;
         const int reflectTime = 40;
+        public int storedTarget = -1;
 
         public float AfterimageRotStart;
         public float AfterimageRotEnd;
@@ -135,7 +136,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             }
 
             //todo: add semi-line of sight checks like prisma has
-            NPC target = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
+            NPC target = storedTarget > -1 ? Main.npc[storedTarget] : FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 1600, false));
             if (target != null && target.Alive()) //attacking
             {
                 if (AttackTimer == 0 && SlashPosRot == -1)
@@ -148,6 +149,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
                 if (AttackTimer < 90) //readying
                 {
+                    storedTarget = target.whoAmI;
                     //Vector2 yFloat = Vector2.UnitY * (Math.Abs(AttackTimer - 90) / 2);
                     SlashDist += MathHelper.Lerp(3, 0, AttackTimer / 90f);
                     float spd = 0.1f;
@@ -182,10 +184,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 else //reset
                 {
                     SetSlashValues();
+                    storedTarget = -1;
                 }
             }
             else //idle
             {
+                storedTarget = -1;
                 //todo: real idle behavior
                 Movement(player.MountedCenter - Vector2.UnitY * 100, visualCenter);
                 AttackTimer = 0;

@@ -46,6 +46,10 @@ namespace FargowiltasSouls.Assets.Sounds
         public static readonly SoundStyle GeminiReti = new(WeaponsPath + "GeminiReti");
         public static readonly SoundStyle LeashSpin = new(WeaponsPath + "LeashSpin");
         public static readonly SoundStyle LeashBreak = new(WeaponsPath + "LeashBreak");
+        public static readonly SoundStyle SlimeSlingingSlash1 = new(WeaponsPath + "SlimeSlingingSlash1");
+        public static readonly SoundStyle SlimeSlingingSlash2 = new(WeaponsPath + "SlimeSlingingSlash2");
+        public static readonly SoundStyle SlimeSlingingSlash3 = new(WeaponsPath + "SlimeSlingingSlash3");
+
 
         // Trojan
         public static readonly SoundStyle TrojanHeadDeath = new(SoundsPath + "Challengers/Trojan/TrojanHeadDeath");

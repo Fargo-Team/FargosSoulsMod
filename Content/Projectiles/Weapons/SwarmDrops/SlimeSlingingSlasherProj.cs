@@ -1,4 +1,5 @@
 ﻿using FargowiltasSouls.Assets.Textures;
+﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -59,6 +60,20 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Main.rand.NextVector2FromRectangle(target.Hitbox), Vector2.Zero, ModContent.ProjectileType<Slimesplosion>(), 0, 1f, Projectile.owner);
 
             FreezeTime = 4;
+        }
+        public ReLogic.Utilities.SlotId PlayRandomSwingSound()
+        {
+            int choice = Main.rand.Next(3);
+
+            switch (choice)
+            {
+                case 0:
+                    return SoundEngine.PlaySound(FargosSoundRegistry.SlimeSlingingSlash1, Projectile.Center);
+                case 1:
+                    return SoundEngine.PlaySound(FargosSoundRegistry.SlimeSlingingSlash2, Projectile.Center);
+                default:
+                    return SoundEngine.PlaySound(FargosSoundRegistry.SlimeSlingingSlash3, Projectile.Center);
+            }
         }
         public override bool PreAI()
         {
@@ -122,8 +137,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-
+                        PlayRandomSwingSound();
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;
@@ -155,7 +169,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     {
                         Swinging = true;
                         Projectile.netUpdate = true;
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
+                        PlayRandomSwingSound();
                         for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
                         {
                             Projectile.oldPos[i] = Vector2.Zero;

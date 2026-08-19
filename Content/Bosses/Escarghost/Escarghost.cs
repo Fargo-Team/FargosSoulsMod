@@ -233,14 +233,17 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
 
                 NPC.Center = player.Center - Vector2.UnitY * 450;
 
-                int width = 400;
-                int height = NPC.height + 60;
+                float lerp = Timer / (startTime - 20);
+                lerp = MathHelper.Clamp(lerp, 0, 1);
+
+                int width = (int)(lerp * 400);
+                int height = (int)(lerp * (NPC.height + 60));
                 var rect = new Rectangle((int)(NPC.Center.X - width / 2), (int)(NPC.Center.Y - height / 2), width, height);
-                for (int i = 0; i < 3; i++)
+                for (int i = 0; i < (int)(lerp * 3); i++)
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(rect);
                     Vector2 vel = Main.rand.NextVector2Circular(14, 5);
-                    new SmokeCloudParticle(pos, vel, Color.LightSkyBlue, 60, 0.55f, 1f).Spawn();
+                    new SmokeCloudParticle(pos, vel, Color.LightSkyBlue, 60, lerp * 0.55f, 1f).Spawn();
                 }
 
                 if (Timer > startTime - 10)
@@ -694,7 +697,9 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                         int dirX = Timer < spinHalf ? -1 : 1;
                         dirX *= NPC.direction;
                         Vector2 vel = dirX * Vector2.UnitX * 2;
-                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), NPC.Center, ModContent.NPCType<SnowElemental>(), ai1: 41, velocity: vel);
+                        var pos = player.Center + Vector2.UnitX * (150 * dirX + Main.rand.NextFloat(-50, 50));
+                        pos = FargoSoulsUtil.FindGround(pos) + Vector2.UnitY * 8;
+                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromThis(), pos, ModContent.NPCType<SnowElemental>());
                     }
                 }
             }
@@ -797,16 +802,16 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             origin.X -= NPC.direction * 28;
             SpriteEffects flip = NPC.direction != -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             var gutFrame = NPC.frame;
-            gutFrame.Y -= 8;
+            //gutFrame.Y -= 8;
             var shellFrame = NPC.frame;
-            shellFrame.X += 0;
+            //shellFrame.X += 0;
 
             float shellLerp = ShellInterpolate;
             float shellUnlerp = 1f - ShellInterpolate;
             float bodyOp = NPC.Opacity * 1f;
             float organ1Op = NPC.Opacity * 0.4f * shellUnlerp;
             float organ2Op = NPC.Opacity * 1f * shellUnlerp;
-            float shellOp = NPC.Opacity * (0.75f + 0.25f * shellLerp);
+            float shellOp = NPC.Opacity * (0.65f + 0.35f * shellLerp);
 
             void DrawParts(Vector2 pos, Color clr, float rot)
             {
@@ -961,6 +966,18 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         {
             Vector2 pos = NPC.Bottom;
             Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
+
+            if (!Main.dedServ)
+            {
+                int minDistance = 700;
+                float rumble = 3f;
+                float dist = NPC.Distance(Main.LocalPlayer.Center);
+                if (dist > minDistance)
+                {
+                    rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
+                }
+                FargoSoulsUtil.ScreenshakeRumble(rumble);
+            }
         }
         private static bool Grounded(NPC npc) => npc.velocity.Y == 0 || NPCInAnyTiles(npc);
         private static bool NPCInAnyTiles(NPC npc)

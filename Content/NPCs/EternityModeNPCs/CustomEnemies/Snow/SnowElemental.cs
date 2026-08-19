@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Banners;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -8,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -42,8 +44,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             Banner = Type;
             BannerItem = ModContent.ItemType<SnowElementalBanner>();
-
-            NPC.Opacity = 0;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -102,6 +102,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                 return false;
             return base.CanHitPlayer(target, ref cooldownSlot);
         }
+        bool spawn = false;
+        public override void OnSpawn(IEntitySource source)
+        {
+            NPC.Opacity = 0;
+        }
         public override void AI()
         {
             if (!NPC.HasValidTarget)
@@ -115,6 +120,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
             if (NPC.Opacity < 1)
                 NPC.Opacity += 0.05f;
+
+            if (!spawn)
+            {
+                spawn = true;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
+                    Vector2 vel = Main.rand.NextVector2Circular(2, 2);
+                    new SmokeCloudParticle(pos, vel, Color.WhiteSmoke, 20, 0.3f, 1f).Spawn();
+                }
+            }
 
             int dir = 0;
             switch ((States)State)
@@ -381,7 +397,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
                     drawPos += Main.rand.NextVector2Circular(6f, 6f) * MathF.Pow(Timer / 70f, 2);
             }
 
-            spriteBatch.Draw(texture, drawPos, NPC.frame, drawColor, NPC.rotation + MathHelper.Pi, NPC.frame.Size() / 2, NPC.scale, spef, 0);
+            spriteBatch.Draw(texture, drawPos, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation + MathHelper.Pi, NPC.frame.Size() / 2, NPC.scale, spef, 0);
             return false;
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)

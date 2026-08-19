@@ -502,11 +502,6 @@ GoldenStasisCDBuff: {
 	Description: You cannot turn gold yet
 }
 
-HallowCooldownBuff: {
-	DisplayName: Hallowed Sword Cooldown
-	Description: Your sword cannot reflect projectiles yet
-}
-
 LeadPoisonBuff: {
 	DisplayName: Lead Poison
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff

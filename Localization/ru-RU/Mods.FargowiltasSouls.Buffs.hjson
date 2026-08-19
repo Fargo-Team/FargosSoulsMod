@@ -502,11 +502,6 @@ GoldenStasisCDBuff: {
 	Description: Вы пока не можете воспользоваться золотым панцирем
 }
 
-HallowCooldownBuff: {
-	DisplayName: Перезарядка освящённого меча
-	Description: Ваш меч пока не может отражать выстрелы
-}
-
 LeadPoisonBuff: {
 	DisplayName: Свинцовое отравление
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff

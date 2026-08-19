@@ -498,11 +498,6 @@ GoldenStasisCDBuff: {
 	Description: 你还不能进入金身
 }
 
-HallowCooldownBuff: {
-	DisplayName: 神圣之盾冷却
-	Description: 你的护盾现在无法反弹弹幕
-}
-
 LeadPoisonBuff: {
 	DisplayName: 铅中毒
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff

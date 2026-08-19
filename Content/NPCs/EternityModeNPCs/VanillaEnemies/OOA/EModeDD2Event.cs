@@ -8,6 +8,7 @@ using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.UI;
 using static Terraria.ID.NPCID;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
@@ -209,6 +210,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
                 case 5: // Goblins, Goblin Bombers, Wyverns, Javelinsts, and Dark Mage
                     if (GetWaveProgressPercent() > 0.5f && !NPC.AnyNPCs(DD2DarkMageT1))
                         npc = OOANPC(x, y, DD2DarkMageT1);
+                    else if (BetsyBlockSpawn && Main.rand.NextBool(2))
+                        break;
                     else if (Main.rand.NextBool(12) && NPC.CountNPCS(DD2WyvernT1) < num3)
                         npc = OOANPC(x, y, DD2WyvernT1);
                     else if (Main.rand.NextBool(4) && NPC.CountNPCS(DD2JavelinstT1) < num2)
@@ -335,6 +338,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
                         if (GetWaveProgressPercent() > 0.5f && !NPC.AnyNPCs(DD2OgreT2))
                             num7 = OOANPC(x, y, DD2OgreT2);
+                        else if (BetsyBlockSpawn && Main.rand.NextBool(2))
+                            break;
                         else if (Main.rand.NextBool(9) && NPC.CountNPCS(DD2DrakinT2) < num6)
                             num7 = OOANPC(x, y, DD2DrakinT2);
                         else if (Main.rand.NextBool(15) && NPC.CountNPCS(DD2WitherBeastT2) + NPC.CountNPCS(DD2JavelinstT2) < num4)
@@ -729,7 +734,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
 
         public override void PreUpdateNPCs()
         {
-            if (!NPC.AnyNPCs(DD2Betsy))
+            if (DD2Event.OngoingDifficulty == 1 && !NPC.AnyNPCs(DD2DarkMageT1))
+            {
+                BetsyBlockSpawn = false;
+            }
+            if (DD2Event.OngoingDifficulty == 2 && !NPC.AnyNPCs(DD2OgreT2))
+            {
+                BetsyBlockSpawn = false;
+            }
+            if (DD2Event.OngoingDifficulty == 3 && !NPC.AnyNPCs(DD2Betsy))
             {
                 BetsyBlockSpawn = false;
                 BetsyOOAKills = -1;

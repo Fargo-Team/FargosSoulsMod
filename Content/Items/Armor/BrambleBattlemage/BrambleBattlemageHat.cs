@@ -7,6 +7,7 @@ using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -89,17 +90,18 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
 
         public static void BrambleSwordSwing(Player player, Item item)
         {
-            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing && player.FargoSouls().BrambleCooldown <= 0)
+            if (item.IsWeapon(false) && player.FargoSouls().BrambleCooldown <= 0)
             {
                 int manaCost = 20;
                 if (player.CheckMana(item, manaCost, true, false))
                 {
+                    SoundEngine.PlaySound(SoundID.Grass, player.Center);
                     if (player.whoAmI == Main.myPlayer)
                     {
-                        for (int i = 0; i < 3; i++)
+                        for (int i = 0; i < 2; i++)
                         {
                             Vector2 dir = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center).RotatedByRandom(MathHelper.PiOver2 * 0.3f);
-                            float damage = 20;
+                            float damage = 13;
                             damage *= player.ActualClassDamage(DamageClass.Magic);
                             Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, dir * Main.rand.NextFloat(18, 22), ModContent.ProjectileType<BrambleLeaf>(), (int)damage, item.knockBack / 2, Main.myPlayer);
                         }
@@ -111,7 +113,7 @@ namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
         }
         public static void BrambleUseItem(Player player, Item item)
         {
-            if (item.IsWeapon(false) && item.DamageType.CountsAsClass(DamageClass.Melee) && item.useStyle == ItemUseStyleID.Swing)
+            if (item.IsWeapon(false) && !item.CountsAsClass(DamageClass.Magic))
             {
                 if (player.itemAnimation > 0)
                     player.manaRegenDelay = player.maxRegenDelay;

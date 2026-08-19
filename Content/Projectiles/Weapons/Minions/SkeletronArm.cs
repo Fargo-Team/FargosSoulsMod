@@ -52,7 +52,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             float scaler = 0.5f * Projectile.scale;
 
             Vector2 restingPos = player.Center + new Vector2(140 * Projectile.ai[0], -40) * scaler;
-            NPC npc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 200, center: player.Center));
+            NPC npc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 220, center: player.Center));
             if (npc != null && (Collision.CanHitLine(player.Center, 0, 0, npc.Center, 0, 0) || FargoSoulsUtil.Distance(player.Hitbox, npc.Hitbox, false) <= 80)) //line of sight or if enemy is too close
             {
                 Vector2 targetPoint = npc.Hitbox.ClosestPointInRect(player.Center);
@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         Projectile.velocity = -Projectile.AngleTo(targetPoint).ToRotationVector2() * 35;
                         Projectile.ai[1] = -1;
                     }
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(targetPoint).ToRotationVector2() * 45, 0.08f);
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(targetPoint).ToRotationVector2() * 45, 0.14f);
                     if (Projectile.Hitbox.Intersects(npc.Hitbox))
                     {
                         SoundEngine.PlaySound(SoundID.NPCHit2, Projectile.Center);
@@ -93,18 +93,31 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                 {
                     Projectile.ai[1]--;
 
-                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.08f);
+                    Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.14f);
                 }
             }
             else
             {
-                if (Projectile.scale > 0)
-                    Projectile.scale -= 0.05f;
+                npc = FargoSoulsUtil.NPCExists(FargoSoulsUtil.FindClosestHostileNPCPrioritizingMinionFocus(Projectile, 700, center: player.Center));
+
+                if (npc == null)
+                {
+                    if (Projectile.scale > 0)
+                        Projectile.scale -= 0.05f;
+                    else
+                        Projectile.scale = 0;
+                }
                 else
-                    Projectile.scale = 0;
+                {
+                    if (Projectile.scale < 1)
+                        Projectile.scale += 0.05f;
+                    else
+                        Projectile.scale = 1;
+                }
+
                 Projectile.ai[2] = 0;
                 Projectile.ai[1] = -2;
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.08f);
+                Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.AngleTo(restingPos).ToRotationVector2() * Projectile.Distance(restingPos) / 5, 0.14f);
                 Projectile.rotation = MathHelper.ToRadians(90);
             }
             Projectile.Opacity = Projectile.scale;

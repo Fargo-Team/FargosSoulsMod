@@ -48,12 +48,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 }
                 State = 1;
 
-                if (Math.Abs(npc.velocity.X) < 8)
+                if (Math.Abs(npc.velocity.X) < 7.9)
                     npc.velocity.X = npc.direction * (float)Math.Pow(1.1, (AttackTimer - 300));
-                else if (AttackTimer % 2 == 0)
+                else
                 {
-                    Dust d = Dust.NewDustDirect(npc.Bottom, 0, 0, DustID.Snow);
-                    d.velocity *= 0.5f;
+                    npc.velocity.X = Math.Clamp(npc.velocity.X, -8, 8);
+                    if (AttackTimer % 2 == 0)
+                    {
+                        Dust d = Dust.NewDustDirect(npc.Bottom, 0, 0, DustID.Snow);
+                        d.velocity *= 0.5f;
+                    }
                 }
 
                 // rotation cap
@@ -67,7 +71,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                 {
                     SoundEngine.PlaySound(SoundID.Item14, npc.Center);
                     SoundEngine.PlaySound(SoundID.Item51, npc.Center);
-                    FargoSoulsUtil.ScreenshakeRumble(2f);
+                    if (!Main.dedServ)
+                    {
+                        int minDistance = 700;
+                        float rumble = 2f;
+                        float dist = npc.Distance(Main.LocalPlayer.Center);
+                        if (dist > minDistance)
+                        {
+                            rumble = MathHelper.Lerp(rumble, 0f, (dist - minDistance) / minDistance * 3);
+                        }
+                        FargoSoulsUtil.ScreenshakeRumble(rumble);
+                    }
+                    
                     npc.velocity = 6 * Vector2.UnitX.RotatedBy(-(MathHelper.PiOver2 + (npc.direction * MathHelper.PiOver4)));
                     npc.rotation = npc.velocity.ToRotation() + MathHelper.PiOver2;
                     State = 0;

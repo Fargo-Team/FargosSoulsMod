@@ -5,14 +5,13 @@ Squirrel:
 	'''
 BrambleBattlemage:
 	'''
+	Your attacks are accompanied by magic leaves, consuming mana and dealing magic damage, once per second
 	Gain mana when you hit enemies with a melee weapon swing
-	Your broadsword swings also fire magic leaves, consuming mana and dealing magic damage, once per second
 	Your other mana regeneration is reduced, but increases the closer you are to enemies
 	Halved mana potion effect
 	'''
 Nekomi:
 	'''
-	7% increased damage and critical strike chance for your current weapon class
 	Increase max number of minions by 1
 	Increases Sparkling Adoration graze radius
 	Graze attacks to charge Nekomi Energy

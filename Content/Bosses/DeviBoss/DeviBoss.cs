@@ -33,6 +33,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -122,7 +123,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            NPC.damage = 64;
+            NPC.damage = 67;
             NPC.defense = 10;
             NPC.lifeMax = 5500;
             if (WorldSavingSystem.EternityMode)
@@ -223,12 +224,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 {
                     Phase = 1;
                     SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
-                    do
-                    {
-                        RefreshAttackQueue();
-                    } while (attackQueue[0] == 3 || attackQueue[0] == 5 || attackQueue[0] == 9 || attackQueue[0] == 10);
-                    //don't start with wyvern, mage spam, frostballs, baby guardian
+                    RefreshAttackQueue();
                 }
             }
             /*else if (Phase == 1)
@@ -643,7 +639,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     FirstFrameCheck = 1;
                     Vector2 teleportTarget = new(player.Center.X, NPC.Center.Y);
                     teleportTarget.X += NPC.Center.X < teleportTarget.X ? -450 : 450;
-                    StrongAttackTeleport(teleportTarget);
+                    //StrongAttackTeleport(teleportTarget);
                 }
 
                 void HeartCast(int side)
@@ -1204,7 +1200,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (Timer == 241 && WorldSavingSystem.EternityMode)
                     {
-                        float sniperTelegraph = 315 - 241;
+                        float sniperTelegraph = 315 - 241 - 15;
                         if (WorldSavingSystem.MasochistModeReal && FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviSniperTelegraph>(), 0, 0f, Main.myPlayer, ai0: NPC.whoAmI, ai1: -sniperTelegraph);
@@ -1213,7 +1209,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         float tpDistance = WorldSavingSystem.MasochistModeReal ? 180 : 420;
                         StrongAttackTeleport(player.Center + tpDistance * NPC.SafeDirectionTo(player.Center).RotatedByRandom(MathHelper.PiOver4));
                     }
-                    if (Timer == 315)
+                    if (Timer == 315 - 15)
                     {
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center); //eoc roar
 
@@ -1222,7 +1218,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             int max = Phase > 1 ? 30 : 20;
                             for (int i = 0; i < max; i++) //spray ragged caster bolts
                             {
-                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(2f, 6f) * Vector2.UnitX.RotatedBy(Main.rand.NextFloat((float)Math.PI * 2)), ModContent.ProjectileType<DeviLostSoul>(), projectileDamage, 0f, Main.myPlayer);
+                                int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(3f, 7f) * Vector2.UnitX.RotatedBy(Main.rand.NextFloat((float)Math.PI * 2)), ModContent.ProjectileType<DeviLostSoul>(), projectileDamage, 0f, Main.myPlayer);
                                 if (p != Main.maxProjectiles)
                                     Main.projectile[p].timeLeft = 300;
                             }
@@ -1245,7 +1241,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         }
                     }
 
-                    if (Timer > 360)
+                    if (Timer > 360 - 15)
                     {
                         GetNextAttack();
                     }
@@ -1655,6 +1651,13 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 ref float StoredRotation = ref NPC.localAI[1];
                 ref float PulseCounter = ref NPC.ai[3];
 
+                if (Phase <= 1 && PulseCounter < 4)
+                {
+                    PulseCounter = 4;
+                    Timer = 60 * 4;
+                }
+                    
+
                 if (FirstFrameCheck == 0)
                 {
                     StrongAttackTeleport();
@@ -1667,12 +1670,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        float frac = WorldSavingSystem.MasochistModeReal ? 1f : 0.8f;
-                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Main.player[NPC.target].Center), ModContent.ProjectileType<DeviMedusaTelegraph>(), 0, 0f, Main.myPlayer, 1200, MathF.PI * frac, 60 * 4 + 10);
+                        //float frac = WorldSavingSystem.MasochistModeReal ? 1f : 0.8f;
+                        //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, NPC.DirectionTo(Main.player[NPC.target].Center), ModContent.ProjectileType<DeviMedusaTelegraph>(), 0, 0f, Main.myPlayer, 1200, MathF.PI * frac, 60 * 4 + 10);
 
                     }
                 }
-
+                /*
                 if (PulseCounter < 4 && DeviCanPetrify(Main.LocalPlayer))
                 {
                     //for (int i = 0; i < 10; i++)
@@ -1694,6 +1697,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                     }
                 }
+                */
 
                 if (PulseCounter < 7)
                 {
@@ -1737,14 +1741,14 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         NPC.netUpdate = true;
                         SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center); //eoc roar
 
-                        FargoSoulsUtil.DustRing(NPC.Center, 120, 228, 20f, default, 2f);
+                        // FargoSoulsUtil.DustRing(NPC.Center, 120, 228, 20f, default, 2f); Wow! That's Gold!
 
-                        if (PulseCounter == 1 && FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(0, -1), ModContent.ProjectileType<DeviMedusa>(), 0, 0, Main.myPlayer);
+                        //if (PulseCounter == 1 && FargoSoulsUtil.HostCheck)
+                            //Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new Vector2(0, -1), ModContent.ProjectileType<DeviMedusa>(), 0, 0, Main.myPlayer);
                     }
                     else if (PulseCounter == 4) //petrify
                     {
-                        TryPetrify(player);
+                        //TryPetrify(player);
                     }
                     else if (PulseCounter < 7) //ray warning
                     {
@@ -1998,8 +2002,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     {
                         State = attackQueue[(int)AttackIndex];
 
-                        int threshold = attackQueue.Length; //only do super attacks in emode
-                        if (!WorldSavingSystem.EternityMode)
+                        int threshold = attackQueue.Length; //only do super attacks in emode p2
+                        if (Phase <= 1 || !WorldSavingSystem.EternityMode)
                             threshold -= 1;
                         if (++AttackIndex >= threshold)
                         {
@@ -2277,10 +2281,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             Main.EntitySpriteDraw(textureToDraw, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-            DrawLightBeam(spriteBatch, position);
+            if (!NPC.IsABestiaryIconDummy)
+                DrawLightBeam(spriteBatch, position);
 
             // Draw borders if needed.
-            if (DrawRuneBorders)
+            if (!NPC.IsABestiaryIconDummy && DrawRuneBorders)
                 DrawBorders(spriteBatch, position);
 
             return false;
@@ -2320,7 +2325,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 origin.Y += 125;
 
                 float rotation = position.DirectionTo(endPos - Main.screenPosition).ToRotation() + MathHelper.PiOver2;
-                spriteBatch.Draw(texture, position, null, color, rotation, origin, 2, SpriteEffects.None, 0);
+                spriteBatch.Draw(texture, position, null, color, rotation, origin, 1.7f, SpriteEffects.None, 0);
 
                 spriteBatch.ResetToDefault();
             }
@@ -2338,6 +2343,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             NPC.localAI[0] = 0;
             NPC.localAI[1] = 0;
         }
+        public static List<int> AttacksSmall = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // 10 is dg, removed
+        public static List<int> AttacksBig = [11, 12, 14, 15]; // 13 is moth rain, removed
         private void RefreshAttackQueue()
         {
             NPC.netUpdate = true;
@@ -2345,28 +2352,37 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             int[] newQueue = new int[4];
             for (int i = 0; i < 3; i++)
             {
-                newQueue[i] = Main.rand.Next(1, 11);
+                bool starter = false;
+                if (i == 0)
+                {
+                    newQueue[i] = 2;
+                    starter = true;
+                }
+                else
+                    newQueue[i] = Main.rand.NextFromCollection(AttacksSmall);
 
-                bool repeat = false;
-                if (newQueue[i] == 8) //npc is the middle of an attack pattern, dont pick it
-                    repeat = true;
-                for (int j = 0; j < 3; j++) //cant pick attack that's queued in the previous set
-                    if (newQueue[i] == attackQueue[j])
+                if (!starter)
+                {
+                    bool repeat = false;
+                    if (newQueue[i] == 8) //npc is the middle of an attack pattern, dont pick it
                         repeat = true;
-                for (int j = i; j >= 0; j--) //can't pick attack that's already queued in npc set
-                    if (i != j && newQueue[i] == newQueue[j])
-                        repeat = true;
+                    for (int j = 0; j < 3; j++) //cant pick attack that's queued in the previous set
+                        if (newQueue[i] == attackQueue[j])
+                            repeat = true;
+                    for (int j = i; j >= 0; j--) //can't pick attack that's already queued in npc set
+                        if (i != j && newQueue[i] == newQueue[j])
+                            repeat = true;
 
-                if (repeat) //retry npc one if needed
-                    i--;
+                    if (repeat) //retry npc one if needed
+                        i--;
+                }
             }
 
             do
             {
-                newQueue[3] = Main.rand.Next(11, 16);
+                newQueue[3] = Main.rand.NextFromCollection(AttacksBig);
             }
             while (newQueue[3] == attackQueue[3] || newQueue[3] == lastStrongAttack || newQueue[3] == 15 && Phase <= 1);
-            //don't do sparkling love in p1
 
             lastStrongAttack = attackQueue[3]; //a strong attack can't be used again for the next 2 checks
             attackQueue = newQueue;

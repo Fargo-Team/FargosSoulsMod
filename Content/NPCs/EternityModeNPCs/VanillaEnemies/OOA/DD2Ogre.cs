@@ -9,6 +9,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -101,6 +102,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         public override bool SafePreAI(NPC npc)
         {
             NormalAI = false;
+
+            if (DD2Event.Ongoing && DD2Event.OngoingDifficulty == 2 && npc.type == NPCID.DD2OgreT2)
+            {
+                if (Main.player.Any(x => x.Alive() && x.Distance(npc.Center) < 4000)) // any alive players near?
+                    EModeDD2Event.BetsyBlockSpawn = true;
+                else
+                    EModeDD2Event.BetsyBlockSpawn = false;
+            }
 
             if (!HasAttackTarget(npc))
                 npc.TargetClosest();

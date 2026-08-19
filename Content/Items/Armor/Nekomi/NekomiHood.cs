@@ -31,7 +31,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
             Item.height = 18;
             Item.rare = ItemRarityID.LightRed;
             Item.value = Item.sellPrice(0, 1, 50);
-            Item.defense = 6;
+            Item.defense = 5;
         }
 
         public override void UpdateEquip(Player player)
@@ -111,8 +111,6 @@ namespace FargowiltasSouls.Content.Items.Armor.Nekomi
         }
         public static void NekomiSetBonus(Player player, Item item)
         {
-            player.GetDamage(player.ProcessDamageTypeFromHeldItem()) += 0.07f;
-            player.GetCritChance(player.ProcessDamageTypeFromHeldItem()) += 7;
             player.maxMinions += 1;
 
             FargoSoulsPlayer fargoPlayer = player.FargoSouls();

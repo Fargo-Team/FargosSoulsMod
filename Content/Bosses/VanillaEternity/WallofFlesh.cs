@@ -195,10 +195,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         ResistDamage = false;
                     }
 
-                    for (int i = 0; i < 2; i++)
+                    for (int i = 0; i < 6; i++)
                     {
                         int type = !UseCorruptAttack ? 75 : 170; //corruption dust, then crimson dust
-                        Color color = !UseCorruptAttack ? new(96, 248, 2) : Color.Gold;
+                        Color color = !UseCorruptAttack ? Color.GreenYellow : Color.Goldenrod;
                         int speed = !UseCorruptAttack ? 10 : 8;
                         float scale = !UseCorruptAttack ? 6f : 4f;
                         float speedModifier = !UseCorruptAttack ? 12f : 5f;
@@ -211,7 +211,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         Main.dust[d].velocity *= speedModifier;
                         Main.dust[d].noGravity = true;
                         */
-                        Particle p = new ExpandingBloomParticle(npc.Center + 32f * direction + vel * 50, -vel / 2, color, startScale: Vector2.Zero, endScale: Vector2.One * scale, lifetime: 25);
+                        Particle p = new SmokeCloudParticle(npc.Center + 32f * direction + vel * 50, -vel, color, 25, 0.1f, 1.105f);
                         p.Velocity *= 2f;
                         p.Spawn();
                     }
@@ -789,7 +789,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (t != -1)
                         {
                             if (npc.Distance(Main.player[t].Center) < 3000)
-                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph with { PauseBehavior = PauseBehavior.PauseWithGame }, Main.player[t].Center);
+                                SoundEngine.PlaySound(FargosSoundRegistry.WoFDeathrayTelegraph with { Volume = 0.5f, PauseBehavior = PauseBehavior.PauseWithGame }, Main.player[t].Center);
                             ai_State = -2f;
                             npc.ai[3] = (npc.Center - Main.player[t].Center).ToRotation();
                             if (npc.realLife != -1 && Main.npc[npc.realLife].velocity.X > 0)

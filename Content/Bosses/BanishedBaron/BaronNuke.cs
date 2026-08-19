@@ -107,6 +107,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 }
             }
 
+            if (Rocket)
+            {
+                var p = new SmokeCloudParticle(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.25f, 1f);
+                p.Spawn();
+            }
 
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();
 
@@ -260,11 +265,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             int smokeAmt = (int)(50f * intensity);
             for (int i = 0; i < smokeAmt; i++)
             {
-                Vector2 vel = Main.rand.NextVector2Circular(smokeVel, smokeVel);
-                vel *= 4f;
+                Vector2 vel = Main.rand.NextVector2Circular(sparkVel, sparkVel);
+                vel /= 1.2f;
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
-                offset /= 10;
-                Particle p = new SmokeParticle(center + offset, vel, Color.Gray, smokeDuration, 1f, 0.05f, Main.rand.NextFloat(MathF.Tau));
+                offset /= 30;
+                var p = new SmokeCloudParticle(center + offset, vel, Color.WhiteSmoke, 60, 0.5f, 1f);
                 p.Spawn();
             }
         }

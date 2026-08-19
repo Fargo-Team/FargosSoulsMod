@@ -355,8 +355,6 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         private void MeteorFallenStars()
         {
-            //5x star rate
-            Star.starfallBoost = 5;
 
             //manually spawn day stars during day
             if (Main.dayTime && FargoSoulsUtil.HostCheck)
@@ -367,7 +365,7 @@ namespace FargowiltasSouls.Core.ModPlayers
                 {
                     double num7 = (double)Main.maxTilesX / 4200.0;
                     num7 *= (double)Star.starfallBoost;
-                    if (!((double)Main.rand.Next(8000) < 10.0 * num7))
+                    if (!((double)Main.rand.Next(8000) < num7 * 3))
                     {
                         continue;
                     }

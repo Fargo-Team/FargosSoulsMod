@@ -275,8 +275,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void BossHeadSlot(ref int index)
         {
-            if (NPC.Opacity < 0.5f)
-                index = -1;
+            //if (NPC.Opacity < 0.5f)
+            //    index = -1;
             base.BossHeadSlot(ref index);
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)

@@ -1,11 +1,13 @@
+using System;
+using System.IO;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
-using System;
-using System.IO;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -44,8 +46,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
             {
                 case 0: // slam
                     {
-
-
                         if (!npc.HasPlayerTarget)
                         {
                             Counter = 0;
@@ -55,7 +55,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                         }
                         Player player = Main.player[npc.target];
 
-                        int start = 60;
+                        int start = 61;
                         int endlag = 90;
 
                         if (Counter < start)
@@ -63,11 +63,17 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                             Counter++;
 
                             Vector2 pos = player.Center - Vector2.UnitY * 400;
-
                             for (int i = 0; i < 8; i++)
                             {
-                                Dust.NewDust(npc.position, npc.width, npc.height, DustID.IceTorch);
-                                Dust.NewDust(pos - new Vector2(npc.width / 2, npc.height / 2), npc.width, npc.height, DustID.IceTorch);
+                                Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Frost);
+                                d.noGravity = true;
+                                d.velocity *= 2;
+
+                                d = Dust.NewDustDirect(pos - new Vector2(npc.width * 2, npc.height), npc.width * 4, npc.height * 2, DustID.Frost, Scale: 1.2f);
+                                d.noGravity = true;
+                                d.velocity = d.position.SafeDirectionTo(pos) * Main.rand.NextFloat(5f, 8f);
+                                d.position += player.velocity;
+                                d.velocity += player.velocity;
                             }
 
                             if (Counter > start - 10)
@@ -78,6 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                             {
                                 npc.Center = pos;
                                 NetSync(npc);
+                                SoundEngine.PlaySound(SoundID.Item30, npc.Center);
                                 npc.velocity.X = 0;
                                 npc.velocity.Y = 18f;
                                 npc.noGravity = true;
@@ -96,6 +103,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                                 npc.velocity.X = 0;
                                 if (npc.velocity.Y != 0)
                                     npc.velocity.Y = 18f;
+
                                 if (npc.velocity.Y == 0)
                                 {
                                     Counter++;
@@ -125,10 +133,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                                                     {
                                                         p.tileCollide = true;
 
-                                                        //swapping out onspawn cloud dust for glowing ice dust to be visible at night without projectile.light
+                                                        //swapping out onspawn cloud dust for glowing ice dust
                                                         p.localAI[0] = 1;
                                                         p.rotation = p.velocity.ToRotation();
-
                                                         for (int j = 0; j < 5; j++)
                                                         {
                                                             Dust dust20 = Dust.NewDustPerfect(p.Center + Main.rand.NextVector2Circular(24f, 24f), DustID.IceTorch, p.velocity * MathHelper.Lerp(0.2f, 0.7f, Main.rand.NextFloat()));
@@ -174,13 +181,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
                         int shootStart = 120;
                         int shootDelay = 45;
 
-                        Vector2 origin = npc.Center - Vector2.UnitY * npc.height * 0.4f;
+                        Vector2 origin = npc.Center - Vector2.UnitY * npc.height * 0.35f;
 
                         if (Counter >= shootStart - 40 && Counter < shootStart)
                         {
-                            Vector2 vel = origin.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.PiOver2 * 0.15f) * Main.rand.NextFloat(2f, 3f);
-                            int d = Dust.NewDust(origin, 0, 0, DustID.IceTorch, Scale: 2f);
-                            Main.dust[d].velocity = vel;
+                            Vector2 vel = origin.SafeDirectionTo(Main.player[npc.target].Center).RotatedByRandom(MathHelper.PiOver2 * 0.05f) * Main.rand.NextFloat(8f, 12f);
+                            Dust d = Dust.NewDustPerfect(origin, DustID.IceTorch, Scale: 2f);
+                            d.velocity = vel;
+                            d.noGravity = true;
                         }
 
                         if (Counter >= shootStart && (Counter - shootStart) % shootDelay == 0)
@@ -223,6 +231,21 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Snow
             }
 
             return false;
+        }
+
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (State == 0 && Counter < 61 && !npc.IsABestiaryIconDummy)
+            {
+                Texture2D texture = TextureAssets.Npc[npc.type].Value;
+                Rectangle frame = npc.frame;
+                SpriteEffects flip = npc.spriteDirection == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                Vector2 origin = frame.Size() / 2;
+
+                Vector2 pos = Main.player[npc.target].Center - Vector2.UnitY * 400;
+                float mult = MathHelper.Lerp(0, 1, Counter / 60f);
+                Main.EntitySpriteDraw(texture, pos - screenPos, frame, new Color(200, 200, 200, 25) * mult, npc.rotation, origin, npc.scale, flip);
+            }
         }
     }
 }

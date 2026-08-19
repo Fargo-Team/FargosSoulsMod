@@ -141,6 +141,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RainNimbus] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.FrostBeam] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DeerclopsRangedProjectile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RockGolemRock] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.SaucerDeathray] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.SaucerLaser] = true;
@@ -466,13 +467,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         if (projectile.ai[1] == 25 || sourceProj is Projectile && sourceProj.Eternity().altBehaviour)
                             altBehaviour = true;
-                    }
-                    break;
-
-                case ProjectileID.DeerclopsRangedProjectile:
-                    {
-                        if (projectile.light < 1f && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deerBoss, NPCID.Deerclops))
-                            projectile.light = 1f;
                     }
                     break;
 
@@ -969,6 +963,16 @@ namespace FargowiltasSouls.Content.Projectiles
                         projectile.position += projectile.velocity * 0.5f;
                         EModeCanHurt = true;
                         counter = -600;
+                    }
+                    break;
+
+                case ProjectileID.DeerclopsRangedProjectile:
+                    {
+                        if (projectile.GetSourceNPC() is NPC n && (n.type == NPCID.Deerclops || n.type == NPCID.IceGolem))
+                        {
+                            Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Frost);
+                            d.noGravity = true;
+                        }
                     }
                     break;
 

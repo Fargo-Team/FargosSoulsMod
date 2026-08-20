@@ -964,7 +964,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
         }
         public void SlamHitbox()
         {
-            Vector2 pos = NPC.Bottom;
+            Vector2 pos = NPC.Bottom - Vector2.UnitY * 16;
             Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
 
             if (!Main.dedServ)

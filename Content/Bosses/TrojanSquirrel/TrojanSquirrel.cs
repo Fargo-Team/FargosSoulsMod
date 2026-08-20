@@ -21,6 +21,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -129,7 +130,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             Main.instance.DrawCacheNPCProjectiles.Add(index);
         }
 
-        protected NPC body;
+        public NPC body;
 
         public override void OnSpawn(IEntitySource source)
         {
@@ -445,6 +446,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         }
         public bool Jumping = false;
         public bool playedLoop = false;
+        public bool Grappling = false;
 
         #region AI
 
@@ -497,7 +499,6 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.direction = NPC.spriteDirection = NPC.Center.X < player.Center.X ? 1 : -1;
 
             bool despawn = false;
-
             switch ((int)State)
             {
                 case (int)StateEnum.Walking: //mourning wood movement
@@ -587,7 +588,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         }
 
                         bool goFast = despawn || NPC.localAI[0] > 0;
-                        Movement(target, goFast);
+                        if (!Grappling)
+                            Movement(target, goFast);
+                        else
+                            LegFrameType = 4;
 
                         if (arms != null && (NPC.localAI[3] == -1 || NPC.localAI[3] == 1)) //from arms
                             NPC.direction = NPC.spriteDirection = (int)NPC.localAI[3];
@@ -1209,7 +1213,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                                 LegFrame.Y = LegFrame.Height * 2;
                             }
 
-                            if (!Jumping)
+                            if (!Jumping && !Grappling)
                             {
                                 LegFrame.Y = 0;
                                 LegFrameType = 1;

@@ -794,7 +794,6 @@ WoodEnchant: {
 		You gain a shop discount based on bestiary completion (works from inventory or vanity slots)
 		Current discount: {0}%
 		'Shopkeepers hate this trick'
-		Humble beginnings…
 		''' */
 	// WizardEffect: Bestiary and banner multiplier increased to 5
 }

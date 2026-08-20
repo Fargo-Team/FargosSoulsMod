@@ -93,7 +93,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.25);
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.35);
             npc.scale += 0.25f;
         }
 

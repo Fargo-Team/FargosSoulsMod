@@ -14,13 +14,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 {
     public class FrostfireballHostile : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => "Terraria/Images/Projectile_253";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.NorthPoleSnowflake);
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Frostfireball");
             ProjectileID.Sets.TrailingMode[Type] = 1;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            Main.projFrames[Type] = Main.projFrames[ProjectileID.NorthPoleSnowflake];
         }
 
         public override void SetDefaults()
@@ -37,9 +37,10 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 
         public override void OnSpawn(IEntitySource source)
         {
-            base.OnSpawn(source);
             if (source is EntitySource_Parent parent && parent.Entity is NPC nPC && nPC.type == ModContent.NPCType<DeviBoss>())
                 CooldownSlot = ImmunityCooldownID.Bosses;
+
+            Projectile.frame = Main.rand.Next(Main.projFrames[Type]);
         }
         public override void AI()
         {
@@ -70,6 +71,9 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
                     Projectile.ai[0] = -1f;
                     Projectile.netUpdate = true;
                 }
+
+                if (Projectile.velocity.Length() < 8f)
+                    Projectile.velocity *= 1.03f;
             }
 
             Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
@@ -112,12 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
             return false;
         }
         public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)

@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
 
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.15, MidpointRounding.ToEven);
-
+            Main.NewText(npc.damage);
             StompTimer = -360;
             NPC = npc;
         }
@@ -177,6 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             NPC.dontTakeDamage = subjects > 0;
+            NPC.chaseable = !NPC.dontTakeDamage;
 
             float oldScale = NPC.scale;
             NPC.scale = MathHelper.Lerp(NPC.scale, desiredScale, 0.1f);
@@ -895,7 +896,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         private void FlightExplosions()
         {
             int startup = 42;
-            int explosions = 4;
+            int explosions = 3;
             int windup = 80;
             int endlag = 30;
             int cycleTime = windup + endlag;

@@ -77,6 +77,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Dust.NewDust(backPos, 2, 2, DustID.Water, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
                 }
             }
+            if (Rocket)
+            {
+                var p = new SmokeCloudParticle(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.175f, 1f);
+                p.Spawn();
+            }
 
 
             Projectile.rotation = Projectile.velocity.RotatedBy(MathHelper.Pi).ToRotation();

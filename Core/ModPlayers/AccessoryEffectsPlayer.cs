@@ -715,11 +715,13 @@ namespace FargowiltasSouls.Core.ModPlayers
                 bool dreadEffect = Player.HasEffect<DreadShellEffect>();
                 bool lithoEffect = Player.HasEffect<LithosphericEffect>();
                 bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
+                int parries = silverEffect.ToInt() + dreadEffect.ToInt() + pumpkingEffect.ToInt();
                 int invul = Player.longInvince ? 90 : 60;
                 int extrashieldCD = 40;
 
                 int damageBlockCap = 100;
                 const int higherCap = 200;
+                const int highererCap = 250;
 
                 if (dreadEffect || pumpkingEffect)
                 {
@@ -765,7 +767,8 @@ namespace FargowiltasSouls.Core.ModPlayers
                         }
                     }
                     if (ForceEffect<SilverEnchant>())
-                        damageBlockCap = higherCap;
+                        damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
+                    
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }
@@ -792,6 +795,10 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 Player.SetImmuneTimeForAllTypes(invul);
                 shieldCD = invul + extrashieldCD;
+                if (parries > 1)
+                {
+                    shieldCD -= (int)(shieldCD * 0.2f * (parries - 1));
+                }
                 ShieldCooldownMax = shieldCD;
 
                 if (pumpkingEffect)

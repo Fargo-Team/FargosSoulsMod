@@ -160,7 +160,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.aiStyle = -1;
             NPC.lifeMax = 28000;
             NPC.defense = 15;
-            NPC.damage = 60;
+            NPC.damage = 56;
             NPC.knockBackResist = 0f;
             NPC.width = 132; //194
             NPC.height = 132;
@@ -269,14 +269,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool? CanFallThroughPlatforms() => true;
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
-            if (NPC.Opacity < 0.5f)
-                return false;
+            //if (NPC.Opacity < 0.5f)
+            //    return false;
             return base.DrawHealthBar(hbPosition, ref scale, ref position);
         }
         public override void BossHeadSlot(ref int index)
         {
-            if (NPC.Opacity < 0.5f)
-                index = -1;
+            //if (NPC.Opacity < 0.5f)
+            //    index = -1;
             base.BossHeadSlot(ref index);
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
@@ -578,6 +578,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             else
                 ShakeDuration = 0;
             Timer++;
+
+            if (ThrusterFrameType == (int)ThrusterAnimationID.ThrusterLoop || ThrusterFrameType == (int)ThrusterAnimationID.FastThrusterLoop)
+            {
+                Vector2 smokePos = NPC.Center - NPC.rotation.ToRotationVector2() * NPC.width * 0.4f + Main.rand.NextVector2Circular(14, 14);
+                smokePos -= (NPC.rotation + NPC.direction * MathHelper.PiOver2).ToRotationVector2() * NPC.height * 0.2f;
+                var p = new SmokeCloudParticle(smokePos, (-NPC.velocity / 2).RotatedByRandom(MathHelper.PiOver2 * 0.14f), Color.HotPink, 25, 0.44f, 1f);
+                p.Spawn();
+            }
         }
         bool Wet(Vector2? pos = null) //small helper
         {
@@ -1358,14 +1366,14 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                 if (dir < 0)
                 {
-                    if (NPC.Center.X < center.X - whirlpool.WaterwallDistance)
+                    if (NPC.Center.X < center.X - whirlpool.WaterwallDistance + NPC.width)
                     {
                         AI3 = 1;
                     }
                 }
                 else if (dir > 0)
                 {
-                    if (NPC.Center.X > center.X + whirlpool.WaterwallDistance)
+                    if (NPC.Center.X > center.X + whirlpool.WaterwallDistance - NPC.width)
                     {
                         AI3 = -1;
                     }
@@ -1377,7 +1385,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 AI3 += Math.Sign(AI3);
                 float fadeTimer = Math.Abs(AI3);
                 fadeTimer = (int)fadeTimer;
-                int fadeTime = 24;
+                int fadeTime = 40;
                 if (fadeTimer < fadeTime)
                 {
                     EngineFrameType = (int)EngineAnimationID.InactiveThrusters;
@@ -1401,7 +1409,25 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         NPC.Opacity = 1;
                         AI3 = 0;
                         AI2 = 1;
+
+                        int amt = 25;
+                        for (int i = -amt; i <= amt; i++)
+                        {
+                            Vector2 vel = NPC.rotation.ToRotationVector2().RotatedBy(MathHelper.PiOver2 * Math.Sign(i)) * Main.rand.NextFloat(4f, 18f);
+                            var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), vel, Color.WhiteSmoke, 90, 0.55f, 1f);
+                            p.Spawn();
+                        }
                     }
+                }
+
+                if (NPC.Opacity < 1)
+                {
+                    for (int i = 0; i < 6; i++)
+                    {
+                        var p = new SmokeCloudParticle(Main.rand.NextVector2FromRectangle(NPC.Hitbox), Main.rand.NextVector2Circular(4, 4), Color.WhiteSmoke, 25, 0.55f, 1f);
+                        p.Spawn();
+                    }
+                    
                 }
             }
             else if (Timer > windupTime && (Timer < windupTime + dashDuration || Desperation))

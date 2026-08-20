@@ -427,7 +427,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.SquirrelW
 
             if (NPC.life <= 0)
             {
-
+                for (int i = 1; i < 4; i++)
+                {
+                    int type = ModContent.Find<ModGore>(Mod.Name, "SquirrelSquireGore" + i).Type;
+                    Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, NPC.velocity, type, NPC.scale);
+                }
             }
         }
     }

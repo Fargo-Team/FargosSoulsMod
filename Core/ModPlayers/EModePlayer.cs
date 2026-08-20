@@ -265,8 +265,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
             {
                 bool rain = Player.HasEffect<RainFeatherfallEffect>();
-                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.66f && !rain)
-                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.66f;
+                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.25f && !rain)
+                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.25f;
             }
 
             base.PreUpdateMovement();

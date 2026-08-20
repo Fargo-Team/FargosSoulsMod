@@ -294,7 +294,7 @@ namespace FargowiltasSouls
     }
     internal sealed class Player_UpdateBuffs_ILEdit : ModSystem
     {
-        public static bool ShouldNerf() => WorldSavingSystem.EternityMode && !NPC.downedBoss2;
+        public static bool ShouldNerf(Player player) => !NPC.downedBoss2 && EmodeItemBalance.HasEmodeChange(player, ItemID.InfernoPotion).Contains("EarlyPotions");
         public override void OnModLoad() => IL_Player.UpdateBuffs += Player_UpdateBuffs_IL;
         public static void Player_UpdateBuffs_IL(ILContext context)
         {
@@ -315,7 +315,8 @@ namespace FargowiltasSouls
                 return;
             }
             // replace it with condition ? OnFire : OnFire3
-            cursor.EmitDelegate(() => ShouldNerf() ? BuffID.OnFire : BuffID.OnFire3);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate((Player player) => ShouldNerf(player) ? BuffID.OnFire : BuffID.OnFire3);
             cursor.Remove();
 
             // go to where 20 damage is loaded into how much damage should be dealt
@@ -326,7 +327,8 @@ namespace FargowiltasSouls
                 return;
             }
             // replace it with condition ? 8 : 20
-            cursor.EmitDelegate(() => ShouldNerf() ? 8 : 20);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate((Player player) => ShouldNerf(player) ? 8 : 20);
             cursor.Remove();
         }
     }

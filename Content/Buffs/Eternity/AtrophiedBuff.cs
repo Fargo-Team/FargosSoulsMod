@@ -27,6 +27,8 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
             else
             {
                 player.GetAttackSpeed(DamageClass.Melee) /= 1.5f;
+                // Counteract whip speed being nerfed
+                player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) *= 1.5f;
             }
 
             player.GetDamage(DamageClass.Melee) /= 1.5f;

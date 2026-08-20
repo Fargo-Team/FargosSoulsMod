@@ -550,14 +550,15 @@ namespace FargowiltasSouls.Content.Items
 
         public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
         {
+            Player player = Main.LocalPlayer;
             if (item.type == ItemID.PiercingStarlight)
                 tooltips.Add(new TooltipLine(Mod, "StarlightTungsten", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.StarlightTungsten")));
 
             if (item.potion || item.healLife > 0)
             {
-                bool hallow = Main.LocalPlayer.HasEffect<HallowEffect>();
-                bool shroomite = Main.LocalPlayer.HasEffect<ShroomiteHealEffect>() && item.type == ItemID.Mushroom;
-                if (hallow || (shroomite))
+                bool hallow = player.HasEffect<HallowEffect>();
+                bool shroomite = player.HasEffect<ShroomiteHealEffect>() && item.type == ItemID.Mushroom;
+                if (hallow || shroomite)
                 {
                     if (tooltips.TryFindTooltipLine("HealLife", out var tooltip))
                     {
@@ -575,13 +576,13 @@ namespace FargowiltasSouls.Content.Items
                 }
             }
 
-            if (Main.LocalPlayer.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
+            if (player.CanSummonsCrit() && (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed))
             {
                 //add a crit chance tooltip with spider enchant active, appeneded to knockback tooltip
                 //probably not the best way to do this but it works
                 if (!tooltips.TryFindTooltipLine("CritChance", out _) && tooltips.TryFindTooltipLine("Knockback", out var tooltip))
                 {
-                    int crit = (int)(Main.LocalPlayer.GetTotalCritChance(item.DamageType) + 5E-06f);
+                    int crit = (int)(player.GetTotalCritChance(item.DamageType) + 5E-06f);
                     if (crit > 0)
                         tooltip.Text = "[s:FargowiltasSouls/SummonCritical] " + $"{crit}" + Lang.tip[5].Value + "\n" + tooltip.Text;
                 }

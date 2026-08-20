@@ -24,7 +24,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
         {
             NPC.frame.Width = 48;
             NPC.frame.Height = 74;
-            Main.npcFrameCount[Type] = 4;
             NPC.damage = 20;
             NPC.width = 12;
             NPC.height = 64;
@@ -54,6 +53,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, drawModifiers);
             //gets set to vulnerable to all buffs when aggrod
             NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+            Main.npcFrameCount[Type] = 4;
         }
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {

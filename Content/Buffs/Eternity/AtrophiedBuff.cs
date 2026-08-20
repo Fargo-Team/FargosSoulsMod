@@ -19,9 +19,15 @@ namespace FargowiltasSouls.Content.Buffs.Eternity
         public override void Update(Player player, ref int buffIndex)
         {
             player.FargoSouls().Atrophied = true;
-            player.GetAttackSpeed(DamageClass.Melee) /= 1.5f;
-            if (player.HeldItem.DamageType.CountsAsClass(DamageClass.MeleeNoSpeed) || player.HeldItem.DamageType.CountsAsClass(DamageClass.Throwing))
+            DamageClass Class = player.HeldItem.DamageType;
+            if (Class.CountsAsClass(DamageClass.MeleeNoSpeed) || Class.CountsAsClass(DamageClass.Throwing))
+            {
                 player.FargoSouls().AttackSpeed /= 1.5f;
+            }
+            else
+            {
+                player.GetAttackSpeed(DamageClass.Melee) /= 1.5f;
+            }
 
             player.GetDamage(DamageClass.Melee) /= 1.5f;
         }

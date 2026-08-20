@@ -204,12 +204,12 @@ namespace FargowiltasSouls.Content.Items
             ModContent.ItemType<VerdantDoomsayerMask>(),
             ModContent.ItemType<MarkoftheMaster>()
         ];
-
+        public static bool TungstenCondition(Item item) => !item.IsAir && ((item.IsWeapon() && !item.noMelee) || TungstenAlwaysAffects.Contains(item.type)) && item.DamageType.CountsAsClass(DamageClass.Melee);
         public override void ModifyItemScale(Item item, Player player, ref float scale)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (!item.IsAir && ((item.IsWeapon() && !item.noMelee) || TungstenAlwaysAffects.Contains(item.type)) && item.DamageType.CountsAsClass(DamageClass.Melee))
+            if (TungstenCondition(item))
             {
                 if (player.HasEffect<TungstenEffect>())
                 {

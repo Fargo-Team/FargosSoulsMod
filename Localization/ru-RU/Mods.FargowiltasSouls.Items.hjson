@@ -4443,7 +4443,7 @@ ProspectorEnchant: {
 		Shows the location of enemies, traps, and treasures
 		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
-		'The children yearn for the mines'
+		'The planet trembles with each swing of your pick'
 		''' */
 	// WizardEffect: Capped mining speed
 }

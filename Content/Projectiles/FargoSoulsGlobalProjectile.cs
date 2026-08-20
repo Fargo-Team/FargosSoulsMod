@@ -62,6 +62,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public bool ItemSource = false;
         // private int numSplits = 1;
         public float TungstenScale = 1;
+        public bool TungstenAffected = false;
         public int TikiTagged;
         public int TikiTimer;
 

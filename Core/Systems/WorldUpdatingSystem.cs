@@ -7,6 +7,7 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.Tyrantlion;
+using FargowiltasSouls.Content.NPCs;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.OOA;
 using FargowiltasSouls.Content.WorldGeneration;
 using FargowiltasSouls.Core.Globals;
@@ -205,6 +206,11 @@ namespace FargowiltasSouls.Core.Systems
                         }
                     }
                 }
+            }
+
+            if (deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()))
+            {
+                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, Main.spawnTileY * 16, ModContent.NPCType<UnconsciousDeviantt>());
             }
 
             if (ShouldBeEternityMode)

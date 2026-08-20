@@ -19,12 +19,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
             Projectile.height = 16;
             Projectile.tileCollide = true;
             Projectile.aiStyle = -1;
-            Projectile.timeLeft = 600;
+            Projectile.timeLeft = 60 * 15 + timeout;
             Projectile.scale = 1;
             Projectile.hostile = true;
             beepTime = 30;
             base.SetDefaults();
         }
+        private static int timeout = beepTime + boomTime + 2;
         private static int beepTime = 30;
         private static int boomTime = 20;
         public override bool PreDraw(ref Color lightColor)
@@ -74,19 +75,23 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon
                 int p = Player.FindClosest(Projectile.position, Projectile.width, Projectile.height);
                 if (p >= 0)
                 {
-                    Projectile.timeLeft = 2;
                     Player player = Main.player[p];
                     if (player.Distance(Projectile.Center) < 100)
                     {
                         Projectile.ai[0] = boomTime + beepTime;
-
-
                     }
+                    else if (Projectile.timeLeft == timeout)
+                    {
+                        Projectile.ai[0] = boomTime + beepTime;
+                    }
+                }
+                else if (Projectile.timeLeft == timeout)
+                {
+                    Projectile.ai[0] = boomTime + beepTime;
                 }
             }
             else
             {
-                Projectile.timeLeft = 2;
                 Projectile.ai[0]--;
                 if (Projectile.ai[0] > boomTime && Projectile.ai[0] % (beepTime / 3) == 0)
                 {

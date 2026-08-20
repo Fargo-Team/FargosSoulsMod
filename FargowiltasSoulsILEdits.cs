@@ -294,7 +294,7 @@ namespace FargowiltasSouls
     }
     internal sealed class Player_UpdateBuffs_ILEdit : ModSystem
     {
-        public static bool ShouldNerf(Player player) => !NPC.downedBoss2 && EmodeItemBalance.HasEmodeChange(player, ItemID.InfernoPotion).Contains("EarlyPotions");
+        public static bool ShouldNerf(Player player) => !NPC.downedBoss2 && EmodeItemBalance.HasEmodeChange(player, ItemID.InfernoPotion).Contains("EarlyPotionsInferno");
         public override void OnModLoad() => IL_Player.UpdateBuffs += Player_UpdateBuffs_IL;
         public static void Player_UpdateBuffs_IL(ILContext context)
         {

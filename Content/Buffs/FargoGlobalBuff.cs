@@ -34,14 +34,14 @@ namespace FargowiltasSouls.Content.Buffs
                         }
                         break;
                     case BuffID.Wrath:
-                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.WrathPotion).Contains("EarlyPotions"))
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
                         {
                             if (tip.Contains("10"))
                                 tip = tip.Replace("10", "5");
                         }
                         break;
                     case BuffID.Rage:
-                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.RagePotion).Contains("EarlyPotions"))
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.RagePotion).Contains("EarlyPotionsRage"))
                         {
                             if (tip.Contains("10"))
                                 tip = tip.Replace("10", "5");

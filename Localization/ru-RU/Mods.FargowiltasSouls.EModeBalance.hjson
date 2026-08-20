@@ -8,7 +8,9 @@ RodofDiscord: «Состояние хаоса» уменьшает ваши ур
 ChaosState: Режим Вечность: Ваши урон, защита и сопротивление урону уменьшены на 40%
 RodOfHarmony: Может быть получен только после победы над Мутантом
 Split: Уменьшена частота разделения
-EarlyPotions: Эффект ослаблен до убийства босса мирового зла
+// EarlyPotionsWrath: Damage bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsRage: Critical strike chance bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsInferno: Inferno damage reduced by 60% and inflicts On Fire! instead of Hellfire debuff until an evil boss is defeated
 HolyDodge: Перезарядка «Святой защиты» увеличена до 45 секунд
 ZenithNone: Не изменён
 ZenithHitRate: "Значительно снижена частота ударов. Улучшите, победив: "

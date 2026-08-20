@@ -674,7 +674,7 @@ namespace FargowiltasSouls.Core.Globals
 
                 case NPCID.Golem:
                     {
-
+                        rules.Add(new DropLocalPerClientAndResetsNPCMoneyTo0(ItemID.Picksaw, 1, 1, 1, new FirstKillCondition()));
                     }
                     break;
 

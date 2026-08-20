@@ -671,11 +671,19 @@ namespace FargowiltasSouls.Content.Items
                     return EModeChange.Neutral;
 
                 case ItemID.WrathPotion:
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotionsWrath"];
+                    return EModeChange.Nerf;
                 case ItemID.RagePotion:
+                    if (NPC.downedBoss2)
+                        return EModeChange.None;
+                    balanceTextKeys = ["EarlyPotionsRage"];
+                    return EModeChange.Nerf;
                 case ItemID.InfernoPotion:
                     if (NPC.downedBoss2)
                         return EModeChange.None;
-                    balanceTextKeys = ["EarlyPotions"];
+                    balanceTextKeys = ["EarlyPotionsInferno"];
                     return EModeChange.Nerf;
 
 

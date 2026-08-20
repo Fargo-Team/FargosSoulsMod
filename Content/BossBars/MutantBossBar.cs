@@ -71,8 +71,6 @@ namespace FargowiltasSouls.Content.BossBars
             barTipFrame.Width = 2;
             barTipFrame.Height = barSize.Y;
 
-
-
             int shieldScale = (int)(barSize.X * ((life * 0.6666667) / (lifeMax * 0.6666667)));
             shieldScale -= shieldScale % 2;
 
@@ -157,17 +155,20 @@ namespace FargowiltasSouls.Content.BossBars
             //reduce bar opacity during phase transition
             interpolant = Math.Clamp(interpolant, 0, 1);
             textInterpolant = Math.Clamp(textInterpolant, 0, 1);
-            if (npc.ai[0] == 10 || npc.ai[0] <= -6)
+            if (!Main.gamePaused)
             {
-                //drawParams.ShowText = false;
-                interpolant -= 0.04f;
-                textInterpolant -= 0.04f;
-            }
-            else
-            {
-                // undo the opacity change
-                interpolant += 0.04f;
-                textInterpolant += desperation ? -0.04f : 0.04f;
+                if (npc.ai[0] == 10 || npc.ai[0] <= -6)
+                {
+                    //drawParams.ShowText = false;
+                    interpolant -= 0.04f;
+                    textInterpolant -= 0.04f;
+                }
+                else
+                {
+                    // undo the opacity change
+                    interpolant += 0.04f;
+                    textInterpolant += desperation ? -0.04f : 0.04f;
+                }
             }
 
             return false;

@@ -8,7 +8,9 @@ RodofDiscord: Durante batalhas contra chefes, cada uso leva vida
 // ChaosState: Eternity Mode: Reduced damage, defense and damage reduction by 40%
 // RodOfHarmony: Can only be obtained after defeating the Mutant
 Split: Frequência de divisão reduzida
-// EarlyPotions: Reduced effect until an evil boss is defeated
+// EarlyPotionsWrath: Damage bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsRage: Critical strike chance bonus reduced to 5% until an evil boss is defeated
+// EarlyPotionsInferno: Inferno damage reduced by 60% and inflicts On Fire! instead of Hellfire debuff until an evil boss is defeated
 // HolyDodge: Dodge cooldown increased to 45 seconds
 ZenithNone: Nenhum enfraquecimento em vigor
 ZenithHitRate: "Taxa de acerto consideravelmente reduzida, melhora ao derrotar: "
@@ -24,7 +26,7 @@ WhipStack: Efeitos e efeitos negativos de chicote não podem acumular
 // DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
 // ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 // ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
-// Ironskin: Defense reduced to 4 before Hardmode
+// Ironskin: Defense bonus reduced to 4 before Hardmode
 // ManaPots: Cannot be used during Mana Sickness, but 50% increased restoration
 MinionStack: O dano dos lacaios diminui ao invocar mais de 3 cópias (o limite do efeito é 12)
 SummonMulticlass: O dano por lacaios diminui quando você ataca usando outras classes (exceto no EdA)

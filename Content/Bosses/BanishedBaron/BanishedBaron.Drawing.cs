@@ -173,7 +173,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 if (shakeStrength < 0)
                     shakeStrength = 0;
             }
-            if (shakeStrength > 0)
+            if (shakeStrength > 0 && !Main.gamePaused)
                 bodyPos += Main.rand.NextVector2Circular(5, 5) * shakeStrength;
 
             float rot = NPC.rotation; //+ (NPC.direction == 1 ? 0 : MathHelper.Pi);

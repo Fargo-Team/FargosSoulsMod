@@ -147,7 +147,7 @@ namespace FargowiltasSouls.Core.Systems
                 int x = WorldGen.genRand.Next(dunePoint.X - 200, dunePoint.X + 200);
                 for (int y = 0; y < Main.maxTilesY; y++)
                 {
-                    if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.Sand)
+                    if (WorldGen.InWorld(x, y, 30) && Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.Sand)
                     {
                         GenVars.PyrX[GenVars.numPyr] = x;
                         GenVars.PyrY[GenVars.numPyr] = y + 20;

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.BossBars;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Pets;
@@ -171,6 +172,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             NPC.HitSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronHit") with { Variants = [1, 2, 3], PitchRange = (-0.7f, -0.5f), Volume = 0.5f };
             NPC.DeathSound = new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronDeath");
             NPC.alpha = 255;
+            NPC.BossBar = ModContent.GetInstance<BaronBossBar>();
 
 
             NPC.value = Item.buyPrice(0, 2);
@@ -269,8 +271,8 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override bool? CanFallThroughPlatforms() => true;
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
         {
-            //if (NPC.Opacity < 0.5f)
-            //    return false;
+            if (NPC.Opacity < 0.5f)
+                return false;
             return base.DrawHealthBar(hbPosition, ref scale, ref position);
         }
         public override void BossHeadSlot(ref int index)
@@ -641,7 +643,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
 
             //hold pan until cutscene ends.
-            if (FargowiltasSouls.CalamityFables != null && LockVector1 != player.Center)
+            if (fables && LockVector1 != player.Center)
             {
                 CameraPanSystem.PanTowards(LockVector1, 0.7f);
                 CameraPanSystem.ZoomIn(0.7f / 4);
@@ -678,7 +680,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 NPC.rotation = FargoSoulsUtil.NPCRotateTowards(NPC, player.Center, 5);
             }
-            if (Timer > (fables ? 120 : 90))
+            if (Timer > (fables ? 150 : 90))
             {
                 HitPlayer = true;
                 StateReset();

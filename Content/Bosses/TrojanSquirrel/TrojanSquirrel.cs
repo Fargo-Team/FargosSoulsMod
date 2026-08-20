@@ -5,6 +5,7 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
+using FargowiltasSouls.Content.Bosses.Escarghost;
 using FargowiltasSouls.Content.Items.Accessories;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
@@ -937,19 +938,8 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (FargoSoulsUtil.HostCheck)
             {
-                float offsetX = NPC.width;
-                const float offsetY = 65;
-                int max = WorldSavingSystem.MasochistModeReal ? 4 : 2;
-                for (int i = -max; i <= max; i++)
-                {
-                    Projectile p = Projectile.NewProjectileDirect(NPC.GetSource_FromThis(), NPC.Bottom + new Vector2(offsetX * i, -offsetY), Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer);
-                    if (p != null)
-                    {
-                        p.friendly = false;
-                        p.hostile = true;
-                        p.netUpdate = true;
-                    }
-                }
+                Vector2 pos = NPC.Bottom - Vector2.UnitY * 16;
+                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, Vector2.Zero, ModContent.ProjectileType<TrojanShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 3f, Main.myPlayer);
 
             }
         }
@@ -981,13 +971,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
             if (Main.rand.NextBool(smokeAmount) && head == null)
             {
+                
                 Particle p = new SmokeCloudParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 1f);
+                p.Spawn();
+                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-10, -5)), Color.Black, 50, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
                 p.Spawn();
             }
 
             if (Main.rand.NextBool(3) && arms == null && head != null)
             {
                 Particle p = new SmokeCloudParticle(armsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Gray * 3f, 50, 0.25f, 1f);
+                p.Spawn();
+                p = new SmokeParticle(headsmokepos, new Vector2(0, Main.rand.Next(-3, 0)), Color.Black, 25, 0.8f, 0.02f, Main.rand.NextFloat(MathHelper.TwoPi), true);
                 p.Spawn();
                 //Particle p2 = new SmokeParticle(armsmokepos * -1, new Vector2(0, Main.rand.Next(-10, -5)), Color.Gray, 50, 0.5f, 0.05f);
                 //p2.Spawn();

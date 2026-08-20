@@ -1125,7 +1125,6 @@ namespace FargowiltasSouls //lets everything access it without using
         public static Vector2 FindGround(Vector2 position, bool allowPlatforms = false) => FindGround(position.ToTileCoordinates(), allowPlatforms).ToWorldCoordinates();
         public static Point FindGround(Point p, bool allowPlatforms = false)
         {
-            Main.NewText(allowPlatforms);
             bool solid(Point po)
             {
                 Tile tile = Main.tile[po];

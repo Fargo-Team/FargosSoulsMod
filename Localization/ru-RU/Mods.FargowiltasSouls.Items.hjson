@@ -801,7 +801,6 @@ WoodEnchant: {
 		Скидка действует в инвентаре и слотах украшений
 		Текущая скидка: {0}%
 		«Торговцы ненавидят этот трюк»
-		Скромные начинания…
 		'''
 	WizardEffect: Множитель заполнения бестиария и убийств для знамён увеличен до 5
 }
@@ -1317,7 +1316,7 @@ MarkoftheMaster: {
 	Tooltip:
 		'''
 		Даёт иммунитет к различным ослаблениям (удерживайте [c/FF3399:{0}] для полного списка)
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 4%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1331,7 +1330,7 @@ MarkoftheMaster: {
 		Даёт иммунитет к [i:FargowiltasSouls/IceQueensShield] «Заморозке», [i:FargowiltasSouls/SaucerControlConsole] «Искажению», «Нестабильности»,
 		[i:FargowiltasSouls/BetsysHeart] «Слюням», «Иссушённому оружию», «Иссушённой броне», [i:FargowiltasSouls/MutantAntibodies] «Океаническому терзанию», ослаблениям воды,
 		[i:FargowiltasSouls/PrecisionSeal] «Поражению» и [i:FargowiltasSouls/ChaliceofTheMoon] «Проклятию луны»
-		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 4%
+		[i:FargowiltasSouls/MutantAntibodies] Увеличивает урон и [i:FargowiltasSouls/PumpkingsCape] шанс крит. удара на 8% и [i:FargowiltasSouls/IceQueensShield] сопротивление урону на 5%
 		[i:FargowiltasSouls/ChaliceofTheMoon] Даёт эффекты базовых зелий (работает в инвентаре и слотах для украшений)
 		[i:FargowiltasSouls/PrecisionSeal] Уменьшает ваш хёртбокс для снарядов, зажмите клавишу печати точности, чтобы отключить рывки и двойные прыжки
 		[i:FargowiltasSouls/MutantAntibodies] При погружении в воду восстанавливает время полёта и улучшает передвижение
@@ -1378,7 +1377,7 @@ MutantAntibodies: {
 		'''
 		Дают иммунитет к «Океаническому терзанию»
 		Дают эффекты «Влаги», пока вы верхом на милом Рыброне
-		Увеличивают урон для класса взятого оружия на 20%, но замедляют регенерацию здоровья
+		Увеличивают урон для класса взятого оружия на 25%, но замедляют регенерацию здоровья
 		При погружении в воду восстанавливают время полёта и увеличивают максимальное время полёта и скорость
 		«Лечебный препарат, 0 из 10 докторов рекомендуют»
 		'''

@@ -149,6 +149,8 @@ namespace FargowiltasSouls.Core.Systems
                 {
                     if (WorldGen.InWorld(x, y, 30) && Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.Sand)
                     {
+                        if (GenVars.numPyr < 0)
+                            GenVars.numPyr = 0;
                         GenVars.PyrX[GenVars.numPyr] = x;
                         GenVars.PyrY[GenVars.numPyr] = y + 20;
                         GenVars.numPyr++;

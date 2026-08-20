@@ -118,13 +118,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && Main.LocalPlayer.Eternity().ShorterDebuffsTimer < 2)
                 Main.LocalPlayer.Eternity().ShorterDebuffsTimer = 2;
 
-            if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > 3000)
+            if (!npc.HasValidTarget || npc.DistanceSQ(Player.Center) > 3000f * 3000f)
             {
                 if (++ForceDespawnTimer > 60)
                 {
-                    npc.velocity.Y += 0.75f;
-                    if (npc.timeLeft > 60)
-                        npc.timeLeft = 60;
+                    // Velocity didn't work anyway
+                    //npc.velocity.Y += 0.75f;
+                    if (ForceDespawnTimer > 60 * 2)
+                        npc.active = false;
                 }
             }
             else
@@ -926,6 +927,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
 
             NPC brain = Main.npc[BrainIndex];
+            if (!brain.active)
+                npc.active = false;
             var brainAI = brain.GetGlobalNPC<BrainofCthulhu>();
 
 

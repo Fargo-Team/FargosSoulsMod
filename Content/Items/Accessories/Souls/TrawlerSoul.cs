@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             //instacatch
             modPlayer.AnglerEnchant = true;
+            modPlayer.CaptainEnchant = true;
             //extra lures
             modPlayer.TrawlerSoul = true;
 
@@ -115,7 +116,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<AnglerEnchant>()
+            .AddIngredient<CaptainEnchant>()
             .AddIngredient(ItemID.CelestialShell)
             .AddIngredient(ItemID.ArcticDivingGear)
             .AddIngredient(ItemID.GreedyRing)

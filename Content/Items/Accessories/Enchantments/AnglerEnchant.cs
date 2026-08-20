@@ -27,11 +27,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             player.FargoSouls().AnglerEnchant = true;
             player.fishingSkill += 10;
 
-            //tackle bag
-            player.accFishingLine = true;
-            player.accTackleBox = true;
-            player.accLavaFishing = true;
-
             //glowing fishing bobber
             player.accFishingBobber = true;
             player.overrideFishingBobber = 987;
@@ -43,8 +38,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.AnglerHat)
                 .AddIngredient(ItemID.AnglerVest)
                 .AddIngredient(ItemID.AnglerPants)
-                .AddIngredient(ItemID.LavaproofTackleBag)
                 .AddIngredient(ItemID.FishingBobberGlowingStar)
+                .AddIngredient(ItemID.Goldfish)
                 .AddIngredient(ItemID.FiberglassFishingPole)
                 .AddTile<EnchantedTreeSheet>()
                 .Register();

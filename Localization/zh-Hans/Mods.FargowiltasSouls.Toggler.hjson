@@ -164,6 +164,7 @@ MiningHunt: 狩猎药水效果
 MiningDanger: 危险感药水效果
 MiningSpelunk: 洞穴探险药水效果
 MiningShine: 光芒药水效果
+// MiningArea: Prospector Mining Area
 BuilderEffect: 建筑师模式
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: 血肉指虎仇恨

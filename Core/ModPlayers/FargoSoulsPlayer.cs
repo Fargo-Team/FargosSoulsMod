@@ -429,6 +429,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             UniverseSoulBuffer = false;
             UniverseCore = false;
             AnglerEnchant = false;
+            CaptainEnchant = false;
             TrawlerSoul = false;
             TerrariaSoul = false;
             VoidSoul = false;

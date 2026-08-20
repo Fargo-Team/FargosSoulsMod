@@ -599,9 +599,11 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 int splitCount = 0;
                 if (modPlayer.TrawlerSoul)
-                    splitCount = 11;
-                else if (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>())
-                    splitCount = 6;
+                    splitCount = 7;
+                else if (modPlayer.CaptainEnchant && modPlayer.ForceEffect<CaptainEnchant>())
+                    splitCount = 5;
+                else if (modPlayer.CaptainEnchant || (modPlayer.AnglerEnchant && modPlayer.ForceEffect<AnglerEnchant>()))
+                    splitCount = 3;
                 if (player.whoAmI == Main.myPlayer && splitCount > 0)
                     SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
             }
@@ -1395,9 +1397,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
             if (projectile.bobber && modPlayer.AnglerEnchant)
             {
+                bool supermode = modPlayer.ForceEffect<AnglerEnchant>() || modPlayer.CaptainEnchant;
                 //ai0 = in water, localai1 = counter up to catching an item
-                if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < 655)
-                    projectile.localAI[1] = 655; //quick catch. not 660 and up, may break things
+                int max = supermode ? 655 : 655 - 85;
+                if (projectile.wet && projectile.ai[0] == 0 && projectile.ai[1] == 0 && projectile.localAI[1] < max)
+                    projectile.localAI[1] = max; //quick catch. not 660 and up, may break things
             }
 
             if (ProjectileID.Sets.IsAWhip[projectile.type]

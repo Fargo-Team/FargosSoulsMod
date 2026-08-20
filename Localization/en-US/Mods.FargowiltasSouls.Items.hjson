@@ -345,13 +345,13 @@ MinerEnchant: {
 	DisplayName: Miner Enchantment
 	Tooltip:
 		'''
-		Grants immunity to mining explosives
-		50% increased mining speed
+		30% increased mining speed
 		Shows the location of enemies, traps, and treasures
+		Grants immunity to mining explosives
 		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
-		'The planet trembles with each swing of your pick'
+		'The children yearn for the mines'
 		'''
-	WizardEffect: Increased mining speed
+	WizardEffect: Increased mining speed bonus to 60%
 }
 
 MoltenEnchant: {
@@ -1907,7 +1907,7 @@ TrawlerSoul: {
 	DisplayName: Trawler Soul
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency and your rods have 10 extra lures
+		[i:FargowiltasSouls/AnglerEnchant] Greatly increases fishing proficiency and your rods have 6 extra lures
 		[i:3110] Turns the holder into a werewolf at night and into a merfolk when entering water
 		[i:3995][i:1861] Improves jumping, swimming, sliding, and climbing mobility
 		[i:3035] Increases luck and coin pickup range, shop prices lowered by 20%
@@ -3153,12 +3153,11 @@ AnglerEnchant: {
 	DisplayName: Angler Enchantment
 	Tooltip:
 		'''
-		Increases fishing power and you catch fish almost instantly
-		Fishing line will never break and decreases chance of bait consumption
-		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		You catch fish much faster
+		Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		'''
-	WizardEffect: All fishing rods have 5 extra lures
+	WizardEffect: All fishing rods have 2 extra lures
 }
 
 LifelightBag: {
@@ -4394,4 +4393,30 @@ SlimyBranch: {
 PortableAntColony: {
 	DisplayName: Portable Ant Colony
 	Tooltip: Summons Tyrantlion
+}
+
+CaptainEnchant: {
+	DisplayName: Captain Enchant
+	Tooltip:
+		'''
+		You catch fish almost instantly and all fishing rods have 2 extra lures
+		Fishing line will never break and decreases chance of bait consumption
+		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		'Look at me.. I'm the captain now.'
+		'''
+	WizardEffect: Extra lures increased to 4
+}
+
+ProspectorEnchant: {
+	DisplayName: Prospector Enchant
+	Tooltip:
+		'''
+		Digs soft tiles in a 3x3 area
+		60% increased mining speed
+		Shows the location of enemies, traps, and treasures
+		Grants immunity to mining explosives
+		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
+		'The planet trembles with each swing of your pick'
+		'''
+	WizardEffect: Capped mining speed
 }

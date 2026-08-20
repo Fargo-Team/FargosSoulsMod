@@ -170,6 +170,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public bool MiningImmunity;
 
         public bool AnglerEnchant;
+        public bool CaptainEnchant;
 
         public HashSet<int> ForceEffects = [];
 

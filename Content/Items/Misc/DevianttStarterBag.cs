@@ -76,7 +76,7 @@ namespace FargowiltasSouls.Content.Items.Misc
             {
                 player.QuickSpawnItem(null, ModContent.ItemType<HalfInstavator>());
                 player.QuickSpawnItem(null, ModContent.ItemType<RegalStatue>());
-                player.QuickSpawnItem(null, ItemID.PlatinumCoin);
+                player.QuickSpawnItem(null, ItemID.PlatinumCoin, 20);
                 player.QuickSpawnItem(null, ItemID.GrapplingHook);
                 player.QuickSpawnItem(null, ItemID.LifeCrystal, 4);
                 player.QuickSpawnItem(null, ItemID.ManaCrystal, 2);

@@ -21,6 +21,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -43,16 +44,6 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.type == ItemID.RottenChunk)
                 item.ammo = ItemID.RottenChunk;
-        }
-        public override void OnSpawn(Item item, IEntitySource source)
-        {
-            if ((item.type == ItemID.Feather || item.type == ItemID.GiantHarpyFeather) && source is EntitySource_Loot loot && loot.Entity is NPC npc && npc.type == ModContent.NPCType<Harpoyle>())
-            {
-                item.color = Color.Lime;
-                if (Main.netMode != NetmodeID.SinglePlayer)
-                    NetMessage.SendData(MessageID.ItemTweaker, number: item.whoAmI);
-            }
-            base.OnSpawn(item, source);
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {

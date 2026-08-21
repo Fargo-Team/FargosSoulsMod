@@ -8,6 +8,7 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Placables;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Space;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Jungle;
 using FargowiltasSouls.Content.Patreon;
@@ -17,6 +18,7 @@ using FargowiltasSouls.Content.UI.MainMenus;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
+using Ionic.Zlib;
 using Luminance.Core.Hooking;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -34,6 +36,7 @@ using Terraria.GameContent.Achievements;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Drawing;
 using Terraria.GameContent.Events;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -117,6 +120,7 @@ namespace FargowiltasSouls
 
             On_WorldGen.KillTile_GetItemDrops += JungleHerbDrop;
             On_WorldGen.MakeDungeon += CheckBricks;
+            On_CommonCode.ModifyItemDropFromNPC += ItemColorChanger;
 
             Hook ModifyHitNPCWithProjHook = new(CombinedHooks_ModifyHitNPCWithProj_Method, CombinedHooks_ModifyHitNPCWithProj);
             ModifyHitNPCWithProjHook.Apply();
@@ -126,6 +130,24 @@ namespace FargowiltasSouls
 
             Hook PickPowerCheckHook = new(On_TileLoader_PickPowerCheck_Method, MakeCommonTilesEasierToBreak);
             PickPowerCheckHook.Apply();
+        }
+        private static void ItemColorChanger(On_CommonCode.orig_ModifyItemDropFromNPC orig, NPC npc, int itemIndex)
+        {
+            orig(npc, itemIndex);
+
+            Item item = Main.item[itemIndex];
+            int itemID = item.type;
+            bool colorWasChanged = false;
+
+            if (itemID == ItemID.Feather && npc.type == ModContent.NPCType<Harpoyle>())
+            {
+                item.color = Color.Lime;
+                colorWasChanged = true;
+            }
+
+            // Sync the color changes.
+            if (colorWasChanged)
+                NetMessage.SendData(MessageID.ItemTweaker, -1, -1, null, itemIndex, 1f);
         }
         private void DrawWithWalls(On_Main.orig_DrawWalls orig, Main self)
         {

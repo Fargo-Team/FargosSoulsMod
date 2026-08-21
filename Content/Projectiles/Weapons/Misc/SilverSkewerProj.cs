@@ -214,7 +214,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
 
             return false;
         }
-
+        public int PullTimer;
         private void ImpaledLogic(Player player, int impaledState, int pullState, int collisionCheckOffset = 0)
         {
             Projectile.velocity = Vector2.Zero;
@@ -252,6 +252,11 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Misc
             }
             else // pulling
             {
+                if (++PullTimer > 60)
+                {
+                    Projectile.Kill();
+                    return;
+                }
                 player.velocity += player.DirectionTo(Projectile.Center) * 8;
                 player.FargoSouls().FallthroughTimer = 2; // clip through platforms
                 player.velocity = player.velocity.ClampLength(0f, 18f);

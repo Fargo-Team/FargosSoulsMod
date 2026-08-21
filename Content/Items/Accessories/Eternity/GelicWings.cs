@@ -3,7 +3,9 @@ using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,6 +16,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Accessories/Eternity", Name);
         public override bool Eternity => true;
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Texture2D wingTexture = drawData.texture;
+
+            int frameCount = 5;
+
+            Player player = drawInfo.drawPlayer;
+
+            Vector2 drawPosition = drawData.position + new Vector2(1, -2) * player.Directions;
+
+            Rectangle frame = new(0, wingTexture.Height / frameCount * drawInfo.drawPlayer.wingFrame, wingTexture.Width, wingTexture.Height / frameCount);
+            DrawData data = new(wingTexture, drawPosition.Floor(), frame, drawInfo.colorArmorBody, drawInfo.drawPlayer.bodyRotation, frame.Size() * 0.5f, 1f, drawInfo.playerEffect)
+            {
+                shader = drawInfo.cWings
+            };
+            drawInfo.DrawDataCache.Add(data);
+            return false;
+        }
 
         public override void SetStaticDefaults()
         {
@@ -52,6 +73,34 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             {
                 acceleration = 0.185f;
             }
+        }
+
+        public override bool WingUpdate(Player player, bool inUse)
+        {
+            if (inUse)
+            {
+                int frameCount = 5;
+                if (++player.wingFrameCounter >= 4)
+                {
+                    player.wingFrameCounter = 0;
+                    if (++player.wingFrame >= frameCount)
+                    {
+                        player.wingFrame = 0;
+                    }
+
+                }
+
+            }
+            else
+            {
+                player.wingFrameCounter = 0;
+                player.wingFrame = 0;
+                if (player.velocity.Y != 0)
+                {
+                    player.wingFrame = 1;
+                }
+            }
+            return true;
         }
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {

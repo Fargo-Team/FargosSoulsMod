@@ -51,12 +51,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
+        public static float Scaling => 0.75f;
         public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
         {
             Player player = Main.LocalPlayer;
-            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType)) / 2;
-            if (scaling < 20)
-                scaling = 20;
+            scaling = (int)(((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType)) * Scaling);
 
             int falloffMin = 200;
             if (scaling > falloffMin)
@@ -65,15 +64,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 scaling = (int)(scaling * MathF.Exp((float)(-scaling / falloffMin)));
                 scaling += falloffMin;
             }
-            int dmg = 50;
-            if (scaling <= 20)
-            {
-                scaling = null;
-                dmg = 20;
-            }
+
             damageClass = DamageClass.Default;
             tooltipColor = null;
-            return dmg;
+
+            if (scaling < 20)
+            {
+                scaling = null;
+                return 20;
+            }
+
+            return (int)(Scaling * 100);
         }
     }
     public class TungstenShockwaveEffect : AccessoryEffect
@@ -89,6 +90,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!HasEffectEnchant(player))
                 return;
+            if (projectile != null && projectile.FargoSouls().TungstenAffected)
+                return;
+            if (item != null && FargoGlobalItem.TungstenCondition(item) && player.HasEffect<TungstenEffect>())
+                return;
+
             bool weaponAttack = false;
             if (item != null)
                 weaponAttack = true;
@@ -97,7 +103,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.GetCooldown<TungstenShockwaveEffect>() == 0 && weaponAttack)
             {
-                int damage = baseDamage / 2;
+                int damage = (int)(baseDamage * TungstenEnchant.Scaling);
                 if (damage < 20)
                     damage = 20;
                 int falloffMin = 200;
@@ -121,12 +127,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<TungstenEnchant>();
         public override void PostUpdateMiscEffects(Player player)
         {
-            player.whipRangeMultiplier += 0.2f;
+            player.whipRangeMultiplier += player.ForceEffect<TungstenEffect>() ? 0.4f : 0.3f;
         }
-        public const float SizeMult = 1.5f;
+        public static float SizeMult(FargoSoulsPlayer player) => player.ForceEffect<TungstenEnchant>() ? 1.7f : 1.5f;
         public static float TungstenIncreaseWeaponSize(FargoSoulsPlayer modPlayer) // modplayer variable used for dlc
         {
-            return SizeMult;
+            return SizeMult(modPlayer);
         }
 
         public static List<int> TungstenAlwaysAffectProjType =
@@ -203,11 +209,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             //Main.NewText(projectile.Name + " " + canAffect + " " + FargoSoulsUtil.IsProjSourceItemUseReal(projectile, source) + modPlayer.TungstenCD);
             if (canAffect)
             {
-                float scaleIncrease = SizeMult - 1;
+                float scaleIncrease = SizeMult(modPlayer) - 1;
                 if (TungstenNerfedProj(projectile))
                     scaleIncrease /= 2;
+
+                projectile.FargoSouls().TungstenAffected = true;
+
                 return scaleIncrease;
             }
+
             return 0f;
         }
     }

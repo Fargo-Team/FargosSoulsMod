@@ -1,3 +1,4 @@
+using Fargowiltas.Content.Projectiles;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.Champions.Earth;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
@@ -15,6 +16,7 @@ using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core.Globals;
@@ -470,6 +472,18 @@ namespace FargowiltasSouls.Content.Projectiles
                     }
                     break;
 
+                case ProjectileID.Fireball:
+                    {
+                        if (source is EntitySource_Parent fireballParent && fireballParent.Entity is NPC fireballNPC && fireballNPC.type is NPCID.Golem or NPCID.GolemHead or NPCID.GolemFistLeft or NPCID.GolemFistRight or NPCID.GolemHeadFree)
+                        {
+                            if (fireballNPC.type != NPCID.GolemHeadFree)
+                                Projectile.NewProjectile(Projectile.InheritSource(projectile), projectile.Center, projectile.velocity, ModContent.ProjectileType<GolemFireball>(), projectile.damage, projectile.knockBack, projectile.owner);
+                        }
+                            
+                        projectile.Kill();
+                        return;
+                    }
+                    break;
                 case ProjectileID.DeerclopsIceSpike: //note to future self: these are all mp compatible apparently?
                     if (sourceProj is Projectile && sourceProj.type == projectile.type == sourceProj.Eternity().altBehaviour)
                     {
@@ -1183,18 +1197,6 @@ namespace FargowiltasSouls.Content.Projectiles
                     {
                         if (!firstTickAICheckDone)
                         {
-                            if (WorldSavingSystem.MasochistModeReal)
-                            {
-                                // only run alt behavior (accelerating) if too close to player
-                                if (NPC.FindFirstNPC(NPCID.GolemHeadFree) is int id && id.IsWithinBounds(Main.maxNPCs) && Main.npc[id].TypeAlive(NPCID.GolemHeadFree) && Main.npc[id].HasPlayerTarget)
-                                {
-                                    NPC golemHead = Main.npc[id];
-                                    if (golemHead.Distance(Main.player[golemHead.target].Center) > 350)
-                                        break;
-                                }
-                                else
-                                    break;
-                            }
                             altBehaviour = true;
                             projectile.velocity = projectile.velocity.SafeNormalize(Vector2.UnitY);
                             projectile.timeLeft = 180 * projectile.MaxUpdates;

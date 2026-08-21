@@ -387,7 +387,7 @@ UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
 	UnconsciousChatButton: Check for a pulse
-	Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm {0}, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
+	Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm Deviantt, your new (and way cooler than the other) guide! Take this before you head off, I'm sure it'll be useful to you!
 }
 
 ReleasedMutant: {
@@ -399,7 +399,7 @@ ReleasedMutant: {
 
 ReleasedAbom: {
 	DisplayName: ???
-	Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
 	TalkToHim: Who are you?
 	Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }

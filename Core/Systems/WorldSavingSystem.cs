@@ -58,6 +58,7 @@ namespace FargowiltasSouls.Core.Systems
         internal static bool downedTyrantlion;
         internal static bool downedEscarghost;
         private static bool tavernkeepPortalEvent;
+        internal static bool deviUnconscious;
 
         public static bool QueueEnableEternityMode;
 
@@ -142,6 +143,7 @@ namespace FargowiltasSouls.Core.Systems
             HaveForcedAbomFromGoblins = false;
             HaveForcedMutantFromKS = false;
             tavernkeepPortalEvent = false;
+            deviUnconscious = false;
             SkipMutantP1 = 0;
             VagrantSoulCount = 0;
 
@@ -212,6 +214,9 @@ namespace FargowiltasSouls.Core.Systems
             if (tavernkeepPortalEvent)
                 downed.Add("tavernkeepPortalEvent");
 
+            if (deviUnconscious)
+                downed.Add("deviUnconscious");
+
             if (ReceivedTerraStorage)
                 downed.Add("ReceivedTerraStorage");
 
@@ -270,6 +275,7 @@ namespace FargowiltasSouls.Core.Systems
             HaveForcedAbomFromGoblins = downed.Contains("haveForcedAbomFromGoblins");
             HaveForcedMutantFromKS = downed.Contains("haveForcedMutantFromKS");
             tavernkeepPortalEvent = downed.Contains("tavernkeepPortalEvent");
+            deviUnconscious = downed.Contains("deviUnconscious");
             ReceivedTerraStorage = downed.Contains("ReceivedTerraStorage");
             SpawnedDevi = downed.Contains("spawnedDevi");
             DownedAnyBoss = downed.Contains("downedAnyBoss");

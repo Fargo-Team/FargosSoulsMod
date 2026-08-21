@@ -3,6 +3,7 @@ using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -58,6 +59,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
         public override Color? GetAlpha(Color lightColor)
         {
             return Color.White * Projectile.Opacity;
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            var tex = TextureAssets.Projectile[ProjectileID.EyeBeam];
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, tex.Value);
+            return false;
         }
     }
 }

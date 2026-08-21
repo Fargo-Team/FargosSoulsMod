@@ -10,6 +10,8 @@ namespace FargowiltasSouls.Common.Graphics.Particles
 {
     public class BroadswordSlash : Particle
     {
+        int timeLeft = 10;
+        int itemtype = 0;
         int whoDoIBelongTo;
         Color Color;
         bool Glow = false;
@@ -26,6 +28,8 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Glow = glow;
             whoDoIBelongTo = player.whoAmI;
             Opacity = 0f;
+            timeLeft = player.HeldItem.useAnimation;
+            itemtype = player.HeldItem.type;
         }
         Player Owner => Main.player[whoDoIBelongTo];
         public override void Draw(SpriteBatch spriteBatch)
@@ -42,6 +46,10 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         }
         public override void Update()
         {
+            timeLeft--;
+
+            if (timeLeft <= 2) Kill();
+
             int amount = (int)(Math.Min(8f / Owner.itemAnimationMax, 0.23f) * Owner.itemAnimationMax);
 
             if (Owner.itemAnimation > Owner.itemAnimationMax - amount) Opacity = MathHelper.Lerp(Opacity, 0.7f, 0.4f);
@@ -49,8 +57,6 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             Opacity = MathHelper.Clamp(Opacity, 0f, 1f);
 
             if (Owner.itemAnimationMax <= 5) Opacity = 0.3f;
-
-            if (Opacity == 0f || Owner.ItemAnimationEndingOrEnded) Kill();
         }
     }
 }

@@ -156,7 +156,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         int start = 90;
                         if (WorldSavingSystem.EternityMode)
                             start -= 30;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (WorldSavingSystem.MasochistModeReal || body.dontTakeDamage)
                             start -= 30;
                         int end = 300;
 
@@ -176,7 +176,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 
                         NPC.ai[1]++;
 
-                        Vector2 direction = GetNextShootPos().DirectionTo(Main.player[NPC.target].Center);
+                        var direction = new Vector2(NPC.direction * 1.3f, -1).SafeNormalize(Vector2.Zero);
                         float offset = FargoSoulsUtil.RotationDifference(Math.Abs(direction.X) * Vector2.UnitX + direction.Y * Vector2.UnitY, Vector2.UnitX);
                         int aimAngle = (int)(-offset / (MathHelper.PiOver4 * 0.25f));
                         if (NPC.ai[1] <= start) // prep animation
@@ -185,15 +185,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             if (NPC.ai[1] < startAnimTime) // starting animation
                             {
                                 ArmsAnimationType = 1;
-                                // this is here the Y-frame-variable straight up
-                                ArmsAnimationAngle = (int)MathHelper.Lerp(0, 5.9f, NPC.ai[1] / startAnimTime);
+                                ArmsAnimationAngle = 0;
                             }
                             else // aim
                             {
                                 ArmsAnimationType = 2;
                                 float lerper = (NPC.ai[1] - startAnimTime) / (start - startAnimTime);
                                 lerper = Math.Clamp(lerper + 0.2f, 0, 1);
-                                ArmsAnimationAngle = (int)MathHelper.Lerp(1, aimAngle, lerper);
+                                ArmsAnimationAngle = (int)MathHelper.Lerp(0, -2.9f, lerper);
                             }
                         }
                         else
@@ -211,30 +210,21 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         //to help animate body
                         NPC.ai[3] = NPC.ai[1] < start && NPC.ai[1] % teabagInterval < teabagInterval / 2 ? 1 : 0;
 
-                        int freq = body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 40 : 70;
-                        if (NPC.ai[1] > start && NPC.ai[1] < end && NPC.ai[1] % freq == 0)
+                        int freq = 40;
+                        if (NPC.ai[1] > start && NPC.ai[1] < start + freq * 2 && NPC.ai[1] % freq == 0)
                         {
-                            if (NPC.ai[1] > freq && NPC.direction * NPC.HorizontalDirectionTo(Main.player[NPC.target].Center) < 0) // end early if facing the wrong direction after 2 hooks
-                            {
-                                NPC.ai[1] = end + 10;
-                            }
-                            else
-                            {
-                                Vector2 pos = GetShootPos();
+                            Vector2 pos = GetShootPos();
 
-                                float baseAngle = NPC.direction > 0 ? 0f : MathHelper.Pi;
-                                float angle = NPC.SafeDirectionTo(Main.player[NPC.target].Center).ToRotation();
-                                if (Math.Abs(MathHelper.WrapAngle(angle - baseAngle)) > MathHelper.PiOver2)
-                                    angle = MathHelper.PiOver2 * Math.Sign(angle);
-
-                                ArmsAnimationAngle = aimAngle;
-
-                                if (FargoSoulsUtil.HostCheck)
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, angle.ToRotationVector2() * 8f, ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: NPC.localAI[0] == 1 ? 1 : -1);
-                            }
-
+                            if (FargoSoulsUtil.HostCheck)
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, direction * 8f, ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: NPC.localAI[0] == 1 ? 1 : -1);
                         }
 
+                        if (NPC.ai[1] > (start + 60) && (NPC.ai[1] < end - 78))
+                            body.As<TrojanSquirrel>().Grappling = true;
+                        else
+                            body.As<TrojanSquirrel>().Grappling = false;
+
+                        body.velocity.Y += 0.025f;
 
                         if (NPC.ai[1] > end && FargoSoulsUtil.HostCheck && Main.LocalPlayer.ownedProjectileCounts[ModContent.ProjectileType<TrojanHook>()] <= 0)
                         {
@@ -302,7 +292,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         ArmsAnimationType = 0;
                         if (NPC.ai[1] <= start)
                         {
-                            ArmsAnimationAngle = (int)MathHelper.Lerp(1, -2.9f, NPC.ai[1] / start);
+                            ArmsAnimationAngle = 1;
                             SnowDust();
 
                         }

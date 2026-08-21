@@ -229,8 +229,8 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
             Main.EntitySpriteDraw(spikeTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), null, color26, spriteRotation, spikeTexture.Size() / 2, Projectile.scale, effects, 0);
 
             // glow overlay
-            float fadeInTime = attackTime;
-            float fadeDelay = 60;
+            float fadeInTime = attackTime / 2;
+            float fadeDelay = 60 + attackTime / 2;
             float fadeOutTime = 30f;
             if (counter < fadeInTime + fadeDelay + fadeOutTime)
             {

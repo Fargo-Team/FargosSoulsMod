@@ -355,7 +355,7 @@ MinerEnchant: {
 		Efeitos das poções de Coruja da Noite, Espeleólogo, Caçador, Brilhante, e Instinto-perigo
 		'O planeta treme com cada balanço de sua picareta'
 		'''
-	// WizardEffect: Increased mining speed
+	// WizardEffect: Increased mining speed bonus to 60%
 }
 
 MoltenEnchant: {
@@ -729,12 +729,11 @@ TungstenEnchant: {
 	// DisplayName: Tungsten Enchantment
 	/* Tooltip:
 		'''
-		Increases melee weapon size by 50% and whip range by 20%
-		Your attacks cause a shockwave with huge knockback
-		2.5 second cooldown
+		Increases melee weapon size by 50% and whip range by 30%
+		Other weapons cause a shockwave that deals 75% of the hit's damage, on a 2.5 second cooldown
 		'Become fully accustomed to the intensity of its density'
 		''' */
-	// WizardEffect: Shockwaves are 3x as large and frequent
+	// WizardEffect: Size bonus increased to 70%, whip range to 40%, shockwaves are 3x as large and frequent
 }
 
 TurtleEnchant: {
@@ -1361,7 +1360,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
@@ -1374,7 +1373,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 }
 
@@ -3250,12 +3249,11 @@ AnglerEnchant: {
 	// DisplayName: Angler Enchantment
 	/* Tooltip:
 		'''
-		Increases fishing power and you catch fish almost instantly
-		Fishing line will never break and decreases chance of bait consumption
-		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		You catch fish much faster
+		Increases fishing power by 10 and your bobbers glow
 		'As long as they aren't all shoes, you can go home happily'
 		''' */
-	// WizardEffect: All fishing rods have 5 extra lures
+	// WizardEffect: All fishing rods have 2 extra lures
 }
 
 LifelightBag: {
@@ -4491,4 +4489,30 @@ SlimyBranch: {
 PortableAntColony: {
 	// DisplayName: Portable Ant Colony
 	// Tooltip: Summons Tyrantlion
+}
+
+CaptainEnchant: {
+	// DisplayName: Captain Enchant
+	/* Tooltip:
+		'''
+		You catch fish almost instantly and all fishing rods have 2 extra lures
+		Fishing line will never break and decreases chance of bait consumption
+		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		'Look at me.. I'm the captain now.'
+		''' */
+	// WizardEffect: Extra lures increased to 4
+}
+
+ProspectorEnchant: {
+	// DisplayName: Prospector Enchant
+	/* Tooltip:
+		'''
+		Digs soft tiles in a 3x3 area
+		60% increased mining speed
+		Shows the location of enemies, traps, and treasures
+		Grants immunity to mining explosives
+		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
+		'The planet trembles with each swing of your pick'
+		''' */
+	// WizardEffect: Capped mining speed
 }

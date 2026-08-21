@@ -39,6 +39,9 @@ namespace FargowiltasSouls.Core.Systems
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyBonesBanner", group);
 
             //cobalt
+            group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltBar, ItemID.PalladiumBar), ItemID.CobaltBar, ItemID.PalladiumBar);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltBar", group);
+
             /*group = new RecipeGroup(() => ItemXOrY(ItemID.CobaltRepeater, ItemID.PalladiumRepeater), ItemID.CobaltRepeater, ItemID.PalladiumRepeater);
             RecipeGroup.RegisterGroup("FargowiltasSouls:AnyCobaltRepeater", group);
 
@@ -306,6 +309,9 @@ namespace FargowiltasSouls.Core.Systems
 
             group = new RecipeGroup(() => ItemXOrY(ItemID.FrogGear, ItemID.FrogWebbing), ItemID.FrogGear, ItemID.FrogWebbing);
             RecipeGroup.RegisterGroup("FargowiltasSouls:FrogGearOrWebbing", group);
+
+            group = new RecipeGroup(() => ItemXOrY(ItemID.MiningHelmet, ItemID.UltrabrightHelmet), ItemID.MiningHelmet, ItemID.UltrabrightHelmet);
+            RecipeGroup.RegisterGroup("FargowiltasSouls:MiningOrUltrabrightHelmet", group);
 
             if (RecipeGroup.recipeGroupIDs.TryGetValue("Wood", out int index))
             {

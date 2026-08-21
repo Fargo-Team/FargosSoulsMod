@@ -12,6 +12,7 @@ namespace FargowiltasSouls.Content.Quests
 {
     public class DeviQuest
     {
+        public static bool ShouldLoad => false;
         #region DeviQuestIO
         public TagCompound SerializeData()
         {

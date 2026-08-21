@@ -1376,7 +1376,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 	// VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] Grants most standard potion buffs"
 	/* RuminateTooltip:
@@ -1389,7 +1389,7 @@ MarkoftheMaster: {
 		[i:FargowiltasSouls/MutantAntibodies] Submerging yourself in water improves mobility and refreshes flight time
 		[i:FargowiltasSouls/ChaliceofTheMoon] Converts all of your accessory minion effects into +4% damage each and empty minion slots into +2% damage each (toggleable)
 		Otherwise, summons [i:FargowiltasSouls/SaucerControlConsole] a Mini Saucer that attacks with ammo and [i:FargowiltasSouls/ChaliceofTheMoon] True Eyes of Cthulhu
-		'Warm, beating, and no body needed'
+		'The penultimate symbol, it strikes cold against your body'
 		''' */
 }
 
@@ -4534,4 +4534,30 @@ SlimyBranch: {
 PortableAntColony: {
 	// DisplayName: Portable Ant Colony
 	// Tooltip: Summons Tyrantlion
+}
+
+CaptainEnchant: {
+	// DisplayName: Captain Enchant
+	/* Tooltip:
+		'''
+		You catch fish almost instantly and all fishing rods have 2 extra lures
+		Fishing line will never break and decreases chance of bait consumption
+		Increases fishing power by 20, allows fishing in lava and bobbers glow
+		'Look at me.. I'm the captain now.'
+		''' */
+	// WizardEffect: Extra lures increased to 4
+}
+
+ProspectorEnchant: {
+	// DisplayName: Prospector Enchant
+	/* Tooltip:
+		'''
+		Digs soft tiles in a 3x3 area
+		60% increased mining speed
+		Shows the location of enemies, traps, and treasures
+		Grants immunity to mining explosives
+		Effects of Night Owl, Spelunker, Hunter, Shine, and Dangersense Potions
+		'The planet trembles with each swing of your pick'
+		''' */
+	// WizardEffect: Capped mining speed
 }

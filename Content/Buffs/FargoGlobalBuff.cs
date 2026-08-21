@@ -33,6 +33,33 @@ namespace FargowiltasSouls.Content.Buffs
                             tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.RodofDiscord");
                         }
                         break;
+                    case BuffID.Wrath:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
+                        {
+                            if (tip.Contains("10"))
+                                tip = tip.Replace("10", "5");
+                        }
+                        break;
+                    case BuffID.Rage:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.RagePotion).Contains("EarlyPotionsRage"))
+                        {
+                            if (tip.Contains("10"))
+                                tip = tip.Replace("10", "5");
+                        }
+                        break;
+                    /*case BuffID.Inferno:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.InfernoPotion).Contains("EarlyPotions"))
+                        {
+                            
+                        }
+                        break;*/
+                    case BuffID.Ironskin:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.IronskinPotion).Contains("Ironskin"))
+                        {
+                            if (tip.Contains('8'))
+                                tip = tip.Replace("8", "4");
+                        }
+                        break;
                 }
             }
         }

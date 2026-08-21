@@ -164,6 +164,7 @@ MiningHunt: Зелье охотника
 MiningDanger: Зелье чувства опасности
 MiningSpelunk: Зелье шахтёра
 MiningShine: Зелье света
+// MiningArea: Prospector Mining Area
 BuilderEffect: Режим строителя
 // ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: Агро кастета из плоти

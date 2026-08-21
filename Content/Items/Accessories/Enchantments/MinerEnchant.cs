@@ -29,7 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            float speed = modPlayer.ForceEffect<MinerEnchant>() ? .75f : .5f;
+            float speed = modPlayer.ForceEffect<MinerEnchant>() ? .6f : .3f;
             AddEffects(player, speed, Item);
         }
 
@@ -54,7 +54,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.UltrabrightHelmet)
+                .AddRecipeGroup("FargowiltasSouls:MiningOrUltrabrightHelmet")
                 .AddIngredient(ItemID.MiningShirt)
                 .AddIngredient(ItemID.MiningPants)
                 .AddIngredient(ItemID.CopperPickaxe)

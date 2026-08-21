@@ -164,6 +164,7 @@ MiningHunt: Mining Hunter Buff
 MiningDanger: Mining Dangersense Buff
 MiningSpelunk: Mining Spelunker Buff
 MiningShine: Mining Shine Buff
+MiningArea: Prospector Mining Area
 BuilderEffect: Builder Mode
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: Flesh Knuckles Aggro

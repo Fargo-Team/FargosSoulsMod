@@ -158,12 +158,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.GetDamage(DamageClass.Generic) *= 0.6f;
             }
 
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotions"))
+            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
             {
                 Player.GetDamage(DamageClass.Generic) -= 0.05f;
             }
 
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotions"))
+            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotionsRage"))
             {
                 Player.GetCritChance(DamageClass.Generic) -= 5f;
             }
@@ -265,8 +265,8 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
             {
                 bool rain = Player.HasEffect<RainFeatherfallEffect>();
-                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.66f && !rain)
-                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.66f;
+                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.25f && !rain)
+                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.25f;
             }
 
             base.PreUpdateMovement();

@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
 
             return base.CanBeHitByProjectile(projectile);
         }
-
+        public float rotater;
         public override void AI()
         {
             bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
@@ -171,7 +171,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                     NPC.localAI[0] = 90;
 
                 float rotation = NPC.ai[1] == 130f ? 0.03f : -0.015f;
-                NPC.ai[3] += rotation * modifier;
+                NPC.ai[3] += NPC.ai[2] * rotation * modifier;
                 if (NPC.ai[3] > (float)Math.PI)
                 {
                     NPC.ai[3] -= 2f * (float)Math.PI;
@@ -188,10 +188,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
                             NPC.localAI[0] = 0;
                     }*/
 
-                    NPC.ai[2] += 2 * (float)Math.PI / 360 * modifier;
-                    if (NPC.ai[2] > (float)Math.PI)
-                        NPC.ai[2] -= 2 * (float)Math.PI;
-                    NPC.ai[1] += (float)Math.Sin(NPC.ai[2]) * 7 * modifier;
+                    rotater += 2 * (float)Math.PI / 360 * modifier;
+                    if (rotater > (float)Math.PI)
+                        rotater -= 2 * (float)Math.PI;
+                    NPC.ai[1] += (float)Math.Sin(rotater) * 7 * modifier;
                     NPC.scale *= 1.5f;
                 }
             }

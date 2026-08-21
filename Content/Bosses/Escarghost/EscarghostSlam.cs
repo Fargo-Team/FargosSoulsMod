@@ -35,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
                 for (int i = -1; i <= 1; i += 2)
                 {
                     int dif = Projectile.width;
-                    var pos2 = FargoSoulsUtil.FindGround(Projectile.Bottom + Vector2.UnitX * i * dif);
+                    var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * i * dif, true);
                     pos2.Y -= 16;
                     Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
                 }
@@ -45,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.Escarghost
             {
                 int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
                 int dif = Projectile.width;
-                var pos2 = FargoSoulsUtil.FindGround(Projectile.Bottom + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif);
+                var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif, true);
                 pos2.Y -= 16;
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
             }

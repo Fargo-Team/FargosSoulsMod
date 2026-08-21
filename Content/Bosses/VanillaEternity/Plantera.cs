@@ -72,10 +72,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public bool DroppedSummon;
 
-        public static readonly SoundStyle VineGrowth = new("FargowiltasSouls/Assets/Sounds/VanillaEternity/Plantera/PlanteraVineGrowth");
+        public int AttackCycle;
+        public int RingDirection = 1;
 
-        public int DashTimer = 0;
-        public bool Dashing = false;
+        public static readonly SoundStyle VineGrowth = new("FargowiltasSouls/Assets/Sounds/VanillaEternity/Plantera/PlanteraVineGrowth");
 
 
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -94,8 +94,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bitWriter.WriteBit(InPhase2);
             bitWriter.WriteBit(EnteredPhase2);
 
-            binaryWriter.Write(DashTimer);
-            binaryWriter.Write(Dashing);
+            binaryWriter.Write(AttackCycle);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -114,8 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             InPhase2 = bitReader.ReadBit();
             EnteredPhase2 = bitReader.ReadBit();
 
-            DashTimer = binaryReader.ReadInt32();
-            Dashing = binaryReader.ReadBoolean();
+            AttackCycle = binaryReader.ReadInt32();
         }
         public override void SetDefaults(NPC npc)
         {
@@ -157,7 +155,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     for (int i = 0; i < max; i++)
                     {
                         Vector2 spawnPos = npc.Center + new Vector2(innerRingDistance, 0f).RotatedBy(rotation * i);
-                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 0, rotation * i);
+                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 1, rotation * i);
                     }
                 }
             }
@@ -174,54 +172,27 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         int j = Main.rand.NextBool() ? 1 : -1;
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 12,
-                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: npc.whoAmI, ai2: j);
+                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: 0, ai2: j);
                     }
                 }
             }
-
-            if (Dashing)
+            void VineSpikes()
             {
-                if (DashTimer == 0)
+                SoundEngine.PlaySound(VineGrowth with { Volume = 3 }, npc.Center);
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    SoundEngine.PlaySound(SoundID.Zombie21, npc.Center);
-                    if (FargoSoulsUtil.HostCheck)
+                    for (int i = -2; i <= 2; i++)
                     {
-                        int ai = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? -12 : -11;
-                        Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0, -1, npc.whoAmI, ai);
+                        if (i == 0)
+                            continue;
+                        Vector2 dir = npc.DirectionTo(player.Center);
+                        dir = dir.RotatedBy(MathHelper.PiOver2 * 1.2f * MathF.Sign(i));
+                        dir = dir.RotatedBy(MathHelper.PiOver2 * 0.3f * i);
+
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 14,
+                            ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: 1);
                     }
                 }
-                if (DashTimer < 0)
-                {
-                    npc.rotation = npc.AngleTo(player.Center);
-
-                }
-                int dashTelegraph = WorldSavingSystem.MasochistModeReal ? 30 : 45;
-                int dashTime = 60;
-                if (DashTimer == dashTelegraph)
-                {
-                    SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-                    npc.velocity = (player.Center - npc.Center).SafeNormalize(Vector2.Zero) * 15;
-                    /*
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = 0; i < 15; i++)
-                        {
-                            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, new Vector2(0, Main.rand.Next(5, 10)).RotatedBy(MathHelper.ToRadians(360 / 15f * i)), ModContent.ProjectileType<SporeGasPlantera>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage / 2), 0);
-                        }
-                    }
-                    */
-                }
-                DashTimer++;
-                if (DashTimer >= dashTelegraph + dashTime)
-                {
-                    Dashing = false;
-                    DashTimer = 0;
-                }
-                return false;
-            }
-            if (TentacleTimer == -390)
-            {
-                Dashing = true;
             }
 
             if (--RingTossTimer < 0)
@@ -353,14 +324,15 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 void SpawnOuterLeafRing()
                 {
-                    int max = WorldSavingSystem.MasochistModeReal ? 12 : 9;
+                    int max = WorldSavingSystem.MasochistModeReal ? 10 : 8;
                     const float distance = 250;
                     float rotation = 2f * (float)Math.PI / max;
                     for (int i = 0; i < max; i++)
                     {
                         Vector2 spawnPos = npc.Center + new Vector2(distance, 0f).RotatedBy(rotation * i);
-                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, distance, 0, rotation * i);
+                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, distance, RingDirection, rotation * i);
                     }
+                    RingDirection *= -1;
                 }
                 if (!EnteredPhase2)
                 {
@@ -375,7 +347,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             for (int i = 0; i < innerMax; i++)
                             {
                                 Vector2 spawnPos = npc.Center + new Vector2(innerRingDistance, 0f).RotatedBy(innerRotation * i);
-                                FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 0, innerRotation * i);
+                                FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), spawnPos, ModContent.NPCType<CrystalLeaf>(), 0, npc.whoAmI, innerRingDistance, 1, innerRotation * i);
                             }
                         }
 
@@ -427,71 +399,135 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (--TentacleTimer <= 0)
                 {
-                    float slowdown = Math.Min(0.9f, -TentacleTimer / 60f);
-                    //if (WorldSavingSystem.MasochistModeReal && slowdown > 0.75f)
-                    //    slowdown = 0.75f;
-                    npc.position -= npc.velocity * slowdown;
-
-                    if (TentacleTimer == 0)
+                    if (AttackCycle == 0) // vine cone
                     {
-                        TentacleAttackAngleOffset = Main.rand.NextFloat(MathHelper.TwoPi);
+                        float slowdown = Math.Min(0.9f, -TentacleTimer / 60f);
+                        //if (WorldSavingSystem.MasochistModeReal && slowdown > 0.75f)
+                        //    slowdown = 0.75f;
+                        npc.position -= npc.velocity * slowdown;
 
-                        SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-
-                        npc.netUpdate = true;
-                        NetSync(npc);
-
-                        foreach (NPC n in Main.npc.Where(n => n.active && n.type == ModContent.NPCType<CrystalLeaf>() && n.ai[0] == npc.whoAmI && n.ai[1] > innerRingDistance)) //my crystal leaves
+                        if (TentacleTimer == 0)
                         {
-                            SoundEngine.PlaySound(SoundID.Grass, n.Center);
+                            TentacleAttackAngleOffset = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                            n.life = 0;
-                            n.HitEffect();
-                            n.checkDead();
-                            n.active = false;
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n.whoAmI);
-                        }
-                    }
+                            SoundEngine.PlaySound(SoundID.Roar, npc.Center);
 
-                    const int maxTime = 30;
-                    const int interval = 3;
-                    float maxDegreeCoverage = 45f; //on either side of the middle, the full coverage of one side is x2 this
-                    if (TentacleTimer >= -maxTime && TentacleTimer % interval == 0)
-                    {
-                        int tentacleSpawnOffset = Math.Abs(TentacleTimer) / interval;
-                        for (int i = -tentacleSpawnOffset; i <= tentacleSpawnOffset; i += tentacleSpawnOffset * 2)
-                        {
-                            float attackAngle = MathHelper.WrapAngle(
-                                TentacleAttackAngleOffset
-                                + MathHelper.ToRadians(maxDegreeCoverage / (maxTime / interval)) * (i + Main.rand.NextFloat(-0.5f, 0.5f))
-                            );
+                            npc.netUpdate = true;
+                            NetSync(npc);
 
-                            if (FargoSoulsUtil.HostCheck)
+                            foreach (NPC n in Main.npc.Where(n => n.active && n.type == ModContent.NPCType<CrystalLeaf>() && n.ai[0] == npc.whoAmI && n.ai[1] > innerRingDistance)) //my crystal leaves
                             {
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(24, 24),
-                                    ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(24, 24),
-                                    ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle + MathHelper.Pi);
-                            }
+                                SoundEngine.PlaySound(SoundID.Grass, n.Center);
 
-                            if (i == 0)
-                                break;
+                                n.life = 0;
+                                n.HitEffect();
+                                n.checkDead();
+                                n.active = false;
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n.whoAmI);
+                            }
+                        }
+
+                        const int maxTime = 30;
+                        const int interval = 3;
+                        float maxDegreeCoverage = 45f; //on either side of the middle, the full coverage of one side is x2 this
+                        if (TentacleTimer >= -maxTime && TentacleTimer % interval == 0)
+                        {
+                            int tentacleSpawnOffset = Math.Abs(TentacleTimer) / interval;
+                            for (int i = -tentacleSpawnOffset; i <= tentacleSpawnOffset; i += tentacleSpawnOffset * 2)
+                            {
+                                float attackAngle = MathHelper.WrapAngle(
+                                    TentacleAttackAngleOffset
+                                    + MathHelper.ToRadians(maxDegreeCoverage / (maxTime / interval)) * (i + Main.rand.NextFloat(-0.5f, 0.5f))
+                                );
+
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(24, 24),
+                                        ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle);
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Main.rand.NextVector2CircularEdge(24, 24),
+                                        ModContent.ProjectileType<PlanteraTentacle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, npc.whoAmI, attackAngle + MathHelper.Pi);
+                                }
+
+                                if (i == 0)
+                                    break;
+                            }
+                        }
+
+                        if (TentacleTimer < -390)
+                        {
+                            TentacleTimer = 260 + Main.rand.Next(120);
+                            AttackCycle++;
+
+                            if (!WorldSavingSystem.MasochistModeReal)
+                                npc.velocity = Vector2.Zero;
+
+                            npc.netUpdate = true;
+                            NetSync(npc);
+
+                            SpawnOuterLeafRing();
                         }
                     }
-
-                    if (TentacleTimer < -390)
+                    else // vine stab
                     {
-                        TentacleTimer = 600 + Main.rand.Next(120);
+                        float slowdown = Math.Min(0.99f, -TentacleTimer / 60f);
+                        npc.position -= npc.velocity * slowdown;
 
-                        if (!WorldSavingSystem.MasochistModeReal)
-                            npc.velocity = Vector2.Zero;
+                        if (TentacleTimer == 0)
+                        {
+                            //TentacleAttackAngleOffset = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                        npc.netUpdate = true;
-                        NetSync(npc);
+                            //SoundEngine.PlaySound(SoundID.Roar, npc.Center);
 
-                        SpawnOuterLeafRing();
+                            npc.netUpdate = true;
+                            NetSync(npc);
+                        }
+
+                        int stabs = 2;
+                        int stabStartup = 60;
+                        int stabCycle = 100;
+                        int stabEndlag = 40;
+
+                        int totalTime = stabStartup + stabs * stabCycle + stabEndlag;
+
+                        int subtimer = -TentacleTimer;
+                        int stabtimer = subtimer - stabStartup;
+                        if (stabtimer % stabCycle == 0 && subtimer < totalTime - stabEndlag)
+                        {
+                            VineSpikes();
+
+                            if (stabtimer == 0)
+                            {
+                                int areas = 3;
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    for (int i = 0; i < areas; i++)
+                                    {
+                                        Vector2 dir = player.DirectionTo(npc.Center).RotatedBy(MathF.Tau * i / areas);
+
+                                        int j = Main.rand.NextBool() ? 1 : -1;
+                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center + dir, dir * 12,
+                                                ModContent.ProjectileType<PlanteraSpikevine>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai1: 2, ai2: j);
+                                    }
+                                }
+                            }
+                        }
+
+                        if (subtimer >= totalTime)
+                        {
+                            TentacleTimer = 260 + Main.rand.Next(90);
+                            AttackCycle++;
+                            if (AttackCycle >= 3)
+                                AttackCycle = 0;
+
+                            if (!WorldSavingSystem.MasochistModeReal)
+                                npc.velocity = Vector2.Zero;
+
+                            npc.netUpdate = true;
+                            NetSync(npc);
+                        }
                     }
+                    
                 }
                 else
                 {

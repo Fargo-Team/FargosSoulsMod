@@ -2650,6 +2650,11 @@ ScremPainting: {
 	Tooltip: "'Merry N. Tuse'"
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: 高顶礼帽松鼠旗
 	Tooltip: ""

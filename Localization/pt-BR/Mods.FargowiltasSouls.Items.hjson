@@ -2637,6 +2637,11 @@ ScremPainting: {
 	// Tooltip: "'Merry N. Tuse'"
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: Bandeira do Esquilo com Cartola
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"

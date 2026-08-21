@@ -2532,6 +2532,11 @@ ScremPainting: {
 	Tooltip: «Merry N. Tuse»
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
 	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"

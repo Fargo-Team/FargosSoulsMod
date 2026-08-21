@@ -4,6 +4,7 @@ using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Common.Graphics.Metaballs;
 using FargowiltasSouls.Common.Graphics.Particles;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
@@ -1078,6 +1079,9 @@ namespace FargowiltasSouls.Core.Globals
                     }
                 }
             }
+
+            if (npc.type == ModContent.NPCType<Deviantt>() && NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
+                Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, ModContent.ItemType<WalkingRick>());
 
             if (npc.boss && !WorldSavingSystem.DownedAnyBoss)
             {

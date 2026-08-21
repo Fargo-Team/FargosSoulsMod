@@ -55,6 +55,8 @@ namespace FargowiltasSouls.Content.Projectiles
             int maxTime = 30;
             bool customScaleAlpha = false;
 
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+
             switch ((int)Projectile.ai[1])
             {
                 case -26: // mutant golem
@@ -276,6 +278,11 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case NPCID.QueenBee:
                     color = new Color(255, 255, 100, 0);
+                    maxTime = 45;
+                    break;
+
+                case NPCID.Golem:
+                    color = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : new Color(255, 255, 100, 0);
                     maxTime = 45;
                     break;
 

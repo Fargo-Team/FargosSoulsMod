@@ -1,20 +1,29 @@
-using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Assets.Textures;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
+using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow
 {
-    public class GolemFireball : ModProjectile
+    public class GolemFireball : ModProjectile, IPixelatedPrimitiveRenderer
     {
-        public override string Texture => "Terraria/Images/Projectile_258";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Fireball);
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
+            ProjectileID.Sets.TrailingMode[Type] = 1;
+            ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            Main.projFrames[Type] = 1;
         }
 
         public override void SetDefaults()
@@ -22,62 +31,75 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Golem
             Projectile.width = 16;
             Projectile.height = 16;
             Projectile.aiStyle = -1;
-            Projectile.penetrate = -1;
-            Projectile.alpha = 100;
             Projectile.hostile = true;
+            Projectile.tileCollide = true;
             Projectile.ignoreWater = true;
-            Projectile.tileCollide = false;
-            Projectile.timeLeft = 300;
+            Projectile.timeLeft = 600;
         }
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            
+        }
         public override void AI()
         {
-            if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1f;
-                SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
-            }
-            for (int index1 = 0; index1 < 2; ++index1)
-            {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch,
-                    Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, new Color(), 2f);
-                Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity.X *= 0.3f;
-                Main.dust[index2].velocity.Y *= 0.3f;
-            }
-            Projectile.rotation += 0.3f * Projectile.direction;
-            Projectile.velocity.Y += Projectile.ai[0];
-        }
 
+            Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
+            Projectile.rotation += 0.3f * Projectile.direction;
+        }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.velocity.X != oldVelocity.X)
+            {
+                Projectile.velocity.X = oldVelocity.X * -1;
+            }
+            if (Projectile.velocity.Y != oldVelocity.Y)
+            {
+                Projectile.velocity.Y = oldVelocity.Y * -1;
+            }
+            return false;
+        }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 600);
-            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 3);
-            NPC npc = FargoSoulsUtil.NPCExists(NPC.golemBoss, NPCID.Golem);
-            if (npc != null)
-            {
-                if (Main.tile[(int)npc.Center.X / 16, (int)npc.Center.Y / 16] == null || //outside temple
-                    Main.tile[(int)npc.Center.X / 16, (int)npc.Center.Y / 16].WallType != WallID.LihzahrdBrickUnsafe)
-                {
-                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-                }
-            }
+            target.AddBuff(BuffID.OnFire, 180);
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(200, 200, 200, 25);
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed);
+            return color with { A = 25 };
+        }
+
+        public float WidthFunction(float completionRatio)
+        {
+            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float threshold = 0.1f;
+            if (completionRatio < threshold)
+            {
+
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+            }
+            completionRatio = (completionRatio - threshold) / (1 - threshold);
+            return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
+        }
+
+        public static Color ColorFunction(float completionRatio)
+        {
+            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            Color color = (recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed);
+            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
+        }
+        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
+        {
+            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
+            FargoAssets.FadedStreak.Value.SetTexture1();
+            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 44);
         }
     }
 }

@@ -2531,6 +2531,11 @@ ScremPainting: {
 	Tooltip: «Merry N. Tuse»
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: Знамя белки в цилиндре
 	Tooltip: "{$CommonItemTooltip.BannerBonus}Белка в цилиндре"
@@ -4297,7 +4302,7 @@ Tent: {
 	Tooltip: Небходимы твёрдые блоки с обеих сторон, чтобы поставить
 }
 
-SquirrelSkinCap: {
+SquirrelFurCap: {
 	DisplayName: Шапка из беличьей шкуры
 	Tooltip: Увеличивает дальность атаки хлыстов на 10%
 }

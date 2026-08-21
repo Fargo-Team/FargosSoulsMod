@@ -2636,6 +2636,11 @@ ScremPainting: {
 	// Tooltip: "'Merry N. Tuse'"
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: Bandeira do Esquilo com Cartola
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}Top Hat Squirrel"
@@ -3506,7 +3511,7 @@ RazorContainer: {
 	/* Tooltip:
 		'''
 		Spawns a razor blade that hovers around your cursor
-		Hit it with a melee weapon to send it flying
+		Swing at it to send it flying
 		While flying it always critically strikes and has increased armor penetration
 		'Some yellow fur is still stuck at the bottom' 
 		''' */
@@ -4362,8 +4367,8 @@ Tent: {
 	// Tooltip: Needs solid tiles on both sides to be placed
 }
 
-SquirrelSkinCap: {
-	// DisplayName: Squirrel Skin Cap
+SquirrelFurCap: {
+	// DisplayName: Squirrel Fur Cap
 	// Tooltip: Increases whip range by 10%
 }
 

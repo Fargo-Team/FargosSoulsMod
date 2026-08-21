@@ -2650,6 +2650,11 @@ ScremPainting: {
 	Tooltip: "'Merry N. Tuse'"
 }
 
+WalkingRick: {
+	// DisplayName: Walking Rick
+	// Tooltip: "'Kien R. Oco'"
+}
+
 TophatSquirrelBanner: {
 	DisplayName: 高顶礼帽松鼠旗
 	Tooltip: ""
@@ -4407,8 +4412,8 @@ Tent: {
 	// Tooltip: Needs solid tiles on both sides to be placed
 }
 
-SquirrelSkinCap: {
-	// DisplayName: Squirrel Skin Cap
+SquirrelFurCap: {
+	// DisplayName: Squirrel Fur Cap
 	// Tooltip: Increases whip range by 10%
 }
 

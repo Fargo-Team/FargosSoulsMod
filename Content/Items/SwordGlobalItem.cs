@@ -19,6 +19,27 @@ namespace FargowiltasSouls.Content.Items
 {
     public partial class SwordGlobalItem : GlobalItem
     {
+        public override void Load()
+        {
+            On_Player.ApplyAttackCooldown += ApplyAttackCooldown1;
+            On_Player.ApplyAttackCooldown_int += ApplyAttackCooldown2;
+        }
+        public override void Unload()
+        {
+            On_Player.ApplyAttackCooldown -= ApplyAttackCooldown1;
+            On_Player.ApplyAttackCooldown_int -= ApplyAttackCooldown2;
+        }
+        private void ApplyAttackCooldown2(On_Player.orig_ApplyAttackCooldown_int orig, Player self, int frames)
+        {
+            if (BroadswordRework(self.HeldItem, self)) orig(self, frames / 8);
+            else orig(self, frames);
+        }
+        private void ApplyAttackCooldown1(On_Player.orig_ApplyAttackCooldown orig, Player self)
+        {
+            orig(self);
+            if (BroadswordRework(self.HeldItem, self)) self.attackCD /= 8;
+        }
+
         public Color SlashColor = Color.White;
         public bool SlashGlow = false;
 
@@ -75,15 +96,25 @@ namespace FargowiltasSouls.Content.Items
             return (item.CountsAsClass(DamageClass.Melee) && item.IsWeapon(false) && item.useStyle == ItemUseStyleID.Swing && !item.noMelee && !item.noUseGraphic) || Broadswords.Contains(item.type);
         }
 
+        public override void UseAnimation(Item item, Player player)
+        {
+            base.UseAnimation(item, player);
+
+            if (BroadswordRework(item, player))
+            {
+                new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
+            }
+        }
+
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
             if (BroadswordRework(item, player))
             {
                 FargoSoulsPlayer mplayer = player.FargoSouls();
+
                 if (player.itemAnimation == player.itemAnimationMax)
                 {
                     mplayer.swingDirection *= -1;
-                    new BroadswordSlash(player, SlashColor, SlashGlow).Spawn();
                 }
 
                 mplayer.useDirection = player.FargoSouls().GetLocalMousePosition().X >= player.Center.X ? 1 : -1;

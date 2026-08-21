@@ -81,16 +81,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                     case NPCID.ZombieMushroom:
                     case NPCID.ZombieMushroomHat:
                         //also applies to weird prehm surface variants
-                        npc.lifeMax /= 2;
+                        npc.lifeMax /= 3;
                         npc.damage /= 2;
                         npc.knockBackResist *= 1.15f;
-                        break;
-                    case NPCID.AnomuraFungus:
-                    case NPCID.MushiLadybug:
-                        npc.lifeMax /= 2;
-                        npc.damage /= 2;
-                        npc.defense /= 2;
-                        npc.knockBackResist *= 1.5f;
                         break;
                     case NPCID.PigronCorruption:
                     case NPCID.PigronCrimson:

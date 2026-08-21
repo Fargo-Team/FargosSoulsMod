@@ -438,7 +438,7 @@ ReleasedMutant: {
 
 ReleasedAbom: {
 	// DisplayName: ???
-	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
 	// TalkToHim: Who are you?
 	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
 }
@@ -484,3 +484,4 @@ Escarghost: {
 // Wendidog.DisplayName: Wendidog
 // Chipmunk.DisplayName: Chipmunk
 // SquirrelSquire.DisplayName: Squirrel Squire
+// Bungus.DisplayName: Bounshroom Guy

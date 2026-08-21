@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Items.Armor.Squirrel
 {
     [AutoloadEquip(EquipType.Head)]
-    public class SquirrelSkinCap : SoulsItem
+    public class SquirrelFurCap : SoulsItem
     {
         public override string Texture => FargoAssets.GetAssetString("Content/Items/Armor/Squirrel", Name);
 
@@ -16,7 +16,7 @@ namespace FargowiltasSouls.Content.Items.Armor.Squirrel
             Item.height = 26;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 3;
+            Item.defense = 2;
         }
 
         public override void UpdateEquip(Player player)

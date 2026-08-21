@@ -391,10 +391,8 @@ namespace FargowiltasSouls.Core.Globals
 
                     if (mushroom && normalSpawn)
                     {
-                        pool[NPCID.MushiLadybug] = .02f;
                         pool[NPCID.ZombieMushroom] = .02f;
                         pool[NPCID.ZombieMushroomHat] = .02f;
-                        pool[NPCID.AnomuraFungus] = .02f;
                         pool[NPCID.TruffleWorm] = .005f;
                         if (wallHackerSpawn)
                             pool[NPCID.FungiBulb] = .02f;

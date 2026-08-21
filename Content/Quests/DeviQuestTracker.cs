@@ -42,7 +42,7 @@ namespace FargowiltasSouls.Content.Quests
              *   - arg0: Function which detemines completion
              *   - arg1: Localized description of task (Displayed in UI task panel)
              */
-            if (!FargowiltasSouls.LoadWIP)
+            if (!DeviQuest.ShouldLoad)
                 return;
             SortedQuests = new List<DeviQuest>
         {

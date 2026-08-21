@@ -4275,8 +4275,8 @@ Tent: {
 	Tooltip: Needs solid tiles on both sides to be placed
 }
 
-SquirrelSkinCap: {
-	DisplayName: Squirrel Skin Cap
+SquirrelFurCap: {
+	DisplayName: Squirrel Fur Cap
 	Tooltip: Increases whip range by 10%
 }
 

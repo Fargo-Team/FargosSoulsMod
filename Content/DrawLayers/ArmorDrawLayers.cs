@@ -259,7 +259,7 @@ namespace FargowiltasSouls.Content.DrawLayers
             if (drawInfo.shadow != 0)
                 return false;
 
-            if (player.head != EquipLoader.GetEquipSlot(Mod, "SquirrelSkinCap", EquipType.Head))
+            if (player.head != EquipLoader.GetEquipSlot(Mod, "SquirrelFurCap", EquipType.Head))
                 return false;
 
             return true;
@@ -283,7 +283,7 @@ namespace FargowiltasSouls.Content.DrawLayers
                 drawInfo.headVect +
                 new Vector2(drawPlayer.direction == -1 ? 4 : -4, 4);
 
-            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelSkinCap_HeadReal").Value;
+            Texture2D texture = FargoAssets.GetTexture2D("Content/Items/Armor/Squirrel", "SquirrelFurCap_HeadReal").Value;
 
             int frame = drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height;
             Rectangle textureFrame = new(0, (texture.Height / maxFrames) * frame, texture.Width, texture.Height / maxFrames);
